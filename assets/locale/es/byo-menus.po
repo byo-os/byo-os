@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "Mitad izquierda"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "Mitad derecha"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "Mitad superior"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "Mitad inferior"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "Arriba a la izquierda"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "Arriba a la derecha"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "Abajo a la izquierda"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "Abajo a la derecha"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "Tercio izquierdo"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "Tercio central"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "Tercio derecho"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "Dos tercios izquierdos"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "Dos tercios derechos"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "Acerca de {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "Consola"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "Ocultar {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "Salir de {app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "Maximizar"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr "Llenar pantalla"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr "Centrar"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "Mover y cambiar tamaño"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "Volver al tamaño anterior"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "Pantalla completa"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "Pegar con el mismo estilo"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "Buscar y reemplazar…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "Empezar a leer en voz alta"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "Dejar de leer en voz alta"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "Iniciar dictado"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "Mostrar pestaña anterior"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "Mostrar pestaña siguiente"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "Mostrar todas las pestañas"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "Mover pestaña a una ventana nueva"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "Combinar todas las ventanas"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "Emojis y símbolos"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "Ayuda de {app}"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "Mover al espacio"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "Nuevo espacio"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "Mover a {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "Traer todo al frente"
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "Ventana"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (minimizada)"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"
+
+#~ msgid "Fill"
+#~ msgstr "Rellenar"

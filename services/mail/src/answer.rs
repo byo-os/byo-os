@@ -1,5 +1,6 @@
 //! What an answer to a mail begins with, or one that passes it on.
 
+use byo_kit::tr;
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
@@ -78,7 +79,7 @@ fn without(people: Vec<Person>, others: &[Person]) -> Vec<Person> {
 fn when(date: Option<Timestamp>) -> String {
     let date = date.map(|d| d.to_zoned(TimeZone::system()));
     date.map_or(String::new(), |d| {
-        d.strftime("%-d %B %Y at %H:%M").to_string()
+        byo_kit::formats::time(&d, "%-d %B %Y at %H:%M")
     })
 }
 
@@ -94,19 +95,22 @@ pub fn begin(how: How, headers: &Headers, mail: &Message, own: &[Person]) -> Sta
         .unwrap_or_default();
     let date = when(headers.date());
     if how == How::Forward {
-        let mut text = String::from("\n\n-------- Forwarded message --------\n");
+        let mut text = format!("\n\n-------- {} --------\n", tr!("Forwarded message"));
         for (name, value) in [
-            ("From", show(&from)),
-            ("Date", date),
-            ("Subject", headers.text("subject", 1000)),
-            ("To", show(&headers.people("to"))),
-            ("Cc", show(&headers.people("cc"))),
+            // Translators: Who sent an email, in front of the name
+            (tr!("From"), show(&from)),
+            (tr!("Date"), date),
+            (tr!("Subject"), headers.text("subject", 1000)),
+            // Translators: The people who get an email
+            (tr!("To"), show(&headers.people("to"))),
+            (tr!("Cc"), show(&headers.people("cc"))),
         ] {
             if !value.is_empty() {
                 text += &format!("{name}: {value}\n");
             }
         }
         return Start {
+            // Not translated, as programs for mail look for this, and for “Re:”.
             subject: format!("Fwd: {subject}"),
             text: format!("{text}\n{}\n", mail.text),
             references: id.into_iter().collect(),
@@ -142,9 +146,10 @@ pub fn begin(how: How, headers: &Headers, mail: &Message, own: &[Person]) -> Sta
     if references.len() > 20 {
         references.drain(1..references.len() - 19);
     }
+    // Translators: Above the text of the message that is answered
     let start = match date.is_empty() {
-        true => format!("{who} wrote:"),
-        false => format!("On {date}, {who} wrote:"),
+        true => tr!("{who} wrote:", who),
+        false => tr!("On {date}, {who} wrote:", date, who),
     };
     let quoted = plain::quote(plain::without_signature(&mail.text));
     Start {

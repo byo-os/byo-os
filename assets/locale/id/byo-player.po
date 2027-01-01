@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Pemutaran"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "Putar atau Jeda"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Maju 10 Detik"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Mundur 10 Detik"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "Lebih Cepat"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "Lebih Lambat"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "Kecepatan Normal"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "Ulangi"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "Daftar Putar"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "Buka video atau musik untuk memutarnya"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "Audio"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "Subtitel"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "Naikkan Volume"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "Turunkan Volume"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "Pemutar"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "Video dan musik"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "Semua file"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "Putar file berikutnya secara otomatis"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "Sesuaikan ukuran jendela dengan video"

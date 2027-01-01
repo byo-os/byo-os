@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "美式國際"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "平假名"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "片假名"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "半形片假名"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "全形英數"
+
+#. The mode of an input method that types Latin letters
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "拉丁文"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "韓文"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "中文"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "英文"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "正在下載辭典"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "下載辭典"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "隱藏鍵盤"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "顯示鍵盤"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "正在下載{name}辭典：{percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "正在下載{name}辭典"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "無法下載{name}辭典：{trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "未安裝{name}辭典"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "日文"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr "韓文（二套式）"
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr "韓文（三套式）"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "簡體中文（拼音）"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "繁體中文（拼音）"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "繁體中文（注音）"

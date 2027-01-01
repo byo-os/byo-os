@@ -6,11 +6,12 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
-use byo_kit::formats::count;
+use byo_kit::formats;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
+use byo_kit::{tr, trn};
 
 use crate::parts::{
     app_icon, button, card, card_with_note, link, plain_row, row_with_icon, switch,
@@ -51,15 +52,11 @@ fn local(object: &Object) -> &str {
 
 /// When something was used, from a number of seconds since 1970
 fn ago(at: i64, now: i64) -> String {
-    let some = |n: i64, one: &str, several: &str| match n {
-        1 => format!("Used {one} ago"),
-        n => format!("Used {n} {several} ago"),
-    };
     match (now - at).max(0) / 60 {
-        0 => "Used just now".to_owned(),
-        n @ ..60 => some(n, "1 minute", "minutes"),
-        n @ ..1440 => some(n / 60, "1 hour", "hours"),
-        n => some(n / 1440, "1 day", "days"),
+        0 => tr!("Used just now").to_owned(),
+        n @ ..60 => trn!("Used {count} minute ago", "Used {count} minutes ago", n),
+        n @ ..1440 => trn!("Used {count} hour ago", "Used {count} hours ago", n / 60),
+        n => trn!("Used {count} day ago", "Used {count} days ago", n / 1440),
     }
 }
 
@@ -101,12 +98,13 @@ fn now() -> i64 {
 /// What a sandbox doesn't hold, in words
 fn describe_lacks(lacks: &str) -> String {
     let words = lacks.split(' ').filter_map(|l| match l {
-        "files" => Some("files"),
-        "network" => Some("networks"),
-        "programs" => Some("other programs"),
+        // Translators: These are in “This computer can’t restrict access to …”.
+        "files" => Some(tr!("files")),
+        "network" => Some(tr!("networks")),
+        "programs" => Some(tr!("other programs")),
         _ => None,
     });
-    words.collect::<Vec<_>>().join(", ")
+    formats::list(&words.collect::<Vec<_>>())
 }
 
 impl Privacy {
@@ -139,7 +137,7 @@ impl Privacy {
 
     fn permissions(&self) -> Vec<&Object> {
         let mut all = self.tree.objects_of_type(OBSERVED[0]);
-        all.sort_by_key(|p| text(p, "label").to_lowercase());
+        all.sort_by(|a, b| byo_kit::find::compare_names(text(a, "label"), text(b, "label")));
         all
     }
 
@@ -201,8 +199,8 @@ impl Privacy {
             return;
         }
         let choices = self.choices();
-        let note = "Apps ask for these when they need them for the first time.";
-        card_with_note("permissions", "Permissions", note, page, |page| {
+        let note = tr!("Apps ask for these when they need them for the first time.");
+        card_with_note("permissions", tr!("Permissions"), note, page, |page| {
             for name in names {
                 let Some(permission) = self.permission(name) else {
                     continue;
@@ -210,8 +208,8 @@ impl Privacy {
                 let its = choices.iter().filter(|c| text(c, "permission") == name);
                 let having = its.filter(|c| self.is_allowed(c)).count();
                 let having = match having {
-                    0 => "None".to_owned(),
-                    n => count(n, "app"),
+                    0 => tr!("None").to_owned(),
+                    n => trn!("{count} app", "{count} apps", n),
                 };
                 let icon = Some(text(permission, "icon")).filter(|i| !i.is_empty());
                 let id = format!("permission-{name}");
@@ -238,7 +236,7 @@ impl Privacy {
         card_with_note(id, title, &what, page, |page| {
             if its.is_empty() {
                 plain_row(&format!("{id}-none-row"), page, |page| {
-                    let none = "No apps have requested this";
+                    let none = tr!("No apps have requested this");
                     page.text(&format!("{id}-none"), none, "text-sm text-fg-muted");
                 });
             }
@@ -276,13 +274,13 @@ impl Privacy {
         if its.is_empty() && sandboxes.is_empty() {
             return;
         }
-        card(&format!("of-{app}"), "Permissions", page, |page| {
+        card(&format!("of-{app}"), tr!("Permissions"), page, |page| {
             for choice in its {
                 let label = self.label(text(choice, "permission"));
                 self.draw_choice(choice, label, false, page);
             }
             for sandbox in sandboxes {
-                self.draw_sandbox(sandbox, "Sandbox", false, page);
+                self.draw_sandbox(sandbox, tr!("Sandbox"), false, page);
             }
         });
     }
@@ -294,7 +292,9 @@ impl Privacy {
             return;
         }
         all.sort_by_cached_key(|s| self.name(text(s, "app")).to_lowercase());
-        let note = "Apps in a sandbox can only access their own files, and nothing else unless you allow it.";
+        let note = tr!(
+            "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+        );
         card_with_note("sandboxes", "", note, page, |page| {
             for sandbox in all {
                 self.draw_sandbox(sandbox, &self.name(text(sandbox, "app")), true, page);
@@ -310,8 +310,8 @@ impl Privacy {
         let is_on = self.is_allowed(choice);
         let mut notes = Vec::new();
         match allowed {
-            "ask" if is_once => notes.push("Asks each time the app opens".to_owned()),
-            "ask" => notes.push("Asks next time".to_owned()),
+            "ask" if is_once => notes.push(tr!("Asks each time the app opens").to_owned()),
+            "ask" => notes.push(tr!("Asks next time").to_owned()),
             _ => {}
         }
         if let Some(used) = text(choice, "used").parse::<i64>().ok().filter(|u| *u > 0) {
@@ -322,7 +322,7 @@ impl Privacy {
         let icon = icon_of(choice, has_icon);
         row_with_icon(id, &icon, label, &notes.join(" · "), page, |page| {
             if may_ask && !is_outside {
-                button(&format!("ask-{id}"), "Ask Again", "ghost", page);
+                button(&format!("ask-{id}"), tr!("Ask Again"), "ghost", page);
             }
             switch(id, is_on, page);
         });
@@ -334,12 +334,21 @@ impl Privacy {
         let is_wanted = text(sandbox, "wanted") != "false";
         let lacks = describe_lacks(text(sandbox, "lacks"));
         let note = match text(sandbox, "state") {
-            _ if !is_wanted => "Can access everything that you can".to_owned(),
-            "on" => "Running in a sandbox".to_owned(),
-            "partly" => format!("This computer can’t restrict access to {lacks}"),
-            "none" => "This computer doesn’t support sandboxes, so the app can access everything"
-                .to_owned(),
-            _ => "Takes effect the next time the app opens".to_owned(),
+            _ if !is_wanted => tr!("Can access everything that you can").to_owned(),
+            "on" => tr!("Running in a sandbox").to_owned(),
+            "partly" =>
+            // Translators: {things} is such as “files and networks”.
+            {
+                tr!(
+                    "This computer can’t restrict access to {things}",
+                    things = lacks
+                )
+            }
+            "none" => {
+                tr!("This computer doesn’t support sandboxes, so the app can access everything")
+                    .to_owned()
+            }
+            _ => tr!("Takes effect the next time the app opens").to_owned(),
         };
         let icon = icon_of(sandbox, has_icon);
         row_with_icon(id, &icon, label, &note, page, |page| {
@@ -357,10 +366,10 @@ impl Privacy {
         let class = "w-full flex flex-row items-center gap-2";
         plain_row("privacy-end-row", page, |page| {
             page.view("privacy-end", class, |page| {
-                let text = "Quit the app to apply this change.";
+                let text = tr!("Quit the app to apply this change.");
                 page.text("privacy-end-t", text, "flex-1 text-sm text-warning");
-                button("privacy-quit", "Quit App", "danger", page);
-                button("privacy-cancel", "Cancel", "default", page);
+                button("privacy-quit", tr!("Quit App"), "danger", page);
+                button("privacy-cancel", tr!("Cancel"), "default", page);
             })
         });
     }

@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::{tr, tr_now};
 
 use super::{BUBBLE, MENUS, Window, name_of};
 use crate::layout::Zoom;
@@ -28,21 +29,26 @@ pub(super) fn draw_menus(n: u64, checks: bool, page: &mut Page) {
     page.put_with("menu", &format!("menu{n}"), &bar, |page| {
         for (title, items) in MENUS {
             let id = format!("title{n}-{title}");
-            page.put_with("menu-item", &id, &[val("label", title)], |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line{n}-{title}-{i}"), &line);
-                        continue;
+            page.put_with(
+                "menu-item",
+                &id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    for (i, (name, label, keys)) in items.iter().enumerate() {
+                        if *name == "-" {
+                            let line = [val("type", "separator")];
+                            page.put("menu-item", &format!("line{n}-{title}-{i}"), &line);
+                            continue;
+                        }
+                        let mut props = vec![val("label", tr_now!(label))];
+                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                        if *name == "checks" {
+                            props.push(val("checked", checks.to_string()));
+                        }
+                        page.put("menu-item", &format!("do{n}-{name}-m"), &props);
                     }
-                    let mut props = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    if *name == "checks" {
-                        props.push(val("checked", checks.to_string()));
-                    }
-                    page.put("menu-item", &format!("do{n}-{name}-m"), &props);
-                }
-            });
+                },
+            );
         }
     });
 }
@@ -70,31 +76,45 @@ pub(super) fn draw_bar(n: u64, window: &Window, page: &mut Page) {
         page.put_with(
             "button-group",
             &format!("steps{n}"),
-            &group("steps", "Navigation", count > 1),
+            &group("steps", tr!("Navigation"), count > 1),
             |page| {
                 button(
                     page,
                     "previous",
                     "sf:chevron.left fd:go-previous",
-                    "Previous",
+                    tr!("Previous"),
                     &unless(at > 0),
                 );
                 let next = unless(at + 1 < count);
-                button(page, "next", "sf:chevron.right fd:go-next", "Next", &next);
+                button(
+                    page,
+                    "next",
+                    "sf:chevron.right fd:go-next",
+                    tr!("Next"),
+                    &next,
+                );
             },
         );
         let title = [
             val("name", "title"),
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "100"),
             flag("flexible"),
             flag("always"),
         ];
         page.put_with("toolbar-item", &format!("names{n}"), &title, |page| {
-            let kind = if window.has_pages() { "Page " } else { "" };
             let mut note = match count {
                 0 | 1 => String::new(),
-                _ => format!("{kind}{} of {count}", at + 1),
+                _ if window.has_pages() => tr!(
+                    "Page {number, number} of {count, number}",
+                    number = at + 1,
+                    count
+                ),
+                _ => tr!(
+                    "{number, number} of {count, number}",
+                    number = at + 1,
+                    count
+                ),
             };
             if let ([(width, height)], false) =
                 (&window.document.pages[..], window.document.is_paper)
@@ -113,7 +133,7 @@ pub(super) fn draw_bar(n: u64, window: &Window, page: &mut Page) {
         let percent = window.percent();
         let zoom = [
             val("name", "percent"),
-            val("label", "Zoom Level"),
+            val("label", tr!("Zoom Level")),
             val("sample", "100%"),
             val("priority", "-1"),
         ];
@@ -130,24 +150,24 @@ pub(super) fn draw_bar(n: u64, window: &Window, page: &mut Page) {
         page.put_with(
             "button-group",
             &format!("sizes{n}"),
-            &group("sizes", "Zoom", is_known),
+            &group("sizes", tr!("Zoom"), is_known),
             |page| {
                 let can = unless(is_known);
                 button(
                     page,
                     "smaller",
                     "sf:minus.magnifyingglass fd:zoom-out",
-                    "Zoom Out",
+                    tr!("Zoom Out"),
                     &can,
                 );
                 let fit = "sf:arrow.up.left.and.arrow.down.right fd:zoom-fit-best";
                 let can_fit = unless(is_known && window.zoom != Zoom::Fit);
-                button(page, "fit", fit, "Zoom to Fit", &can_fit);
+                button(page, "fit", fit, tr!("Zoom to Fit"), &can_fit);
                 button(
                     page,
                     "larger",
                     "sf:plus.magnifyingglass fd:zoom-in",
-                    "Zoom In",
+                    tr!("Zoom In"),
                     &can,
                 );
             },
@@ -156,14 +176,15 @@ pub(super) fn draw_bar(n: u64, window: &Window, page: &mut Page) {
         markup.extend(unless(window.can_mark));
         flag_if(&mut markup, "selected", window.is_marking);
         let icon = "sf:pencil.tip.crop.circle fd:draw-freehand";
-        button(page, "markup", icon, "Markup", &markup);
+        // Translators: Drawing and writing on a picture or PDF
+        button(page, "markup", icon, tr!("Markup"), &markup);
         let mut turn = vec![val("name", "turn")];
         turn.extend(unless(is_known && !window.has_marks()));
         button(
             page,
             "right",
             "sf:rotate.right fd:object-rotate-right",
-            "Rotate Right",
+            tr!("Rotate Right"),
             &turn,
         );
         page.put(
@@ -177,7 +198,7 @@ pub(super) fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             page,
             "sidebar",
             "sf:sidebar.right fd:sidebar-show-right",
-            "Sidebar",
+            tr!("Sidebar"),
             &side,
         );
         // For those who want them
@@ -185,22 +206,26 @@ pub(super) fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             (
                 "left",
                 "sf:rotate.left fd:object-rotate-left",
-                "Rotate Left",
+                tr!("Rotate Left"),
             ),
             (
                 "actual",
                 "sf:1.magnifyingglass fd:zoom-original",
-                "Actual Size",
+                tr!("Actual Size"),
             ),
-            ("crop", "sf:crop fd:transform-crop", "Crop…"),
-            ("print", "sf:printer fd:document-print", "Print…"),
-            ("save", "sf:square.and.arrow.down fd:document-save", "Save"),
-            ("copy", "sf:doc.on.doc fd:edit-copy", "Copy"),
-            ("open", "sf:folder fd:document-open", "Open…"),
+            ("crop", "sf:crop fd:transform-crop", tr!("Crop…")),
+            ("print", "sf:printer fd:document-print", tr!("Print…")),
+            (
+                "save",
+                "sf:square.and.arrow.down fd:document-save",
+                tr!("Save"),
+            ),
+            ("copy", "sf:doc.on.doc fd:edit-copy", tr!("Copy")),
+            ("open", "sf:folder fd:document-open", tr!("Open…")),
             (
                 "full",
                 "sf:arrow.up.left.and.arrow.down.right fd:view-fullscreen",
-                "Full Screen",
+                tr!("Full Screen"),
             ),
         ];
         for (name, icon, label) in more {
@@ -221,7 +246,7 @@ pub(super) fn draw_sidebar(n: u64, window: &mut Window, page: &mut Page) {
     let top = window.document.top;
     let class = match has_sidebar {
         true => format!(
-            "w-40 phone:w-28 h-full pt-[{top}px] shrink-0 flex-col border-r border-line-faint"
+            "w-40 phone:w-28 h-full pt-[{top}px] shrink-0 flex-col border-e border-line-faint"
         ),
         false => "hidden".to_owned(),
     };

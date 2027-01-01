@@ -1,0 +1,954 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "無法讀取「container」的回應。"
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS，每個容器使用一部虛擬機器"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "此容器已不存在。"
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "此引擎無法暫停容器。"
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "此容器沒有 Shell。"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "引擎沒有回應。"
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "與引擎的連線已中斷：{error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "引擎未執行。"
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "你沒有使用引擎的權限。"
+
+#. The state of a container that isn’t running
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "已停止"
+
+#. Docker Compose, which isn’t translated
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "安裝套件「docker-compose」即可使用 Compose 專案。"
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "因記憶體不足而結束"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "引擎傳回錯誤 {status}。"
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "此 Socket 不屬於容器引擎。"
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "無法讀取引擎的回應。"
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "執行映像檔…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "提取映像檔…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "打開 Compose 檔案…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "新增磁碟區…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "新增網路…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "清理…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "複製名稱"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "複製 ID"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "容器"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "開始"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "重新啟動"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "強制停止"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "顯示記錄檔"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "打開終端機"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "在瀏覽器中打開"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "容器"
+
+#: apps/containers/src/draw.rs
+msgctxt "container"
+msgid "Images"
+msgstr "映像檔"
+
+#. Storage of containers, not loudness
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "磁碟區"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "網路"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "尋找引擎"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "資訊"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "記錄檔"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "終端機"
+
+#. The state of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "執行中"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "未執行"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "無法使用"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "不支援"
+
+#. Programs that run containers, such as Docker
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "引擎"
+
+#. A program that runs containers, such as Docker
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "引擎"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "執行映像檔"
+
+#. A button that starts a container from an image
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "執行"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "提取映像檔"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "新增磁碟區"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "新增網路"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "清理"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "正在啟動 {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "這可能需要幾分鐘。"
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "啟動 {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "正在尋找容器引擎…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "沒有執行中的容器引擎"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "正在連接 {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} 未執行"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "你沒有使用 {name} 的權限"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "只有管理者和「docker」群組的成員可以使用它。此群組的成員擁有這部電腦的完整取用權限。加入群組後，請登出再重新登入。"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "無法使用 {name}"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "建立時間"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "使用者"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "狀態"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "驅動程式"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "子網路"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgctxt "container"
+msgid "Image"
+msgstr "映像檔"
+
+#. Network ports
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "連接埠"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "沒有映像檔"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "提取映像檔即可下載。"
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "沒有磁碟區"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "磁碟區用來保留容器的資料。"
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "沒有網路"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "沒有容器"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "執行映像檔即可建立容器。"
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "沒有「{text}」的結果"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "未命名（{id}）"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}，內部"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "{running} / {total} 執行中"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "工作中…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "CPU {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "記憶體 {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "全部複製"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "捲動到底部"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "容器未執行。"
+
+#. When the container is started again: always, unless someone has stopped it
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "除非已停止"
+
+#. When a container starts again
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "失敗時"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago}，代碼為 {code}"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "指令"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "工作目錄"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "使用者"
+
+#. A label for when the container was started
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "啟動時間"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Ended"
+msgstr "結束時間"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "重新啟動"
+
+#. A label for how often the container was restarted, such as “3 times”
+#: apps/containers/src/draw.rs
+msgctxt "count"
+msgid "Restarted"
+msgstr "重新啟動次數"
+
+#. How often a container was restarted
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} 次"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "記憶體上限"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "CPU 上限"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "{count} 個 CPU"
+
+#. A container that may do everything on this computer
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "特殊權限"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "是，容器擁有主機的完整取用權限"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "Compose 專案"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "僅供其他容器使用"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "僅限這部電腦"
+
+#. Folders that a container can use. A noun
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "掛載"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "未命名的磁碟區（{id}）"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "磁碟區「{name}」"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "在記憶體中"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}，唯讀"
+
+#: apps/containers/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "空白"
+
+#. The environment variables of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "環境"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "隱藏值"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "顯示值"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "系統"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "CPU"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "連線"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "資料"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "執行…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "此電腦的位址無效。"
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "不支援使用 TLS 的連線。請改用 ssh。"
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "不支援此類型的連線。"
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "沒有可啟動的項目"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "名稱至少需要 2 個字元：字母、數字、「_」、「.」和「-」，並以字母或數字開頭。"
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "請輸入映像檔的名稱。"
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "「{image}」不是有效的映像檔名稱。"
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "變數 {number} 無效。請每行輸入一個，例如 NAME=value."
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "指令中有未成對的引號。"
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "「{text}」不是有效的連接埠。請輸入 8080:80 之類的連接埠。"
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "「{text}」不是有效的磁碟區。請輸入 data:/data 或 ~/Sites:/srv 之類的磁碟區。"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "無法為連線建立資料夾：{error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "無法啟動 ssh：{error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "連線已關閉。"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "無法連接「{host}」：{error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "「{host}」沒有回應。"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "無法啟動「{name}」：{error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "無法停止「{name}」：{error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "無法重新啟動「{name}」：{error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "無法暫停「{name}」：{error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "無法繼續「{name}」：{error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "無法刪除「{name}」：{error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "無法啟動 {name}：{error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "正在提取「{name}」"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "「{name}」正在執行。"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "已提取「{name}」。"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "無法提取「{name}」"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "正在啟動容器…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "正在啟動「{name}」"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "無法啟動「{name}」"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "無法建立「{name}」：{error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "打開 Compose 檔案"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "Compose 檔案"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "所有檔案"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "找不到「{project}」的 Compose 檔案。"
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "此引擎無法打開 Compose 檔案。"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "無法打開瀏覽器：{error}"
+
+#. The container says that it has a problem
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "狀況不佳"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "正在啟動"
+
+#. The state of a container
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "正在重新啟動"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "已建立"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "正在刪除…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "失敗"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "已結束（{code}）"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "沒有標籤（{id}）"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "建置快取"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "載入的行數"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "顯示時間戳記"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "字型大小"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "已停止的容器"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "未使用的映像檔"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "未使用的磁碟區"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "未使用的網路"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "{count} 個容器"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "{count} 個映像檔"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "{count} 個磁碟區"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "{count} 個網路"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "建置快取"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "未刪除任何內容。"
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "已刪除 {items}。"
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "已刪除 {items}，共 {size}。"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "有 {count} 個項目無法刪除。{error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "這不是有效的映像檔名稱。"
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "提取映像檔"
+
+#. The verb: downloads an image for containers
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "提取"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "新磁碟區"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "新網路"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "此動作無法復原。"
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "容器正在執行，將會停止。"
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "在容器內進行的更動將會遺失。"
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "會保留磁碟區 {names}。"
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "同時刪除其 {count} 個未命名的磁碟區和其中的資料"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "映像檔 {names} 也會一併刪除。"
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "磁碟區中的所有資料都會刪除。"
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "要刪除「{name}」嗎？"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "這會停止並刪除容器 {containers}。"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "這會停止並刪除容器 {containers}，以及網路 {networks}。"
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "在容器內進行的更動將會遺失。磁碟區會保留。"
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "要刪除「{project}」的容器嗎？"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose 會建立並啟動這些檔案中的所有內容，這可能會讓容器取用你的電腦："
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "要啟動「{name}」嗎？"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "由引擎選擇"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "使用映像檔的設定"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "允許來自其他裝置的連線"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "每行一個"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "自動重新啟動"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "正在尋找未使用的項目…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "沒有未使用的項目。"
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "和其他 {count} 個"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "沒有記錄項目"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "工作階段已結束。"
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "按 Enter 開始新的工作階段。"
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "未知的錯誤"
+
+#~ msgid "Ended"
+#~ msgstr "已結束"
+
+#~ msgid "Restarted"
+#~ msgstr "重新啟動次數"
+
+#~ msgid "Empty"
+#~ msgstr "空白"
+
+#~ msgid "Images"
+#~ msgstr "影像"
+
+#~ msgid "Image"
+#~ msgstr "影像"

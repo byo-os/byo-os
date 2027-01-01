@@ -11,6 +11,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::out::{SharedOut, clean, val};
 use byo_kit::props::get;
+use byo_kit::tr;
 use jiff::tz::TimeZone;
 
 use crate::config::Place;
@@ -151,7 +152,7 @@ impl Source {
                     val("place", format!("{}:/{id}", look::SCHEME)),
                     val("name", mount.place.name.clone()),
                     val("icon", "inode/directory"),
-                    val("note", "Backup"),
+                    val("note", tr!("Backup")),
                     val("can", "read"),
                     // Those that are there never change.
                     val("changed", format!("{}:/{id}", look::SCHEME)),

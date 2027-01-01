@@ -3,6 +3,7 @@
 //!
 //! See <https://keepass.info/help/kb/kdbx.html>.
 
+use byo_kit::tr;
 use std::io::{Read, Write};
 
 use aes::cipher::block_padding::Pkcs7;
@@ -49,8 +50,10 @@ pub enum Error {
 impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Broken(what) => write!(f, "The file is damaged ({what})."),
-            Self::WrongKey => f.write_str("Incorrect password"),
+            Self::Broken(what) => {
+                f.write_str(&tr!("The file is damaged ({reason}).", reason = what))
+            }
+            Self::WrongKey => f.write_str(tr!("Incorrect password")),
             Self::Unknown(what) => f.write_str(what),
         }
     }
@@ -77,7 +80,7 @@ struct Input<'a>(&'a [u8]);
 impl<'a> Input<'a> {
     fn take(&mut self, count: usize) -> Result<&'a [u8]> {
         let (taken, rest) =
-            (self.0.split_at_checked(count)).ok_or(Error::Broken("it’s incomplete"))?;
+            (self.0.split_at_checked(count)).ok_or(Error::Broken(tr!("it’s incomplete")))?;
         self.0 = rest;
         Ok(taken)
     }
@@ -133,14 +136,16 @@ impl Kdf {
         if id == AES_KDF {
             let seed = all.bytes("S")?;
             return Ok(Self::Aes {
-                seed: seed.try_into().map_err(|_| Error::Broken("invalid seed"))?,
+                seed: seed
+                    .try_into()
+                    .map_err(|_| Error::Broken(tr!("invalid seed")))?,
                 rounds: all.number("R")?,
             });
         }
         if id != ARGON2D && id != ARGON2ID {
-            return Err(Error::Unknown(
-                "This file uses an unsupported key derivation function.",
-            ));
+            return Err(Error::Unknown(tr!(
+                "This file uses an unsupported key derivation function."
+            )));
         }
         let small = |name| u32::try_from(all.number(name)?).map_err(|_| Error::Broken("Argon2"));
         Ok(Self::Argon2 {
@@ -203,9 +208,9 @@ impl Kdf {
                 data,
             } => {
                 if *memory > MOST_MEMORY || memory.saturating_mul(*rounds) > MOST_WORK {
-                    return Err(Error::Unknown(
-                        "Opening this file requires too much memory or time.",
-                    ));
+                    return Err(Error::Unknown(tr!(
+                        "Opening this file requires too much memory or time."
+                    )));
                 }
                 let bad = |_| Error::Broken("Argon2");
                 let algorithm = match is_id {
@@ -234,7 +239,9 @@ impl Kdf {
             }
             Self::Aes { seed, rounds } => {
                 if *rounds > MOST_WORK / 32 {
-                    return Err(Error::Unknown("Opening this file requires too much time."));
+                    return Err(Error::Unknown(tr!(
+                        "Opening this file requires too much time."
+                    )));
                 }
                 let cipher = aes::Aes256::new(seed.into());
                 let mut key = Zeroizing::new(*composite);
@@ -257,9 +264,9 @@ impl Dictionary {
     fn read(bytes: &[u8]) -> Result<Self> {
         let mut input = Input(bytes);
         if input.array::<2>()?[1] != 1 {
-            return Err(Error::Unknown(
-                "This file is from a newer version of KeePass, which isn’t supported.",
-            ));
+            return Err(Error::Unknown(tr!(
+                "This file is from a newer version of KeePass, which isn’t supported."
+            )));
         }
         let mut all = Vec::new();
         loop {
@@ -293,7 +300,9 @@ impl Dictionary {
 
     fn bytes(&self, name: &str) -> Result<&[u8]> {
         let found = self.0.iter().find(|(_, n, _)| n == name);
-        found.map(|f| &*f.2).ok_or(Error::Broken("invalid key"))
+        found
+            .map(|f| &*f.2)
+            .ok_or(Error::Broken(tr!("invalid key")))
     }
 
     fn number(&self, name: &str) -> Result<u64> {
@@ -301,7 +310,7 @@ impl Dictionary {
         let mut all = [0; 8];
         let part = all
             .get_mut(..bytes.len())
-            .ok_or(Error::Broken("invalid number"))?;
+            .ok_or(Error::Broken(tr!("invalid number")))?;
         part.copy_from_slice(bytes);
         Ok(u64::from_le_bytes(all))
     }
@@ -320,7 +329,9 @@ impl Cipher {
             c if c == AES => Ok(Self::Aes),
             c if c == TWOFISH => Ok(Self::Twofish),
             c if c == CHACHA => Ok(Self::ChaCha),
-            _ => Err(Error::Unknown("This file uses unsupported encryption.")),
+            _ => Err(Error::Unknown(tr!(
+                "This file uses unsupported encryption."
+            ))),
         }
     }
 
@@ -333,10 +344,10 @@ impl Cipher {
 
     fn decrypt(self, key: &[u8; 32], iv: &[u8], data: &[u8]) -> Result<Secret> {
         if iv.len() != self.iv_size() {
-            return Err(Error::Broken("invalid header"));
+            return Err(Error::Broken(tr!("invalid header")));
         }
-        let bad = |_| Error::Broken("invalid data");
-        let bad_iv = |_| Error::Broken("invalid header");
+        let bad = |_| Error::Broken(tr!("invalid data"));
+        let bad_iv = |_| Error::Broken(tr!("invalid header"));
         let data = match self {
             Self::Aes => cbc::Decryptor::<aes::Aes256>::new_from_slices(key, iv)
                 .map_err(bad_iv)?
@@ -518,9 +529,9 @@ pub fn unpack(data: &[u8]) -> Result<Secret> {
     let mut reader = flate2::read::GzDecoder::new(data).take(MOST_CONTENT + 1);
     reader
         .read_to_end(&mut all)
-        .map_err(|_| Error::Broken("invalid compression"))?;
+        .map_err(|_| Error::Broken(tr!("invalid compression")))?;
     if all.len() as u64 > MOST_CONTENT {
-        return Err(Error::Unknown("This file is too large."));
+        return Err(Error::Unknown(tr!("This file is too large.")));
     }
     Ok(all)
 }
@@ -565,21 +576,21 @@ impl Container {
     pub fn read(bytes: &[u8], key: &Key, before: Option<&Self>) -> Result<(Self, Secret, Stream)> {
         let mut input = Input(bytes);
         if input.take(8)? != SIGNATURE {
-            return Err(Error::Broken("it isn’t a KeePass file"));
+            return Err(Error::Broken(tr!("it isn’t a KeePass file")));
         }
         let minor = input.array()?;
         match input.array()? {
             [4, 0] => {}
             [3, 0] => return Self::read_old(input, key),
             [major, _] if major > 4 => {
-                return Err(Error::Unknown(
-                    "This file is from a newer version of KeePass, which isn’t supported.",
-                ));
+                return Err(Error::Unknown(tr!(
+                    "This file is from a newer version of KeePass, which isn’t supported."
+                )));
             }
             _ => {
-                return Err(Error::Unknown(
-                    "This file is from a very old version of KeePass, which isn’t supported.",
-                ));
+                return Err(Error::Unknown(tr!(
+                    "This file is from a very old version of KeePass, which isn’t supported."
+                )));
             }
         }
         let mut file = Self::new();
@@ -600,7 +611,7 @@ impl Container {
             }
         }
         let start = &bytes[..bytes.len() - input.0.len()];
-        let missing = Error::Broken("invalid header");
+        let missing = Error::Broken(tr!("invalid header"));
         let (Some(cipher), Some(seed), Some(iv), Some(kdf)) = (cipher, seed, iv, kdf) else {
             return Err(missing);
         };
@@ -624,7 +635,7 @@ impl Container {
             let parts: [&[u8]; 3] = [&number.to_le_bytes(), &(length as u32).to_le_bytes(), block];
             let mac = keys.sign(number, &parts);
             mac.verify_slice(signature)
-                .map_err(|_| Error::Broken("its contents were altered"))?;
+                .map_err(|_| Error::Broken(tr!("its contents were altered")))?;
             if block.is_empty() {
                 break;
             }
@@ -650,9 +661,9 @@ impl Container {
             }
         }
         if stream != 3 {
-            return Err(Error::Unknown(
-                "This file protects its passwords in an unsupported way.",
-            ));
+            return Err(Error::Unknown(tr!(
+                "This file protects its passwords in an unsupported way."
+            )));
         }
         let xml = Zeroizing::new(input.0.to_vec());
         Ok((file, xml, Stream::new(&stream_key)))
@@ -672,7 +683,7 @@ impl Container {
                 *part = data;
             }
         }
-        let missing = |_| Error::Broken("invalid header");
+        let missing = |_| Error::Broken(tr!("invalid header"));
         let mut file = Self::new();
         file.is_old = true;
         file.cipher = Cipher::read(parts[2])?;
@@ -681,9 +692,9 @@ impl Container {
             rounds: u64::from_le_bytes(parts[6].try_into().map_err(missing)?),
         };
         if parts[10] != [2, 0, 0, 0] {
-            return Err(Error::Unknown(
-                "This file protects its passwords in an unsupported way.",
-            ));
+            return Err(Error::Unknown(tr!(
+                "This file protects its passwords in an unsupported way."
+            )));
         }
         let made = kdf.key(&key.0)?;
         // What the password is wrong for looks like this.
@@ -704,7 +715,7 @@ impl Container {
             }
             let block = input.take(length)?;
             if sha256(&[block])[..] != *hash {
-                return Err(Error::Broken("its contents were altered"));
+                return Err(Error::Broken(tr!("its contents were altered")));
             }
             xml.extend(block);
         }

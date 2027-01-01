@@ -1,0 +1,3213 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. The verb: shows the files of another device
+#: services/devices/pages/src/actions.rs
+msgid "Open Files"
+msgstr "فتح الملفات"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the files"
+msgstr "تعذر فتح الملفات"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Terminal"
+msgstr "فتح طرفية"
+
+#: services/devices/pages/src/actions.rs
+msgid "Terminal"
+msgstr "الطرفية"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the terminal"
+msgstr "تعذر فتح الطرفية"
+
+#. The verb: shows the apps of another device
+#: services/devices/pages/src/actions.rs
+msgid "Open Apps"
+msgstr "فتح التطبيقات"
+
+#: services/devices/pages/src/actions.rs
+msgid "Apps"
+msgstr "التطبيقات"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the apps"
+msgstr "تعذر فتح التطبيقات"
+
+#: services/devices/pages/src/actions.rs
+msgid "Show Screen"
+msgstr "إظهار الشاشة"
+
+#: services/devices/pages/src/actions.rs
+msgid "Screen"
+msgstr "الشاشة"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t show the screen"
+msgstr "تعذر إظهار الشاشة"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t send the files"
+msgstr "تعذر إرسال الملفات"
+
+#: services/devices/pages/src/actions.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "استخدام كلوحة تعقب ولوحة مفاتيح"
+
+#: services/devices/pages/src/actions.rs
+msgid "Trackpad"
+msgstr "لوحة التعقب"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t control this device"
+msgstr "تعذر التحكم في هذا الجهاز"
+
+#. Makes the other device play a sound so that it can be found
+#: services/devices/pages/src/actions.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Ring"
+msgstr "تشغيل الرنين"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t ring this device"
+msgstr "تعذر تشغيل رنين هذا الجهاز"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t unlock this device"
+msgstr "تعذر فتح قفل هذا الجهاز"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change who can send you files"
+msgstr "تعذر تغيير من يمكنهم إرسال الملفات إليك"
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your Name"
+msgstr "اسمك"
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. To sign in again, you need another device or a way to recover your account."
+msgstr "تبقى الملفات عليه. لتسجيل الدخول مرة أخرى، تحتاج إلى جهاز آخر أو طريقة لاسترداد حسابك."
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. This is your only device, so you can only sign in again by recovering your account."
+msgstr "تبقى الملفات عليه. هذا جهازك الوحيد، لذا لا يمكنك تسجيل الدخول مرة أخرى إلا باسترداد حسابك."
+
+#: services/devices/pages/src/acts.rs
+msgid "This is your only device, and recovery isn’t set up. Your account is lost if you sign out. Files stay on this device."
+msgstr "هذا جهازك الوحيد، والاسترداد غير معد. ستفقد حسابك إذا سجلت الخروج. تبقى الملفات على هذا الجهاز."
+
+#: services/devices/pages/src/acts.rs
+msgid "Sign out on this device?"
+msgstr "هل تريد تسجيل الخروج على هذا الجهاز؟"
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete your account?"
+msgstr "هل تريد حذف حسابك؟"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices are no longer connected with each other, or with the people that you know. A server forgets everything about you. Files on your devices stay. You can’t undo this."
+msgstr "لن تعود أجهزتك متصلة ببعضها، ولا بالأشخاص الذين تعرفهم. ينسى الخادم كل شيء عنك. تبقى الملفات على أجهزتك. لا يمكنك التراجع عن ذلك."
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete Account"
+msgstr "حذف الحساب"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the email address and password?"
+msgstr "هل تريد إزالة عنوان البريد الإلكتروني وكلمة السر؟"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can’t recover your account with them any more. The server forgets both."
+msgstr "لن يعود بإمكانك استرداد حسابك بهما. ينساهما الخادم."
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t set the passphrase"
+msgstr "تعذر تعيين عبارة السر"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the passphrase for remote access?"
+msgstr "هل تريد إزالة عبارة السر للوصول عن بُعد؟"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can then only allow a device to control another one at that one itself."
+msgstr "عندئذٍ لا يمكنك السماح لجهاز بالتحكم في جهاز آخر إلا على الجهاز الآخر نفسه."
+
+#: services/devices/pages/src/acts.rs
+msgid "Stop using this server?"
+msgstr "هل تريد التوقف عن استخدام هذا الخادم؟"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices only find each other in the same network then. Trusted people alone may not be enough to recover your account."
+msgstr "عندئذٍ لا تعثر أجهزتك على بعضها إلا على الشبكة نفسها. قد لا يكفي الأشخاص الموثوقون وحدهم لاسترداد حسابك."
+
+#: services/devices/pages/src/acts.rs
+msgid "Refuse the new device?"
+msgstr "هل تريد رفض الجهاز الجديد؟"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can’t use your account then. Do this if you haven’t lost a device, or don’t know who this is."
+msgstr "عندئذٍ لا يمكنه استخدام حسابك. افعل ذلك إذا لم تفقد جهازًا أو لم تكن تعرف من هذا."
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/rare.rs
+msgid "Refuse"
+msgstr "رفض"
+
+#: services/devices/pages/src/acts.rs
+msgid "New List"
+msgstr "قائمة جديدة"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Group"
+msgstr "مجموعة جديدة"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Team"
+msgstr "فريق جديد"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Group"
+msgstr "إعادة تسمية المجموعة"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Device"
+msgstr "إعادة تسمية الجهاز"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename This Device"
+msgstr "إعادة تسمية هذا الجهاز"
+
+#: services/devices/pages/src/acts.rs
+msgid "This person can’t connect to your devices or see when you’re online, and isn’t told. What they have already received stays with them."
+msgstr "لا يمكن لهذا الشخص الاتصال بأجهزتك أو معرفة متى تكون متصلاً، ولا يُبلَّغ بذلك. يبقى لديه ما استلمه بالفعل."
+
+#: services/devices/pages/src/acts.rs
+msgid "Block “{title}”?"
+msgstr "هل تريد حظر \"{title}\"؟"
+
+#. The verb, on a button: block a person
+#: services/devices/pages/src/acts.rs
+msgid "Block"
+msgstr "حظر"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change sharing"
+msgstr "تعذر تغيير المشاركة"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your other devices, or to the people that you know. Files aren’t changed."
+msgstr "لن يعود بإمكانه الاتصال بأجهزتك الأخرى، أو بالأشخاص الذين تعرفهم. لا تتغير الملفات."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove this device from your account?"
+msgstr "هل تريد إزالة هذا الجهاز من حسابك؟"
+
+#: services/devices/pages/src/acts.rs
+msgid "It gets nothing from this device then. Your other devices decide by themselves, so do the same on them."
+msgstr "عندئذٍ لا يحصل على أي شيء من هذا الجهاز. تقرر أجهزتك الأخرى بنفسها، لذا كرر ذلك عليها."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}” from your devices?"
+msgstr "هل تريد إزالة \"{name}\" من أجهزتك؟"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your devices, or use your account. Files that are already on it stay there. To add it again, you have to pair it."
+msgstr "لن يعود بإمكانه الاتصال بأجهزتك أو استخدام حسابك. تبقى الملفات الموجودة عليه بالفعل. لإضافته مجددًا، عليك إقرانه."
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices can no longer connect to those of this person. Shared folders are no longer shared, but copies stay with both of you."
+msgstr "لن يعود بإمكان أجهزتك الاتصال بأجهزة هذا الشخص. لن تعود المجلدات المشتركة مشتركة، لكن تبقى نسخ منها لدى كليكما."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}”?"
+msgstr "هل تريد إزالة \"{name}\"؟"
+
+#: services/devices/pages/src/acts.rs
+msgid "The people in it stay connected, but can no longer do what only this list allowed."
+msgstr "يبقى الأشخاص الموجودون فيها متصلين، لكن لن يعود بإمكانهم فعل ما كانت هذه القائمة وحدها تسمح به."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the list “{name}”?"
+msgstr "هل تريد إزالة القائمة \"{name}\"؟"
+
+#: services/devices/pages/src/acts.rs
+msgid "Send to “{name}”"
+msgstr "إرسال إلى \"{name}\""
+
+#: services/devices/pages/src/answers.rs
+msgid "This address can’t be used. Check it, then try again."
+msgstr "لا يمكن استخدام هذا العنوان. تحقق منه، ثم أعد المحاولة."
+
+#: services/devices/pages/src/answers.rs
+msgid "These words are incorrect. Check them, then try again."
+msgstr "هذه الكلمات غير صحيحة. تحقق منها، ثم أعد المحاولة."
+
+#: services/devices/pages/src/answers.rs
+msgid "This server has no account for this recovery kit. Check its address, then try again."
+msgstr "لا يوجد على هذا الخادم حساب لحزمة الاسترداد هذه. تحقق من عنوانه، ثم أعد المحاولة."
+
+#: services/devices/pages/src/answers.rs
+msgid "One of these addresses can’t be found. Check them, then try again."
+msgstr "تعذر العثور على أحد هذين العنوانين. تحقق منهما، ثم أعد المحاولة."
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t make a recovery kit"
+msgstr "تعذر إنشاء حزمة استرداد"
+
+#: services/devices/pages/src/answers.rs
+msgid "If nobody else helps, they may have to wait until they can use their account."
+msgstr "إذا لم يساعده أحد غيرك، فقد يضطر إلى الانتظار قبل أن يتمكن من استخدام حسابه."
+
+#: services/devices/pages/src/answers.rs
+msgid "You’ve helped “{name}”"
+msgstr "لقد ساعدت \"{name}\""
+
+#: services/devices/pages/src/answers.rs
+msgid "The code has expired. Sign in again."
+msgstr "انتهت صلاحية الرمز. سجّل الدخول مرة أخرى."
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t choose this person for recovery"
+msgstr "تعذر اختيار هذا الشخص للاسترداد"
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "The service gave an answer that this app doesn’t understand."
+msgstr "أعطت الخدمة إجابة لا يفهمها هذا التطبيق."
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t change what is allowed"
+msgstr "تعذر تغيير المسموح به"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t open this"
+msgstr "تعذر فتح هذا"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t make this change"
+msgstr "تعذر إجراء هذا التغيير"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t allow these things without asking. Clear the checkboxes, then try again."
+msgstr "لا يمكن السماح بهذه الأمور دون سؤال. ألغِ تحديد خانات الاختيار، ثم أعد المحاولة."
+
+#: services/devices/pages/src/begin.rs
+msgid "Test Server"
+msgstr "خادم الاختبار"
+
+#: services/devices/pages/src/begin.rs
+msgid "Other…"
+msgstr "آخر…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Local Account"
+msgstr "حساب محلي"
+
+#: services/devices/pages/src/begin.rs
+msgid "Provider"
+msgstr "المزود"
+
+#: services/devices/pages/src/begin.rs
+msgid "Address of the provider"
+msgstr "عنوان المزود"
+
+#: services/devices/pages/src/begin.rs
+msgid "Step {step} of {count}"
+msgstr "الخطوة {step} من {count}"
+
+#: services/devices/pages/src/begin.rs
+msgid "e.g. ana"
+msgstr "مثل: ana"
+
+#: services/devices/pages/src/begin.rs
+msgid "Only letters from a to z, digits, dots, and dashes"
+msgstr "فقط حروف من a إلى z وأرقام ونقاط وشرطات"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your devices only find each other in the same network."
+msgstr "لا تعثر أجهزتك على بعضها إلا على الشبكة نفسها."
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Invitation"
+msgstr "الدعوة"
+
+#: services/devices/pages/src/begin.rs
+msgid "New accounts need one here. Ask whoever runs it."
+msgstr "تتطلب الحسابات الجديدة دعوة هنا. اطلبها ممن يدير الخادم."
+
+#: services/devices/pages/src/begin.rs
+msgid "Create Account"
+msgstr "إنشاء حساب"
+
+#: services/devices/pages/src/begin.rs
+msgid "Choose how you get back in if you lose all of your devices."
+msgstr "اختر كيف تستعيد الدخول إذا فقدت جميع أجهزتك."
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr "تم"
+
+#: services/devices/pages/src/begin.rs
+msgid "You also get a code by email."
+msgstr "ستحصل أيضًا على رمز عبر البريد الإلكتروني."
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up…"
+msgstr "إعداد…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Email and password"
+msgstr "البريد الإلكتروني وكلمة السر"
+
+#: services/devices/pages/src/begin.rs
+msgid "A page or file for a safe place"
+msgstr "صفحة أو ملف لحفظه في مكان آمن"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/paper.rs
+#: services/devices/pages/src/recovery.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Recovery Kit"
+msgstr "حزمة الاسترداد"
+
+#: services/devices/pages/src/begin.rs
+msgid "Someone confirms that it’s you"
+msgstr "يؤكد شخص ما هويتك"
+
+#: services/devices/pages/src/begin.rs
+msgid "Trusted person"
+msgstr "شخص موثوق"
+
+#. How to get back into an account if all devices are lost
+#: services/devices/pages/src/begin.rs
+msgid "Recovery"
+msgstr "الاسترداد"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share files, the clipboard, and notifications between them."
+msgstr "شارك الملفات والحافظة والإشعارات بينها."
+
+#: services/devices/pages/src/begin.rs
+msgid "Without a second device, your account is lost if you lose this one."
+msgstr "بدون جهاز ثانٍ، تفقد حسابك إذا فقدت هذا الجهاز."
+
+#: services/devices/pages/src/begin.rs
+msgid "Have it turned on and with you"
+msgstr "يجب أن يكون مُشغَّلاً وبحوزتك"
+
+#: services/devices/pages/src/begin.rs
+msgid "Another device"
+msgstr "جهاز آخر"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Add Device…"
+msgstr "إضافة جهاز…"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your Devices"
+msgstr "أجهزتك"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share folders and calendars, and help each other."
+msgstr "شاركوا المجلدات والتقاويم، وساعدوا بعضكم بعضًا."
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up Family"
+msgstr "إعداد العائلة"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/family.rs
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/groups.rs
+msgid "Family"
+msgstr "العائلة"
+
+#: services/devices/pages/src/begin.rs
+msgid "An adult"
+msgstr "شخص بالغ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Has their own account"
+msgstr "له حسابه الخاص"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+msgid "A child"
+msgstr "طفل"
+
+#: services/devices/pages/src/begin.rs
+msgid "Adults approve who they get to know"
+msgstr "يوافق البالغون على من يتعرف عليهم"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your account already has:"
+msgstr "يحتوي حسابك بالفعل على:"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "People"
+msgstr "الأشخاص"
+
+#: services/devices/pages/src/begin.rs
+msgid "You’re Signed In"
+msgstr "سجّلت الدخول"
+
+#: services/devices/pages/src/begin.rs
+msgid "One moment…"
+msgstr "لحظة واحدة…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A new device wants to use your account"
+msgstr "يريد جهاز جديد استخدام حسابك"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now. It can use your account from {time}."
+msgstr "ارفضه، إلا إذا كنت أنت من يفعل ذلك الآن. يمكنه استخدام حسابك اعتبارًا من {time}."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now."
+msgstr "ارفضه، إلا إذا كنت أنت من يفعل ذلك الآن."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse…"
+msgstr "رفض…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changes to recovery"
+msgstr "تغييرات على الاسترداد"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Trusted people"
+msgstr "الأشخاص الموثوقون"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Something else"
+msgstr "شيء آخر"
+
+#. The word is in “It counts from tomorrow”.
+#: services/devices/pages/src/draw/account.rs
+msgid "tomorrow"
+msgstr "الغد"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on this device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "غُيّر على هذا الجهاز. يسري اعتبارًا من {time}. ارفض التغيير إذا لم تكن أنت من أجراه."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on “{device}”. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "غُيّر على \"{device}\". يسري اعتبارًا من {time}. ارفض التغيير إذا لم تكن أنت من أجراه."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on another device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "غُيّر على جهاز آخر. يسري اعتبارًا من {time}. ارفض التغيير إذا لم تكن أنت من أجراه."
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Sign-In and Recovery"
+msgstr "تسجيل الدخول والاسترداد"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Shared Between My Devices"
+msgstr "مشترك بين أجهزتي"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Shared Folders"
+msgstr "المجلدات المشتركة"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "What Adults Decide"
+msgstr "ما يقرره البالغون"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "My devices"
+msgstr "أجهزتي"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/words.rs
+msgid "This device"
+msgstr "هذا الجهاز"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Sign Out…"
+msgstr "تسجيل الخروج…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "This is your only device. If you lose it, you can’t recover your account without a trusted person, a password, or a Recovery Kit."
+msgstr "هذا جهازك الوحيد. إذا فقدته، فلن يمكنك استرداد حسابك بدون شخص موثوق أو كلمة سر أو حزمة استرداد."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Delete Account…"
+msgstr "حذف الحساب…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ways to recover your account"
+msgstr "طرق استرداد حسابك"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not available without a server"
+msgstr "غير متوفر بدون خادم"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "If you lose all of your devices, you can’t recover your account."
+msgstr "إذا فقدت جميع أجهزتك، فلن يمكنك استرداد حسابك."
+
+#. A button to choose a passphrase
+#: services/devices/pages/src/draw/account.rs
+msgid "Set…"
+msgstr "تعيين…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "On. Anyone who has this page can use your account."
+msgstr "مُشغَّلة. يمكن لأي شخص لديه هذه الصفحة استخدام حسابك."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "They can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "يمكنهم تأكيد هويتك. لا يمكنهم رؤية ملفاتك أو استخدام حسابك."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No waiting"
+msgstr "بدون انتظار"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} week"
+msgid_plural "{count} weeks"
+msgstr[0] "أقل من أسبوع"
+msgstr[1] "أسبوع واحد"
+msgstr[2] "أسبوعان"
+msgstr[3] "{count} أسابيع"
+msgstr[4] "{count} أسبوعًا"
+msgstr[5] "{count} أسبوع"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "0 يوم"
+msgstr[1] "يوم واحد"
+msgstr[2] "يومان"
+msgstr[3] "{count} أيام"
+msgstr[4] "{count} يومًا"
+msgstr[5] "{count} يوم"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery."
+msgstr "المدة التي يمكن لأجهزتك خلالها رفض الاسترداد."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery. Your server always uses this time."
+msgstr "المدة التي يمكن لأجهزتك خلالها رفض الاسترداد. يستخدم خادمك هذه المدة دائمًا."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Waiting time"
+msgstr "مدة الانتظار"
+
+#. {duration} is such as “1 week”, and {time} is when that is the new waiting time.
+#: services/devices/pages/src/draw/account.rs
+msgid "“{duration}” from {time}"
+msgstr "\"{duration}\" اعتبارًا من {time}"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A shorter time only counts once the current one has passed."
+msgstr "لا تسري المدة الأقصر إلا بعد انقضاء المدة الحالية."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Cancel Change"
+msgstr "إلغاء التغيير"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No server"
+msgstr "بدون خادم"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/sheets.rs
+#: services/devices/pages/src/words.rs
+msgid "Server"
+msgstr "خادم"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Use a Server…"
+msgstr "استخدام خادم…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Even someone who gets a device into your account can’t control the others without it. It is never sent to a server."
+msgstr "حتى من يتمكن من إدخال جهاز إلى حسابك لا يمكنه التحكم في الأجهزة الأخرى بدونها. لا تُرسل أبدًا إلى أي خادم."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Remote access"
+msgstr "الوصول عن بُعد"
+
+#. There is a passphrase; the other state is “Not set”
+#: services/devices/pages/src/draw/account.rs
+msgctxt "state"
+msgid "Set"
+msgstr "معيّنة"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not set"
+msgstr "غير معيّنة"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Passphrase"
+msgstr "عبارة السر"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ask for it"
+msgstr "طلبها"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Can’t find out what is allowed. The service gave no answer that this app understands."
+msgstr "تعذرت معرفة المسموح به. لم تعطِ الخدمة إجابة يفهمها هذا التطبيق."
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What my devices may do here"
+msgstr "ما يمكن لأجهزتي فعله هنا"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What “{name}” may do here"
+msgstr "ما يمكن لـ \"{name}\" فعله هنا"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What members can do on my devices"
+msgstr "ما يمكن للأعضاء فعله على أجهزتي"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "New choices last"
+msgstr "مدة سريان الاختيارات الجديدة"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Until changed"
+msgstr "حتى التغيير"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 hour"
+msgstr "ساعة واحدة"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 day"
+msgstr "يوم واحد"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 week"
+msgstr "أسبوع واحد"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "30 days"
+msgstr "30 يومًا"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Only you decide this. The others don’t see it."
+msgstr "أنت وحدك من يقرر ذلك. لا يراه الآخرون."
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Who this is for"
+msgstr "لمن هذا"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Different for Children…"
+msgstr "مختلف للأطفال…"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Members"
+msgstr "الأعضاء"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Children"
+msgstr "الأطفال"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "For All My Devices"
+msgstr "لجميع أجهزتي"
+
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
+#: services/devices/pages/src/draw/allowed.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/words.rs
+msgid "Until {time}"
+msgstr "حتى {time}"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used recently"
+msgstr "استُخدم مؤخرًا"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Managed this device"
+msgstr "أدار هذا الجهاز"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used something else"
+msgstr "استخدم شيئًا آخر"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Not allowed"
+msgstr "غير مسموح به"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Allow…"
+msgstr "سماح…"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Guest passes"
+msgstr "بطاقات الضيوف"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Waiting for a Trusted Person"
+msgstr "في انتظار شخص موثوق"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "They have to enter digits that you tell them."
+msgstr "عليه إدخال أرقام تخبره بها."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Show Digits…"
+msgstr "إظهار الأرقام…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Another Way…"
+msgstr "استخدام طريقة أخرى…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You Can Use Your Account From {time}"
+msgstr "يمكنك استخدام حسابك اعتبارًا من {time}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "This Device Was Removed"
+msgstr "أُزيل هذا الجهاز"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Your Devices Together"
+msgstr "استخدم أجهزتك معًا"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can sign in again."
+msgstr "يمكنك تسجيل الدخول مرة أخرى."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Works everywhere, and can be recovered"
+msgstr "يعمل في كل مكان، ويمكن استرداده"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Cloud Account"
+msgstr "حساب سحابي"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Only in the same network, without a server"
+msgstr "على الشبكة نفسها فقط، بدون خادم"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Set Up for a Child…"
+msgstr "إعداد لطفل…"
+
+#. The state of a device that its owner can’t find
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost"
+msgstr "مفقود"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not confirmed"
+msgstr "غير مؤكد"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not rejoined"
+msgstr "لم ينضم مجددًا"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you have confirmed it here."
+msgstr "لا يحصل على أي شيء من هذا الجهاز إلى أن تؤكده هنا."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Review…"
+msgstr "مراجعة…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm it there. Until then, it doesn’t share anything with this one."
+msgstr "أكّد ذلك هناك. حتى ذلك الحين، لا يشارك أي شيء مع هذا الجهاز."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Remove This Device…"
+msgstr "إزالة هذا الجهاز…"
+
+#. {list} is what a guest may do there, such as “Play and Print”.
+#: services/devices/pages/src/draw/devices.rs
+msgid "You’re a guest here: {list}"
+msgstr "أنت ضيف هنا: {list}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Belongs to {name}"
+msgstr "يخص {name}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Also used by {names}"
+msgstr "يستخدمه أيضًا {names}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you confirm it here, at this device. If this wasn’t you, someone else is in your account. Remove it."
+msgstr "لا يحصل على أي شيء من هذا الجهاز إلى أن تؤكده هنا، على هذا الجهاز. إذا لم تكن أنت من فعل ذلك، فهناك شخص آخر في حسابك. أزله."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm…"
+msgstr "تأكيد…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Locked, because it’s lost"
+msgstr "مقفل لأنه مفقود"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It’s locked as soon as it is online"
+msgstr "سيُقفل بمجرد اتصاله"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "I Found It"
+msgstr "عثرت عليه"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "“{device}” hasn’t rejoined"
+msgstr "لم ينضم \"{device}\" مجددًا"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/grants.rs
+msgid "Permissions"
+msgstr "الأذونات"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost Device…"
+msgstr "جهاز مفقود…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can manage this device"
+msgstr "يمكنك إدارة هذا الجهاز"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "What you do is in a log that its users can read."
+msgstr "يُدوَّن ما تفعله في سجل يمكن لمستخدمي الجهاز قراءته."
+
+#. The title of a list of what it can do. The device asks before everything else.
+#: services/devices/pages/src/draw/devices.rs
+msgid "Without asking, “{device}” can"
+msgstr "ما يمكن لـ \"{device}\" فعله دون سؤال"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Otherwise, this device asks first."
+msgstr "فيما عدا ذلك، يسأل هذا الجهاز أولاً."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "More…"
+msgstr "المزيد…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that you manage"
+msgstr "الأجهزة التي تديرها"
+
+#. {names} are people who use a device, and {state} is such as “Online”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{names}. {state}"
+msgstr "{names}. {state}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that this group knows"
+msgstr "الأجهزة التي تعرفها هذه المجموعة"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Of the others, members only see that there are more."
+msgstr "أما الأجهزة الأخرى، فلا يرى الأعضاء سوى أن هناك المزيد منها."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What members can do"
+msgstr "ما يمكن للأعضاء فعله"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Only you can see this list."
+msgstr "أنت وحدك من يمكنه رؤية هذه القائمة."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You’re invited to “{name}”"
+msgstr "أنت مدعو إلى \"{name}\""
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Share folders and calendars, and set limits for children."
+msgstr "شارك المجلدات والتقاويم، وضع حدودًا للأطفال."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Add Member…"
+msgstr "إضافة عضو…"
+
+#. The state of a person who hasn’t joined a group yet
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Invited"
+msgstr "مدعو"
+
+#. {role} is such as “Adult”. It was checked that it’s really this person.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{role}, verified"
+msgstr "{role}، تم التحقق منه"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone sees the same members"
+msgstr "يرى الجميع الأعضاء أنفسهم"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You"
+msgstr "أنت"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone in it sees who else is. What the others can do on your devices is still up to you."
+msgstr "يرى كل عضو من هم الأعضاء الآخرون. يبقى ما يمكن للآخرين فعله على أجهزتك من قرارك."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The others see which devices you have."
+msgstr "يرى الآخرون الأجهزة التي لديك."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You choose which of your devices the others know."
+msgstr "أنت تختار أيًا من أجهزتك يعرفه الآخرون."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "As a child, adults in it decide who you get to know outside of it, and you need one of them to leave."
+msgstr "بصفتك طفلاً، يقرر البالغون في العائلة من تتعرف عليهم خارجها، وتحتاج إلى موافقة أحدهم للمغادرة."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You always see in Settings what they have decided. Nobody can secretly see your screen, files, or messages."
+msgstr "ترى دائمًا في الإعدادات ما قرروه. لا يمكن لأحد رؤية شاشتك أو ملفاتك أو رسائلك سرًا."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You help to decide who the children in it get to know."
+msgstr "تساعد في تقرير من يتعرف عليهم الأطفال فيها."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You can leave at any time."
+msgstr "يمكنك المغادرة في أي وقت."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Someone"
+msgstr "شخص ما"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Decline"
+msgstr "رفض"
+
+#. The button to become a member of a group
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Join"
+msgstr "انضمام"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept"
+msgstr "قبول"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Create Setup Code…"
+msgstr "إنشاء رمز إعداد…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Family…"
+msgstr "مغادرة العائلة…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Team…"
+msgstr "مغادرة الفريق…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Group…"
+msgstr "مغادرة المجموعة…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "To leave, make someone else an organizer first."
+msgstr "للمغادرة، عيّن شخصًا آخر منظمًا أولاً."
+
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Requests"
+msgstr "الطلبات"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees what you decide."
+msgstr "يرى الطفل ما تقرره."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Update BYO/OS to allow this."
+msgstr "حدّث BYO/OS للسماح بذلك."
+
+#. Heading of a list of requests of a child that were answered
+#: services/devices/pages/src/draw/groups.rs
+msgid "Decided"
+msgstr "تم البت فيها"
+
+#. {what} is such as “Join other groups”, and {time} such as “5 minutes ago” or “on 3 May 2026”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by {name}, {time}."
+msgstr "{what}. سمح بذلك {name}، {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by {name}, {time}."
+msgstr "{what}. لم يسمح بذلك {name}، {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by you, {time}."
+msgstr "{what}. سمحت أنت بذلك، {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by you, {time}."
+msgstr "{what}. لم تسمح أنت بذلك، {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed, {time}."
+msgstr "{what}. مسموح به، {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed, {time}."
+msgstr "{what}. غير مسموح به، {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What “{name}” can do"
+msgstr "ما يمكن لـ \"{name}\" فعله"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees all of this. If the child is in two families, the stricter answer counts. Someone who can reinstall the device can get around it."
+msgstr "يرى الطفل كل هذا. إذا كان الطفل في عائلتين، فتسري الإجابة الأكثر صرامة. يمكن لمن يستطيع إعادة تثبيت نظام الجهاز تجاوز ذلك."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults who decide"
+msgstr "البالغون الذين يقررون"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What you can do"
+msgstr "ما يمكنك فعله"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults can also help you recover your account. They can’t see your screen, files, or messages without this device showing it while it happens."
+msgstr "يمكن للبالغين أيضًا مساعدتك في استرداد حسابك. لا يمكنهم رؤية شاشتك أو ملفاتك أو رسائلك دون أن يُظهر هذا الجهاز ذلك أثناء حدوثه."
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Whoever has your code"
+msgstr "كل من لديه رمزك"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Waiting for an answer"
+msgstr "في انتظار إجابة"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can make administrator changes"
+msgstr "يمكنه إجراء تغييرات المسؤول"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees and controls this device"
+msgstr "يرى هذا الجهاز ويتحكم فيه"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees your screen"
+msgstr "يرى شاشتك"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Someone sees your screen, for as long as you want."
+msgstr "يرى شخص آخر شاشتك، طوال المدة التي تريدها."
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help with this device"
+msgstr "المساعدة في هذا الجهاز"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Get Help…"
+msgstr "الحصول على مساعدة…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help someone else"
+msgstr "مساعدة شخص آخر"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help Someone…"
+msgstr "مساعدة شخص…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "New Team…"
+msgstr "فريق جديد…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "They can change settings, install apps, and restart this device, also when nobody is here."
+msgstr "يمكنهم تغيير الإعدادات وتثبيت التطبيقات وإعادة تشغيل هذا الجهاز، حتى عندما لا يكون أحد هنا."
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Who can manage this device"
+msgstr "من يمكنه إدارة هذا الجهاز"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your device"
+msgstr "جهازك"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Administrators of this team"
+msgstr "مسؤولو هذا الفريق"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Nobody"
+msgstr "لا أحد"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Someone else"
+msgstr "شخص آخر"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Enter Setup Code…"
+msgstr "إدخال رمز الإعداد…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Allow Management By…"
+msgstr "السماح بالإدارة بواسطة…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "What administrators did here"
+msgstr "ما فعله المسؤولون هنا"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can’t show this"
+msgstr "تعذر إظهار هذا"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Once for each device"
+msgstr "مرة واحدة لكل جهاز"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "After 30 days"
+msgstr "بعد 30 يومًا"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Every time"
+msgstr "في كل مرة"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Only at the computer itself"
+msgstr "على الكمبيوتر نفسه فقط"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "The service for connected devices isn’t running"
+msgstr "خدمة الأجهزة المتصلة لا تعمل"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Pause sharing with this device"
+msgstr "إيقاف المشاركة مع هذا الجهاز مؤقتًا"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "It appears offline to all others, which can still share with each other"
+msgstr "يظهر غير متصل لجميع الأجهزة الأخرى، التي يمكنها مواصلة المشاركة فيما بينها"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "For files from someone who isn’t one of your contacts. You’re always asked."
+msgstr "للملفات من شخص ليس من جهات اتصالك. تُسأل دائمًا."
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Allow for 10 Minutes"
+msgstr "السماح لمدة 10 دقائق"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Receive from anyone nearby"
+msgstr "الاستلام من أي شخص قريب"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect"
+msgstr "يريد الاتصال"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Needs help"
+msgstr "يحتاج إلى مساعدة"
+
+#. This person has recovered their account
+#: services/devices/pages/src/draw/people.rs
+msgid "Recovered"
+msgstr "استرد الحساب"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New role"
+msgstr "دور جديد"
+
+#. This person was asked to connect, and hasn’t answered yet
+#: services/devices/pages/src/draw/people.rs
+msgid "Asked"
+msgstr "بانتظار الرد"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Verified"
+msgstr "تم التحقق منه"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Groups"
+msgstr "المجموعات"
+
+#: services/devices/pages/src/draw/people.rs
+msgctxt "people"
+msgid "Blocked"
+msgstr "المحظورون"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Guest Pass…"
+msgstr "بطاقة ضيف جديدة…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New List…"
+msgstr "قائمة جديدة…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Group…"
+msgstr "مجموعة جديدة…"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person…"
+msgstr "إضافة شخص…"
+
+#. The verb, on a button: a guest pass ends now
+#: services/devices/pages/src/draw/people.rs
+msgid "End"
+msgstr "إنهاء"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other device…"
+msgstr "في انتظار الجهاز الآخر…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This is the new device of a child."
+msgstr "هذا هو الجهاز الجديد لطفل."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This person wants to connect with you."
+msgstr "يريد هذا الشخص الاتصال بك."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This device wants to be added to your devices."
+msgstr "يريد هذا الجهاز أن يُضاف إلى أجهزتك."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Continue…"
+msgstr "متابعة…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept only if you know who this is. They can then see when you’re online, write to you, and ask to send you files."
+msgstr "لا تقبل إلا إذا كنت تعرف من هذا. عندئذٍ يمكنه معرفة متى تكون متصلاً، والكتابة إليك، وطلب إرسال ملفات إليك."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect with you"
+msgstr "يريد الاتصال بك"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Block…"
+msgstr "حظر…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to recover their account"
+msgstr "يريد استرداد حسابه"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You’ve confirmed that it’s them. Their other devices can still refuse it."
+msgstr "لقد أكدت هويته. لا يزال بإمكان أجهزته الأخرى رفض ذلك."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "They have chosen you to confirm that it’s them."
+msgstr "لقد اختارك لتأكيد هويته."
+
+#. The verb: helps a person to recover their account
+#: services/devices/pages/src/draw/people.rs
+msgid "Help…"
+msgstr "مساعدة…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "The account of “{name}” was recovered"
+msgstr "استُرد حساب \"{name}\""
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare the numbers with “{name}” again, in person or in a call. Until then, you’re asked about everything."
+msgstr "قارن الأرقام مع \"{name}\" مرة أخرى، شخصيًا أو في مكالمة. حتى ذلك الحين، تُسأل عن كل شيء."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare Numbers…"
+msgstr "مقارنة الأرقام…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Unblock"
+msgstr "إلغاء الحظر"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "محظور"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Custom Permissions"
+msgstr "أذونات مخصصة"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Messages and files only"
+msgstr "الرسائل والملفات فقط"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Also shared folders and printers"
+msgstr "بالإضافة إلى المجلدات المشتركة والطابعات"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Make sure that these are really their devices. You both have to be there, or in a call."
+msgstr "تأكد من أن هذه أجهزته حقًا. يجب أن تكونا معًا أو في مكالمة."
+
+#. The keys of a person haven’t been compared yet
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Not verified"
+msgstr "لم يتم التحقق منه"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "No contact chosen"
+msgstr "لم تُختر جهة اتصال"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Name and photo are from a contact"
+msgstr "الاسم والصورة من جهة اتصال"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Choose Contact…"
+msgstr "اختيار جهة اتصال…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You can help to recover this account"
+msgstr "يمكنك المساعدة في استرداد هذا الحساب"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "If {name} loses all devices, tell them the address of their account ({theirs}) and yours ({yours})."
+msgstr "إذا فقد {name} جميع أجهزته، فأخبره بعنوان حسابه ({theirs}) وعنوان حسابك ({yours})."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Only you can see these lists."
+msgstr "أنت وحدك من يمكنه رؤية هذه القوائم."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Lists"
+msgstr "القوائم"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t change when the passphrase is asked for"
+msgstr "تعذر تغيير وقت طلب عبارة السر"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t stop the session"
+msgstr "تعذر إيقاف الجلسة"
+
+#. The role of a person who manages a family
+#: services/devices/pages/src/family.rs
+msgid "Organizer"
+msgstr "منظم"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also invite and remove people, and change roles."
+msgstr "يمكنه أيضًا دعوة الأشخاص وإزالتهم وتغيير الأدوار."
+
+#: services/devices/pages/src/family.rs
+msgid "Adult"
+msgstr "بالغ"
+
+#: services/devices/pages/src/family.rs
+msgid "Has their own account, and helps to decide for the children."
+msgstr "له حسابه الخاص، ويساعد في اتخاذ القرارات للأطفال."
+
+#: services/devices/pages/src/family.rs
+msgid "Child"
+msgstr "طفل"
+
+#: services/devices/pages/src/family.rs
+msgid "Adults approve who they get to know, and who can send them files or see their screen. The child sees these rules."
+msgstr "يوافق البالغون على من يتعرف عليهم، ومن يمكنهم إرسال ملفات إليه أو رؤية شاشته. يرى الطفل هذه القواعد."
+
+#: services/devices/pages/src/family.rs
+msgid "Administrator"
+msgstr "مسؤول"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also manage devices that allow it."
+msgstr "يمكنه أيضًا إدارة الأجهزة التي تسمح بذلك."
+
+#: services/devices/pages/src/family.rs
+msgid "Member"
+msgstr "عضو"
+
+#: services/devices/pages/src/family.rs
+msgid "Uses what the team shares."
+msgstr "يستخدم ما يشاركه الفريق."
+
+#: services/devices/pages/src/family.rs
+msgid "Group"
+msgstr "مجموعة"
+
+#: services/devices/pages/src/family.rs
+msgid "Team"
+msgstr "فريق"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an organizer} team {{name} invites you to the team “{group}” as an organizer} other {{name} invites you to the group “{group}” as an organizer}}"
+msgstr "{kind, select, family {يدعوك {name} إلى العائلة \"{group}\" كمنظم} team {يدعوك {name} إلى الفريق \"{group}\" كمنظم} other {يدعوك {name} إلى المجموعة \"{group}\" كمنظم}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an adult} team {{name} invites you to the team “{group}” as an adult} other {{name} invites you to the group “{group}” as an adult}}"
+msgstr "{kind, select, family {يدعوك {name} إلى العائلة \"{group}\" كشخص بالغ} team {يدعوك {name} إلى الفريق \"{group}\" كشخص بالغ} other {يدعوك {name} إلى المجموعة \"{group}\" كشخص بالغ}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a child} team {{name} invites you to the team “{group}” as a child} other {{name} invites you to the group “{group}” as a child}}"
+msgstr "{kind, select, family {يدعوك {name} إلى العائلة \"{group}\" كطفل} team {يدعوك {name} إلى الفريق \"{group}\" كطفل} other {يدعوك {name} إلى المجموعة \"{group}\" كطفل}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an administrator} team {{name} invites you to the team “{group}” as an administrator} other {{name} invites you to the group “{group}” as an administrator}}"
+msgstr "{kind, select, family {يدعوك {name} إلى العائلة \"{group}\" كمسؤول} team {يدعوك {name} إلى الفريق \"{group}\" كمسؤول} other {يدعوك {name} إلى المجموعة \"{group}\" كمسؤول}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a member} team {{name} invites you to the team “{group}” as a member} other {{name} invites you to the group “{group}” as a member}}"
+msgstr "{kind, select, family {يدعوك {name} إلى العائلة \"{group}\" كعضو} team {يدعوك {name} إلى الفريق \"{group}\" كعضو} other {يدعوك {name} إلى المجموعة \"{group}\" كعضو}}"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an organizer"
+msgstr "يريد أحد المنظمين أن تكون منظمًا"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an adult"
+msgstr "يريد أحد المنظمين أن يكون دورك \"بالغ\""
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a child"
+msgstr "يريد أحد المنظمين أن يكون دورك \"طفل\""
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an administrator"
+msgstr "يريد أحد المنظمين أن تكون مسؤولاً"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a member"
+msgstr "يريد أحد المنظمين أن تكون عضوًا"
+
+#: services/devices/pages/src/family.rs
+msgid "Get to know people outside the family"
+msgstr "التعرف على أشخاص خارج العائلة"
+
+#: services/devices/pages/src/family.rs
+msgid "Join other groups"
+msgstr "الانضمام إلى مجموعات أخرى"
+
+#: services/devices/pages/src/family.rs
+msgid "Leave the family"
+msgstr "مغادرة العائلة"
+
+#: services/devices/pages/src/family.rs
+msgid "Get files from people outside the family"
+msgstr "استلام ملفات من أشخاص خارج العائلة"
+
+#: services/devices/pages/src/family.rs
+msgid "Show their screen to people outside the family"
+msgstr "إظهار شاشته لأشخاص خارج العائلة"
+
+#: services/devices/pages/src/family.rs
+msgid "Let people outside the family control their devices"
+msgstr "السماح لأشخاص خارج العائلة بالتحكم في أجهزته"
+
+#: services/devices/pages/src/family.rs
+msgid "Ask an adult"
+msgstr "سؤال شخص بالغ"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to add “{name}”"
+msgstr "يريد \"{child}\" إضافة \"{name}\""
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to join “{name}”"
+msgstr "يريد \"{child}\" الانضمام إلى \"{name}\""
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "يريد \"{child}\" مغادرة \"{name}\""
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to get files from “{name}”"
+msgstr "يريد \"{child}\" استلام ملفات من \"{name}\""
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to show their screen to “{name}”"
+msgstr "يريد \"{child}\" إظهار شاشته إلى \"{name}\""
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to let their devices be controlled by “{name}”"
+msgstr "يريد \"{child}\" أن يتحكم \"{name}\" في أجهزته"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants something that this version doesn’t know: “{name}”"
+msgstr "يريد \"{child}\" شيئًا لا يعرفه هذا الإصدار: \"{name}\""
+
+#: services/devices/pages/src/family.rs
+msgid "Something that this version doesn’t know"
+msgstr "شيء لا يعرفه هذا الإصدار"
+
+#: services/devices/pages/src/features.rs
+msgid "Ask the first time"
+msgstr "السؤال في المرة الأولى"
+
+#. An option in the settings: ask each time
+#: services/devices/pages/src/features.rs
+msgid "Ask"
+msgstr "السؤال"
+
+#. Heading: things for everyday life
+#: services/devices/pages/src/features.rs
+msgid "Everyday"
+msgstr "يومي"
+
+#: services/devices/pages/src/features.rs
+msgid "See when I’m online"
+msgstr "معرفة متى أكون متصلاً"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw that you’re online"
+msgstr "عرف أنك متصل"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me files, links, and text"
+msgstr "إرسال ملفات وروابط ونصوص إليّ"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you something"
+msgstr "أرسل إليك شيئًا"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me messages"
+msgstr "إرسال رسائل إليّ"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you a message"
+msgstr "أرسل إليك رسالة"
+
+#: services/devices/pages/src/features.rs
+msgid "Shared clipboard"
+msgstr "الحافظة المشتركة"
+
+#: services/devices/pages/src/features.rs
+msgid "Passwords are never shared."
+msgstr "لا تُشارك كلمات السر أبدًا."
+
+#: services/devices/pages/src/features.rs
+msgid "Used the clipboard"
+msgstr "استخدم الحافظة"
+
+#: services/devices/pages/src/features.rs
+msgid "Continue on other devices"
+msgstr "المتابعة على أجهزة أخرى"
+
+#: services/devices/pages/src/features.rs
+msgid "What you are working on can be continued on them."
+msgstr "يمكن متابعة ما تعمل عليه على تلك الأجهزة."
+
+#: services/devices/pages/src/features.rs
+msgid "Continued in an app"
+msgstr "تابع في تطبيق"
+
+#: services/devices/pages/src/features.rs
+msgid "Show and answer my notifications"
+msgstr "إظهار إشعاراتي والرد عليها"
+
+#: services/devices/pages/src/features.rs
+msgid "Showed notifications"
+msgstr "أظهر الإشعارات"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronize settings and themes"
+msgstr "مزامنة الإعدادات والسمات"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronized settings"
+msgstr "زامن الإعدادات"
+
+#: services/devices/pages/src/features.rs
+msgid "Files and printing"
+msgstr "الملفات والطباعة"
+
+#: services/devices/pages/src/features.rs
+msgid "Open shared folders"
+msgstr "فتح المجلدات المشتركة"
+
+#: services/devices/pages/src/features.rs
+msgid "Only folders that you share with them"
+msgstr "فقط المجلدات التي تشاركها معهم"
+
+#: services/devices/pages/src/features.rs
+msgid "Opened a shared folder"
+msgstr "فتح مجلدًا مشتركًا"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep shared folders on their devices"
+msgstr "الاحتفاظ بالمجلدات المشتركة على أجهزتهم"
+
+#: services/devices/pages/src/features.rs
+msgid "Updated a copy of a shared folder"
+msgstr "حدّث نسخة من مجلد مشترك"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my printers"
+msgstr "استخدام طابعاتي"
+
+#. What a device has done here: “Printed”, in a list of what happened
+#: services/devices/pages/src/features.rs
+msgid "Printed"
+msgstr "طبع"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep encrypted backups here"
+msgstr "الاحتفاظ بنسخ احتياطية مشفرة هنا"
+
+#: services/devices/pages/src/features.rs
+msgid "You can’t see what is in them."
+msgstr "لا يمكنك رؤية محتوياتها."
+
+#: services/devices/pages/src/features.rs
+msgid "Stored a backup"
+msgstr "خزّن نسخة احتياطية"
+
+#: services/devices/pages/src/features.rs
+msgid "Search my files"
+msgstr "البحث في ملفاتي"
+
+#: services/devices/pages/src/features.rs
+msgid "Searched your files"
+msgstr "بحث في ملفاتك"
+
+#: services/devices/pages/src/features.rs
+msgid "Sound and video"
+msgstr "الصوت والفيديو"
+
+#: services/devices/pages/src/features.rs
+msgid "See and control what is playing"
+msgstr "رؤية ما هو قيد التشغيل والتحكم فيه"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled what is playing"
+msgstr "تحكم فيما هو قيد التشغيل"
+
+#: services/devices/pages/src/features.rs
+msgid "Play sound and videos here"
+msgstr "تشغيل الصوت والفيديوهات هنا"
+
+#: services/devices/pages/src/features.rs
+msgid "Played something here"
+msgstr "شغّل شيئًا هنا"
+
+#: services/devices/pages/src/features.rs
+msgid "Screen and control"
+msgstr "الشاشة والتحكم"
+
+#: services/devices/pages/src/features.rs
+msgid "See my screen"
+msgstr "رؤية شاشتي"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw your screen"
+msgstr "رأى شاشتك"
+
+#: services/devices/pages/src/features.rs
+msgid "Control the pointer and keyboard"
+msgstr "التحكم في المؤشر ولوحة المفاتيح"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled the pointer and keyboard"
+msgstr "تحكم في المؤشر ولوحة المفاتيح"
+
+#: services/devices/pages/src/features.rs
+msgid "Use an app together with me"
+msgstr "استخدام تطبيق معي"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an app with you"
+msgstr "استخدم تطبيقًا معك"
+
+#: services/devices/pages/src/features.rs
+msgid "Use the terminal, apps, and all files"
+msgstr "استخدام الطرفية والتطبيقات وجميع الملفات"
+
+#: services/devices/pages/src/features.rs
+msgid "This allows everything that you can do yourself."
+msgstr "يسمح هذا بكل ما يمكنك فعله بنفسك."
+
+#: services/devices/pages/src/features.rs
+msgid "Used the terminal, apps, or files"
+msgstr "استخدم الطرفية أو التطبيقات أو الملفات"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my agents"
+msgstr "استخدام وكلائي"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an agent"
+msgstr "استخدم وكيلاً"
+
+#. {answer} is what counts if nobody chooses anything, such as “Ask”.
+#: services/devices/pages/src/features.rs
+msgid "{answer} (default)"
+msgstr "{answer} (افتراضي)"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow children in “{name}” to do this?"
+msgstr "هل تريد السماح دائمًا للأطفال في \"{name}\" بالقيام بذلك؟"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow “{name}” to do this?"
+msgstr "هل تريد السماح دائمًا لـ \"{name}\" بالقيام بذلك؟"
+
+#. {feature} is such as “Use my agents”.
+#: services/devices/pages/src/grants.rs
+msgid "“{feature}” is allowed without asking you, also while you aren’t at this device."
+msgstr "\"{feature}\" مسموح به دون سؤالك، حتى عندما لا تكون عند هذا الجهاز."
+
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/rare.rs
+msgid "Always Allow"
+msgstr "السماح دائمًا"
+
+#: services/devices/pages/src/grants.rs
+msgid "Account"
+msgstr "الحساب"
+
+#: services/devices/pages/src/grants.rs
+msgid "People and Groups"
+msgstr "الأشخاص والمجموعات"
+
+#: services/devices/pages/src/grants.rs
+msgid "Help and Management"
+msgstr "المساعدة والإدارة"
+
+#: services/devices/pages/src/grants.rs
+msgid "This Device"
+msgstr "هذا الجهاز"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” a child in the family?} team {Make “{name}” a child in the team?} other {Make “{name}” a child in the group?}}"
+msgstr "{kind, select, family {هل تريد تعيين \"{name}\" كطفل في العائلة؟} team {هل تريد تعيين \"{name}\" كطفل في الفريق؟} other {هل تريد تعيين \"{name}\" كطفل في المجموعة؟}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "Adults then decide who “{name}” gets to know. “{name}” has to accept this first."
+msgstr "عندئذٍ يقرر البالغون من يتعرف عليهم \"{name}\". يجب أن يقبل \"{name}\" ذلك أولاً."
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an administrator of the family?} team {Make “{name}” an administrator of the team?} other {Make “{name}” an administrator of the group?}}"
+msgstr "{kind, select, family {هل تريد تعيين \"{name}\" مسؤولاً في العائلة؟} team {هل تريد تعيين \"{name}\" مسؤولاً في الفريق؟} other {هل تريد تعيين \"{name}\" مسؤولاً في المجموعة؟}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then manage devices that allow it, and give out codes for new ones."
+msgstr "عندئذٍ يمكن لـ \"{name}\" إدارة الأجهزة التي تسمح بذلك، وإعطاء رموز للأجهزة الجديدة."
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an organizer of the family?} team {Make “{name}” an organizer of the team?} other {Make “{name}” an organizer of the group?}}"
+msgstr "{kind, select, family {هل تريد تعيين \"{name}\" منظمًا في العائلة؟} team {هل تريد تعيين \"{name}\" منظمًا في الفريق؟} other {هل تريد تعيين \"{name}\" منظمًا في المجموعة؟}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then invite and remove people, and change roles, also yours."
+msgstr "عندئذٍ يمكن لـ \"{name}\" دعوة الأشخاص وإزالتهم وتغيير الأدوار، بما فيها دورك."
+
+#: services/devices/pages/src/groups.rs
+msgid "Change Role"
+msgstr "تغيير الدور"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the role"
+msgstr "تعذر تغيير الدور"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Remove “{name}” from the family?} team {Remove “{name}” from the team?} other {Remove “{name}” from the group?}}"
+msgstr "{kind, select, family {هل تريد إزالة \"{name}\" من العائلة؟} team {هل تريد إزالة \"{name}\" من الفريق؟} other {هل تريد إزالة \"{name}\" من المجموعة؟}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "This counts for everyone in it. “{name}” can no longer open what it shares, but stays one of your contacts."
+msgstr "يسري ذلك على جميع الأعضاء. لن يعود بإمكان \"{name}\" فتح ما هو مشترك فيها، لكن يبقى من جهات اتصالك."
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t join this group"
+msgstr "تعذر الانضمام إلى هذه المجموعة"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t decline the invitation"
+msgstr "تعذر رفض الدعوة"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t refuse this role"
+msgstr "تعذر رفض هذا الدور"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Leave the family “{name}”?} team {Leave the team “{name}”?} other {Leave the group “{name}”?}}"
+msgstr "{kind, select, family {هل تريد مغادرة العائلة \"{name}\"؟} team {هل تريد مغادرة الفريق \"{name}\"؟} other {هل تريد مغادرة المجموعة \"{name}\"؟}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "An adult has to allow this first."
+msgstr "يجب أن يسمح شخص بالغ بذلك أولاً."
+
+#: services/devices/pages/src/groups.rs
+msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
+msgstr "لن يعود بإمكانك فتح ما هو مشترك فيها. يبقى الآخرون من جهات اتصالك. للعودة، يجب أن يدعوك أحدهم."
+
+#. The button to leave a group of people
+#: services/devices/pages/src/groups.rs
+msgid "Leave"
+msgstr "مغادرة"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t answer this"
+msgstr "تعذر الرد على هذا"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change what this child can do"
+msgstr "تعذر تغيير ما يمكن لهذا الطفل فعله"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the lists"
+msgstr "تعذر تغيير القوائم"
+
+#: services/devices/pages/src/management.rs
+msgid "Don’t allow “{name}” to manage this device any more?"
+msgstr "هل تريد عدم السماح لـ \"{name}\" بإدارة هذا الجهاز بعد الآن؟"
+
+#: services/devices/pages/src/management.rs
+msgid "What was changed stays as it is."
+msgstr "يبقى ما غُيّر كما هو."
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on “{device}”"
+msgstr "تثبيت تطبيق على \"{device}\""
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on {count} device"
+msgid_plural "Install an app on {count} devices"
+msgstr[0] "لا توجد أجهزة لتثبيت تطبيق عليها"
+msgstr[1] "تثبيت تطبيق على جهاز واحد"
+msgstr[2] "تثبيت تطبيق على جهازين"
+msgstr[3] "تثبيت تطبيق على {count} أجهزة"
+msgstr[4] "تثبيت تطبيق على {count} جهازًا"
+msgstr[5] "تثبيت تطبيق على {count} جهاز"
+
+#: services/devices/pages/src/management.rs
+msgid "Name of the app"
+msgstr "اسم التطبيق"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart “{device}”?"
+msgstr "هل تريد إعادة تشغيل \"{device}\"؟"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart {count} device?"
+msgid_plural "Restart {count} devices?"
+msgstr[0] "لا توجد أجهزة لإعادة تشغيلها"
+msgstr[1] "هل تريد إعادة تشغيل جهاز واحد؟"
+msgstr[2] "هل تريد إعادة تشغيل جهازين؟"
+msgstr[3] "هل تريد إعادة تشغيل {count} أجهزة؟"
+msgstr[4] "هل تريد إعادة تشغيل {count} جهازًا؟"
+msgstr[5] "هل تريد إعادة تشغيل {count} جهاز؟"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on “{device}”?"
+msgstr "هل تريد تثبيت التحديثات على \"{device}\"؟"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on {count} device?"
+msgid_plural "Install updates on {count} devices?"
+msgstr[0] "لا توجد أجهزة لتثبيت التحديثات عليها"
+msgstr[1] "هل تريد تثبيت التحديثات على جهاز واحد؟"
+msgstr[2] "هل تريد تثبيت التحديثات على جهازين؟"
+msgstr[3] "هل تريد تثبيت التحديثات على {count} أجهزة؟"
+msgstr[4] "هل تريد تثبيت التحديثات على {count} جهازًا؟"
+msgstr[5] "هل تريد تثبيت التحديثات على {count} جهاز؟"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Device"
+msgstr "جهاز بدون اسم"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Person"
+msgstr "شخص بدون اسم"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Group"
+msgstr "مجموعة بدون اسم"
+
+#: services/devices/pages/src/model.rs
+msgid "someone without a name"
+msgstr "شخص بدون اسم"
+
+#: services/devices/pages/src/model.rs
+msgid "Friends"
+msgstr "الأصدقاء"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Administrator"
+msgstr "مسؤول بدون اسم"
+
+#: services/devices/pages/src/pairing.rs
+#: services/devices/pages/src/recovery.rs
+msgid "This code is for something else."
+msgstr "هذا الرمز مخصص لشيء آخر."
+
+#: services/devices/pages/src/paper.rs
+msgid "With this page, you can recover your BYO/OS account if you lose all of your devices."
+msgstr "باستخدام هذه الصفحة، يمكنك استرداد حساب BYO/OS إذا فقدت جميع أجهزتك."
+
+#: services/devices/pages/src/paper.rs
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
+msgstr "على جهاز جديد، افتح الإعدادات، ثم اختر \"إعداد حساب\" و\"تسجيل الدخول…\"."
+
+#: services/devices/pages/src/paper.rs
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "يمكن لأي شخص لديه هذه الصفحة استخدام حسابك. احتفظ بها في مكان آمن، ولا تُدخل محتواها في أي موقع ويب، ولا تخبر به أحدًا أبدًا."
+
+#: services/devices/pages/src/paper.rs
+msgid "The same as words:"
+msgstr "المحتوى نفسه بالكلمات:"
+
+#: services/devices/pages/src/paper.rs
+msgid "Server of the account:"
+msgstr "خادم الحساب:"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t choose this contact"
+msgstr "تعذر اختيار جهة الاتصال هذه"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t accept the request"
+msgstr "تعذر قبول الطلب"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t decline the request"
+msgstr "تعذر رفض الطلب"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t unblock this person"
+msgstr "تعذر إلغاء حظر هذا الشخص"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this device"
+msgstr "تعذرت إعادة تسمية هذا الجهاز"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this device"
+msgstr "تعذرت إزالة هذا الجهاز"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this person"
+msgstr "تعذرت إزالة هذا الشخص"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t block this person"
+msgstr "تعذر حظر هذا الشخص"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t change your name"
+msgstr "تعذر تغيير اسمك"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t sign out"
+msgstr "تعذر تسجيل الخروج"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the group"
+msgstr "تعذر إنشاء المجموعة"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the list"
+msgstr "تعذر إنشاء القائمة"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this group"
+msgstr "تعذرت إعادة تسمية هذه المجموعة"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this"
+msgstr "تعذرت إعادة التسمية"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the list"
+msgstr "تعذرت إزالة القائمة"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t leave this group"
+msgstr "تعذرت مغادرة هذه المجموعة"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the server"
+msgstr "تعذرت إزالة الخادم"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t end management"
+msgstr "تعذر إنهاء الإدارة"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the change"
+msgstr "تعذر رفض التغيير"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t delete your account"
+msgstr "تعذر حذف حسابك"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the new device"
+msgstr "تعذر رفض الجهاز الجديد"
+
+#: services/devices/pages/src/rare.rs
+msgid "Replace “{name}” with this device?"
+msgstr "هل تريد استبدال \"{name}\" بهذا الجهاز؟"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{name}” is no longer one of your devices. Files that are on it stay there."
+msgstr "لم يعد \"{name}\" من أجهزتك. تبقى الملفات الموجودة عليه."
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change this"
+msgstr "تعذر تغيير هذا"
+
+#: services/devices/pages/src/rare.rs
+msgid "Removed Device"
+msgstr "جهاز مُزال"
+
+#: services/devices/pages/src/rare.rs
+msgid "Allow “{name}” to do this?"
+msgstr "هل تريد السماح لـ \"{name}\" بالقيام بذلك؟"
+
+#: services/devices/pages/src/rare.rs
+msgid "This version doesn’t know what it wanted"
+msgstr "لا يعرف هذا الإصدار ما كان مطلوبًا"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{what}”. If you’re asked again, you can decide each time."
+msgstr "\"{what}\". إذا سُئلت مرة أخرى، فيمكنك أن تقرر في كل مرة."
+
+#: services/devices/pages/src/rare.rs
+msgid "Ask Me Again"
+msgstr "اسألني مرة أخرى"
+
+#: services/devices/pages/src/rare.rs
+msgid "Everything stays as it was before. If you didn’t change this yourself, someone else may be using one of your devices."
+msgstr "يبقى كل شيء كما كان. إذا لم تغيّر هذا بنفسك، فقد يكون شخص آخر يستخدم أحد أجهزتك."
+
+#: services/devices/pages/src/rare.rs
+msgid "Refuse this change?"
+msgstr "هل تريد رفض هذا التغيير؟"
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change what this group knows"
+msgstr "تعذر تغيير ما تعرفه هذه المجموعة"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Save Recovery Kit"
+msgstr "حفظ حزمة الاسترداد"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t print the recovery kit"
+msgstr "تعذرت طباعة حزمة الاسترداد"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file isn’t a recovery kit, or was changed. Enter the words instead."
+msgstr "هذا الملف ليس حزمة استرداد، أو تعرض للتغيير. أدخل الكلمات بدلاً من ذلك."
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file doesn’t say where your account is. Enter the address of your server."
+msgstr "لا يذكر هذا الملف مكان حسابك. أدخل عنوان خادمك."
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t choose this person"
+msgstr "تعذر اختيار هذا الشخص"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t change the waiting time"
+msgstr "تعذر تغيير مدة الانتظار"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t save the recovery kit"
+msgstr "تعذر حفظ حزمة الاسترداد"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Choose a folder on this device."
+msgstr "اختر مجلدًا على هذا الجهاز."
+
+#: services/devices/pages/src/recovery.rs
+msgid "This code doesn’t say where your account is. Enter the words and the address of your server."
+msgstr "لا يذكر هذا الرمز مكان حسابك. أدخل الكلمات وعنوان خادمك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Play videos and music here"
+msgstr "تشغيل الفيديوهات والموسيقى هنا"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Send files to this device"
+msgstr "إرسال الملفات إلى هذا الجهاز"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your name"
+msgstr "اسمك"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ana Silva"
+msgstr "مثل: سارة أحمد"
+
+#: services/devices/pages/src/sheets.rs
+msgid "People you connect with see this name."
+msgstr "يرى الأشخاص الذين تتصل بهم هذا الاسم."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Another Device"
+msgstr "جهاز آخر"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter a code that it shows"
+msgstr "أدخل رمزًا يُظهره"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Then confirm on a device or by email"
+msgstr "ثم أكّد على جهاز أو عبر البريد الإلكتروني"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you’ve lost all of your devices"
+msgstr "إذا فقدت جميع أجهزتك"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of your account"
+msgstr "عنوان حسابك"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Turn on one of your other devices. It asks you to confirm."
+msgstr "شغّل أحد أجهزتك الأخرى. سيطلب منك التأكيد."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm if both show the same numbers:"
+msgstr "لا تؤكد إلا إذا أظهر كلا الجهازين الأرقام نفسها:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the other device."
+msgstr "أكّد على الجهاز الآخر."
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Match"
+msgstr "الرقمان متطابقان"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on Another Device"
+msgstr "التأكيد على جهاز آخر"
+
+#: services/devices/pages/src/sheets.rs
+msgid "I’ve Lost Them…"
+msgstr "لقد فقدتها…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
+msgstr "أدخل الرمز الذي أُرسل إلى عنوان بريدك الإلكتروني. إذا كانت لديك أجهزة أخرى، فعليك تأكيد هذا الجهاز على كل منها."
+
+#. A code that one enters to sign in or connect
+#: services/devices/pages/src/sheets.rs
+msgid "Code"
+msgstr "الرمز"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Check Your Email"
+msgstr "تحقق من بريدك الإلكتروني"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can use your account from {time}."
+msgstr "يمكنك استخدام حسابك اعتبارًا من {time}."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recover Account"
+msgstr "استرداد الحساب"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, you can sign in with these on a new one, and enter a code that comes by email."
+msgstr "إذا فقدت جميع أجهزتك، فيمكنك تسجيل الدخول بهما على جهاز جديد، وإدخال رمز يصل عبر البريد الإلكتروني."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email address"
+msgstr "عنوان البريد الإلكتروني"
+
+#: services/devices/pages/src/sheets.rs
+msgid "New password"
+msgstr "كلمة سر جديدة"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Repeat the password"
+msgstr "كرر كلمة السر"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The passwords are different."
+msgstr "كلمتا السر مختلفتان."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email and Password"
+msgstr "البريد الإلكتروني وكلمة السر"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Password"
+msgstr "تعيين كلمة السر"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the page in front of the camera."
+msgstr "أمسك الصفحة أمام الكاميرا."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recovering…"
+msgstr "جارٍ الاسترداد…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Words…"
+msgstr "إدخال الكلمات…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open the file that you saved, or enter what is on the page."
+msgstr "افتح الملف الذي حفظته، أو أدخل ما هو مكتوب على الصفحة."
+
+#: services/devices/pages/src/sheets.rs
+msgid "24 words"
+msgstr "24 كلمة"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Server of the account"
+msgstr "خادم الحساب"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open File…"
+msgstr "فتح ملف…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Have the child’s device in front of you."
+msgstr "ضع جهاز الطفل أمامك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Name of the child"
+msgstr "اسم الطفل"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ben"
+msgstr "مثل: عمر"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Child’s Name"
+msgstr "اسم الطفل"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Someone wants to recover the account of “{name}”. Call them on a number that you know, or meet them."
+msgstr "يريد شخص ما استرداد حساب \"{name}\". اتصل به على رقم تعرفه، أو قابله."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if you’re sure that it’s them. Messages can be from someone else, who could then use the account."
+msgstr "لا تتابع إلا إذا كنت متأكدًا من هويته. قد تكون الرسائل من شخص آخر، وعندئذٍ يمكنه استخدام الحساب."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The six digits that they tell you"
+msgstr "الأرقام الستة التي يخبرك بها"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Is This “{name}”?"
+msgstr "هل هذا \"{name}\"؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It’s Them"
+msgstr "أؤكد هويته"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person opens Settings, chooses General, Help and Management, and Get Help…, and tells you the code. You see their screen once they have agreed."
+msgstr "يفتح الشخص الآخر الإعدادات، ويختار \"عام\" ثم \"المساعدة والإدارة\" ثم \"الحصول على مساعدة…\"، ويخبرك بالرمز. ترى شاشته بمجرد موافقته."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Help Someone"
+msgstr "مساعدة شخص"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other person to allow it…"
+msgstr "في انتظار سماح الشخص الآخر بذلك…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An administrator of your team has this code. They can then change settings, install apps, and restart this device, also when nobody is here."
+msgstr "هذا الرمز لدى أحد مسؤولي فريقك. عندئذٍ يمكنهم تغيير الإعدادات وتثبيت التطبيقات وإعادة تشغيل هذا الجهاز، حتى عندما لا يكون أحد هنا."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Setup Code"
+msgstr "إدخال رمز الإعداد"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your devices also find each other elsewhere. The server sees their network addresses, which of them connect, when, and how much they send. It can’t read what they send, or add a device, unless whoever runs it guesses a password that you have set for your account."
+msgstr "تعثر أجهزتك على بعضها في الأماكن الأخرى أيضًا. يرى الخادم عناوين شبكاتها، وأيها يتصل بالآخر، ومتى، وكمية ما ترسله. لا يمكنه قراءة ما ترسله، أو إضافة جهاز، ما لم يخمن من يدير الخادم كلمة سر عيّنتها لحسابك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the server"
+msgstr "عنوان الخادم"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The name and photo of the contact are shown for this person. It doesn’t change what they can do."
+msgstr "يُعرض اسم جهة الاتصال وصورتها لهذا الشخص. لا يغيّر ذلك ما يمكنه فعله."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose"
+msgstr "اختيار"
+
+#: services/devices/pages/src/sheets.rs
+msgid "No contacts found"
+msgstr "لم يُعثر على جهات اتصال"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose Contact"
+msgstr "اختيار جهة اتصال"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever runs the server could try to guess the password. Choose a long one that you don’t use anywhere else."
+msgstr "يمكن لمن يدير الخادم محاولة تخمين كلمة السر. اختر كلمة سر طويلة لا تستخدمها في أي مكان آخر."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your other devices are told, and can refuse this until then."
+msgstr "تُبلَّغ أجهزتك الأخرى، ويمكنها رفض ذلك حتى ذلك الحين."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The page or file that you’ve kept"
+msgstr "الصفحة أو الملف الذي احتفظت به"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Trusted Person"
+msgstr "شخص موثوق"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They confirm that it’s you"
+msgstr "يؤكد هويتك"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Call a person you trust, or meet them, and tell them these digits, not in a message. They open Settings, choose People and Groups, and then you."
+msgstr "اتصل بشخص تثق به، أو قابله، وأخبره بهذه الأرقام، لا في رسالة. يفتح الإعدادات، ويختار \"الأشخاص والمجموعات\"، ثم يختارك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "You may have to wait after that. Your other devices are told, and can refuse it."
+msgstr "قد تضطر إلى الانتظار بعد ذلك. تُبلَّغ أجهزتك الأخرى، ويمكنها رفض ذلك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The person you trust finds both addresses in Settings: they choose People and Groups, and then you."
+msgstr "يجد الشخص الذي تثق به كلا العنوانين في الإعدادات: يختار \"الأشخاص والمجموعات\"، ثم يختارك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the person you trust"
+msgstr "عنوان الشخص الذي تثق به"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for one of their devices to answer…"
+msgstr "في انتظار رد أحد أجهزته…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, they can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "إذا فقدت جميع أجهزتك، فيمكنهم تأكيد هويتك. لا يمكنهم رؤية ملفاتك أو استخدام حسابك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two of them together, or one of them and whoever runs your server, can recover your account, so they could also use it without you. Choose people that you trust."
+msgstr "يمكن لاثنين منهم معًا، أو لأحدهم مع من يدير خادمك، استرداد حسابك، وبالتالي يمكنهم أيضًا استخدامه دونك. اختر أشخاصًا تثق بهم."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person to choose them here."
+msgstr "أضف شخصًا لاختياره هنا."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Adult in “{family}”"
+msgstr "بالغ في \"{family}\""
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose a Trusted Person"
+msgstr "اختيار شخص موثوق"
+
+#: services/devices/pages/src/sheets.rs
+msgid "A child without an account"
+msgstr "طفل بدون حساب"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Can help me recover my account"
+msgstr "يمكنه مساعدتي في استرداد حسابي"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two trusted people together, or one and whoever runs your server, can recover your account."
+msgstr "يمكن لشخصين موثوقين معًا، أو لأحدهما مع من يدير خادمك، استرداد حسابك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Member"
+msgstr "إضافة عضو"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Tell this code only to someone you know. Nobody from a bank, a store, or a software company calls to ask for this."
+msgstr "لا تخبر بهذا الرمز إلا شخصًا تعرفه. لا أحد من بنك أو متجر أو شركة برمجيات يتصل ليطلب هذا."
+
+#: services/devices/pages/src/sheets.rs
+msgid "They go to Settings > General > Help and Management, and choose Help Someone."
+msgstr "ينتقل إلى الإعدادات > عام > المساعدة والإدارة، ويختار \"مساعدة شخص\"."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Creating a code…"
+msgstr "جارٍ إنشاء رمز…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Or ask"
+msgstr "أو اسأل"
+
+#: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "طلب"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Get Help"
+msgstr "الحصول على مساعدة"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the device, go to Settings > General > Help and Management, and choose Enter Setup Code. Your team’s administrators can then manage it. The code can be used for a week, on one device."
+msgstr "على الجهاز، انتقل إلى الإعدادات > عام > المساعدة والإدارة، واختر \"إدخال رمز الإعداد\". عندئذٍ يمكن لمسؤولي فريقك إدارته. يمكن استخدام الرمز لمدة أسبوع، على جهاز واحد."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Setup Code"
+msgstr "رمز الإعداد"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever you choose can change settings, install apps, and restart this device, also when nobody is here. You see what they did, and can end this at any time."
+msgstr "يمكن لمن تختاره تغيير الإعدادات وتثبيت التطبيقات وإعادة تشغيل هذا الجهاز، حتى عندما لا يكون أحد هنا. ترى ما فعله، ويمكنك إنهاء ذلك في أي وقت."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person or another device first."
+msgstr "أضف شخصًا أو جهازًا آخر أولاً."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Allow Management"
+msgstr "السماح بالإدارة"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device gets the shared folders and backups of the old one, and may do what that was allowed. The old one is removed. Some things are asked again."
+msgstr "يحصل هذا الجهاز على المجلدات المشتركة والنسخ الاحتياطية للجهاز القديم، ويُسمح له بما كان مسموحًا لذلك الجهاز. يُزال الجهاز القديم. تُطرح بعض الأسئلة مرة أخرى."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Which one does this device replace?"
+msgstr "أي جهاز يحل هذا الجهاز محله؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Replace a Device"
+msgstr "استبدال جهاز"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Lost Device"
+msgstr "جهاز مفقود"
+
+#. The title of a window about a device that someone has lost
+#: services/devices/pages/src/sheets.rs
+msgid "Lost “{device}”"
+msgstr "الجهاز المفقود \"{device}\""
+
+#: services/devices/pages/src/sheets.rs
+msgid "Message on its lock screen"
+msgstr "رسالة على شاشة قفله"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Phone number or message"
+msgstr "رقم هاتف أو رسالة"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It isn’t online, and is locked as soon as it is."
+msgstr "الجهاز غير متصل، وسيُقفل بمجرد اتصاله."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Remove from Account…"
+msgstr "إزالة من الحساب…"
+
+#. The verb, such as on a button
+#: services/devices/pages/src/sheets.rs
+msgid "Lock"
+msgstr "قفل"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever has the pass can do this without being asked who they are. They don’t become one of your contacts."
+msgstr "يمكن لمن لديه البطاقة القيام بذلك دون سؤاله عن هويته. لا يصبح من جهات اتصالك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until"
+msgstr "صالحة حتى"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of today"
+msgstr "نهاية اليوم"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of tomorrow"
+msgstr "نهاية الغد"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Guest Pass"
+msgstr "بطاقة ضيف"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The guest opens Devices, chooses Add Device…, and scans this code, or enters it as text. Everyone who has it can use it."
+msgstr "يفتح الضيف تطبيق الأجهزة، ويختار \"إضافة جهاز…\"، ويمسح هذا الرمز، أو يدخله كنص. يمكن لكل من لديه الرمز استخدامه."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until {time}"
+msgstr "صالحة حتى {time}"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Copy as Text"
+msgstr "نسخ كنص"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for an answer…"
+msgstr "في انتظار إجابة…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use files, apps and the terminal"
+msgstr "استخدام الملفات والتطبيقات والطرفية"
+
+#: services/devices/pages/src/sheets.rs
+msgid "See this screen"
+msgstr "رؤية هذه الشاشة"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Control this device"
+msgstr "التحكم في هذا الجهاز"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, “{device}” can:"
+msgstr "ما يمكن لـ \"{device}\" فعله دون سؤال:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, the other device can:"
+msgstr "ما يمكن للجهاز الآخر فعله دون سؤال:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can change this later in Settings."
+msgstr "يمكنك تغيير ذلك لاحقًا في الإعدادات."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your child’s device, open Settings, and choose Set Up Account and Set Up for a Child…. Then enter this code."
+msgstr "على جهاز طفلك، افتح الإعدادات، واختر \"إعداد حساب\" ثم \"إعداد لطفل…\". ثم أدخل هذا الرمز."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your own device, add a child in Settings > Family. Then enter the code that you get."
+msgstr "على جهازك أنت، أضف طفلاً في الإعدادات > العائلة. ثم أدخل الرمز الذي تحصل عليه."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person chooses Add Person… and Enter Code… in Settings > People and Groups."
+msgstr "يختار الشخص الآخر \"إضافة شخص…\" ثم \"إدخال رمز…\" في الإعدادات > الأشخاص والمجموعات."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code or the address of the other person."
+msgstr "أدخل رمز الشخص الآخر أو عنوانه."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the other device, open Settings, and choose Set Up Account, Sign In…, and Another Device. Never give this code to someone else."
+msgstr "على الجهاز الآخر، افتح الإعدادات، واختر \"إعداد حساب\"، ثم \"تسجيل الدخول…\"، ثم \"جهاز آخر\". لا تعطِ هذا الرمز لشخص آخر أبدًا."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On a device with your account, choose Add Device… in Settings > Account. Then enter the code that it shows."
+msgstr "على جهاز به حسابك، اختر \"إضافة جهاز…\" في الإعدادات > الحساب. ثم أدخل الرمز الذي يُظهره."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Both devices have to be in the same network."
+msgstr "يجب أن يكون الجهازان على الشبكة نفسها."
+
+#: services/devices/pages/src/sheets.rs
+msgid "With different providers, both devices have to be in the same network."
+msgstr "إذا كان المزودان مختلفين، فيجب أن يكون الجهازان على الشبكة نفسها."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Compare Numbers"
+msgstr "مقارنة الأرقام"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up a Child’s Device"
+msgstr "إعداد جهاز طفل"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person"
+msgstr "إضافة شخص"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Device"
+msgstr "إضافة جهاز"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter your name on the other device."
+msgstr "أدخل اسمك على الجهاز الآخر."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Answer the question that this device shows in another window."
+msgstr "أجب عن السؤال الذي يُظهره هذا الجهاز في نافذة أخرى."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Their code or address"
+msgstr "رمزه أو عنوانه"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Code from the other device"
+msgstr "رمز من الجهاز الآخر"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Looking for the other device… Both have to be on, and in the same network."
+msgstr "جارٍ البحث عن الجهاز الآخر… يجب أن يكون الجهازان مُشغَّلين وعلى الشبكة نفسها."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Show a Code Instead"
+msgstr "إظهار رمز بدلاً من ذلك"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Code…"
+msgstr "إدخال رمز…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan Code…"
+msgstr "مسح الرمز ضوئيًا…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the code of the other device in front of the camera."
+msgstr "أمسك رمز الجهاز الآخر أمام الكاميرا."
+
+#: services/devices/pages/src/sheets.rs
+msgid "QR code"
+msgstr "رمز QR"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan this code there, or copy it as text."
+msgstr "امسح هذا الرمز هناك، أو انسخه كنص."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Nearby devices"
+msgstr "الأجهزة القريبة"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An adult has to confirm this on their device."
+msgstr "يجب أن يؤكد شخص بالغ هذا على جهازه."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the child’s device."
+msgstr "أكّد على جهاز الطفل."
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” has to confirm this, too."
+msgstr "يجب أن يؤكد \"{name}\" ذلك أيضًا."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up this device for a child?"
+msgstr "هل تريد إعداد هذا الجهاز لطفل؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” and the other adults in the family decide who the child gets to know. The child sees all of that."
+msgstr "يقرر \"{name}\" والبالغون الآخرون في العائلة من يتعرف عليهم الطفل. يرى الطفل كل ذلك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up"
+msgstr "إعداد"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add this device to “{name}”?"
+msgstr "هل تريد إضافة هذا الجهاز إلى \"{name}\"؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if that is you. Your other devices can then use its clipboard and send files to it."
+msgstr "لا تتابع إلا إذا كان هذا أنت. عندئذٍ يمكن لأجهزتك الأخرى استخدام حافظته وإرسال ملفات إليه."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device can then do what the pass allows on the other one, until it ends. The other device sees the name of this one."
+msgstr "عندئذٍ يمكن لهذا الجهاز فعل ما تسمح به البطاقة على الجهاز الآخر، حتى انتهائها. يرى الجهاز الآخر اسم هذا الجهاز."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use this guest pass?"
+msgstr "هل تريد استخدام بطاقة الضيف هذه؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use Pass"
+msgstr "استخدام البطاقة"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass has ended. Ask for a new one."
+msgstr "انتهت بطاقة الضيف هذه. اطلب بطاقة جديدة."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Too many devices have used this guest pass. Ask for a new one."
+msgstr "استخدم عدد كبير جدًا من الأجهزة بطاقة الضيف هذه. اطلب بطاقة جديدة."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass can’t be used any more. Ask for a new one."
+msgstr "لم يعد من الممكن استخدام بطاقة الضيف هذه. اطلب بطاقة جديدة."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This took too long. Try again."
+msgstr "استغرق هذا وقتًا طويلاً جدًا. أعد المحاولة."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This code was used already."
+msgstr "استُخدم هذا الرمز من قبل."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The code was entered incorrectly too many times. This is a new one."
+msgstr "أُدخل الرمز بشكل غير صحيح مرات كثيرة جدًا. هذا رمز جديد."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to the other account?"
+msgstr "هل تريد نقل هذا الجهاز إلى الحساب الآخر؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to {name}’s account?"
+msgstr "هل تريد نقل هذا الجهاز إلى حساب {name}؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if the other device is yours, too. For someone else’s, choose “Add Person” instead."
+msgstr "لا تتابع إلا إذا كان الجهاز الآخر لك أيضًا. لجهاز شخص آخر، اختر \"إضافة شخص\" بدلاً من ذلك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The people, groups, and shared folders that you have here come along. The account that this device has now ends if no other device uses it."
+msgstr "يُنقل معه الأشخاص والمجموعات والمجلدات المشتركة الموجودة لديك هنا. ينتهي الحساب الحالي لهذا الجهاز إذا لم يستخدمه أي جهاز آخر."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Move"
+msgstr "عدم النقل"
+
+#. The verb, such as on a button
+#: services/devices/pages/src/sheets.rs
+msgid "Move"
+msgstr "نقل"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Does “{name}” see the same numbers? Ask in person or in a call, not in a message."
+msgstr "هل يرى \"{name}\" الأرقام نفسها؟ اسأله شخصيًا أو في مكالمة، لا في رسالة."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Do both devices show these numbers?"
+msgstr "هل يُظهر الجهازان هذه الأرقام؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Don’t Match"
+msgstr "الرقمان غير متطابقين"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can install apps and updates, and restart it. The child sees this."
+msgstr "يمكنهم تثبيت التطبيقات والتحديثات وإعادة تشغيله. يرى الطفل ذلك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Let adults manage this device"
+msgstr "السماح للبالغين بإدارة هذا الجهاز"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for a child?"
+msgstr "هل تريد إعداد \"{name}\" لطفل؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for “{child}”?"
+msgstr "هل تريد إعداد \"{name}\" للطفل \"{child}\"؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The child gets an account of their own, and sees what adults decide. Someone who can reinstall the device can get around these rules."
+msgstr "يحصل الطفل على حساب خاص به، ويرى ما يقرره البالغون. يمكن لمن يستطيع إعادة تثبيت نظام الجهاز تجاوز هذه القواعد."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Set Up"
+msgstr "عدم الإعداد"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Connect with “{name}”?"
+msgstr "هل تريد الاتصال مع \"{name}\"؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can see when you’re online, write to you, and ask to send you files. Everything else is asked first, or isn’t allowed."
+msgstr "يمكنه معرفة متى تكون متصلاً، والكتابة إليك، وطلب إرسال ملفات إليك. كل ما عدا ذلك يُسأل عنه أولاً، أو غير مسموح به."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Connect"
+msgstr "عدم الاتصال"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add “{name}” to your devices?"
+msgstr "هل تريد إضافة \"{name}\" إلى أجهزتك؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only add a device that is yours, and in front of you."
+msgstr "لا تضف إلا جهازًا يخصك وموجودًا أمامك."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Add"
+msgstr "عدم الإضافة"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm it if you have added it yourself. It then gets your messages, clipboard and shared settings from this device."
+msgstr "لا تؤكده إلا إذا أضفته بنفسك. عندئذٍ يحصل على رسائلك وحافظتك وإعداداتك المشتركة من هذا الجهاز."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm “{name}”?"
+msgstr "هل تريد تأكيد \"{name}\"؟"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm"
+msgstr "تأكيد"
+
+#: services/devices/pages/src/state.rs
+msgid "Nobody has approved this in time. Sign in again."
+msgstr "لم يوافق أحد على ذلك في الوقت المحدد. سجّل الدخول مرة أخرى."
+
+#: services/devices/pages/src/steps.rs
+msgid "Enter an address such as devices.example.org."
+msgstr "أدخل عنوانًا مثل devices.example.org."
+
+#: services/devices/pages/src/steps.rs
+msgid "Open Recovery Kit"
+msgstr "فتح حزمة الاسترداد"
+
+#: services/devices/pages/src/steps.rs
+msgid "Remove “{device}” from your account?"
+msgstr "هل تريد إزالة \"{device}\" من حسابك؟"
+
+#: services/devices/pages/src/steps.rs
+msgid "It can’t connect to your devices any more, and loses everything that is synchronized. You can’t ring or lock this device afterwards."
+msgstr "لن يعود بإمكانه الاتصال بأجهزتك، وسيفقد كل ما تمت مزامنته. لا يمكنك تشغيل رنين هذا الجهاز أو قفله بعد ذلك."
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Status"
+msgstr "إظهار الحالة"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Logs"
+msgstr "إظهار السجلات"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Logs"
+msgstr "السجلات"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Updates"
+msgstr "تثبيت التحديثات"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Apps may close, and the device may have to be restarted afterward."
+msgstr "قد تُغلق التطبيقات، وقد تلزم إعادة تشغيل الجهاز بعد ذلك."
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install App…"
+msgstr "تثبيت تطبيق…"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install App"
+msgstr "تثبيت تطبيق"
+
+#: services/devices/pages/src/tasks.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "قفل الشاشة"
+
+#: services/devices/pages/src/tasks.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Whoever uses the device can lose what isn’t saved."
+msgstr "قد يفقد من يستخدم الجهاز ما لم يُحفظ."
+
+#: services/devices/pages/src/words.rs
+msgid "Laptop"
+msgstr "كمبيوتر محمول"
+
+#: services/devices/pages/src/words.rs
+msgid "Desktop computer"
+msgstr "كمبيوتر مكتبي"
+
+#: services/devices/pages/src/words.rs
+msgid "Tablet"
+msgstr "جهاز لوحي"
+
+#: services/devices/pages/src/words.rs
+msgid "TV"
+msgstr "تلفاز"
+
+#: services/devices/pages/src/words.rs
+msgid "a long time ago"
+msgstr "منذ وقت طويل"
+
+#. When something was, such as after “Last seen”
+#: services/devices/pages/src/words.rs
+msgid "on {date}"
+msgstr "في {date}"
+
+#: services/devices/pages/src/words.rs
+msgid "As a guest"
+msgstr "كضيف"
+
+#: services/devices/pages/src/words.rs
+msgid "Online"
+msgstr "متصل"
+
+#. The state of a device
+#: services/devices/pages/src/words.rs
+msgid "Asleep"
+msgstr "في وضع الإسبات"
+
+#. “Last seen 5 minutes ago” or “Last seen on 3 May 2026”
+#: services/devices/pages/src/words.rs
+msgid "Last seen {time}"
+msgstr "آخر ظهور {time}"
+
+#: services/devices/pages/src/words.rs
+msgid "Offline"
+msgstr "غير متصل"
+
+#: services/devices/pages/src/words.rs
+msgid "Local network only"
+msgstr "الشبكة المحلية فقط"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect without a valid invitation"
+msgstr "لا يمكن الاتصال بدون دعوة صالحة"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect"
+msgstr "تعذر الاتصال"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with email and password"
+msgstr "أُضيف \"{device}\" باستخدام البريد الإلكتروني وكلمة السر"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with the help of a trusted person"
+msgstr "أُضيف \"{device}\" بمساعدة شخص موثوق"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with a recovery kit"
+msgstr "أُضيف \"{device}\" باستخدام حزمة استرداد"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added without your other devices"
+msgstr "أُضيف \"{device}\" بدون أجهزتك الأخرى"
+
+#: services/devices/pages/src/words.rs
+msgid "Something went wrong. Try again."
+msgstr "حدث خطأ ما. أعد المحاولة."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device didn’t allow this."
+msgstr "لم يسمح الجهاز الآخر بذلك."
+
+#: services/devices/pages/src/words.rs
+msgid "The service for this isn’t running."
+msgstr "الخدمة المسؤولة عن ذلك لا تعمل."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "الجهاز الآخر مقفل. افتح قفله، ثم أعد المحاولة."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "الجهاز الآخر مشغول. أعد المحاولة بعد قليل."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device can’t be reached. Make sure that it is on and connected to a network."
+msgstr "لا يمكن الوصول إلى الجهاز الآخر. تأكد من أنه مُشغَّل ومتصل بشبكة."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is asleep."
+msgstr "الجهاز الآخر في وضع الإسبات."
+
+#: services/devices/pages/src/words.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "انتهت صلاحية الرمز. أنشئ رمزًا جديدًا على الجهاز الآخر."
+
+#: services/devices/pages/src/words.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "استُخدم هذا الرمز من قبل. أنشئ رمزًا جديدًا على الجهاز الآخر."
+
+#: services/devices/pages/src/words.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "هذا الرمز غير صحيح. تحقق منه، ثم أعد المحاولة."
+
+#: services/devices/pages/src/words.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "أُدخل الرمز بشكل غير صحيح مرات كثيرة جدًا. أنشئ رمزًا جديدًا على الجهاز الآخر."
+
+#: services/devices/pages/src/words.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "هذا الرمز مخصص لشيء آخر. تختلف رموز أجهزتك عن رموز الأشخاص."
+
+#: services/devices/pages/src/words.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "لم تتطابق الأرقام، لذا لم يُربط أي شيء. قد يكون هناك من يتدخل في هذه الشبكة."
+
+#: services/devices/pages/src/words.rs
+msgid "This was canceled on the other device."
+msgstr "أُلغي ذلك على الجهاز الآخر."
+
+#: services/devices/pages/src/words.rs
+msgid "The connection was lost. Try again."
+msgstr "انقطع الاتصال. أعد المحاولة."
+
+#: services/devices/pages/src/words.rs
+msgid "This device was reported as lost."
+msgstr "أُبلغ عن فقدان هذا الجهاز."
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody answered. Try again."
+msgstr "لم يرد أحد. أعد المحاولة."
+
+#: services/devices/pages/src/words.rs
+msgid "You’re already connected with this device."
+msgstr "أنت متصل بهذا الجهاز بالفعل."
+
+#: services/devices/pages/src/words.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "هذا الرمز من هذا الجهاز. أدخله على الجهاز الآخر."
+
+#: services/devices/pages/src/words.rs
+msgid "Both devices have an account already. Open Devices on one of them, and choose “Remove This Device…”, then try again."
+msgstr "يوجد حساب على كلا الجهازين بالفعل. افتح تطبيق الأجهزة على أحدهما، واختر \"إزالة هذا الجهاز…\"، ثم أعد المحاولة."
+
+#: services/devices/pages/src/words.rs
+msgid "Neither device has an account yet. Try again, and enter your name on one of them."
+msgstr "لا يوجد حساب على أي من الجهازين بعد. أعد المحاولة، وأدخل اسمك على أحدهما."
+
+#: services/devices/pages/src/words.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "لا تعمل الرموز القصيرة بدون خادم إلا على الشبكة نفسها. استخدم رمز QR أو نصه."
+
+#: services/devices/pages/src/words.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "هذا الجهاز غير جاهز لذلك بعد. أعد المحاولة بعد قليل."
+
+#: services/devices/pages/src/words.rs
+msgid "This is no longer available."
+msgstr "لم يعد هذا متوفرًا."
+
+#: services/devices/pages/src/words.rs
+msgid "This is too large to be sent."
+msgstr "هذا أكبر من أن يُرسل."
+
+#: services/devices/pages/src/words.rs
+msgid "The server has no more room for this."
+msgstr "لم تعد هناك مساحة لذلك على الخادم."
+
+#: services/devices/pages/src/words.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "لا يمكن استخدام هذا الاسم. اختر اسمًا آخر."
+
+#: services/devices/pages/src/words.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "هذا الاسم يستخدمه شخص آخر. اختر اسمًا آخر."
+
+#: services/devices/pages/src/words.rs
+msgid "This server requires an invitation. Ask the person who runs it for one."
+msgstr "يتطلب هذا الخادم دعوة. اطلبها من الشخص الذي يديره."
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "لا أحد لديه هذا العنوان. تحقق منه، ثم أعد المحاولة."
+
+#: services/devices/pages/src/words.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "يؤدي هذا العنوان إلى شخص غير السابق. اسأل الشخص عما إذا كان ذلك صحيحًا."
+
+#: services/devices/pages/src/words.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "لم يخترك هذا الشخص كشخص موثوق."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device hasn’t confirmed this one. Confirm it there, then try again."
+msgstr "لم يؤكد الجهاز الآخر هذا الجهاز. أكّده هناك، ثم أعد المحاولة."
+
+#: services/devices/pages/src/words.rs
+msgid "Set a passphrase for remote access first."
+msgstr "عيّن عبارة سر للوصول عن بُعد أولاً."
+
+#: services/devices/pages/src/words.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "الشخص الموجود هناك ليس مسؤولاً عن ذلك الجهاز."
+
+#: services/devices/pages/src/words.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "لا يسمح لك هذا الجهاز بإدارته."
+
+#: services/devices/pages/src/words.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "لا تسمح قواعد عائلتك أو مجموعتك بذلك."
+
+#: services/devices/pages/src/words.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "يجب أن يسمح شخص بالغ بذلك أولاً. سُئل البالغون عن ذلك."
+
+#: services/devices/pages/src/words.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "كلمة السر هذه سهلة التخمين. اختر كلمة أطول."
+
+#: services/devices/pages/src/words.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "العنوان أو كلمة السر غير صحيح. تحقق منهما، ثم أعد المحاولة."
+
+#: services/devices/pages/src/words.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "لا يسمح هذا الخادم لأحد بتسجيل الدخول بكلمة سر."
+
+#: services/devices/pages/src/words.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "أنت المنظم الوحيد. عيّن شخصًا آخر منظمًا أولاً."
+
+#: services/devices/pages/src/words.rs
+msgid "One of your devices has refused this."
+msgstr "رفض أحد أجهزتك ذلك."
+
+#: services/devices/pages/src/words.rs
+msgid "No app can open this."
+msgstr "لا يوجد تطبيق يمكنه فتح هذا."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device isn’t responding."
+msgstr "الجهاز الآخر لا يستجيب."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "يوجد على الجهاز الآخر إصدار مختلف من BYO/OS. حدّث الجهازين، ثم أعد المحاولة."
+
+#~ msgid "Restart"
+#~ msgstr "إعادة التشغيل"
+
+#~ msgid "Set"
+#~ msgstr "معيّنة"
+
+#~ msgid "Lock Screen"
+#~ msgstr "قفل الشاشة"
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "على جهاز جديد، افتح الإعدادات، ثم اختر \"إعداد حساب\" و\"تسجيل الدخول…\"."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "يمكن لأي شخص لديه هذه الصفحة استخدام حسابك. احفظها في مكان آمن، ولا"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "تدخل ما هو مكتوب عليها في أي موقع ويب، ولا تخبر به أحدًا أبدًا."
+
+#~ msgid "Install Pages…"
+#~ msgstr "تثبيت تطبيق…"
+
+#~ msgid "Install Pages"
+#~ msgstr "تثبيت تطبيق"

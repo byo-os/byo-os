@@ -1,6 +1,7 @@
 //! What can be set, in the domain `stocks`. `STOCKS.md` has a list, too.
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 pub const DOMAIN: &str = "stocks";
 
@@ -9,30 +10,30 @@ const ASK: &str = "ask";
 
 /// Both CoinGecko and the European Central Bank have these.
 const CURRENCIES: Control = Control::Select(&[
-    ("usd", "US dollar"),
-    ("eur", "Euro"),
-    ("gbp", "British pound"),
-    ("jpy", "Japanese yen"),
-    ("chf", "Swiss franc"),
-    ("aud", "Australian dollar"),
-    ("brl", "Brazilian real"),
-    ("cad", "Canadian dollar"),
-    ("cny", "Chinese yuan"),
-    ("czk", "Czech koruna"),
-    ("dkk", "Danish krone"),
-    ("inr", "Indian rupee"),
-    ("krw", "South Korean won"),
-    ("mxn", "Mexican peso"),
-    ("nok", "Norwegian krone"),
-    ("pln", "Polish złoty"),
-    ("sek", "Swedish krona"),
+    ("usd", tr_later!("US dollar")),
+    ("eur", tr_later!("Euro")),
+    ("gbp", tr_later!("British pound")),
+    ("jpy", tr_later!("Japanese yen")),
+    ("chf", tr_later!("Swiss franc")),
+    ("aud", tr_later!("Australian dollar")),
+    ("brl", tr_later!("Brazilian real")),
+    ("cad", tr_later!("Canadian dollar")),
+    ("cny", tr_later!("Chinese yuan")),
+    ("czk", tr_later!("Czech koruna")),
+    ("dkk", tr_later!("Danish krone")),
+    ("inr", tr_later!("Indian rupee")),
+    ("krw", tr_later!("South Korean won")),
+    ("mxn", tr_later!("Mexican peso")),
+    ("nok", tr_later!("Norwegian krone")),
+    ("pln", tr_later!("Polish złoty")),
+    ("sek", tr_later!("Swedish krona")),
 ]);
 
 /// It is different in East Asia.
-const GAINS: Control = Control::Select(&[("green", "Green"), ("red", "Red")]);
+const GAINS: Control = Control::Select(&[("green", tr_later!("Green")), ("red", tr_later!("Red"))]);
 
 /// The other choice is the name of the server.
-const ONLINE: Control = Control::Select(&[(ASK, "Ask first")]);
+const ONLINE: Control = Control::Select(&[(ASK, tr_later!("Ask first"))]);
 
 pub static CARDS: [Card; 2] = [
     Card {
@@ -41,37 +42,37 @@ pub static CARDS: [Card; 2] = [
             setting(
                 "currency",
                 "usd",
-                "Currency",
-                "For crypto and exchange rates",
+                tr_later!("Currency"),
+                tr_later!("For crypto and exchange rates"),
                 CURRENCIES,
             ),
-            setting("gains", "green", "Color for gains", "", GAINS),
+            setting("gains", "green", tr_later!("Color for gains"), "", GAINS),
             // The last one that was chosen for a chart
             setting("range", "month", "", "", Control::Hidden),
         ],
     },
     Card {
-        title: "Privacy",
+        title: tr_later!("Privacy"),
         settings: &[
             setting(
                 "alpha-vantage-allowed",
                 ASK,
-                "Get share prices online",
-                "Sends the symbols you follow to Alpha Vantage",
+                tr_later!("Get share prices online"),
+                tr_later!("Sends the symbols you follow to Alpha Vantage"),
                 ONLINE,
             ),
             setting(
                 "ecb-allowed",
                 ASK,
-                "Get exchange rates online",
-                "Doesn’t send which currencies you follow",
+                tr_later!("Get exchange rates online"),
+                tr_later!("Doesn’t send which currencies you follow"),
                 ONLINE,
             ),
             setting(
                 "coingecko-allowed",
                 ASK,
-                "Get crypto prices online",
-                "Sends the coins you follow to CoinGecko",
+                tr_later!("Get crypto prices online"),
+                tr_later!("Sends the coins you follow to CoinGecko"),
                 ONLINE,
             ),
         ],

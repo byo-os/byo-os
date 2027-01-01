@@ -59,6 +59,14 @@ impl OutlineBuilder for Outline {
     }
 }
 
+/// Whether the font has all letters of this text. These fonts are small, so many languages need others.
+pub fn has_all(text: &str, font: Font) -> bool {
+    let Ok(face) = Face::parse(font.data(), 0) else {
+        return false;
+    };
+    text.chars().all(|c| face.glyph_index(c).is_some())
+}
+
 /// A line of text with a size of 1. It begins at 0, and stands on 0. Returns how wide it is as well.
 pub fn line(text: &str, font: Font) -> (Option<Path>, f32) {
     let Ok(face) = Face::parse(font.data(), 0) else {

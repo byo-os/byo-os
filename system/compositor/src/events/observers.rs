@@ -12,7 +12,7 @@ use bevy::picking::backend::HitData;
 use bevy::picking::hover::HoverMap;
 use bevy::picking::pointer::{PointerId, PointerLocation, PointerPressState};
 use bevy::prelude::*;
-use bevy::ui::{OverflowAxis, ScrollPosition, UiGlobalTransform};
+use bevy::ui::{InlineDirection, OverflowAxis, ScrollPosition, UiGlobalTransform};
 use bevy::window::CursorLeft;
 
 use crate::components::{ByoLayer, ByoText, ByoView, ByoWindow};
@@ -23,6 +23,7 @@ use crate::render::splash::Press;
 use crate::screens::Screens;
 use crate::screens::guests::Guest;
 use crate::scroll::FingerPhase;
+use crate::style::FromRight;
 
 /// Query filter matching any BYO entity type.
 type ByoEntityFilter = Or<(
@@ -67,6 +68,13 @@ pub fn register_observers(app: &mut App) {
         .add_observer(on_pointer_scroll);
 }
 
+/// Where objects are, and at which side their lines begin
+type Places<'w, 's> = Query<'w, 's, (&'static UiGlobalTransform, Has<FromRight>)>;
+
+fn is_rtl(entity: Entity, places: &Places) -> bool {
+    (places.get(entity)).is_ok_and(|(_, is_rtl)| is_rtl)
+}
+
 /// Build the propagation spine from a hit entity up to the root.
 /// Returns spine ordered root → leaf, filtering only BYO entities
 /// that have event subscriptions for the given event kind.
@@ -80,7 +88,7 @@ fn build_spine(
     subs_query: &Query<&EventSubscriptions>,
     byo_entities: &Query<(), ByoEntityFilter>,
     node_query: &Query<&ComputedNode>,
-    ui_transforms: &Query<&UiGlobalTransform>,
+    ui_transforms: &Places,
 ) -> Vec<SpineNode> {
     let mut spine = Vec::new();
     let mut current = Some(entity);
@@ -129,6 +137,7 @@ fn build_spine(
                     local_y,
                     width: w,
                     height: h,
+                    is_rtl: is_rtl(e, ui_transforms),
                     forward_spine,
                 });
             }
@@ -176,7 +185,7 @@ fn build_forward_spine(
     subs_query: &Query<&EventSubscriptions>,
     byo_entities: &Query<(), ByoEntityFilter>,
     node_query: &Query<&ComputedNode>,
-    ui_transforms: &Query<&UiGlobalTransform>,
+    ui_transforms: &Places,
 ) -> Vec<SpineNode> {
     let mut spine = Vec::new();
     let mut current = Some(target_entity);
@@ -207,6 +216,7 @@ fn build_forward_spine(
                     local_y,
                     width: w,
                     height: h,
+                    is_rtl: is_rtl(e, ui_transforms),
                     forward_spine: None, // No nested forwards in forward spines
                 });
             }
@@ -247,7 +257,7 @@ fn build_spine_node(
     id_map: &IdMap,
     subs_query: &Query<&EventSubscriptions>,
     node_query: &Query<&ComputedNode>,
-    ui_transforms: &Query<&UiGlobalTransform>,
+    ui_transforms: &Places,
 ) -> Option<SpineNode> {
     let byo_id = id_map.get_id(entity)?;
     let subs = subs_query.get(entity).ok()?;
@@ -268,6 +278,7 @@ fn build_spine_node(
         local_y,
         width: w,
         height: h,
+        is_rtl: is_rtl(entity, ui_transforms),
         forward_spine: None,
     })
 }
@@ -283,10 +294,10 @@ fn compute_local_coords(
     client_x: f64,
     client_y: f64,
     node_query: &Query<&ComputedNode>,
-    ui_transforms: &Query<&UiGlobalTransform>,
+    ui_transforms: &Places,
 ) -> (f64, f64, f64, f64) {
     if let Ok(computed) = node_query.get(entity)
-        && let Ok(&transform) = ui_transforms.get(entity)
+        && let Ok((&transform, _)) = ui_transforms.get(entity)
     {
         let isf = computed.inverse_scale_factor as f64;
         let phys_size = computed.size();
@@ -491,7 +502,7 @@ fn dispatch_pointer_event(
     subs_query: &Query<&EventSubscriptions>,
     byo_entities: &Query<(), ByoEntityFilter>,
     node_query: &Query<&ComputedNode>,
-    ui_transforms: &Query<&UiGlobalTransform>,
+    ui_transforms: &Places,
 ) {
     let spine = build_spine(
         entity,
@@ -529,7 +540,7 @@ pub struct Dispatcher<'w, 's> {
     byo_entities: Query<'w, 's, (), ByoEntityFilter>,
     views: Query<'w, 's, &'static ViewProps>,
     node_query: Query<'w, 's, &'static ComputedNode>,
-    ui_transforms: Query<'w, 's, &'static UiGlobalTransform>,
+    ui_transforms: Places<'w, 's>,
     guests: Guests<'w, 's>,
 }
 
@@ -645,9 +656,10 @@ impl Dispatcher<'_, '_> {
         let nodes = &self.node_query;
         let (x, y, width, height) = compute_local_coords(entity, x, y, nodes, &self.ui_transforms);
         let props = [("x", x), ("y", y), ("width", width), ("height", height)];
-        props
-            .map(|(name, value)| Prop::val(name, value.to_string()))
-            .into()
+        let props = props.map(|(name, value)| Prop::val(name, value.to_string()));
+        let is_rtl = is_rtl(entity, &self.ui_transforms);
+        let rtl = is_rtl.then(|| Prop::flag("rtl"));
+        props.into_iter().chain(rtl).collect()
     }
 
     /// The object that has captured a pointer, as of the start of the frame.
@@ -869,6 +881,7 @@ impl Dispatcher<'_, '_> {
                 );
                 let id = resolve_target_id(captured, &self.id_map, &self.parent_query);
                 let mut node = SpineNode::direct(id, x, y, w, h);
+                node.is_rtl = is_rtl(captured, &self.ui_transforms);
                 // It gets what it has asked for, such as `pointer-id`, also while it has captured the pointer.
                 if let Ok(subs) = self.subs_query.get(captured)
                     && let Some(sub) = subs.get(&kind)
@@ -1075,7 +1088,7 @@ fn on_pointer_out(
     subs_query: Query<&EventSubscriptions>,
     byo_entities: Query<(), ByoEntityFilter>,
     node_query: Query<&ComputedNode>,
-    ui_transforms: Query<&UiGlobalTransform>,
+    ui_transforms: Places,
 ) {
     // Stop Bevy's built-in bubbling (same reason as on_pointer_over).
     event.propagate(false);
@@ -1126,7 +1139,7 @@ fn on_pointer_scroll(
     byo_entities: Query<(), ByoEntityFilter>,
     node_query: Query<&ComputedNode>,
     style_node_query: Query<&Node>,
-    ui_transforms: Query<&UiGlobalTransform>,
+    ui_transforms: Places,
     scroll_pos_query: Query<&ScrollPosition>,
     scrolling: Scrolling,
     mut scroll_physics: ResMut<crate::scroll::ScrollPhysics>,
@@ -1213,15 +1226,16 @@ fn on_pointer_scroll(
 
     // Determine which axes are scrollable from the viewport's overflow config.
     // Only axes with OverflowAxis::Scroll allow scrolling/overscrolling.
-    let (scroll_x_enabled, scroll_y_enabled) = style_node_query
+    let (scroll_x_enabled, scroll_y_enabled, is_turned) = style_node_query
         .get(scroll_entity)
         .map(|node| {
             (
                 node.overflow.x == OverflowAxis::Scroll,
                 node.overflow.y == OverflowAxis::Scroll,
+                node.direction == InlineDirection::Rtl,
             )
         })
-        .unwrap_or((false, false));
+        .unwrap_or_default();
 
     // Filter out native OS momentum events — we generate our own synthetic
     // momentum with consistent physics across all platforms. What scrolls by
@@ -1233,7 +1247,7 @@ fn on_pointer_scroll(
     // Feed into scroll physics keyed by the viewport entity
     scroll_physics.on_raw_scroll(
         scroll_entity,
-        delta_x,
+        if is_turned { -delta_x } else { delta_x },
         delta_y,
         time.elapsed_secs_f64(),
         content_width,
@@ -1245,6 +1259,7 @@ fn on_pointer_scroll(
         scroll_x_enabled,
         scroll_y_enabled,
     );
+    scroll_physics.set_rtl(scroll_entity, is_turned);
 
     // Read authoritative clamped position and overflow from scroll physics
     let (scroll_x, scroll_y) = scroll_physics.clamped_position(scroll_entity);
@@ -1486,7 +1501,7 @@ pub fn handle_cursor_left(
     mut enter_state: ResMut<PointerEnterState>,
     subs_query: Query<&EventSubscriptions>,
     node_query: Query<&ComputedNode>,
-    ui_transforms: Query<&UiGlobalTransform>,
+    ui_transforms: Places,
 ) {
     for event in messages.read() {
         // It may be in the window of another screen now.

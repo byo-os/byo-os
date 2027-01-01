@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. What a loudspeaker plays, as a source of sound to record
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "Medhör"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "Ljud"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "Höj volymen"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "Sänk volymen"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "Mixer"
+
+#. Where people connect apps and devices with cables, as in an old telephone exchange
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "Kopplingsbord"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "Visa kanaler"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "Ljudmixer"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "Läge"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "Ljudtjänsten svarar inte."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "Ljudmixer kräver PipeWire."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "Ljud är inte tillgängligt"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "Appar"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "Appar som använder mikrofonen"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "Slå på ljudet"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "Volym"
+
+#. For sound, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "Utgång"
+
+#. For sound, such as a microphone
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "Ingång"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "Inga utgångsenheter"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "Inga ingångsenheter"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "Enheten har inget volymreglage"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "Förval ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "Flera enheter"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "Det går inte att ändra volym och enhet för enskilda appar på macOS än."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "Inga appar spelar upp ljud"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} ström"
+msgstr[1] "{count} strömmar"
+
+#. Where sound comes from: apps and microphones
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "Källor"
+
+#. Where sound goes, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "Mål"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr "Vänster"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr "Mitten"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "Bak vänster"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "Bak höger"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "Sida vänster"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "Sida höger"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "Kanal {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "Visa nivåer"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "Visa ingångsnivån"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "Slår på mikrofonen medan Ljudmixer är öppen"
+
+#~ msgid "Mono"
+#~ msgstr "Svartvit"

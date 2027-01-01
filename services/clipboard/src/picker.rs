@@ -8,6 +8,7 @@ use byo_clipboard::row::Row;
 use byo_kit::floating::{self, Floating, Rect};
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part, Parts, flag_if};
+use byo_kit::tr;
 
 /// How long to wait for someone to say where the caret is
 pub const PATIENCE: Duration = Duration::from_millis(300);
@@ -107,7 +108,7 @@ impl Picker {
             Anchor::Middle => (None, "middle"),
         };
         let place = Floating {
-            title: "Clipboard History",
+            title: tr!("Clipboard History"),
             width: SIZE.0,
             height: Some(SIZE.1),
             anchor,
@@ -130,7 +131,7 @@ impl Picker {
         page.view(&self.id("top"), class, |page| {
             page.view(&self.id("field"), "flex-1 min-w-0", |page| {
                 let props = [
-                    val("placeholder", "Search clipboard history"),
+                    val("placeholder", tr!("Search clipboard history")),
                     val("purpose", "search"),
                     val("spelling", "off"),
                     val("events", "input"),
@@ -142,12 +143,12 @@ impl Picker {
                 (
                     "do-settings",
                     "sf:gearshape fd:preferences-system",
-                    "Settings",
+                    tr!("Settings"),
                 ),
                 (
                     "do-app",
                     "sf:arrow.up.forward.app fd:window-new",
-                    "Open in Window",
+                    tr!("Open in Window"),
                 ),
             ] {
                 let props = [
@@ -219,16 +220,16 @@ impl Picker {
         let is_pinned = row.is_some_and(|r| r.is_pinned);
         let has_plain = row.is_some_and(|r| r.is_rich);
         let all = [
-            ("remove", "Delete", "ghost", row.is_some()),
+            ("remove", tr!("Delete"), "ghost", row.is_some()),
             (
                 "pin",
-                if is_pinned { "Unpin" } else { "Pin" },
+                if is_pinned { tr!("Unpin") } else { tr!("Pin") },
                 "ghost",
                 row.is_some(),
             ),
-            ("copy", "Copy", "default", row.is_some()),
-            ("plain", "Paste as Plain Text", "default", has_plain),
-            ("paste", "Paste", "primary", row.is_some()),
+            ("copy", tr!("Copy"), "default", row.is_some()),
+            ("plain", tr!("Paste as Plain Text"), "default", has_plain),
+            ("paste", tr!("Paste"), "primary", row.is_some()),
         ];
         let shown = all
             .into_iter()

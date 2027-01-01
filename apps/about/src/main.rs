@@ -4,12 +4,14 @@ use std::io;
 use std::sync::mpsc;
 
 use byo::{Command, Prop};
-use byo_about::{Facts, VERSION};
+use byo_about::Facts;
+use byo_kit::formats;
 use byo_kit::icons::decode;
 use byo_kit::opening;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 
 const APP: &str = "org.byo.About";
 const LOGO: &[u8] = include_bytes!("logo.png");
@@ -18,14 +20,30 @@ struct App {
     out: SharedOut,
     /// The number of the next request
     requests: u64,
+    logo: Option<Image>,
+    /// They are found again if the language changes, as their names are in it.
+    facts: fn() -> Facts,
 }
 
 impl App {
-    fn new(out: SharedOut, facts: &Facts) -> Self {
+    fn new(out: SharedOut, facts: fn() -> Facts) -> Self {
         out.batch(|em| em.upsert("app", "main", &[val("app-id", APP)]));
+        formats::observe(&out);
         let logo = decode(LOGO, 512).map(|picture| out.lock().upload(&picture));
+        let app = Self {
+            out,
+            requests: 0,
+            logo,
+            facts,
+        };
+        app.draw();
+        app
+    }
+
+    fn draw(&self) {
+        let facts = (self.facts)();
         let window = [
-            val("title", "About This Computer"),
+            val("title", tr!("About This Computer")),
             val("app-id", APP),
             val("width", "380"),
             flag("fixed"),
@@ -33,10 +51,9 @@ impl App {
         ];
         let mut page = Page::new(());
         page.put_with("app-window", "w", &window, |page| {
-            draw(logo.as_ref(), facts, page);
+            draw(self.logo.as_ref(), &facts, page);
         });
-        page.send(&out);
-        Self { out, requests: 0 }
+        page.send(&self.out);
     }
 
     /// Returns whether to go on, and whether it was handled, if that isn't clear.
@@ -76,6 +93,9 @@ impl App {
 
     /// Returns whether to go on.
     fn update(&mut self, commands: Vec<Command>) -> bool {
+        if formats::is_new(&commands) {
+            self.draw();
+        }
         for command in commands {
             let Command::Event {
                 kind,
@@ -100,7 +120,7 @@ impl App {
 
 /// The window about this computer
 fn draw(logo: Option<&Image>, facts: &Facts, page: &mut Page) {
-    let class = "w-full h-full flex flex-col items-center p-6 gap-1 skin-window-content rounded-b-concentric";
+    let class = "w-full h-full flex flex-col items-center p-6 gap-1 skin-window-content dir-auto rounded-b-concentric";
     let props = [
         val("class", class),
         val("events", "keydown"),
@@ -121,7 +141,7 @@ fn draw(logo: Option<&Image>, facts: &Facts, page: &mut Page) {
             }
             page.view("gap", "h-2 shrink-0", |_| ());
             page.text("name", "BYO/OS", "text-xl font-bold text-fg");
-            page.text("version", VERSION, "text-xs text-fg-muted");
+            page.text("version", &byo_about::version(), "text-xs text-fg-muted");
             page.view("gap2", "h-3 shrink-0", |_| ());
             for (i, (name, fact)) in facts.iter().enumerate() {
                 let row = "w-full flex flex-row gap-3 shrink-0";
@@ -139,14 +159,14 @@ fn draw(logo: Option<&Image>, facts: &Facts, page: &mut Page) {
             }
         });
         page.view("gap3", "h-3 shrink-0", |_| ());
-        let props = [val("label", "More Info…"), val("size", "sm")];
+        let props = [val("label", tr!("More Info…")), val("size", "sm")];
         page.put("button", "more", &props);
     });
 }
 
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
-    let mut app = App::new(SharedOut::new(io::stdout()), &byo_about::facts());
+    let mut app = App::new(SharedOut::new(io::stdout()), byo_about::facts);
     let (sender, inputs) = mpsc::channel();
     std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
     for commands in inputs {
@@ -166,7 +186,7 @@ mod tests {
     #[test]
     fn the_window() {
         let (out, take) = test_out();
-        let mut app = App::new(out, &vec![("Memory", "16 GB".into())]);
+        let mut app = App::new(out, || vec![("Memory", "16 GB".into())]);
         let mut send = |text: &str| (app.update(parse(text).unwrap()), take());
         let (_, out) = send("");
         assert!(

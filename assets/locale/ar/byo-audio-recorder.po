@@ -1,0 +1,249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "تسجيل جديد"
+
+#. Cuts off the beginning and end of a recording
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "قص الأطراف"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "التشغيل"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "تشغيل أو إيقاف مؤقت"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "الرجوع 10 ثوانٍ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "التقدم 10 ثوانٍ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "الانتقال إلى البداية"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "مسجل الصوت"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "تصدير"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Record"
+msgstr "تسجيل"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "الميكروفون الافتراضي"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "كلام (أحادي، 16 بت)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "موسيقى (ستيريو، 24 بت)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "لا توجد تسجيلات"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "اضغط على الزر الأحمر للبدء. يُحفظ التسجيل أولاً بأول."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "اختر \"تسجيل\" للبدء. يُحفظ التسجيل أولاً بأول."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "لم يُحدد أي تسجيل"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "جارٍ الحفظ…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "في انتظار الميكروفون…"
+
+#. A recording is being made
+#: apps/audio-recorder/src/draw.rs
+msgctxt "state"
+msgid "Recording"
+msgstr "جارٍ التسجيل"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "لا يوجد صوت من الميكروفون."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "لا يوجد صوت من الميكروفون. قد يكون صوته مكتومًا، أو قد يكون ميكروفون آخر محددًا."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "اسحب المقبضين لتحديد الجزء المراد الاحتفاظ به."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "يتبقى {length}."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "جارٍ القص…"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Stop Recording"
+msgstr "إيقاف التسجيل"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (الأصلي)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "\".{kind}\" ليس تنسيقًا مدعومًا."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "يمكنك تصدير ملفات WAV بدونه."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "تعذر بدء ffmpeg: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "فشل ffmpeg دون رسالة خطأ."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "قوطع هذا التسجيل وجرى استرداده. يتضمن كل شيء حتى لحظة المقاطعة."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "تعذرت إعادة تسمية التسجيل: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "تعذر نقل التسجيل إلى سلة المهملات: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "تصدير التسجيل"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "تعذر تصدير \"{name}\". {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "تسجيل {date} في {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "تعذر بدء التسجيل: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "تعذر فتح الملفات: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "تعذر قص التسجيل: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "جارٍ تصدير \"{name}\""
+
+#. The quality for recordings of people who talk, next to “Music”
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "الكلام"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "مجلد التطبيق"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "الميكروفون"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "الجودة"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "حفظ التسجيلات في"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "تراجع عن النقل إلى سلة المهملات"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "تراجع عن القص"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "إعادة النقل إلى سلة المهملات"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "إعادة القص"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "لم يعد موجودًا في سلة المهملات."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "تعذرت استعادة \"{name}\". {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "بُلغ الحد الأقصى لطول ملف WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "ليس ملف WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "لم يُسجل بهذا التطبيق"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "لن يتبقى شيء"
+
+#~ msgid "Record"
+#~ msgstr "تسجيل"
+
+#~ msgid "Stop Recording"
+#~ msgstr "إيقاف التسجيل"
+
+#~ msgid "Recording"
+#~ msgstr "جارٍ التسجيل"

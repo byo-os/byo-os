@@ -1,6 +1,7 @@
 //! Asking `byo-devices` and others for something, and what comes of their answers.
 
 use super::*;
+use byo_kit::{tr, tr_later, tr_now};
 
 impl Pages {
     pub(crate) fn ask(&mut self, target: &str, kind: &str, props: &[Prop], asked: Asked) {
@@ -41,19 +42,19 @@ impl Pages {
         );
         if is_for_sheet && is_address && get(props, "error") == Some("wrong") {
             // There is no code.
-            failed = Some("This address can’t be used. Check it, then try again.".to_owned());
+            failed = Some(tr!("This address can’t be used. Check it, then try again.").to_owned());
         }
         let why = get(props, "error").unwrap_or_default();
         let recovering = match (&self.sheet, why) {
-            (Some(Sheet::Kit { .. }), "wrong") => {
-                Some("These words are incorrect. Check them, then try again.")
-            }
-            (Some(Sheet::Kit { .. }), "unknown" | "no-server" | "no-address") => Some(
-                "This server has no account for this recovery kit. Check its address, then try again.",
+            (Some(Sheet::Kit { .. }), "wrong") => Some(tr!(
+                "These words are incorrect. Check them, then try again."
+            )),
+            (Some(Sheet::Kit { .. }), "unknown" | "no-server" | "no-address") => Some(tr!(
+                "This server has no account for this recovery kit. Check its address, then try again."
+            )),
+            (Some(Sheet::Digits { .. }), "wrong" | "unknown" | "no-server" | "no-address") => Some(
+                tr!("One of these addresses can’t be found. Check them, then try again."),
             ),
-            (Some(Sheet::Digits { .. }), "wrong" | "unknown" | "no-server" | "no-address") => {
-                Some("One of these addresses can’t be found. Check them, then try again.")
-            }
             _ => None,
         };
         if let (true, Some(why)) = (is_for_sheet, recovering) {
@@ -82,7 +83,7 @@ impl Pages {
                 None => self.take_kit(props, is_printed),
                 // Whoever has canceled it knows that.
                 Some(_) if get(props, "error") == Some("cancelled") => {}
-                Some(why) => self.tell("Can’t make a recovery kit", &why),
+                Some(why) => self.tell(tr!("Can’t make a recovery kit"), &why),
             },
             Asked::Digits => {
                 if let Some(Sheet::Digits {
@@ -104,8 +105,10 @@ impl Pages {
             Asked::Helped(name) => match failed {
                 None => {
                     self.close_sheet();
-                    let text = "If nobody else helps, they may have to wait until they can use their account.";
-                    self.tell(&format!("You’ve helped “{name}”"), text);
+                    let text = tr!(
+                        "If nobody else helps, they may have to wait until they can use their account."
+                    );
+                    self.tell(&tr!("You’ve helped “{name}”", name), text);
                 }
                 Some(why) => self.complain(why),
             },
@@ -114,7 +117,7 @@ impl Pages {
                 let is_code = matches!(&self.sheet, Some(Sheet::Code { .. }));
                 match (failed, wait) {
                     (Some(_), _) if is_code && get(props, "error") == Some("expired") => {
-                        self.complain("The code has expired. Sign in again.".to_owned());
+                        self.complain(tr!("The code has expired. Sign in again.").to_owned());
                     }
                     (Some(why), _) => self.complain(why),
                     (None, Some(wait)) => {
@@ -158,7 +161,7 @@ impl Pages {
                 // Someone didn't enter the password of this device, and knows that.
                 Some(_) if get(props, "error") == Some("cancelled") => self.complain(String::new()),
                 Some(_) if is_about_allowed(props, &self.sheet) => {
-                    self.complain(NOT_ALLOWED.to_owned());
+                    self.complain(tr_now!(NOT_ALLOWED).to_owned());
                 }
                 Some(why) => self.complain(why),
             },
@@ -186,7 +189,7 @@ impl Pages {
                         self.close_sheet();
                     }
                     if let Some(person) = trusted {
-                        let title = "Can’t choose this person for recovery";
+                        let title = tr!("Can’t choose this person for recovery");
                         self.ask(LINK, "trust", &[val("person", person)], Asked::Other(title));
                     }
                 }
@@ -223,7 +226,7 @@ impl Pages {
             }
             Asked::Confirmed(turn, has_allowed) => {
                 let failed = match has_allowed && is_refused(props) {
-                    true => Some(NOT_ALLOWED.to_owned()),
+                    true => Some(tr_now!(NOT_ALLOWED).to_owned()),
                     false => failed,
                 };
                 if let Some(Sheet::Pair(pair)) = &mut self.sheet
@@ -294,9 +297,10 @@ impl Pages {
                 self.log = Some(match (failed, log) {
                     (Some(why), _) => Err(why),
                     (None, Some(log)) => Ok(log),
-                    (None, None) => Err(
-                        "The service gave an answer that this app doesn’t understand.".to_owned(),
-                    ),
+                    (None, None) => Err(tr!(
+                        "The service gave an answer that this app doesn’t understand."
+                    )
+                    .to_owned()),
                 });
             }
             Asked::Grants(to) => {
@@ -311,7 +315,7 @@ impl Pages {
             }
             Asked::Granted(to) => {
                 if let Some(why) = failed {
-                    self.tell("Can’t change what is allowed", &why);
+                    self.tell(tr!("Can’t change what is allowed"), &why);
                 }
                 if self
                     .notices
@@ -334,7 +338,7 @@ impl Pages {
             }
             Asked::Elsewhere => {
                 if let Some(why) = failed {
-                    self.tell("Can’t open this", &why);
+                    self.tell(tr!("Can’t open this"), &why);
                 }
             }
             Asked::Contacts(text) => self.take_contacts(&text, props),
@@ -364,12 +368,12 @@ impl Pages {
             *is_busy = false;
             return;
         }
-        self.tell("Can’t make this change", &why);
+        self.tell(tr!("Can’t make this change"), &why);
     }
 }
 
 const NOT_ALLOWED: &str =
-    "Can’t allow these things without asking. Clear the checkboxes, then try again.";
+    tr_later!("Can’t allow these things without asking. Clear the checkboxes, then try again.");
 
 /// Whether the service has refused what was checked, and not the confirmation itself
 fn is_refused(props: &[Prop]) -> bool {

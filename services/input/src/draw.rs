@@ -4,6 +4,7 @@ use byo::Prop;
 use byo::screens::Place;
 use byo_kit::out::{clean, val};
 use byo_kit::page::{Page, Part, cut};
+use byo_kit::tr;
 
 use crate::engine::Choices;
 use crate::place::EDGE;
@@ -178,7 +179,7 @@ fn draw_line(id: &str, content: &Content, lang: &str, page: &mut Page) {
             page.view(&row, "flex-row items-center gap-3 px-2 py-1", |page| {
                 page.text(&format!("{id}-what"), what, "text-sm text-fg max-w-[320px]");
                 if *can_fetch {
-                    let props = [val("label", "Download"), val("size", "sm")];
+                    let props = [val("label", tr!("Download")), val("size", "sm")];
                     page.put("button", &format!("{id}-fetch"), &props);
                 }
             });

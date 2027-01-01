@@ -1,0 +1,475 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "הפתחה חייבת להיות מספר."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "דואר"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "החשבון לא קיים."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "זו אינה כתובת דוא״ל תקינה."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "לא נמצאו שרתים לכתובת הזו."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "החשבון הזה כבר נוסף."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "הזינו את הסיסמה."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "לא ניתן היה לכתוב בדיסק: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "לא ניתן היה למחוק חלק מהנתונים של החשבון: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "הודעה שהועברה"
+
+#. Who sent an email, in front of the name
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "מאת"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "נושא"
+
+#. The people who get an email
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "אל"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "עותק"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "הודעה מאת {who}:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "בתאריך {date}, הודעה מאת {who}:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "לפני שיישומים אחרים יוכלו להתחבר, עליכם להפעיל את IMAP בהגדרות באתר של הספק."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google דורשת סיסמת יישום במקום הסיסמה הרגילה שלכם. כדי ליצור סיסמה כזו, נדרש אימות דו־שלבי."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple דורשת סיסמה ייעודית ליישום במקום הסיסמה הרגילה שלכם."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft מקבלת רק יישומים שרשומים אצלה, ואינה מקבלת סיסמאות מאחרים. ״דואר״ אינו רשום."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo דורשת סיסמת יישום במקום הסיסמה הרגילה שלכם. צרו אותה בהגדרות החשבון שלכם."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL דורשת סיסמת יישום במקום הסיסמה הרגילה שלכם. צרו אותה בהגדרות החשבון שלכם."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail דורשת סיסמת יישום במקום הסיסמה הרגילה שלכם. צרו אותה בהגדרות שלה."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online דורשת את הסיסמה הנפרדת שלה ליישומי דוא״ל, שאפשר להגדיר במרכז הלקוחות."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "יישומים אחרים יכולים להתחבר רק דרך Proton Mail Bridge. אם הוא פועל במחשב הזה, הזינו את השרתים והסיסמה שהוא מציג."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "ייתכן שהספק הזה לא מאפשר להתחבר עם סיסמה."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "״{address}״ אינה כתובת דוא״ל תקינה."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "הזינו לפחות נמען אחד."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "הגודל הכולל של הקבצים המצורפים לא יכול לעלות על 50 MB."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "הטיוטה לא קיימת."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "לא ניתן לקרוא את ״{file}״: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "החיבור אבד לפני שהשרת אישר את ההודעה הזו, ולכן ייתכן שהיא נשלחה. בדקו בתיקייה ״דואר שנשלח״ או שאלו את הנמען לפני שתשלחו אותה שוב."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "ניתן לצרף רק קבצים."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "השרת {server} לא מציע הצפנה בפתחה {port}."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "השרת סגר את החיבור."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "הוא לא מאפשר להתחבר עם סיסמה"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "התיקייה לא קיימת."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "ההודעה הזו כבר לא קיימת."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "לא צוין קובץ."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "הקובץ לא קיים."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "הנתיב חייב להתחיל בלוכסן."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "הקובץ הזה יכול לפעול כתוכנית, ולכן ניתן רק לשמור אותו, לא לפתוח אותו."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "לא ניתן היה לשמור את הקובץ: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "סימון כנקרא"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "סימון כלא נקרא"
+
+#. The verb: mark a message with a flag
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "סימון בדגל"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "הסרת הדגל"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "הדגל חייב להיות ״seen״ או ״flagged״."
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+msgid "Archive"
+msgstr "העברה לארכיון"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "העברה לדואר הזבל"
+
+#. What was done to messages and can be undone
+#: services/mail/src/lists.rs
+msgctxt "message"
+msgid "Move"
+msgstr "העברה"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "לא ניתן להעביר הודעות בין חשבונות."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "ההודעה הזו כבר נמצאת בפח."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "ניתן לרוקן רק את הפח ואת דואר הזבל."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "אין פעולה לבטל."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "לא צוין טקסט לחיפוש."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "אין חשבונות."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "ההודעה הזו גדולה מדי להצגה."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "לא ניתן ליצור קשר עם השרת כרגע."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "שם המשתמש או הסיסמה שגויים."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "האישור של השרת אינו מהימן."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "הסיסמאות שלכם נעולות."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "לא נשמרה סיסמה לחשבון הזה."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "ההודעה הזו נמצאת בהעברה."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "ההודעה הזו כבר לא נמצאת בשרת."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "לא ניתן היה ליצור בשרת את התיקייה ״{name}״: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(ללא נושא)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "הורדת ״{subject}״"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "לא ניתן היה לבצע שינוי בשרת"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "הודעה חדשה אחת"
+msgstr[1] "שתי הודעות חדשות"
+msgstr[2] "{count} הודעות חדשות"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "תשובה"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "לא ניתן היה להעביר את ההודעה לארכיון"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "שליחת ״{subject}״"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "שם השרת אינו תקין."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "הפתחה אינה תקינה."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "ללא הצפנה, ניתן להשתמש רק בשרתים במחשב הזה."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "השרת דחה את שם המשתמש או הסיסמה: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "האישור של {server} אינו מהימן: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "השרת השיב: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "השרת שלח תגובה לא צפויה: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "השרת לא מגיב."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "השרת סירב לחיבור."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "תוקפו פג, או שהשעון של המחשב הזה שגוי"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "הוא עדיין לא בתוקף, או שהשעון של המחשב הזה שגוי"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "הוא מיועד לשרת אחר"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "הוא נשלל"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "הוא לא נחתם על ידי רשות שהמחשב הזה נותן בה אמון. ייתכן שמישהו מיירט את החיבור"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "הוא לא תקין"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "השרת {server} לא נמצא."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "השרת {server} לא מציע חיבור מוצפן בפתחה {port}."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "ההודעה הזו גדולה מדי. השרת מקבל הודעות בגודל של עד {limit} MB."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "השרת לא תומך בתווים מיוחדים בכתובות."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "אחת מהכתובות אינה תקינה."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "דואר נכנס"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "טיוטות"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Sent"
+msgstr "דואר שנשלח"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "ארכיון"
+
+#. The folder for unwanted messages
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "דואר זבל"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "כל הדואר"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "התיקייה השתנתה בשרת."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "הטיוטה הזו כבר לא קיימת."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "אין חשבון שאפשר לשלוח ממנו."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "ההודעה הזו כבר נשלחת."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "ההודעה הזו נשלחת."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "לא ניתן היה לצרף את ״{name}״: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "ההודעה הזו כבר נשלחה."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "לא ניתן היה לשלוח את ״{subject}״"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "החשבון שבו היא נכתבה כבר לא קיים."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "ההודעה נשלחה, אבל לא ניתן היה להוסיף אותה לתיקייה ״דואר שנשלח״: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "העברה"
+
+#~ msgid "Sent"
+#~ msgstr "נשלחה"

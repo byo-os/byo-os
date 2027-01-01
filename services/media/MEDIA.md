@@ -35,7 +35,7 @@ Flags can also be `true` or `false`.
 |---|---|
 | `!state` | Something is different now. It has everything that there is to know, see below |
 | `!position` | `position` in seconds, about twice a second while it plays |
-| `!tracks` | Which sound and subtitles there are, one per line: `audio 1 chosen English` or `sub 2 - Director (de)` |
+| `!tracks` | Which sound and subtitles there are, one per line: `audio 1 chosen English` or `sub 2 - Director (German)` |
 | `!chapters` | Where the chapters of the file begin, in seconds, and what they are called, one per line: `61.50 The letter`. A name can be missing |
 | `!press` | `button`: one of `buttons`. A double-click is `full`, for full screen |
 

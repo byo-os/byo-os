@@ -6,6 +6,7 @@ use std::fmt::Write;
 use byo_kit::formats;
 use byo_kit::objects::{is, share, text};
 pub use byo_kit::pace::{Pace, runs};
+use byo_kit::{tr, trc};
 
 use crate::draw::{Look, Part, quote};
 use crate::{Object, live};
@@ -13,7 +14,7 @@ use crate::{Object, live};
 /// The line below the bar
 fn details(task: &Object, pace: &Pace) -> String {
     match text(task, "state") {
-        "done" => return "Done".to_owned(),
+        "done" => return trc!("state", "Done").to_owned(),
         "failed" => return String::new(),
         _ => {}
     }
@@ -22,30 +23,34 @@ fn details(task: &Object, pace: &Pace) -> String {
     let known = |name| text(task, name).parse::<f64>().ok();
     let show = |count: f64| match is_size {
         true => formats::bytes(count as u64),
-        false => count.to_string(),
+        false => formats::number(count, 2),
     };
     match (known("done"), known("total").filter(|t| *t > 0.0)) {
         (Some(done), Some(total)) if is_size => {
             parts.push(formats::part(done as u64, total as u64));
         }
         (Some(done), Some(total)) => {
-            let unit = match text(task, "unit") {
-                "" => String::new(),
-                unit => format!(" {unit}"),
-            };
-            parts.push(format!("{done} of {total}{unit}"));
+            let (done, total) = (show(done), show(total));
+            parts.push(match text(task, "unit") {
+                "" => tr!("{done} of {total}", done, total),
+                // Translators: {unit} is what is counted, such as “files”
+                unit => tr!("{done} of {total} {unit}", done, total, unit),
+            });
         }
         (Some(done), None) => parts.push(show(done)),
-        _ => parts.extend(share(task).map(|s| format!("{:.0}%", (s * 100.0).floor()))),
+        _ => parts.extend(share(task).map(|s| formats::percent((s * 100.0).floor() / 100.0))),
     }
     match text(task, "state") {
-        "paused" => parts.push("paused".to_owned()),
+        "paused" => parts.push(tr!("paused").to_owned()),
         // If it says what for, that is enough.
         "waiting" if !text(task, "status").is_empty() => {}
-        "waiting" => parts.push("waiting".to_owned()),
+        // Translators: The state of a task, in a list such as “45 %, waiting”
+        "waiting" => parts.push(tr!("waiting").to_owned()),
         _ => {
             if let Some(rate) = pace.rate().filter(|r| is_size && *r >= 1.0) {
-                parts.push(format!("{}/s", formats::bytes(rate as u64)));
+                let size = formats::bytes(rate as u64);
+                // Translators: How fast something goes: “3 MB/s”
+                parts.push(tr!("{size}/s", size));
             }
             parts.extend(pace.left(task).and_then(formats::left));
         }
@@ -109,7 +114,8 @@ pub const LIST: &str = "tasks-list";
 pub fn none(look: &Look) -> Part {
     let commands = format!(
         "+view tasks-none class=\"p-3\" {{
-            +text tasks-none-t content=\"No tasks\" class=\"text-sm {}\" }}",
+            +text tasks-none-t content={} class=\"text-sm {}\" }}",
+        quote(tr!("No tasks")),
         look.faint
     );
     Part::new("tasks-none", commands)
@@ -117,9 +123,10 @@ pub fn none(look: &Look) -> Part {
 
 /// Below all of them: the page of Task Manager that has more about them
 pub fn more() -> Part {
-    let commands = String::from(
-        "+view tasks-more class=\"flex flex-row justify-end p-1.5 border-t border-line\" {
-            +button tasks-app label=\"Open Task Manager\" size=sm variant=ghost events=press }",
+    let commands = format!(
+        "+view tasks-more class=\"flex flex-row justify-end p-1.5 border-t border-line\" {{
+            +button tasks-app label={} size=sm variant=ghost events=press }}",
+        quote(tr!("Open Task Manager"))
     );
     Part {
         keeps: true,

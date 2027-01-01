@@ -3,10 +3,11 @@
 
 use crate::engine::{Composition, Engine, Key, Kind, Mode};
 use crate::hangul::{self, Letter, Syllable};
+use byo_kit::tr_later;
 
 static MODES: [Mode; 1] = [Mode {
     id: "hangul",
-    name: "Hangul",
+    name: tr_later!("Hangul"),
     mark: "한",
 }];
 

@@ -1,0 +1,597 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "Новий сеанс…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "Новий сеанс у тій самій папці"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "Показати попередні сеанси"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "Вкласти файли…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "Прибрати зі списку"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "Копіювати останню відповідь"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "Копіювати розмову"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "Вставити зображення або файли"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "Знайти сеанс…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "Сеанс"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "Перейти до сеансу, що очікує"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "Наступний сеанс"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "Попередній сеанс"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "Прокрутити до кінця"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "Агент"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "Додати агента…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "Додати з реєстру…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "Керувати агентами"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "Показувати роздуми"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "Агенти"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "Новий сеанс"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent} у папці «{folder}»"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "Попередні сеанси"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "Очікує на вас"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "Працює…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "Запуск…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "Потрібен вхід"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "Завершено"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Готово"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "Показати раніші"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "Почніть сеанс"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Агенти, такі як Claude Code і Codex, працюють із файлами в папці."
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "Буде надіслано {count} повідомлення, коли агент закінчить. Наступне: {first}"
+msgstr[1] "Буде надіслано {count} повідомлення, коли агент закінчить. Наступне: {first}"
+msgstr[2] "Буде надіслано {count} повідомлень, коли агент закінчить. Наступне: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "Повідомлення: {name}. Введіть @, щоб додати файли"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "Вкласти файли"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used} із {total}"
+
+#. Sends the message as soon as the agent has finished what it is doing
+#: apps/agents/src/draw.rs
+msgctxt "button"
+msgid "Queue"
+msgstr "До черги"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "Додати агента"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "Додавання з реєстру"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "Відкрити посилання"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} буде завантажено."
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "або {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} не встановлено."
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "Виберіть агента"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "Агент може читати й змінювати файли в цій папці та запускати програми."
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "Менше інформації"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "Запустити"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "Агент"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} очікує. Якщо відкрилося вікно браузера, продовжте там."
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} самостійно керує входом і зберігає потрібне. Ця програма ніколи не бачить вашого пароля чи ключа."
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "Цей агент не повідомляє, як увійти. Запустіть його один раз у терміналі, щоб увійти."
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "без аргументів"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "У терміналі: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "У терміналі: {command}, зі змінними {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "Додайте будь-яку програму, що підтримує Agent Client Protocol через stdin і stdout. Команду має бути вказано на її вебсайті."
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "Команда, наприклад my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "Змінні середовища, наприклад NAME=value, по одній у рядку"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "З реєстру…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Агенти з реєстру Agent Client Protocol. Їх створили сторонні розробники, і ніхто в BYO/OS їх не перевіряв. Вони завантажуються, коли ви їх запускаєте."
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "Завантаження списку…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "Не вдалося завантажити список: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "Завантажується під час запуску"
+
+#. The state of an agent, which is a program
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "Установлено"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "Не встановлено"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "Це посилання написав агент. Воно веде на:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "Це посилання написав агент. Це не вебсайт, тому його можна лише скопіювати:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "Служба агентів не працює"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "Виберіть папку"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "Цієї папки не існує"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "Не вдалося це зробити"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "Служба агентів не відповіла."
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "Виберіть папку для агента"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "Останній використаний"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "Нові сеанси"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "Агент"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "Показувати роздуми агента"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "Сповіщати, коли агент закінчив або очікує"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "Лише якщо його сеанс не видно"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "Ще {count} рядок"
+msgstr[1] "Ще {count} рядки"
+msgstr[2] "Ще {count} рядків"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "Це зображення не можна показати ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "Новий, {count} рядок"
+msgstr[1] "Новий, {count} рядки"
+msgstr[2] "Новий, {count} рядків"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "Рядок {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "Ще {count} рядок тут не показано"
+msgstr[1] "Ще {count} рядки тут не показано"
+msgstr[2] "Ще {count} рядків тут не показано"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "Виведення термінала більше недоступне"
+
+#: apps/agents/src/stage.rs
+msgctxt "process"
+msgid "Finished"
+msgstr "Завершено"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "Завершено зі станом {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "Завершено сигналом {signal}"
+
+#. The state of a step that hasn’t begun yet
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "Очікує"
+
+#. The state of a command or tool of an agent
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "Виконується"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "Помилка"
+
+#. Someone has stopped this step
+#: apps/agents/src/stage.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "Зупинено"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "Щось"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "З {name}"
+
+#. What the agent has thought before it answered
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "Роздуми"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} с)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} хв)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "Цей сеанс закрито"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "Цей сеанс ще не почався"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "Запуск {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "Якщо агента не встановлено, його спершу буде завантажено, що може тривати певний час."
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "Зупинення {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} очікує вашої відповіді"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} працює…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "Увійдіть у {name}, щоб продовжити"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "Перезапустити"
+
+#. The steps that an agent is going to take. A noun
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "План"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "План, виконано {done} із {total}"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "Дозволити {name} виконати команду?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "Дозволити {name} щось прочитати?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "Дозволити {name} внести зміни?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "Дозволити {name} щось видалити?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "Дозволити {name} щось перемістити?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "Дозволити {name} щось шукати?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "Дозволити {name} виконати код?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "Дозволити {name} доступ до мережі?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "Дозволити {name} перейти в інший режим?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "Дозволити {name} скористатися інструментом?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "Дозволити {name} прочитати файл поза його папкою?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "Дозволити {name} змінити файл, який визначає, що дозволено програмам?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "Дозволити {name} змінити файл поза його папкою?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} має запитання"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "Дозволити {name} відкрити вебсайт?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "Команда"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "Опис від агента"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "Посилання"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}, з рядка {line}"
+
+#. Which lines of a file an agent wants to read
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "Рядки"
+
+#. An environment variable of a program
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "Змінна"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (необов’язково)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "Дозволити в «{folder}» у цьому сеансі"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "Дозволити файл у цьому сеансі"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "Дозволити команду в цьому сеансі"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "Відхилити"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "Відкрити в Браузері"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "Не відкривати"
+
+#. Questions of the agent that come after this one
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "Ще {count}"
+msgstr[1] "Ще {count}"
+msgstr[2] "Ще {count}"
+
+#~ msgid "Queue"
+#~ msgstr "Поставити в чергу"
+
+#~ msgid "Finished"
+#~ msgstr "Завершено"
+
+#~ msgid "Stopped"
+#~ msgstr "Зупинено"

@@ -1,6 +1,7 @@
 //! Plain text: how it is written in files, and where things are in it.
 
 use crate::pages::Page;
+use byo_kit::tr_later;
 
 /// The code page of Windows in Western Europe, of which Latin-1 is a part
 const WESTERN: u32 = 1252;
@@ -85,7 +86,7 @@ pub struct Decoded {
 /// `None` if it isn't text.
 pub fn decode(bytes: &[u8]) -> Option<Decoded> {
     let mut loses = Vec::new();
-    let is_broken = "unreadable characters";
+    let is_broken = tr_later!("unreadable characters");
     let utf16 = |bytes: &[u8], read: fn([u8; 2]) -> u16| {
         let units = bytes
             .as_chunks::<2>()
@@ -140,7 +141,7 @@ pub fn decode(bytes: &[u8]) -> Option<Decoded> {
         () => LineEnd::Lf,
     };
     if [windows, old, unix].iter().filter(|n| **n > 0).count() > 1 {
-        loses.push("mixed line endings".into());
+        loses.push(tr_later!("mixed line endings").into());
     }
     let mut text = match windows + old {
         0 => text,
@@ -149,7 +150,7 @@ pub fn decode(bytes: &[u8]) -> Option<Decoded> {
     // The field has spaces instead of them.
     if text.contains(is_hidden) {
         text = text.replace(is_hidden, " ");
-        loses.push("control characters".into());
+        loses.push(tr_later!("control characters").into());
     }
     let format = Format {
         encoding,

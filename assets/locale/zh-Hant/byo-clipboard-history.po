@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "刪除未釘選的項目"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "清除記錄…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "複製為純文字"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "剪貼簿"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "所有項目"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "剪貼簿記錄已關閉。你可以在「設定」中開啟。"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "已暫停。不會加入新項目。"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "無法使用剪貼簿記錄"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard 未執行。"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "未選取項目"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "你複製的項目會顯示在這裡。在任何 App 中按 {keys} 即可貼上。"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "沒有項目"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "要清除剪貼簿記錄嗎？"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "所有項目都會刪除，包括已釘選的項目。此動作無法復原。"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "清除瀏覽記錄"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "保留剪貼簿記錄"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "關閉此功能會刪除記錄，包括已釘選的項目"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "立即貼上所選項目"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "關閉時，只會複製你選擇的項目"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "鍵盤快速鍵"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "範例：Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "限制"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "數量上限"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "不計入已釘選的項目"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "保留時間"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1 天"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7 天"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30 天"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1 年"
+
+#. How long what was copied is kept
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "永久"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "總大小上限"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "單一項目大小上限"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "包含影像"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "將記錄儲存到磁碟"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "檔案未加密。關閉時，記錄會在你登出時刪除。"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "忽略的 App"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "App ID，以空格分隔。一律會忽略密碼管理程式。"

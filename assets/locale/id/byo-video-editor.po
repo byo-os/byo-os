@@ -1,0 +1,714 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "New Project"
+msgstr "Proyek Baru"
+
+#: apps/video-editor/src/draw.rs
+msgid "Open Project…"
+msgstr "Buka Proyek…"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Save Project"
+msgstr "Simpan Proyek"
+
+#: apps/video-editor/src/draw.rs
+msgid "Save Project As…"
+msgstr "Simpan Proyek Sebagai…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos or Audio…"
+msgstr "Tambah Video atau Audio…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio Only…"
+msgstr "Ekspor Audio Saja…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Share Last Export…"
+msgstr "Bagikan Ekspor Terakhir…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Split at Playhead"
+msgstr "Bagi di Playhead"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim Start to Playhead"
+msgstr "Pangkas Awal hingga Playhead"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim End to Playhead"
+msgstr "Pangkas Akhir hingga Playhead"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Clip"
+msgstr "Klip"
+
+#. The verb: cut off the edges of a picture
+#: apps/video-editor/src/draw.rs
+msgid "Crop"
+msgstr "Pangkas"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Horizontally"
+msgstr "Balikkan secara Horizontal"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Vertically"
+msgstr "Balikkan secara Vertikal"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate Missing File…"
+msgstr "Temukan File yang Hilang…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Audio…"
+msgstr "Tambah Audio…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Remove Added Audio"
+msgstr "Hapus Audio Tambahan"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original Audio"
+msgstr "Audio Asli"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Pemutaran"
+
+#: apps/video-editor/src/draw.rs
+msgid "Play or Pause"
+msgstr "Putar atau Jeda"
+
+#. Plays the video backwards
+#: apps/video-editor/src/draw.rs
+msgid "Rewind"
+msgstr "Mundur Cepat"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fast Forward"
+msgstr "Maju Cepat"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Frame"
+msgstr "Bingkai Sebelumnya"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Frame"
+msgstr "Bingkai Berikutnya"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Cut"
+msgstr "Potongan Sebelumnya"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Cut"
+msgstr "Potongan Berikutnya"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to Start"
+msgstr "Ke Awal"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to End"
+msgstr "Ke Akhir"
+
+#: apps/video-editor/src/draw.rs
+msgid "Show Details"
+msgstr "Tampilkan Detail"
+
+#. Any proportions when cropping
+#: apps/video-editor/src/draw.rs
+msgctxt "crop"
+msgid "Free"
+msgstr "Bebas"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Asli"
+
+#: apps/video-editor/src/draw.rs
+msgid "16:9 (widescreen)"
+msgstr "16:9 (layar lebar)"
+
+#: apps/video-editor/src/draw.rs
+msgid "9:16 (portrait)"
+msgstr "9:16 (potret)"
+
+#: apps/video-editor/src/draw.rs
+msgid "1:1 (square)"
+msgstr "1:1 (persegi)"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Video Editor"
+msgstr "Editor Video"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Export"
+msgstr "Ekspor"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Add Videos or Audio"
+msgstr "Tambah Video atau Audio"
+
+#: apps/video-editor/src/draw.rs
+msgid "Delete Clip"
+msgstr "Hapus Klip"
+
+#: apps/video-editor/src/draw.rs
+msgid "The file may have been moved, renamed or deleted, or can’t be read."
+msgstr "File mungkin telah dipindahkan, diganti namanya, atau dihapus, atau tidak dapat dibaca."
+
+#: apps/video-editor/src/draw.rs
+msgid "Preview unavailable"
+msgstr "Pratinjau tidak tersedia"
+
+#: apps/video-editor/src/draw.rs
+msgid "You may still be able to export it."
+msgstr "Anda mungkin masih dapat mengekspornya."
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/export.rs
+msgid "Audio only"
+msgstr "Hanya audio"
+
+#: apps/video-editor/src/draw.rs
+msgid "The picture is black here."
+msgstr "Gambar di sini hitam."
+
+#. Lets someone choose a file that can’t be found any more
+#: apps/video-editor/src/draw.rs
+msgid "Locate…"
+msgstr "Temukan…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Opening…"
+msgstr "Membuka…"
+
+#: apps/video-editor/src/draw.rs
+msgid "No Videos"
+msgstr "Tidak Ada Video"
+
+#: apps/video-editor/src/draw.rs
+msgid "Drop videos here"
+msgstr "Letakkan video di sini"
+
+#: apps/video-editor/src/draw.rs
+msgid "Cut, combine and crop videos, and convert them to other formats. The original files aren’t changed."
+msgstr "Potong, gabungkan, dan pangkas video, lalu konversikan ke format lain. File asli tidak diubah."
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos…"
+msgstr "Tambah Video…"
+
+#: apps/video-editor/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} piksel"
+
+#: apps/video-editor/src/draw.rs
+msgid "Aspect ratio"
+msgstr "Rasio aspek"
+
+#: apps/video-editor/src/draw.rs
+msgid "Apply to All Clips"
+msgstr "Terapkan ke Semua Klip"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/video-editor/src/draw.rs
+msgid "Change Crop…"
+msgstr "Ubah Pangkasan…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop…"
+msgstr "Pangkas…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Clip audio"
+msgstr "Audio klip"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume"
+msgstr "Volume"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume above 100% can only be heard in the exported file."
+msgstr "Volume di atas 100% hanya dapat didengar dalam file yang diekspor."
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio track"
+msgstr "Trek audio"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade in"
+msgstr "Muncul perlahan"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade out"
+msgstr "Hilang perlahan"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Normal"
+msgstr "Normal"
+
+#: apps/video-editor/src/draw.rs
+msgid "Speed"
+msgstr "Kecepatan"
+
+#: apps/video-editor/src/draw.rs
+msgid "Project audio"
+msgstr "Audio proyek"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio…"
+msgstr "Ekspor Audio…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Reading files…"
+msgstr "Membaca file…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Exported “{name}” ({size})"
+msgstr "“{name}” diekspor ({size})"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "Mengekspor “{name}”"
+
+#: apps/video-editor/src/draw.rs
+msgid "Do you want to save this project?"
+msgstr "Apakah Anda ingin menyimpan proyek ini?"
+
+#: apps/video-editor/src/draw.rs
+msgid "Your edits will be lost if you don’t save them. The original videos aren’t changed."
+msgstr "Editan Anda akan hilang jika tidak disimpan. Video asli tidak diubah."
+
+#: apps/video-editor/src/draw.rs
+msgid "About {size}"
+msgstr "Sekitar {size}"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "Beberapa klip menggunakan HDR, yang tidak dapat dikonversi dengan baik oleh versi ffmpeg ini (tanpa zscale). Warna akan terlihat lebih pucat."
+
+#: apps/video-editor/src/draw.rs
+msgid "Fewer Options"
+msgstr "Lebih Sedikit Pilihan"
+
+#: apps/video-editor/src/draw.rs
+msgid "More Options"
+msgstr "Pilihan Lainnya"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/dtk"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio bit rate"
+msgstr "Laju bit audio"
+
+#: apps/video-editor/src/draw.rs
+msgid "Format"
+msgstr "Format"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "size"
+msgid "Original"
+msgstr "Asli"
+
+#: apps/video-editor/src/draw.rs
+msgid "Resolution"
+msgstr "Resolusi"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Original"
+msgstr "Asli"
+
+#: apps/video-editor/src/draw.rs
+msgid "Frame rate"
+msgstr "Laju bingkai"
+
+#: apps/video-editor/src/draw.rs
+msgid "Codec"
+msgstr "Codec"
+
+#. What the exported video should have: a certain quality or a certain file size
+#: apps/video-editor/src/draw.rs
+msgid "Target"
+msgstr "Target"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "Quality"
+msgstr "Kualitas"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "File size"
+msgstr "Ukuran file"
+
+#: apps/video-editor/src/draw.rs
+msgid "Use hardware encoding if available"
+msgstr "Gunakan pengenkodean perangkat keras jika tersedia"
+
+#: apps/video-editor/src/draw.rs
+msgid "Much faster, but the file is slightly larger."
+msgstr "Jauh lebih cepat, tetapi file sedikit lebih besar."
+
+#: apps/video-editor/src/draw.rs
+msgid "WebM uses Opus audio."
+msgstr "WebM menggunakan audio Opus."
+
+#: apps/video-editor/src/export.rs
+msgid "High quality, almost no visible loss"
+msgstr "Kualitas tinggi, hampir tanpa penurunan yang terlihat"
+
+#: apps/video-editor/src/export.rs
+msgid "Web, plays everywhere"
+msgstr "Web, dapat diputar di mana saja"
+
+#: apps/video-editor/src/export.rs
+msgid "Smallest file size"
+msgstr "Ukuran file terkecil"
+
+#: apps/video-editor/src/export.rs
+msgid "Animated GIF, without sound"
+msgstr "GIF animasi, tanpa suara"
+
+#: apps/video-editor/src/export.rs
+msgid "Without encoding, fast and lossless"
+msgstr "Tanpa pengenkodean, cepat dan lossless"
+
+#: apps/video-editor/src/export.rs
+msgid "H.264 (most compatible)"
+msgstr "H.264 (paling kompatibel)"
+
+#: apps/video-editor/src/export.rs
+msgid "HEVC (about half the size)"
+msgstr "HEVC (sekitar setengah ukuran)"
+
+#: apps/video-editor/src/export.rs
+msgid "AV1 (even smaller, but slow)"
+msgstr "AV1 (lebih kecil lagi, tetapi lambat)"
+
+#: apps/video-editor/src/export.rs
+msgid "QuickTime (MOV)"
+msgstr "QuickTime (MOV)"
+
+#: apps/video-editor/src/export.rs
+msgid "Matroska (MKV)"
+msgstr "Matroska (MKV)"
+
+#: apps/video-editor/src/export.rs
+msgid "FLAC (lossless)"
+msgstr "FLAC (lossless)"
+
+#: apps/video-editor/src/export.rs
+msgid "WAV (lossless)"
+msgstr "WAV (lossless)"
+
+#: apps/video-editor/src/export.rs
+msgid "Same as original"
+msgstr "Sama dengan asli"
+
+#: apps/video-editor/src/export.rs
+msgid "There’s nothing to export."
+msgstr "Tidak ada yang dapat diekspor."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips from different files requires encoding."
+msgstr "Menggabungkan klip dari file yang berbeda memerlukan pengenkodean."
+
+#: apps/video-editor/src/export.rs
+msgid "The clips use different audio tracks."
+msgstr "Klip menggunakan trek audio yang berbeda."
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "Pemangkasan, rotasi, efek muncul dan hilang perlahan, serta perubahan kecepatan atau volume memerlukan pengenkodean."
+
+#: apps/video-editor/src/export.rs
+msgid "Added audio requires encoding."
+msgstr "Audio tambahan memerlukan pengenkodean."
+
+#: apps/video-editor/src/export.rs
+msgid "This project has no picture. Choose “Audio only” instead."
+msgstr "Proyek ini tidak memiliki gambar. Pilih “Hanya audio” sebagai gantinya."
+
+#: apps/video-editor/src/export.rs
+msgid "This format can’t be cut precisely without encoding."
+msgstr "Format ini tidak dapat dipotong dengan tepat tanpa pengenkodean."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips of a rotated video requires encoding."
+msgstr "Menggabungkan klip dari video yang diputar memerlukan pengenkodean."
+
+#: apps/video-editor/src/export.rs
+msgid "Still checking where this video can be cut."
+msgstr "Masih memeriksa di mana video ini dapat dipotong."
+
+#: apps/video-editor/src/export.rs
+msgid "All cuts are exact."
+msgstr "Semua potongan tepat."
+
+#: apps/video-editor/src/export.rs
+msgid "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "Video akan dimulai {much} dtk {way, select, earlier {lebih awal} other {lebih lambat}}, pada {there}, bukan {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "Satu klip akan dimulai {much} dtk {way, select, earlier {lebih awal} other {lebih lambat}}, pada {there}, bukan {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count} klip tidak akan dimulai di titik potongan Anda. Yang pertama dimulai {much} dtk {way, select, earlier {lebih awal} other {lebih lambat}}, pada {there}, bukan {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "Exact cuts require encoding."
+msgstr "Potongan yang tepat memerlukan pengenkodean."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining several clips requires encoding."
+msgstr "Menggabungkan beberapa klip memerlukan pengenkodean."
+
+#: apps/video-editor/src/export.rs
+msgid "Fades and speed or volume changes require encoding."
+msgstr "Efek muncul dan hilang perlahan serta perubahan kecepatan atau volume memerlukan pengenkodean."
+
+#: apps/video-editor/src/export.rs
+msgid "The project’s audio differs from the file’s audio."
+msgstr "Audio proyek berbeda dari audio file."
+
+#: apps/video-editor/src/export.rs
+msgid "This clip has no audio."
+msgstr "Klip ini tidak memiliki audio."
+
+#: apps/video-editor/src/export.rs
+msgid "No audio format supports {codec}."
+msgstr "Tidak ada format audio yang mendukung {codec}."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/job.rs
+#: apps/video-editor/src/main.rs
+msgid "“{name}” no longer exists."
+msgstr "“{name}” tidak ada lagi."
+
+#: apps/video-editor/src/export.rs
+msgid "You can export up to {most} clips at once. Export the project in parts, then combine them."
+msgstr "Anda dapat mengekspor hingga {most} klip sekaligus. Ekspor proyek dalam beberapa bagian, lalu gabungkan."
+
+#: apps/video-editor/src/export.rs
+msgid "This folder’s name contains unsupported characters."
+msgstr "Nama folder ini berisi karakter yang tidak didukung."
+
+#: apps/video-editor/src/export.rs
+msgid "No file format supports this audio."
+msgstr "Tidak ada format file yang mendukung audio ini."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/main.rs
+msgid "This project has no audio."
+msgstr "Proyek ini tidak memiliki audio."
+
+#: apps/video-editor/src/export.rs
+msgid "This version of ffmpeg doesn’t include “{encoder}”."
+msgstr "Versi ffmpeg ini tidak menyertakan “{encoder}”."
+
+#: apps/video-editor/src/export.rs
+msgid "{size} MB is too small for {length} of video."
+msgstr "{size} MB terlalu kecil untuk video berdurasi {length}."
+
+#: apps/video-editor/src/job.rs
+msgid "This file is used in the project. Choose another name."
+msgstr "File ini digunakan dalam proyek. Pilih nama lain."
+
+#: apps/video-editor/src/job.rs
+msgid "This version of ffmpeg can’t encode {codec} video."
+msgstr "Versi ffmpeg ini tidak dapat mengenkode video {codec}."
+
+#: apps/video-editor/src/job.rs
+msgid "No suitable encoder is available."
+msgstr "Tidak ada enkoder yang sesuai."
+
+#: apps/video-editor/src/job.rs
+msgid "The file can’t be written: {error}"
+msgstr "File tidak dapat ditulis: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t save the project: {error}"
+msgstr "Tidak dapat menyimpan proyek: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open “{name}”. {error}"
+msgstr "Tidak dapat membuka “{name}”. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t add “{name}”. {error}"
+msgstr "Tidak dapat menambahkan “{name}”. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "{count} other file also failed."
+msgid_plural "{count} other files also failed."
+msgstr[0] "{count} file lain juga gagal."
+
+#: apps/video-editor/src/main.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/video-editor/src/main.rs
+msgid "Videos and audio"
+msgstr "Video dan audio"
+
+#: apps/video-editor/src/main.rs
+msgid "All files"
+msgstr "Semua file"
+
+#: apps/video-editor/src/main.rs
+msgid "Open Project"
+msgstr "Buka Proyek"
+
+#: apps/video-editor/src/main.rs
+msgid "Projects"
+msgstr "Proyek"
+
+#: apps/video-editor/src/main.rs
+msgid "Add Audio"
+msgstr "Tambah Audio"
+
+#: apps/video-editor/src/main.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: apps/video-editor/src/main.rs
+msgid "{name} (edited)"
+msgstr "{name} (diedit)"
+
+#: apps/video-editor/src/main.rs
+msgid "Locate “{name}”"
+msgstr "Temukan “{name}”"
+
+#: apps/video-editor/src/main.rs
+msgid "Checking ffmpeg…"
+msgstr "Memeriksa ffmpeg…"
+
+#: apps/video-editor/src/main.rs
+msgid "Exported “{name}”"
+msgstr "“{name}” diekspor"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "Tidak dapat mengekspor “{name}”. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Export failed"
+msgstr "Ekspor gagal"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open another app: {error}"
+msgstr "Tidak dapat membuka aplikasi lain: {error}"
+
+#: apps/video-editor/src/media.rs
+msgid "This file has no video or audio."
+msgstr "File ini tidak berisi video atau audio."
+
+#: apps/video-editor/src/media.rs
+msgid "Its duration is unknown. The file may be incomplete or still recording."
+msgstr "Durasinya tidak diketahui. File mungkin tidak lengkap atau masih direkam."
+
+#: apps/video-editor/src/media.rs
+msgid "Track {number}"
+msgstr "Trek {number}"
+
+#: apps/video-editor/src/project.rs
+msgid "This project was created by a newer version of Video Editor."
+msgstr "Proyek ini dibuat dengan versi Editor Video yang lebih baru."
+
+#: apps/video-editor/src/project.rs
+#: apps/video-editor/src/store.rs
+msgid "This isn’t a Video Editor project."
+msgstr "Ini bukan proyek Editor Video."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg isn’t installed"
+msgstr "ffmpeg belum diinstal"
+
+#: apps/video-editor/src/tools.rs
+msgid "Install the Homebrew version: brew install ffmpeg"
+msgstr "Instal versi Homebrew: brew install ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman (openSUSE) include it."
+msgstr "Beberapa distribusi Linux tidak menyertakannya. Versi dari RPM Fusion (Fedora) dan Packman (openSUSE) menyertakannya."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg is installed but isn’t working. Try reinstalling it."
+msgstr "ffmpeg sudah diinstal tetapi tidak berfungsi. Coba instal ulang."
+
+#: apps/video-editor/src/tools.rs
+msgid "Couldn’t start ffmpeg: {error}"
+msgstr "Tidak dapat memulai ffmpeg: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "The file can’t be found."
+msgstr "File tidak dapat ditemukan."
+
+#: apps/video-editor/src/tools.rs
+msgid "Reading the file took too long."
+msgstr "Membaca file memakan waktu terlalu lama."
+
+#: apps/video-editor/src/tools.rs
+msgid "The disk is full."
+msgstr "Disk penuh."
+
+#: apps/video-editor/src/tools.rs
+msgid "You don’t have permission to read or write one of the files."
+msgstr "Anda tidak memiliki izin untuk membaca atau menulis salah satu file."
+
+#: apps/video-editor/src/tools.rs
+msgid "This version of ffmpeg doesn’t support this."
+msgstr "Versi ffmpeg ini tidak mendukung ini."
+
+#: apps/video-editor/src/tools.rs
+msgid "One of the files is damaged or incomplete."
+msgstr "Salah satu file rusak atau tidak lengkap."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg reported: {error}"
+msgstr "ffmpeg melaporkan: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg gagal tanpa pesan kesalahan."
+
+#~ msgid "Free"
+#~ msgstr "Kosong"
+
+#~ msgid "Original"
+#~ msgstr "Asli"
+
+#~ msgid "Normal"
+#~ msgstr "Normal"
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "{count} klip akan dimulai lebih awal dari potongan Anda. Yang pertama dimulai {much} dtk {way, select, earlier {lebih awal} other {lebih lambat}}, pada {there}, bukan {wanted}."

@@ -6,6 +6,7 @@ use std::sync::{Arc, LazyLock};
 use byo_kit::component::{Component, Heard, Installer, News, list};
 use byo_kit::out::SharedOut;
 use byo_kit::page::Page;
+use byo_kit::tr;
 
 use crate::parts::{button, card, row};
 
@@ -16,8 +17,9 @@ pub struct Dictionary {
 }
 
 impl Dictionary {
+    /// Only the language, as far as that is possible in the language of whoever reads it
     fn language(&self) -> &'static str {
-        let name = self.component.name;
+        let name = self.component.shown_name();
         name.strip_suffix(" dictionary").unwrap_or(name)
     }
 }
@@ -168,17 +170,17 @@ impl Dictionaries {
             let others: Vec<usize> = others.filter(|i| !shown.contains(i)).collect();
             shown.extend(others);
         }
-        card("dictionaries", "Dictionaries", page, |page| {
+        card("dictionaries", tr!("Dictionaries"), page, |page| {
             let (note, label) = match self.shows_all {
-                true => ("From the LibreOffice project", "Show Fewer"),
-                false => ("From the LibreOffice project", "Show All"),
+                true => (tr!("From the LibreOffice project"), tr!("Show Fewer")),
+                false => (tr!("From the LibreOffice project"), tr!("Show All")),
             };
             for i in shown {
                 self.draw_row(i, page);
             }
             row(
                 "dictionaries-more-r",
-                "More languages",
+                tr!("More languages"),
                 note,
                 page,
                 |page| {

@@ -1,6 +1,7 @@
 //! What can be set, in the domain `player`
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 pub const DOMAIN: &str = "player";
 
@@ -10,14 +11,14 @@ pub static CARDS: [Card; 1] = [Card {
         setting(
             "play-next",
             "true",
-            "Play the next file automatically",
+            tr_later!("Play the next file automatically"),
             "",
             Control::Switch,
         ),
         setting(
             "fit-window",
             "true",
-            "Resize the window to fit the video",
+            tr_later!("Resize the window to fit the video"),
             "",
             Control::Switch,
         ),

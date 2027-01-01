@@ -1,0 +1,349 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "Cartelle condivise"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "Impossibile salvare l’elenco delle cartelle: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "Questa cartella si sovrappone a “{folder}”."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "Un altro servizio sincronizza già questa cartella."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "Nessuna persona nota ha questo nome."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "Questa è una copia di una cartella di un altro dispositivo. Condividi l’originale."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing non è installato."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "Le cartelle condivise con altri richiedono Syncthing 2.2 o versioni successive."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Impossibile avviare Syncthing."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "Impossibile leggere la password della copia crittografata: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "La copia crittografata non è stata accettata su quel dispositivo."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "Su quel dispositivo non c’è spazio sufficiente per la copia crittografata."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "La copia crittografata non è consentita su quel dispositivo."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing non è in esecuzione"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "La cartella non è presente. Il suo disco è collegato?"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "Lo spazio per questa copia crittografata è esaurito."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "In attesa di “{device}”"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "“{device}” non condivide più questa cartella. I file presenti qui restano."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "Il dispositivo non condivide più questa cartella. I file presenti qui restano."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "In attesa del dispositivo"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "In attesa di “{device}”, che è offline"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "In attesa del dispositivo, che è offline"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "Questa cartella non esiste."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "Questa non è una cartella."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "La cartella Inizio contiene file privati delle app. Scegli una cartella al suo interno."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "Questa cartella contiene file privati delle app."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "Questa cartella appartiene al sistema."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "Il percorso di questa cartella contiene caratteri non supportati."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "File ripristinati"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} file è tornato in “{folder}”."
+msgstr[1] "{count} file sono tornati in “{folder}”."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "Impossibile ripristinare i file"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "Si trovano ancora nella cartella “.stversions” in “{folder}”: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "Questa cartella non esiste."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "Copia crittografata per {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "Aggiornamento di “{name}”"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "Questa non è un’operazione consentita."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "Questa cartella non è su questo computer."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "Questa cartella non è più condivisa."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Questo dispositivo non è più collegato."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "I tuoi dispositivi possono conservare la cartella stessa."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "Su questo dispositivo non c’è ancora una copia crittografata."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "Operazione non possibile con questa cartella."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "Questa cartella può essere aperta solo a distanza."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "Questa cartella è già su questo dispositivo."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "Impossibile creare la cartella: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "Questa cartella contiene già degli elementi. Scegline una vuota."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} condivide “{folder}” con te"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "Puoi aprirla e modificarla."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "Puoi aprirla e aggiungere file."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "Puoi aprirla."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "Conserva su questo dispositivo"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} condivide {count} cartella con te"
+msgstr[1] "{name} condivide {count} cartelle con te"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "{count} file è stato eliminato da “{folder}”"
+msgstr[1] "{count} file sono stati eliminati da “{folder}”"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "Qualcuno li ha eliminati su un altro dispositivo. Possono essere ripristinati per 30 giorni."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "Ripristina"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "Cartelle condivise"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "Impossibile mettere in pausa la cartella"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "Impossibile conservare qui la cartella"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"Foglio di recupero per “{folder}”\n"
+"\n"
+"Una copia crittografata di questa cartella si trova su “{device}”. Se perdi tutti i tuoi dispositivi, questo foglio è l’unico modo per leggerla. Conservalo dove nessun altro può trovarlo, e non sullo stesso dispositivo.\n"
+"\n"
+"ID cartella:  {id}\n"
+"Password:     {password}\n"
+"\n"
+"Per recuperare i file, copia la cartella crittografata su un computer con Syncthing ed esegui questo comando in un terminale. Non viene richiesto altro. Scrivi la password senza spazi:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "Conservare una copia crittografata per {name}?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "Ora richiede {size}, e al massimo {largest}. Non puoi leggerla, e {name} non può vedere nulla di tuo."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "La cartella non è quella che c’era prima. Il suo disco è collegato?"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "Non c’è spazio sufficiente su questo disco."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Non hai il permesso di modificare questa cartella."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing non può continuare: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "In pausa con i dati mobili"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "Avvio in corso…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "Ricerca di modifiche"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "Impossibile aggiornare {count} elemento"
+msgstr[1] "Impossibile aggiornare {count} elementi"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "Non ancora sugli altri dispositivi"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} è offline"
+msgstr[1] "{names} sono offline"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "Ultimo aggiornamento: {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "Download di {count} elemento"
+msgstr[1] "Download di {count} elementi"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} file ha due versioni"
+msgstr[1] "{count} file hanno due versioni"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "Aggiornata"

@@ -1,5 +1,6 @@
 //! Disks and what is on them, whichever system says so.
 
+use byo_kit::{tr, trc, trn};
 /// Partitions begin and end at multiples of this, as everywhere today.
 pub const MIB: u64 = 1 << 20;
 #[cfg(test)]
@@ -29,8 +30,8 @@ impl Scheme {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Gpt => "GUID Partition Map",
-            Self::Mbr => "Master Boot Record",
+            Self::Gpt => tr!("GUID Partition Map"),
+            Self::Mbr => tr!("Master Boot Record"),
         }
     }
 
@@ -96,7 +97,7 @@ pub fn label_of(format: &str) -> &str {
         (_, "udf") => "UDF",
         (_, "squashfs") => "SquashFS",
         (_, "f2fs") => "F2FS",
-        (_, "swap") => "Swap",
+        (_, "swap") => tr!("Swap"),
         (_, "crypto_LUKS") => "LUKS",
         (_, "BitLocker") => "BitLocker",
         (_, "LVM2_member") => "LVM",
@@ -111,9 +112,11 @@ impl Format {
     pub fn check_name(&self, name: &str) -> Result<String, String> {
         let name = name.trim();
         if name.len() > self.longest {
-            let what = format!(
-                "Names on {} can have up to {} characters.",
-                self.label, self.longest
+            let what = trn!(
+                "Names on {format} can have up to {count} character.",
+                "Names on {format} can have up to {count} characters.",
+                self.longest,
+                format = self.label
             );
             return Err(what);
         }
@@ -125,11 +128,15 @@ impl Format {
         };
         if let Some(bad) = name.chars().find(is_bad) {
             let bad = if bad.is_control() { ' ' } else { bad };
-            return Err(format!("Names on {} can’t contain “{bad}”.", self.label));
+            return Err(tr!(
+                "Names on {format} can’t contain “{character}”.",
+                format = self.label,
+                character = bad
+            ));
         }
         // Programs could take it for something else than a name.
         if name.starts_with(['-', '%']) {
-            return Err("Names can’t start with “-” or “%”.".to_owned());
+            return Err(tr!("Names can’t start with “-” or “%”.").to_owned());
         }
         Ok(match self.name {
             "vfat" => name.to_uppercase(),
@@ -171,7 +178,7 @@ pub struct Volume {
     pub used: Option<u64>,
     pub lock: Lock,
     /// What uses it, if not a file system: swap, LVM, …
-    pub taken: String,
+    pub taken: Taken,
     /// The system needs it.
     pub is_system: bool,
     pub is_partition: bool,
@@ -194,7 +201,8 @@ impl Volume {
 
     pub fn title(&self) -> &str {
         match (&*self.name, &*self.kind) {
-            ("", "") => "Untitled",
+            // Translators: The name of a volume without one
+            ("", "") => trc!("disk", "Untitled"),
             ("", kind) => kind,
             (name, _) => name,
         }
@@ -213,6 +221,44 @@ impl Volume {
     }
 }
 
+/// What uses a volume, if not a file system
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Taken {
+    #[default]
+    No,
+    Swap,
+    Pool,
+    Group,
+    Raid,
+    Btrfs,
+    Device,
+}
+
+impl Taken {
+    /// For `select` in texts
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::No => "",
+            Self::Swap => "swap",
+            Self::Pool => "pool",
+            Self::Group => "group",
+            Self::Raid => "raid",
+            Self::Btrfs => "btrfs",
+            Self::Device => "device",
+        }
+    }
+
+    /// Why nothing can be done with a volume of this name
+    pub fn problem(self, name: &str) -> String {
+        // Translators: a partition is a part of something else, which uses it
+        tr!(
+            "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}.",
+            name,
+            by = self.key()
+        )
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, PartialOrd, Ord)]
 pub enum Place {
     #[default]
@@ -226,10 +272,12 @@ pub enum Place {
 impl Place {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Internal => "Internal",
-            Self::External => "External",
-            Self::Image => "Disk Images",
-            Self::Virtual => "Virtual",
+            // Translators: A heading above disks in the computer
+            Self::Internal => tr!("Internal"),
+            Self::External => trc!("disk", "External"),
+            Self::Image => tr!("Disk Images"),
+            // Translators: A heading above disks that are made of others, such as with RAID
+            Self::Virtual => tr!("Virtual"),
         }
     }
 }
@@ -295,7 +343,7 @@ pub fn align_down(bytes: u64) -> u64 {
 impl Disk {
     pub fn title(&self) -> &str {
         match &*self.name {
-            "" => "Disk",
+            "" => tr!("Disk"),
             name => name,
         }
     }

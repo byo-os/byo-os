@@ -1,0 +1,249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "Yeni Kayıt"
+
+#. Cuts off the beginning and end of a recording
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "Kırp"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Oynatma"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "Çal veya Duraklat"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10 Saniye Geri Atla"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10 Saniye İleri Atla"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "Başa Git"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "Ses Kaydedici"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "Dışa Aktar"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Record"
+msgstr "Kaydet"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "Varsayılan mikrofon"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "Konuşma (mono, 16 bit)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "Müzik (stereo, 24 bit)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "Kayıt Yok"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "Başlatmak için kırmızı düğmeye basın. Kaydınız siz kaydederken saklanır."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "Başlatmak için Ses Kaydet’i seçin. Kaydınız siz kaydederken saklanır."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "Kayıt Seçilmedi"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "Kaydediliyor…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "Mikrofon bekleniyor…"
+
+#. A recording is being made
+#: apps/audio-recorder/src/draw.rs
+msgctxt "state"
+msgid "Recording"
+msgstr "Kaydediliyor"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "Mikrofondan ses gelmiyor."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "Mikrofondan ses gelmiyor. Sesi kapalı veya başka bir mikrofon seçili olabilir."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "Kalacak kısmı seçmek için tutamaçları sürükleyin."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "Kalan: {length}."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "Kırpılıyor…"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Stop Recording"
+msgstr "Kaydı Durdur"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (özgün)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "“.{kind}” desteklenen bir biçim değil."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "WAV dosyalarını onsuz da dışa aktarabilirsiniz."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg başlatılamadı: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg, hata iletisi vermeden başarısız oldu."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "Bu kayıt yarıda kesildi ve kurtarıldı. Kesintiye kadar olan her şeyi içerir."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "Kayıt yeniden adlandırılamadı: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "Kayıt çöp sepetine taşınamadı: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "Kaydı Dışa Aktar"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "“{name}” dışa aktarılamadı. {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "Kayıt {date} {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "Kayıt başlatılamadı: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "Dosyalar açılamadı: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "Kayıt kırpılamadı: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "“{name}” dışa aktarılıyor"
+
+#. The quality for recordings of people who talk, next to “Music”
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "Konuşma"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "Uygulama klasörü"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "Kalite"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "Kayıtları kaydetme yeri"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "Çöp Sepeti’ne Taşımayı Geri Al"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "Kırpmayı Geri Al"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "Çöp Sepeti’ne Taşımayı Yinele"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "Kırpmayı Yinele"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "Artık çöp sepetinde değil."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "“{name}” geri yüklenemedi. {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "bir WAV dosyasının en uzun süresine ulaşıldı"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "WAV dosyası değil"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "bu uygulamayla kaydedilmemiş"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "geriye hiçbir şey kalmazdı"
+
+#~ msgid "Record"
+#~ msgstr "Kaydı Başlat"
+
+#~ msgid "Stop Recording"
+#~ msgstr "Kaydı Durdur"
+
+#~ msgid "Recording"
+#~ msgstr "Kayıt yapılıyor"

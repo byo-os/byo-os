@@ -9,6 +9,7 @@ use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::{form, share, split, titles};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use crate::library::{Group, LEVELS, Level};
 use crate::scan::{Photo, name_of};
@@ -25,98 +26,98 @@ pub const TIGHT: f64 = 480.0;
 type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 /// The albums that something can be put into
-const ADD_TO: Item = ("add-to", "Add to Album", "");
+const ADD_TO: Item = ("add-to", tr_later!("Add to Album"), "");
 
 pub const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new-album", "New Album", "Ctrl+N"),
-            ("add-folder", "Add Folder…", ""),
-            ("import", "Import…", "Ctrl+Shift+I"),
+            ("new-album", tr_later!("New Album"), "Ctrl+N"),
+            ("add-folder", tr_later!("Add Folder…"), ""),
+            ("import", tr_later!("Import…"), "Ctrl+Shift+I"),
             LINE,
-            ("export", "Export…", "Ctrl+Shift+E"),
+            ("export", tr_later!("Export…"), "Ctrl+Shift+E"),
             ("share", share::LABEL, ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("delete", "Move to Trash", "Ctrl+Backspace"),
+            ("delete", tr_later!("Move to Trash"), "Ctrl+Backspace"),
         ],
     ),
     (
-        "Photo",
+        trc_later!("menu", "Photo"),
         &[
-            ("edit", "Edit", "Ctrl+E"),
-            ("right", "Rotate Right", "Ctrl+R"),
-            ("left", "Rotate Left", "Ctrl+Shift+R"),
-            ("revert", "Revert to Original", ""),
+            ("edit", tr_later!("Edit"), "Ctrl+E"),
+            ("right", tr_later!("Rotate Right"), "Ctrl+R"),
+            ("left", tr_later!("Rotate Left"), "Ctrl+Shift+R"),
+            ("revert", tr_later!("Revert to Original"), ""),
             LINE,
-            ("favorite", "Add to Favorites", "Ctrl+Shift+F"),
+            ("favorite", tr_later!("Add to Favorites"), "Ctrl+Shift+F"),
             ADD_TO,
-            ("take-out", "Remove from Album", ""),
+            ("take-out", tr_later!("Remove from Album"), ""),
             LINE,
-            ("folder", "Show in Files", ""),
-            ("map", "Show in Maps", ""),
+            ("folder", tr_later!("Show in Files"), ""),
+            ("map", tr_later!("Show in Maps"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("years", "Years", "Ctrl+1"),
-            ("months", "Months", "Ctrl+2"),
-            ("days", "Days", "Ctrl+3"),
-            ("photos", "All Photos", "Ctrl+4"),
+            ("years", tr_later!("Years"), "Ctrl+1"),
+            ("months", tr_later!("Months"), "Ctrl+2"),
+            ("days", tr_later!("Days"), "Ctrl+3"),
+            ("photos", tr_later!("All Photos"), "Ctrl+4"),
             LINE,
-            ("larger", "Zoom In", "Ctrl++"),
-            ("smaller", "Zoom Out", "Ctrl+-"),
+            ("larger", tr_later!("Zoom In"), "Ctrl++"),
+            ("smaller", tr_later!("Zoom Out"), "Ctrl+-"),
             LINE,
-            ("info", "Show Info", "Ctrl+I"),
-            ("slideshow", "Play Slideshow", "Ctrl+Shift+P"),
-            ("refresh", "Refresh", "F5"),
+            ("info", tr_later!("Show Info"), "Ctrl+I"),
+            ("slideshow", tr_later!("Play Slideshow"), "Ctrl+Shift+P"),
+            ("refresh", tr_later!("Refresh"), "F5"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Enter Full Screen", "Ctrl+Alt+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Enter Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
 
 /// The menus of the right button: for pictures, for places, and for albums at the side
 const PICTURES: [Item; 14] = [
-    ("open", "Open", ""),
-    ("edit", "Edit", ""),
-    ("right", "Rotate Right", ""),
-    ("left", "Rotate Left", ""),
+    ("open", tr_later!("Open"), ""),
+    ("edit", tr_later!("Edit"), ""),
+    ("right", tr_later!("Rotate Right"), ""),
+    ("left", tr_later!("Rotate Left"), ""),
     LINE,
-    ("favorite", "Add to Favorites", ""),
+    ("favorite", tr_later!("Add to Favorites"), ""),
     ADD_TO,
-    ("take-out", "Remove from Album", ""),
+    ("take-out", tr_later!("Remove from Album"), ""),
     LINE,
-    ("export", "Export…", ""),
+    ("export", tr_later!("Export…"), ""),
     ("share", share::LABEL, ""),
-    ("folder", "Show in Files", ""),
+    ("folder", tr_later!("Show in Files"), ""),
     LINE,
-    ("delete", "Move to Trash", ""),
+    ("delete", tr_later!("Move to Trash"), ""),
 ];
 const PLACE: [Item; 4] = [
-    ("open", "Open", ""),
-    ("name-place", "Rename…", ""),
-    ("map", "Show in Maps", ""),
-    ("slideshow", "Play Slideshow", ""),
+    ("open", tr_later!("Open"), ""),
+    ("name-place", tr_later!("Rename…"), ""),
+    ("map", tr_later!("Show in Maps"), ""),
+    ("slideshow", tr_later!("Play Slideshow"), ""),
 ];
 const ALBUM: [Item; 4] = [
-    ("slideshow", "Play Slideshow", ""),
-    ("rename-album", "Rename", ""),
+    ("slideshow", tr_later!("Play Slideshow"), ""),
+    ("rename-album", tr_later!("Rename"), ""),
     LINE,
-    ("delete-album", "Delete Album", ""),
+    ("delete-album", tr_later!("Delete Album"), ""),
 ];
 
 /// How large pictures in the grid can be, in pixels, and which one it is at first
@@ -166,7 +167,7 @@ pub struct Drawn {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Photos"),
+        val("title", tr!("Photos")),
         val("app-id", APP),
         val("width", "1080"),
         val("height", "720"),
@@ -201,7 +202,7 @@ pub fn window(page: &mut Page) {
 }
 
 fn sidebar(page: &mut Page) {
-    let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
+    let class = "w-full h-full flex-col skin-sidebar-back rounded-es-concentric";
     page.view("side", class, |page| {
         let class = "w-full flex-1 min-h-0";
         page.put("source-list", "places", &[val("class", class)]);
@@ -214,7 +215,7 @@ fn navigation(app: Option<&App>) -> [Prop; 10] {
     let has_own = app.is_some_and(|a| a.period.is_some());
     let title = match has_own {
         true => String::new(),
-        false => app.map_or("Photos".to_owned(), App::title),
+        false => app.map_or(tr!("Photos").to_owned(), App::title),
     };
     let can_go_back = !has_own && app.is_none_or(|a| a.one.is_none());
     [
@@ -376,7 +377,7 @@ pub fn tool(name: &str, icon: &str, label: &str, more: &[Prop]) -> Part {
 
 /// What one looks at, with something fainter after it
 pub fn title(name: &str, detail: &str) -> Part {
-    let props = [val("label", "Title"), flag("flexible"), flag("always")];
+    let props = [val("label", tr!("Title")), flag("flexible"), flag("always")];
     Part::new("toolbar-item", "title", |id, page| {
         page.put_with("toolbar-item", id, &props, |page| {
             let class = "w-full min-w-0 flex-row items-baseline gap-2 pointer-events-none";
@@ -403,8 +404,8 @@ fn usual(app: &App, name: &str, icon: &str, label: &str) -> Part {
 fn heart(app: &App) -> Part {
     let is_on = app.are_favorites();
     let (icon, label) = match is_on {
-        true => (FULL_HEART, "Remove from Favorites"),
-        false => (HEART, "Add to Favorites"),
+        true => (FULL_HEART, tr!("Remove from Favorites")),
+        false => (HEART, tr!("Add to Favorites")),
     };
     let mut props = Vec::new();
     flag_if(&mut props, "disabled", !app.can("favorite"));
@@ -419,7 +420,7 @@ fn tools_of_all(app: &App) -> Vec<Part> {
         .into_iter()
         .collect();
     if app.period.is_some() {
-        all.push(tool("back", BACK, "Back", &[flag("always")]));
+        all.push(tool("back", BACK, tr!("Back"), &[flag("always")]));
     }
     match app.is_narrow() && app.period.is_none() {
         // The name is there already.
@@ -430,26 +431,31 @@ fn tools_of_all(app: &App) -> Vec<Part> {
     }
     if app.place == Place::All && app.period.is_none() {
         all.push(Part::new("button-group", "levels", |id, page| {
-            page.put_with("button-group", id, &[val("label", "Group By")], |page| {
-                for (level, name, label) in LEVELS {
-                    let mut props = vec![val("label", label)];
-                    flag_if(&mut props, "selected", app.level == level);
-                    page.put("button", &format!("do-{name}"), &props);
-                }
-            });
+            page.put_with(
+                "button-group",
+                id,
+                &[val("label", tr!("Group By"))],
+                |page| {
+                    for (level, name, label) in LEVELS {
+                        let mut props = vec![val("label", tr_now!(label))];
+                        flag_if(&mut props, "selected", app.level == level);
+                        page.put("button", &format!("do-{name}"), &props);
+                    }
+                },
+            );
         }));
     }
     if app.is_card() {
-        all.push(usual(app, "import-selected", "", "Import Selected"));
+        all.push(usual(app, "import-selected", "", tr!("Import Selected")));
         let count = app.new_on_card.len();
         let label = match count {
-            0 => "Import All New Items".to_owned(),
-            count => format!("Import {}", words::count(count, "New Item")),
+            0 => tr!("Import All New Items").to_owned(),
+            count => trn!("Import {count} New Item", "Import {count} New Items", count),
         };
         all.push(usual(app, "import-new", "", &label));
         return all;
     }
-    all.push(usual(app, "slideshow", PLAY, "Play Slideshow"));
+    all.push(usual(app, "slideshow", PLAY, tr!("Play Slideshow")));
     all.push(heart(app));
     all.push(share::button("do-share", app.can("share")));
     all
@@ -461,15 +467,15 @@ fn tools_of_one(app: &App) -> Vec<Part> {
     };
     let mut info = Vec::new();
     flag_if(&mut info, "selected", app.has_info);
-    let detail = photo.taken.strftime(&formats::shown("%H:%M")).to_string();
+    let detail = byo_kit::formats::time(photo.taken, "%H:%M");
     let mut all = vec![
-        tool("back", BACK, "Back", &[flag("always")]),
+        tool("back", BACK, tr!("Back"), &[flag("always")]),
         titles::item("w", Some(&photo.path), &words::day(photo.taken), &detail),
-        usual(app, "previous", BACK, "Previous"),
-        usual(app, "next", FORWARD, "Next"),
-        usual(app, "edit", CHANGED, "Edit"),
+        usual(app, "previous", BACK, tr!("Previous")),
+        usual(app, "next", FORWARD, tr!("Next")),
+        usual(app, "edit", CHANGED, tr!("Edit")),
         heart(app),
-        tool("info", INFO, "Info", &info),
+        tool("info", INFO, tr!("Info"), &info),
         share::button("do-share", app.can("share")),
     ];
     if app.is_phone {
@@ -484,7 +490,8 @@ fn tools_of_one(app: &App) -> Vec<Part> {
 /// A line at the side
 #[derive(Debug, Clone, PartialEq)]
 pub enum Side {
-    Heading(&'static str),
+    Albums,
+    Devices,
     Place(Place),
 }
 
@@ -496,19 +503,25 @@ fn selected_side(app: &App) -> String {
 
 fn side(app: &App, i: usize) -> Part {
     let index = val("index", i.to_string());
+    let is_albums = app.sides[i] == Side::Albums;
     let place = match &app.sides[i] {
-        Side::Heading(label) => {
+        Side::Albums | Side::Devices => {
+            let label = if is_albums {
+                tr!("Albums")
+            } else {
+                tr!("Devices")
+            };
             return Part::new("source-item", format!("side-{i}"), |id, page| {
-                let props = [index, flag("heading"), val("label", *label)];
+                let props = [index, flag("heading"), val("label", label)];
                 page.put_with("source-item", id, &props, |page| {
-                    if *label == "Albums" {
+                    if is_albums {
                         page.slot("end", |page| {
                             let props = [
                                 val("sign", "add"),
-                                val("label", "New Album"),
+                                val("label", tr!("New Album")),
                                 val("variant", "ghost"),
                                 val("size", "sm"),
-                                val("class", "ml-auto"),
+                                val("class", "ms-auto"),
                             ];
                             page.put("button", "do-new-album", &props);
                         });
@@ -578,7 +591,7 @@ fn empty(app: &App) -> Part {
     let nothing = app.nothing();
     let mut empty = Empty::new(nothing.title).icon(PHOTOS).note(nothing.text);
     for (name, label) in nothing.buttons {
-        empty = empty.button(&format!("do-{name}"), label, "");
+        empty = empty.button(&format!("do-{name}"), tr_now!(label), "");
     }
     empty.part("nothing")
 }
@@ -695,12 +708,12 @@ fn tile(app: &App, photo: &Photo, i: usize, id: String) -> Part {
             page.view(&format!("{id}-in"), "relative shrink-0", |page| {
                 thumbnail(app, photo, id, size, page);
                 if let Some(start) = &start {
-                    badge(&format!("{id}-date"), "left-1 top-1", page, |page| {
+                    badge(&format!("{id}-date"), "start-1 top-1", page, |page| {
                         page.text(&format!("{id}-date-text"), start, ON_BADGE);
                     });
                 }
                 if app.library.favorites.contains(&photo.path) {
-                    let class = "absolute left-1 bottom-1 pointer-events-none";
+                    let class = "absolute start-1 bottom-1 pointer-events-none";
                     page.view(&format!("{id}-heart"), class, |page| {
                         icon(
                             &format!("{id}-heart-icon"),
@@ -712,14 +725,15 @@ fn tile(app: &App, photo: &Photo, i: usize, id: String) -> Part {
                     });
                 }
                 if photo.is_video {
-                    let length = photo.length.map_or("Video".to_owned(), words::length);
-                    badge(&format!("{id}-video"), "right-1 bottom-1", page, |page| {
+                    let length = photo.length.map_or(tr!("Video").to_owned(), words::length);
+                    badge(&format!("{id}-video"), "end-1 bottom-1", page, |page| {
                         page.text(&format!("{id}-length"), &length, ON_BADGE);
                     });
                 }
                 if app.is_card() && !app.is_new(i) {
-                    badge(&format!("{id}-old"), "right-1 top-1", page, |page| {
-                        page.text(&format!("{id}-old-text"), "Imported", ON_BADGE);
+                    badge(&format!("{id}-old"), "end-1 top-1", page, |page| {
+                        // Translators: On a photo of a memory card that is in the library already
+                        page.text(&format!("{id}-old-text"), tr!("Imported"), ON_BADGE);
                     });
                 }
             });
@@ -801,7 +815,7 @@ fn one(app: &App) -> Part {
                     true => {
                         "absolute left-0 bottom-0 w-full h-1/2 border-t border-line-faint bg-raised"
                     }
-                    false => "w-72 h-full shrink-0 border-l border-line-faint bg-raised",
+                    false => "w-72 h-full shrink-0 border-s border-line-faint bg-raised",
                 };
                 page.scroll("info", class, "flex-col p-page gap-stack pb-safe", |page| {
                     info(app, photo, &one.details, one.size, page);
@@ -831,39 +845,44 @@ fn info(
         );
     });
     let mut file = Vec::new();
-    file.extend(size.map(|(w, h)| ("Dimensions", format!("{w} × {h}"))));
-    file.push(("Size", formats::bytes(photo.size)));
-    file.extend(photo.length.map(|l| ("Duration", words::length(l))));
+    file.extend(size.map(|(w, h)| (tr!("Dimensions"), format!("{w} × {h}"))));
+    file.push((tr!("Size"), formats::bytes(photo.size)));
+    file.extend(photo.length.map(|l| (tr!("Duration"), words::length(l))));
     let folder = photo.path.parent().map(|f| shorten(&name_of(f), 24));
-    file.extend(folder.map(|f| ("Folder", f)));
-    card_of("info-file", "File", &file, page);
+    file.extend(folder.map(|f| (tr!("Folder"), f)));
+    card_of("info-file", tr!("File"), &file, page);
     let mut camera = Vec::new();
     if !details.camera.is_empty() {
-        camera.push(("Camera", details.camera.clone()));
+        camera.push((tr!("Camera"), details.camera.clone()));
     }
     if !details.lens.is_empty() {
-        camera.push(("Lens", shorten(&details.lens, 40)));
+        camera.push((tr!("Lens"), shorten(&details.lens, 40)));
     }
-    camera.extend(details.exposure.map(|e| ("Exposure", words::exposure(e))));
+    camera.extend(
+        details
+            .exposure
+            .map(|e| (trc!("time", "Exposure"), words::exposure(e))),
+    );
     camera.extend(
         details
             .aperture
-            .map(|a| ("Aperture", format!("f/{}", words::short(a)))),
+            .map(|a| (tr!("Aperture"), format!("f/{}", words::short(a)))),
     );
-    camera.extend(
-        details
-            .focal
-            .map(|f| ("Focal length", format!("{} mm", words::short(f)))),
-    );
+    camera.extend(details.focal.map(|f| {
+        (
+            tr!("Focal length"),
+            tr!("{length} mm", length = words::short(f)),
+        )
+    }));
     camera.extend(details.iso.map(|iso| ("ISO", iso.to_string())));
-    card_of("info-camera", "Camera", &camera, page);
+    card_of("info-camera", tr!("Camera"), &camera, page);
     if let Some(spot) = photo.spot {
-        form::card("info-place", "Location", page, |page| {
+        form::card("info-place", tr!("Location"), page, |page| {
             form::plain_row("info-place-row", page, |page| {
                 page.view("info-place-in", "w-full flex-col gap-2", |page| {
                     page.text("info-spot", &words::spot(spot), "text-sm text-fg");
                     page.view("info-place-do", "flex-row", |page| {
-                        button("do-map", "Show in Maps", "", page);
+                        button("do-map", tr!("Show in Maps"), "", page);
                     });
                 });
             });
@@ -873,7 +892,12 @@ fn info(
     let albums = albums.iter().filter(|a| a.files.contains(&photo.path));
     let albums: Vec<_> = albums.map(|a| a.name.as_str()).collect();
     if !albums.is_empty() {
-        card_of("info-albums", "", &[("Albums", albums.join(", "))], page);
+        card_of(
+            "info-albums",
+            "",
+            &[(tr!("Albums"), formats::list(&albums))],
+            page,
+        );
     }
 }
 
@@ -887,7 +911,7 @@ fn card_of(id: &str, title: &str, rows: &[(&str, String)], page: &mut Page) {
                 page.text(
                     &format!("{id}-{i}-value"),
                     value,
-                    "text-sm text-fg-muted text-right",
+                    "text-sm text-fg-muted text-end",
                 );
             });
         }
@@ -945,9 +969,14 @@ fn slide(slide: Slide) -> Part {
 fn titles(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                items(app, "menu", title, all, page);
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    items(app, "menu", title, all, page);
+                },
+            );
         })
     });
     menus.collect()
@@ -981,7 +1010,7 @@ fn items(app: &App, start: &str, title: &str, all: &[Item], page: &mut Page) {
             continue;
         }
         page.put_with("menu-item", &format!("{start}-{name}"), &props, |page| {
-            let new = [val("label", "New Album")];
+            let new = [val("label", tr!("New Album"))];
             page.put("menu-item", &format!("{start}-into-new"), &new);
             if !app.library.albums.is_empty() {
                 let line = [val("type", "separator")];
@@ -1018,7 +1047,7 @@ pub fn menu(app: &App, which: Menu, event: &[Prop], page: &mut Page) {
 pub fn dragged(app: &App, id: &str, photo: &Photo, count: usize, seat: &str, page: &mut Page) {
     let name = match count {
         1 => photo.name(),
-        count => words::count(count, "item"),
+        count => words::count(count),
     };
     let mut props = vec![
         val("types", crate::URIS),
@@ -1050,7 +1079,7 @@ pub const FOLDERS_HEIGHT: u32 = 200;
 
 /// The folders that are looked into, above the other settings
 pub fn folders(folders: &[impl AsRef<Path>], page: &mut Page) {
-    form::card("folders", "Folders", page, |page| {
+    form::card("folders", tr!("Folders"), page, |page| {
         for (i, folder) in folders.iter().enumerate() {
             let folder = folder.as_ref();
             let name = name_of(folder);
@@ -1061,7 +1090,7 @@ pub fn folders(folders: &[impl AsRef<Path>], page: &mut Page) {
             });
         }
         form::plain_row("folder-new-row", page, |page| {
-            button("folder-new", "Add Folder…", "", page);
+            button("folder-new", tr!("Add Folder…"), "", page);
         });
     });
 }

@@ -1,0 +1,677 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "Tambah Simbol"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "Daftar Baru…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "Kunci Alpha Vantage…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "Hapus Simbol"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Daftar"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "Ganti Nama Daftar…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "Hapus Daftar"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "Pindahkan Simbol ke Atas"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "Pindahkan Simbol ke Bawah"
+
+#. Shares of companies, not goods in a warehouse
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "Saham"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "Tambahkan kunci Alpha Vantage untuk melihat harga saham"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "Masukkan Kunci…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "Tidak Ada Harga"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "Harga berasal dari server daring. Anda harus mengizinkannya terlebih dahulu."
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "Dapatkan Harga…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "Ubah Kunci…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "Pembaruan harga dimatikan."
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "Izinkan…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "Pembaruan harga memerlukan kunci Alpha Vantage."
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change}, 24 jam terakhir"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change}, seminggu terakhir"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change}, sebulan terakhir"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change}, 3 bulan terakhir"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change}, setahun terakhir"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change}, 5 tahun terakhir"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change}, sejak {start}"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "Rentang waktu"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "Tidak Ada Grafik"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "Grafik ini disesuaikan dengan pemecahan saham dan dividen."
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "Hanya untuk informasi, bukan untuk perdagangan."
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "Tambahkan simbol untuk melihat harganya"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "Tambah simbol"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "Masukkan mata uang, atau pasangan seperti USD/EUR."
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "Masukkan nama atau simbol. Tidak ada yang dikirim sebelum Anda menekan Enter."
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "Nama atau simbol"
+
+#: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Cari"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "Hasil"
+
+#. On a button, if the stock is in the list already
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "Ditambahkan"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "Saham dan reksa dana"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "Mata uang"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "Kripto"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "1H"
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "1M"
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "1B"
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3B"
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "1T"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5T"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "Daftar Pantauan"
+
+#: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
+msgid "Allowed"
+msgstr "Diizinkan"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Tindakan tidak dapat diselesaikan"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "Perubahan Anda tidak dapat disimpan ke disk."
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "Percobaan berikutnya pukul {time}."
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "Harga sudah yang terbaru."
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "Tidak ada hasil untuk “{text}”"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "Masukkan huruf dan angka kunci yang Anda terima."
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "Tidak ada yang dikirim."
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "Hapus “{name}”?"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "Daftar ini berisi {count} simbol."
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "Daftar baru"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "Ganti nama daftar"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "Dolar AS"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "Euro"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "Pound Inggris"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "Yen Jepang"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "Franc Swiss"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "Dolar Australia"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "Real Brasil"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "Dolar Kanada"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "Yuan Tiongkok"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "Koruna Ceko"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "Krone Denmark"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "Rupee India"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "Won Korea Selatan"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "Peso Meksiko"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "Krone Norwegia"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "Złoty Polandia"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "Krona Swedia"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "Hijau"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "Merah"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "Tanya dahulu"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "Mata Uang"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "Untuk kripto dan kurs mata uang"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "Warna untuk kenaikan"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "Dapatkan harga saham secara daring"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "Mengirim simbol yang Anda ikuti ke Alpha Vantage"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "Dapatkan kurs mata uang secara daring"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "Tidak mengirim mata uang yang Anda ikuti"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "Dapatkan harga kripto secara daring"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "Mengirim koin yang Anda ikuti ke CoinGecko"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "Masukkan kunci Alpha Vantage Anda"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "Alpha Vantage memerlukan kunci gratis untuk penggunaan pribadi nonkomersial. Kunci ini mengizinkan 25 permintaan per hari."
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "Kunci disimpan dalam file di komputer ini yang hanya dapat dibaca oleh Anda."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "Dapatkan harga saham secara daring?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "Jika Anda setuju, harga diminta dari server ini saat Saham terbuka, paling banyak sekali sehari untuk setiap simbol. Permintaan menyertakan nama aplikasi ini. Jumlah saham yang Anda miliki tidak pernah ditanyakan atau dikirim."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "Dapatkan Harga"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "Dapatkan kurs mata uang secara daring?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "Jika Anda setuju, file berisi kurs semua mata uang diunduh dari server ini saat Saham terbuka, biasanya sekali sehari. Permintaan menyertakan nama aplikasi ini."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "Dapatkan Kurs"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "Dapatkan harga kripto secara daring?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "Jika Anda setuju, harga diminta dari server ini saat Anda membuka atau menggunakan Saham, paling sering setiap beberapa menit. Permintaan menyertakan nama aplikasi ini dan mata uang yang Anda pilih."
+
+#. Something like a password for a server
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "Kunci"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "Kunci Alpha Vantage"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "Hapus Kunci"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "Dapatkan Kunci Gratis"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "Simbol yang Anda ikuti atau cari, kunci Anda, dan alamat IP Anda dikirim ke {host}, server milik Alpha Vantage. Tidak ada yang dikirim sebelum Anda setuju."
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "Data dari Alpha Vantage"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr "Pembukaan"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "Tertinggi"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Low"
+msgstr "Terendah"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "Penutupan sebelumnya"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "shares"
+msgid "Volume"
+msgstr "Volume"
+
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "sejak {day}"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "Koin yang Anda ikuti atau cari dan alamat IP Anda dikirim ke {host}, server milik CoinGecko. Tidak ada yang dikirim sebelum Anda setuju."
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "Didukung oleh CoinGecko"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "Tertinggi 24 jam"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "Terendah 24 jam"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "Volume 24 jam"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "Kapitalisasi pasar"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "Tertinggi sepanjang masa"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "euro"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "Dolar Hong Kong"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr "Forint Hungaria"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "Rupiah Indonesia"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "Shekel Israel"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "Króna Islandia"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "Ringgit Malaysia"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "Dolar Selandia Baru"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "Peso Filipina"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "Leu Rumania"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "Dolar Singapura"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "Baht Thailand"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "Lira Turki"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "Rand Afrika Selatan"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from} ke {to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "Bank Sentral Eropa"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "Alamat IP Anda, tetapi bukan mata uang yang Anda ikuti, dikirim ke {host}, server milik Bank Sentral Eropa. Tidak ada yang dikirim sebelum Anda setuju."
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "Sumber: Bank Sentral Eropa"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "Kurs terbalik"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "Tertinggi 90 hari"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "Terendah 90 hari"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "Kurs sebelumnya"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr "Tambah simbol di Saham"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr "{number} T"
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr "{number} M"
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number} Jt"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "Per {time}"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "Harga penutupan {day}"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "Kurs referensi {day}"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "{label} tidak dapat dihubungi."
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label} sedang membatasi permintaan saat ini."
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "Anda telah mencapai batas permintaan {label} untuk hari ini."
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label} tidak menerima kunci Anda."
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label} menolak permintaan."
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "{label} tidak memiliki harga untuk simbol ini."
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "{label} mengirim jawaban yang tidak dapat dibaca."
+
+#~ msgid "Volume"
+#~ msgstr "Volume"
+
+#~ msgid "High"
+#~ msgstr "Tinggi"
+
+#~ msgid "Low"
+#~ msgstr "Rendah"

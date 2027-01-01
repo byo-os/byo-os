@@ -1,6 +1,7 @@
 //! How it is with a synchronized folder, in words for people. It never only says that it waits, but always for what.
 
 use byo_kit::formats;
+use byo_kit::{tr, trn};
 use byo_transfer::names::line;
 
 /// What Syncthing says about a folder
@@ -78,34 +79,30 @@ impl State {
     }
 }
 
-fn is_or_are(count: u64) -> &'static str {
-    if count == 1 { "item" } else { "items" }
-}
-
 fn trouble(error: &str) -> String {
     // The ones that happen, as Syncthing says them for people who know it
     let known = [
         (
             "folder marker missing",
-            "The folder isn’t the one that was there. Is its disk connected?",
+            tr!("The folder isn’t the one that was there. Is its disk connected?"),
         ),
         (
             "folder path missing",
-            "The folder isn’t there. Is its disk connected?",
+            tr!("The folder isn’t there. Is its disk connected?"),
         ),
         (
             "insufficient space",
-            "There isn’t enough space on this disk.",
+            tr!("There isn’t enough space on this disk."),
         ),
         (
             "permission denied",
-            "You don’t have permission to change this folder.",
+            tr!("You don’t have permission to change this folder."),
         ),
     ];
     let found = known.iter().find(|(part, _)| error.contains(part));
     match found {
         Some((_, text)) => (*text).to_owned(),
-        None => format!("Syncthing can’t go on: {}", line(error, 200)),
+        None => tr!("Syncthing can’t go on: {error}", error = line(error, 200)),
     }
 }
 
@@ -115,63 +112,82 @@ pub fn describe(now: &Situation) -> (State, String) {
         return (State::Attention, text.clone());
     }
     if now.is_paused {
-        return (State::Paused, "Paused".into());
+        return (State::Paused, tr!("Paused").into());
     }
     if now.is_metered {
-        return (State::Paused, "Paused on mobile data".into());
+        return (State::Paused, tr!("Paused on mobile data").into());
     }
     let Some(status) = &now.status else {
-        return (State::Checking, "Starting…".into());
+        return (State::Checking, tr!("Starting…").into());
     };
     if !status.error.is_empty() || status.state == "error" {
         return (State::Attention, trouble(&status.error));
     }
     if matches!(&*status.state, "scanning" | "cleaning") || status.state.ends_with("-waiting") {
-        return (State::Checking, "Looking for changes".into());
+        return (State::Checking, tr!("Looking for changes").into());
     }
     if status.errors > 0 {
-        let count = status.errors;
-        let text = format!("{count} {} couldn’t be updated", is_or_are(count));
+        let text = trn!(
+            "{count} item couldn’t be updated",
+            "{count} items couldn’t be updated",
+            status.errors
+        );
         return (State::Attention, text);
     }
     if now.online.is_empty() {
         let text = match (&now.offline[..], now.quiet) {
-            ([], _) => "Not on other devices yet".into(),
+            ([], _) => tr!("Not on other devices yet").into(),
             (some, quiet) => {
-                let names: Vec<String> = some.iter().take(3).map(|n| format!("“{n}”")).collect();
-                let are = if some.len() == 1 { "is" } else { "are" };
-                let last =
-                    quiet.map_or_else(String::new, |q| format!("Last updated {} · ", ago(q)));
-                format!("{last}{} {are} offline", names.join(", "))
+                let names: Vec<String> = some
+                    .iter()
+                    .take(3)
+                    .map(|n| tr!("“{name}”", name = &**n))
+                    .collect();
+                let offline = trn!(
+                    "{names} is offline",
+                    "{names} are offline",
+                    some.len(),
+                    names = formats::list(&names)
+                );
+                match quiet {
+                    Some(seconds) => {
+                        // Translators: {time} is such as “5 minutes ago”.
+                        let last = tr!("Last updated {time}", time = ago(seconds));
+                        format!("{last} · {offline}")
+                    }
+                    None => offline,
+                }
             }
         };
         return (State::Waiting, text);
     }
     if status.need_files > 0 {
-        let count = formats::count(status.need_files as usize, "item");
+        let text = trn!(
+            "Downloading {count} item",
+            "Downloading {count} items",
+            status.need_files
+        );
         let left = formats::left(status.need_bytes as f64 / now.speed as f64);
         let left = left.filter(|_| now.speed > 0);
-        let left = left.map_or_else(String::new, |l| format!(" · {l}"));
-        return (State::Active, format!("Downloading {count}{left}"));
+        let text = match left {
+            Some(left) => format!("{text} · {left}"),
+            None => text,
+        };
+        return (State::Active, text);
     }
     if now.conflicts > 0 {
-        let count = now.conflicts as u64;
-        let text = match count {
-            1 => "1 file has two versions".to_owned(),
-            _ => format!("{count} files have two versions"),
-        };
+        let text = trn!(
+            "{count} file has two versions",
+            "{count} files have two versions",
+            now.conflicts
+        );
         return (State::Attention, text);
     }
-    (State::Current, "Up to date".into())
+    (State::Current, tr!("Up to date").into())
 }
 
 fn ago(seconds: u64) -> String {
-    match seconds {
-        0..60 => "just now".into(),
-        60..3600 => format!("{} ago", formats::count((seconds / 60) as usize, "minute")),
-        3600..86400 => format!("{} ago", formats::count((seconds / 3600) as usize, "hour")),
-        _ => format!("{} ago", formats::count((seconds / 86400) as usize, "day")),
-    }
+    formats::ago(i64::try_from(seconds).unwrap_or(i64::MAX), 0)
 }
 
 /// Notices when many files are deleted at once, which is rarely what anyone wanted.

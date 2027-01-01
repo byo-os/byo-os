@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "Sunucuya ulaşılamadı."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "Sunucunun yanıt vermesi çok uzun sürdü."
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "Akış çok büyük."
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "Bağlantı şifreli olmazdı."
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "Bundan vazgeçildi."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "Sunucunun yanıtı okunamadı."
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "Bu akış artık yok."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "Sunucu meşgul. Daha sonra yeniden deneyin."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "Sunucu buna erişim vermiyor."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "Bu adreste hiçbir şey yok."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "Sunucuda bir sorun oluştu."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "Bu adreste akış yok."
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "Bu bir web sitesi adresi değil."

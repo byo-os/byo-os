@@ -68,8 +68,8 @@ object. `.focus` and `autofocus` always work. If it is turned off while one of t
 one keeps it until the next Tab.
 
 If an app has a toolbar with many of them, it would take long to get past it. Everything in a view with
-`focus-group` is a single stop: Tab goes to the first control in it, and Left and Right to the others. One
-in another is a part of the outer one. A control that has `focus-group` itself uses these keys for
+`focus-group` is a single stop: Tab goes to the first control in it, and Left and Right to the others, as one sees them.
+One in another is a part of the outer one. A control that has `focus-group` itself uses these keys for
 something else, such as a slider, so it is a stop of its own, wherever it is.
 
 ```
@@ -113,6 +113,7 @@ others from the inside out, until one answers `handled=true`.
   [W3C's specification](https://www.w3.org/TR/uievents-key/): `key=é code=Digit2`.
 - `text` is there if it would insert something.
 - `repeat`, `mod-shift`, `mod-ctrl`, `mod-alt` and `mod-meta` are flags.
+- `rtl` is there if lines begin at the right in the object that gets it. Left then goes on to what comes next.
 
 If an input method takes a key that the app knows to be pressed, because it is held, the app
 gets a `keyup`, and nothing about that key until it is pressed again.
@@ -132,6 +133,10 @@ more to show.
 `delta-x` and `delta-y` of `!scroll` are how far the content should move to the right and
 down, in logical pixels. So `delta-y` is negative when scrolling down. One step of a wheel
 is 20.
+
+Where something is scrolled to is always how far it is from where it begins. If [lines begin at the
+right](../../services/localization/LOCALIZATION.md#layout-from-right-to-left), that is the right side: `scroll-x=0` shows what is there, and more of it goes to the left. `delta-x` stays what one sees.
+Pointer events have the flag `rtl` then, as keys do, while `x` is always from the left.
 
 Touchpads that say when fingers are there have a `phase`, too: `move` while they are, `momentum` if they are gone and the
 system goes on, and `end`, without a delta, after each of these. `move` can also come without a delta, as fingers may only rest there. Only objects that the

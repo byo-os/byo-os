@@ -176,7 +176,7 @@ fn system_symbol(names: &str, size: u32) -> Option<PathBuf> {
     let own = names.clone().filter_map(|n| n.strip_prefix("fd:"));
     let same: Vec<String> = names
         .filter(|n| n.starts_with("sf:"))
-        .flat_map(crate::same_icons::of)
+        .flat_map(byo_symbols::of)
         .collect();
     let same = same.iter().filter_map(|n| n.strip_prefix("fd:"));
     let is_symbol = |path: &PathBuf| {
@@ -446,7 +446,8 @@ impl From<image::DynamicImage> for Picture {
 pub fn of_file(names: &[String], size: u32) -> Picture {
     let found = files_of_kind(names, size).find_map(|path| {
         // It has a box for everything that has something in it, but few archives are packages.
-        let own = (is_archive(names) && is_ours(&path)).then(|| colored_symbol("doc.zipper", size));
+        let own =
+            (is_archive(names) && is_ours(&path)).then(|| colored_symbol("sf:doc.zipper", size));
         own.flatten().or_else(|| read(&path, size).ok())
     });
     found.unwrap_or_else(|| {
@@ -615,9 +616,9 @@ fn of_system(names: &str, size: u32) -> Option<Picture> {
     Some(picture?.painted([GRAY; 3]))
 }
 
-/// An icon by a name that says which set it is from: `sf:arrow.left` for symbols, `fd:go-previous`
+/// An icon by a name that says which set it is from: `sf:arrow.left`, `md:arrow_back` and `fluent:Back` for symbols, `fd:go-previous`
 /// for those of icon themes, or `mime:image/png` for kinds of files. There can be several of
-/// `mime:`, and others after one of `sf:`, which only count if symbols are from a theme that doesn't know these. Without a
+/// `mime:`, and others after one for a symbol (see [`byo_symbols::spelled_out`]), which only count if symbols are from a theme that doesn't know these. Without a
 /// prefix, it is in a theme or a symbol. See `ICONS.md`.
 pub fn by_name(name: &str, size: u32) -> Option<Picture> {
     let in_theme = |name: &str| {
@@ -628,7 +629,7 @@ pub fn by_name(name: &str, size: u32) -> Option<Picture> {
         load(name, None, size).filter(|_| is_name)
     };
     match name.split_once(':') {
-        Some(("sf", names)) => {
+        Some(_) if byo_symbols::is_symbol(name) => {
             if chosen_symbols() == SYSTEM
                 && let Some(picture) = of_system(name, size)
             {
@@ -636,13 +637,13 @@ pub fn by_name(name: &str, size: u32) -> Option<Picture> {
             }
             let file = system_symbol(name, size);
             let system = file.and_then(|file| read(&file, size).ok());
-            system.or_else(|| symbol(names.split(' ').next()?, size))
+            system.or_else(|| symbol(&same_symbols(name), size))
         }
         Some(("fd", name)) => in_theme(name),
         Some(("emoji", text)) => emoji(text, size),
         Some(("mime", _)) => Some(of_file(&kinds_in(name), size)),
         Some(_) => None,
-        None => in_theme(name).or_else(|| symbol(name, size)),
+        None => in_theme(name).or_else(|| symbol(&format!("sf:{name}"), size)),
     }
 }
 
@@ -660,8 +661,8 @@ fn instead(name: &str, size: u32) -> Option<Picture> {
         return None;
     }
     let name = path.file_stem()?.to_str()?;
-    let same = crate::same_icons::of(&format!("fd:{name}"));
-    let mut same = same.iter().filter_map(|n| n.strip_prefix("sf:"));
+    let same = byo_symbols::of(&format!("fd:{name}"));
+    let mut same = same.iter().filter(|n| n.starts_with("sf:"));
     same.find_map(|n| symbol(n, size)).or_else(|| {
         let from = if is_monochrome() { DEFAULT } else { &symbols };
         let file = find_in(name, &theme(from), size.max(FLATTENED))?;
@@ -807,16 +808,30 @@ fn kinds_in(name: &str) -> Vec<String> {
 pub fn file_of(name: &str, size: u32) -> Option<PathBuf> {
     let symbol = |name: &str| symbol_files(name, size).iter().find_map(|f| links::file(f));
     let file = match name.split_once(':') {
-        Some(("sf", own)) => system_symbol(name, size).or_else(|| symbol(own)),
+        Some(_) if byo_symbols::is_symbol(name) => {
+            system_symbol(name, size).or_else(|| symbol(&same_symbols(name)))
+        }
         Some(("fd", name)) => find(name, None, size),
         Some(("mime", _)) => files_of_kind(&kinds_in(name), size).next(),
         Some(_) => None,
-        None => find(name, None, size).or_else(|| symbol(name)),
+        None => find(name, None, size).or_else(|| symbol(&format!("sf:{name}"))),
     };
     links::file(&file?)
 }
 
-/// A picture for one of the names of SF Symbols, in the colors that people have chosen
+/// Of names such as `md:arrow_back sf:arrow.left fd:go-previous`, those of symbols that mean the same as the first. After one of SF
+/// Symbols, others are only for when there isn't that one.
+fn same_symbols(names: &str) -> String {
+    let most = if names.starts_with("sf:") {
+        1
+    } else {
+        usize::MAX
+    };
+    let names = names.split(' ').take_while(|n| byo_symbols::is_symbol(n));
+    names.take(most).collect::<Vec<_>>().join(" ")
+}
+
+/// A picture for one of the names of a symbol, in the colors that people have chosen
 fn symbol(name: &str, size: u32) -> Option<Picture> {
     if !is_monochrome() {
         return colored_symbol(name, size);
@@ -842,9 +857,15 @@ fn colored_symbol(name: &str, size: u32) -> Option<Picture> {
     files.find_map(|f| read(&f, size).ok())
 }
 
-/// Where a symbol can be, the best place first
-fn symbol_files(name: &str, size: u32) -> Vec<PathBuf> {
-    if name.is_empty() || name.contains('/') || name.starts_with('.') {
+/// Where a symbol with these names can be, such as `md:arrow_back sf:arrow.left`, the best place first. Any of them in one theme is
+/// better than the first one in the next.
+fn symbol_files(names: &str, size: u32) -> Vec<PathBuf> {
+    let names: Vec<String> = names
+        .split(' ')
+        .filter_map(byo_symbols::file)
+        .flat_map(|name| ["svg", "png"].map(|end| format!("{name}.{end}")))
+        .collect();
+    if names.is_empty() {
         return Vec::new();
     }
     let themes = themes_of_symbols();
@@ -856,7 +877,7 @@ fn symbol_files(name: &str, size: u32) -> Vec<PathBuf> {
         }
         folders
     });
-    all.flat_map(|(folder, _)| ["svg", "png"].map(|end| folder.join(format!("{name}.{end}"))))
+    all.flat_map(|(folder, _)| names.iter().map(move |name| folder.join(name)))
         .collect()
 }
 
@@ -971,7 +992,7 @@ fn draw_tree(
 pub type Folders = Vec<(PathBuf, u32)>;
 
 /// The names of our apps, which few themes have, and what is nearly the same in all others
-const APPS: [(&str, &str); 40] = [
+const APPS: [(&str, &str); 41] = [
     ("org.byo.Agents", "applications-development"),
     ("org.byo.AudioRecorder", "audio-input-microphone"),
     ("org.byo.Camera", "camera-photo"),
@@ -1013,6 +1034,7 @@ const APPS: [(&str, &str); 40] = [
     ("org.byo.Stocks", "x-office-spreadsheet"),
     ("org.byo.Torrents", "folder-download"),
     ("org.byo.Translate", "preferences-desktop-locale"),
+    ("org.byo.Translations", "preferences-desktop-locale"),
     ("org.byo.VideoEditor", "video-x-generic"),
     ("org.byo.Viewer", "image-x-generic"),
     ("org.byo.Weather", "weather-few-clouds"),

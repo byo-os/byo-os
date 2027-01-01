@@ -1,0 +1,497 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/installer/src/disks.rs
+msgid "External disk"
+msgstr "외장 디스크"
+
+#: apps/installer/src/disks.rs
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Disk"
+msgstr "디스크"
+
+#. Why a disk can’t be chosen
+#: apps/installer/src/disks.rs
+msgid "In use"
+msgstr "사용 중"
+
+#: apps/installer/src/disks.rs
+msgid "Too small"
+msgstr "공간이 너무 작음"
+
+#: apps/installer/src/engine.rs
+msgid "Preparing the disk"
+msgstr "디스크 준비 중"
+
+#: apps/installer/src/engine.rs
+msgid "Installing the system"
+msgstr "시스템 설치 중"
+
+#: apps/installer/src/engine.rs
+msgid "Copying the system"
+msgstr "시스템 복사 중"
+
+#: apps/installer/src/engine.rs
+msgid "Setting up your account"
+msgstr "계정 설정 중"
+
+#: apps/installer/src/engine.rs
+msgid "Making the disk start up"
+msgstr "디스크로 시동할 수 있도록 설정 중"
+
+#: apps/installer/src/plan.rs
+msgid "Enter an account name"
+msgstr "계정 이름을 입력하세요"
+
+#: apps/installer/src/plan.rs
+msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
+msgstr "소문자, 숫자, - 및 _만 사용하고 글자로 시작하세요"
+
+#: apps/installer/src/plan.rs
+msgid "The account name is too long"
+msgstr "계정 이름이 너무 깁니다"
+
+#: apps/installer/src/plan.rs
+msgid "The system uses this account name"
+msgstr "시스템에서 사용하는 계정 이름입니다"
+
+#: apps/installer/src/plan.rs
+msgid "Use only letters, digits and - in the computer name"
+msgstr "컴퓨터 이름에는 글자, 숫자 및 -만 사용하세요"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "The name can’t contain “:”, “,” or “=”"
+msgstr "이름에 ‘:’, ‘,’ 또는 ‘=’을 사용할 수 없습니다"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "Enter a password"
+msgstr "암호를 입력하세요"
+
+#: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "The disk is no longer connected"
+msgstr "디스크가 더 이상 연결되어 있지 않습니다"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” can’t be used: {why}"
+msgstr "‘{name}’ 디스크를 사용할 수 없습니다: {why}"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” has changed since you chose it. Nothing was written to it."
+msgstr "선택한 후 ‘{name}’ 디스크가 변경되었습니다. 디스크에 아무것도 쓰지 않았습니다."
+
+#: apps/installer/src/plan.rs
+msgid "There is no longer enough free space on the disk"
+msgstr "디스크에 여유 공간이 더 이상 충분하지 않습니다"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "기기 추가…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "가족"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Install {system}"
+msgstr "{system} 설치"
+
+#: apps/installer/src/window/draw.rs
+msgid "Welcome to {system}"
+msgstr "{system} 시작하기"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Time Zone"
+msgstr "시간대"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Account"
+msgstr "계정"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "내 기기"
+
+#: apps/installer/src/window/draw.rs
+msgid "Ready to Install"
+msgstr "설치 준비 완료"
+
+#: apps/installer/src/window/draw.rs
+msgid "Installing {system}"
+msgstr "{system} 설치 중"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Is Installed"
+msgstr "{system} 설치 완료"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Couldn’t Be Installed"
+msgstr "{system} 설치 실패"
+
+#: apps/installer/src/window/draw.rs
+msgid "Try {system}"
+msgstr "{system} 체험하기"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep Trying"
+msgstr "계속 체험하기"
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart Now"
+msgstr "지금 다시 시작"
+
+#: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "디스크 유틸리티 열기"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
+msgstr "컴퓨터를 켠 상태로 전원에 연결해 두세요. 그동안 다른 앱을 사용할 수 있습니다."
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
+msgstr "사용하려면 컴퓨터를 다시 시작하세요. 화면이 어두워지면 광학 디스크 또는 USB 드라이브를 제거하세요."
+
+#: apps/installer/src/window/draw.rs
+msgid "You can also continue to try the system. Changes that you make are lost when you restart."
+msgstr "시스템을 계속 체험할 수도 있습니다. 변경한 내용은 다시 시작하면 사라집니다."
+
+#: apps/installer/src/window/draw.rs
+msgid "The language of the system and its apps, and how dates and numbers are written"
+msgstr "시스템과 앱의 언어 및 날짜와 숫자의 표기 방식"
+
+#: apps/installer/src/window/draw.rs
+msgid "Language and region"
+msgstr "언어 및 지역"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose the layout that matches what is printed on your keyboard."
+msgstr "키보드에 인쇄된 것과 일치하는 배열을 선택하세요."
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Layouts"
+msgstr "배열 검색"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose a city in your time zone."
+msgstr "같은 시간대의 도시를 선택하세요."
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Cities"
+msgstr "도시 검색"
+
+#: apps/installer/src/window/draw.rs
+msgid "Type here to try the current layout"
+msgstr "여기에 입력하여 현재 배열을 시험해 보세요"
+
+#: apps/installer/src/window/draw.rs
+msgid "Erase {name}"
+msgstr "{name} 지우기"
+
+#: apps/installer/src/window/draw.rs
+msgid "{name}, erased"
+msgstr "{name}(지움)"
+
+#: apps/installer/src/window/draw.rs
+msgid "{size} of free space on {name}"
+msgstr "{name}의 여유 공간 {size}"
+
+#: apps/installer/src/window/draw.rs
+msgid "{path} has no partitions."
+msgstr "{path}에 파티션이 없습니다."
+
+#: apps/installer/src/window/draw.rs
+msgid "This deletes everything on {path}: {names}."
+msgstr "{path}의 모든 내용이 삭제됩니다: {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "What is on {path} stays there: {names}."
+msgstr "{path}의 내용은 그대로 유지됩니다: {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
+msgstr "사용할 수 있는 디스크가 없습니다. 사용 중인 항목이 없는 26 GB 이상의 디스크가 필요합니다. 다른 디스크를 연결하고 ‘새로 고침’을 선택하세요."
+
+#: apps/installer/src/window/draw.rs
+msgid "Where to install {system}"
+msgstr "{system} 설치 위치"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
+msgstr "디스크를 다른 컴퓨터로 옮기더라도 암호 없이는 아무도 파일을 읽을 수 없습니다."
+
+#: apps/installer/src/window/draw.rs
+msgid "Encrypt the disk"
+msgstr "디스크 암호화"
+
+#: apps/installer/src/window/draw.rs
+msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
+msgstr "컴퓨터를 시작할 때마다 입력합니다. 잊어버리면 파일을 복구할 수 없습니다."
+
+#: apps/installer/src/window/draw.rs
+msgid "Repeat password"
+msgstr "암호 재입력"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Full name"
+msgstr "전체 이름"
+
+#: apps/installer/src/window/draw.rs
+msgid "Also the name of your home folder"
+msgstr "홈 폴더의 이름으로도 사용됩니다"
+
+#: apps/installer/src/window/draw.rs
+msgid "Account name"
+msgstr "계정 이름"
+
+#: apps/installer/src/window/draw.rs
+msgid "How other devices see this computer"
+msgstr "다른 기기에 표시되는 이 컴퓨터의 이름"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Computer name"
+msgstr "컴퓨터 이름"
+
+#: apps/installer/src/window/draw.rs
+msgid "Without asking for the password when the computer starts"
+msgstr "컴퓨터를 시작할 때 암호를 묻지 않습니다"
+
+#: apps/installer/src/window/draw.rs
+msgid "Log in automatically"
+msgstr "자동으로 로그인"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nothing has been changed on the disk yet."
+msgstr "아직 디스크에서 아무것도 변경되지 않았습니다."
+
+#: apps/installer/src/window/draw.rs
+msgid "Starting"
+msgstr "시작 중"
+
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr ""
+
+#: apps/installer/src/window/work.rs
+msgid "The installer can’t be started: {reason}"
+msgstr "설치 프로그램을 시작할 수 없습니다: {reason}"
+
+#: apps/installer/src/window/work.rs
+msgid "The installation ended unexpectedly."
+msgstr "설치가 예기치 않게 종료되었습니다."
+
+#: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "시작"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The passwords don’t match"
+msgstr "암호가 일치하지 않습니다"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The keyboard layout couldn’t be changed."
+msgstr "키보드 배열을 변경할 수 없습니다."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "디스크 유틸리티를 열 수 없습니다."
+
+#: apps/installer/src/window.rs
+msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
+msgstr "이 배열로 바탕 화면이 다시 시작됩니다. 먼저 다른 앱의 작업을 저장하세요. 그런 다음 설치 프로그램이 여기에서 계속됩니다."
+
+#: apps/installer/src/window.rs
+msgid "Use this keyboard layout?"
+msgstr "이 키보드 배열을 사용하겠습니까?"
+
+#: apps/installer/src/window.rs
+msgid "Use Layout"
+msgstr "배열 사용"
+
+#: apps/installer/src/window.rs
+msgid "Erase “{name}” and install {system}?"
+msgstr "‘{name}’ 디스크를 지우고 {system} 시스템을 설치하겠습니까?"
+
+#: apps/installer/src/window.rs
+msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+msgstr "이 디스크의 모든 파일과 시스템이 삭제됩니다. 이 동작은 실행 취소할 수 없습니다."
+
+#: apps/installer/src/window.rs
+msgid "Erase and Install"
+msgstr "지우고 설치"
+
+#: apps/installer/src/window.rs
+msgid "Install {system} on “{name}”?"
+msgstr "‘{name}’ 디스크에 {system} 시스템을 설치하겠습니까?"
+
+#: apps/installer/src/window.rs
+msgid "New partitions are made in the free space. What else is on the disk stays there."
+msgstr "여유 공간에 새 파티션을 만듭니다. 디스크의 다른 내용은 그대로 유지됩니다."
+
+#: apps/installer/src/window.rs
+msgid "Time zone"
+msgstr "시간대"
+
+#: apps/installer/src/window.rs
+msgid "Encryption"
+msgstr "암호화"
+
+#: apps/installer/src/window.rs
+msgid "Account"
+msgstr "계정"
+
+#: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Start the computer from a disc or USB drive to install the system."
+msgstr "시스템을 설치하려면 광학 디스크 또는 USB 드라이브로 컴퓨터를 시동하세요."
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "이 컴퓨터를 변경하지 않고 {system} 시스템을 체험하거나 디스크에 설치할 수 있습니다. 체험하는 동안 작업한 내용은 다시 시작하면 모두 사라집니다."
+
+#~ msgid "Security"
+#~ msgstr "보안"

@@ -1,0 +1,405 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "Dapat melihat"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "Dapat menambahkan"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "Dapat mengubah"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "Anda dapat membukanya dan menambahkan file"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "Anda dapat membuka dan mengubahnya"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "Anda dapat membukanya"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "perangkat Anda"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "Dengan {names}"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "Di “{device}”"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "{count} konflik"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "Menyiapkan…"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "Menunggu sambungan"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "Gagal"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "Siapa pun yang memiliki tautan dapat mengirim file"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "Siapa pun yang memiliki tautan dapat mengunduhnya"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "{count} file diterima"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "Salin Tautan"
+
+#. Ends a link that others can use to get or send files
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "Hentikan…"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "Layanan untuk folder bersama tidak berjalan"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "Di perangkat ini"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "Orang, grup, dan perangkat Anda yang lain dapat membukanya, atau menyimpan salinan yang selalu terbaru."
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "Bagikan folder"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "Di perangkat lain"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "Anda tidak dapat membaca isinya."
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "Disimpan untuk orang lain"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "Untuk orang tanpa perangkat tersambung. Tautan terbuka di browser apa pun."
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "Tautan"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "Dapatkan file dari seseorang"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "Minta File…"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "Di Sekitar"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "Telepon dan komputer di jaringan ini dengan aplikasi LocalSend dapat mengirim file. Anda selalu ditanya."
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "Terima dari LocalSend"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "Semua orang yang tersambung dengan Anda sudah memiliki folder ini."
+
+#: services/folders/page/src/draw.rs
+msgctxt "button"
+msgid "Share"
+msgstr "Bagikan"
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "Belum dibagikan"
+
+#. A label for the people and devices that a folder is shared with
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "Dengan"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "Semua Folder Bersama"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "Dibagikan dengan"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "File juga tersedia tanpa sambungan, dan memakan ruang di perangkat ini."
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "Simpan di perangkat ini"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "Simpan di Perangkat Ini"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "Berhenti Berbagi…"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "Berhenti Memperbarui…"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "Jeda pembaruan"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "Dua perangkat yang menggunakan repositori pada saat yang sama dapat merusaknya."
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "Sertakan repositori Git"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "File ini diubah di dua perangkat sekaligus. Simpan versi yang Anda inginkan, dan hapus yang lain."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "{count} file dengan dua versi"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "Menyalin repositori, basis data, dan mesin virtual saat sedang digunakan akan merusaknya."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "{count} item tidak diperbarui"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "Memperbarui folder dengan sangat banyak file berjalan lambat."
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "Banyak file"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "File dengan dua versi"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "Tidak diperbarui"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "Tidak ada file"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "Orang yang Anda kenal dapat menyimpan salinan yang hanya dapat dibaca oleh Anda. Simpan lembar pemulihan, karena tanpanya tidak ada yang dapat membuka salinan jika Anda kehilangan perangkat."
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "Salinan terenkripsi (Beta)"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "Lembar Pemulihan…"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "Minta Menyimpan"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "Folder tidak dapat dibagikan"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "Folder tidak dapat disimpan di perangkat ini"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "File tidak dapat ditampilkan"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "Lembar pemulihan tidak dapat ditampilkan"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "Layanan untuk folder bersama tidak berjalan."
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "Lembar pemulihan untuk “{name}”"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "Folder masih dibagikan"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "Folder masih disimpan di perangkat ini"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "Salinan terenkripsi tidak dapat dihapus"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "Lembar Pemulihan untuk {name}.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "Simpan Lembar Pemulihan"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "Lembar pemulihan tidak dapat disimpan"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "Folder tidak dapat dijeda"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "Ini tidak dapat diubah"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "Berhenti membagikan {name} dengan tautan?"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "Tautan tidak lagi berfungsi, juga bagi orang yang sudah memilikinya."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "Berhenti Berbagi"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "Bagikan Folder"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "Pilih"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "Salinan terenkripsi tidak dapat ditambahkan"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "Hapus salinan terenkripsi di “{device}”?"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "Folder ini tidak dapat lagi dipulihkan dari sana. Filenya di perangkat Anda tetap ada."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "Berhenti membagikan “{name}”?"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "Folder tetap ada di perangkat ini. Salinan di perangkat lain tetap ada di sana, tetapi tidak lagi diperbarui."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "Berhenti memperbarui “{name}” di perangkat ini?"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "File tetap ada di perangkat ini, tetapi tidak lagi diperbarui."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "Berhenti Memperbarui"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "Hapus salinan terenkripsi untuk “{name}”?"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "Jika pemiliknya tidak memiliki salinan lain, file akan hilang. Anda tidak dapat mengurungkan tindakan ini."
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "Folder tidak dapat dibuka"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "Perangkat yang dihapus"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "Perangkat Anda"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "Tidak lagi tersambung"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group} (anak-anak)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group} (orang dewasa)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group} (penyelenggara)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group} (administrator)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group} (anggota)"

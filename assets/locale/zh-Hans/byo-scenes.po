@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Black"
+msgstr "黑色"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Nothing at all. It uses the least energy."
+msgstr "什么都没有。最省电。"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Clock"
+msgstr "时钟"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The time and the day, which wander around slowly."
+msgstr "时间和日期，在屏幕上慢慢散步。"
+
+#. The text that a screen saver shows. A noun
+#: libs/scenes/src/savers/basics.rs
+msgid "Message"
+msgstr "留言"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Your own words, as letters that wave."
+msgstr "你自己的话，化作起伏的文字。"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The pictures of a folder, or our wallpapers."
+msgstr "某个文件夹中的图片，或我们的壁纸。"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Into the Corner"
+msgstr "直奔角落"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Our logo goes from edge to edge. Will it hit the corner?"
+msgstr "我们的标志在边缘之间来回弹跳。它会正中角落吗？"
+
+#. The northern lights, a screen saver
+#: libs/scenes/src/savers/calm.rs
+msgid "Aurora"
+msgstr "极光"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Northern lights above quiet mountains."
+msgstr "静谧群山之上的北极光。"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drift"
+msgstr "飘流"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of soft strokes that turn with a wind nobody feels."
+msgstr "成千上万道柔和的笔触，随着无人察觉的风转向。"
+
+#. The name of a screen saver that writes this word
+#: libs/scenes/src/savers/calm.rs
+msgid "Hello"
+msgstr "你好"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A friendly word in many languages, written by hand."
+msgstr "用多种语言手写的一句问候。"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Aquarium"
+msgstr "水族箱"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Fish that never need to be fed."
+msgstr "永远不用喂的鱼。"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lava Lamp"
+msgstr "熔岩灯"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Warm wax that goes up and comes down again."
+msgstr "温热的蜡缓缓升起，又缓缓落下。"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City Night"
+msgstr "城市夜晚"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights go on and off behind windows, and sometimes a star falls."
+msgstr "窗后的灯明明灭灭，偶尔有一颗流星划过。"
+
+#. Driving a car into the sunset
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/walls/fun.rs
+msgid "Sunset Drive"
+msgstr "日落公路"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A road that never ends, in a summer that never was."
+msgstr "一条没有尽头的路，一个从未有过的夏天。"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Rainy Window"
+msgstr "雨中窗"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drops run down in front of your wallpaper."
+msgstr "雨滴在你的壁纸前滑落。"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Slime Mold"
+msgstr "黏菌"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of tiny ones that look for each other, and build roads."
+msgstr "成千上万个小家伙互相寻找，修出条条道路。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Starfield"
+msgstr "星空穿梭"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Through space, with more and more speed."
+msgstr "穿越太空，越来越快。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Tangled Lines"
+msgstr "缠绕的线"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes of a few lines that leave echoes behind."
+msgstr "几根线条组成的图形，身后留下阵阵回影。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Curves"
+msgstr "曲线"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The same with bends instead of corners."
+msgstr "同样的图形，只是转角变成了弯。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Flying Logos"
+msgstr "飞行标志"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Our letters come out of the dark and fly past."
+msgstr "我们的字母从黑暗中飞来，又从你身边掠过。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Soap Bubbles"
+msgstr "肥皂泡"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bubbles float in front of your wallpaper."
+msgstr "泡泡在你的壁纸前飘浮。"
+
+#. The name of a screen saver
+#: libs/scenes/src/savers/classics.rs
+msgid "Flurry"
+msgstr "流光"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams of light that turn around each other."
+msgstr "一道道光流彼此环绕。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Glyph Rain"
+msgstr "字符雨"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Green characters fall. You know the movie."
+msgstr "绿色字符纷纷落下。那部电影你一定看过。"
+
+#. The name of a screen saver: Conway’s Game of Life
+#: libs/scenes/src/savers/classics.rs
+msgid "Life"
+msgstr "生命"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Cells that are born and die, after three simple rules."
+msgstr "细胞生生死死，只遵循三条简单的规则。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Strange Attractor"
+msgstr "奇异吸引子"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Chaos with a shape, made of millions of points."
+msgstr "有形状的混沌，由数百万个点构成。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Fireworks"
+msgstr "烟花"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Above a lake, without the noise."
+msgstr "在湖面上绽放，而且不吵。"
+
+#. A screen saver with jumping cards, as at the end of a card game
+#: libs/scenes/src/savers/classics.rs
+msgid "You Won"
+msgstr "你赢了"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The best part of a card game, without having to play it."
+msgstr "纸牌游戏最精彩的部分，不用玩就能看到。"
+
+#. The name of a screen saver with pipes
+#: libs/scenes/src/savers/depth.rs
+msgid "Plumbing"
+msgstr "水管工程"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Pipes that grow until there is no space left."
+msgstr "管道不断生长，直到无处可去。"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick Maze"
+msgstr "砖墙迷宫"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Somebody looks for the way out. Don’t touch the gray stones."
+msgstr "有人在找出口。别碰那些灰色石头。"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Flower Box"
+msgstr "花盒"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "A cube that would rather be a ball, or a flower."
+msgstr "一个更想当球或花的立方体。"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Solid Logo"
+msgstr "立体标志"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Our letters in shiny metal."
+msgstr "我们的字母，闪亮金属版。"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Checkered Ball"
+msgstr "格子球"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "The ball that once showed what a home computer could do."
+msgstr "当年，就是这个球展示了家用电脑的本事。"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons"
+msgstr "丝带"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons of colored silk that fly through the dark."
+msgstr "彩色丝带在黑暗中飞舞。"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Painted Wings"
+msgstr "彩翼"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turning sheets of color, as on the workstations of the nineties."
+msgstr "翻转的彩色薄片，如同九十年代的工作站。"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Winged Breakfast"
+msgstr "飞翼早餐"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "It is the most important meal of the day, and it is leaving."
+msgstr "一天中最重要的一餐，正在飞走。"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Counting Sheep"
+msgstr "数羊"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your computer tries to fall asleep."
+msgstr "你的电脑正在努力入睡。"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Museum of Crashes"
+msgstr "崩溃博物馆"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "How computers of all times said sorry. Nothing is broken, really."
+msgstr "历代电脑是怎样说抱歉的。放心，什么都没坏。"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand Clock"
+msgstr "沙钟"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand falls, and becomes the time."
+msgstr "沙子落下，变成时间。"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Black Hole"
+msgstr "黑洞"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Bends light, and eats an office chair from time to time."
+msgstr "它弯曲光线，偶尔还吞掉一把办公椅。"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Melting Screen"
+msgstr "融化的屏幕"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your wallpaper gets too warm."
+msgstr "你的壁纸太热了。"
+
+#: libs/scenes/src/savers.rs
+msgctxt "screen savers"
+msgid "Basic"
+msgstr "基本"
+
+#. A group of screen savers as they were in the past
+#: libs/scenes/src/savers.rs
+msgid "Classics"
+msgstr "经典"
+
+#: libs/scenes/src/savers.rs
+msgctxt "mood"
+msgid "Calm"
+msgstr "宁静"
+
+#: libs/scenes/src/savers.rs
+#: libs/scenes/src/walls.rs
+msgid "Playful"
+msgstr "趣味"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Stacked Letters"
+msgstr "叠叠字母"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Neon Sign"
+msgstr "霓虹灯牌"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Blueprint"
+msgstr "蓝图"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Echo"
+msgstr "回声"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Glass Letters"
+msgstr "玻璃字母"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Terminal Prompt"
+msgstr "终端提示符"
+
+#. The name of an abstract wallpaper
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom"
+msgstr "绽放"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom, Rose"
+msgstr "绽放，玫瑰"
+
+#. A wallpaper with long, smooth waves like those of the sea
+#: libs/scenes/src/walls/art.rs
+msgid "Swell"
+msgstr "涌浪"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Swell, Sea"
+msgstr "涌浪，海洋"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin"
+msgstr "绸缎"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin, Graphite"
+msgstr "绸缎，石墨"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Soft Colors"
+msgstr "柔和色彩"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets"
+msgstr "切面"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets, Ice"
+msgstr "切面，冰"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Contour Lines"
+msgstr "等高线"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Marbled Ink"
+msgstr "水拓墨纹"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Halftone"
+msgstr "半色调"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper"
+msgstr "剪纸"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper, Sage"
+msgstr "剪纸，鼠尾草绿"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua"
+msgstr "水色"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua, Graphite"
+msgstr "水色，石墨"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Afterglow"
+msgstr "余晖"
+
+#. A wallpaper that looks like glazed ceramics
+#: libs/scenes/src/walls/art.rs
+msgid "Glazed"
+msgstr "釉彩"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Orbits"
+msgstr "轨道"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Green Hill"
+msgstr "青青山丘"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Clouds"
+msgstr "云朵"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Mirror Spheres"
+msgstr "镜面球"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Misty Ridges"
+msgstr "薄雾山脊"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Dunes"
+msgstr "沙丘"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Northern Lights"
+msgstr "北极光"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Ringed Planet"
+msgstr "带环行星"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Good Grazing"
+msgstr "好草好羊"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sky Whale"
+msgstr "天空鲸"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Night Shift"
+msgstr "夜班"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Arcade Carpet"
+msgstr "游戏厅地毯"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Cup"
+msgstr "纸杯"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Saturday Morning"
+msgstr "周六早晨"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Bath Time"
+msgstr "洗澡时间"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Cat Among the Stars"
+msgstr "星间之猫"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Somewhere Beyond Mars"
+msgstr "火星之外的某处"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Everything Is Fine"
+msgstr "一切都好"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Planes"
+msgstr "纸飞机"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "No Connection"
+msgstr "无网络连接"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Windows All the Way Down"
+msgstr "窗口套窗口"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sleepy Moon"
+msgstr "瞌睡月亮"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Desktop Gray"
+msgstr "桌面灰"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Fish Scales"
+msgstr "鱼鳞"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Small Bricks"
+msgstr "小砖块"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Clover"
+msgstr "三叶草"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Happy Machines"
+msgstr "快乐的机器"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Confetti"
+msgstr "彩纸屑"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Poppies"
+msgstr "虞美人"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Flannel"
+msgstr "法兰绒"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tartan"
+msgstr "苏格兰格纹"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Castle Wall"
+msgstr "城堡石墙"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Zigzag"
+msgstr "锯齿纹"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Argyle"
+msgstr "菱形格纹"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Thatch"
+msgstr "茅草"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Houndstooth"
+msgstr "千鸟格"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Rivets"
+msgstr "蓝色铆钉"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tumbling Blocks"
+msgstr "翻滚积木"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Pool Water"
+msgstr "泳池水波"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Carved Stone"
+msgstr "石雕"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lattice"
+msgstr "格栅"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Root Weave"
+msgstr "根窗口编织纹"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Corduroy"
+msgstr "灯芯绒"
+
+#. A wallpaper that looks like wool
+#: libs/scenes/src/walls/tiles.rs
+msgid "Knitted"
+msgstr "针织"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Water Drops"
+msgstr "水珠"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Rice Paper"
+msgstr "宣纸"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Granite"
+msgstr "花岗岩"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Brushed Slate"
+msgstr "拉丝石板"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Yellow Tabs"
+msgstr "黄色标签"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Terrazzo"
+msgstr "水磨石"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Waves"
+msgstr "蓝色波浪"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Ten Print"
+msgstr "Ten Print"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Round Tracks"
+msgstr "圆弧轨道"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tiny Letters"
+msgstr "小小字母"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lost Pointers"
+msgstr "迷路的指针"
+
+#. An adjective: abstract wallpapers
+#: libs/scenes/src/walls.rs
+msgid "Abstract"
+msgstr "抽象"
+
+#: libs/scenes/src/walls.rs
+msgid "Scenes"
+msgstr "场景"
+
+#: libs/scenes/src/walls.rs
+msgid "Patterns"
+msgstr "图案"
+
+#~ msgid "Basic"
+#~ msgstr "基本"
+
+#~ msgid "Calm"
+#~ msgstr "宁静"

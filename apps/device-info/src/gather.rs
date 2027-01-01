@@ -7,6 +7,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, channel};
 use std::time::{Duration, Instant};
 
+use byo_kit::tr_later;
 use sysinfo::{
     Components, CpuRefreshKind, DiskRefreshKind, Disks, MemoryRefreshKind, Networks, System,
 };
@@ -201,7 +202,7 @@ impl Machine {
             ("FFmpeg", "ffmpeg", "-version", false),
             ("Wine", "wine", "--version", false),
         ];
-        let mut tools = Group::new("Supporting software");
+        let mut tools = Group::new(tr_later!("Supporting software"));
         for (name, program, arg, is_error) in TOOLS {
             let text = output(program, &[arg], is_error, Duration::from_secs(5), stop);
             // Wine has its name in front of it.

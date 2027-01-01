@@ -1,0 +1,306 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/capture/src/draw.rs
+msgid "Capture Entire Screen"
+msgstr "Leg hele scherm vast"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Window"
+msgstr "Leg geselecteerd venster vast"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Portion"
+msgstr "Leg geselecteerd gedeelte vast"
+
+#: services/capture/src/draw.rs
+msgid "Record Entire Screen"
+msgstr "Neem hele scherm op"
+
+#: services/capture/src/draw.rs
+msgid "Record Selected Portion"
+msgstr "Neem geselecteerd gedeelte op"
+
+#: services/capture/src/draw.rs
+msgid "Manage Components…"
+msgstr "Beheer onderdelen…"
+
+#. A button that starts recording a video of the screen
+#: services/capture/src/draw.rs
+msgid "Record"
+msgstr "Neem op"
+
+#. The verb, on a button: take a picture of the screen
+#: services/capture/src/draw.rs
+msgid "Capture"
+msgstr "Leg vast"
+
+#: services/capture/src/draw.rs
+msgid "Capture in {seconds} s"
+msgstr "Leg vast over {seconds} s"
+
+#: services/capture/src/draw.rs
+msgid "Save To"
+msgstr "Bewaar in"
+
+#: services/capture/src/draw.rs
+msgid "Clipboard"
+msgstr "Klembord"
+
+#: services/capture/src/draw.rs
+msgid "Other Folder…"
+msgstr "Andere map…"
+
+#. Waits some seconds before the picture is taken
+#: services/capture/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "Timer"
+
+#: services/capture/src/draw.rs
+msgid "5 Seconds"
+msgstr "5 seconden"
+
+#: services/capture/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 seconden"
+
+#: services/capture/src/draw.rs
+msgid "Microphone"
+msgstr "Microfoon"
+
+#: services/capture/src/draw.rs
+msgid "Default Microphone"
+msgstr "Standaardmicrofoon"
+
+#: services/capture/src/draw.rs
+msgid "Record Computer Audio"
+msgstr "Neem geluid van computer op"
+
+#: services/capture/src/draw.rs
+msgid "Show Pointer"
+msgstr "Toon aanwijzer"
+
+#: services/capture/src/draw.rs
+msgid "Include Window Shadows"
+msgstr "Neem vensterschaduwen mee"
+
+#: services/capture/src/draw.rs
+msgid "Show Floating Thumbnail"
+msgstr "Toon zwevende miniatuur"
+
+#: services/capture/src/draw.rs
+#: services/capture/src/main.rs
+msgid "Stop Recording"
+msgstr "Stop opname"
+
+#: services/capture/src/draw.rs
+msgid "Discard Recording"
+msgstr "Gooi opname weg"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg kon niet worden gestart: {error}"
+
+#: services/capture/src/encoder.rs
+msgid "The installed version of ffmpeg can’t encode H.264 or MPEG-4"
+msgstr "De geïnstalleerde versie van ffmpeg kan geen H.264 of MPEG-4 coderen"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg doesn’t accept input"
+msgstr "ffmpeg accepteert geen invoer"
+
+#: services/capture/src/encoder.rs
+#: services/capture/src/record.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "De video kon niet worden bewaard: {error}"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be saved: {error}"
+msgstr "De schermafbeelding kon niet worden bewaard: {error}"
+
+#: services/capture/src/main.rs
+msgid "Screenshot"
+msgstr "Schermafbeelding"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be taken"
+msgstr "De schermafbeelding kon niet worden gemaakt"
+
+#: services/capture/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "Er is geen app geïnstalleerd die dit bestand kan openen"
+
+#: services/capture/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "Bestanden kon niet worden geopend"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be copied"
+msgstr "De schermafbeelding kon niet worden gekopieerd"
+
+#: services/capture/src/main.rs
+msgid "The file couldn’t be moved to the Trash"
+msgstr "Het bestand kon niet naar de prullenmand worden verplaatst"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be copied"
+msgstr "De opname kon niet worden gekopieerd"
+
+#: services/capture/src/main.rs
+msgid "A recording is already in progress"
+msgstr "Er is al een opname bezig"
+
+#: services/capture/src/main.rs
+msgid "Stop it before you start a new one."
+msgstr "Stop die voordat je een nieuwe start."
+
+#: services/capture/src/main.rs
+msgid "Screen recording"
+msgstr "Schermopname"
+
+#: services/capture/src/main.rs
+msgid "The screen can’t be recorded"
+msgstr "Het scherm kan niet worden opgenomen"
+
+#: services/capture/src/main.rs
+msgid "The recording was stopped"
+msgstr "De opname is gestopt"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be saved"
+msgstr "De opname kon niet worden bewaard"
+
+#: services/capture/src/main.rs
+msgid "Recording Paused"
+msgstr "Opname gepauzeerd"
+
+#: services/capture/src/main.rs
+msgid "A program sees what is on the screen"
+msgstr "Een programma ziet wat er op het scherm staat"
+
+#: services/capture/src/main.rs
+msgid "Choose a Folder for Screenshots and Recordings"
+msgstr "Kies een map voor schermafbeeldingen en opnamen"
+
+#: services/capture/src/main.rs
+msgid "“{name}” contains everything up to the interruption."
+msgstr "‘{name}’ bevat alles tot aan de onderbreking."
+
+#: services/capture/src/main.rs
+msgid "Screen recording recovered"
+msgstr "Schermopname hersteld"
+
+#: services/capture/src/main.rs
+msgid "Saving screen recording"
+msgstr "Schermopname bewaren"
+
+#: services/capture/src/names.rs
+msgid "{what} {date} at {time}"
+msgstr "{what} {date} om {time}"
+
+#: services/capture/src/picture.rs
+msgid "The screen is locked"
+msgstr "Het scherm is vergrendeld"
+
+#: services/capture/src/picture.rs
+msgid "The window is no longer open"
+msgstr "Het venster is niet meer open"
+
+#: services/capture/src/picture.rs
+msgid "byo-capture isn’t allowed to capture the screen. It requires the profile “screen”."
+msgstr "byo-capture mag het scherm niet vastleggen. Daarvoor is het profiel ‘screen’ nodig."
+
+#: services/capture/src/picture.rs
+#: services/capture/src/record.rs
+msgid "The screen couldn’t be captured: {error}"
+msgstr "Het scherm kon niet worden vastgelegd: {error}"
+
+#: services/capture/src/picture.rs
+msgid "The screen couldn’t be captured: invalid response"
+msgstr "Het scherm kon niet worden vastgelegd: ongeldig antwoord"
+
+#: services/capture/src/picture.rs
+msgid "the image is incomplete"
+msgstr "de afbeelding is onvolledig"
+
+#: services/capture/src/record.rs
+#: services/capture/src/videos.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "Kan niet naar ‘{folder}’ schrijven: {error}"
+
+#: services/capture/src/record.rs
+msgid "The recording ended early. {error}"
+msgstr "De opname is voortijdig gestopt. {error}"
+
+#: services/capture/src/record.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "Geluid wordt niet meer opgenomen. {why}"
+
+#: services/capture/src/record.rs
+msgid "Computer audio isn’t being recorded."
+msgstr "Geluid van de computer wordt niet opgenomen."
+
+#: services/capture/src/record.rs
+msgid "The microphone isn’t being recorded."
+msgstr "De microfoon wordt niet opgenomen."
+
+#: services/capture/src/sound.rs
+msgid "macOS asks only once whether the app that started this one, such as Terminal, may use the microphone. You can change this in System Settings > Privacy & Security > Microphone."
+msgstr "macOS vraagt maar één keer of de app die deze heeft gestart, zoals Terminal, de microfoon mag gebruiken. Je kunt dit wijzigen in Systeeminstellingen > Privacy en beveiliging > Microfoon."
+
+#: services/capture/src/sound.rs
+msgid "No microphone found. Connect one and try again."
+msgstr "Geen microfoon gevonden. Sluit er een aan en probeer het opnieuw."
+
+#: services/capture/src/sound.rs
+msgid "Computer audio"
+msgstr "Geluid van computer"
+
+#: services/capture/src/sound.rs
+msgid "The microphone"
+msgstr "De microfoon"
+
+#: services/capture/src/sound.rs
+msgid "{what} is no longer available"
+msgstr "{what} is niet meer beschikbaar"
+
+#: services/capture/src/sound.rs
+msgid "{what} can’t be recorded. Sound may not be working on this computer."
+msgstr "{what} kan niet worden opgenomen. Mogelijk werkt geluid niet op deze computer."
+
+#: services/capture/src/sound.rs
+msgid "This input device is no longer available"
+msgstr "Dit invoerapparaat is niet meer beschikbaar"
+
+#: services/capture/src/sound.rs
+msgid "Recording computer audio requires PipeWire"
+msgstr "Om geluid van de computer op te nemen is PipeWire nodig"
+
+#: services/capture/src/sound.rs
+msgid "This input device can’t be used: {error}"
+msgstr "Dit invoerapparaat kan niet worden gebruikt: {error}"
+
+#: services/capture/src/sound.rs
+msgid "The audio format {format} isn’t supported"
+msgstr "De audio-indeling {format} wordt niet ondersteund"
+
+#: services/capture/src/sound.rs
+msgid "The microphone isn’t responding"
+msgstr "De microfoon reageert niet"
+
+#: services/capture/src/sound.rs
+msgid "Sound isn’t available because PipeWire isn’t running"
+msgstr "Geluid is niet beschikbaar omdat PipeWire niet actief is"
+
+#: services/capture/src/sound.rs
+msgid "PipeWire couldn’t start recording: {error}"
+msgstr "PipeWire kon de opname niet starten: {error}"
+
+#~ msgid "Timer"
+#~ msgstr "Timer"

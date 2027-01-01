@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "สร้างไฟล์เก็บถาวรประเภทนี้ไม่ได้"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "โปรแกรมอื่นเปลี่ยนแปลงไฟล์เก็บถาวรในเวลาเดียวกัน"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "วางโฟลเดอร์ไว้ในตัวเองไม่ได้"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "รายการนี้เป็นเพียงลิงก์ไปยังรายการอื่น"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "พื้นที่ดิสก์ไม่พอ เนื้อหาต้องใช้ {size}"
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "“{name}” มีขนาดเพียง {small} แต่เนื้อหาต้องใช้ {size} ขึ้นไป อาจสร้างขึ้นเพื่อทำให้ดิสก์เต็ม"
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "ไฟล์เก็บถาวร ZIP"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "ไฟล์เก็บถาวร 7z"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "ไฟล์เก็บถาวร tar"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "ไฟล์เก็บถาวร tar, {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "บีบอัดด้วย {format}"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "ไฟล์เก็บถาวร {format}"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "ไฟล์นี้ว่างเปล่า"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "ไม่รองรับไฟล์เก็บถาวรประเภทนี้"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "ไฟล์เก็บถาวรนี้มีไฟล์มากเกินไป"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "ไฟล์เก็บถาวรประเภทนี้ต้องใช้ libarchive ซึ่งไม่ได้ติดตั้งไว้"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "ไม่รองรับไฟล์เก็บถาวร RAR ที่มีรหัสผ่านป้องกัน"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "แก้ไข “{name}” ไม่ได้"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "ใช้ชื่อนี้ในไฟล์เก็บถาวรไม่ได้"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "ไฟล์เก็บถาวรเปลี่ยนไปแล้ว ลองอีกครั้ง"
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "นี่ไม่ใช่ไฟล์เก็บถาวร"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "ไฟล์เก็บถาวรนี้เสียหายหรือไม่สมบูรณ์"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "ไฟล์เก็บถาวรนี้ต้องใช้รหัสผ่าน"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "รหัสผ่านไม่ถูกต้อง"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "ดำเนินการไม่สำเร็จ: {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "ไฟล์เก็บถาวรนี้ใช้คุณสมบัติที่ไม่รองรับ"

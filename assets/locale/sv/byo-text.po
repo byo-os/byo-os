@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/text/src/menu.rs
+msgid "No Guesses Found"
+msgstr "Inga förslag hittades"
+
+#: services/text/src/menu.rs
+msgid "Learn Spelling"
+msgstr "Lär in stavning"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Normal"
+msgstr "Normal"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Insert"
+msgstr "Infoga"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Replace"
+msgstr "Ersätt"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual"
+msgstr "Visuell"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual line"
+msgstr "Visuell rad"
+
+#: services/text/src/writing.rs
+msgid "Copy New Text"
+msgstr "Kopiera ny text"

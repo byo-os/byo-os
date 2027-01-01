@@ -2,6 +2,7 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::{form, formats, live};
+use byo_kit::{tr, tr_now};
 
 use super::look::{self, Look};
 use super::{APP, App, Step, Target, devices};
@@ -12,7 +13,7 @@ const ROWS: &str = "w-full flex-1 min-h-0";
 
 pub fn window(look: &Look, page: &mut Page) {
     page.put("app", "main", &[val("app-id", APP)]);
-    let title = format!("Install {}", live::system_name());
+    let title = tr!("Install {system}", system = live::system_name());
     let window = [
         val("title", title),
         val("app-id", APP),
@@ -43,16 +44,16 @@ pub fn window(look: &Look, page: &mut Page) {
 fn title(step: Step) -> String {
     let system = live::system_name();
     match step {
-        Step::Welcome => format!("Welcome to {system}"),
-        Step::Keyboard => "Keyboard".to_owned(),
-        Step::Zone => "Time Zone".to_owned(),
-        Step::Disk => "Disk".to_owned(),
-        Step::Account => "Your Account".to_owned(),
-        Step::Devices => "Your Devices".to_owned(),
-        Step::Summary => "Ready to Install".to_owned(),
-        Step::Work => format!("Installing {system}"),
-        Step::Done => format!("{system} Is Installed"),
-        Step::Failed => format!("{system} Couldn’t Be Installed"),
+        Step::Welcome => tr!("Welcome to {system}", system),
+        Step::Keyboard => tr!("Keyboard").to_owned(),
+        Step::Zone => tr!("Time Zone").to_owned(),
+        Step::Disk => tr!("Disk").to_owned(),
+        Step::Account => tr!("Your Account").to_owned(),
+        Step::Devices => tr!("Your Devices").to_owned(),
+        Step::Summary => tr!("Ready to Install").to_owned(),
+        Step::Work => tr!("Installing {system}", system),
+        Step::Done => tr!("{system} Is Installed", system),
+        Step::Failed => tr!("{system} Couldn’t Be Installed", system),
     }
 }
 
@@ -61,33 +62,33 @@ fn actions(app: &App) -> Actions {
     let step = app.step;
     match step {
         Step::Welcome => actions
-            .cancel("leave", &format!("Try {}", live::system_name()))
-            .confirm("next", "Install…")
+            .cancel("leave", &tr!("Try {system}", system = live::system_name()))
+            .confirm("next", tr!("Install…"))
             .with(flag("default")),
         Step::Work => actions,
         Step::Done => actions
-            .cancel("leave", "Keep Trying")
-            .confirm("restart", "Restart Now")
+            .cancel("leave", tr!("Keep Trying"))
+            .confirm("restart", tr!("Restart Now"))
             .with(flag("default")),
-        Step::Failed if app.targets.is_empty() => actions.confirm("leave", "Close"),
+        Step::Failed if app.targets.is_empty() => actions.confirm("leave", tr!("Close")),
         Step::Failed => actions
-            .cancel("leave", "Close")
-            .confirm("again", "Try Again"),
+            .cancel("leave", tr!("Close"))
+            .confirm("again", tr!("Try Again")),
         _ => {
             let has_account = devices::account(&app.pages).is_some();
             let label = match step {
-                Step::Summary => "Install…",
+                Step::Summary => tr!("Install…"),
                 // Nobody has to have one, and it can also be set up later.
-                Step::Devices if !has_account => "Skip",
-                _ => "Continue",
+                Step::Devices if !has_account => tr!("Skip"),
+                _ => tr!("Continue"),
             };
             actions
                 .when(step == Step::Disk, |a| {
-                    a.extra("look", "Refresh")
-                        .extra("utility", "Open Disk Utility")
+                    a.extra("look", tr!("Refresh"))
+                        .extra("utility", tr!("Open Disk Utility"))
                 })
                 .note("problem", app.problem().unwrap_or_default())
-                .cancel("back", "Back")
+                .cancel("back", tr!("Back"))
                 .confirm("next", label)
                 .with(flag("default"))
                 .disabled_if(app.problem().is_some())
@@ -131,9 +132,14 @@ fn content(app: &mut App, page: &mut Page) {
         Step::Summary => summary(app, page),
         Step::Work => {
             app.look.stage(page);
-            page.view("middle", "w-full shrink-0 flex-col gap-2", |page| {
+            // Nobody touches anything meanwhile, but a screen saver would only take time from it.
+            let props = [
+                val("class", "w-full shrink-0 flex-col gap-2"),
+                flag("keep-awake"),
+            ];
+            page.put_with("view", "middle", &props, |page| {
                 page.put("progress-bar", "progress", &[val("class", "w-full")]);
-                let text = "Keep the computer on and connected to power. You can use other apps in the meantime.";
+                let text = tr!("Keep the computer on and connected to power. You can use other apps in the meantime.");
                 page.text("about", text, "text-xs text-fg-muted");
             });
         }
@@ -143,9 +149,19 @@ fn content(app: &mut App, page: &mut Page) {
                 "text-success",
                 page,
             );
-            let text = "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark.\n\n\
-                        You can also continue to try the system. Changes that you make are lost when you restart.";
-            paragraphs(text, "text-sm text-fg text-center w-full", page);
+            let text = [
+                tr!(
+                    "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
+                ),
+                tr!(
+                    "You can also continue to try the system. Changes that you make are lost when you restart."
+                ),
+            ];
+            paragraphs(
+                &text.join("\n\n"),
+                "text-sm text-fg text-center w-full",
+                page,
+            );
         }
         Step::Failed => {
             look::mark(
@@ -176,24 +192,34 @@ fn welcome(app: &App, page: &mut Page) {
     }
     look::hints(page);
     form::card("language-card", "", page, |page| {
-        let note = "How dates and numbers are written, and the language of apps that support it";
-        form::row("language-row", "Language and region", note, page, |page| {
-            let options: Vec<String> = LANGUAGES
-                .iter()
-                .map(|l| format!("{}={}", l.id, l.name))
-                .collect();
-            select("language", &options.join("\n"), &app.choices.language, page);
-        });
+        let note =
+            tr!("The language of the system and its apps, and how dates and numbers are written");
+        form::row(
+            "language-row",
+            tr!("Language and region"),
+            note,
+            page,
+            |page| {
+                let options: Vec<String> = LANGUAGES
+                    .iter()
+                    .map(|l| format!("{}={}", l.id, l.name))
+                    .collect();
+                select("language", &options.join("\n"), &app.choices.language, page);
+            },
+        );
     });
 }
 
 fn list(app: &App, page: &mut Page) {
     let (hint, place) = match app.step {
         Step::Keyboard => (
-            "Choose the layout that matches what is printed on your keyboard.",
-            "Search Layouts",
+            tr!("Choose the layout that matches what is printed on your keyboard."),
+            tr!("Search Layouts"),
         ),
-        _ => ("Choose a city in your time zone.", "Search Cities"),
+        _ => (
+            tr!("Choose a city in your time zone."),
+            tr!("Search Cities"),
+        ),
     };
     page.text("about", hint, "text-sm text-fg-muted");
     let find = [
@@ -212,7 +238,7 @@ fn list(app: &App, page: &mut Page) {
     page.put("list-view", "list", &props);
     if app.step == Step::Keyboard {
         let test = [
-            val("placeholder", "Type here to try the current layout"),
+            val("placeholder", tr!("Type here to try the current layout")),
             val("class", "w-full shrink-0"),
             val("spelling", "off"),
         ];
@@ -238,9 +264,13 @@ pub fn name_of(target: &Target, is_choice: bool) -> String {
     let disk = &target.disk;
     let name = format!("{} ({})", disk.name(), formats::bytes(disk.size));
     match (&target.place, is_choice) {
-        (Place::Whole, true) => format!("Erase {name}"),
-        (Place::Whole, false) => format!("{name}, erased"),
-        (Place::Free(gap), _) => format!("{} of free space on {name}", formats::bytes(gap.size)),
+        (Place::Whole, true) => tr!("Erase {name}", name),
+        (Place::Whole, false) => tr!("{name}, erased", name),
+        (Place::Free(gap), _) => tr!(
+            "{size} of free space on {name}",
+            size = formats::bytes(gap.size),
+            name
+        ),
     }
 }
 
@@ -249,7 +279,8 @@ fn what_is_there(target: &Target) -> String {
     let parts = &target.disk.parts;
     let name = |p: &crate::disks::Part| {
         let name = match (p.label.as_str(), p.format.as_str()) {
-            ("", "") => "Unknown",
+            // Translators: Stands in for the name of a partition of a disk
+            ("", "") => tr!("Unknown"),
             ("", format) => format,
             (label, _) => label,
         };
@@ -258,9 +289,17 @@ fn what_is_there(target: &Target) -> String {
     let names: Vec<String> = parts.iter().map(name).collect();
     let path = &target.disk.path;
     match (&target.place, names.is_empty()) {
-        (_, true) => format!("{path} has no partitions."),
-        (Place::Whole, _) => format!("This deletes everything on {path}: {}.", names.join(", ")),
-        (Place::Free(_), _) => format!("What is on {path} stays there: {}.", names.join(", ")),
+        (_, true) => tr!("{path} has no partitions.", path),
+        (Place::Whole, _) => tr!(
+            "This deletes everything on {path}: {names}.",
+            path,
+            names = formats::list(&names)
+        ),
+        (Place::Free(_), _) => tr!(
+            "What is on {path} stays there: {names}.",
+            path,
+            names = formats::list(&names)
+        ),
     }
 }
 
@@ -268,8 +307,9 @@ fn disk(app: &App, page: &mut Page) {
     if app.targets.is_empty() {
         let text = match app.problem.as_str() {
             "" => {
-                "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and \
-                   choose Refresh."
+                tr!(
+                    "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
+                )
             }
             why => why,
         };
@@ -278,7 +318,7 @@ fn disk(app: &App, page: &mut Page) {
     }
     form::card(
         "target-card",
-        &format!("Where to install {}", live::system_name()),
+        &tr!("Where to install {system}", system = live::system_name()),
         page,
         |page| {
             form::plain_row("target-row", page, |page| {
@@ -297,20 +337,32 @@ fn disk(app: &App, page: &mut Page) {
         },
     );
     page.text("there", "", "text-sm text-fg-muted w-full px-1 break-words");
-    let note = "Nobody can read the files without the password, even if the disk is moved to another computer.";
+    let note = tr!(
+        "Nobody can read the files without the password, even if the disk is moved to another computer."
+    );
     form::card("encryption-card", "", page, |page| {
-        form::row("encrypt-row", "Encrypt the disk", note, page, |page| {
+        form::row("encrypt-row", tr!("Encrypt the disk"), note, page, |page| {
             form::switch("encrypt", app.choices.is_encrypted, page);
         });
         if app.choices.is_encrypted {
             let choices = &app.choices;
-            let note = "You enter it each time the computer starts. If you forget it, your files can’t be recovered.";
-            password("encryption", "Password", note, &choices.encryption, page);
+            let note = tr!(
+                "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
+            );
+            password(
+                "encryption",
+                tr!("Password"),
+                note,
+                &choices.encryption,
+                page,
+            );
             let again = &choices.encryption_again;
-            password("encryption-again", "Repeat password", "", again, page);
+            password("encryption-again", tr!("Repeat password"), "", again, page);
         }
-        let note = "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer.";
-        form::row("files-row", "File system", note, page, |page| {
+        let note = tr!(
+            "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+        );
+        form::row("files-row", tr!("File system"), note, page, |page| {
             let options = [Files::Btrfs, Files::Ext4].map(|f| format!("{0}={0}", f.name()));
             form::select_as_wide(
                 "files",
@@ -345,18 +397,25 @@ fn account(app: &App, page: &mut Page) {
     form::card("who", "", page, |page| {
         field(
             "full-name",
-            "Full name",
+            tr!("Full name"),
             "",
             &choices.full_name,
             plain,
             page,
         );
-        let note = "Also the name of your home folder";
-        field("user", "Account name", note, &choices.user, plain, page);
-        let note = "How other devices see this computer";
+        let note = tr!("Also the name of your home folder");
+        field(
+            "user",
+            tr!("Account name"),
+            note,
+            &choices.user,
+            plain,
+            page,
+        );
+        let note = tr!("How other devices see this computer");
         field(
             "computer",
-            "Computer name",
+            tr!("Computer name"),
             note,
             &choices.computer,
             plain,
@@ -364,18 +423,24 @@ fn account(app: &App, page: &mut Page) {
         );
     });
     form::card("secret", "", page, |page| {
-        password("password", "Password", "", &choices.password, page);
+        password("password", tr!("Password"), "", &choices.password, page);
         password(
             "password-again",
-            "Repeat password",
+            tr!("Repeat password"),
             "",
             &choices.password_again,
             page,
         );
-        let note = "Without asking for the password when the computer starts";
-        form::row("logs-in-row", "Log in automatically", note, page, |page| {
-            form::switch("logs-in", choices.logs_in, page);
-        });
+        let note = tr!("Without asking for the password when the computer starts");
+        form::row(
+            "logs-in-row",
+            tr!("Log in automatically"),
+            note,
+            page,
+            |page| {
+                form::switch("logs-in", choices.logs_in, page);
+            },
+        );
     });
 }
 
@@ -393,7 +458,7 @@ fn summary(app: &App, page: &mut Page) {
     });
     page.text(
         "about",
-        "Nothing has been changed on the disk yet.",
+        tr!("Nothing has been changed on the disk yet."),
         "text-sm text-fg-muted px-1",
     );
 }
@@ -430,14 +495,15 @@ pub fn update(app: &mut App, page: &mut Page) {
         Step::Work => {
             app.look.show_feature(page);
             let doing = match app.doing.as_str() {
-                "" => "Starting",
-                doing => doing,
+                "" => tr!("Starting"),
+                // The installer itself runs as another user, in English.
+                doing => tr_now!(doing),
             };
             let props = [
                 val("value", app.percent.to_string()),
                 val("max", "100"),
                 val("label", doing),
-                val("detail", format!("{}%", app.percent)),
+                val("detail", formats::percent(f64::from(app.percent) / 100.0)),
             ];
             app.sent.patch("progress-bar", "progress", &props, page);
         }

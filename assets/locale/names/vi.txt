@@ -1,0 +1,884 @@
+# From Unicode CLDR 49.1 (Unicode License v3), made by cldr.py
+l aa Tiếng Afar
+l ab Tiếng Abkhazia
+l ace Tiếng Achinese
+l ach Tiếng Acoli
+l ada Tiếng Adangme
+l ady Tiếng Adyghe
+l ae Tiếng Avestan
+l af Tiếng Hà Lan (Nam Phi)
+l afh Tiếng Afrihili
+l agq Tiếng Aghem
+l ain Tiếng Ainu
+l ak Tiếng Akan
+l akk Tiếng Akkadia
+l akz Tiếng Alabama
+l ale Tiếng Aleut
+l aln Tiếng Gheg Albani
+l alt Tiếng Altai Miền Nam
+l am Tiếng Amharic
+l an Tiếng Aragon
+l ang Tiếng Anh cổ
+l ann Tiếng Obolo
+l anp Tiếng Angika
+l ar Tiếng Ả Rập
+l arc Tiếng Aramaic
+l arn Tiếng Mapuche
+l aro Tiếng Araona
+l arp Tiếng Arapaho
+l arq Tiếng Ả Rập Algeria
+l ars Tiếng Ả Rập Najdi
+l arw Tiếng Arawak
+l arz Tiếng Ả Rập Ai Cập
+l as Tiếng Assam
+l asa Tiếng Asu
+l ase Ngôn ngữ Ký hiệu Mỹ
+l ast Tiếng Asturias
+l atj Tiếng Atikamekw
+l av Tiếng Avaric
+l awa Tiếng Awadhi
+l ay Tiếng Aymara
+l az Tiếng Azerbaijan
+l ba Tiếng Bashkir
+l bal Tiếng Baloch
+l ban Tiếng Bali
+l bar Tiếng Bavaria
+l bas Tiếng Basaa
+l bax Tiếng Bamun
+l bbc Tiếng Batak Toba
+l bbj Tiếng Ghomala
+l be Tiếng Belarus
+l bej Tiếng Beja
+l bem Tiếng Bemba
+l bew Tiếng Betawi
+l bez Tiếng Bena
+l bfd Tiếng Bafut
+l bfq Tiếng Badaga
+l bg Tiếng Bulgaria
+l bgc Tiếng Haryana
+l bgn Tiếng Tây Balochi
+l bho Tiếng Bhojpuri
+l bi Tiếng Bislama
+l bik Tiếng Bikol
+l bin Tiếng Bini
+l bjn Tiếng Banjar
+l bkm Tiếng Kom
+l bla Tiếng Siksika
+l blo Anii
+l bm Tiếng Bambara
+l bn Tiếng Bangla
+l bo Tiếng Tây Tạng
+l bpy Tiếng Bishnupriya
+l bqi Tiếng Bakhtiari
+l br Tiếng Breton
+l bra Tiếng Braj
+l brh Tiếng Brahui
+l brx Tiếng Bodo
+l bs Tiếng Bosnia
+l bss Tiếng Akoose
+l bua Tiếng Buriat
+l bug Tiếng Bugin
+l bum Tiếng Bulu
+l byn Tiếng Blin
+l byv Tiếng Medumba
+l ca Tiếng Catalan
+l cad Tiếng Caddo
+l car Tiếng Carib
+l cay Tiếng Cayuga
+l cch Tiếng Atsam
+l ccp Tiếng Chakma
+l ce Tiếng Chechen
+l ceb Tiếng Cebuano
+l cgg Tiếng Chiga
+l ch Tiếng Chamorro
+l chb Tiếng Chibcha
+l chg Tiếng Chagatai
+l chk Tiếng Chuuk
+l chm Tiếng Mari
+l chn Biệt ngữ Chinook
+l cho Tiếng Choctaw
+l chp Tiếng Chipewyan
+l chr Tiếng Cherokee
+l chy Tiếng Cheyenne
+l ckb Tiếng Kurd Miền Trung
+l clc Tiếng Chilcotin
+l co Tiếng Corsica
+l cop Tiếng Coptic
+l cps Tiếng Capiznon
+l cr Tiếng Cree
+l crg Tiếng Michif
+l crh Tiếng Thổ Nhĩ Kỳ Crimean
+l crj Tiếng Cree Đông Nam
+l crk Tiếng Plains Cree
+l crl Tiếng Cree Đông Bắc
+l crm Tiếng Moose Cree
+l crr Tiếng Carolina Algonquian
+l crs Tiếng Pháp Seselwa Creole
+l cs Tiếng Séc
+l csb Tiếng Kashubia
+l csw Tiếng Swampy Cree
+l cu Tiếng Slavơ Nhà thờ
+l cv Tiếng Chuvash
+l cy Tiếng Wales
+l da Tiếng Đan Mạch
+l dak Tiếng Dakota
+l dar Tiếng Dargwa
+l dav Tiếng Taita
+l de Tiếng Đức
+l del Tiếng Delaware
+l den Tiếng Slave
+l dgr Tiếng Dogrib
+l din Tiếng Dinka
+l dje Tiếng Zarma
+l doi Tiếng Dogri
+l dsb Tiếng Hạ Sorbia
+l dtp Tiếng Dusun Miền Trung
+l dua Tiếng Duala
+l dum Tiếng Hà Lan Trung cổ
+l dv Tiếng Divehi
+l dyo Tiếng Jola-Fonyi
+l dyu Tiếng Dyula
+l dz Tiếng Dzongkha
+l dzg Tiếng Dazaga
+l ebu Tiếng Embu
+l ee Tiếng Ewe
+l efi Tiếng Efik
+l egl Tiếng Emilia
+l egy Tiếng Ai Cập cổ
+l eka Tiếng Ekajuk
+l el Tiếng Hy Lạp
+l elx Tiếng Elamite
+l en Tiếng Anh
+l en-GB Tiếng Anh (Anh)
+l en-US Tiếng Anh (Mỹ)
+l enm Tiếng Anh Trung cổ
+l eo Tiếng Quốc Tế Ngữ
+l es Tiếng Tây Ban Nha
+l es-419 Tiếng Tây Ban Nha (Mỹ La tinh)
+l es-ES Tiếng Tây Ban Nha (Châu Âu)
+l esu Tiếng Yupik Miền Trung
+l et Tiếng Estonia
+l eu Tiếng Basque
+l ewo Tiếng Ewondo
+l ext Tiếng Extremadura
+l fa Tiếng Ba Tư
+l fan Tiếng Fang
+l fat Tiếng Fanti
+l ff Tiếng Fulah
+l fi Tiếng Phần Lan
+l fil Tiếng Philippines
+l fj Tiếng Fiji
+l fo Tiếng Faroe
+l fon Tiếng Fon
+l fr Tiếng Pháp
+l frc Tiếng Pháp Cajun
+l frm Tiếng Pháp Trung cổ
+l fro Tiếng Pháp cổ
+l frp Tiếng Arpitan
+l frr Tiếng Frisia Miền Bắc
+l frs Tiếng Frisian Miền Đông
+l fur Tiếng Friulian
+l fy Tiếng Frisia
+l ga Tiếng Ireland
+l gaa Tiếng Ga
+l gag Tiếng Gagauz
+l gan Tiếng Cám
+l gay Tiếng Gayo
+l gba Tiếng Gbaya
+l gd Tiếng Gael Scotland
+l gez Tiếng Geez
+l gil Tiếng Gilbert
+l gl Tiếng Galician
+l glk Tiếng Gilaki
+l gmh Tiếng Thượng Giéc-man Trung cổ
+l gn Tiếng Guarani
+l goh Tiếng Thượng Giéc-man cổ
+l gon Tiếng Gondi
+l gor Tiếng Gorontalo
+l got Tiếng Gô-tích
+l grb Tiếng Grebo
+l grc Tiếng Hy Lạp cổ
+l gsw Tiếng Đức (Thụy Sĩ)
+l gu Tiếng Gujarati
+l gur Tiếng Frafra
+l guz Tiếng Gusii
+l gv Tiếng Manx
+l gwi Tiếng Gwichʼin
+l ha Tiếng Hausa
+l hai Tiếng Haida
+l hak Tiếng Khách Gia
+l haw Tiếng Hawaii
+l hax Tiếng Haida miền Nam
+l he Tiếng Do Thái
+l hi Tiếng Hindi
+l hif Tiếng Fiji Hindi
+l hil Tiếng Hiligaynon
+l hit Tiếng Hittite
+l hmn Tiếng H’Mông
+l ho Tiếng Hiri Motu
+l hr Tiếng Croatia
+l hsb Tiếng Thượng Sorbia
+l hsn Tiếng Tương
+l ht Tiếng Haiti
+l hu Tiếng Hungary
+l hup Tiếng Hupa
+l hur Tiếng Halkomelem
+l hy Tiếng Armenia
+l hz Tiếng Herero
+l ia Tiếng Khoa Học Quốc Tế
+l iba Tiếng Iban
+l ibb Tiếng Ibibio
+l id Tiếng Indonesia
+l ie Tiếng Interlingue
+l ig Tiếng Igbo
+l ii Tiếng Di Tứ Xuyên
+l ik Tiếng Inupiaq
+l ikt Tiếng Inuktitut miền Tây Canada
+l ilo Tiếng Iloko
+l inh Tiếng Ingush
+l io Tiếng Ido
+l is Tiếng Iceland
+l it Tiếng Ý
+l iu Tiếng Inuktitut
+l izh Tiếng Ingria
+l ja Tiếng Nhật
+l jam Tiếng Anh Jamaica Creole
+l jbo Tiếng Lojban
+l jgo Tiếng Ngomba
+l jmc Tiếng Machame
+l jpr Tiếng Judeo-Ba Tư
+l jrb Tiếng Judeo-Ả Rập
+l jut Tiếng Jutish
+l jv Tiếng Java
+l ka Tiếng Georgia
+l kaa Tiếng Kara-Kalpak
+l kab Tiếng Kabyle
+l kac Tiếng Kachin
+l kaj Tiếng Jju
+l kam Tiếng Kamba
+l kaw Tiếng Kawi
+l kbd Tiếng Kabardian
+l kbl Tiếng Kanembu
+l kcg Tiếng Tyap
+l kde Tiếng Makonde
+l kea Tiếng Kabuverdianu
+l kfo Tiếng Koro
+l kg Tiếng Kongo
+l kgp Tiếng Kaingang
+l kha Tiếng Khasi
+l kho Tiếng Khotan
+l khq Tiếng Koyra Chiini
+l ki Tiếng Kikuyu
+l kj Tiếng Kuanyama
+l kk Tiếng Kazakh
+l kkj Tiếng Kako
+l kl Tiếng Kalaallisut
+l kln Tiếng Kalenjin
+l km Tiếng Khmer
+l kmb Tiếng Kimbundu
+l kn Tiếng Kannada
+l ko Tiếng Hàn
+l koi Tiếng Komi-Permyak
+l kok Tiếng Konkani
+l kos Tiếng Kosrae
+l kpe Tiếng Kpelle
+l kr Tiếng Kanuri
+l krc Tiếng Karachay-Balkar
+l krl Tiếng Karelian
+l kru Tiếng Kurukh
+l ks Tiếng Kashmir
+l ksb Tiếng Shambala
+l ksf Tiếng Bafia
+l ksh Tiếng Cologne
+l ku Tiếng Kurd
+l kum Tiếng Kumyk
+l kut Tiếng Kutenai
+l kv Tiếng Komi
+l kw Tiếng Cornwall
+l kwk Tiếng Kwakʼwala
+l kxv Tiếng Kuvi
+l ky Tiếng Kyrgyz
+l la Tiếng La-tinh
+l lad Tiếng Ladino
+l lag Tiếng Langi
+l lah Tiếng Lahnda
+l lam Tiếng Lamba
+l lb Tiếng Luxembourg
+l lez Tiếng Lezghian
+l lg Tiếng Ganda
+l li Tiếng Limburg
+l lij Tiếng Liguria
+l lil Tiếng Lillooet
+l lkt Tiếng Lakota
+l lmo Tiếng Lombard
+l ln Tiếng Lingala
+l lo Tiếng Lào
+l lol Tiếng Mongo
+l lou Tiếng Creole Louisiana
+l loz Tiếng Lozi
+l lrc Tiếng Bắc Luri
+l lsm Tiếng Saamia
+l lt Tiếng Litva
+l lu Tiếng Luba-Katanga
+l lua Tiếng Luba-Lulua
+l lui Tiếng Luiseno
+l lun Tiếng Lunda
+l luo Tiếng Luo
+l lus Tiếng Lushai
+l luy Tiếng Luyia
+l lv Tiếng Latvia
+l mad Tiếng Madura
+l maf Tiếng Mafa
+l mag Tiếng Magahi
+l mai Tiếng Maithili
+l mak Tiếng Makasar
+l man Tiếng Mandingo
+l mas Tiếng Masai
+l mde Tiếng Maba
+l mdf Tiếng Moksha
+l mdr Tiếng Mandar
+l men Tiếng Mende
+l mer Tiếng Meru
+l mfe Tiếng Morisyen
+l mg Tiếng Malagasy
+l mga Tiếng Ai-len Trung cổ
+l mgh Tiếng Makhuwa-Meetto
+l mgo Tiếng Meta’
+l mh Tiếng Marshall
+l mi Tiếng Māori
+l mic Tiếng Micmac
+l min Tiếng Minangkabau
+l mk Tiếng Macedonia
+l ml Tiếng Malayalam
+l mn Tiếng Mông Cổ
+l mnc Tiếng Mãn Châu
+l mni Tiếng Manipuri
+l moe Tiếng Innu-aimun
+l moh Tiếng Mohawk
+l mos Tiếng Mossi
+l mr Tiếng Marathi
+l ms Tiếng Mã Lai
+l mt Tiếng Malta
+l mua Tiếng Mundang
+l mus Tiếng Creek
+l mwl Tiếng Miranda
+l mwr Tiếng Marwari
+l my Tiếng Miến Điện
+l mye Tiếng Myene
+l myv Tiếng Erzya
+l mzn Tiếng Mazanderani
+l na Tiếng Nauru
+l nan Tiếng Mân Nam
+l nap Tiếng Napoli
+l naq Tiếng Nama
+l nb Tiếng Na Uy (Bokmål)
+l nd Tiếng Ndebele Miền Bắc
+l nds Tiếng Hạ Đức
+l ne Tiếng Nepal
+l new Tiếng Newari
+l ng Tiếng Ndonga
+l nia Tiếng Nias
+l niu Tiếng Niuean
+l njo Tiếng Ao Naga
+l nl Tiếng Hà Lan
+l nmg Tiếng Kwasio
+l nn Tiếng Na Uy (Nynorsk)
+l nnh Tiếng Ngiemboon
+l no Tiếng Na Uy
+l nog Tiếng Nogai
+l non Tiếng Na Uy cổ
+l nqo Tiếng N’Ko
+l nr Tiếng Ndebele Miền Nam
+l nso Tiếng Bắc Sotho
+l nus Tiếng Nuer
+l nv Tiếng Navajo
+l nwc Tiếng Newari cổ
+l ny Tiếng Nyanja
+l nym Tiếng Nyamwezi
+l nyn Tiếng Nyankole
+l nyo Tiếng Nyoro
+l nzi Tiếng Nzima
+l oc Tiếng Occitan
+l oj Tiếng Ojibwa
+l ojb Tiếng Ojibwe Tây Bắc
+l ojc Tiếng Ojibwe miền Trung
+l ojs Tiếng Oji-Cree
+l ojw Tiếng Ojibwe miền Tây
+l oka Tiếng Okanagan
+l om Tiếng Oromo
+l or Tiếng Odia
+l os Tiếng Ossetic
+l osa Tiếng Osage
+l ota Tiếng Thổ Nhĩ Kỳ Ottoman
+l pa Tiếng Punjab
+l pag Tiếng Pangasinan
+l pal Tiếng Pahlavi
+l pam Tiếng Pampanga
+l pap Tiếng Papiamento
+l pau Tiếng Palauan
+l pcm Pidgin Nigeria
+l peo Tiếng Ba Tư cổ
+l phn Tiếng Phoenicia
+l pi Tiếng Pali
+l pis Tiếng Pijin
+l pl Tiếng Ba Lan
+l pms Tiếng Piemonte
+l pon Tiếng Pohnpeian
+l pqm Tiếng Maliseet-Passamaquoddy
+l prg Tiếng Prussia
+l pro Tiếng Provençal cổ
+l ps Tiếng Pashto
+l pt Tiếng Bồ Đào Nha
+l pt-PT Tiếng Bồ Đào Nha (Châu Âu)
+l qu Tiếng Quechua
+l quc Tiếng Kʼicheʼ
+l qug Tiếng Quechua ở Cao nguyên Chimborazo
+l raj Tiếng Rajasthani
+l rap Tiếng Rapanui
+l rar Tiếng Rarotongan
+l rhg Tiếng Rohingya
+l rm Tiếng Romansh
+l rn Tiếng Rundi
+l ro Tiếng Romania
+l rof Tiếng Rombo
+l rom Tiếng Romany
+l ru Tiếng Nga
+l rup Tiếng Aromania
+l rw Tiếng Kinyarwanda
+l rwk Tiếng Rwa
+l sa Tiếng Phạn
+l sad Tiếng Sandawe
+l sah Tiếng Sakha
+l sam Tiếng Samaritan Aramaic
+l saq Tiếng Samburu
+l sas Tiếng Sasak
+l sat Tiếng Santali
+l sba Tiếng Ngambay
+l sbp Tiếng Sangu
+l sc Tiếng Sardinia
+l scn Tiếng Sicilia
+l sco Tiếng Scots
+l sd Tiếng Sindhi
+l sdh Tiếng Kurd Miền Nam
+l se Tiếng Sami Miền Bắc
+l see Tiếng Seneca
+l seh Tiếng Sena
+l sel Tiếng Selkup
+l ses Tiếng Koyraboro Senni
+l sg Tiếng Sango
+l sga Tiếng Ai-len cổ
+l sh Tiếng Serbo-Croatia
+l shi Tiếng Tachelhit
+l shn Tiếng Shan
+l shu Tiếng Ả-Rập Chad
+l si Tiếng Sinhala
+l sid Tiếng Sidamo
+l sk Tiếng Slovak
+l sl Tiếng Slovenia
+l slh Tiếng Lushootseed miền Nam
+l sm Tiếng Samoa
+l sma Tiếng Sami Miền Nam
+l smj Tiếng Lule Sami
+l smn Tiếng Inari Sami
+l sms Tiếng Skolt Sami
+l sn Tiếng Shona
+l snk Tiếng Soninke
+l so Tiếng Somali
+l sog Tiếng Sogdien
+l sq Tiếng Albania
+l sr Tiếng Serbia
+l srn Tiếng Sranan Tongo
+l srr Tiếng Serer
+l ss Tiếng Swati
+l ssy Tiếng Saho
+l st Tiếng Nam Sotho
+l str Tiếng Straits Salish
+l su Tiếng Sunda
+l suk Tiếng Sukuma
+l sus Tiếng Susu
+l sux Tiếng Sumeria
+l sv Tiếng Thụy Điển
+l sw Tiếng Swahili
+l swb Tiếng Cômo
+l syc Tiếng Syriac cổ
+l syr Tiếng Syriac
+l szl Tiếng Silesia
+l ta Tiếng Tamil
+l tce Tiếng Tutchone miền Nam
+l te Tiếng Telugu
+l tem Tiếng Timne
+l teo Tiếng Teso
+l ter Tiếng Tereno
+l tet Tiếng Tetum
+l tg Tiếng Tajik
+l tgx Tiếng Tagish
+l th Tiếng Thái
+l tht Tiếng Tahltan
+l ti Tiếng Tigrinya
+l tig Tiếng Tigre
+l tiv Tiếng Tiv
+l tk Tiếng Turkmen
+l tkl Tiếng Tokelau
+l tl Tiếng Tagalog
+l tlh Tiếng Klingon
+l tli Tiếng Tlingit
+l tmh Tiếng Tamashek
+l tn Tiếng Tswana
+l to Tiếng Tonga
+l tog Tiếng Nyasa Tonga
+l tok Tiếng Toki Pona
+l tpi Tiếng Tok Pisin
+l tr Tiếng Thổ Nhĩ Kỳ
+l trv Tiếng Taroko
+l ts Tiếng Tsonga
+l tsi Tiếng Tsimshian
+l tt Tiếng Tatar
+l ttm Tiếng Tutchone miền Bắc
+l tum Tiếng Tumbuka
+l tvl Tiếng Tuvalu
+l tw Tiếng Twi
+l twq Tiếng Tasawaq
+l ty Tiếng Tahiti
+l tyv Tiếng Tuvinian
+l tzm Tiếng Tamazight Miền Trung Ma-rốc
+l udm Tiếng Udmurt
+l ug Tiếng Uyghur
+l uga Tiếng Ugaritic
+l uk Tiếng Ukraina
+l umb Tiếng Umbundu
+l ur Tiếng Urdu
+l uz Tiếng Uzbek
+l vai Tiếng Vai
+l ve Tiếng Venda
+l vec Tiếng Veneto
+l vi Tiếng Việt
+l vmw Tiếng Makhuwa
+l vo Tiếng Volapük
+l vot Tiếng Votic
+l vun Tiếng Vunjo
+l wa Tiếng Walloon
+l wae Tiếng Walser
+l wal Tiếng Walamo
+l war Tiếng Waray
+l was Tiếng Washo
+l wbp Tiếng Warlpiri
+l wo Tiếng Wolof
+l wuu Tiếng Ngô
+l xal Tiếng Kalmyk
+l xh Tiếng Xhosa
+l xnr Tiếng Kangri
+l xog Tiếng Soga
+l yao Tiếng Yao
+l yap Tiếng Yap
+l yav Tiếng Yangben
+l ybb Tiếng Yemba
+l yi Tiếng Yiddish
+l yo Tiếng Yoruba
+l yrl Tiếng Nheengatu
+l yue Tiếng Quảng Đông
+l za Tiếng Choang
+l zap Tiếng Zapotec
+l zbl Ký hiệu Blissymbols
+l zen Tiếng Zenaga
+l zgh Tiếng Tamazight Chuẩn của Ma-rốc
+l zh Tiếng Trung
+l zu Tiếng Zulu
+l zun Tiếng Zuni
+l zza Tiếng Zaza
+c AC Đảo Ascension
+c AD Andorra
+c AE Các Tiểu Vương quốc Ả Rập Thống nhất
+c AF Afghanistan
+c AG Antigua và Barbuda
+c AI Anguilla
+c AL Albania
+c AM Armenia
+c AO Angola
+c AQ Nam Cực
+c AR Argentina
+c AS Samoa thuộc Mỹ
+c AT Áo
+c AU Úc
+c AW Aruba
+c AX Quần đảo Åland
+c AZ Azerbaijan
+c BA Bosnia và Herzegovina
+c BB Barbados
+c BD Bangladesh
+c BE Bỉ
+c BF Burkina Faso
+c BG Bulgaria
+c BH Bahrain
+c BI Burundi
+c BJ Benin
+c BL St. Barthélemy
+c BM Bermuda
+c BN Brunei
+c BO Bolivia
+c BQ Ca-ri-bê Hà Lan
+c BR Brazil
+c BS Bahamas
+c BT Bhutan
+c BV Đảo Bouvet
+c BW Botswana
+c BY Belarus
+c BZ Belize
+c CA Canada
+c CC Quần đảo Cocos (Keeling)
+c CD Congo - Kinshasa
+c CF Cộng hòa Trung Phi
+c CG Congo - Brazzaville
+c CH Thụy Sĩ
+c CI Côte d’Ivoire
+c CK Quần đảo Cook
+c CL Chile
+c CM Cameroon
+c CN Trung Quốc
+c CO Colombia
+c CP Đảo Clipperton
+c CQ Sark
+c CR Costa Rica
+c CU Cuba
+c CV Cape Verde
+c CW Curaçao
+c CX Đảo Giáng Sinh
+c CY Síp
+c CZ Séc
+c DE Đức
+c DG Diego Garcia
+c DJ Djibouti
+c DK Đan Mạch
+c DM Dominica
+c DO Cộng hòa Dominica
+c DZ Algeria
+c EA Ceuta và Melilla
+c EC Ecuador
+c EE Estonia
+c EG Ai Cập
+c EH Tây Sahara
+c ER Eritrea
+c ES Tây Ban Nha
+c ET Ethiopia
+c FI Phần Lan
+c FJ Fiji
+c FK Quần đảo Falkland
+c FM Micronesia
+c FO Quần đảo Faroe
+c FR Pháp
+c GA Gabon
+c GB Vương quốc Anh
+c GD Grenada
+c GE Georgia
+c GF Guiana thuộc Pháp
+c GG Guernsey
+c GH Ghana
+c GI Gibraltar
+c GL Greenland
+c GM Gambia
+c GN Guinea
+c GP Guadeloupe
+c GQ Guinea Xích Đạo
+c GR Hy Lạp
+c GS Nam Georgia & Quần đảo Nam Sandwich
+c GT Guatemala
+c GU Guam
+c GW Guinea-Bissau
+c GY Guyana
+c HK Hồng Kông
+c HM Quần đảo Heard và McDonald
+c HN Honduras
+c HR Croatia
+c HT Haiti
+c HU Hungary
+c IC Quần đảo Canary
+c ID Indonesia
+c IE Ireland
+c IL Israel
+c IM Đảo Man
+c IN Ấn Độ
+c IO Lãnh thổ Ấn Độ Dương thuộc Anh
+c IQ Iraq
+c IR Iran
+c IS Iceland
+c IT Italy
+c JE Jersey
+c JM Jamaica
+c JO Jordan
+c JP Nhật Bản
+c KE Kenya
+c KG Kyrgyzstan
+c KH Campuchia
+c KI Kiribati
+c KM Comoros
+c KN St. Kitts và Nevis
+c KP Triều Tiên
+c KR Hàn Quốc
+c KW Kuwait
+c KY Quần đảo Cayman
+c KZ Kazakhstan
+c LA Lào
+c LB Li-băng
+c LC St. Lucia
+c LI Liechtenstein
+c LK Sri Lanka
+c LR Liberia
+c LS Lesotho
+c LT Litva
+c LU Luxembourg
+c LV Latvia
+c LY Libya
+c MA Ma-rốc
+c MC Monaco
+c MD Moldova
+c ME Montenegro
+c MF St. Martin
+c MG Madagascar
+c MH Quần đảo Marshall
+c MK Bắc Macedonia
+c ML Mali
+c MM Myanmar (Miến Điện)
+c MN Mông Cổ
+c MO Macao
+c MP Quần đảo Bắc Mariana
+c MQ Martinique
+c MR Mauritania
+c MS Montserrat
+c MT Malta
+c MU Mauritius
+c MV Maldives
+c MW Malawi
+c MX Mexico
+c MY Malaysia
+c MZ Mozambique
+c NA Namibia
+c NC New Caledonia
+c NE Niger
+c NF Đảo Norfolk
+c NG Nigeria
+c NI Nicaragua
+c NL Hà Lan
+c NO Na Uy
+c NP Nepal
+c NR Nauru
+c NU Niue
+c NZ New Zealand
+c OM Oman
+c PA Panama
+c PE Peru
+c PF Polynesia thuộc Pháp
+c PG Papua New Guinea
+c PH Philippines
+c PK Pakistan
+c PL Ba Lan
+c PM Saint Pierre và Miquelon
+c PN Quần đảo Pitcairn
+c PR Puerto Rico
+c PS Palestine
+c PT Bồ Đào Nha
+c PW Palau
+c PY Paraguay
+c QA Qatar
+c RE Réunion
+c RO Romania
+c RS Serbia
+c RU Nga
+c RW Rwanda
+c SA Ả Rập Xê-út
+c SB Quần đảo Solomon
+c SC Seychelles
+c SD Sudan
+c SE Thụy Điển
+c SG Singapore
+c SH St. Helena
+c SI Slovenia
+c SJ Svalbard và Jan Mayen
+c SK Slovakia
+c SL Sierra Leone
+c SM San Marino
+c SN Senegal
+c SO Somalia
+c SR Suriname
+c SS Nam Sudan
+c ST São Tomé và Príncipe
+c SV El Salvador
+c SX Sint Maarten
+c SY Syria
+c SZ Eswatini
+c TA Tristan da Cunha
+c TC Quần đảo Turks và Caicos
+c TD Chad
+c TF Lãnh thổ phía Nam Thuộc Pháp
+c TG Togo
+c TH Thái Lan
+c TJ Tajikistan
+c TK Tokelau
+c TL Timor-Leste
+c TM Turkmenistan
+c TN Tunisia
+c TO Tonga
+c TR Thổ Nhĩ Kỳ
+c TT Trinidad và Tobago
+c TV Tuvalu
+c TW Đài Loan
+c TZ Tanzania
+c UA Ukraina
+c UG Uganda
+c UM Các tiểu đảo xa của Hoa Kỳ
+c US Hoa Kỳ
+c UY Uruguay
+c UZ Uzbekistan
+c VA Thành Vatican
+c VC St. Vincent và Grenadines
+c VE Venezuela
+c VG Quần đảo Virgin thuộc Anh
+c VI Quần đảo Virgin thuộc Hoa Kỳ
+c VN Việt Nam
+c VU Vanuatu
+c WF Wallis và Futuna
+c WS Samoa
+c XK Kosovo
+c YE Yemen
+c YT Mayotte
+c ZA Nam Phi
+c ZM Zambia
+c ZW Zimbabwe
+m AED Dirham UAE
+m ARS Peso Argentina
+m AUD Đô la Australia
+m BRL Real Braxin
+m CAD Đô la Canada
+m CHF Franc Thụy sĩ
+m CLP Peso Chile
+m CNY Nhân dân tệ
+m COP Peso Colombia
+m CZK Koruna Cộng hòa Séc
+m DKK Krone Đan Mạch
+m EGP Bảng Ai Cập
+m EUR Euro
+m GBP Bảng Anh
+m HKD Đô la Hồng Kông
+m HUF Forint Hungary
+m IDR Rupiah Indonesia
+m ILS Sheqel Israel mới
+m INR Rupee Ấn Độ
+m IRR Rial Iran
+m JPY Yên Nhật
+m KRW Won Hàn Quốc
+m MNT Tugrik Mông Cổ
+m MXN Peso Mexico
+m MYR Ringgit Malaysia
+m NOK Krone Na Uy
+m NZD Đô la New Zealand
+m PHP Peso Philipin
+m PLN Zloty Ba Lan
+m RUB Rúp Nga
+m SAR Riyal Ả Rập Xê-út
+m SEK Krona Thụy Điển
+m SGD Đô la Singapore
+m THB Bạt Thái Lan
+m TRY Lia Thổ Nhĩ Kỳ
+m TWD Đô la Đài Loan mới
+m UAH Hryvnia Ukraina
+m USD Đô la Mỹ
+m VND Đồng Việt Nam
+m ZAR Rand Nam Phi

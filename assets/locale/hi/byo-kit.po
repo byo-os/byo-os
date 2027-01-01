@@ -1,0 +1,585 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "प्रोग्राम"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "शब्दकोश"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "आवाज़ें"
+
+#. Language and speech models
+#: libs/kit/src/component/list.rs
+msgid "Models"
+msgstr "मॉडल"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "फ़ॉन्ट"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "“{name}” के लिए https URL, SHA-256 और नाम ज़रूरी है"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "{to} के लिए टर्मिनल में {command} चलाकर {name} इंस्टॉल करें।"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "{to} के लिए {name} इंस्टॉल करें। यह {website} पर उपलब्ध है।"
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "इस कमांड के लिए Homebrew ज़रूरी है, जो इंस्टॉल नहीं है। आप इसे brew.sh से पा सकते हैं।"
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "बदलाव को मंज़ूरी नहीं मिली।"
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "आपके सिस्टम में यहाँ पासवर्ड पूछने का कोई तरीक़ा नहीं है।"
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "अज्ञात त्रुटि"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "हो सकता है कि आपका सिस्टम पहले पासवर्ड माँगे।"
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "रोका जा रहा है…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "इंस्टॉलेशन को अब रोका नहीं जा सकता।"
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew यह कमांड चलाता है:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "Nixpkgs से “{name}” पैकेज सिर्फ़ आपके खाते के लिए इंस्टॉल करता है। आप यह कमांड टर्मिनल में भी चला सकते हैं, फिर दोबारा कोशिश करें:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "आपके सिस्टम के पैकेज स्रोतों से “{name}” पैकेज और उसकी डिपेंडेंसी इंस्टॉल करता है।"
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "आप यह कमांड टर्मिनल में भी चला सकते हैं, फिर दोबारा कोशिश करें:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "यह कमांड टर्मिनल में चलाएँ, फिर दोबारा कोशिश करें।"
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} पर इस कंप्यूटर के लिए {name} उपलब्ध नहीं है।"
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "अपने सिस्टम के पैकेज मैनेजर से {name} इंस्टॉल करें, फिर दोबारा कोशिश करें।"
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "{name} डाउनलोड हो रहा है…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "{name} इंस्टॉल हो रहा है…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "{to} के लिए {name} इंस्टॉल करें"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "कम जानकारी"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "निर्देश छिपाएँ"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "निर्देश दिखाएँ"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "कॉम्पोनेंट प्रबंधित करें…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "डाउनलोड हो रहा है…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "इंस्टॉल हो रहा है…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "{name} को डाउनलोड नहीं किया जा सका: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "{name} को इंस्टॉल नहीं किया जा सका: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "आपसे सिर्फ़ एक बार पूछा जाता है। आप इसे सेटिंग्ज़ में बदल सकते हैं।"
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "विवरण छिपाएँ"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "विवरण दिखाएँ"
+
+#. How often something repeats before it ends. People can also type it
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} बार"
+msgstr[1] "{count} बार"
+
+#: libs/kit/src/dates.rs
+msgid "yesterday at {clock}"
+msgstr "बीते कल {clock} बजे"
+
+#: libs/kit/src/dates.rs
+msgid "today at {clock}"
+msgstr "आज {clock} बजे"
+
+#: libs/kit/src/dates.rs
+msgid "tomorrow at {clock}"
+msgstr "आने वाले कल {clock} बजे"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "समानार्थी शब्द"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "विलोम शब्द"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "मिलते-जुलते शब्द"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "ज़्यादा सामान्य"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "ज़्यादा विशिष्ट"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "संबंधित"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "यह भी देखें"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "क्या आपका मतलब यह था"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "यह फ़ाइल नहीं है"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "नाम में < > : \" / \\ | ? * नहीं हो सकते"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "नाम के अंत में बिंदु या स्पेस नहीं हो सकता"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "यह नाम Windows के लिए आरक्षित है"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "नाम में “/” नहीं हो सकता"
+
+#. The name of the folder for files that others may see
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "सार्वजनिक"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "{what} हटाएँ"
+
+#: libs/kit/src/formats.rs
+msgid "just now"
+msgstr "अभी-अभी"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute ago"
+msgid_plural "{count} minutes ago"
+msgstr[0] "{count} मिनट पहले"
+msgstr[1] "{count} मिनट पहले"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour ago"
+msgid_plural "{count} hours ago"
+msgstr[0] "{count} घंटा पहले"
+msgstr[1] "{count} घंटे पहले"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day ago"
+msgid_plural "{count} days ago"
+msgstr[0] "{count} दिन पहले"
+msgstr[1] "{count} दिन पहले"
+
+#: libs/kit/src/formats.rs
+msgid "{count} month ago"
+msgid_plural "{count} months ago"
+msgstr[0] "{count} महीना पहले"
+msgstr[1] "{count} महीने पहले"
+
+#: libs/kit/src/formats.rs
+msgid "{count} year ago"
+msgid_plural "{count} years ago"
+msgstr[0] "{count} साल पहले"
+msgstr[1] "{count} साल पहले"
+
+#. After the names of people or things: “Ana, Ben and 3 more”
+#: libs/kit/src/formats.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} और"
+msgstr[1] "{count} और"
+
+#. Two of a list with more than two things
+#: libs/kit/src/formats.rs
+msgid "{start}, {next}"
+msgstr "{start}, {next}"
+
+#. The end of a list of things
+#: libs/kit/src/formats.rs
+msgid "{start} and {last}"
+msgstr "{start} और {last}"
+
+#: libs/kit/src/formats.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} बाइट"
+msgstr[1] "{count} बाइट"
+
+#. How much is done or used: “3.1 of 16.0 GB”
+#: libs/kit/src/formats.rs
+msgid "{done} of {total}"
+msgstr "{total} में से {done}"
+
+#: libs/kit/src/formats.rs
+msgid "a few seconds remaining"
+msgstr "कुछ सेकंड बाक़ी"
+
+#: libs/kit/src/formats.rs
+msgid "{count} second remaining"
+msgid_plural "{count} seconds remaining"
+msgstr[0] "{count} सेकंड बाक़ी"
+msgstr[1] "{count} सेकंड बाक़ी"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute remaining"
+msgid_plural "{count} minutes remaining"
+msgstr[0] "{count} मिनट बाक़ी"
+msgstr[1] "{count} मिनट बाक़ी"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour remaining"
+msgid_plural "{count} hours remaining"
+msgstr[0] "{count} घंटा बाक़ी"
+msgstr[1] "{count} घंटे बाक़ी"
+
+#. Both are short, as in “2 h 15 min”.
+#: libs/kit/src/formats.rs
+msgid "{hours} h {minutes} min remaining"
+msgstr "{hours} घं॰ {minutes} मि॰ बाक़ी"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day remaining"
+msgid_plural "{count} days remaining"
+msgstr[0] "{count} दिन बाक़ी"
+msgstr[1] "{count} दिन बाक़ी"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "संपर्क"
+
+#. Events in a calendar
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "इवेंट"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "रिमाइंडर"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "मेल"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "संदेश"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "बुकमार्क"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "इतिहास"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "अन्य डिवाइस"
+
+#. The state of a device
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "स्लीप में"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "ऑफ़लाइन"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "लैपटॉप"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "डेस्कटॉप कंप्यूटर"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "टैबलेट"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "सर्वर"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "बिना नाम का डिवाइस"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "रिमोट कनेक्शन की सेवा नहीं चल रही है।"
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "“{name}” अब इस डिवाइस से लिंक नहीं है।"
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "“{name}” से कनेक्ट नहीं किया जा सका।"
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "“{name}” रिमोट ऐक्सेस की अनुमति नहीं देता।"
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr ""
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr ""
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "{app} सेटिंग्ज़"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "फ़ोल्डर चुनें"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "साइडबार"
+
+#. The verb: has mistakes in a text corrected
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "प्रूफ़रीड करें"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "दोबारा लिखें"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "संक्षिप्त बनाएँ"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "दोस्ताना बनाएँ"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "पेशेवर बनाएँ"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "टेक्स्ट बदल गया है"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "मूल टेक्स्ट इस बीच बदल गया है, इसलिए उसे बदला नहीं गया।"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "टेक्स्ट बहुत लंबा है"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "इसका छोटा हिस्सा चुनें।"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "लेखन टूल उपलब्ध नहीं हैं"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "लेखन टूल की सेटिंग्ज़ देखें।"
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "“{text}” का अर्थ देखें"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "बदलाव का वर्णन करें…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "सारांश बनाएँ"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "“अनुवादक” में खोलें"
+
+#. A submenu with languages, which translates the text
+#: libs/kit/src/text_tools.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "अनुवाद करें"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "लेखन टूल"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "बोलना रोकें"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "चुना गया टेक्स्ट बोलें"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "टेक्स्ट बोलें"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "डिक्टेशन शुरू करें"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "इस वॉल्यूम को रद्दी में नहीं डाला जा सकता"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "इस वॉल्यूम में रद्दी नहीं है"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "आपको इस वॉल्यूम की रद्दी का उपयोग करने की अनुमति नहीं है"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "आपके पास अनुमति नहीं है।"
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "आइटम अब मौजूद नहीं है।"
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "वॉल्यूम केवल-पढ़ने योग्य है।"
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "इस नाम का आइटम पहले से मौजूद है।"
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "आइटम उपयोग में है।"
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "रद्दी किसी दूसरे वॉल्यूम पर है।"
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "पूर्ववत करने के लिए कुछ नहीं है।"
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "किसी दूसरे प्रोग्राम ने इसे इस बीच बदल दिया है, इसलिए इसे पूर्ववत नहीं किया जा सकता।"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Mini"
+msgstr "सबसे छोटा"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Small"
+msgstr "छोटा"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Medium"
+msgstr "मध्यम"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Large"
+msgstr "बड़ा"
+
+#~ msgid "Translate"
+#~ msgstr "अनुवादक"
+
+#~ msgid "Speech Models"
+#~ msgstr "बोली पहचानने के मॉडल"

@@ -1,0 +1,288 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "नाम डालें"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "कमांड अधूरा है या उसमें कोई उद्धरण चिह्न बंद नहीं है"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "“{line}” मान्य वेरिएबल नहीं है। NAME=value के रूप का उपयोग करें।"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "“{name}” वेरिएबल का मान्य नाम नहीं है"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "“{name}” कोई गोपनीय जानकारी लगती है, लेकिन वेरिएबल ऐसी फ़ाइल में सेव होते हैं जो एन्क्रिप्ट नहीं है। इसके बजाय ख़ुद एजेंट से साइन इन करें।"
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "रजिस्ट्री में कोई एजेंट नहीं है"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "इसके लिए curl ज़रूरी है, जो इंस्टॉल नहीं है"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "सूची बहुत बड़ी है"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "कभी नहीं: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "हमेशा: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "{command} चलाना"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "{file} पढ़ना"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "{file} बदलना"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "हमेशा अनुमति दें"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "कभी अनुमति न दें"
+
+#: libs/acp/src/asks.rs
+msgctxt "data"
+msgid "Input"
+msgstr "इनपुट"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "“{title}” ज़रूरी है"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "“{title}” बहुत छोटा है"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "“{title}” बहुत लंबा है"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "“{title}” मान्य संख्या नहीं है"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "“{title}” कम से कम {least} होना चाहिए"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "“{title}” ज़्यादा से ज़्यादा {most} होना चाहिए"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "“{title}” के लिए कम से कम {least} चुनें"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "“{title}” के लिए ज़्यादा से ज़्यादा {most} चुनें"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "पेस्ट की गई इमेज"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "नया सत्र"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "एजेंट में रुकावट आई, क्योंकि जिस सेवा में वह चल रहा था वह बंद हो गई।"
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "{agent} में रुकावट आई"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "एजेंट की सूची सेव नहीं की जा सकती"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "एजेंट"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "यह एजेंट अब सूची में नहीं है।"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "{name} इंस्टॉल नहीं है।"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "{name} इंस्टॉल नहीं है। इसे पाने के लिए यहाँ जाएँ: {website}"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "फ़ोल्डर “{folder}” मौजूद नहीं है।"
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "पुराने संदेश नहीं दिखाए जा सकते"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "यह एजेंट पुराने सत्र जारी नहीं रख सकता।"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "यह एजेंट इमेज को सपोर्ट नहीं करता।"
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "पुराने सत्रों की सूची नहीं दिखाई जा सकती"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent} ने काम करना बंद कर दिया"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "एजेंट शुरू नहीं किया जा सकता: {error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "साइन आउट किया गया"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "साइन आउट नहीं किया जा सका"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "{agent} के लिए आपको साइन इन करना होगा"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "एजेंट प्रोटोकॉल के संस्करण {version} का उपयोग करता है, लेकिन यह ऐप सिर्फ़ संस्करण {supported} को सपोर्ट करता है।"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "एजेंट प्रोटोकॉल के किसी अज्ञात संस्करण का उपयोग करता है, लेकिन यह ऐप सिर्फ़ संस्करण {supported} को सपोर्ट करता है।"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "एजेंट अपनी आउटपुट सीमा तक पहुँच गया"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "एजेंट अपनी अनुरोध सीमा तक पहुँच गया"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "एजेंट ने जारी रखने से इनकार किया"
+
+#. Someone has stopped the agent
+#: libs/acp/src/link.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "रोका गया"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent} काम पूरा नहीं कर सका"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent} का काम पूरा हुआ"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "यह एजेंट इसे सपोर्ट नहीं करता।"
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "कोई पुराना सत्र नहीं"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "एजेंट को रीस्टार्ट किया गया"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "साइन इन विफल रहा या रद्द किया गया"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent} को आपके जवाब की प्रतीक्षा है"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "कुछ गड़बड़ हो गई"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "एजेंट बंद हो गया।"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "एजेंट का प्रोग्राम नहीं मिला।"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "एजेंट स्थिति {code} के साथ बंद हुआ।"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "एजेंट सिग्नल {signal} के साथ क्रैश हुआ।"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "एजेंट क्रैश हुआ।"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "एजेंट बंद हो गया: {error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "एक संदेश बहुत लंबा है"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "एजेंट का जवाब नहीं पढ़ा जा सकता: {error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "(ऑडियो, {kind})"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "मोड"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "इमेज"
+
+#~ msgid "Input"
+#~ msgstr "इनपुट"
+
+#~ msgid "Stopped"
+#~ msgstr "रोका गया"

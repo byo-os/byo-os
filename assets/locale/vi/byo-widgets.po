@@ -1,0 +1,65 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/widgets/src/board.rs
+msgid "Change Size"
+msgstr "Thay đổi kích cỡ"
+
+#: services/widgets/src/board.rs
+msgid "Add Widgets"
+msgstr "Thêm widget"
+
+#: services/widgets/src/board.rs
+#: services/widgets/src/lib.rs
+msgid "Edit Widgets"
+msgstr "Sửa widget"
+
+#: services/widgets/src/board.rs
+msgid "Add Widget"
+msgstr "Thêm widget"
+
+#: services/widgets/src/board.rs
+msgid "Add {name}"
+msgstr "Thêm {name}"
+
+#: services/widgets/src/lib.rs
+msgid "Not Available"
+msgstr "Không khả dụng"
+
+#: services/widgets/src/lib.rs
+msgid "No Data"
+msgstr "Không có dữ liệu"
+
+#: services/widgets/src/lib.rs
+msgid "Edit “{name}”…"
+msgstr "Sửa “{name}”…"
+
+#: services/widgets/src/lib.rs
+msgid "Remove Widget"
+msgstr "Gỡ bỏ widget"
+
+#: services/widgets/src/ui.rs
+msgid "{minutes} min"
+msgstr "{minutes} phút"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h"
+msgstr "{hours} giờ"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} giờ {minutes} phút"
+
+#: services/widgets/src/ui.rs
+msgid "1 day {hours} h"
+msgstr "1 ngày {hours} giờ"
+
+#: services/widgets/src/ui.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} ngày"

@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "Смайлики та емоції"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "Люди й тіло"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "Тварини й природа"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "Їжа та напої"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "Подорожі та місця"
+
+#. A group of emoji, such as sports and games
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "Дозвілля"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "Предмети"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "Символи та знаки"
+
+#. A group of emoji: flags of countries
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "Прапори"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "Стрілки"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "Математика"
+
+#: services/characters/src/categories.rs
+msgctxt "characters"
+msgid "Currency"
+msgstr "Символи валют"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "Пунктуація"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "Числа"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "Літероподібні символи"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "Фігури"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "Зірки та орнаменти"
+
+#. A category of characters, such as ⌘
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "Технічні"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "Лінії та блоки"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "Ігри"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "Шрифт Брайля"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "Фонетика"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "Комбіновані діакритичні знаки"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "Пробіли та невидимі символи"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "Нещодавно використані"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "Поширені символи"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "Керівний символ"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "Приватного використання"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "Сурогат (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "Не символ"
+
+#. There is no character with this number in Unicode
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "Не призначено"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "Велика літера"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "Мала літера"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "Титульна літера"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "Літера-модифікатор"
+
+#. A kind of character, such as in an alphabet
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "Літера"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "Знак без інтервалу"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "Знак з інтервалом"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "Охопний знак"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "Цифра"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "Літерне число"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "Інше число"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "З’єднувальна пунктуація"
+
+#. A kind of character, such as –
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "Тире"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "Відкривна дужка"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "Закривна дужка"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "Відкривна лапка"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "Закривна лапка"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "Математичний символ"
+
+#: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "Символ валюти"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "Символ-модифікатор"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "Символ"
+
+#. The category of characters such as the space between words
+#: services/characters/src/details.rs
+msgctxt "characters"
+msgid "Space"
+msgstr "Пробіл"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "Роздільник рядків"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "Роздільник абзаців"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "Символ форматування"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "Емодзі: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "Символи"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "Відкрити в Таблиці символів"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "Жовтий"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "Світлий"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "Помірно світлий"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "Середній"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "Помірно темний"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "Темний"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "Тут з’являтиметься ваше обране"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "Тут з’являтимуться символи, якими ви користуєтеся"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "Прибрати з обраного"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "Додати в обране"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "Колір шкіри"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "Показати в блоці"
+
+#~ msgid "Currency"
+#~ msgstr "Валюта"
+
+#~ msgid "Space"
+#~ msgstr "Пробіл"

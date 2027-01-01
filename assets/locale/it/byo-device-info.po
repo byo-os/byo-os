@@ -1,0 +1,1118 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "Salva rapporto…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "Salva rapporto con nomi, indirizzi e numeri di serie…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "Copia sezione"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "Sezione precedente"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "Sezione successiva"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "Info dispositivo"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "Risultati della ricerca"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} risultato"
+msgstr[1] "{count} risultati"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "Sezioni"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "Raccolta delle informazioni…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "Nessuna informazione disponibile"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "Questo computer"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "Software di supporto"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "Macchina virtuale"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "Portatile"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "Tablet"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "All-in-one"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "Server"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "Computer fisso"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "Computer a scheda singola"
+
+#. The model of a computer or a part, such as a product name
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "Modello"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "Processore"
+
+#. The graphics card of the computer
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "Grafica"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "Scheda madre"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "Firmware"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "Numero di serie"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "Sistema"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "Sistema operativo"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "Kernel"
+
+#. How long the computer has been running since it was started
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "Tempo di attività"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "Famiglia {family}, modello {model}, stepping {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "Produttore"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "Architettura"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "Microcodice"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "Processori"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "Core"
+
+#. How many things a processor can do at once
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "Thread"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "Frequenza massima"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "Frequenza minima"
+
+#. What decides how fast the processor runs (Linux cpufreq)
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "Governor"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "Funzionalità"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "Supportato"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level} dati"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level} istruzioni"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "Cache"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "File nella cache"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "In attesa di scrittura"
+
+#. Memory that several programs use together
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "Condivisa"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "memory"
+msgid "Installed"
+msgstr "Installata"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "Modulo {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "Velocità"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "Codice parte"
+
+#. Software for hardware, not a person
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "Driver"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "Versione del driver"
+
+#. The share that is used, in percent
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgctxt "usage"
+msgid "In use"
+msgstr "Utilizzo"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "Memoria in uso"
+
+#. What connects the hardware in a computer
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "Bus"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "Monitor integrato"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} pollici ({width} × {height} cm)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "Risoluzione nativa"
+
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "Data di produzione"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "Collegato a"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "Sistema"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "Cartelle Inizio"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "Avvio"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "Scheda di memoria"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "Unità ottica"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "Disco virtuale"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "Disco rimovibile"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "Disco rigido"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "Partizione {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#. A kind of network connection
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "Bridge"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN o macchina virtuale"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "Virtuale"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "Indirizzi"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "Router"
+
+#. How strong the Wi-Fi signal is
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "Segnale"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "Ricevuti"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "Inviati"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "Indirizzo MAC"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "Server DNS"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "Scheda {name}"
+
+#. A network interface, such as eth0
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "Interfaccia"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "Chip"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "Dispositivo sconosciuto"
+
+#. Electrical power, such as in watts
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "Alimentazione"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "Versione USB"
+
+#. Where a USB device is plugged in
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "Porta"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "Produttore della scheda"
+
+#: apps/device-info/src/linux.rs
+msgctxt "connection"
+msgid "Link"
+msgstr "Collegamento"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "Touchscreen"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "Controller di gioco"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "Mouse"
+
+#. An input device with a few buttons, such as the power button
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "Pulsanti"
+
+#. How a device is connected
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "Integrato"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "Integrato (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "Integrato (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "Connessione"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "Alimentatore ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "Collegata, non in carica"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "In carica"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "In scarica"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "Carica al massimo"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "Batteria ({name})"
+
+#. How full a battery is
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "Livello"
+
+#. Whether a disk works as it should
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "Stato di salute"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "Capacità a carica completa"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "Numero di cicli"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "Tensione"
+
+#. The chemistry of a battery, such as lithium-ion
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "Tecnologia"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "Temperatura {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} giri/min"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "Ventola {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "Potenza {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "Tensione {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "Corrente {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "Temperature"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "Build del kernel"
+
+#. How many software packages are installed
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "Pacchetti"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "Processore ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "Grafica ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "Disco ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "Scheda madre ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} byte"
+msgstr[1] "{count} byte"
+
+#. How busy the processor is
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "Attività"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "Carico medio (1, 5, 15 min)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "Uso dei core"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "Core {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "Uso"
+
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "In uso"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "Disponibile"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "Swap in uso"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "Rimovibile, sola lettura"
+
+#. About a disk, such as a USB stick
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "Rimovibile"
+
+#. About a disk
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "Sola lettura"
+
+#: apps/device-info/src/live.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "Formato"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "Punto di montaggio"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "Identificatore del modello"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "Numero del modello"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "UUID hardware"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "Prestazioni"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "Efficienza"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "Livello {number}"
+
+#. How fast the processor runs
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "Frequenza"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "Core ({name})"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1 istruzioni"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1 dati"
+
+#. A memory module
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "Modulo"
+
+#. Apple’s software for graphics. Don’t translate it
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "Attivo, monitor principale"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "Risoluzione"
+
+#. A label before the size that everything looks like, such as 1440 × 900
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "Scalato a"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "Disco"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "Interno"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "Esterno"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "Luogo"
+
+#. The channel of a Wi-Fi network
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "Canale"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "Segnale e rumore"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "Sicurezza"
+
+#. The Bluetooth hardware of the computer
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "Scheda"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "Chip"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "sinistro {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "destro {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "custodia {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "Uscita e ingresso"
+
+#. For sound, such as loudspeakers
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "Uscita"
+
+#. For sound, such as a microphone
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "Input"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "Predefinito per"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "Canali di uscita"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "Canali di ingresso"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "Frequenza di campionamento"
+
+#. Where a card is plugged in
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "Slot"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "Velocità di collegamento"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "Ampiezza del collegamento"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "Mouse o trackpad"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "Tocco o penna"
+
+#. How worn the battery is
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "Condizioni"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "Alimentatore"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "Disco di avvio"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "Protezione dell’integrità del sistema"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "Utente"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} rimanenti"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "Raccolta delle informazioni su questo computer"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "Salva rapporto"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "Testo"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "Impossibile salvare il rapporto"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "Panoramica"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "Monitor"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "Dispositivi di input"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "Sensori"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "Software"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used} di {total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} giorno"
+msgstr[1] "{count} giorni"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} ora"
+msgstr[1] "{count} ore"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} minuto"
+msgstr[1] "{count} minuti"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "Meno di un minuto"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "Info dispositivo, {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "Versione {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (consigliato)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "Scala"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "Audio disattivato"
+
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "In uso"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "Volume"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "Connessione Wi-Fi"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "Connessione Ethernet"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "Connessione VPN"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "Connessione {name}"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "Intensità del segnale"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "Crittografato"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "Stato attuale"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "Tempo alla carica completa"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "Tempo rimanente"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "Risparmio energetico"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Bilanciato"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "Prestazioni elevate"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "Profilo energetico"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "Componenti del desktop"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "Non risponde"
+
+#. The state of a program
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "In esecuzione"
+
+#~ msgid "Installed"
+#~ msgstr "Installato"
+
+#~ msgid "Link"
+#~ msgstr "Link"
+
+#~ msgid "Received"
+#~ msgstr "Ricevuti"
+
+#~ msgid "Sent"
+#~ msgstr "Inviato"
+
+#~ msgid "Format"
+#~ msgstr "Formato"

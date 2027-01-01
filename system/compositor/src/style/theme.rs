@@ -49,6 +49,10 @@ pub struct Theme {
     /// Everything is for fingers, see `PHONES.md`. It is about the main screen, or about something that isn't on the same
     /// kind of device, see [`within`].
     pub is_phone: bool,
+    /// The language is written from right to left. It counts for what has `dir-auto`.
+    pub is_rtl: bool,
+    /// The language that someone has chosen, which decides how characters look that Chinese, Japanese and Korean share
+    pub language: Option<Arc<str>>,
     /// Toolbars have space for names below what is in them.
     has_tool_names: bool,
     /// How many pixels of the display one of ours has
@@ -133,6 +137,8 @@ const DEFAULT: Theme = Theme {
     smooth_from: 0.0,
     subpixels: None,
     is_phone: false,
+    is_rtl: false,
+    language: None,
     has_tool_names: false,
     density: 1.0,
     pixel_fonts: PixelFonts::Auto,
@@ -747,6 +753,9 @@ pub struct AppearanceProps {
     /// `off`, or from how many pixels on it is smooth
     pub text_smoothing: Option<String>,
     pub reduced_motion: bool,
+    /// `rtl` if the language is written from right to left
+    pub direction: Option<String>,
+    pub language: Option<String>,
     pub pixel_fonts: Option<String>,
     /// How much larger the mouse pointer is
     pub pointer_size: Option<f32>,
@@ -797,6 +806,8 @@ impl Theme {
                 _ => None,
             },
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
+            is_rtl: props.direction.as_deref() == Some("rtl"),
+            language: props.language.as_deref().map(Into::into),
             has_tool_names: props.toolbar_look.as_deref() == Some("labels"),
             density,
             has_app_accents: props.app_accents,

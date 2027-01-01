@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 use byo_link::channel::Peer;
 use byo_link::frame::{Header, PAIR, Refusal};
 use byo_link::grants::{Answer, Feature};
@@ -407,7 +408,7 @@ impl Service {
         let host = Host {
             name: Some(plain_name(&name))
                 .filter(|n| !n.is_empty())
-                .unwrap_or_else(|| "Unnamed Device".into()),
+                .unwrap_or_else(|| tr!("Unnamed Device").into()),
             kind: kind
                 .chars()
                 .filter(char::is_ascii_lowercase)

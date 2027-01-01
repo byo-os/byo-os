@@ -1,0 +1,227 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "باز کردن مجوز مهمان"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "افزودن این دستگاه در تنظیمات"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "متن"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "رونوشت متن"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "۳ ثانیه"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "۱۰ ثانیه"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "باز کردن آخرین تصویر"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "دوربین"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "گرفتن عکس"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "عکس"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "ویدیو"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "دوربین بعدی"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "پیش‌نمایش آینه‌ای"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "نمایش خطوط راهنما"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "زمان‌سنج"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "دوربین"
+
+#. The light of a camera
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "فلاش"
+
+#. Waits some seconds before the photo is taken
+#: apps/camera/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "زمان‌سنج"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr "خطوط راهنما"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "جلوه"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "در حال ذخیره…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "در حال شروع…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "دوربین در دسترس نیست"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS هنوز نمی‌تواند از دوربین این دستگاه استفاده کند."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "برای گرفتن عکس و ویدیو، دوربینی وصل کنید."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "دوربینی یافت نشد"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "ضبط"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "لغو زمان‌سنج"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "توقف ضبط"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "ضبط ویدیو"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "ضبط شروع نشد: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "پیوند باز نشد: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "تنظیمات باز نشد: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "پرونده باز نشد: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "برنامهٔ پرونده‌ها باز نشد: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "عکس ذخیره نشد. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "ویدیویی قطع و بازیابی شده است."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "نمی‌توان در «{folder}» نوشت: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "میکروفون پیش‌فرض"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "ذخیره در"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "وضوح"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "میکروفون"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "پیش‌نمایش آینه‌ای"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "دوربین‌های پشت دستگاه هرگز آینه‌ای نمی‌شوند."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "ذخیره مانند پیش‌نمایش"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "عکس‌ها و ویدیوها هم آینه‌ای می‌شوند."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "نمایش خطوط راهنما"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "ویدیو ذخیره نشد: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "ضبط زودتر پایان یافت. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "صدا دیگر ضبط نمی‌شود. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "ویدیو بدون صدا ضبط می‌شود. {error}"
+
+#~ msgid "Timer"
+#~ msgstr "زمان‌سنج"

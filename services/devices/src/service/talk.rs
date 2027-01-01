@@ -16,6 +16,7 @@ use crate::clock;
 use crate::net::api::text;
 use crate::store::{self, Elsewhere, Lost, Remote, Ways};
 use crate::wake;
+use byo_kit::tr;
 
 /// What a device can have, and how many addresses
 const MOST_SERVICES: usize = 60;
@@ -613,13 +614,13 @@ impl Service {
         self.log_changed();
         // Everyone hears about new ones, so nobody can add one secretly.
         for (id, name) in new {
-            let title = format!("“{name}” was added to your account");
+            let title = tr!("“{name}” was added to your account", name);
             let place = format!("byo-devices:{id}");
-            self.notify_about(&place, &title, "If that wasn’t you, remove it.");
+            self.notify_about(&place, &title, tr!("If that wasn’t you, remove it."));
         }
         if is_refused {
-            let title = "Someone says that they haven’t recovered your account";
-            self.notify(title, "Another one of your devices doesn’t want to rejoin. Look at your devices before you do.");
+            let title = tr!("Someone says that they haven’t recovered your account");
+            self.notify(title, tr!("Another one of your devices doesn’t want to rejoin. Look at your devices before you do."));
         }
         if let Some(era) = last {
             self.kept.looked_at.insert(era.device.id);
@@ -635,8 +636,11 @@ impl Service {
             if era.current {
                 self.ask(About::Rejoin);
             } else {
-                let title = format!("“{}” has used an old recovery key", era.device.name);
-                self.notify(&title, "That key was replaced, so someone else may have it. The device gets nothing from this one.");
+                let title = tr!(
+                    "“{device}” has used an old recovery key",
+                    device = &*era.device.name
+                );
+                self.notify(&title, tr!("That key was replaced, so someone else may have it. The device gets nothing from this one."));
             }
         }
         self.has_rejoined();
@@ -664,10 +668,11 @@ impl Service {
                 if let Err(e) = self.people.notes.put_person(&person, clock::wall()) {
                     tracing::warn!("a person can't be changed: {e}");
                 }
-                let title = format!("{}’s account was recovered", person.name);
-                let body = format!(
-                    "Check with {} that it was them, and compare the numbers again.",
-                    person.name
+                let name = &*person.name;
+                let title = tr!("{name}’s account was recovered", name);
+                let body = tr!(
+                    "Check with {name} that it was them, and compare the numbers again.",
+                    name
                 );
                 let place = super::questions::settings_of("person", account);
                 self.notify_about(&place, &title, &body);

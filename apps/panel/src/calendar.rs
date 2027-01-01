@@ -5,6 +5,7 @@ use std::fmt::Write;
 use byo::Prop;
 use byo::tree::ObjectTree;
 use byo_kit::dates::{self, Event, days_between, plus};
+use byo_kit::{formats, tr};
 use jiff::civil::{Date, DateTime, Weekday};
 
 use crate::draw::{Look, Part, quote};
@@ -140,12 +141,10 @@ impl Calendar {
 
 fn name_of(day: Date, today: Date) -> String {
     match days_between(today, day) {
-        0 => "Today".to_owned(),
-        1 => "Tomorrow".to_owned(),
-        -1 => "Yesterday".to_owned(),
-        _ => day
-            .strftime(&byo_kit::formats::shown("%A, %-d %B"))
-            .to_string(),
+        0 => tr!("Today").to_owned(),
+        1 => tr!("Tomorrow").to_owned(),
+        -1 => tr!("Yesterday").to_owned(),
+        _ => formats::time(day, "%A, %-d %B"),
     }
 }
 
@@ -154,22 +153,23 @@ fn month(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> String {
     let mut out = String::new();
     let _ = writeln!(
         out,
-        "+view cal-head class=\"flex flex-row items-center w-full pl-2\" {{
+        "+view cal-head class=\"flex flex-row items-center w-full ps-2\" {{
             +text cal-title content={} class=\"text-sm font-semibold flex-1 min-w-0 {}\"
             +button-group cal-turn {{
                 +button cal-back icon=\"sf:chevron.left fd:go-previous\" size=sm events=press
-                +button cal-today label=Today size=sm events=press
+                +button cal-today label={} size=sm events=press
                 +button cal-next icon=\"sf:chevron.right fd:go-next\" size=sm events=press }} }}
          +view cal-names class=\"flex flex-row w-full pt-1\" {{",
-        quote(&calendar.day.strftime("%B %Y").to_string()),
-        look.text
+        quote(&formats::time(calendar.day, "%B %Y")),
+        look.text,
+        quote(tr!("Today"))
     );
     for i in 0..7 {
         let _ = writeln!(
             out,
             "+view cal-name-{i} class=\"flex-1 flex justify-center\" {{
                 +text cal-name-t-{i} content={} class=\"text-xs {}\" }}",
-            plus(from, i).strftime("%a"),
+            quote(&formats::time(plus(from, i), "%a")),
             look.faint
         );
     }
@@ -246,14 +246,11 @@ fn events(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> String {
         let day = event.start.date().max(calendar.day);
         let is_new = last.replace(day) != Some(day);
         let time = match event.is_bar() {
-            true => "All day".to_owned(),
-            false => event
-                .start
-                .strftime(&byo_kit::formats::shown("%H:%M"))
-                .to_string(),
+            true => tr!("All day").to_owned(),
+            false => formats::time(event.start, "%H:%M"),
         };
         let title = match event.title.as_str() {
-            "" => "Event",
+            "" => tr!("Event"),
             title => title,
         };
         let _ = writeln!(
@@ -284,12 +281,13 @@ fn events(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> String {
     let _ = writeln!(
         out,
         "+view cal-none class=\"{}\" {{
-            +text cal-none-t content=\"No events\" class=\"text-sm {}\" }}",
+            +text cal-none-t content={} class=\"text-sm {}\" }}",
         if shown.is_empty() {
             "w-full px-2 py-1.5"
         } else {
             "hidden"
         },
+        quote(tr!("No events")),
         look.faint
     );
     out
@@ -297,16 +295,17 @@ fn events(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> String {
 
 pub fn card(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> Part {
     let commands = format!(
-        "+view cal class=\"flex flex-col p-3 ml-10
+        "+view cal class=\"flex flex-col p-3 ms-10
                 pointer-events-auto {}\" {{
             {}
             +view cal-line class=\"w-full h-px my-1.5 skin-separator\"
             {}
             +view cal-foot class=\"w-full pt-1.5 flex flex-col\" {{
-                +button cal-app label=\"Open Calendar\" size=sm variant=ghost events=press }} }}",
+                +button cal-app label={} size=sm variant=ghost events=press }} }}",
         look.card,
         month(calendar, tree, look),
-        events(calendar, tree, look)
+        events(calendar, tree, look),
+        quote(tr!("Open Calendar"))
     );
     Part {
         keeps: true,

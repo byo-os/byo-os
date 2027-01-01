@@ -1,0 +1,587 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "Sesi Baru…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "Sesi Baru di Folder yang Sama"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "Tampilkan Sesi Sebelumnya"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "Lampirkan File…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "Hapus dari Daftar"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "Salin Jawaban Terakhir"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "Salin Percakapan"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "Tempel Gambar atau File"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "Cari Sesi…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "Sesi"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "Buka Sesi yang Menunggu"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "Sesi Berikutnya"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "Sesi Sebelumnya"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "Gulir ke Akhir"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "Agen"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "Tambah Agen…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "Tambah dari Registri…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "Kelola Agen"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "Tampilkan Pemikiran"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "Agen"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "Sesi Baru"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent} di {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "Sesi Sebelumnya"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "Menunggu Anda"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "Bekerja…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "Memulai…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "Perlu masuk"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "Berakhir"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Selesai"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "Tampilkan yang Sebelumnya"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "Mulai Sesi"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Agen seperti Claude Code dan Codex mengerjakan file di dalam folder."
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "{count} pesan akan dikirim saat agen selesai. Berikutnya: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "Kirim pesan ke {name}. Ketik @ untuk menambahkan file"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "Lampirkan File"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used} dari {total}"
+
+#. Sends the message as soon as the agent has finished what it is doing
+#: apps/agents/src/draw.rs
+msgctxt "button"
+msgid "Queue"
+msgstr "Antrekan"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "Tambah Agen"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "Tambah dari Registri"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "Buka Tautan"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} akan diunduh."
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "atau {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} belum diinstal."
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "Pilih agen"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "Agen dapat membaca dan mengubah file di folder ini, serta menjalankan program."
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "Info Ringkas"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "Mulai"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "Agen"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} sedang menunggu. Jika jendela browser terbuka, lanjutkan di sana."
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} menangani proses masuk sendiri, dan menyimpan apa yang diperlukannya. Aplikasi ini tidak pernah melihat kata sandi atau kunci Anda."
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "Agen ini tidak menyebutkan cara masuk. Jalankan sekali di terminal untuk masuk."
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "tanpa argumen"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "Di terminal: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "Di terminal: {command}, dengan {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "Tambahkan program apa pun yang mendukung Agent Client Protocol melalui stdin dan stdout. Situs webnya seharusnya mencantumkan perintahnya."
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "Perintah, seperti my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "Variabel lingkungan, seperti NAMA=nilai, satu per baris"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "Dari Registri…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Agen dari registri Agent Client Protocol. Agen ini dibuat oleh pihak ketiga, dan belum ditinjau oleh siapa pun di BYO/OS. Agen diunduh saat Anda memulainya."
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "Memuat daftar…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "Daftar tidak dapat dimuat: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "Diunduh saat dimulai"
+
+#. The state of an agent, which is a program
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "Diinstal"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "Belum diinstal"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "Tautan ini ditulis oleh agen. Tautan ini mengarah ke:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "Tautan ini ditulis oleh agen. Ini bukan situs web, jadi Anda hanya dapat menyalinnya:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "Layanan untuk agen tidak berjalan"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "Pilih folder"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "Folder ini tidak ada"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "Tindakan tidak dapat dilakukan"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "Layanan untuk agen tidak menjawab."
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "Pilih Folder untuk Agen"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "Terakhir digunakan"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "Sesi baru"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "Agen"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "Tampilkan pemikiran agen"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "Beri tahu saat agen selesai atau menunggu"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "Hanya jika sesinya tidak terlihat"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "{count} baris lagi"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "Gambar ini tidak dapat ditampilkan ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "Baru, {count} baris"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "Baris {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "{count} baris lagi tidak ditampilkan di sini"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "Output terminal tidak lagi tersedia"
+
+#: apps/agents/src/stage.rs
+msgctxt "process"
+msgid "Finished"
+msgstr "Selesai"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "Berakhir dengan status {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "Diakhiri oleh sinyal {signal}"
+
+#. The state of a step that hasn’t begun yet
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "Menunggu"
+
+#. The state of a command or tool of an agent
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "Berjalan"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "Gagal"
+
+#. Someone has stopped this step
+#: apps/agents/src/stage.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "Dihentikan"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "Sesuatu"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "Dengan {name}"
+
+#. What the agent has thought before it answered
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "Pemikiran"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} dtk)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} mnt)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "Sesi ini ditutup"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "Sesi ini belum dimulai"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "Memulai {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "Jika belum diinstal, agen diunduh terlebih dahulu, yang mungkin memakan waktu."
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "Menghentikan {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} menunggu jawaban Anda"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} sedang bekerja…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "Masuk ke {name} untuk melanjutkan"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "Mulai Ulang"
+
+#. The steps that an agent is going to take. A noun
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "Rencana"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "Rencana, {done} dari {total} selesai"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "Izinkan {name} menjalankan perintah?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "Izinkan {name} membaca sesuatu?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "Izinkan {name} membuat perubahan?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "Izinkan {name} menghapus sesuatu?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "Izinkan {name} memindahkan sesuatu?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "Izinkan {name} mencari sesuatu?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "Izinkan {name} menjalankan kode?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "Izinkan {name} mengakses jaringan?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "Izinkan {name} beralih ke mode lain?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "Izinkan {name} menggunakan alat?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "Izinkan {name} membaca file di luar foldernya?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "Izinkan {name} mengubah file yang mengatur apa yang boleh dilakukan program?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "Izinkan {name} mengubah file di luar foldernya?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} memiliki pertanyaan"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "Izinkan {name} membuka situs web?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "Perintah"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "Deskripsi oleh agen"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "Tautan"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}, dari baris {line}"
+
+#. Which lines of a file an agent wants to read
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "Baris"
+
+#. An environment variable of a program
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "Variabel"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (opsional)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "Izinkan di “{folder}” untuk Sesi Ini"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "Izinkan File untuk Sesi Ini"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "Izinkan Perintah untuk Sesi Ini"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "Tolak"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "Buka di Browser"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "Jangan Buka"
+
+#. Questions of the agent that come after this one
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} lainnya"
+
+#~ msgid "Queue"
+#~ msgstr "Antrean"
+
+#~ msgid "Finished"
+#~ msgstr "Selesai"
+
+#~ msgid "Stopped"
+#~ msgstr "Dihentikan"

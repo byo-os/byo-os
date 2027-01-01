@@ -5,6 +5,7 @@ use byo_devices_pages::{ACTIONS, Pages, Place, name_of, words};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, Sent, flag_if};
 use byo_kit::{menus, split};
+use byo_kit::{tr, tr_later, trc_later};
 
 use crate::{APP, App};
 
@@ -16,36 +17,39 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("add-device", "Add Device…", "Ctrl+N"),
-            ("add-person", "Add Person…", "Ctrl+Shift+N"),
+            ("add-device", tr_later!("Add Device…"), "Ctrl+N"),
+            ("add-person", tr_later!("Add Person…"), "Ctrl+Shift+N"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
-    ("Edit", &[]),
+    (trc_later!("menu", "Edit"), &[]),
     (
-        "Device",
+        trc_later!("menu", "Device"),
         &[
-            ("files", "Open Files", "Ctrl+Shift+F"),
-            ("terminal", "Open Terminal", ""),
-            ("apps", "Open Apps", ""),
-            ("desktop", "Show Screen", ""),
-            ("input", "Use as Trackpad and Keyboard", ""),
-            ("send", "Send…", "Ctrl+Shift+S"),
+            // Translators: The verb: shows the files of another device
+            ("files", tr_later!("Open Files"), "Ctrl+Shift+F"),
+            ("terminal", tr_later!("Open Terminal"), ""),
+            // Translators: The verb: shows the apps of another device
+            ("apps", tr_later!("Open Apps"), ""),
+            ("desktop", tr_later!("Show Screen"), ""),
+            ("input", tr_later!("Use as Trackpad and Keyboard"), ""),
+            ("send", tr_later!("Send…"), "Ctrl+Shift+S"),
             LINE,
-            ("ring", "Ring", ""),
-            ("lost", "Lost Device…", ""),
+            // Translators: Makes the other device play a sound so that it can be found
+            ("ring", tr_later!("Ring"), ""),
+            ("lost", tr_later!("Lost Device…"), ""),
             LINE,
-            ("device-settings", "Settings…", ""),
+            ("device-settings", tr_later!("Settings…"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Alt+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
@@ -67,7 +71,7 @@ pub struct Drawn {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Devices"),
+        val("title", tr!("Devices")),
         val("app-id", APP),
         val("width", "800"),
         val("height", "560"),
@@ -91,7 +95,7 @@ pub fn window(page: &mut Page) {
             page.put_with("view", "rest", &rest, |page| {
                 page.put_with("navigation-view", "nav", &navigation(None), |page| {
                     page.slot("sidebar", |page| {
-                        let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
+                        let class = "w-full h-full flex-col skin-sidebar-back rounded-es-concentric";
                         page.view("side", class, |page| {
                             let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                             page.put("source-list", "places", &list);
@@ -123,8 +127,8 @@ fn navigation(app: Option<&App>) -> Vec<Prop> {
     let mut props = vec![
         val("route", app.map_or_else(|| "/".into(), App::route)),
         val("toolbar", "bar-top"),
-        val("title", title.unwrap_or_else(|| "Devices".to_owned())),
-        val("sidebar-title", "Devices"),
+        val("title", title.unwrap_or_else(|| tr!("Devices").to_owned())),
+        val("sidebar-title", tr!("Devices")),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),
         val("name", APP),
@@ -196,15 +200,17 @@ fn rows(pages: &Pages) -> Vec<Row> {
         return Vec::new();
     }
     let this = words::icon(model.this().map_or("", |d| &*d.kind));
-    let mut all = vec![entry(Place::This, "This Device", this)];
+    let mut all = vec![entry(Place::This, tr!("This Device"), this)];
 
     let own = model.own_devices().into_iter().filter(|d| !d.is_this);
     let own = own.map(|d| {
         let mut row = entry(Place::Device(d.id.clone()), &d.name, words::icon(&d.kind));
         if d.is_unconfirmed {
-            (row.icon, row.detail) = (WARNING, "Not confirmed".to_owned());
+            // Translators: The state of a device
+            (row.icon, row.detail) = (WARNING, tr!("Not confirmed").to_owned());
         } else if !d.lost.is_empty() {
-            row.detail = "Lost".to_owned();
+            // Translators: The state of a device that its owner can’t find
+            row.detail = tr!("Lost").to_owned();
         }
         row
     });
@@ -223,9 +229,9 @@ fn rows(pages: &Pages) -> Vec<Row> {
     let waiting = waiting.map(|i| entry(Place::Invite(i.id.clone()), name_of(i), DEVICES));
 
     let parts: [(&str, Vec<Row>); 3] = [
-        ("My Devices", own.collect()),
-        ("Shared with Me", theirs.collect()),
-        ("Nearby", waiting.collect()),
+        (tr!("My Devices"), own.collect()),
+        (tr!("Shared with Me"), theirs.collect()),
+        (tr!("Nearby"), waiting.collect()),
     ];
     for (label, rows) in parts {
         if rows.is_empty() {
@@ -233,7 +239,11 @@ fn rows(pages: &Pages) -> Vec<Row> {
         }
         all.push(Row {
             // Only these wait for someone.
-            badge: if label == "Nearby" { rows.len() } else { 0 },
+            badge: if label == tr!("Nearby") {
+                rows.len()
+            } else {
+                0
+            },
             ..heading(label)
         });
         all.extend(rows);
@@ -270,7 +280,7 @@ fn below(app: &App) -> Vec<Part> {
     let button = is_ready.then(|| {
         Part::new("button", "go-account", |id, page| {
             let props = [
-                val("label", "Account…"),
+                val("label", tr!("Account…")),
                 val("variant", "ghost"),
                 val("size", "sm"),
             ];
@@ -289,7 +299,7 @@ fn toolbar(app: &App) -> Vec<Part> {
     let add = Part::new("button", "do-add-device", |id, page| {
         let mut props = vec![
             val("name", "add-device"),
-            val("label", "Add Device"),
+            val("label", tr!("Add Device")),
             val("icon", PLUS),
         ];
         flag_if(&mut props, "disabled", !app.pages.can("add-device"));
@@ -299,7 +309,7 @@ fn toolbar(app: &App) -> Vec<Part> {
 }
 
 fn titles(app: &App) -> Vec<Part> {
-    menus::draw(&MENUS, |item| {
+    menus::draw(byo_kit::here!(), &MENUS, |item| {
         let is_ours = matches!(item.name, "close" | "toolbar" | "full");
         item.disable(!is_ours && !app.pages.can(item.name));
     })

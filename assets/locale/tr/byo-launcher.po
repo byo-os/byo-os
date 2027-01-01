@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — {device} aygıtından"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — Telefondan"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "Tüm Uygulamalar"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "İnternet"
+
+#. A category of apps, such as for documents and spreadsheets
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "Ofis"
+
+#: apps/launcher/src/draw.rs
+msgctxt "apps"
+msgid "Graphics"
+msgstr "Grafik"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "Ses ve Video"
+
+#. Apps for software development
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "Geliştirme"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "Oyunlar"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "Eğitim"
+
+#. A group of apps, such as a calculator and a terminal
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "İzlenceler"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgctxt "apps"
+msgid "Pinned"
+msgstr "Sabitlenenler"
+
+#. The folder with all files of a person
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "Ana Klasör"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "Dosyalar’da Aç"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "Açık {app} penceresi"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "Grubu Çöz"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Dock’tan Çıkar"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Dock’a Ekle"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "Tüm Pencereleri Göster"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "Konsolu Göster"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Dock’ta veya Görev Çubuğunda Tut"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Dock’ta Tut"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "Görev Çubuğunda Tut"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "Masaüstünü Göster"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "Sola Yerleştir"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "Alta Yerleştir"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "Sağa Yerleştir"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "Üste Yerleştir"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "Otomatik Olarak Gizle"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "Arka Planı Göster"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "Uygulama Simgesine Küçült"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "Görev Çubuğundan Çıkar"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "Masaüstünde Dosyaları Göster"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "Simgeler"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "Klasörler"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "Sabitlenmiş uygulama yok"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "Simge Durumuna Küçült"
+
+#~ msgid "Graphics"
+#~ msgstr "Grafik"
+
+#~ msgid "Pinned"
+#~ msgstr "Sabitlenenler"

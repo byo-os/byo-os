@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "ซ่อนแป้นพิมพ์"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "แสดงแป้นพิมพ์"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "แป้นพิมพ์บนหน้าจอ"
+
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Go"
+msgstr "ไป"
+
+#. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Next"
+msgstr "ถัดไป"
+
+#. The verb: has mistakes in a text corrected
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "พิสูจน์อักษร"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "เขียนใหม่"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "ทำให้กระชับ"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "ทำให้เป็นมิตร"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "ทำให้เป็นมืออาชีพ"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr "สติกเกอร์"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr "ไม่ต้องแนะนำอีก"
+
+#. The keyboard on the screen is as wide as the screen
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr "เต็มความกว้าง"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr "ถนัดซ้าย"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr "ถนัดขวา"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr "แยก"
+
+#. The on-screen keyboard floats above everything else
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "ลอย"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "ไป"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "ถัดไป"
+
+#~ msgid "Go"
+#~ msgstr "ไป"

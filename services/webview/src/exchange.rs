@@ -1,5 +1,6 @@
 //! What goes between pages and others: what is copied, and files. Also answers for what we don't do.
 
+use byo_kit::tr;
 use std::os::fd::OwnedFd;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -119,7 +120,10 @@ pub fn items(value: &Value) -> Vec<Item> {
 pub fn filters(value: &Value) -> Option<String> {
     let filters = value.get("accepted_file_types").get("filters").list();
     let patterns: Vec<String> = filters.iter().flat_map(patterns).collect();
-    (!patterns.is_empty()).then(|| format!("Supported files:{};All files:*", patterns.join(" ")))
+    (!patterns.is_empty()).then(|| {
+        let (theirs, all) = (tr!("Supported files"), tr!("All files"));
+        format!("{theirs}:{};{all}:*", patterns.join(" "))
+    })
 }
 
 fn patterns(filter: &Value) -> Vec<String> {

@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "Її файли недосяжні."
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "«{title}» неможливо відкрити на цьому пристрої."
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "Це неможливо відкрити на цьому пристрої."
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "Не вдалося продовжити з «{device}»"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "Пристрій не відповідає, або це на ньому більше не відкрито."
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "Інший пристрій"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "Документ"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "Нове повідомлення"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "Нове сповіщення"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "Документ завеликий, щоб його надіслати"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "Документ не є файлом PDF"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "«{device}» більше не має цього принтера"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "«{device}» більше не надає спільного доступу до своїх принтерів"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "«{device}» перезапущено. Можливо, документ надруковано"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "Не вдалося прочитати документ"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "На «{device}» не вдалося його надрукувати"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "Цього принтера більше немає"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "Документ неможливо надрукувати в такий спосіб"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "Забагато документів очікують друку"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "«{title}» не надруковано"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "Можливо, «{title}» не надруковано"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "Очікування «{device}»"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "Друк на «{device}»"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "Надсилання на «{device}»"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "Друк «{title}»"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "«{key}» у «{name}» постійно змінюється назад, тому наразі це значення не однакове на всіх пристроях."
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "Параметр не синхронізується"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "Не вдалося створити резервну копію параметрів цього комп’ютера, тому нічого не змінено."
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "Не вдалося використати параметри іншого пристрою"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "Годинник цього комп’ютера показує неправильний час"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "Годинник «{device}» випереджає годинник цього комп’ютера"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "Годинник «{device}» відстає від годинника цього комп’ютера"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "Отримання параметрів з «{from}»"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "Очікування «{from}»"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "Великі зображення чекають на нелімітну мережу"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "Отримання зображень з інших пристроїв"

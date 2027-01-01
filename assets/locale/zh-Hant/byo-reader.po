@@ -1,0 +1,682 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/reader/src/add.rs
+msgid "The website will be asked for new articles regularly, and sees your IP address."
+msgstr "會定期向該網站查詢新文章，網站會看到你的 IP 位址。"
+
+#: apps/reader/src/add.rs
+msgid "Add Feed"
+msgstr "加入訂閱來源"
+
+#: apps/reader/src/add.rs
+msgid "Add a feed"
+msgstr "加入訂閱來源"
+
+#: apps/reader/src/add.rs
+msgid "Address of a website or feed"
+msgstr "網站或訂閱來源的位址"
+
+#: apps/reader/src/add.rs
+msgid "Enter the address of a website or feed."
+msgstr "請輸入網站或訂閱來源的位址。"
+
+#: apps/reader/src/add.rs
+msgid "Looking for feeds…"
+msgstr "正在尋找訂閱來源…"
+
+#: apps/reader/src/add.rs
+msgid "Suggestions"
+msgstr "建議"
+
+#: apps/reader/src/add.rs
+msgid "Feeds of this website"
+msgstr "此網站的訂閱來源"
+
+#: apps/reader/src/book.rs
+msgid "Show Library"
+msgstr "顯示書庫"
+
+#: apps/reader/src/book.rs
+msgid "Export Highlights…"
+msgstr "匯出螢光標記…"
+
+#. Marks the selected text with a color
+#: apps/reader/src/book.rs
+#: apps/reader/src/text.rs
+msgid "Highlight"
+msgstr "螢光標記"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/text.rs
+msgid "Add Note…"
+msgstr "加入附註…"
+
+#: apps/reader/src/book.rs
+msgid "Next Page"
+msgstr "下一頁"
+
+#: apps/reader/src/book.rs
+msgid "Previous Page"
+msgstr "上一頁"
+
+#: apps/reader/src/book.rs
+msgid "Next Chapter"
+msgstr "下一章"
+
+#: apps/reader/src/book.rs
+msgid "Previous Chapter"
+msgstr "上一章"
+
+#: apps/reader/src/book.rs
+msgid "Go Back"
+msgstr "返回"
+
+#: apps/reader/src/book.rs
+msgid "Beginning of Book"
+msgstr "書籍開頭"
+
+#: apps/reader/src/book.rs
+msgid "Bookmark This Page"
+msgstr "將此頁加入書籤"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/draw.rs
+#: apps/reader/src/text.rs
+msgid "Speak Text"
+msgstr "朗讀文字"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/draw.rs
+#: apps/reader/src/text.rs
+msgid "Larger Text"
+msgstr "放大文字"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/draw.rs
+#: apps/reader/src/text.rs
+msgid "Smaller Text"
+msgstr "縮小文字"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+#: apps/reader/src/text.rs
+msgid "Pages"
+msgstr "頁面"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/text.rs
+msgid "Continuous Scroll"
+msgstr "連續捲動"
+
+#. The table of contents of a book
+#: apps/reader/src/book.rs
+msgid "Contents"
+msgstr "目錄"
+
+#: apps/reader/src/book.rs
+msgid "Bookmarks"
+msgstr "書籤"
+
+#: apps/reader/src/book.rs
+msgctxt "marked text"
+msgid "Highlights"
+msgstr "螢光標記"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "搜尋"
+
+#: apps/reader/src/book.rs
+msgid "Your place in the book couldn’t be saved to the disk."
+msgstr "無法將你的閱讀位置儲存到磁碟。"
+
+#: apps/reader/src/book.rs
+msgid "Edit Note…"
+msgstr "編輯附註…"
+
+#: apps/reader/src/book.rs
+msgid "Delete Note"
+msgstr "刪除附註"
+
+#: apps/reader/src/book.rs
+msgid "Remove Highlight"
+msgstr "移除螢光標記"
+
+#: apps/reader/src/book.rs
+msgctxt "book"
+msgid "Note"
+msgstr "筆記"
+
+#: apps/reader/src/book.rs
+msgid "Export Highlights"
+msgstr "匯出螢光標記"
+
+#: apps/reader/src/book.rs
+msgid "The highlights couldn’t be exported"
+msgstr "無法匯出螢光標記"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/main.rs
+msgid "The file couldn’t be written."
+msgstr "無法寫入檔案。"
+
+#: apps/reader/src/book.rs
+msgid "Page {page} of {count} in this section · {share}"
+msgstr "此章節第 {page} 頁，共 {count} 頁 · {share}"
+
+#: apps/reader/src/book.rs
+msgid "Next Section"
+msgstr "下一個區段"
+
+#: apps/reader/src/book.rs
+msgid "Remove Bookmark"
+msgstr "移除書籤"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr "顯示"
+
+#: apps/reader/src/book.rs
+msgid "Search in Book"
+msgstr "在書中搜尋"
+
+#: apps/reader/src/book.rs
+msgid "Search in book"
+msgstr "在書中搜尋"
+
+#: apps/reader/src/book.rs
+msgid "This book has no table of contents."
+msgstr "此書沒有目錄。"
+
+#: apps/reader/src/book.rs
+msgid "No Bookmarks"
+msgstr "沒有書籤"
+
+#: apps/reader/src/book.rs
+msgid "No Highlights"
+msgstr "沒有螢光標記"
+
+#: apps/reader/src/book.rs
+msgid "Press Enter to search."
+msgstr "按 Enter 搜尋。"
+
+#: apps/reader/src/draw.rs
+msgid "Add Feed…"
+msgstr "加入訂閱來源…"
+
+#: apps/reader/src/draw.rs
+msgid "Add Books…"
+msgstr "加入書籍…"
+
+#: apps/reader/src/draw.rs
+msgid "Import Feeds…"
+msgstr "匯入訂閱來源…"
+
+#: apps/reader/src/draw.rs
+msgid "Export Feeds…"
+msgstr "匯出訂閱來源…"
+
+#: apps/reader/src/draw.rs
+msgctxt "menu"
+msgid "Article"
+msgstr "文章"
+
+#: apps/reader/src/draw.rs
+msgid "Next Article"
+msgstr "下一篇文章"
+
+#: apps/reader/src/draw.rs
+msgid "Previous Article"
+msgstr "上一篇文章"
+
+#: apps/reader/src/draw.rs
+msgid "Mark as Read"
+msgstr "標示為已讀"
+
+#: apps/reader/src/draw.rs
+msgid "Save Article"
+msgstr "儲存文章"
+
+#: apps/reader/src/draw.rs
+msgid "Mark All as Read"
+msgstr "全部標示為已讀"
+
+#: apps/reader/src/draw.rs
+msgid "Show Full Text"
+msgstr "顯示全文"
+
+#: apps/reader/src/draw.rs
+msgid "Open in Browser"
+msgstr "在瀏覽器中打開"
+
+#: apps/reader/src/draw.rs
+msgid "Copy Link"
+msgstr "複製連結"
+
+#: apps/reader/src/draw.rs
+msgid "Show Only Unread"
+msgstr "僅顯示未讀"
+
+#. The name of the app for feeds and books, not a person
+#: apps/reader/src/draw.rs
+#: apps/reader/src/main.rs
+msgid "Reader"
+msgstr "閱讀器"
+
+#. The list of articles that weren’t read yet
+#: apps/reader/src/draw.rs
+msgid "Unread"
+msgstr "未讀"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "已讀"
+
+#. The articles that someone has saved for later
+#: apps/reader/src/draw.rs
+msgctxt "articles"
+msgid "Saved"
+msgstr "已儲存"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/main.rs
+#: apps/reader/src/settings.rs
+msgid "Books"
+msgstr "書籍"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/main.rs
+#: apps/reader/src/settings.rs
+msgid "Feeds"
+msgstr "訂閱來源"
+
+#: apps/reader/src/draw.rs
+msgid "Move to Folder…"
+msgstr "移到資料夾…"
+
+#: apps/reader/src/draw.rs
+msgid "Remove from Folder"
+msgstr "從資料夾移除"
+
+#: apps/reader/src/draw.rs
+msgid "Copy Address"
+msgstr "複製位址"
+
+#: apps/reader/src/draw.rs
+msgid "Load All Images"
+msgstr "載入所有影像"
+
+#: apps/reader/src/draw.rs
+msgid "Remove Feed…"
+msgstr "移除訂閱來源…"
+
+#: apps/reader/src/draw.rs
+msgid "Mark as Unread"
+msgstr "標示為未讀"
+
+#: apps/reader/src/draw.rs
+msgid "Remove from Saved"
+msgstr "從已儲存移除"
+
+#: apps/reader/src/draw.rs
+msgid "Show Feed Text"
+msgstr "顯示訂閱來源的文字"
+
+#: apps/reader/src/draw.rs
+msgid "Show All Articles"
+msgstr "顯示所有文章"
+
+#: apps/reader/src/draw.rs
+msgid "No Article Selected"
+msgstr "未選取文章"
+
+#: apps/reader/src/draw.rs
+msgid "Looking for books…"
+msgstr "正在尋找書籍…"
+
+#: apps/reader/src/draw.rs
+msgid "Add EPUB books, or put them into the folder for books."
+msgstr "加入 EPUB 書籍，或將其放入書籍資料夾。"
+
+#: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "沒有書籍"
+
+#: apps/reader/src/draw.rs
+msgid "Search articles"
+msgstr "搜尋文章"
+
+#: apps/reader/src/draw.rs
+msgid "No Feeds"
+msgstr "沒有訂閱來源"
+
+#: apps/reader/src/draw.rs
+msgid "Follow websites to have their new articles here."
+msgstr "訂閱網站即可在這裡查看其新文章。"
+
+#: apps/reader/src/draw.rs
+msgid "No Saved Articles"
+msgstr "沒有已儲存的文章"
+
+#: apps/reader/src/draw.rs
+msgid "Articles you save are kept here."
+msgstr "你儲存的文章會保留在這裡。"
+
+#: apps/reader/src/draw.rs
+msgid "No Unread Articles"
+msgstr "沒有未讀文章"
+
+#: apps/reader/src/draw.rs
+msgid "No Articles"
+msgstr "沒有文章"
+
+#: apps/reader/src/draw.rs
+msgid "Loading full text…"
+msgstr "正在載入全文…"
+
+#: apps/reader/src/draw.rs
+msgid "The feed has no text for this article."
+msgstr "訂閱來源沒有此文章的文字。"
+
+#: apps/reader/src/draw.rs
+msgid "Images from other servers weren’t loaded."
+msgstr "未載入來自其他伺服器的影像。"
+
+#: apps/reader/src/draw.rs
+msgid "Load Images"
+msgstr "載入影像"
+
+#. A book that can’t be read because of copy protection
+#: apps/reader/src/draw.rs
+msgid "Protected"
+msgstr "受保護"
+
+#: apps/reader/src/draw.rs
+msgid "Can’t Be Read"
+msgstr "無法讀取"
+
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "已完成"
+
+#: apps/reader/src/epub.rs
+msgid "The book couldn’t be opened"
+msgstr "無法打開書籍"
+
+#: apps/reader/src/epub.rs
+msgid "The file couldn’t be read. It may have been moved or deleted."
+msgstr "無法讀取檔案。檔案可能已移動或刪除。"
+
+#: apps/reader/src/epub.rs
+msgid "The file is damaged or isn’t an EPUB book."
+msgstr "檔案已損壞或不是 EPUB 書籍。"
+
+#: apps/reader/src/epub.rs
+msgid "This book is protected"
+msgstr "此書籍受保護"
+
+#: apps/reader/src/epub.rs
+msgid "Books with copy protection (DRM) can only be read in the apps of the store they are from."
+msgstr "有防拷保護（DRM）的書籍只能在其書店的 App 中閱讀。"
+
+#: apps/reader/src/epub.rs
+msgid "There are no pages in this file."
+msgstr "此檔案中沒有頁面。"
+
+#: apps/reader/src/library.rs
+msgid "Yellow"
+msgstr "黃色"
+
+#: apps/reader/src/library.rs
+msgid "Green"
+msgstr "綠色"
+
+#: apps/reader/src/library.rs
+msgid "Blue"
+msgstr "藍色"
+
+#: apps/reader/src/library.rs
+msgid "Pink"
+msgstr "粉紅色"
+
+#: apps/reader/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "無法將你的更動儲存到磁碟。"
+
+#: apps/reader/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "無法完成此動作"
+
+#: apps/reader/src/main.rs
+msgid "{count} new article, such as “{title}”"
+msgid_plural "{count} new articles, such as “{title}”"
+msgstr[0] "{count} 篇新文章，例如「{title}」"
+
+#: apps/reader/src/main.rs
+msgid "The article couldn’t be found on its page."
+msgstr "在頁面上找不到文章。"
+
+#: apps/reader/src/main.rs
+msgid "The page is too large."
+msgstr "頁面太大。"
+
+#: apps/reader/src/main.rs
+msgid "The book couldn’t be added"
+msgstr "無法加入書籍"
+
+#: apps/reader/src/main.rs
+msgid "Check that there is enough space on the disk."
+msgstr "請檢查磁碟空間是否足夠。"
+
+#: apps/reader/src/main.rs
+msgid "The file isn’t a list of feeds (OPML)."
+msgstr "該檔案不是訂閱來源列表（OPML）。"
+
+#: apps/reader/src/main.rs
+msgid "No feeds could be imported"
+msgstr "沒有可以匯入的訂閱來源"
+
+#: apps/reader/src/main.rs
+msgid "Import {count} feed?"
+msgid_plural "Import {count} feeds?"
+msgstr[0] "要匯入 {count} 個訂閱來源嗎？"
+
+#: apps/reader/src/main.rs
+msgid "Their servers will be asked for new articles regularly, and see your IP address."
+msgstr "會定期向其伺服器查詢新文章，伺服器會看到你的 IP 位址。"
+
+#. The verb, such as on a button
+#: apps/reader/src/main.rs
+msgid "Import"
+msgstr "匯入"
+
+#: apps/reader/src/main.rs
+msgid "The feeds couldn’t be exported"
+msgstr "無法匯出訂閱來源"
+
+#: apps/reader/src/main.rs
+msgid "Import Feeds"
+msgstr "匯入訂閱來源"
+
+#: apps/reader/src/main.rs
+msgid "Lists of feeds"
+msgstr "訂閱來源列表"
+
+#: apps/reader/src/main.rs
+msgid "All files"
+msgstr "所有檔案"
+
+#: apps/reader/src/main.rs
+msgid "Export Feeds"
+msgstr "匯出訂閱來源"
+
+#: apps/reader/src/main.rs
+msgid "Add Books"
+msgstr "加入書籍"
+
+#: apps/reader/src/main.rs
+msgid "Rename folder"
+msgstr "重新命名資料夾"
+
+#: apps/reader/src/main.rs
+msgid "Rename feed"
+msgstr "重新命名訂閱來源"
+
+#: apps/reader/src/main.rs
+msgid "Move to folder"
+msgstr "移到資料夾"
+
+#: apps/reader/src/main.rs
+msgid "Name of the folder"
+msgstr "資料夾的名稱"
+
+#: apps/reader/src/main.rs
+msgid "Remove “{feed}”?"
+msgstr "要移除「{feed}」嗎？"
+
+#: apps/reader/src/main.rs
+msgid "Its articles are removed as well, including those you saved."
+msgstr "其文章也會移除，包括你儲存的文章。"
+
+#: apps/reader/src/paper.rs
+msgid "Image not loaded"
+msgstr "未載入影像"
+
+#: apps/reader/src/settings.rs
+msgid "Same as System"
+msgstr "與系統相同"
+
+#: apps/reader/src/settings.rs
+msgid "Sepia"
+msgstr "懷舊"
+
+#: apps/reader/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "每 15 分鐘"
+
+#: apps/reader/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "每 30 分鐘"
+
+#: apps/reader/src/settings.rs
+msgid "Every hour"
+msgstr "每小時"
+
+#: apps/reader/src/settings.rs
+msgid "Every 4 hours"
+msgstr "每 4 小時"
+
+#: apps/reader/src/settings.rs
+msgid "Every day"
+msgstr "每天"
+
+#: apps/reader/src/settings.rs
+msgid "Manually"
+msgstr "手動"
+
+#. A heading above settings for reading articles and books
+#: apps/reader/src/settings.rs
+msgid "Reading"
+msgstr "閱讀"
+
+#: apps/reader/src/settings.rs
+msgid "Line spacing"
+msgstr "行距"
+
+#. Little space between lines of text
+#: apps/reader/src/settings.rs
+msgid "Tight"
+msgstr "緊密"
+
+#: apps/reader/src/settings.rs
+msgctxt "spacing"
+msgid "Normal"
+msgstr "標準"
+
+#. Much space between lines of text
+#: apps/reader/src/settings.rs
+msgid "Wide"
+msgstr "寬鬆"
+
+#: apps/reader/src/settings.rs
+msgid "Colors"
+msgstr "顏色"
+
+#: apps/reader/src/settings.rs
+msgid "Justify text"
+msgstr "左右對齊文字"
+
+#: apps/reader/src/settings.rs
+msgid "Check for new articles"
+msgstr "檢查新文章"
+
+#: apps/reader/src/settings.rs
+msgid "Mark articles as read when scrolled past"
+msgstr "文章捲動過後標示為已讀"
+
+#: apps/reader/src/settings.rs
+msgid "Show images in articles"
+msgstr "在文章中顯示影像"
+
+#: apps/reader/src/settings.rs
+msgid "Images from other servers are only loaded when you ask"
+msgstr "只有在你要求時才載入來自其他伺服器的影像"
+
+#: apps/reader/src/settings.rs
+msgid "Show books as"
+msgstr "書籍顯示方式"
+
+#: apps/reader/src/settings.rs
+msgid "Continuous scroll"
+msgstr "連續捲動"
+
+#: apps/reader/src/settings.rs
+msgid "Books in your Documents folder"
+msgstr "「文件」資料夾中的 Books"
+
+#: apps/reader/src/text.rs
+msgid "Select Paragraph"
+msgstr "選取段落"
+
+#: apps/reader/src/text.rs
+msgid "Look Up “{text}”"
+msgstr "查詢「{text}」"
+
+#: apps/reader/src/text.rs
+msgid "Stop Speaking"
+msgstr "停止朗讀"
+
+#: apps/reader/src/text.rs
+msgid "Speak from Here"
+msgstr "從這裡開始朗讀"
+
+#: apps/reader/src/text.rs
+msgid "Text Appearance"
+msgstr "文字外觀"
+
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr "在「閱讀器」中打開書籍"
+
+#~ msgid "Note"
+#~ msgstr "附註"
+
+#~ msgid "Saved"
+#~ msgstr "已儲存"
+
+#~ msgid "Normal"
+#~ msgstr "一般"
+
+#~ msgid "Highlights"
+#~ msgstr "亮部"

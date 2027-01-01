@@ -1,0 +1,126 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "複製字碼位置"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "複製為 HTML"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "複製名稱"
+
+#. Adds this to the favorites, or removes it
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "喜好項目"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "在區塊中顯示"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "字碼位置"
+
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Block"
+msgstr "區塊"
+
+#. A writing system, such as Latin or Arabic
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "文字系統"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "類別"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "表情符號版本"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "逸出序列"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "字元表"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "資訊"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "表情符號"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "符號"
+
+#. Writing systems, such as Latin and Arabic
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "文字系統"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "區塊"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} 個字元"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "類別"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "從喜好項目移除"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "加入喜好項目"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "名稱、代碼或字元"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "選取字元即可查看詳細資訊"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "又稱為"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "關鍵字"
+
+#. A heading above characters that are related to this one
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Related"
+msgstr "相關"
+
+#~ msgid "Related"
+#~ msgstr "相關字元"
+
+#~ msgid "Block"
+#~ msgstr "區塊"

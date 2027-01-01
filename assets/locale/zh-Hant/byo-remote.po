@@ -1,0 +1,397 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "遠端 App"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "「{name}」已登入這部電腦"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "它可以使用終端機和你的所有檔案。你可以在「設定」中更改。"
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "連線已中斷。"
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "另一部電腦沒有回應。"
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "另一部電腦未說明其系統。"
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "無法在這裡建置適用於「{system}」的輔助程式。"
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why}也無法在另一部電腦上建置，因為那裡未安裝 Rust。"
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "輔助程式已在另一部電腦上建置，但無法在那裡執行。"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "無法讀取輔助程式：{error}。"
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "適用於 {system} 的輔助程式無法在另一部電腦上執行。"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "無法複製輔助程式。請確定另一部電腦上有足夠的空間。"
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "已將輔助程式複製到 ~/.local/bin，但無法在那裡執行。"
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "無法將原始碼複製到另一部電腦。"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "無法在另一部電腦上建置輔助程式。"
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "另一部電腦不允許在 ~/.local/bin 中放置檔案。"
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "傳送了無效的金鑰"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "適用於 macOS 的輔助程式只能在 Mac 上建置。"
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "這部電腦上未安裝 Rust，建置適用於 {system} 的輔助程式需要它。"
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "無法寫入原始碼：{error}。"
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "這部電腦上的 Rust 無法為 {system} 建置，因為未安裝其目標 {target}。"
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "無法下載 Rust 目標 {target}。"
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "無法在這部電腦上建置適用於 {system} 的輔助程式。"
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "無法儲存輔助程式：{error}。"
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "連線立即結束"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "那裡的輔助程式是不同的版本。"
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "那裡未安裝輔助程式。"
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "已隨連線結束"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "兩部電腦對傳送的內容不一致"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "無法打開「{name}」"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "未能及時將 App 加入這部電腦。"
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "正在等待你的回應…"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "請重新連接來再次登入。"
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "正在等待「{name}」上線"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "無法連接「{name}」"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "「{computer}」上沒有支援 BYO/OS 且可以打開此檔案的 App。"
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "正在「{name}」上安裝輔助程式"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "「{name}」的輔助程式可以在這部電腦上建置。為此，rustup 會從 Rust 專案下載 Rust 目標 {target}。"
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "要下載 Rust 為 {system} 建置所需的內容嗎？"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why}「{name}」上已安裝 Rust，因此可以在那裡建置。原始碼會複製到該電腦，並在完成後移除。"
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "要在「{name}」上建置輔助程式嗎？"
+
+#. The verb, on a button: build a program from its source code
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "建置"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "無法在「{name}」上安裝輔助程式"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "無法儲存電腦列表：{error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "已在安裝輔助程式。"
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "無法更改 ~/.ssh/config：{error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "請輸入 office.example.com 或 ana@office.example.com 之類的位址。"
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "連接埠必須是 1 到 65535 的數字。"
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "其電腦已從「遠端 App」中移除。"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "無法打開「{computer}」上的「{app}」"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "安裝輔助程式"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "更新輔助程式"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"這是首次連接此電腦。請確定其 {kind} 金鑰的指紋與「{name}」上的相同，否則可能有人正在攔截連線。\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "要信任「{name}」嗎？"
+
+#. A button that says that the other computer is the right one
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "信任"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "請輸入「{name}」的密碼"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "使用你電腦上的此金鑰登入「{name}」。"
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "請輸入「{file}」的密語"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "「{name}」需要更多資訊"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "要允許「{name}」執行此操作嗎？"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "要打開來自「{computer}」上「{app}」的連結嗎？"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"它會在你電腦上的 App 中打開：\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "回報的內容"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "正在等待確認…"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "另一部電腦傳送了非預期的回應"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "遠端電腦"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "未連接「{name}」"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "這部電腦上未安裝 OpenSSH"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "找不到名為「{address}」的電腦"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "「{name}」拒絕連線。請確定那裡正在執行 SSH 伺服器。"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "「{name}」沒有回應"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "無法從此網路連接「{name}」"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "「{name}」的主機金鑰已更改。可能有人正在攔截連線，或該電腦已重新設定。如果這在你的預期之中，請從 ~/.ssh/known_hosts 移除其舊金鑰。"
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "未確認「{name}」的身分"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "「{name}」不接受使用者名稱、密碼或金鑰"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "「{name}」已離線或正在睡眠"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "「{name}」不允許此操作。你可以在該裝置的「設定」中透過「終端機、App 和檔案」更改。"
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "「{name}」上沒有人回應"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "「{name}」已鎖定"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "無法在「{name}」上使用「遠端 App」"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "「{name}」沒有 SSH 伺服器。請在該裝置的「設定」>「元件」中安裝 OpenSSH Server。"
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "無法啟動「{name}」的 SSH 伺服器"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "這部電腦目前無法使用裝置"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "x86-64 上的 Linux"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "64 位元 ARM 上的 Linux"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "32 位元 ARM 上的 Linux"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "Intel 上的 macOS"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "Apple 晶片上的 macOS"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "正在準備…"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "正在複製…"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "正在下載適用於 {system} 的 Rust 目標…"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "正在為 {system} 建置…"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "正在另一部電腦上建置…"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "無法啟動「{name}」：{error}。"

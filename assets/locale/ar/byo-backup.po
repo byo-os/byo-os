@@ -1,0 +1,262 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "قرص"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic غير مثبت."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "الإصدار المثبت من restic قديم جدًا. يلزم الإصدار 0.17 أو أحدث."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "لا توجد نسخة احتياطية في هذا الموقع."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "النسخة الاحتياطية قيد الاستخدام من برنامج آخر."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "كلمة السر لا تطابق هذه النسخة الاحتياطية."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "لا توجد مساحة كافية."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "أُوقفت العملية."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "غير موجود في النسخة الاحتياطية."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "فشل restic."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "فشل restic: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "تعذرت قراءة كلمة السر"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "النسخ الاحتياطية"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "جارٍ الإيقاف…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "في انتظار \"{name}\"…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "جارٍ التحضير…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "جارٍ النسخ الاحتياطي (الخطوة {number} من {total})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "جارٍ النسخ الاحتياطي…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "جارٍ إزالة النسخ الاحتياطية القديمة…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "جارٍ التحقق من النسخة الاحتياطية…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "في انتظار \"{name}\""
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "\"{name}\" غير متصل."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "في انتظار شبكة"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "في انتظار شبكة غير محدودة البيانات"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "في انتظار مهايئ الطاقة"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "النسخ الاحتياطي التلقائي متوقف."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "النسخ الاحتياطي متوقف مؤقتًا."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "عناصر أخرى"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "جارٍ النسخ الاحتياطي إلى \"{name}\""
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "أجهزتي"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "تعذرت قراءة كلمة سر النسخ الاحتياطية."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "لم يُجرَ نسخ احتياطي إلى \"{name}\" اليوم"
+msgstr[1] "لم يُجرَ نسخ احتياطي إلى \"{name}\" منذ يوم واحد"
+msgstr[2] "لم يُجرَ نسخ احتياطي إلى \"{name}\" منذ يومين"
+msgstr[3] "لم يُجرَ نسخ احتياطي إلى \"{name}\" منذ {count} أيام"
+msgstr[4] "لم يُجرَ نسخ احتياطي إلى \"{name}\" منذ {count} يومًا"
+msgstr[5] "لم يُجرَ نسخ احتياطي إلى \"{name}\" منذ {count} يوم"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "تعذر النسخ الاحتياطي إلى \"{name}\""
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "لم تختفِ أي نسخة احتياطية سابقة من \"{name}\""
+msgstr[1] "اختفت نسخة احتياطية سابقة واحدة من \"{name}\""
+msgstr[2] "اختفت نسختان احتياطيتان سابقتان من \"{name}\""
+msgstr[3] "اختفت {count} نسخ احتياطية سابقة من \"{name}\""
+msgstr[4] "اختفت {count} نسخة احتياطية سابقة من \"{name}\""
+msgstr[5] "اختفت {count} نسخة احتياطية سابقة من \"{name}\""
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "حُذفت هناك. يمكن استعادتها خلال 30 يومًا على الجهاز الذي يخزنها."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "حذفها شيء آخر غير تطبيق النسخ الاحتياطية."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "لم يعد الجهاز موجودًا."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "لا يمكن اختيار كلمة السر إلا قبل إعداد أول نسخة احتياطية."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "تعذر حفظ كلمة السر: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "المجلد غير موجود."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "تُحفظ النسخ الاحتياطية في \"{name}\" بالفعل."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "العنصر غير موجود في النسخة الاحتياطية."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "جارٍ استعادة الملفات"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "جارٍ استعادة ملفاتك"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "جارٍ استعادة \"{name}\""
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "هذا الشخص غير متصل بك."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "توجد مساحة تخزين لـ \"{name}\" بالفعل."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "يجب ألا تقل مساحة التخزين عن 1 GB."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "نسخ احتياطي"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "ذاكرات التخزين المؤقت"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "ملفات البناء والحزم"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "المكونات المنزّلة"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "الألعاب من Steam"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "الحاويات"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "الأجهزة الظاهرية"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "لا يوفر \"{name}\" مساحة تخزين لهذا الجهاز."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "يحتوي \"{name}\" على نسخة احتياطية غير المتوقعة."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "النسخة الاحتياطية على \"{name}\" تالفة."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "يجب ألا يقل طول كلمة السر عن الحد الأدنى لعدد الحروف: {least}."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "رد المخزن بالحالة {status}"

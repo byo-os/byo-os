@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr "Kopieer pagina"
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr "Zoek in alle onderwerpen"
+
+#. Goes to the first page of the help
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr "Welkom"
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr "Onderwerpen"
+
+#. The table of contents
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr "Inhoud"
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr "Handleidingpagina’s"
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr "Niet gevonden"
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} van {total}"
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count} gevonden"
+msgstr[1] "{count} gevonden"
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr "Zoek op deze pagina"
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Geen resultaten voor ‘{text}’"
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr "Geen pagina’s"
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} resultaat"
+msgstr[1] "{count} resultaten"
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr "Zoekresultaten"
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} pagina"
+msgstr[1] "{count} pagina’s"
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr "Basis"
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: apps/help/src/lib.rs
+msgctxt "book"
+msgid "Manual"
+msgstr "Handleiding"
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "‘{name}’ kon niet worden geopend"
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr "De pagina ontbreekt mogelijk of is beschadigd."
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr "Kies een onderwerp in de zijbalk of zoek ernaar."
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr "Geen help voor dit onderwerp"
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr "Commando’s"
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr "Systeembeheer"
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr "Bestandsformaten"
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr "Overzichten en conventies"
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr "Spellen"
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr "Systeemaanroepen"
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr "Bibliotheekfuncties"
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr "Kernelfuncties"
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr "Tcl-commando’s"
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr "Lokale pagina’s"
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr "Zo’n pagina bestaat niet"
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr "Zo’n bestand bestaat niet"
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr "De pagina ontbreekt of is leeg"
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr "Het duurde te lang"
+
+#~ msgid "Go"
+#~ msgstr "Ga"
+
+#~ msgid "Manual"
+#~ msgstr "Handleiding"

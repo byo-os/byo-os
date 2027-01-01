@@ -4,6 +4,7 @@
 pub mod activity;
 pub mod address;
 pub mod alert;
+pub mod alphabet;
 pub mod app_menu;
 pub mod apps;
 pub mod bar;
@@ -38,9 +39,11 @@ pub mod linked;
 pub mod links;
 pub mod lists;
 pub mod live;
+pub mod localized;
 pub mod mac_keys;
 pub mod markdown;
 pub mod menus;
+pub mod mirror;
 pub mod motion;
 pub mod native;
 pub mod objects;
@@ -61,7 +64,6 @@ pub mod random;
 pub mod ranges;
 mod recycle;
 pub mod routes;
-pub mod same_icons;
 pub mod scrolls;
 pub mod settings;
 #[cfg(target_vendor = "apple")]

@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ficheiro"
+msgstr[1] "{count} ficheiros"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "Nenhum conteúdo"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgctxt "done"
+msgid "Shared"
+msgstr "Partilhado"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "Não foi possível ler o ficheiro"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "Ocorreu um erro: {error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "Não está instalada nenhuma app que consiga fazer isto."
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "Não foi possível abrir a app: {error}"
+
+#. The name of the service, above a message that something couldn’t be shared
+#: services/share/src/give.rs
+msgctxt "noun"
+msgid "Share"
+msgstr "Partilha"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "Guardar {count} ficheiro"
+msgstr[1] "Guardar {count} ficheiros"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "Guardar aqui"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "A guardar “{name}”"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "A guardar {count} ficheiro"
+msgstr[1] "A guardar {count} ficheiros"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "Não foi possível guardar “{name}”"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "Não foi possível guardar {count} ficheiro"
+msgstr[1] "Não foi possível guardar {count} ficheiros"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "Não foi possível alterar o papel de parede"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "Não foi possível concluir “{action}”"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "Não foi possível partilhar com “{name}”"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "Próximos"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend, não encriptado"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "Editar ações…"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "Arraste os itens para os reorganizar"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "Editar ações"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "Enviar para"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "Contactos…"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "Todas as apps…"
+
+#. A heading above apps that can open the file
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "Abrir com"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "Mostrar primeiro as utilizadas recentemente"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "Ações"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "Para adicionar mais, coloque ficheiros em ~/.config/byo-os/share"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "Nome ou endereço de e-mail"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "Copiar ligação"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "Partilhar pasta…"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "Enviar com uma ligação…"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "Guardar em Ficheiros…"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "Definir como papel de parede"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "O texto é demasiado longo."
+
+#~ msgid "Shared"
+#~ msgstr "Partilhada"

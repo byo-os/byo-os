@@ -430,6 +430,7 @@ impl Service {
     }
 
     pub fn start(&mut self) {
+        byo_kit::formats::observe(&self.out);
         self.out.batch(|em| {
             em.observe_many(&[
                 "appearance",
@@ -467,7 +468,11 @@ impl Service {
         self.has_frame = is_wanted;
         if is_wanted {
             let mut page = Out::new(());
-            page.put("keyboard", KEYS, &[val("name", "On-Screen Keyboard")]);
+            page.put(
+                "keyboard",
+                KEYS,
+                &[val("name", byo_kit::tr!("On-Screen Keyboard"))],
+            );
             page.put("ime", IME, &[flag("on-screen")]);
             draw::frame(&mut page);
             page.send(&self.out);

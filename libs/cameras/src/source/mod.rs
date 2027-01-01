@@ -13,6 +13,7 @@ mod pipewire;
 #[cfg(target_os = "linux")]
 mod v4l2;
 
+use byo_kit::tr;
 use std::path::PathBuf;
 use std::time::Duration;
 
@@ -150,7 +151,7 @@ pub fn open(
 ) -> Result<Box<dyn Feed>, String> {
     let name = camera.id.split(':').next().unwrap_or_default();
     let backend = backends.iter().find(|b| b.name() == name);
-    let backend = backend.ok_or_else(|| "This camera is no longer available.".to_owned())?;
+    let backend = backend.ok_or_else(|| tr!("This camera is no longer available.").to_owned())?;
     backend.open(camera, wish)
 }
 

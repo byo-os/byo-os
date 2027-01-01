@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "Systemets röst"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "Talsyntesmotorn är inte längre installerad."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "Talsyntesmotorn returnerade inget ljud."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "Talsyntesmotorn avslutades oväntat."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "Ingen ljudutgångsenhet hittades."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "Ljudformatet {other} stöds inte."
+
+#. The name of the service that reads text aloud
+#: services/speech/src/service.rs
+msgctxt "reading aloud"
+msgid "Speech"
+msgstr "Uppläsning"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "Det finns ingen röst för {language}."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "Texten kan inte läsas upp"
+
+#. The title of a small panel while text is read aloud
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "Läser upp"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "Långsammare"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "Snabbare"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "Sluta läsa upp"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "Installera röst …"
+
+#~ msgid "Speech"
+#~ msgstr "Tal"

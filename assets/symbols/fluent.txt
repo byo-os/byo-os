@@ -1,0 +1,172 @@
+# Which letters of Segoe Fluent Icons stand for our names: what Microsoft calls them (names/fluent.txt says where they are), and ours after
+# it, the best first. Segoe MDL2 Assets has the same ones in the same places, but fewer.
+Wifi fd:network-wireless sf:wifi
+Bluetooth fd:bluetooth
+Brightness fd:display-brightness sf:sun.max fd:weather-clear
+MapPin fd:mark-location fd:find-location sf:mappin.and.ellipse
+QuietHours fd:weather-clear-night sf:moon
+Tablet fd:tablet sf:ipad
+ChevronDown fd:go-down fd:pan-down sf:chevron.down
+ChevronUp fd:go-up fd:pan-up sf:chevron.up
+Edit fd:document-edit fd:accessories-text-editor fd:mail-drafts sf:pencil sf:square.and.pencil
+Add fd:list-add fd:tab-new sf:plus
+Cancel fd:window-close fd:process-stop sf:xmark
+More fd:view-more sf:ellipsis sf:ellipsis.circle
+Video fd:camera-video fd:video-x-generic sf:video
+Mail fd:mail-message fd:mail-unread fd:mail-mark-unread sf:envelope
+People fd:system-users sf:person.2
+Phone fd:call-start
+Pin fd:view-pin fd:window-pin sf:pin
+Stop fd:media-playback-stop sf:stop
+Link fd:insert-link sf:link
+Filter fd:view-filter sf:line.3.horizontal.decrease
+AllApps fd:view-app-grid fd:preferences-desktop-apps sf:square.grid.3x3
+ZoomOut fd:zoom-out sf:minus.magnifyingglass
+Microphone fd:audio-input-microphone sf:mic
+Search fd:edit-find fd:system-search sf:magnifyingglass
+Camera fd:camera-photo fd:applets-screenshooter sf:camera
+Attach fd:mail-attachment sf:paperclip
+Send fd:document-send fd:mail-send fd:mail-sent sf:paperplane
+Forward sf:arrow.right
+Back sf:arrow.left
+Refresh fd:view-refresh sf:arrow.clockwise
+Share fd:document-share sf:square.and.arrow.up
+Lock fd:system-lock-screen fd:changes-prevent fd:folder-encrypted sf:lock
+FavoriteStar fd:non-starred fd:bookmark-new sf:star
+FavoriteStarFill fd:starred sf:star.fill
+Remove fd:list-remove sf:minus
+CheckMark fd:emblem-default fd:emblem-ok sf:checkmark
+BackToWindow fd:view-restore sf:arrow.down.right.and.arrow.up.left
+FullScreen fd:view-fullscreen sf:arrow.up.left.and.arrow.down.right
+Print fd:document-print fd:printer sf:printer
+Up sf:arrow.up
+Down sf:arrow.down
+Delete fd:edit-delete fd:user-trash sf:trash
+Save fd:document-save
+Mute fd:audio-volume-muted sf:speaker.slash
+Cloud fd:weather-overcast sf:cloud
+CommandPrompt fd:utilities-terminal sf:terminal
+EraseTool fd:draw-eraser
+KeyboardClassic fd:input-keyboard fd:input-keyboard-virtual sf:keyboard
+Volume fd:audio-volume-high sf:speaker.wave.3
+Play fd:media-playback-start sf:play
+Pause fd:media-playback-pause sf:pause
+ChevronLeft fd:go-previous fd:pan-start sf:chevron.left
+ChevronRight fd:go-next fd:pan-end sf:chevron.right
+Emoji2 fd:face-smile sf:face.smiling
+Personalize fd:preferences-desktop-theme sf:paintbrush
+Globe fd:web-browser fd:applications-internet fd:internet-web-browser sf:globe
+Contact fd:avatar-default sf:person sf:person.crop.circle
+Paste fd:edit-paste sf:doc.on.clipboard
+Unlock fd:changes-allow sf:lock.open
+Calendar fd:x-office-calendar sf:calendar
+NewWindow fd:window-new sf:macwindow.badge.plus
+Color fd:color-select fd:fill-color sf:paintpalette
+SaveAs fd:document-save-as
+Redo fd:edit-redo sf:arrow.uturn.forward
+Undo fd:edit-undo fd:document-revert sf:arrow.uturn.backward
+Crop fd:transform-crop sf:crop
+Rotate fd:object-rotate-right sf:rotate.right
+Package fd:package-x-generic sf:shippingbox
+Warning fd:dialog-warning sf:exclamationmark.triangle
+ShoppingCart sf:cart
+Flag fd:mail-flag fd:mail-flagged sf:flag
+Record fd:media-record sf:record.circle
+Highlight fd:draw-highlight sf:highlighter
+PowerButton fd:system-shutdown sf:power
+RingerSilent fd:notifications-disabled sf:bell.slash
+SDCard fd:media-flash sf:sdcard
+TVMonitor fd:video-display fd:video-television fd:user-desktop sf:display
+Speakers fd:audio-speakers sf:hifispeaker
+Headphone fd:audio-headphones sf:headphones
+DeviceLaptopNoPic fd:computer-laptop sf:laptopcomputer
+Game fd:applications-games sf:gamecontroller
+Home fd:user-home sf:house
+Recent fd:document-open-recent fd:preferences-system-time fd:appointment-soon sf:clock
+Dictionary fd:accessories-dictionary sf:book sf:character.book.closed
+FolderOpen fd:folder-open fd:document-open
+Ethernet fd:network-wired sf:network
+Battery10 fd:battery fd:battery-full sf:battery.100
+USB fd:drive-removable-media-usb
+View fd:view-reveal fd:view-visible fd:view-preview sf:eye
+Previous fd:media-skip-backward sf:backward.end
+Next fd:media-skip-forward sf:forward.end
+Clear fd:edit-clear fd:edit-clear-all
+Sync fd:emblem-synchronizing fd:folder-sync sf:arrow.triangle.2.circlepath
+Download fd:folder-download fd:document-import sf:arrow.down.circle sf:square.and.arrow.down
+Help fd:help-contents fd:help-browser fd:dialog-question sf:questionmark.circle
+Upload fd:document-export
+MailForward fd:mail-forward sf:arrowshape.turn.up.right
+RotateCamera fd:camera-switch
+ZoomIn fd:zoom-in sf:plus.magnifyingglass
+Bookmarks fd:user-bookmarks sf:bookmark
+Document fd:text-x-generic fd:folder-documents sf:doc sf:doc.text
+Rename fd:edit-rename
+Remote fd:preferences-desktop-remote-desktop
+Shuffle fd:media-playlist-shuffle sf:shuffle
+Movies fd:folder-videos sf:film
+SelectAll fd:edit-select-all
+Folder fd:folder fd:folder-publicshare fd:folder-remote fd:system-file-manager sf:folder
+Picture fd:image-x-generic fd:folder-pictures fd:insert-image sf:photo
+Message fd:internet-chat fd:chat-message-new sf:message sf:bubble.left
+CalendarDay fd:view-calendar-day
+Characters fd:preferences-desktop-locale sf:character
+MailReplyAll fd:mail-reply-all sf:arrowshape.turn.up.left.2
+Read fd:mail-read fd:mail-mark-read sf:envelope.open
+Cut fd:edit-cut sf:scissors
+Copy fd:edit-copy sf:doc.on.doc
+Important fd:emblem-important sf:exclamationmark
+MailReply fd:mail-reply-sender fd:mail-replied sf:arrowshape.turn.up.left
+Sort fd:view-sort-ascending sf:arrow.up.arrow.down
+Font fd:preferences-desktop-font fd:draw-text fd:insert-text sf:textformat
+Audio fd:audio-x-generic fd:folder-music sf:music.note
+Permissions fd:dialog-password sf:key
+Italic fd:format-text-italic sf:italic
+Underline fd:format-text-underline sf:underline
+Bold fd:format-text-bold sf:bold
+Like sf:hand.thumbsup
+AlignRight fd:format-justify-right sf:text.alignright
+AlignCenter fd:format-justify-center sf:text.aligncenter
+AlignLeft fd:format-justify-left sf:text.alignleft
+CellPhone fd:phone sf:iphone
+Tag fd:tag sf:tag
+RepeatOne fd:media-playlist-repeat-song sf:repeat.1
+RepeatAll fd:media-playlist-repeat sf:repeat
+Calculator fd:accessories-calculator
+Library sf:books.vertical
+NewFolder fd:folder-new sf:folder.badge.plus
+AddFriend fd:list-add-user fd:contact-new sf:person.badge.plus
+BulletedList fd:view-list fd:view-list-bullet fd:format-list-unordered sf:list.bullet
+DockLeft fd:sidebar-show sf:sidebar.left
+DockRight fd:sidebar-show-right sf:sidebar.right
+Repair fd:applications-system fd:configure sf:wrench
+Stopwatch fd:chronometer sf:stopwatch
+Code fd:text-x-script fd:applications-development
+Info fd:dialog-information fd:help-about sf:info.circle
+StorageOptical fd:media-optical sf:opticaldisc
+Mouse fd:input-mouse sf:computermouse
+PC1 fd:computer sf:desktopcomputer
+Volume1 fd:audio-volume-low sf:speaker.wave.1
+Volume2 fd:audio-volume-medium sf:speaker.wave.2
+Diagnostic fd:utilities-system-monitor sf:chart.xyaxis.line
+Shield fd:security-high fd:preferences-system-privacy sf:shield
+ErrorBadge fd:dialog-error sf:xmark.octagon
+Lightbulb fd:help-hint sf:lightbulb
+Ringer fd:preferences-system-notifications sf:bell
+PieSingle fd:office-chart-pie sf:chart.pie
+Heart sf:heart
+HeartFill fd:emblem-favorite sf:heart.fill
+FastForward fd:media-seek-forward sf:forward
+Rewind fd:media-seek-backward sf:backward
+MicOff fd:microphone-sensitivity-muted sf:mic.slash
+QRCode fd:view-barcode-qr sf:qrcode
+Hide fd:view-hidden sf:eye.slash
+Pencil fd:draw-freehand sf:pencil.tip
+HardDrive fd:drive-harddisk sf:internaldrive
+Strikethrough fd:format-text-strikethrough sf:strikethrough
+Eyedropper fd:color-picker sf:eyedropper
+GridView fd:view-grid sf:square.grid.2x2
+SignOut fd:system-log-out sf:rectangle.portrait.and.arrow.right
+Eject fd:media-eject sf:eject
+Settings fd:preferences-system fd:preferences-other fd:open-settings sf:gearshape sf:gear
+GlobalNavButton fd:open-menu sf:line.3.horizontal

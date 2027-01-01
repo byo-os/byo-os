@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::props::get;
+use byo_kit::tr;
 use byo_kit::uri::decode;
 use jiff::tz::TimeZone;
 use jiff::{Timestamp, Zoned};
@@ -80,20 +81,19 @@ pub fn short_date(seconds: i64, now: &Zoned) -> String {
     let format = if date.date() == now.date() {
         "%H:%M"
     } else if now.date().yesterday().ok() == Some(date.date()) {
-        return "Yesterday".into();
+        return tr!("Yesterday").into();
     } else if date.year() == now.year() {
         "%-d %b"
     } else {
         "%-d %b %Y"
     };
-    date.strftime(&byo_kit::formats::shown(format)).to_string()
+    byo_kit::formats::time(&date, format)
 }
 
 pub fn long_date(seconds: i64, zone: &TimeZone) -> String {
     let date = zoned(seconds, zone);
     date.map_or(String::new(), |d| {
-        d.strftime(&byo_kit::formats::shown("%A, %-d %B %Y at %H:%M"))
-            .to_string()
+        byo_kit::formats::time(&d, "%A, %-d %B %Y at %H:%M")
     })
 }
 

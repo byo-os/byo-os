@@ -4,32 +4,42 @@ use byo_kit::menus::{self, Items};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{self, Page, Part, below_toolbar};
 use byo_kit::{device, lists, split};
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use crate::{APP, App, Place, Values};
 
 pub const MENUS: [(&str, Items); 2] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("open-question", "Ask a Question…", "Ctrl+O"),
+            ("open-question", tr_later!("Ask a Question…"), "Ctrl+O"),
             ("-", "", ""),
-            ("close", "Close Window", "Ctrl+W"),
+            ("close", tr_later!("Close Window"), "Ctrl+W"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("last", "Show Last Action", ""),
-            ("none", "Not Available", ""),
+            ("last", tr_later!("Show Last Action"), ""),
+            ("none", tr_later!("Not Available"), ""),
         ],
     ),
 ];
 
-const FRUITS: &str = "apple=Apple\nbanana=Banana\ncherry=Cherry";
+fn fruits() -> String {
+    let all = [
+        ("apple", tr!("Apple")),
+        ("banana", tr!("Banana")),
+        ("cherry", tr!("Cherry")),
+    ];
+    all.map(|(name, label)| format!("{name}={label}"))
+        .join("\n")
+}
 
 pub fn window(page: &mut Page, place: Place) {
     let window = [
-        val("title", "Control Gallery"),
+        // Translators: An app that shows buttons, switches, sliders and so on
+        val("title", tr!("Control Gallery")),
         val("app-id", APP),
         val("width", "900"),
         val("height", "680"),
@@ -47,7 +57,8 @@ pub fn window(page: &mut Page, place: Place) {
             page.put_with("view", "rest", &below_toolbar(), |page| {
                 let nav = [
                     val("toolbar", "bar-top"),
-                    val("sidebar-title", "Control Gallery"),
+                    // Translators: An app that shows buttons, switches, sliders and so on
+                    val("sidebar-title", tr!("Control Gallery")),
                     val("class", "w-full h-full"),
                     val("name", APP),
                     val("route", place.route()),
@@ -65,7 +76,7 @@ pub fn window(page: &mut Page, place: Place) {
 }
 
 fn sidebar(page: &mut Page) {
-    let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
+    let class = "w-full h-full flex-col skin-sidebar-back rounded-es-concentric";
     page.view("side", class, |page| {
         let count = Place::ALL.len().to_string();
         let list = [val("count", count), val("class", "w-full flex-1 min-h-0")];
@@ -102,7 +113,7 @@ pub fn all(app: &mut App, page: &mut Page) {
 
     app.bar
         .update_in("toolbar", "bar-top", toolbar(&app.values), page);
-    let menus = menus::draw(&MENUS, |item| match item.name {
+    let menus = menus::draw(byo_kit::here!(), &MENUS, |item| match item.name {
         "last" => item.check(is_on(&app.values, "menu-last", true)),
         "none" => item.disable(true),
         _ => {}
@@ -130,11 +141,11 @@ fn toolbar(values: &Values) -> Vec<Part> {
         })
     };
     let steps = Part::new("button-group", "steps", |id, page| {
-        let group = [val("label", "Go"), val("name", "steps")];
+        let group = [val("label", trc!("menu", "Go")), val("name", "steps")];
         page.put_with("button-group", id, &group, |page| {
             for (name, label, icon) in [
-                ("back", "Back", "sf:chevron.left fd:go-previous"),
-                ("next", "Forward", "sf:chevron.right fd:go-next"),
+                ("back", tr!("Back"), "sf:chevron.left fd:go-previous"),
+                ("next", tr!("Forward"), "sf:chevron.right fd:go-next"),
             ] {
                 let props = [val("label", label), val("icon", icon), flag("navigation")];
                 page.put("button", &format!("bar-{name}"), &props);
@@ -145,10 +156,14 @@ fn toolbar(values: &Values) -> Vec<Part> {
         page.put("toolbar-space", id, &[flag("flexible")]);
     });
     let search = Part::new("toolbar-item", "search", |id, page| {
-        let item = [val("label", "Search"), val("name", "search"), flag("field")];
+        let item = [
+            val("label", tr!("Search")),
+            val("name", "search"),
+            flag("field"),
+        ];
         page.put_with("toolbar-item", id, &item, |page| {
             let props = [
-                val("placeholder", "Search"),
+                val("placeholder", tr!("Search")),
                 val("purpose", "search"),
                 val("variant", "bubble"),
                 val("class", "w-36 shrink-0"),
@@ -157,14 +172,14 @@ fn toolbar(values: &Values) -> Vec<Part> {
         });
     });
     let fruit = Part::new("toolbar-item", "fruit", |id, page| {
-        let item = [val("label", "Fruit"), val("name", "fruit")];
+        let item = [val("label", tr!("Fruit")), val("name", "fruit")];
         page.put_with("toolbar-item", id, &item, |page| {
-            let mut props = vec![val("options", FRUITS), val("variant", "bubble")];
+            let mut props = vec![val("options", fruits()), val("variant", "bubble")];
             props.push(value(values, "bar-fruit", "apple"));
             page.put("select", "bar-fruit", &props);
         });
     });
-    let add = button("add", "Add", "sf:plus fd:list-add");
+    let add = button("add", tr!("Add"), "sf:plus fd:list-add");
     if device::is_phone("w") {
         return vec![space, add];
     }
@@ -178,29 +193,33 @@ fn stage(app: &App) -> Part {
     let values = app.values.clone();
     let last = app.last.clone();
     let place = app.place;
-    Part::new("view", format!("page-{}", place.name()), move |id, page| {
-        if place == Place::Lists {
+    Part::new(
+        "view",
+        format!("page-{}", &place.route()[1..]),
+        move |id, page| {
+            if place == Place::Lists {
+                page.view(id, "w-full h-full flex-col", |page| {
+                    lists_page(&values, page)
+                });
+                return;
+            }
             page.view(id, "w-full h-full flex-col", |page| {
-                lists_page(&values, page)
+                let inside = "w-full flex-col p-5 pb-safe-or-5";
+                page.scroll("scroll", "w-full flex-1 min-h-0", inside, |page| {
+                    match place {
+                        Place::Controls => controls(&values, page),
+                        Place::Buttons => buttons(page),
+                        Place::Fields => fields(&values, page),
+                        Place::Dialogs => dialogs(page),
+                        Place::Lists => {}
+                    }
+                    if !last.is_empty() && is_on(&values, "menu-last", true) {
+                        page.text("last", &last, "text-sm text-fg-muted px-1");
+                    }
+                });
             });
-            return;
-        }
-        page.view(id, "w-full h-full flex-col", |page| {
-            let inside = "w-full flex-col p-5 pb-safe-or-5";
-            page.scroll("scroll", "w-full flex-1 min-h-0", inside, |page| {
-                match place {
-                    Place::Controls => controls(&values, page),
-                    Place::Buttons => buttons(page),
-                    Place::Fields => fields(&values, page),
-                    Place::Dialogs => dialogs(page),
-                    Place::Lists => {}
-                }
-                if !last.is_empty() && is_on(&values, "menu-last", true) {
-                    page.text("last", &last, "text-sm text-fg-muted px-1");
-                }
-            });
-        });
-    })
+        },
+    )
 }
 
 /// What someone has chosen, or `usual`
@@ -222,58 +241,72 @@ fn toggle(kind: &str, id: &str, label: &str, is_checked: bool, more: &[Prop], pa
 
 fn controls(values: &Values, page: &mut Page) {
     let in_row = "flex-row flex-wrap items-center gap-4";
-    form::card("toggles", "On or off", page, |page| {
-        form::row("checks", "Checkboxes", "", page, |page| {
+    form::card("toggles", tr!("On or off"), page, |page| {
+        form::row("checks", tr!("Checkboxes"), "", page, |page| {
             page.view("check-row", in_row, |page| {
                 let is_first = is_on(values, "check-1", true);
-                toggle("checkbox", "check-1", "On", is_first, &[], page);
+                toggle("checkbox", "check-1", tr!("On"), is_first, &[], page);
                 let is_second = is_on(values, "check-2", false);
-                toggle("checkbox", "check-2", "Off", is_second, &[], page);
+                toggle("checkbox", "check-2", tr!("Off"), is_second, &[], page);
                 let mixed = match values.contains_key("check-3") {
                     false => vec![val("checked", "mixed")],
                     true => Vec::new(),
                 };
                 let is_third = is_on(values, "check-3", false);
-                toggle("checkbox", "check-3", "Mixed", is_third, &mixed, page);
+                // Translators: A checkbox that is neither on nor off
+                toggle("checkbox", "check-3", tr!("Mixed"), is_third, &mixed, page);
                 let off = [flag("disabled")];
-                toggle("checkbox", "check-4", "Disabled", true, &off, page);
+                // Translators: An example of a button or checkbox that can’t be used
+                toggle("checkbox", "check-4", tr!("Disabled"), true, &off, page);
             });
         });
-        form::row("switch", "Switch", "It is on at the start.", page, |page| {
-            form::switch("switch-1", is_on(values, "switch-1", true), page);
-        });
-        form::row("switch-off", "Another switch", "", page, |page| {
+        form::row(
+            "switch",
+            // Translators: A control that is on or off
+            tr!("Switch"),
+            tr!("It is on at the start."),
+            page,
+            |page| {
+                form::switch("switch-1", is_on(values, "switch-1", true), page);
+            },
+        );
+        form::row("switch-off", tr!("Another switch"), "", page, |page| {
             form::switch("switch-2", is_on(values, "switch-2", false), page);
         });
     });
-    form::card("choices", "One of several", page, |page| {
+    form::card("choices", tr!("One of several"), page, |page| {
         for (kind, label) in [
-            ("select", "Pop-up menu"),
-            ("segmented", "Segments"),
-            ("radio-group", "Radio buttons"),
+            ("select", tr!("Pop-up menu")),
+            // Translators: A control with a few choices next to each other
+            ("segmented", tr!("Segments")),
+            ("radio-group", tr!("Radio buttons")),
         ] {
             let id = format!("fruit-{kind}");
             form::row(&format!("about-{kind}"), label, "", page, |page| {
-                let mut props = vec![val("options", FRUITS), value(values, &id, "banana")];
+                let mut props = vec![val("options", fruits()), value(values, &id, "banana")];
                 props.extend((kind == "radio-group").then(|| flag("inline")));
                 page.put(kind, &id, &props);
             });
         }
-        form::row("about-none", "Nothing chosen yet", "", page, |page| {
-            let mut props = vec![val("options", FRUITS), val("placeholder", "Choose a fruit")];
+        form::row("about-none", tr!("Nothing chosen yet"), "", page, |page| {
+            let mut props = vec![
+                val("options", fruits()),
+                val("placeholder", tr!("Choose a fruit")),
+            ];
             let chosen = values.get("fruit-none");
             props.extend(chosen.map(|fruit| val("value", fruit)));
             page.put("select", "fruit-none", &props);
         });
     });
-    form::card("numbers", "Numbers", page, |page| {
-        form::row("about-slider", "Slider", "", page, |page| {
+    form::card("numbers", tr!("Numbers"), page, |page| {
+        form::row("about-slider", tr!("Slider"), "", page, |page| {
             let class = val("class", "w-48");
             let most = val("max", "100");
             let value = value(values, "volume", "40");
             page.put("slider", "volume", &[val("min", "0"), most, value, class]);
         });
-        form::row("about-stepper", "Stepper", "", page, |page| {
+        // Translators: A control with a plus and a minus to change a number
+        form::row("about-stepper", tr!("Stepper"), "", page, |page| {
             let value = value(values, "copies", "2");
             page.put(
                 "stepper",
@@ -281,26 +314,37 @@ fn controls(values: &Values, page: &mut Page) {
                 &[val("min", "1"), val("max", "9"), value],
             );
         });
-        form::row("about-progress", "Progress", "", page, |page| {
+        form::row("about-progress", tr!("Progress"), "", page, |page| {
             let class = val("class", "w-48");
             page.put("progress-bar", "progress", &[val("value", "0.6"), class]);
         });
-        form::row("about-busy", "Nobody knows how long", "", page, |page| {
-            page.put("progress-bar", "busy", &[val("class", "w-48")]);
-        });
+        form::row(
+            "about-busy",
+            tr!("Nobody knows how long"),
+            "",
+            page,
+            |page| {
+                page.put("progress-bar", "busy", &[val("class", "w-48")]);
+            },
+        );
     });
 }
 
 fn buttons(page: &mut Page) {
     let all: [(&str, &str, &[Prop]); 6] = [
-        ("ordinary", "Ordinary", &[]),
-        ("primary", "Most Important", &[val("variant", "primary")]),
-        ("danger", "Delete", &[val("variant", "danger")]),
-        ("ghost", "Without a Border", &[val("variant", "ghost")]),
-        ("off", "Disabled", &[flag("disabled")]),
+        ("ordinary", tr!("Ordinary"), &[]),
+        (
+            "primary",
+            tr!("Most Important"),
+            &[val("variant", "primary")],
+        ),
+        ("danger", tr!("Delete"), &[val("variant", "danger")]),
+        ("ghost", tr!("Without a Border"), &[val("variant", "ghost")]),
+        // Translators: An example of a button or checkbox that can’t be used
+        ("off", tr!("Disabled"), &[flag("disabled")]),
         (
             "icon",
-            "With an Icon",
+            tr!("With an Icon"),
             &[val("icon", "sf:plus fd:list-add")],
         ),
     ];
@@ -310,7 +354,7 @@ fn buttons(page: &mut Page) {
         page.put("button", id, &props);
     };
     let wrap = "w-full flex-row flex-wrap items-center gap-3 p-3";
-    form::card("kinds", "Kinds", page, |page| {
+    form::card("kinds", tr!("Kinds"), page, |page| {
         form::plain_row("kinds-row", page, |page| {
             page.view("kinds-in", wrap, |page| {
                 for (name, label, more) in &all {
@@ -319,14 +363,14 @@ fn buttons(page: &mut Page) {
             });
         });
     });
-    form::card("sizes", "Sizes", page, |page| {
+    form::card("sizes", tr!("Sizes"), page, |page| {
         form::plain_row("sizes-row", page, |page| {
             page.view("sizes-in", wrap, |page| {
                 for (size, label) in [
-                    ("sm", "Small"),
-                    ("md", "Medium"),
-                    ("lg", "Large"),
-                    ("xl", "Extra Large"),
+                    ("sm", tr!("Small")),
+                    ("md", tr!("Medium")),
+                    ("lg", tr!("Large")),
+                    ("xl", tr!("Extra Large")),
                 ] {
                     let size = [val("size", size)];
                     put(
@@ -340,39 +384,49 @@ fn buttons(page: &mut Page) {
         });
     });
     // As in a calculator
-    form::card("stretched", "As large as their place", page, |page| {
+    form::card("stretched", tr!("As large as their place"), page, |page| {
         form::plain_row("stretched-row", page, |page| {
             let class = "w-full flex-row flex-wrap gap-3 p-3";
             page.view("stretched-in", class, |page| {
                 let fills = val("class", "flex-1 basis-28 h-14");
                 put(
                     "button-tall",
-                    "Ordinary",
+                    tr!("Ordinary"),
                     std::slice::from_ref(&fills),
                     page,
                 );
                 let primary = [val("variant", "primary"), fills.clone()];
-                put("button-tall-primary", "Most Important", &primary, page);
+                put("button-tall-primary", tr!("Most Important"), &primary, page);
                 let bubble = [val("variant", "bubble"), fills.clone()];
-                put("button-tall-bubble", "Bubble", &bubble, page);
+                put("button-tall-bubble", tr!("Bubble"), &bubble, page);
                 let accent = [val("variant", "bubble"), val("tone", "accent"), fills];
-                put("button-tall-accent", "Bubble", &accent, page);
+                put("button-tall-accent", tr!("Bubble"), &accent, page);
             });
         });
     });
 }
 
 fn fields(values: &Values, page: &mut Page) {
-    form::card("fields", "Fields", page, |page| {
+    // Translators: Where one enters text
+    form::card("fields", tr!("Fields"), page, |page| {
         for (name, label, more) in [
-            ("plain", "Text", vec![val("value", "Some text")]),
-            ("empty", "Empty", vec![val("placeholder", "Your name")]),
-            ("password", "Password", vec![val("purpose", "password")]),
-            ("search", "Search", vec![val("purpose", "search")]),
+            ("plain", tr!("Text"), vec![val("value", tr!("Some text"))]),
+            (
+                "empty",
+                trc!("state", "Empty"),
+                vec![val("placeholder", tr!("Your name"))],
+            ),
+            (
+                "password",
+                tr!("Password"),
+                vec![val("purpose", "password")],
+            ),
+            ("search", tr!("Search"), vec![val("purpose", "search")]),
             (
                 "off",
-                "Disabled",
-                vec![val("value", "Nobody can change it"), flag("disabled")],
+                // Translators: An example of a button or checkbox that can’t be used
+                tr!("Disabled"),
+                vec![val("value", tr!("Nobody can change it")), flag("disabled")],
             ),
         ] {
             form::row(&format!("about-{name}"), label, "", page, |page| {
@@ -381,22 +435,22 @@ fn fields(values: &Values, page: &mut Page) {
                 page.put("text-field", &format!("field-{name}"), &props);
             });
         }
-        form::stacked_row("about-long", "Several lines", "", page, |page| {
-            let text = val("value", "One line\nAnd another one");
+        form::stacked_row("about-long", tr!("Several lines"), "", page, |page| {
+            let text = val("value", tr!("One line\nAnd another one"));
             let props = [flag("multiline"), text, val("class", "w-full h-24")];
             page.put("text-field", "field-long", &props);
         });
     });
-    form::card("panels", "With a panel", page, |page| {
-        form::row("about-color", "Color", "", page, |page| {
+    form::card("panels", tr!("With a panel"), page, |page| {
+        form::row("about-color", tr!("Color"), "", page, |page| {
             let color = value(values, "color", "#336699");
-            page.put("color-well", "color", &[val("label", "Color"), color]);
+            page.put("color-well", "color", &[val("label", tr!("Color")), color]);
         });
-        form::row("about-font", "Font", "", page, |page| {
+        form::row("about-font", tr!("Font"), "", page, |page| {
             let of = |key: &str, other: &str| values.get(key).map_or(other, |v| v).to_owned();
             let (family, size) = (of("font", ""), of("font-size", "14"));
             let props = [
-                val("label", "Font"),
+                val("label", tr!("Font")),
                 val("family", family),
                 val("size", size),
             ];
@@ -409,7 +463,10 @@ const COUNT: usize = 200;
 
 fn lists_page(values: &Values, page: &mut Page) {
     let tabs = [
-        val("options", "list=List\nother=Other"),
+        val(
+            "options",
+            format!("list={}\nother={}", tr!("List"), tr!("Other")),
+        ),
         value(values, "tabs", "list"),
         val("class", "w-full flex-1 min-h-0 p-5"),
     ];
@@ -425,7 +482,7 @@ fn lists_page(values: &Values, page: &mut Page) {
             page.put("list-view", "items", &list);
         });
         page.slot("other", |page| {
-            page.text("other", "Another page", "p-4 text-fg-muted");
+            page.text("other", tr!("Another page"), "p-4 text-fg-muted");
         });
     });
 }
@@ -438,8 +495,12 @@ fn item(i: usize) -> Part {
                 "w-full h-full flex-row items-center px-3",
                 |page| {
                     let class = format!("flex-1 text-sm truncate {}", lists::label(false));
-                    page.text(&format!("{id}-label"), &format!("Item {}", i + 1), &class);
-                    let detail = format!("{} KB", i * 7 % 90 + 1);
+                    page.text(
+                        &format!("{id}-label"),
+                        &tr!("Item {number}", number = i + 1),
+                        &class,
+                    );
+                    let detail = byo_kit::formats::bytes((i as u64 * 7 % 90 + 1) * 1000);
                     let class = format!("text-sm {}", lists::detail(false));
                     page.text(&format!("{id}-detail"), &detail, &class);
                 },
@@ -449,21 +510,30 @@ fn item(i: usize) -> Part {
 }
 
 fn dialogs(page: &mut Page) {
-    form::card("dialogs", "Alerts and sheets", page, |page| {
+    form::card("dialogs", tr!("Alerts and sheets"), page, |page| {
         for (name, label, what) in [
-            ("message", "Something went wrong", "One button"),
-            ("question", "A dangerous question", "Delete and Cancel"),
-            ("save", "Saving", "Three buttons"),
-            ("name", "A question for a name", "With a field"),
+            ("message", tr!("Something went wrong"), tr!("One button")),
+            (
+                "question",
+                tr!("A dangerous question"),
+                tr!("Delete and Cancel"),
+            ),
+            // Translators: An example of an alert that asks whether to save
+            ("save", tr!("Saving"), tr!("Three buttons")),
+            ("name", tr!("A question for a name"), tr!("With a field")),
             (
                 "password",
-                "A question for a password",
-                "With a field and a checkbox",
+                tr!("A question for a password"),
+                tr!("With a field and a checkbox"),
             ),
-            ("sheet", "A sheet", "With fields and buttons of its own"),
+            (
+                "sheet",
+                tr!("A sheet"),
+                tr!("With fields and buttons of its own"),
+            ),
         ] {
             form::row(&format!("about-{name}"), label, what, page, |page| {
-                let props = [val("label", "Show…")];
+                let props = [val("label", tr!("Show…"))];
                 page.put("button", &format!("open-{name}"), &props);
             });
         }
@@ -473,19 +543,19 @@ fn dialogs(page: &mut Page) {
 /// What is in the sheet
 pub fn sheet(page: &mut Page) {
     form::card("sheet-card", "", page, |page| {
-        form::row("sheet-about-name", "Name", "", page, |page| {
+        form::row("sheet-about-name", tr!("Name"), "", page, |page| {
             let props = [
-                val("placeholder", "Lunch"),
+                val("placeholder", tr!("Lunch")),
                 val("class", "w-56"),
                 flag("autofocus"),
             ];
             page.put("text-field", "sheet-name", &props);
         });
-        form::row("sheet-about-all", "All day", "", page, |page| {
+        form::row("sheet-about-all", tr!("All day"), "", page, |page| {
             form::switch("sheet-all", false, page);
         });
-        form::row("sheet-about-fruit", "Fruit", "", page, |page| {
-            let props = [val("options", FRUITS), val("value", "cherry")];
+        form::row("sheet-about-fruit", tr!("Fruit"), "", page, |page| {
+            let props = [val("options", fruits()), val("value", "cherry")];
             page.put("select", "sheet-fruit", &props);
         });
     });

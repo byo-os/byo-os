@@ -1,0 +1,65 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/widgets/src/board.rs
+msgid "Change Size"
+msgstr "更改大小"
+
+#: services/widgets/src/board.rs
+msgid "Add Widgets"
+msgstr "添加小组件"
+
+#: services/widgets/src/board.rs
+#: services/widgets/src/lib.rs
+msgid "Edit Widgets"
+msgstr "编辑小组件"
+
+#: services/widgets/src/board.rs
+msgid "Add Widget"
+msgstr "添加小组件"
+
+#: services/widgets/src/board.rs
+msgid "Add {name}"
+msgstr "添加{name}"
+
+#: services/widgets/src/lib.rs
+msgid "Not Available"
+msgstr "不可用"
+
+#: services/widgets/src/lib.rs
+msgid "No Data"
+msgstr "无数据"
+
+#: services/widgets/src/lib.rs
+msgid "Edit “{name}”…"
+msgstr "编辑“{name}”…"
+
+#: services/widgets/src/lib.rs
+msgid "Remove Widget"
+msgstr "移除小组件"
+
+#: services/widgets/src/ui.rs
+msgid "{minutes} min"
+msgstr "{minutes} 分钟"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h"
+msgstr "{hours} 小时"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} 小时 {minutes} 分钟"
+
+#: services/widgets/src/ui.rs
+msgid "1 day {hours} h"
+msgstr "1 天 {hours} 小时"
+
+#: services/widgets/src/ui.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} 天"

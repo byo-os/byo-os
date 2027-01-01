@@ -1,0 +1,1038 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "פתיחת אימג׳ של דיסק…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "אימג׳ חדש מהבחירה…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "דיסק"
+
+#. The verb: makes what is on a disk available
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "עיגון"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "ביטול הנעילה…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "הוצאה"
+
+#. Checks and repairs a disk, as in Disk Utility of macOS
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "עזרה ראשונה"
+
+#. The verb: divides a disk into partitions
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "חלוקה למחיצות"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "מחיקה…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "שחזור מאימג׳…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "כלי הדיסקים"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "ביטול הנעילה"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "ביטול העיגון"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "מחיקה"
+
+#. Writes a disk image to a disk, which replaces everything on it
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "שחזור"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "הדיסק הזה עומד להתקלקל. העתיקו את הקבצים שלכם לדיסק אחר, ולאחר מכן החליפו את הדיסק הזה."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "לא ניתן היה לקרוא את הדיסקים"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "אין דיסקים"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "בדיסק {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "בשימוש של המערכת. לא ניתן למחוק אותו."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "בשימוש של {by, select, swap {המערכת כשטח החלפה} pool {מאגר ZFS} group {קבוצת אמצעי אחסון} raid {מערך RAID} btrfs {מערכת קבצים Btrfs על כמה דיסקים} other {התקן אחר}}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "מוצפן"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, מוצפן"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "אין מקום למחיצות בדיסק הזה."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "הדיסק הזה ריק או שהפורמט שלו לא ידוע. מחקו את הדיסק כדי להשתמש בו."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "מקום פנוי"
+
+#. Space on a disk that isn’t free
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "בשימוש"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "זמין"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "כונן SSD"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "כונן דיסק קשיח"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "לא זמין"
+
+#. The disk says that it is in good health
+#: apps/disk-utility/src/draw.rs
+msgctxt "disk"
+msgid "Verified"
+msgstr "תקין"
+
+#. The state of a disk that will soon stop working
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "עומד להתקלקל"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "קיבולת"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "מפת מחיצות"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "מחיצות"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "חיבור"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "מצב SMART"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "מספר סידורי"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "לא מעוגן"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "נקודת עיגון"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "פורמט"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "דיסק"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "בחרו מחיצה או מקום פנוי כדי לשנות אותם."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "דבר לא ישתנה עד שתבחרו ״החלה״."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "שינויים מתוכננים"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "ביטול השינוי האחרון"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "הוספת מחיצה…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "שינוי הגודל…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "מחיקת הדיסק"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "מחיקת אמצעי האחסון"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "הוספת מחיצה"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "מחיקת ״{name}״"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr "ללא שם"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "עד {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "ביטול הנעילה של ״{name}״"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "הזינו את הסיסמה של אמצעי האחסון הזה."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "שינוי השם של ״{name}״"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "הזינו גודל בין {least} ל-{most}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "שינוי הגודל של ״{name}״"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "שינוי הגודל"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "הדיסק נותק או השתנה בינתיים. דבר לא שונה. בדקו את הדיסק ונסו שוב."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "המחשב שלכם פועל מהדיסק הזה."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "המערכת זקוקה לאמצעי האחסון הזה."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "הדיסק הזה הוא לקריאה בלבד."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "בחרו קודם אמצעי אחסון."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "הפעולה אינה נתמכת באמצעי האחסון הזה."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "לא ניתן להוציא את הדיסק הזה."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "לדיסק הזה אין מפת מחיצות. מחקו את הדיסק כדי ליצור אותה."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "בטלו קודם את הנעילה של אמצעי האחסון הזה."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "לאמצעי האחסון הזה אין מערכת קבצים שניתן לעגן."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "אמצעי האחסון הזה כבר מעוגן."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "אמצעי האחסון הזה אינו מעוגן."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "אמצעי האחסון הזה אינו נעול."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "בחרו קודם דיסק או מחיצה."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "האימג׳ של הדיסק לא יכול להיות על ״{disk}״ עצמו. בחרו קובץ בדיסק אחר."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "״{name}״ כבר לא קיים."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "אין לכם הרשאה לפתוח את ״{name}״."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "לא ניתן היה לקרוא את ״{name}״: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "״{name}״ אינו קובץ."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "״{name}״ ריק."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "״{name}״ דחוס. חלצו אותו קודם, ולאחר מכן שחזרו את האימג׳."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "״{name}״ הוא דיסק וירטואלי של {program}. ניתן לשחזר רק אימג׳ים גולמיים, כמו קובצי .iso ו-.img."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "״{name}״ הוא אימג׳ דיסק של Apple. ניתן לשחזר רק אימג׳ים גולמיים, כמו קובצי .iso ו-.img."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "הקריאה הסתיימה אחרי {done} מתוך {total}."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "הקריאה נכשלה אחרי {done}: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "אין מספיק מקום פנוי לאימג׳ של הדיסק."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "הכתיבה נכשלה: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "מחיצת מערכת EFI"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "מחיצת אתחול BIOS"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "מחיצה שמורה של Microsoft"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "מחיצת שחזור של Windows"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "מחיצת טוען האתחול"
+
+#. Space on a disk that is used when memory is full
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "שטח החלפה"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "כרטיס SD"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "אימג׳ של דיסק"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "אמצעי אחסון מוצפן"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "אמצעי אחסון LVM"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "אמצעי אחסון RAID"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "סקטורים פגומים"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "טמפרטורה"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "שעה"
+msgstr[1] "שעתיים"
+msgstr[2] "{count} שעות"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "זמן פעולה"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "שירות הדיסקים אינו פועל."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "הסיסמה לא הוזנה."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "אין לכם הרשאה לעשות זאת."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "הוא בשימוש. סגרו יישומים שפתוחים בהם קבצים ממנו ונסו שוב."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "הוא כבר מעוגן."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "הוא אינו מעוגן."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "הדיסק לא מגיב."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "שירות הדיסקים לא פתח את הדיסק: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "הדיסק נותק."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "ייתכן שהסיסמה שגויה."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "לדיסק הזה אין מפת מחיצות."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "במערכת הקבצים יש שגיאות שלא ניתן היה לתקן. הגודל לא שונה."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "לא ניתן היה לקרוא את הקובץ: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "מכל APFS"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "מכל מערכת iBoot"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "מכל שחזור"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "מחיצת אתחול"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "מפת מחיצות"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "לא ניתן היה להפעיל את ״{name}״: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "״{name}״ נסגר באופן לא צפוי."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "לא ניתן היה לקרוא את התשובה של ״{name}״."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "ל-״authopen״ אין פלט."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "ל-״authopen״ אין קלט."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "אין באימג׳ הזה דבר שניתן לפתוח."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS לא כתבה הכול בדיסק."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "בביטול…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "החילו או בטלו קודם את השינויים המתוכננים."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "השינויים המתוכננים בוטלו כי הדיסק השתנה."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "״עזרה ראשונה״ מצאה שגיאות ב-״{name}״."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "לא ניתן היה לפתוח את האימג׳ של הדיסק. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "המתינו עד שהפעולה הנוכחית בדיסק הזה תסתיים."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "פתיחת ״{name}״"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "התוכניות ליצירת מערכות קבצים אינן מותקנות."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "הזינו גודל, למשל 20 GB."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "זה אינו גודל."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "הגודל הזה אינו אפשרי."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "אימג׳ים של דיסקים"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "פתיחת אימג׳ של דיסק"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "שחזור מאימג׳"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "יצירת אימג׳ של דיסק"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "אימג׳ חדש…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "מפת מחיצות GUID"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "שמות ב-{format} יכולים להכיל עד תו אחד."
+msgstr[1] "שמות ב-{format} יכולים להכיל עד שני תווים."
+msgstr[2] "שמות ב-{format} יכולים להכיל עד {count} תווים."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "שמות ב-{format} לא יכולים להכיל את התו ״{character}״."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "שמות לא יכולים להתחיל ב-״-״ או ב-״%״."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "״{name}״ בשימוש של {by, select, swap {המערכת כשטח החלפה} pool {מאגר ZFS} group {קבוצת אמצעי אחסון} raid {מערך RAID} btrfs {מערכת קבצים Btrfs על כמה דיסקים} other {התקן אחר}}."
+
+#. A heading above disks in the computer
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "פנימיים"
+
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "External"
+msgstr "חיצוני"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "אימג׳ים של דיסקים"
+
+#. A heading above disks that are made of others, such as with RAID
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "וירטואליים"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "המחיצה הזו כבר לא קיימת."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "מחקו את המחיצה החדשה הזו, ולאחר מכן הוסיפו מחיצה בגודל אחר."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "ניתן לשנות את הגודל רק של מחיצות עם מערכת קבצים."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "שינוי הגודל של מחיצות {format} אינו נתמך במחשב הזה."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "עגנו קודם את אמצעי האחסון הזה כדי לגלות עד כמה ניתן להקטין אותו."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "אין מקום פנוי לשינוי הגודל של המחיצה הזו."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "ניתן למחוק רק מחיצות."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "הגודל חייב להיות בין {least} ל-{most}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "דיסק עם Master Boot Record יכול להכיל עד 4 מחיצות."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "אין מספיק מקום פנוי למחיצה הזו."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "בדיסק הזה יש מחיצה מורחבת, שעדיין אינה נתמכת."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "ל-{format} נדרשת מפת מחיצות GUID."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "ל-{format} נדרשים לפחות {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "הגודל המרבי של {format} הוא {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "המערכת זקוקה ל-״{name}״."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "מספר סידורי {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "מוצפן"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "{part} בשימוש"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "ועוד אמצעי אחסון אחד"
+msgstr[1] "ועוד שני אמצעי אחסון"
+msgstr[2] "ועוד {count} אמצעי אחסון"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "לא ניתן לבטל את הפעולה הזו."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "בדיסק {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "העיגון של אמצעי אחסון מעוגנים יבוטל קודם."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "כל מה שנמצא בו יימחק."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "הפריטים האלה יימחקו, עם כל הקבצים שבהם:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "למחוק את ״{title}״?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "להחליף את כל מה שב-״{title}״ ב-״{image}״?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "כל הקבצים במחיצות שנמחקו יאבדו."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "גבו קודם את הקבצים שלכם. אל תנתקו את הדיסק ואל תכבו את המחשב עד שהפעולה תסתיים."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "להחיל את השינויים על ״{title}״?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "״עזרה ראשונה״ בודקת אם יש שגיאות במערכת הקבצים. ייתכן שאמצעי האחסון לא יהיה זמין עד שהפעולה תסתיים."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "״עזרה ראשונה״ בודקת אם יש שגיאות במערכת הקבצים."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "להפעיל את ״עזרה ראשונה״ על ״{title}״?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "הפעלה"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "״עזרה ראשונה״ מצאה שגיאות במערכת הקבצים. תיקון עלול למחוק קבצים פגומים. אם אתם צריכים קבצים מאמצעי האחסון הזה, העתיקו אותם קודם לדיסק אחר."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "לתקן את ״{title}״?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "תיקון"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "מחיקת ״{name}״ ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "הוספת מחיצה ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "הוספת ״{name}״ ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "שינוי הגודל של ״{name}״ מ-{old} ל-{new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "מחיקת ״{name}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "הוספת מחיצה"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "הוספת ״{name}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "שינוי הגודל של ״{name}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "עיגון ״{title}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "ביטול העיגון של ״{title}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "ביטול הנעילה של ״{title}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "הוצאת ״{title}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "בדיקת ״{title}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "תיקון ״{title}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "שינוי השם של ״{title}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "מחיקת ״{title}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "חלוקה למחיצות של ״{title}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "יצירת אימג׳ של ״{title}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "שחזור ״{title}״"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "השחזור של ״{title}״ בוטל. צריך למחוק את הדיסק לפני שניתן יהיה להשתמש בו."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "״{title}״ תוקן."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "נראה ש-״{title}״ תקין."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "לא ניתן היה לתקן את ״{title}״. העתיקו את הקבצים שלכם לדיסק אחר, ולאחר מכן מחקו את אמצעי האחסון."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "האימג׳ של ״{title}״ נוצר."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "״{title}״ שוחזר."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "לא ניתן היה לעגן את ״{title}״."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "לא ניתן היה לבטל את העיגון של ״{title}״."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "לא ניתן היה לבטל את הנעילה של ״{title}״."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "לא ניתן היה להוציא את ״{title}״."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "לא ניתן היה לבדוק את ״{title}״."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "לא ניתן היה לתקן את ״{title}״."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "לא ניתן היה לשנות את השם של ״{title}״."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "לא ניתן היה למחוק את ״{title}״."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "לא ניתן היה לחלק את ״{title}״ למחיצות."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "לא ניתן היה ליצור את האימג׳ של ״{title}״."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "לא ניתן היה לשחזר את ״{title}״."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "השירות שמנהל דיסקים אינו מותקן."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "ביטול העיגון של ״{name}״"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "״{name}״ עדיין בשימוש. סגרו יישומים שמשתמשים בו ונסו שוב."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "בדיקת מערכת הקבצים"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "תיקון מערכת הקבצים"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "מחיקה"
+
+#. What is being done: the disk is being read
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Reading"
+msgstr "בקריאה"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "גודל האימג׳ הוא {size}, והוא גדול מ-״{name}״ ({space})."
+
+#. What is being done: the disk is being written
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Writing"
+msgstr "בכתיבה"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "סיום"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "רק {done} מתוך שינוי אחד בוצע."
+msgstr[1] "רק {done} מתוך שני השינויים בוצע."
+msgstr[2] "רק {done} מתוך {count} השינויים בוצעו."
+
+#. A step that is being done: a disk image is opened
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "פתיחה"
+
+#~ msgid "Verified"
+#~ msgstr "מאומת"
+
+#~ msgid "External"
+#~ msgstr "חיצוני"
+
+#~ msgid "Reading"
+#~ msgstr "קריאה"
+
+#~ msgid "Writing"
+#~ msgstr "כתיבה"
+
+#~ msgid "Format"
+#~ msgstr "פורמט"

@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr "موجود برای بارگیری"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "نمایش کمتر"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "نمایش همه"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "بارگیری‌های دیگر"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "مدیریت مؤلفه‌ها…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "زبان‌های بیشتر"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "واژه‌نامه‌ها"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "واژه‌نامه"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "بازگشت و جلو"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "خدمت واژه‌نامه در حال اجرا نیست"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "برای جستجوی معنی، واژه‌ای تایپ کنید"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "نتیجه‌ای برای «{text}» نیست"
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr "نصب‌شده"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "«{name}» برداشته شود؟"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "پرونده‌های آن حذف می‌شوند."
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "«{name}» برداشته نشد: {error}"
+
+#~ msgid "Available"
+#~ msgstr "موجود"
+
+#~ msgid "Installed"
+#~ msgstr "نصب‌شده"

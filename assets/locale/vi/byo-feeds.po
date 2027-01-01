@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "Không thể liên lạc với máy chủ."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "Máy chủ mất quá nhiều thời gian để phản hồi."
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "Nguồn tin quá lớn."
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "Kết nối sẽ không được mã hóa."
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "Việc này đã bị hủy."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "Không thể đọc phản hồi của máy chủ."
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "Nguồn tin này không còn tồn tại."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "Máy chủ đang bận. Hãy thử lại sau."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "Máy chủ không cho phép truy cập nội dung này."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "Không có gì tại địa chỉ này."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "Máy chủ đã gặp sự cố."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "Không có nguồn tin nào tại địa chỉ này."
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "Đây không phải là địa chỉ trang web."

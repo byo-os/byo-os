@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. What a loudspeaker plays, as a source of sound to record
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "Monitör"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "Ses"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "Sesi Yükselt"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "Sesi Azalt"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "Karıştırıcı"
+
+#. Where people connect apps and devices with cables, as in an old telephone exchange
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "Bağlantı Panosu"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "Kanalları Göster"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "Ses Karıştırıcı"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "Mod"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "Ses servisi yanıt vermiyor."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "Ses Karıştırıcı için PipeWire gerekir."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "Ses Kullanılamıyor"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "Mikrofonu kullanan uygulamalar"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "Sesi Aç"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "Ses yüksekliği"
+
+#. For sound, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "Çıkış"
+
+#. For sound, such as a microphone
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "Giriş"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "Çıkış aygıtı yok"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "Giriş aygıtı yok"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "Bu aygıtta ses yüksekliği denetimi yok"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "Varsayılan ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "Birden Çok Aygıt"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "Tek tek uygulamaların ses yüksekliğini ve aygıtını değiştirmek macOS’te henüz desteklenmiyor."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "Ses çalan uygulama yok"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} akış"
+msgstr[1] "{count} akış"
+
+#. Where sound comes from: apps and microphones
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "Kaynaklar"
+
+#. Where sound goes, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "Hedefler"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr "Sol"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr "Orta"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "Arka sol"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "Arka sağ"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "Yan sol"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "Yan sağ"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "Kanal {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "Düzeyleri göster"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "Giriş düzeyini göster"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "Ses Karıştırıcı açıkken mikrofonu açar"
+
+#~ msgid "Mono"
+#~ msgstr "Tek renk"

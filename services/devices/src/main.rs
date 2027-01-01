@@ -21,6 +21,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::props::has;
 use byo_kit::web::Curl;
 use byo_kit::{component, files, folders, live};
+use byo_kit::{tr, trn};
 use byo_peers::wire::{Answer, Hello, LONGEST, read_message, write_message};
 use zeroize::Zeroizing;
 
@@ -34,6 +35,7 @@ const MOVED: &str = "moved";
 
 fn main() -> ExitCode {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
+    byo_kit::formats::begin();
     let words: Vec<String> = std::env::args().skip(1).collect();
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
     let result = match words[..] {
@@ -75,6 +77,7 @@ fn run() -> Result<(), String> {
             let _ = sender.send(Input::End);
         });
     }
+    byo_kit::formats::observe(&out);
     listen_for_sleep(&sender);
     while let Some(store) = open(&out, &inputs).map_err(|e| e.to_string())? {
         let Some(seq) = serve(&out, &sender, &inputs, store)? else {
@@ -104,7 +107,7 @@ fn serve(
     let net = Net::start(&folder, move |event| drop(events.send(Input::Net(event))));
     let lock = program("byo-lock");
     let outside = Outside {
-        net: net.map_err(|e| format!("there can't be any connections: {e}"))?,
+        net: net.map_err(|e| tr!("there can’t be any connections: {error}", error = e))?,
         inputs: sender.clone(),
         info: system::info(),
         folder,
@@ -251,7 +254,9 @@ fn confirm(device: &str) -> Result<(), String> {
     let own = match user {
         0 => {
             let of = std::env::var("SUDO_UID").ok().and_then(|u| u.parse().ok());
-            of.ok_or("run this with sudo as the person that the account belongs to")?
+            of.ok_or(tr!(
+                "run this with sudo as the person that the account belongs to"
+            ))?
         }
         user => user,
     };
@@ -267,17 +272,22 @@ fn confirm(device: &str) -> Result<(), String> {
         ..Hello::default()
     };
     let mut socket = connect(own)?;
-    let fail = |e: io::Error| format!("the service for connected devices doesn’t answer: {e}");
+    let fail = |e: io::Error| {
+        tr!(
+            "the service for connected devices doesn’t answer: {error}",
+            error = e
+        )
+    };
     write_message(&mut socket, &hello).map_err(fail)?;
     let answer: Option<Answer> = read_message(&mut socket, LONGEST).map_err(fail)?;
-    let answer = answer.ok_or("the service for connected devices has ended")?;
+    let answer = answer.ok_or(tr!("the service for connected devices has ended"))?;
     if answer.ok {
-        println!("Confirmed.");
+        println!("{}", tr!("Confirmed."));
         return Ok(());
     }
     Err(match answer.error.as_deref() {
-        Some("unknown") => "There is no device with that ID or name that waits for this, or there are several. Use its ID.".into(),
-        _ => "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password.".into(),
+        Some("unknown") => tr!("There is no device with that ID or name that waits for this, or there are several. Use its ID.").into(),
+        _ => tr!("This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password.").into(),
     })
 }
 
@@ -297,12 +307,12 @@ fn manage(devices: &str, task: &str, app: &str) -> Result<(), String> {
     });
     let mut failed = 0;
     for (device, result) in devices.iter().zip(results) {
-        let result = result.unwrap_or_else(|_| Err("Something went wrong.".into()));
+        let result = result.unwrap_or_else(|_| Err(tr!("Something went wrong.").into()));
         if devices.len() > 1 {
             println!("{device}:");
         }
         match result {
-            Ok(text) if text.is_empty() => println!("Done."),
+            Ok(text) if text.is_empty() => println!("{}", tr!("Done.")),
             Ok(text) => println!("{text}"),
             Err(why) => {
                 failed += 1;
@@ -311,11 +321,12 @@ fn manage(devices: &str, task: &str, app: &str) -> Result<(), String> {
         }
     }
     match failed {
-        0 if devices.is_empty() => Err("no device was given".into()),
+        0 if devices.is_empty() => Err(tr!("no device was given").into()),
         0 => Ok(()),
-        _ => Err(format!(
-            "{} failed",
-            byo_kit::formats::count(failed, "device")
+        _ => Err(trn!(
+            "{count} device failed",
+            "{count} devices failed",
+            failed
         )),
     }
 }
@@ -330,13 +341,21 @@ fn manage_one(device: &str, task: &str, app: &str) -> Result<String, String> {
     let mut socket = connect(rustix::process::getuid().as_raw())?;
     // Updates can take long, and `byo-devices` has a limit of its own.
     socket.set_read_timeout(None).map_err(|e| e.to_string())?;
-    let fail = |e: io::Error| format!("the service for connected devices doesn’t answer: {e}");
+    let fail = |e: io::Error| {
+        tr!(
+            "the service for connected devices doesn’t answer: {error}",
+            error = e
+        )
+    };
     write_message(&mut socket, &hello).map_err(fail)?;
     loop {
         let answer: Option<Answer> = read_message(&mut socket, LONGEST).map_err(fail)?;
-        let answer = answer.ok_or("the service for connected devices has ended")?;
+        let answer = answer.ok_or(tr!("the service for connected devices has ended"))?;
         if answer.asking {
-            eprintln!("Enter your passphrase for remote access in the window that has opened.");
+            eprintln!(
+                "{}",
+                tr!("Enter your passphrase for remote access in the window that has opened.")
+            );
             continue;
         }
         let text = answer.text.unwrap_or_default();
@@ -345,17 +364,19 @@ fn manage_one(device: &str, task: &str, app: &str) -> Result<String, String> {
         };
         let why = match &*error {
             "not-managed" => {
-                "It doesn’t let you do this, or there is no device with that ID or name, or several."
+                tr!(
+                    "It doesn’t let you do this, or there is no device with that ID or name, or several."
+                )
             }
-            "wrong" => "There is no such task, or it needs the ID of an app.",
-            "offline" => "It isn’t connected.",
-            "no-passphrase" => "Choose a passphrase for remote access in Settings first.",
-            "busy" => "It is busy with something else.",
-            "cancelled" | "unanswered" => "Nobody has entered the passphrase.",
-            "interrupted" => "The connection was lost.",
-            "lost" => "It was reported as lost.",
-            "timeout" => "It takes too long.",
-            _ => "It didn’t work.",
+            "wrong" => tr!("There is no such task, or it needs the ID of an app."),
+            "offline" => tr!("It isn’t connected."),
+            "no-passphrase" => tr!("Choose a passphrase for remote access in Settings first."),
+            "busy" => tr!("It is busy with something else."),
+            "cancelled" | "unanswered" => tr!("Nobody has entered the passphrase."),
+            "interrupted" => tr!("The connection was lost."),
+            "lost" => tr!("It was reported as lost."),
+            "timeout" => tr!("It takes too long."),
+            _ => tr!("It didn’t work."),
         };
         return Err(match text.is_empty() {
             true => why.to_owned(),
@@ -378,7 +399,7 @@ fn connect(own: u32) -> Result<UnixStream, String> {
         .map(|f| UnixStream::connect(f.join("door")));
     let socket = sockets
         .find_map(Result::ok)
-        .ok_or("byo-devices isn’t running for this person.")?;
+        .ok_or(tr!("byo-devices isn’t running for this person."))?;
     let patience = Some(Duration::from_secs(60));
     socket
         .set_read_timeout(patience)
@@ -397,12 +418,12 @@ fn ask_password() -> Result<Zeroizing<String>, String> {
 
     let stdin = io::stdin();
     if !stdin.is_terminal() {
-        return Err("The password can only be typed in a terminal.".into());
+        return Err(tr!("The password can only be typed in a terminal.").into());
     }
     let before = tcgetattr(&stdin).map_err(|e| e.to_string())?;
     let mut hidden = before.clone();
     hidden.local_modes.remove(LocalModes::ECHO);
-    eprint!("Password of this computer: ");
+    eprint!("{} ", tr!("Password of this computer:"));
     tcsetattr(&stdin, OptionalActions::Now, &hidden).map_err(|e| e.to_string())?;
     let mut line = Zeroizing::new(String::new());
     let result = stdin.lock().read_line(&mut line);

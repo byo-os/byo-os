@@ -1,6 +1,7 @@
 //! What is typed into a sheet, and what its buttons do.
 
 use super::*;
+use byo_kit::tr;
 
 impl Pages {
     pub(crate) fn open_sheet(&mut self, mut sheet: Sheet, seat: &str) {
@@ -313,7 +314,7 @@ impl Pages {
             }) => {
                 let address = address.trim();
                 if !is_server(address) {
-                    *error = "Enter an address such as devices.example.org.".to_owned();
+                    *error = tr!("Enter an address such as devices.example.org.").to_owned();
                 } else if !*is_busy {
                     *is_busy = true;
                     error.clear();
@@ -399,7 +400,7 @@ impl Pages {
                 *is_opening = true;
                 let props = [
                     val("mode", "open"),
-                    val("title", "Open Recovery Kit"),
+                    val("title", tr!("Open Recovery Kit")),
                     val("parent", "dp-sheet"),
                 ];
                 self.page(|page| page.put("file-dialog", "dp-kit", &props));
@@ -407,12 +408,19 @@ impl Pages {
             ("person", Some(Sheet::Trust)) => self.open_pair(true, seat),
             ("lost-remove", Some(Sheet::Lost(lost))) => {
                 let device = lost.device.clone();
-                let title = format!(
-                    "Remove “{}” from your account?",
-                    self.model.device(&device).map_or("", |d| &*d.name)
+                let title = tr!(
+                    "Remove “{device}” from your account?",
+                    device = self.model.device(&device).map_or("", |d| &*d.name)
                 );
-                let text = "It can’t connect to your devices any more, and loses everything that is synchronized. You can’t ring or lock this device afterwards.";
-                self.ask_first(Question::Lose(device, "sign-out"), &title, text, "Remove");
+                let text = tr!(
+                    "It can’t connect to your devices any more, and loses everything that is synchronized. You can’t ring or lock this device afterwards."
+                );
+                self.ask_first(
+                    Question::Lose(device, "sign-out"),
+                    &title,
+                    text,
+                    tr!("Remove"),
+                );
             }
             ("scan" | "type", Some(Sheet::Pair(pair))) => {
                 pair.is_scanning = name == "scan" && !pair.is_joining;

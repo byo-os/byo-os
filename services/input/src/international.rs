@@ -2,10 +2,11 @@
 //! right Alt key, has more characters. It is as in Windows and macOS, so that `don't` is still `don't`.
 
 use crate::engine::{Composition, Engine, Key, Kind, Mode};
+use byo_kit::tr_later;
 
 static MODES: [Mode; 1] = [Mode {
     id: "international",
-    name: "U.S. International",
+    name: tr_later!("U.S. International"),
     mark: "Á",
 }];
 

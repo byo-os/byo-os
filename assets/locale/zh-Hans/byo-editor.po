@@ -1,0 +1,540 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "这是文件夹。"
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "这不是普通文件。"
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "文件大小为 {size}。“文本编辑器”最大可打开 {largest} 的文件。"
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "文档包含的文本过多，无法显示样式。"
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "这不是文本文件。"
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "该文件已不存在。"
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "你没有权限访问此文件。"
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "磁盘已满。"
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "磁盘为只读。"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} — 只读"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — 已编辑"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "制作纯文本"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "清除菜单"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "正文"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "粗体"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "斜体"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "下划线"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "删除线"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "项目符号列表"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "编号列表"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "文本样式"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "列表"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "添加链接"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "未找到"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{at, number}/{all, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "找到 {count} 处"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "区分大小写"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "替换为"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr "替换"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "文档字体"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "纯文本字体"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "此文件太大，无法编辑。仅显示前 {count, number} 行。"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "此文件太大，无法编辑。"
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "第 {line, number} 行，第 {column, number} 列"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "已选择 {words, plural, other {# 个词}}，{characters, plural, other {# 个字符}}"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "{count} 行"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} 个词"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} 个字符"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "该文件已不存在"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "保留我的版本"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "载入新版本"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "仍然保存"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "保存为 UTF-8"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "转换"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "复原"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "设定链接"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "移除链接"
+
+#. The button that goes to the line that was entered
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "前往"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "保存对“{name}”的更改？"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "如果不保存，更改将会丢失。"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "“{name}”已被另一个应用更改"
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "如果载入新版本，你的更改将会丢失。"
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "你可以载入新版本，或保留自己的版本。"
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "自打开以来，该文件已发生更改。要用你的版本替换它吗？"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "“{name}”包含无法保存的内容"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "“文本编辑器”无法保存：{things}。如需保留原件，请另存为其他文件。"
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "“{c}”无法保存在此文件中"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "此文件使用 {encoding}，不包含该字符。UTF-8 支持所有字符。"
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "转换为纯文本？"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "样式、链接、列表和撤销历史记录将会丢失。"
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "将“{name}”复原到已保存的版本？"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "上次保存后所做的更改将会丢失。"
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "链接"
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "输入网址或电子邮件地址。"
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "前往行"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "输入 1 到 {count, number} 之间的行号。"
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "文本"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "多格式文本"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "新建文本文档"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "新建多格式文本文档"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "打开最近使用"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "复原到已保存的版本"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "查找和替换…"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "前往行…"
+
+#: apps/editor/src/lib.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "代码"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "添加链接…"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "标题 1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "标题 2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "标题 3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "代码块"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "字体…"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "制作多格式文本"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "自动换行"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "等宽字体"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "放大"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "缩小"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "默认大小"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "在标签页中打开文件"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "文本编辑器"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "未命名 {count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "正在打开“{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "共享的文本"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "无法打开“{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "正在保存“{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "无法保存“{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "另存为"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "无法打开文件"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "{name} 副本"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "嵌套过深的组"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "符号"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "旧编码中的字符"
+
+#. Colors of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "颜色"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "上标和下标"
+
+#. In a list of what this file has that the app can’t keep
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "图片"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "页眉和页脚"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "脚注"
+
+#. Comments in a document, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "批注"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "已删除的文本"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "分页符"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "表格"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "超出大小限制的所有内容"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "列表层级"
+
+#. Alignment of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "对齐方式"
+
+#. In a list of what this file has that the app can’t keep. Space before lines
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "缩进"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "字体和字号"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "纯文本"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "自动换行"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "窗口"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "在标签页中打开文件"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "而不是在单独的窗口中打开"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "无法读取的字符"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "混用的换行符"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "控制字符"
+
+#~ msgid "Code"
+#~ msgstr "代码"

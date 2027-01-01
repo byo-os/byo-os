@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "关于此图片"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "下一张图片"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "保留此图片"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "不再显示"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "新建文件窗口"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "压缩"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "复制为路径"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "将项目移到此处"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "叠放"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "增大图标"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "缩小图标"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "默认图标大小"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "显示隐藏文件"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "手动"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "修改日期"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "上次打开日期"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "添加日期"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "创建日期"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "标签"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "应用程序"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "更改壁纸…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "个人文件夹"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "显示网页"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "显示许可证"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "无法打开文件，因为 byo-apps 未运行"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "在线图像不可用"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "图像已保存到“图片”文件夹"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "未安装可以打开此文件的应用"

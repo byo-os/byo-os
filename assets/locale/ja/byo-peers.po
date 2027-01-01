@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "「{device}」が許可していません。"
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "もう一方のデバイスが許可していません。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "「{device}」がこのデバイスを確認していません。「{device}」の「設定」で確認してから、もう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "もう一方のデバイスがこのデバイスを確認していません。もう一方のデバイスの「設定」で確認してから、もう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "「{device}」で回答がありませんでした。"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "もう一方のデバイスで回答がありませんでした。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "「{device}」は対応していません。"
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "もう一方のデバイスは対応していません。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "「{device}」はロックされています。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "もう一方のデバイスはロックされています。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "「{device}」はほかの処理を実行中です。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "もう一方のデバイスはほかの処理を実行中です。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "「{device}」はオフラインです。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "もう一方のデバイスはオフラインです。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "「{device}」はスリープ中です。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "もう一方のデバイスはスリープ中です。"
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "「{device}」への接続が切れました。"
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "もう一方のデバイスへの接続が切れました。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "「{device}」は紛失が報告されているため、何も送信されません。"
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "もう一方のデバイスは紛失が報告されているため、何も送信されません。"
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "このアプリにはほかのデバイスの使用が許可されていません。"
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "このコンピューターではデバイスの接続が設定されていません。"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "「{device}」に接続できません：{error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "もう一方のデバイスに接続できません：{error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "「{device}」で回答がありませんでした。もう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "もう一方のデバイスで回答がありませんでした。もう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "「{device}」はロックされています。ロックを解除してから、もう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "もう一方のデバイスはロックされています。ロックを解除してからもう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "「{device}」はほかの処理を実行中です。しばらくしてからもう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "もう一方のデバイスはビジー状態です。しばらくしてからもう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "「{device}」はオフラインです。電源が入っていて、ネットワークに接続されていることを確認してください。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "もう一方のデバイスはオフラインです。電源が入っていて、ネットワークに接続されていることを確認してください。"
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "「{device}」への接続が切れました。もう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "もう一方のデバイスへの接続が切れました。もう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "このためのサービスが動作していません。"
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "このデバイスはまだ準備ができていません。しばらくしてからもう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "これはもう利用できません。"
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "家族またはグループのルールで許可されていません。"
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "コードの有効期限が切れました。もう一方のデバイスで新しいコードを作成してください。"
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "このコードはすでに使われています。もう一方のデバイスで新しいコードを作成してください。"
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "このコードは正しくありません。確認してからもう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "コードの入力を何度も間違えました。もう一方のデバイスで新しいコードを作成してください。"
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "このコードは別の用途のものです。自分のデバイス用のコードと、人のためのコードは異なります。"
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "番号が一致しなかったため、何も接続されませんでした。このネットワーク内の誰かが妨害している可能性があります。"
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "もう一方のデバイスでキャンセルされました。"
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "このデバイスとはすでに接続しています。"
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "このコードはこのデバイスのものです。もう一方のデバイスで入力してください。"
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "両方のデバイスがすでに設定されています。どちらかで「このデバイスを取り除く…」を選択してから、もう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "どちらのデバイスもまだ設定されていません。どちらかで「このデバイスを設定…」を選択してから、もう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "短いコードは、サーバーなしの場合、同じネットワーク内でしか使えません。QRコードか、そのテキストを使ってください。"
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "大きすぎて送信できません。"
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "サーバーに空き領域がありません。"
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "この名前は使えません。別の名前を選択してください。"
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "この名前はすでに使われています。別の名前を選択してください。"
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "このサーバーには招待が必要です。サーバーの運営者に依頼してください。"
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "このアドレスの人はいません。確認してからもう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "このアドレスは、以前とは別の人のものになっています。正しいかどうかを本人に確認してください。"
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "この人の信頼できる人に選ばれていません。"
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "先にリモートアクセスのパスフレーズを選択してください。"
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "相手はそのデバイスの管理者ではありません。"
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "このデバイスを管理する許可がありません。"
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "先に大人の許可が必要です。許可を求めるリクエストは送信済みです。"
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "このパスワードは簡単に推測されます。もっと長いパスワードにしてください。"
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "アドレスまたはパスワードが正しくありません。両方を確認してからもう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "このサーバーでは、パスワードでサインインできません。"
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "オーガナイザーがほかにいません。先にほかの人をオーガナイザーにしてください。"
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "自分のデバイスの1つがこれを拒否しました。"
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "これを開けるアプリがありません。"
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "もう一方のデバイスはBYO/OSのバージョンが異なります。両方をアップデートしてからもう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "問題が発生しました。もう一度試してください。"
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "もう一方のデバイスが応答していません。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "「{device}」が応答していません。"

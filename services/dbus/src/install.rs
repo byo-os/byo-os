@@ -10,6 +10,7 @@
 use std::collections::HashMap;
 use std::process::ExitCode;
 
+use byo_kit::{tr, trn};
 use futures_util::StreamExt as _;
 use tokio::signal::unix::{Signal, SignalKind, signal};
 use zbus::message::Type;
@@ -40,9 +41,14 @@ const KEY_REQUIRED: u32 = 4;
 const EULA_REQUIRED: u32 = 5;
 const NEED_UNTRUSTED: u32 = 8;
 
-const STOPPED: &str = "The installation was canceled.";
-const NOT_SIGNED: &str =
-    "The package wasn’t installed because its signature isn’t trusted by your system.";
+fn stopped() -> String {
+    tr!("The installation was canceled.").to_owned()
+}
+
+fn not_signed() -> String {
+    tr!("The package wasn’t installed because its signature isn’t trusted by your system.")
+        .to_owned()
+}
 
 /// What one operation has said so far. PackageKit has a *transaction* for each.
 #[derive(Debug, Default)]
@@ -102,17 +108,18 @@ impl Heard {
     fn result(&self) -> Option<Result<(), String>> {
         let why = match self.exit? {
             SUCCESS => return Some(Ok(())),
-            CANCELLED => STOPPED,
-            KEY_REQUIRED | NEED_UNTRUSTED => NOT_SIGNED,
-            EULA_REQUIRED => {
+            CANCELLED => stopped(),
+            KEY_REQUIRED | NEED_UNTRUSTED => not_signed(),
+            EULA_REQUIRED => tr!(
                 "This package requires you to accept a license. Install it in a terminal instead."
-            }
+            )
+            .to_owned(),
             _ => match &self.error {
-                Some(error) => error.trim(),
-                None => "PackageKit reported an unknown error.",
+                Some(error) => error.trim().to_owned(),
+                None => tr!("PackageKit reported an unknown error.").to_owned(),
             },
         };
-        Some(Err(why.to_owned()))
+        Some(Err(why))
     }
 
     /// The package with exactly this name, and whether it is installed already
@@ -128,12 +135,13 @@ impl Heard {
         let with = |wanted: u32| self.packages.iter().find(|(info, _)| *info == wanted);
         if let Some((_, id)) = with(REMOVING) {
             let name = name_of(id);
-            return Err(format!(
-                "The package wasn’t installed because it would remove “{name}”."
+            return Err(tr!(
+                "The package wasn’t installed because it would remove “{name}”.",
+                name
             ));
         }
         if with(UNTRUSTED).is_some() {
-            return Err(NOT_SIGNED.to_owned());
+            return Err(not_signed());
         }
         let new = self.packages.iter().filter(|(info, _)| NEW.contains(info));
         Ok(new.map(|(_, id)| id.as_str()).collect())
@@ -147,23 +155,30 @@ fn name_of(id: &str) -> &str {
 /// What to say about some of `PkStatusEnum`
 fn step(status: u32) -> Option<&'static str> {
     Some(match status {
-        7 | 20..=25 => "Reading the package sources",
-        8 => "Downloading",
-        9 | 16 => "Installing",
-        13 => "Resolving dependencies",
-        14 => "Checking signatures",
-        30 => "Waiting for another installation to finish",
-        31 => "Waiting for your password",
+        7 | 20..=25 => tr!("Reading the package sources"),
+        8 => tr!("Downloading"),
+        9 | 16 => tr!("Installing"),
+        13 => tr!("Resolving dependencies"),
+        14 => tr!("Checking signatures"),
+        30 => tr!("Waiting for another installation to finish"),
+        31 => tr!("Waiting for your password"),
         _ => return None,
     })
 }
 
 /// Such as `3 packages, 24 MB`
 fn amount(count: usize, bytes: u64) -> String {
-    let packages = byo_kit::formats::count(count, "package");
     match bytes {
-        0 => packages,
-        bytes => format!("{packages}, {}", byo_kit::formats::bytes(bytes)),
+        0 => trn!("{count} package", "{count} packages", count),
+        bytes => {
+            let size = byo_kit::formats::bytes(bytes);
+            trn!(
+                "{count} package, {size}",
+                "{count} packages, {size}",
+                count,
+                size
+            )
+        }
     }
 }
 
@@ -180,14 +195,14 @@ impl PackageKit {
         B: serde::Serialize + zbus::DynamicType,
     {
         if self.is_stopped {
-            return Err(STOPPED.to_owned());
+            return Err(stopped());
         }
         let result = self.transaction(method, body, is_shown).await;
-        let heard = result.map_err(|e| format!("PackageKit isn’t responding: {e}"))?;
+        let heard = result.map_err(|e| tr!("PackageKit isn’t responding: {error}", error = e))?;
         match heard.result() {
             Some(Ok(())) => Ok(heard),
             Some(Err(why)) => Err(why),
-            None => Err("PackageKit quit unexpectedly.".to_owned()),
+            None => Err(tr!("PackageKit quit unexpectedly.").to_owned()),
         }
     }
 
@@ -253,7 +268,7 @@ impl PackageKit {
                         .call_method(Some(PACKAGEKIT), &path, interface, "Cancel", &())
                         .await;
                     if let Err(e) = cancelled {
-                        println!("==> It can’t be stopped now: {e}");
+                        println!("==> {}", tr!("It can’t be stopped now: {error}", error = e));
                     }
                 }
                 else => break,
@@ -263,20 +278,21 @@ impl PackageKit {
     }
 
     async fn install(&mut self, name: &str) -> Result<(), String> {
-        println!("==> Looking for the package “{name}”");
+        println!("==> {}", tr!("Looking for the package “{name}”", name));
         let resolve = (FILTER, vec![name]);
         // Without any lists, as in a system that was just installed, it is an error, or finds nothing.
         let mut found = self.run("Resolve", &resolve, false).await;
         let is_known = found.as_ref().is_ok_and(|f| f.find(name).is_some());
         if !is_known && !self.is_stopped {
-            println!("==> Reading the package sources");
+            println!("==> {}", tr!("Reading the package sources"));
             self.run("RefreshCache", &false, true).await?;
             found = self.run("Resolve", &resolve, false).await;
         }
         let found = found?;
         let Some((id, is_there)) = found.find(name) else {
-            return Err(format!(
-                "“{name}” wasn’t found in your system’s package sources."
+            return Err(tr!(
+                "“{name}” wasn’t found in your system’s package sources.",
+                name
             ));
         };
         if is_there {
@@ -302,7 +318,8 @@ impl PackageKit {
 
 async fn install(name: &str) -> Result<(), String> {
     let connection = Connection::system().await;
-    let connection = connection.map_err(|e| format!("Can’t connect to the system D-Bus: {e}"))?;
+    let connection =
+        connection.map_err(|e| tr!("Can’t connect to the system D-Bus: {error}", error = e))?;
     let stop = signal(SignalKind::terminate()).map_err(|e| e.to_string())?;
     let is_stopped = false;
     let mut packagekit = PackageKit {
@@ -322,12 +339,13 @@ fn is_name(name: &str) -> bool {
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> ExitCode {
     let mut arguments = std::env::args().skip(1);
+    byo_kit::formats::begin();
     let (Some(name), None) = (arguments.next(), arguments.next()) else {
         eprintln!("byo-install-package <name>");
         return ExitCode::from(2);
     };
     if !is_name(&name) {
-        eprintln!("“{name}” isn’t the name of a package.");
+        eprintln!("{}", tr!("“{name}” isn’t the name of a package.", name));
         return ExitCode::from(2);
     }
     match install(&name).await {
@@ -387,7 +405,7 @@ mod tests {
         assert!(heard.new_ones().unwrap_err().contains("“desktop”"));
         let mut heard = Heard::default();
         package(&mut heard, UNTRUSTED, "a;1;all;x");
-        assert_eq!(heard.new_ones().unwrap_err(), NOT_SIGNED);
+        assert_eq!(heard.new_ones().unwrap_err(), not_signed());
     }
 
     #[test]
@@ -421,8 +439,8 @@ mod tests {
             heard.result().unwrap()
         };
         assert_eq!(ends(SUCCESS, None), Ok(()));
-        assert_eq!(ends(CANCELLED, Some("x")), Err(STOPPED.to_owned()));
-        assert_eq!(ends(NEED_UNTRUSTED, None), Err(NOT_SIGNED.to_owned()));
+        assert_eq!(ends(CANCELLED, Some("x")), Err(stopped()));
+        assert_eq!(ends(NEED_UNTRUSTED, None), Err(not_signed()));
         assert_eq!(ends(2, Some("No network\n")), Err("No network".to_owned()));
         assert!(ends(2, None).is_err());
     }

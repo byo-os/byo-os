@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr "沒有鍵"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr "「{name}」不是表格"
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr "已有「{new}」"
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr "「{domain}」不是有效的網域名稱"
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr "沒有設定的資料夾"
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr "檔案有錯誤：{mistake}"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr "「{name}」不是「{domain}」中有效的鍵名稱"
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr "「{key}」不是「{domain}」中有效的鍵名稱"

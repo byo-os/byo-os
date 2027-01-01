@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. What a loudspeaker plays, as a source of sound to record
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "Моніторинг"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "Звук"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "Збільшити гучність"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "Зменшити гучність"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "Мікшер"
+
+#. Where people connect apps and devices with cables, as in an old telephone exchange
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "Комутатор"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "Показати канали"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "Аудіомікшер"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "Режим"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "Звукова служба не відповідає."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "Аудіомікшер потребує PipeWire."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "Звук недоступний"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "Програми"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "Програми, що використовують мікрофон"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "Увімкнути звук"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "Гучність"
+
+#. For sound, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "Вихід"
+
+#. For sound, such as a microphone
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "Вхід"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "Немає пристроїв виходу"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "Немає пристроїв входу"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "Цей пристрій не має регулятора гучності"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "Типовий ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "Кілька пристроїв"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "Змінення гучності та пристрою окремих програм поки не підтримується на macOS."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "Жодна програма не відтворює аудіо"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} потік"
+msgstr[1] "{count} потоки"
+msgstr[2] "{count} потоків"
+
+#. Where sound comes from: apps and microphones
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "Джерела"
+
+#. Where sound goes, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "Приймачі"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr "Лівий"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Mono"
+msgstr "Моно"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr "Центральний"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "Сабвуфер"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "Задній лівий"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "Задній правий"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "Боковий лівий"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "Боковий правий"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "Канал {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "Показувати рівні"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "Показувати рівень входу"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "Вмикає мікрофон, поки Аудіомікшер відкрито"
+
+#~ msgid "Mono"
+#~ msgstr "Чорно-білий"

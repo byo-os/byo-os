@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Translations
+GenericName=Translation Editor
+Comment=Translate the texts of apps in PO files
+Keywords=translation;translate;localization;gettext;po;pot;catalog;language;strings;
+Icon=org.byo.Translations
+X-BYO-Accent=#0e7490
+Exec=byo-translations %F
+Categories=Development;Translation;
+MimeType=text/x-gettext-translation;text/x-gettext-translation-template;
+StartupWMClass=org.byo.Translations
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-translations --settings

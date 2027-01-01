@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Đăng nhập"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Mở khóa"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/setup.rs
+msgid "PIN"
+msgstr "Mã PIN"
+
+#: services/lock/src/draw.rs
+msgid "Use PIN"
+msgstr "Dùng mã PIN"
+
+#: services/lock/src/draw.rs
+msgid "Use Pattern"
+msgstr "Dùng hình mở khóa"
+
+#: services/lock/src/draw.rs
+msgid "Use Password"
+msgstr "Dùng mật khẩu"
+
+#: services/lock/src/draw.rs
+msgid "Use Face"
+msgstr "Dùng khuôn mặt"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Tên người dùng"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Chọn người dùng"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Chuyển người dùng"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Người dùng khác…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Ẩn bàn phím"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Hiển thị bàn phím"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Ngủ"
+
+#: services/lock/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Khởi động lại"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Tắt máy"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "No camera was found."
+msgstr "Không tìm thấy camera."
+
+#: services/lock/src/face.rs
+msgid "The face models aren’t installed."
+msgstr "Chưa cài đặt các mô hình khuôn mặt."
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "Look at the camera."
+msgstr "Nhìn vào camera."
+
+#: services/lock/src/face.rs
+msgid "Only one person should be in front of the camera."
+msgstr "Chỉ nên có một người trước camera."
+
+#: services/lock/src/face.rs
+msgid "Move closer to the camera."
+msgstr "Lại gần camera hơn."
+
+#: services/lock/src/face.rs
+msgid "It’s hard to see you. Try more light in front of you, and less behind you."
+msgstr "Khó nhìn thấy bạn. Hãy thử thêm ánh sáng phía trước và bớt ánh sáng phía sau."
+
+#: services/lock/src/face.rs
+msgid "Turn your head slowly."
+msgstr "Quay đầu từ từ."
+
+#: services/lock/src/face.rs
+msgid "Your face couldn’t be recorded. Try again with more light."
+msgstr "Không thể ghi lại khuôn mặt của bạn. Hãy thử lại ở nơi sáng hơn."
+
+#: services/lock/src/fingers.rs
+msgid "Right Index Finger"
+msgstr "Ngón trỏ phải"
+
+#: services/lock/src/fingers.rs
+msgid "Right Thumb"
+msgstr "Ngón cái phải"
+
+#: services/lock/src/fingers.rs
+msgid "Right Middle Finger"
+msgstr "Ngón giữa phải"
+
+#: services/lock/src/fingers.rs
+msgid "Right Ring Finger"
+msgstr "Ngón áp út phải"
+
+#: services/lock/src/fingers.rs
+msgid "Right Little Finger"
+msgstr "Ngón út phải"
+
+#: services/lock/src/fingers.rs
+msgid "Left Index Finger"
+msgstr "Ngón trỏ trái"
+
+#: services/lock/src/fingers.rs
+msgid "Left Thumb"
+msgstr "Ngón cái trái"
+
+#: services/lock/src/fingers.rs
+msgid "Left Middle Finger"
+msgstr "Ngón giữa trái"
+
+#: services/lock/src/fingers.rs
+msgid "Left Ring Finger"
+msgstr "Ngón áp út trái"
+
+#: services/lock/src/fingers.rs
+msgid "Left Little Finger"
+msgstr "Ngón út trái"
+
+#: services/lock/src/fingers.rs
+#: services/lock/src/setup.rs
+msgid "No fingerprint reader was found."
+msgstr "Không tìm thấy đầu đọc vân tay."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t know any fingers."
+msgstr "Đầu đọc vân tay chưa biết ngón tay nào."
+
+#: services/lock/src/fingers.rs
+msgid "You aren’t allowed to use the fingerprint reader."
+msgstr "Bạn không được phép dùng đầu đọc vân tay."
+
+#: services/lock/src/fingers.rs
+msgid "Another program is using the fingerprint reader."
+msgstr "Một chương trình khác đang dùng đầu đọc vân tay."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t work."
+msgstr "Đầu đọc vân tay không hoạt động."
+
+#: services/lock/src/fingers.rs
+msgid "Try again."
+msgstr "Hãy thử lại."
+
+#: services/lock/src/fingers.rs
+msgid "Swipe your finger a bit longer."
+msgstr "Vuốt ngón tay dài hơn một chút."
+
+#: services/lock/src/fingers.rs
+msgid "Put your finger on the middle of the reader."
+msgstr "Đặt ngón tay vào giữa đầu đọc."
+
+#: services/lock/src/fingers.rs
+msgid "Lift your finger, then try again."
+msgstr "Nhấc ngón tay lên rồi thử lại."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader knows this finger already."
+msgstr "Đầu đọc vân tay đã biết ngón tay này."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader has no space for another finger."
+msgstr "Đầu đọc vân tay không còn chỗ cho ngón tay khác."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader was disconnected."
+msgstr "Đầu đọc vân tay đã bị ngắt kết nối."
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Đăng nhập không thành công"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Không thể bắt đầu phiên"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Không thể khóa màn hình"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Không thể kiểm tra mật khẩu trên máy tính này."
+
+#. The name of the program that locks the screen
+#: services/lock/src/main.rs
+msgctxt "noun"
+msgid "Lock"
+msgstr "Khóa"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect password"
+msgstr "Mật khẩu không đúng"
+
+#: services/lock/src/main.rs
+msgid "A PIN has only digits"
+msgstr "Mã PIN chỉ gồm chữ số"
+
+#: services/lock/src/main.rs
+msgid "Incorrect pattern"
+msgstr "Hình mở khóa không đúng"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect PIN"
+msgstr "Mã PIN không đúng"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your password."
+msgstr "Quá nhiều lần thử. Hãy nhập mật khẩu."
+
+#. What is shown while the screen is locked. A noun
+#: services/lock/src/main.rs
+msgid "Lock Screen"
+msgstr "Màn hình khóa"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your PIN."
+msgstr "Quá nhiều lần thử. Hãy nhập mã PIN."
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Draw your pattern."
+msgstr "Quá nhiều lần thử. Hãy vẽ hình mở khóa."
+
+#: services/lock/src/main.rs
+msgid "Face not recognized"
+msgstr "Không nhận dạng được khuôn mặt"
+
+#: services/lock/src/main.rs
+msgid "Fingerprint not recognized"
+msgstr "Không nhận dạng được vân tay"
+
+#: services/lock/src/main.rs
+msgid "Looking for your face…"
+msgstr "Đang tìm khuôn mặt của bạn…"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader or your security key"
+msgstr "Chạm vào đầu đọc vân tay hoặc khóa bảo mật"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader"
+msgstr "Chạm vào đầu đọc vân tay"
+
+#: services/lock/src/main.rs
+msgid "Touch your security key"
+msgstr "Chạm vào khóa bảo mật"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Không thể kiểm tra mật khẩu trên máy tính này"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Không thể kiểm tra mật khẩu trên máy tính này ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Quá nhiều lần thử. Hãy thử lại sau."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Xác thực không thành công ({result})"
+
+#. What someone draws with a finger to unlock the screen
+#: services/lock/src/pattern.rs
+msgid "Pattern"
+msgstr "Hình mở khóa"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Vuốt lên để mở khóa"
+
+#: services/lock/src/setup.rs
+msgid "Set PIN"
+msgstr "Đặt mã PIN"
+
+#: services/lock/src/setup.rs
+msgid "Set Pattern"
+msgstr "Đặt hình mở khóa"
+
+#: services/lock/src/setup.rs
+msgid "Add Fingerprint"
+msgstr "Thêm vân tay"
+
+#: services/lock/src/setup.rs
+msgid "Add Security Key"
+msgstr "Thêm khóa bảo mật"
+
+#: services/lock/src/setup.rs
+msgid "Set Up Face Recognition"
+msgstr "Thiết lập nhận dạng khuôn mặt"
+
+#: services/lock/src/setup.rs
+msgid "It doesn’t work on this computer."
+msgstr "Không hoạt động trên máy tính này."
+
+#: services/lock/src/setup.rs
+msgid "This couldn’t be saved ({reason})."
+msgstr "Không thể lưu ({reason})."
+
+#: services/lock/src/setup.rs
+msgid "Your account has no password. Set one first."
+msgstr "Tài khoản của bạn không có mật khẩu. Hãy đặt mật khẩu trước."
+
+#: services/lock/src/setup.rs
+msgid "The PINs don’t match. Try again."
+msgstr "Mã PIN không khớp. Hãy thử lại."
+
+#: services/lock/src/setup.rs
+msgid "Connect at least 4 dots."
+msgstr "Nối ít nhất 4 chấm."
+
+#: services/lock/src/setup.rs
+msgid "The patterns don’t match. Try again."
+msgstr "Hình mở khóa không khớp. Hãy thử lại."
+
+#: services/lock/src/setup.rs
+msgid "Add Another Finger…"
+msgstr "Thêm ngón tay khác…"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Key…"
+msgstr "Thêm khóa khác…"
+
+#: services/lock/src/setup.rs
+msgid "Add Finger"
+msgstr "Thêm ngón tay"
+
+#: services/lock/src/setup.rs
+msgid "Use Known Fingers"
+msgstr "Dùng ngón tay đã biết"
+
+#: services/lock/src/setup.rs
+msgid "Start"
+msgstr "Bắt đầu"
+
+#: services/lock/src/setup.rs
+msgid "Enter your password to change how the screen is unlocked."
+msgstr "Nhập mật khẩu để thay đổi cách mở khóa màn hình."
+
+#: services/lock/src/setup.rs
+msgid "Checking this computer…"
+msgstr "Đang kiểm tra máy tính này…"
+
+#: services/lock/src/setup.rs
+msgid "Choose a PIN of 4 to 16 digits."
+msgstr "Chọn mã PIN gồm 4 đến 16 chữ số."
+
+#: services/lock/src/setup.rs
+msgid "New PIN"
+msgstr "Mã PIN mới"
+
+#: services/lock/src/setup.rs
+msgid "After 5 wrong attempts, only your password unlocks the screen."
+msgstr "Sau 5 lần thử sai, chỉ mật khẩu của bạn mới mở khóa được màn hình."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN again."
+msgstr "Nhập lại mã PIN."
+
+#: services/lock/src/setup.rs
+msgid "Draw a pattern that connects at least 4 dots."
+msgstr "Vẽ hình mở khóa nối ít nhất 4 chấm."
+
+#: services/lock/src/setup.rs
+msgid "Draw the pattern again."
+msgstr "Vẽ lại hình mở khóa."
+
+#: services/lock/src/setup.rs
+msgid "Others can easily see a pattern while you draw it. A PIN is safer."
+msgstr "Người khác có thể dễ dàng thấy hình mở khóa khi bạn vẽ. Mã PIN an toàn hơn."
+
+#: services/lock/src/setup.rs
+msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
+msgstr "{finger}: chạm vào đầu đọc vân tay rồi nhấc lên, lặp lại cho đến khi hoàn tất."
+
+#: services/lock/src/setup.rs
+msgid "The reader knows these already: {names}"
+msgstr "Đầu đọc đã biết: {names}"
+
+#: services/lock/src/setup.rs
+msgid "Finger"
+msgstr "Ngón tay"
+
+#: services/lock/src/setup.rs
+msgid "All fingers that the reader knows unlock the screen."
+msgstr "Mọi ngón tay mà đầu đọc biết đều mở khóa được màn hình."
+
+#: services/lock/src/setup.rs
+msgid "Connect your security key, and touch it once it blinks."
+msgstr "Kết nối khóa bảo mật và chạm vào khi khóa nhấp nháy."
+
+#: services/lock/src/setup.rs
+msgid "Whoever has this key can unlock the screen with it."
+msgstr "Bất kỳ ai có khóa này đều có thể dùng để mở khóa màn hình."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN of your security key."
+msgstr "Nhập mã PIN của khóa bảo mật."
+
+#: services/lock/src/setup.rs
+msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+msgstr "Camera nhìn khuôn mặt của bạn và chuyển thành các con số được giữ lại trên máy tính này. Không có hình nào được lưu."
+
+#: services/lock/src/setup.rs
+msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+msgstr "Cách này kém an toàn hơn mã PIN: người trông giống bạn hoặc một tấm ảnh rõ nét của bạn có thể mở khóa màn hình."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your fingerprint now."
+msgstr "Giờ bạn có thể mở khóa màn hình bằng vân tay."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your security key now."
+msgstr "Giờ bạn có thể mở khóa màn hình bằng khóa bảo mật."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your face now."
+msgstr "Giờ bạn có thể mở khóa màn hình bằng khuôn mặt."
+
+#. A small device to log in with, such as a YubiKey
+#: services/lock/src/tokens.rs
+msgid "Security key"
+msgstr "Khóa bảo mật"
+
+#: services/lock/src/tokens.rs
+msgid "Connect only the security key that you want to add."
+msgstr "Chỉ kết nối khóa bảo mật mà bạn muốn thêm."
+
+#: services/lock/src/tokens.rs
+msgid "This security key was added already."
+msgstr "Khóa bảo mật này đã được thêm rồi."
+
+#: services/lock/src/tokens.rs
+msgid "This security key is blocked, as its PIN was wrong too often."
+msgstr "Khóa bảo mật này đã bị chặn vì nhập sai mã PIN quá nhiều lần."
+
+#: services/lock/src/tokens.rs
+msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
+msgstr "Nhập sai mã PIN quá nhiều lần. Ngắt kết nối khóa bảo mật rồi kết nối lại."
+
+#: services/lock/src/tokens.rs
+msgid "The security key doesn’t work."
+msgstr "Khóa bảo mật không hoạt động."
+
+#: services/lock/src/ways.rs
+msgid "Use only digits."
+msgstr "Chỉ dùng chữ số."
+
+#: services/lock/src/ways.rs
+msgid "Use at least 4 digits."
+msgstr "Dùng ít nhất 4 chữ số."
+
+#: services/lock/src/ways.rs
+msgid "Use at most 16 digits."
+msgstr "Dùng tối đa 16 chữ số."
+
+#: services/lock/src/ways.rs
+msgid "This PIN is too easy to guess."
+msgstr "Mã PIN này quá dễ đoán."
+
+#~ msgid "Restart"
+#~ msgstr "Khởi động lại"
+
+#~ msgid "Lock"
+#~ msgstr "Khóa"

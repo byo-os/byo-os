@@ -5,7 +5,8 @@ edition.workspace = true
 license.workspace = true
 
 [target.'cfg(windows)'.dependencies]
-byo-compositor = { path = "../../system/compositor" }
+# Hosts draw with their platform, and have its windows.
+byo-compositor = { path = "../../system/compositor", default-features = false }
 byo-kit.workspace = true
 windows-core = "0.101"
 windows-numerics = "0.101"

@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "Dosyalarına ulaşılamıyor."
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "“{title}” bu aygıtta açılamıyor."
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "Bu aygıtta açılamıyor."
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "“{device}” aygıtındaki işe devam edilemiyor"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "Aygıt yanıt vermedi veya orada artık açık değil."
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "Başka Bir Aygıt"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "Belge"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "Yeni mesaj"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "Yeni bildirim"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "Belge gönderilemeyecek kadar büyük"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "Belge bir PDF değil"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "“{device}” aygıtında artık bu yazıcı yok"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "“{device}” artık yazıcılarını paylaşmıyor"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "“{device}” yeniden başlatıldı. Belge yazdırılmış olabilir"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "Belge okunamıyor"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "“{device}” belgeyi yazdıramadı"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "Yazıcı artık orada değil"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "Belge bu şekilde yazdırılamaz"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "Yazdırılmayı bekleyen çok fazla belge var"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "“{title}” yazdırılmadı"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "“{title}” yazdırılmamış olabilir"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” bekleniyor"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "“{device}” üzerinde yazdırılıyor"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "“{device}” aygıtına gönderiliyor"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "“{title}” yazdırılıyor"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "“{name}” içindeki “{key}” sürekli eski değerine döndüğü için şimdilik tüm aygıtlarda aynı değil."
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "Bir ayar eşzamanlanmıyor"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "Bu bilgisayarın ayarları yedeklenemediği için hiçbir şey değiştirilmedi."
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "Başka bir aygıtın ayarları kullanılamıyor"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "Bu bilgisayarın saati doğru değil"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "“{device}” aygıtının saati bu bilgisayarınkinden ileride"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "“{device}” aygıtının saati bu bilgisayarınkinden geride"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "“{from}” aygıtının ayarları alınıyor"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "“{from}” bekleniyor"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "Büyük resimler sınırlı olmayan bir ağ bekliyor"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "Diğer aygıtların resimleri alınıyor"

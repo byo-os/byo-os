@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "New Moon"
+msgstr "محاق"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Crescent"
+msgstr "هلال متزايد"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "First Quarter"
+msgstr "التربيع الأول"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Gibbous"
+msgstr "أحدب متزايد"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full Moon"
+msgstr "بدر"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Gibbous"
+msgstr "أحدب متناقص"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Last Quarter"
+msgstr "التربيع الأخير"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Crescent"
+msgstr "هلال متناقص"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "{share} illuminated"
+msgstr "مضاء بنسبة {share}"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full moon in {count} day"
+msgid_plural "Full moon in {count} days"
+msgstr[0] "البدر اليوم"
+msgstr[1] "البدر خلال يوم واحد"
+msgstr[2] "البدر خلال يومين"
+msgstr[3] "البدر خلال {count} أيام"
+msgstr[4] "البدر خلال {count} يومًا"
+msgstr[5] "البدر خلال {count} يوم"
+
+#: services/widgets/tiny/src/photo.rs
+msgid "No Photos"
+msgstr "لا توجد صور"
+
+#. Counts down a time and then rings
+#: services/widgets/tiny/src/timer.rs
+msgid "Timer"
+msgstr "المؤقت"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "The timer for {count} minute has ended."
+msgid_plural "The timer for {count} minutes has ended."
+msgstr[0] "انتهى المؤقت."
+msgstr[1] "انتهى مؤقت الدقيقة الواحدة."
+msgstr[2] "انتهى مؤقت الدقيقتين."
+msgstr[3] "انتهى مؤقت {count} دقائق."
+msgstr[4] "انتهى مؤقت {count} دقيقة."
+msgstr[5] "انتهى مؤقت {count} دقيقة."
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Time’s Up"
+msgstr "انتهى الوقت"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Start Again"
+msgstr "البدء من جديد"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Button {number, number}"
+msgstr "الزر {number, number}"
+
+#: services/widgets/tiny/src/timer.rs
+msgctxt "minutes"
+msgid "min"
+msgstr "د"
+
+#: services/widgets/tiny/src/word.rs
+msgid "WORD OF THE DAY"
+msgstr "كلمة اليوم"
+
+#: services/widgets/tiny/src/word.rs
+msgid "Get a dictionary in the app Dictionary to see what it means."
+msgstr "احصل على قاموس في تطبيق القاموس لمعرفة معناها."

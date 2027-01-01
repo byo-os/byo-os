@@ -3,6 +3,7 @@
 //!
 //! GStreamer reads them, as a program: `gst-launch-1.0` with the plug-in of PipeWire.
 
+use byo_kit::tr;
 use std::path::PathBuf;
 use std::process::Command;
 use std::time::Duration;
@@ -92,8 +93,9 @@ impl Backend for PipeWire {
         let cameras = cameras.map(|all| of_dump(&all)).unwrap_or_default();
         if !cameras.is_empty() && program().is_none() {
             let name = &cameras[0].name;
-            return Err(format!(
-                "“{name}” requires GStreamer with its plug-in for PipeWire. Install both with your system’s package manager."
+            return Err(tr!(
+                "“{name}” requires GStreamer with its plug-in for PipeWire. Install both with your system’s package manager.",
+                name
             ));
         }
         Ok(cameras)
@@ -102,7 +104,7 @@ impl Backend for PipeWire {
     fn open(&self, camera: &Camera, wish: Wish) -> Result<Box<dyn Feed>, String> {
         let failed = |why: &str| {
             tracing::warn!("GStreamer can't open {}: {why}", camera.device);
-            format!("“{}” couldn’t be turned on.", camera.name)
+            tr!("“{name}” couldn’t be turned on.", name = camera.name)
         };
         let program = program().ok_or_else(|| failed("it isn't installed"))?;
         let mut command = Command::new(program);

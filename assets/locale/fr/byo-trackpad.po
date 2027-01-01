@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "Champ de texte"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "Touches"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "Pointeur lent"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "Pointeur normal"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "Pointeur rapide"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "Choisir un appareil"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "Aucun appareil"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "Ajoutez un appareil pour le contrôler d’ici."
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Reconnexion…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "Connexion lente"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "Saisissez ou dictez du texte"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Échap"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Suppr"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Entrée"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "Gauche"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "Bas"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "Haut"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "Droite"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "Précédent"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "Lire ou mettre en pause"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "Suivant"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "Couper le son"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "Baisser le volume"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "Augmenter le volume"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "Choisir un appareil"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "En attente de l’autorisation de « {device} »"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "« {device} » est verrouillé"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "Déverrouillez-le pour continuer."
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "« {device} » ne l’autorise pas"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "Autorisez cet appareil à le contrôler dans les réglages de celui-ci."
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "Arrêté sur « {device} »"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "Un autre appareil contrôle « {device} »"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "En attente de « {device} »"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "Impossible de se connecter à « {device} »"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "Connexion à « {device} »…"

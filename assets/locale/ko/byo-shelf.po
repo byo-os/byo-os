@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "선반"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "선반 가리기"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "항목을 여기에 놓으세요"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "‘{name}’ 제거"
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "모두 드래그"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "이미지"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "연락처"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "텍스트"
+
+#. Something on the shelf, if nobody knows what kind of thing it is
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "항목"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "항목 {count}개"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "파일 {count}개"

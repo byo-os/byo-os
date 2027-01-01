@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use byo_devices_pages::Pages;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part, flag_if};
-use byo_kit::{folders, form, formats};
+use byo_kit::{folders, form, formats, tr, trc};
 
 use crate::plan::{DEVICES, GRANTS, Taken};
 
@@ -34,7 +34,7 @@ pub fn account(pages: &Pages) -> Option<String> {
     let model = pages.model();
     let account = model.account.as_ref().filter(|_| model.is_ready())?;
     Some(match account.name.as_str() {
-        "" => "Set up".to_owned(),
+        "" => trc!("state", "Set up").to_owned(),
         name => name.to_owned(),
     })
 }
@@ -42,7 +42,7 @@ pub fn account(pages: &Pages) -> Option<String> {
 fn names<'a>(all: impl Iterator<Item = &'a str>) -> String {
     let all: Vec<&str> = all.collect();
     match all.is_empty() {
-        true => "None".to_owned(),
+        true => trc!("people", "None").to_owned(),
         false => formats::names(&all, 3),
     }
 }
@@ -61,30 +61,32 @@ pub fn parts(pages: &Pages) -> Vec<Part> {
     let server = model.account.as_ref().map(|a| a.server.clone());
     let server = match server.filter(|s| !s.is_empty()) {
         Some(server) => server,
-        None => "Local account".to_owned(),
+        None => tr!("Local account").to_owned(),
     };
     let rows = [
         ("account", PERSON, account, server, None),
         (
             "devices",
             PHONE,
-            "Other devices".to_owned(),
+            tr!("Other devices").to_owned(),
             others,
-            Some(("dp-go-add-device", "Add Device…", true)),
+            Some(("dp-go-add-device", tr!("Add Device…"), true)),
         ),
         (
             "family",
             FAMILY,
-            "Family".to_owned(),
+            tr!("Family").to_owned(),
             members,
             Some((
                 "dp-go-family-member",
-                "Add Family Member…",
+                tr!("Add Family Member…"),
                 pages.can("family-member"),
             )),
         ),
     ];
-    let note = "This account is taken along to the installed system. You can change it in Settings at any time.";
+    let note = tr!(
+        "This account is taken along to the installed system. You can change it in Settings at any time."
+    );
     vec![
         Part::new("form-group", "has-account", move |id, page| {
             form::card(id, "", page, |page| {

@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "New Moon"
+msgstr "Luna nuova"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Crescent"
+msgstr "Luna crescente"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "First Quarter"
+msgstr "Primo quarto"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Gibbous"
+msgstr "Gibbosa crescente"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full Moon"
+msgstr "Luna piena"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Gibbous"
+msgstr "Gibbosa calante"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Last Quarter"
+msgstr "Ultimo quarto"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Crescent"
+msgstr "Luna calante"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "{share} illuminated"
+msgstr "Illuminata al {share}"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full moon in {count} day"
+msgid_plural "Full moon in {count} days"
+msgstr[0] "Luna piena tra {count} giorno"
+msgstr[1] "Luna piena tra {count} giorni"
+
+#: services/widgets/tiny/src/photo.rs
+msgid "No Photos"
+msgstr "Nessuna foto"
+
+#. Counts down a time and then rings
+#: services/widgets/tiny/src/timer.rs
+msgid "Timer"
+msgstr "Timer"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "The timer for {count} minute has ended."
+msgid_plural "The timer for {count} minutes has ended."
+msgstr[0] "Il timer da {count} minuto è terminato."
+msgstr[1] "Il timer da {count} minuti è terminato."
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Time’s Up"
+msgstr "Tempo scaduto"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Start Again"
+msgstr "Ricomincia"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Button {number, number}"
+msgstr "Pulsante {number, number}"
+
+#: services/widgets/tiny/src/timer.rs
+msgctxt "minutes"
+msgid "min"
+msgstr "min"
+
+#: services/widgets/tiny/src/word.rs
+msgid "WORD OF THE DAY"
+msgstr "PAROLA DEL GIORNO"
+
+#: services/widgets/tiny/src/word.rs
+msgid "Get a dictionary in the app Dictionary to see what it means."
+msgstr "Scarica un dizionario nell’app Dizionario per vedere cosa significa."

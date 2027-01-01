@@ -7,6 +7,7 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, SHEET, SHEET_TITLE};
 use byo_kit::props::get;
+use byo_kit::{tr, trc};
 
 use crate::online::{is_key, is_model};
 
@@ -70,39 +71,46 @@ impl Form {
 
     fn title(&self) -> String {
         match self.address() {
-            Some(address) if address.is_here() => "Use a server on this computer?".to_owned(),
-            Some(address) => format!("Send what you say to {}?", address.name()),
-            None => "Use an online service for dictation?".to_owned(),
+            Some(address) if address.is_here() => tr!("Use a server on this computer?").to_owned(),
+            Some(address) => tr!("Send what you say to {name}?", name = address.name()),
+            None => tr!("Use an online service for dictation?").to_owned(),
         }
     }
 
     fn text(&self) -> String {
         let Some(address) = self.address() else {
-            return "Enter the address of a server that supports the OpenAI transcription API."
-                .to_owned();
+            return tr!(
+                "Enter the address of a server that supports the OpenAI transcription API."
+            )
+            .to_owned();
         };
         let name = address.name();
         if address.is_here() {
-            return "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+            return tr!("What you say is sent to this server. It runs on this computer, but could send recordings on to others.")
                 .to_owned();
         }
-        let how = match address.is_secure {
-            true => "over an encrypted connection",
-            false => "without encryption, so others in the network can listen",
-        };
-        format!(
-            "While you dictate, recordings of your voice are sent to {name} {how}. Its terms apply to them, and it may charge \
-             you. Nothing is sent when you aren’t dictating."
-        )
+        match address.is_secure {
+            true => tr!(
+                "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms \
+                 apply to them, and it may charge you. Nothing is sent when you aren’t dictating.",
+                name
+            ),
+            false => tr!(
+                "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the \
+                 network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t \
+                 dictating.",
+                name
+            ),
+        }
     }
 
     fn agree(&mut self) -> Outcome {
         let (model, key) = (self.model.trim(), self.key.trim());
         self.note = match self.address() {
-            None => "Enter the address of a server, such as api.openai.com.",
-            _ if !is_model(model) => "Enter the name of a model.",
+            None => tr!("Enter the address of a server, such as api.openai.com."),
+            _ if !is_model(model) => tr!("Enter the name of a model."),
             _ if !is_key(key) => {
-                "The key can only have letters, digits and symbols, without spaces."
+                tr!("The key can only have letters, digits and symbols, without spaces.")
             }
             Some(address) => {
                 return Outcome::Agreed(Agreed {
@@ -143,7 +151,7 @@ impl Form {
 
     pub fn open(&self, page: &mut Page) {
         let mut window = vec![
-            val("title", "Online Dictation"),
+            val("title", tr!("Online Dictation")),
             val("app-id", APP),
             val("width", WIDTH),
             flag("fixed"),
@@ -176,25 +184,28 @@ impl Form {
             page.view(id, "w-full flex-col gap-2 shrink-0", |page| {
                 field(
                     "address",
-                    "Server",
+                    tr!("Server"),
                     val("default-value", &*self.start[0]),
                     page,
                 );
                 field(
                     "model",
-                    "Model",
+                    trc!("AI", "Model"),
                     val("default-value", &*self.start[1]),
                     page,
                 );
-                field("key", "Key", val("purpose", "password"), page);
+                // Translators: Something like a password for a server
+                field("key", tr!("Key"), val("purpose", "password"), page);
             });
         });
         let note = Part::new("view", "online-notes", |id, page| {
             page.view(id, "w-full flex-col gap-1 shrink-0", |page| {
                 let small = "text-xs text-fg-muted w-full";
                 let where_it_is = match self.has_key {
-                    true => "A key is stored. Leave the field empty to keep it.",
-                    false => "The key is stored in a file on this computer that only you can read.",
+                    true => tr!("A key is stored. Leave the field empty to keep it."),
+                    false => {
+                        tr!("The key is stored in a file on this computer that only you can read.")
+                    }
                 };
                 page.text("online-where", where_it_is, small);
                 if !self.note.is_empty() {
@@ -204,10 +215,10 @@ impl Form {
         });
         let actions = Actions::new()
             .when(self.is_allowed, |all| {
-                all.extra("online-revoke", "Don’t Allow Anymore")
+                all.extra("online-revoke", tr!("Don’t Allow Anymore"))
             })
-            .cancel("online-no", "Cancel")
-            .confirm("online-yes", "Allow")
+            .cancel("online-no", tr!("Cancel"))
+            .confirm("online-yes", tr!("Allow"))
             .disabled_if(self.address().is_none());
         // The title is closer to the text than usual, so it is in the content.
         let dialog = Dialog::new("online-dialog", "", actions).question();
@@ -224,7 +235,7 @@ fn field(name: &str, label: &str, more: Prop, page: &mut Page) {
             page.text(
                 &format!("online-{name}-label"),
                 label,
-                "w-16 shrink-0 text-sm text-fg text-right",
+                "w-16 shrink-0 text-sm text-fg text-end",
             );
             let props = [
                 val("aria-label", label),

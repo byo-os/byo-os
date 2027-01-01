@@ -15,10 +15,13 @@ use byo::pipes::Io;
 use byo::{Command, Prop};
 use byo_devices_pages::{Home, Pages, Place as DevicesPlace};
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::formats::{self, Since};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, Sent};
 use byo_kit::props::get;
-use byo_kit::{device, lists, live, opening, plain};
+use byo_kit::{device, language, lists, live, opening, plain};
+
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::disks::{self, Disk};
 use crate::flavor;
@@ -52,13 +55,13 @@ enum Step {
 impl Step {
     /// Those that ask something, with what they are called at the side. The first one only says what this is.
     const ASKED: [(Self, &str); 7] = [
-        (Self::Welcome, "Welcome"),
-        (Self::Keyboard, "Keyboard"),
-        (Self::Zone, "Time Zone"),
-        (Self::Disk, "Disk"),
-        (Self::Account, "Your Account"),
-        (Self::Devices, "Your Devices"),
-        (Self::Summary, "Summary"),
+        (Self::Welcome, tr_later!("Welcome")),
+        (Self::Keyboard, tr_later!("Keyboard")),
+        (Self::Zone, tr_later!("Time Zone")),
+        (Self::Disk, tr_later!("Disk")),
+        (Self::Account, tr_later!("Your Account")),
+        (Self::Devices, tr_later!("Your Devices")),
+        (Self::Summary, tr_later!("Summary")),
     ];
 
     fn is_asked(self) -> bool {
@@ -127,6 +130,8 @@ pub(crate) enum Input {
 
 struct App {
     out: SharedOut,
+    /// The language and formats that everything was drawn with
+    language: Since,
     inputs: Sender<Input>,
     step: Step,
     choices: Choices,
@@ -191,8 +196,8 @@ impl Choices {
     /// Why one can't go on from this page, if it is something that one should be told
     fn problem(&self, step: Step, has_target: bool) -> Option<&'static str> {
         let passwords = |one: &str, other: &str| match (one, other) {
-            ("", _) => Some("Enter a password"),
-            (one, other) if one != other => Some("The passwords don’t match"),
+            ("", _) => Some(tr!("Enter a password")),
+            (one, other) if one != other => Some(tr!("The passwords don’t match")),
             _ => None,
         };
         match step {
@@ -201,7 +206,7 @@ impl Choices {
             Step::Account => {
                 let wrong_name = self.full_name.contains([':', ',', '=']);
                 wrong_name
-                    .then_some("The name can’t contain “:”, “,” or “=”")
+                    .then_some(tr!("The name can’t contain “:”, “,” or “=”"))
                     .or_else(|| plan::wrong_user(&self.user))
                     .or_else(|| plan::wrong_computer(&self.computer))
                     .or_else(|| passwords(&self.password, &self.password_again))
@@ -260,6 +265,7 @@ impl App {
         }
         let mut app = Self {
             out,
+            language: Since::now(),
             inputs,
             step,
             choices,
@@ -327,7 +333,8 @@ impl App {
         let asked = asked.filter(|(step, _)| *step != Step::Devices || self.has_devices());
         let (mut steps, mut names): (Vec<_>, Vec<_>) = asked.copied().unzip();
         steps.push(Step::Work);
-        names.push("Installation");
+        names.push(tr_later!("Installation"));
+        let names = names.into_iter().map(|name| tr_now!(name)).collect();
         let at = match self.step {
             // All of them are done.
             Step::Done => Some(steps.len()),
@@ -416,7 +423,8 @@ impl App {
             self.has_left = true;
             return work::install(&plan, self.inputs.clone());
         }
-        let why = "Nothing was installed, as your devices account couldn’t be prepared for it.";
+        let why =
+            tr!("Nothing was installed, as your devices account couldn’t be prepared for it.");
         self.fail(why.to_owned());
     }
 
@@ -496,6 +504,11 @@ impl App {
     fn handle(&mut self, input: Input) -> bool {
         match input {
             Input::Commands(commands) => {
+                if formats::is_new(&commands) && self.language.has_changed() {
+                    self.look.draw_again();
+                    self.page(|page| draw::window(&self.look, page));
+                    self.show();
+                }
                 return commands.into_iter().all(|command| self.command(command));
             }
             Input::Step(name) => self.doing = name,
@@ -512,7 +525,7 @@ impl App {
             Input::Keyboard(why) => {
                 work::forget();
                 self.alert(
-                    Alert::new("The keyboard layout couldn’t be changed.").text(&why),
+                    Alert::new(tr!("The keyboard layout couldn’t be changed.")).text(&why),
                     "said",
                 );
             }
@@ -532,7 +545,7 @@ impl App {
             match (kind.as_str(), error) {
                 ("hand-over", _) => self.left(error.is_none()),
                 ("launch", Some(why)) => {
-                    let alert = Alert::new("Disk Utility couldn’t be opened.");
+                    let alert = Alert::new(tr!("Disk Utility couldn’t be opened."));
                     self.alert(alert.text(&plain::line(why, 200)), "said");
                 }
                 _ => {}
@@ -623,6 +636,9 @@ impl App {
             ("language", "change") => {
                 let keyboard = std::mem::take(&mut self.choices.keyboard);
                 self.choices.follow(places::language_of(value));
+                // This session speaks it from now on, too, and with it these pages.
+                let code = language::plain(value);
+                self.page(|page| page.message("set", "settings:region", &[val("language", code)]));
                 // A keyboard that someone has chosen is the one that they have.
                 if layouts::current() != "us" {
                     self.choices.keyboard = keyboard;
@@ -724,10 +740,14 @@ impl App {
     fn next(&mut self) {
         let is_new = self.choices.keyboard != layouts::current();
         if self.step == Step::Keyboard && is_new && live::is_live() {
-            let text = "The desktop starts again with this layout. Save your work in other apps first. \
-                        The installer then continues from here.";
-            let alert = Alert::new("Use this keyboard layout?").text(text);
-            self.alert(alert.button("use", "Use Layout").cancel(), "ask-keyboard");
+            let text = tr!(
+                "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
+            );
+            let alert = Alert::new(tr!("Use this keyboard layout?")).text(text);
+            self.alert(
+                alert.button("use", tr!("Use Layout")).cancel(),
+                "ask-keyboard",
+            );
             return;
         }
         if self.step != Step::Summary {
@@ -737,12 +757,24 @@ impl App {
         let Some(target) = self.target() else { return };
         let name = target.disk.name();
         let alert = match target.place {
-            Place::Whole => Alert::new(&format!("Erase “{name}” and install {}?", live::system_name()))
-                .text("All files and systems on this disk will be deleted. You can’t undo this action.")
-                .danger("install", "Erase and Install"),
-            Place::Free(_) => Alert::new(&format!("Install {} on “{name}”?", live::system_name()))
-                .text("New partitions are made in the free space. What else is on the disk stays there.")
-                .button("install", "Install"),
+            Place::Whole => Alert::new(&tr!(
+                "Erase “{name}” and install {system}?",
+                name,
+                system = live::system_name()
+            ))
+            .text(tr!(
+                "All files and systems on this disk will be deleted. You can’t undo this action."
+            ))
+            .danger("install", tr!("Erase and Install")),
+            Place::Free(_) => Alert::new(&tr!(
+                "Install {system} on “{name}”?",
+                system = live::system_name(),
+                name
+            ))
+            .text(tr!(
+                "New partitions are made in the free space. What else is on the disk stays there."
+            ))
+            .button("install", tr!("Install")),
         };
         self.alert(alert.with("only-people", "true").cancel(), "ask-install");
     }
@@ -772,30 +804,38 @@ impl App {
         let zone = places::zones().iter().find(|z| z.id == choices.zone);
         let target = self.target();
         let disk = target.map_or(String::new(), |t| draw::name_of(t, false));
-        let encryption = if choices.is_encrypted { "On" } else { "Off" };
+        let encryption = if choices.is_encrypted {
+            tr!("On")
+        } else {
+            tr!("Off")
+        };
         let account = match choices.full_name.trim() {
             "" => choices.user.clone(),
             name => format!("{name} ({})", choices.user),
         };
         let mut all = vec![
             (
-                "Language",
+                tr!("Language"),
                 places::language_of(&choices.language).name.to_owned(),
             ),
             (
-                "Keyboard",
+                tr!("Keyboard"),
                 layout.map_or(&choices.keyboard, |l| &l.name).clone(),
             ),
-            ("Time zone", zone.map_or(&choices.zone, |z| &z.name).clone()),
-            ("Disk", disk),
-            ("File system", choices.files.name().to_owned()),
-            ("Encryption", encryption.to_owned()),
-            ("Account", account),
-            ("Computer name", choices.computer.clone()),
+            (
+                tr!("Time zone"),
+                zone.map_or(&choices.zone, |z| &z.name).clone(),
+            ),
+            (tr!("Disk"), disk),
+            (tr!("File system"), choices.files.name().to_owned()),
+            (tr!("Encryption"), encryption.to_owned()),
+            (tr!("Account"), account),
+            (tr!("Computer name"), choices.computer.clone()),
         ];
         if self.has_devices() {
             let account = devices::account(&self.pages);
-            all.push(("Devices", account.unwrap_or("Not set up".to_owned())));
+            let account = account.unwrap_or_else(|| tr!("Not set up").to_owned());
+            all.push((tr!("Devices"), account));
         }
         all
     }
@@ -819,7 +859,7 @@ impl App {
 fn obstacle() -> Option<String> {
     if !live_marker().exists() {
         return Some(
-            "Start the computer from a disc or USB drive to install the system.".to_owned(),
+            tr!("Start the computer from a disc or USB drive to install the system.").to_owned(),
         );
     }
     flavor::find().err()
@@ -828,6 +868,7 @@ fn obstacle() -> Option<String> {
 pub fn run(io: Io, _: Vec<String>) -> i32 {
     let out = SharedOut::new(io.output);
     let (sender, inputs) = mpsc::channel();
+    formats::observe(&out);
     let mut app = App::new(out, sender.clone());
     if let Some(why) = obstacle() {
         app.error = why;

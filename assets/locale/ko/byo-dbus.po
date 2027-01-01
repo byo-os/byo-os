@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "설치가 취소되었습니다."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "패키지의 서명이 시스템에서 신뢰되지 않아 설치되지 않았습니다."
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "이 패키지를 설치하려면 라이선스에 동의해야 합니다. 대신 터미널에서 설치하세요."
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit에서 알 수 없는 오류를 보고했습니다."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "패키지를 설치하면 ‘{name}’ 항목이 제거되므로 설치되지 않았습니다."
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "패키지 소스 읽는 중"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "다운로드 중"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "설치 중"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "의존성 확인 중"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "서명 확인 중"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "다른 설치가 완료되기를 기다리는 중"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "암호 입력 대기 중"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "패키지 {count}개"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "패키지 {count}개, {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit에서 응답하지 않습니다: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit이 예기치 않게 종료되었습니다."
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr "시스템의 패키지 소스에서 ‘{name}’ 패키지를 찾을 수 없습니다."
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "시스템 D-Bus에 연결할 수 없습니다: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "앱"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "암호"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "시스템의 패키지 소스에서 ‘{name}’ 항목을 찾을 수 없습니다. 소스를 새로 고친 다음 다시 시도하세요."

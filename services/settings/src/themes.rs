@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 
 use byo::Prop;
 use byo_kit::out::{flag, val};
+use byo_kit::tr;
 use toml_edit::{ImDocument, Item, TableLike, Value};
 
 use crate::colors::{self, Faces};
@@ -35,7 +36,13 @@ const STRUCTURE: [(&str, &[&str]); 41] = [
     // The last one is for the looks of platforms: what there is on macOS, iOS and Windows
     (
         "symbol-theme",
-        &["Nudge", "NudgeFlat", "NudgeMonochrome", "System"],
+        &[
+            "Nudge",
+            "NudgeFlat",
+            "NudgeMonochrome",
+            "Material",
+            "System",
+        ],
     ),
     // The first one is without tiles behind them.
     ("app-icon-shape", &["none", "rounded", "squircle", "circle"]),
@@ -1018,7 +1025,7 @@ impl Theme {
                 let first = self.colors.first()?;
                 (first.name.clone(), first.own.clone())
             }
-            (None, own) => ("Custom".into(), own),
+            (None, own) => (tr!("Custom").into(), own),
         };
         (!own.is_empty()).then_some((name, own))
     }
@@ -1320,13 +1327,15 @@ impl Theme {
 // -- What skins can have -------------------------------------------------------------------------
 
 /// What a class can depend on
-const VARIANTS: [&str; 6] = [
+const VARIANTS: [&str; 8] = [
     "light",
     "dark",
     "multicolor",
     "contrast-more",
     "motion-reduce",
     "motion-safe",
+    "ltr",
+    "rtl",
 ];
 
 /// Only looks: whatever comes after them, nothing is hidden or somewhere else.
@@ -1533,6 +1542,10 @@ fn is_fine(skin: &str, class: &str) -> bool {
     if skin == "sidebar" && class == "pt-safe" {
         return true;
     }
+    // Arrows point to the other side then.
+    if class == "rtl:rotate-180" {
+        return SMALL.iter().any(|s| skin.starts_with(s));
+    }
     let mut class = class;
     // Values in brackets have no colon.
     while let Some((variant, rest)) = class.split_once(':') {
@@ -1601,7 +1614,7 @@ fn is_fine(skin: &str, class: &str) -> bool {
         .or_else(|| class.strip_prefix("ring-"))
     {
         let width = match value.split_once('-') {
-            Some(("t" | "r" | "b" | "l" | "x" | "y", width)) => width,
+            Some(("t" | "r" | "b" | "l" | "s" | "e" | "x" | "y", width)) => width,
             _ => value,
         };
         // Other values are colors, or `t` alone.
@@ -1628,8 +1641,8 @@ fn is_fine_size(skin: &str, class: &str) -> bool {
     let is_small = SMALL.iter().any(|s| skin.starts_with(s));
     let is_around = AROUND.iter().any(|s| skin.starts_with(s)) && !is_small;
     match root {
-        "p" | "px" | "py" | "pt" | "pr" | "pb" | "pl" | "gap" | "m" | "mx" | "my" | "mt" | "mr"
-        | "mb" | "ml" => match pixels(value) {
+        "p" | "px" | "py" | "pt" | "pr" | "pb" | "pl" | "ps" | "pe" | "gap" | "m" | "mx" | "my"
+        | "mt" | "mr" | "mb" | "ml" | "ms" | "me" => match pixels(value) {
             // There can be more next to a title, which takes less if there is no space.
             Some(pixels) if skin.starts_with("titlebar-bubble") => (0.0..=64.0).contains(&pixels),
             Some(pixels) => (0.0..=16.0).contains(&pixels),
@@ -1844,11 +1857,13 @@ mod tests {
 
     #[test]
     fn looks_of_platforms() {
-        for name in ["gtk", "qt", "win32", "winui", "macos", "ios"] {
-            let path = format!(
-                "{}/../../platforms/{name}/look.toml",
-                env!("CARGO_MANIFEST_DIR")
-            );
+        let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../platforms");
+        let all = std::fs::read_dir(folder).unwrap().flatten();
+        let all = all.filter(|e| e.path().join("look.toml").is_file());
+        let names: Vec<String> = all.map(|e| e.file_name().into_string().unwrap()).collect();
+        assert!(names.len() >= 7, "{names:?}");
+        for name in names {
+            let path = format!("{folder}/{name}/look.toml");
             let (_, theme) = read_theme(Path::new(&path), None).unwrap();
             assert!(theme.mistakes.is_empty(), "{name}: {:?}", theme.mistakes);
             let themes = Themes {

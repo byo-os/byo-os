@@ -171,9 +171,10 @@ impl Versions {
 
     fn start(&self) {
         self.out.batch(|em| {
-            em.observe_many(&["version-viewer", byo_kit::formats::OBSERVED])?;
+            em.observe("version-viewer")?;
             em.upsert("versions", ALL, &[])
         });
+        byo_kit::formats::observe(&self.out);
     }
 
     // -- What is looked at ------------------------------------------------------

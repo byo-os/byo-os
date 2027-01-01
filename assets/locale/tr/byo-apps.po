@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” was restarted."
+msgstr "“{name}” servisi yeniden başlatıldı."
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” is no longer running."
+msgstr "“{name}” servisi artık çalışmıyor."
+
+#: services/apps/src/crashes.rs
+msgid "A part of the desktop quit unexpectedly"
+msgstr "Masaüstünün bir bölümü beklenmedik şekilde kapandı"
+
+#. A button that opens a window to report the crash
+#: services/apps/src/crashes.rs
+msgid "Report…"
+msgstr "Bildir…"
+
+#. A button that opens the app again
+#: services/apps/src/crashes.rs
+msgid "“{name}” quit unexpectedly"
+msgstr "“{name}” beklenmedik şekilde kapandı"
+
+#. A button that opens the app again
+#: services/apps/src/crashes.rs
+msgid "Reopen"
+msgstr "Yeniden Aç"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” açılamadı"
+
+#: services/apps/src/crashes.rs
+msgid "Show Details"
+msgstr "Ayrıntıları Göster"

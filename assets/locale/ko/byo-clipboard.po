@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "이미지, {width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "이미지"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name} 외 {count}개"
+
+#. Files that were copied
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count}개 더 보기"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "알 수 없는 앱"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "서식 있는 텍스트"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "클립보드 기록"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "클립보드 기록 검색"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "창에서 열기"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "일반 텍스트로 붙여넣기"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "텍스트"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "링크"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "색상"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "이미지"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "클립보드 기록(일시 정지됨)"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "클립보드"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "고정되지 않은 항목 삭제"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "클립보드 기록이 일시 정지되었습니다. 계속하려면 메뉴 막대의 클립보드 메뉴에서 재개를 선택하세요."
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "복사한 항목이 여기에 표시됩니다"

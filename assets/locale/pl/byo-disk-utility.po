@@ -1,0 +1,1038 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "Otwórz obraz dysku…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "Nowy obraz z zaznaczenia…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "Dysk"
+
+#. The verb: makes what is on a disk available
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "Zamontuj"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "Odblokuj…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "Wysuń"
+
+#. Checks and repairs a disk, as in Disk Utility of macOS
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "Pierwsza pomoc"
+
+#. The verb: divides a disk into partitions
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "Partycjonuj"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "Wymaż…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "Odtwórz z obrazu…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "Narzędzie dyskowe"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "Odblokuj"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "Odmontuj"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "Wymaż"
+
+#. Writes a disk image to a disk, which replaces everything on it
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "Przywróć"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "Ten dysk ulega awarii. Skopiuj pliki na inny dysk, a potem wymień ten dysk."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "Nie udało się odczytać dysków"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "Brak dysków"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "na {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "Używany przez system. Nie można go wymazać."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "Używany przez {by, select, swap {system jako obszar wymiany} pool {pulę ZFS} group {grupę woluminów} raid {macierz RAID} btrfs {system plików Btrfs na kilku dyskach} other {inne urządzenie}}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "Szyfrowane"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, szyfrowany"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "Na tym dysku nie ma miejsca na partycje."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "Ten dysk jest pusty lub ma nieznany format. Wymaż dysk, aby go używać."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "Wolne miejsce"
+
+#. Space on a disk that isn’t free
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "Zajęte"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "Dostępne"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "Dysk SSD"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "Dysk twardy"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "Niedostępne"
+
+#. The disk says that it is in good health
+#: apps/disk-utility/src/draw.rs
+msgctxt "disk"
+msgid "Verified"
+msgstr "Zweryfikowano"
+
+#. The state of a disk that will soon stop working
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "Ulega awarii"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "Pojemność"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "Mapa partycji"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "Partycje"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "Połączenie"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "Stan SMART"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "Numer seryjny"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "Niezamontowany"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "Punkt montowania"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "Format"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "Dysk"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "Zaznacz partycję lub wolne miejsce, aby je zmienić."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "Nic się nie zmieni, dopóki nie wybierzesz „Zastosuj”."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "Planowane zmiany"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "Cofnij ostatnią zmianę"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "Dodaj partycję…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "Zmień rozmiar…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "Wymaż dysk"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "Wymaż wolumin"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "Dodaj partycję"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "Wymaż „{name}”"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr "Bez nazwy"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "Do {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "Odblokuj „{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "Wpisz hasło tego woluminu."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "Zmień nazwę „{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "Wpisz rozmiar od {least} do {most}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "Zmień rozmiar „{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "Zmień rozmiar"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "Dysk został w tym czasie odłączony lub się zmienił. Nic nie zmieniono. Sprawdź dysk i spróbuj ponownie."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "Twój komputer działa z tego dysku."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "Ten wolumin jest potrzebny systemowi."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "Ten dysk jest tylko do odczytu."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "Najpierw zaznacz wolumin."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "Nie jest to obsługiwane dla tego woluminu."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "Tego dysku nie można wysunąć."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "Ten dysk nie ma mapy partycji. Wymaż dysk, aby ją utworzyć."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "Najpierw odblokuj ten wolumin."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "Ten wolumin nie ma systemu plików, który można zamontować."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "Ten wolumin jest już zamontowany."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "Ten wolumin nie jest zamontowany."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "Ten wolumin nie jest zablokowany."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "Najpierw zaznacz dysk lub partycję."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "Obraz dysku nie może znajdować się na samym dysku „{disk}”. Wybierz plik na innym dysku."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "„{name}” już nie istnieje."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "Nie masz uprawnień do otwarcia „{name}”."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "Nie udało się odczytać „{name}”: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "„{name}” nie jest plikiem."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "Plik „{name}” jest pusty."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "„{name}” jest skompresowany. Najpierw go rozpakuj, a potem odtwórz obraz."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "„{name}” to dysk wirtualny programu {program}. Można odtwarzać tylko obrazy surowe, np. pliki .iso i .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "„{name}” to obraz dysku Apple. Można odtwarzać tylko obrazy surowe, np. pliki .iso i .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "Odczyt zakończył się na {done} z {total}."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "Odczyt nie powiódł się po {done}: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "Za mało wolnego miejsca na obraz dysku."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "Zapis nie powiódł się: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "Partycja systemowa EFI"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "Partycja rozruchowa BIOS"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Partycja zastrzeżona Microsoft"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Partycja odzyskiwania Windows"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "Partycja programu rozruchowego"
+
+#. Space on a disk that is used when memory is full
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "Obszar wymiany"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "Karta SD"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "Obraz dysku"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "Wolumin szyfrowany"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "Wolumin LVM"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "Wolumin RAID"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "Uszkodzone sektory"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "Temperatura"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} godzina"
+msgstr[1] "{count} godziny"
+msgstr[2] "{count} godzin"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "Czas pracy"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "Usługa dysków nie działa."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "Nie wpisano hasła."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "Nie masz na to uprawnień."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "Jest w użyciu. Zakończ aplikacje, które mają na nim otwarte pliki, i spróbuj ponownie."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "Jest już zamontowany."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "Nie jest zamontowany."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "Dysk nie odpowiada."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "Usługa dysków nie otworzyła dysku: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "Dysk został odłączony."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "Hasło może być nieprawidłowe."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "Ten dysk nie ma mapy partycji."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "System plików zawiera błędy, których nie udało się naprawić. Nie zmieniono rozmiaru."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "Nie udało się odczytać pliku: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "Kontener APFS"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "Kontener systemowy iBoot"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "Kontener odzyskiwania"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "Partycja rozruchowa"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "Mapa partycji"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "Nie udało się uruchomić „{name}”: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "„{name}” nieoczekiwanie zakończył działanie."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "Nie udało się odczytać odpowiedzi „{name}”."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "„authopen” nie ma danych wyjściowych."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "„authopen” nie ma danych wejściowych."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "Ten obraz nie zawiera niczego, co można otworzyć."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS nie zapisał wszystkiego na dysku."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "Anulowanie…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "Najpierw zastosuj lub anuluj planowane zmiany."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "Planowane zmiany zostały odrzucone, ponieważ dysk się zmienił."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "Pierwsza pomoc znalazła błędy na „{name}”."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "Nie udało się otworzyć obrazu dysku. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "Poczekaj, aż zakończy się bieżąca operacja na tym dysku."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "Otwieranie „{name}”"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "Programy do tworzenia systemów plików nie są zainstalowane."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "Wpisz rozmiar, np. 20 GB."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "To nie jest rozmiar."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "Ten rozmiar nie jest możliwy."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "Obrazy dysków"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "Wszystkie pliki"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "Otwórz obraz dysku"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "Odtwórz z obrazu"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "Utwórz obraz dysku"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "Nowy obraz…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "Mapa partycji GUID"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "Nazwy w formacie {format} mogą mieć do {count} znaku."
+msgstr[1] "Nazwy w formacie {format} mogą mieć do {count} znaków."
+msgstr[2] "Nazwy w formacie {format} mogą mieć do {count} znaków."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "Nazwy w formacie {format} nie mogą zawierać „{character}”."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "Nazwy nie mogą zaczynać się od „-” ani „%”."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "„{name}” jest w użyciu przez {by, select, swap {system jako obszar wymiany} pool {pulę ZFS} group {grupę woluminów} raid {macierz RAID} btrfs {system plików Btrfs na kilku dyskach} other {inne urządzenie}}."
+
+#. A heading above disks in the computer
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "Wewnętrzne"
+
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "External"
+msgstr "Zewnętrzne"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "Obrazy dysków"
+
+#. A heading above disks that are made of others, such as with RAID
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "Wirtualne"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "Ta partycja już nie istnieje."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "Usuń tę nową partycję i dodaj inną o innym rozmiarze."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "Można zmieniać rozmiar tylko partycji z systemem plików."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "Zmiana rozmiaru partycji {format} nie jest obsługiwana na tym komputerze."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "Najpierw zamontuj ten wolumin, aby sprawdzić, jak mały może być."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "Nie ma wolnego miejsca, aby zmienić rozmiar tej partycji."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "Można usuwać tylko partycje."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "Rozmiar musi wynosić od {least} do {most}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "Dysk z Master Boot Record może mieć do 4 partycji."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "Za mało wolnego miejsca na tę partycję."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "Ten dysk ma partycję rozszerzoną, która nie jest jeszcze obsługiwana."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} wymaga mapy partycji GUID."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} wymaga co najmniej {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} może mieć do {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "„{name}” jest potrzebny systemowi."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "numer seryjny {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "szyfrowany"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "zajęte {part}"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "i jeszcze {count} wolumin"
+msgstr[1] "i jeszcze {count} woluminy"
+msgstr[2] "i jeszcze {count} woluminów"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "Tej czynności nie można cofnąć."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "Na {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "Zamontowane woluminy zostaną najpierw odmontowane."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "Wszystko, co się na nim znajduje, zostanie usunięte."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "To zostanie usunięte wraz ze wszystkimi plikami:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "Wymazać „{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "Zastąpić wszystko na „{title}” obrazem „{image}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "Wszystkie pliki na usuniętych partycjach zostaną utracone."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "Najpierw utwórz kopię zapasową plików. Nie odłączaj dysku ani nie wyłączaj komputera, dopóki to się nie zakończy."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "Zastosować zmiany na „{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "Pierwsza pomoc sprawdza, czy system plików zawiera błędy. Do zakończenia wolumin może być niedostępny."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "Pierwsza pomoc sprawdza, czy system plików zawiera błędy."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "Uruchomić Pierwszą pomoc na „{title}”?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "Uruchom"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "Pierwsza pomoc znalazła błędy w systemie plików. Naprawa może usunąć uszkodzone pliki. Jeśli potrzebujesz plików z tego woluminu, najpierw skopiuj je na inny dysk."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "Naprawić „{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "Napraw"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "Usuń „{name}” ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "Dodaj partycję ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "Dodaj „{name}” ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "Zmień rozmiar „{name}” z {old} na {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "Usuwanie „{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "Dodawanie partycji"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "Dodawanie „{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "Zmienianie rozmiaru „{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "Montowanie „{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "Odmontowywanie „{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "Odblokowywanie „{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "Wysuwanie „{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "Sprawdzanie „{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "Naprawianie „{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "Zmienianie nazwy „{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "Wymazywanie „{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "Partycjonowanie „{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "Tworzenie obrazu „{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "Odtwarzanie „{title}” z obrazu"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "Odtwarzanie „{title}” z obrazu zostało anulowane. Aby używać dysku, trzeba go wymazać."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "Naprawiono „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "„{title}” wydaje się w porządku."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "Nie udało się naprawić „{title}”. Skopiuj pliki na inny dysk, a potem wymaż wolumin."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "Utworzono obraz „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "Odtworzono „{title}” z obrazu."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "Nie udało się zamontować „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "Nie udało się odmontować „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "Nie udało się odblokować „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "Nie udało się wysunąć „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "Nie udało się sprawdzić „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "Nie udało się naprawić „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "Nie udało się zmienić nazwy „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "Nie udało się wymazać „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "Nie udało się partycjonować „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "Nie udało się utworzyć obrazu „{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "Nie udało się odtworzyć „{title}” z obrazu."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "Usługa zarządzająca dyskami nie jest zainstalowana."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "Odmontowywanie „{name}”"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "„{name}” jest nadal w użyciu. Zakończ aplikacje, które go używają, i spróbuj ponownie."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "Sprawdzanie systemu plików"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "Naprawianie systemu plików"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "Wymazywanie"
+
+#. What is being done: the disk is being read
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Reading"
+msgstr "Odczytywanie"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "Obraz ma {size}, czyli więcej niż „{name}” ({space})."
+
+#. What is being done: the disk is being written
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Writing"
+msgstr "Zapisywanie"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "Kończenie"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "Wprowadzono tylko {done} z {count} zmiany."
+msgstr[1] "Wprowadzono tylko {done} z {count} zmian."
+msgstr[2] "Wprowadzono tylko {done} z {count} zmian."
+
+#. A step that is being done: a disk image is opened
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "Otwieranie"
+
+#~ msgid "Verified"
+#~ msgstr "Zweryfikowano"
+
+#~ msgid "External"
+#~ msgstr "Zewnętrzny"
+
+#~ msgid "Reading"
+#~ msgstr "Odczytywanie"
+
+#~ msgid "Writing"
+#~ msgstr "Zapisywanie"
+
+#~ msgid "Format"
+#~ msgstr "Format"

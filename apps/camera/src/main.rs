@@ -30,6 +30,7 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::{device, opening};
+use byo_kit::{tr, tr_later};
 
 use crate::code::Codes;
 use crate::finger::Swipe;
@@ -79,8 +80,8 @@ enum Mode {
 impl Mode {
     /// In the order that they are shown in
     const ALL: [(Self, &str, &str); 2] = [
-        (Self::Photo, "photo", "Photo"),
-        (Self::Video, "video", "Video"),
+        (Self::Photo, "photo", tr_later!("Photo")),
+        (Self::Video, "video", tr_later!("Video")),
     ];
 
     fn at(self) -> usize {
@@ -183,7 +184,13 @@ impl App {
             out,
             sender,
             backends: Arc::new(backends),
-            settings: Settings::new(settings::DOMAIN, APP, "Camera", &settings::CARDS),
+            settings: Settings::new(
+                byo_kit::here!(),
+                settings::DOMAIN,
+                APP,
+                byo_kit::tr_later!("Camera"),
+                &settings::CARDS,
+            ),
             installer: Installer::new(&program::FFMPEG, APP),
             has_ffmpeg: encoder::is_there(),
             is_open: false,
@@ -266,6 +273,7 @@ impl App {
             draw::window(page);
         });
         self.settings.start(&self.out);
+        byo_kit::formats::observe(&self.out);
         self.look();
         self.away(|| Input::Inputs(sound::inputs()));
         self.find_last();
@@ -276,7 +284,7 @@ impl App {
         self.draw();
     }
 
-    /// Where photos and videos are
+    /// Where photos and videos are. The name of the folder isn't translated.
     fn folder(&self) -> PathBuf {
         let chosen = self.settings.folder("folder");
         chosen.unwrap_or_else(|| names::folder("pictures").join("Camera"))
@@ -615,7 +623,7 @@ impl App {
     fn record(&mut self) {
         let options = Options {
             microphone: settings::microphone(&self.settings),
-            title: names::title("Video", &jiff::Zoned::now()),
+            title: names::title(tr!("Video"), &jiff::Zoned::now()),
             folder: self.folder(),
             unfinished: self.unfinished.clone(),
         };
@@ -635,7 +643,7 @@ impl App {
                     light.set(true);
                 }
             }
-            Err(e) => self.problem = format!("The recording couldn’t be started: {e}"),
+            Err(e) => self.problem = tr!("The recording couldn’t be started: {error}", error = e),
         }
     }
 
@@ -932,10 +940,10 @@ impl App {
             }
         } else if let Some(error) = get(props, "error") {
             self.problem = match kind {
-                "open" if is_code => format!("The link couldn’t be opened: {error}"),
-                _ if is_code => format!("Settings couldn’t be opened: {error}"),
-                "open" => format!("The file couldn’t be opened: {error}"),
-                _ => format!("Files couldn’t be opened: {error}"),
+                "open" if is_code => tr!("The link couldn’t be opened: {error}", error),
+                _ if is_code => tr!("Settings couldn’t be opened: {error}", error),
+                "open" => tr!("The file couldn’t be opened: {error}", error),
+                _ => tr!("Files couldn’t be opened: {error}", error),
             };
             self.draw();
         }
@@ -990,7 +998,13 @@ impl App {
 
     fn input(&mut self, input: Input) {
         match input {
-            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Commands(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    self.page(|page| page.patch("app-window", "w", &[val("title", tr!("Camera"))]));
+                    self.draw();
+                }
+                commands.into_iter().for_each(|c| self.command(c));
+            }
             Input::Gone => {}
             Input::Cameras(cameras, trouble) => self.found(cameras, trouble),
             Input::Changed => self.look(),
@@ -1005,7 +1019,7 @@ impl App {
                 self.saving = self.saving.saturating_sub(1);
                 match result {
                     Ok(path) => self.last = Some(path),
-                    Err(e) => self.problem = format!("The photo couldn’t be saved. {e}"),
+                    Err(e) => self.problem = tr!("The photo couldn’t be saved. {error}", error = e),
                 }
                 self.draw();
             }
@@ -1019,7 +1033,8 @@ impl App {
             Input::Recovered(paths) => {
                 if let Some(path) = paths.into_iter().next_back() {
                     self.last = Some(path);
-                    self.problem = "A video was interrupted and has been recovered.".to_owned();
+                    self.problem =
+                        tr!("A video was interrupted and has been recovered.").to_owned();
                     self.draw();
                 }
             }

@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "影像，{width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "影像"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name}和其他 {count} 個"
+
+#. Files that were copied
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "還有 {count} 個"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "未知的 App"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "含格式的文字"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "剪貼簿記錄"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "搜尋剪貼簿記錄"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "在視窗中打開"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "以純文字貼上"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "文字"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "連結"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "顏色"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "影像"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "剪貼簿記錄（已暫停）"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "剪貼簿"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "刪除未釘選的項目"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "剪貼簿記錄已暫停。若要繼續，請從選單列的剪貼簿選單中選擇「繼續」。"
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "你複製的項目會顯示在這裡"

@@ -52,6 +52,12 @@ Closing the window or quitting doesn't stop agents. While one works, there is a 
 answer, there is a notification. Both open the session when clicked. If the service ends, such as when someone logs out, agents end, too. Their
 sessions are still in the list, and say so.
 
+## From other apps
+
+What is shared with Agents (`?share` to its `application`) goes into the message of the session that is open. With a folder in `paths` and a `text`, the sheet for a
+new session in that folder opens instead, and the text is its first message once someone has started it. They see it and send it, nothing else does. Translations
+hands over a file this way.
+
 ## What is allowed
 
 These checks are done by the service, whether the app is there or not. Without anyone to answer, a question waits.

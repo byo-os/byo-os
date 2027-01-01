@@ -226,8 +226,15 @@ fn set_keyboard(keyboard: &str) -> Result<(), String> {
 /// new system as well, keep it, and with it the disk, which couldn't be closed in the end. What others unmount is gone here, too.
 fn apart() -> Result<(), String> {
     let program = std::env::current_exe().map_err(|e| e.to_string())?;
-    let mut command = Command::new("unshare");
-    command.args(["--mount", "--propagation", "slave"]);
+    let apart = ["unshare", "--mount", "--propagation", "slave"];
+    // A disk that is only half written doesn't start, so the computer doesn't sleep meanwhile, also if it is closed.
+    let mut awake = Command::new("systemd-inhibit");
+    awake.args(["--what=sleep:handle-lid-switch", "--who=Installer"]);
+    awake.arg("--why=The system is being installed").args(apart);
+    let _ = awake.arg(&program).args(["--install", "apart"]).exec();
+    // It only gets here without that program.
+    let mut command = Command::new(apart[0]);
+    command.args(&apart[1..]);
     let why = command.arg(program).args(["--install", "apart"]).exec();
     Err(format!("unshare can’t be started: {why}"))
 }

@@ -1,0 +1,1034 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "باز کردن تصویر دیسک…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "تصویر جدید از مورد انتخاب‌شده…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "دیسک"
+
+#. The verb: makes what is on a disk available
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "سوار کردن"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "باز کردن قفل…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "بیرون دادن"
+
+#. Checks and repairs a disk, as in Disk Utility of macOS
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "کمک‌های اولیه"
+
+#. The verb: divides a disk into partitions
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "پارتیشن‌بندی"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "پاک کردن…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "بازیابی از تصویر…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "ابزار دیسک"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "باز کردن قفل"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "پیاده کردن"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "پاک کردن"
+
+#. Writes a disk image to a disk, which replaces everything on it
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "بازیابی"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "این دیسک رو به خرابی است. پرونده‌هایتان را در دیسک دیگری رونوشت کنید و سپس این دیسک را تعویض کنید."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "دیسک‌ها خوانده نشدند"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "دیسکی نیست"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "روی {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "سامانه از آن استفاده می‌کند. نمی‌توان آن را پاک کرد."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "در حال استفاده توسط {by, select, swap {سامانه به عنوان فضای مبادله} pool {یک مخزن ZFS} group {یک گروه حجم} raid {یک RAID} btrfs {یک سامانهٔ پروندهٔ Btrfs روی چند دیسک} other {دستگاهی دیگر}}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "رمزنگاری‌شده"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}، رمزنگاری‌شده"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "روی این دیسک جایی برای پارتیشن نیست."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "این دیسک خالی است یا قالب ناشناخته‌ای دارد. برای استفاده، آن را پاک کنید."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "فضای آزاد"
+
+#. Space on a disk that isn’t free
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "استفاده‌شده"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "موجود"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "دیسک حالت جامد"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "دیسک سخت"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "در دسترس نیست"
+
+#. The disk says that it is in good health
+#: apps/disk-utility/src/draw.rs
+msgctxt "disk"
+msgid "Verified"
+msgstr "سالم"
+
+#. The state of a disk that will soon stop working
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "رو به خرابی"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "ظرفیت"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "نقشهٔ پارتیشن"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "پارتیشن‌ها"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "اتصال"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "وضعیت SMART"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "شماره‌سریال"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "سوار نشده"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "نقطهٔ سوار شدن"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "قالب"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "دیسک"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "برای تغییر، پارتیشن یا فضای آزادی را انتخاب کنید."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "تا وقتی «اعمال» را انتخاب نکنید چیزی تغییر نمی‌کند."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "تغییرات برنامه‌ریزی‌شده"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "واگرد آخرین تغییر"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "افزودن پارتیشن…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "تغییر اندازه…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "پاک کردن دیسک"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "پاک کردن حجم"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "افزودن پارتیشن"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "پاک کردن «{name}»"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr "بدون نام"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "تا {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "باز کردن قفل «{name}»"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "گذرواژهٔ این حجم را وارد کنید."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "تغییر نام «{name}»"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "اندازه‌ای از {least} تا {most} وارد کنید."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "تغییر اندازهٔ «{name}»"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "تغییر اندازه"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "دیسک در این فاصله جدا شده یا تغییر کرده است. چیزی تغییر نکرد. دیسک را بررسی کنید و دوباره تلاش کنید."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "رایانهٔ شما از این دیسک اجرا می‌شود."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "سامانه به این حجم نیاز دارد."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "این دیسک فقط‌خواندنی است."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "ابتدا حجمی را انتخاب کنید."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "برای این حجم پشتیبانی نمی‌شود."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "نمی‌توان این دیسک را بیرون داد."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "این دیسک نقشهٔ پارتیشن ندارد. برای ایجاد آن، دیسک را پاک کنید."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "ابتدا قفل این حجم را باز کنید."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "این حجم سامانهٔ پرونده‌ای که بتوان سوار کرد ندارد."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "این حجم از قبل سوار شده است."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "این حجم سوار نشده است."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "این حجم قفل نیست."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "ابتدا دیسک یا پارتیشنی را انتخاب کنید."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "تصویر دیسک نمی‌تواند روی خود «{disk}» باشد. پرونده‌ای روی دیسک دیگری انتخاب کنید."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "«{name}» دیگر وجود ندارد."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "اجازهٔ باز کردن «{name}» را ندارید."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "«{name}» خوانده نشد: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "«{name}» پرونده نیست."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "«{name}» خالی است."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "«{name}» فشرده است. ابتدا آن را استخراج و سپس تصویر را بازیابی کنید."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "«{name}» دیسک مجازی {program} است. فقط تصویرهای خام را می‌توان بازیابی کرد، مانند پرونده‌های .iso و .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "«{name}» تصویر دیسک Apple است. فقط تصویرهای خام را می‌توان بازیابی کرد، مانند پرونده‌های .iso و .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "خواندن پس از {done} از {total} پایان یافت."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "خواندن پس از {done} ناموفق بود: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "فضای آزاد کافی برای تصویر دیسک نیست."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "نوشتن ناموفق بود: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "پارتیشن سامانهٔ EFI"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "پارتیشن راه‌اندازی BIOS"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "پارتیشن رزروشدهٔ Microsoft"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "پارتیشن بازیابی Windows"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "پارتیشن بارکنندهٔ راه‌اندازی"
+
+#. Space on a disk that is used when memory is full
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "مبادله"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "کارت SD"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "تصویر دیسک"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "حجم رمزنگاری‌شده"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "حجم LVM"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "حجم RAID"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "سکتورهای خراب"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "دما"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} ساعت"
+msgstr[1] "{count} ساعت"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "مدت روشن بودن"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "خدمت دیسک در حال اجرا نیست."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "گذرواژه وارد نشد."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "اجازهٔ انجام این کار را ندارید."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "در حال استفاده است. برنامه‌هایی را که پرونده‌های آن را باز کرده‌اند ببندید و دوباره تلاش کنید."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "از قبل سوار شده است."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "سوار نشده است."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "دیسک پاسخ نمی‌دهد."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "خدمت دیسک نتوانست دیسک را باز کند: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "دیسک جدا شد."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "شاید گذرواژه نادرست باشد."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "این دیسک نقشهٔ پارتیشن ندارد."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "سامانهٔ پرونده خطاهایی دارد که تعمیر نشدند. اندازهٔ چیزی تغییر نکرد."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "پرونده خوانده نشد: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "دربردار APFS"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "دربردار سامانهٔ iBoot"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "دربردار بازیابی"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "پارتیشن راه‌اندازی"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "نقشهٔ پارتیشن"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "«{name}» شروع نشد: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "«{name}» به طور نامنتظر بسته شد."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "پاسخ «{name}» خوانده نشد."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "«authopen» خروجی ندارد."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "«authopen» ورودی ندارد."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "چیزی در این تصویر نیست که بتوان باز کرد."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS همه‌چیز را روی دیسک ننوشت."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "در حال لغو…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "ابتدا تغییرات برنامه‌ریزی‌شده را اعمال یا لغو کنید."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "تغییرات برنامه‌ریزی‌شده دور انداخته شدند، چون دیسک تغییر کرده است."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "«کمک‌های اولیه» خطاهایی در «{name}» یافت."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "تصویر دیسک باز نشد. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "تا پایان عملیات کنونی روی این دیسک صبر کنید."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "در حال باز کردن «{name}»"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "برنامه‌های ایجاد سامانهٔ پرونده نصب نیستند."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "اندازه‌ای وارد کنید، مانند 20 GB."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "این اندازه نیست."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "این اندازه ممکن نیست."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "تصویرهای دیسک"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "همهٔ پرونده‌ها"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "باز کردن تصویر دیسک"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "بازیابی از تصویر"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "ایجاد تصویر دیسک"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "تصویر جدید…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "GUID Partition Map"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "نام‌ها در {format} می‌توانند حداکثر {count} نویسه داشته باشند."
+msgstr[1] "نام‌ها در {format} می‌توانند حداکثر {count} نویسه داشته باشند."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "نام‌ها در {format} نمی‌توانند «{character}» داشته باشند."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "نام‌ها نمی‌توانند با «-» یا «%» شروع شوند."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "«{name}» در حال استفاده است، توسط {by, select, swap {سامانه به عنوان فضای مبادله} pool {یک مخزن ZFS} group {یک گروه حجم} raid {یک RAID} btrfs {یک سامانهٔ پروندهٔ Btrfs روی چند دیسک} other {دستگاهی دیگر}}."
+
+#. A heading above disks in the computer
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "داخلی"
+
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "External"
+msgstr "خارجی"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "تصویرهای دیسک"
+
+#. A heading above disks that are made of others, such as with RAID
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "مجازی"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "این پارتیشن دیگر وجود ندارد."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "این پارتیشن جدید را حذف کنید و سپس پارتیشنی با اندازهٔ دیگر اضافه کنید."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "فقط اندازهٔ پارتیشن‌های دارای سامانهٔ پرونده را می‌توان تغییر داد."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "تغییر اندازهٔ پارتیشن‌های {format} روی این رایانه پشتیبانی نمی‌شود."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "ابتدا این حجم را سوار کنید تا معلوم شود چقدر می‌تواند کوچک شود."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "فضای آزادی برای تغییر اندازهٔ این پارتیشن نیست."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "فقط پارتیشن‌ها را می‌توان حذف کرد."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "اندازه باید بین {least} و {most} باشد."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "دیسک دارای Master Boot Record حداکثر ۴ پارتیشن می‌تواند داشته باشد."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "فضای آزاد کافی برای این پارتیشن نیست."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "این دیسک پارتیشن توسعه‌یافته دارد که هنوز پشتیبانی نمی‌شود."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} به GUID Partition Map نیاز دارد."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} به دست‌کم {size} نیاز دارد."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} حداکثر می‌تواند {size} باشد."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "سامانه به «{name}» نیاز دارد."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "شماره‌سریال {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "رمزنگاری‌شده"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "{part} استفاده‌شده"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "و {count} حجم دیگر"
+msgstr[1] "و {count} حجم دیگر"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "این کار قابل واگرد نیست."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "روی {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "ابتدا حجم‌های سوارشده پیاده می‌شوند."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "همه‌چیز روی آن حذف می‌شود."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "این مورد با همهٔ پرونده‌های روی آن حذف می‌شود:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "«{title}» پاک شود؟"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "همه‌چیز روی «{title}» با «{image}» جایگزین شود؟"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "همهٔ پرونده‌های روی پارتیشن‌های حذف‌شده از دست می‌روند."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "ابتدا از پرونده‌هایتان پشتیبان بگیرید. تا پایان این کار، دیسک را جدا نکنید و رایانه را خاموش نکنید."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "تغییرات روی «{title}» اعمال شوند؟"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "«کمک‌های اولیه» سامانهٔ پرونده را برای یافتن خطا بررسی می‌کند. حجم ممکن است تا پایان این کار در دسترس نباشد."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "«کمک‌های اولیه» سامانهٔ پرونده را برای یافتن خطا بررسی می‌کند."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "«کمک‌های اولیه» روی «{title}» اجرا شود؟"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "اجرا"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "«کمک‌های اولیه» خطاهایی در سامانهٔ پرونده یافت. تعمیر آن ممکن است پرونده‌های آسیب‌دیده را حذف کند. اگر به پرونده‌های این حجم نیاز دارید، ابتدا آن‌ها را در دیسک دیگری رونوشت کنید."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "«{title}» تعمیر شود؟"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "تعمیر"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "حذف «{name}» ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "افزودن پارتیشن ({format}، {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "افزودن «{name}» ({format}، {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "تغییر اندازهٔ «{name}» از {old} به {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "در حال حذف «{name}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "در حال افزودن پارتیشن"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "در حال افزودن «{name}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "در حال تغییر اندازهٔ «{name}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "در حال سوار کردن «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "در حال پیاده کردن «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "در حال باز کردن قفل «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "در حال بیرون دادن «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "در حال بررسی «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "در حال تعمیر «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "در حال تغییر نام «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "در حال پاک کردن «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "در حال پارتیشن‌بندی «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "در حال ایجاد تصویری از «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "در حال بازیابی «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "بازیابی «{title}» لغو شد. پیش از استفاده از دیسک باید آن را پاک کرد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "«{title}» تعمیر شد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "به نظر می‌رسد «{title}» سالم است."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "«{title}» تعمیر نشد. پرونده‌هایتان را در دیسک دیگری رونوشت کنید و سپس حجم را پاک کنید."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "تصویر «{title}» ایجاد شد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "«{title}» بازیابی شد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "«{title}» سوار نشد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "«{title}» پیاده نشد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "قفل «{title}» باز نشد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "«{title}» بیرون داده نشد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "«{title}» بررسی نشد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "«{title}» تعمیر نشد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "نام «{title}» تغییر نکرد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "«{title}» پاک نشد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "«{title}» پارتیشن‌بندی نشد."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "تصویر «{title}» ایجاد نشد."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "«{title}» بازیابی نشد."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "خدمتی که دیسک‌ها را مدیریت می‌کند نصب نیست."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "در حال پیاده کردن «{name}»"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "«{name}» هنوز در حال استفاده است. برنامه‌هایی را که از آن استفاده می‌کنند ببندید و دوباره تلاش کنید."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "در حال بررسی سامانهٔ پرونده"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "در حال تعمیر سامانهٔ پرونده"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "در حال پاک کردن"
+
+#. What is being done: the disk is being read
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Reading"
+msgstr "در حال خواندن"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "اندازهٔ تصویر {size} است که از «{name}» ({space}) بزرگ‌تر است."
+
+#. What is being done: the disk is being written
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Writing"
+msgstr "در حال نوشتن"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "در حال به پایان رساندن"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "فقط {done} از {count} تغییر انجام شد."
+msgstr[1] "فقط {done} از {count} تغییر انجام شد."
+
+#. A step that is being done: a disk image is opened
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "در حال باز کردن"
+
+#~ msgid "Verified"
+#~ msgstr "تأییدشده"
+
+#~ msgid "External"
+#~ msgstr "خارجی"
+
+#~ msgid "Reading"
+#~ msgstr "در حال خواندن"
+
+#~ msgid "Writing"
+#~ msgstr "در حال نوشتن"
+
+#~ msgid "Format"
+#~ msgstr "قالب"

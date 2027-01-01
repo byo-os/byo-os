@@ -2,7 +2,7 @@
 
 # Every app has these besides those in its `app.toml`, by their names in system/orchestrator/config/system.toml. `menus` has the menus
 # Edit and Window, and `apps` those of the app itself, such as Settings, and opens files and links.
-every = ["settings", "controls", "text", "windows", "icons", "popups", "menus", "apps"]
+every = ["settings", "controls", "text", "windows", "icons", "popups", "menus", "apps", "localization"]
 
 # What people are asked for by the platform itself. An app has to say in `reasons` what it wants it for.
 asks = ["camera", "microphone"]

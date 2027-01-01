@@ -3,6 +3,7 @@
 //!
 //! It is only loaded when it is needed, as PAM is, so that nothing else is to build this.
 
+use byo_kit::tr;
 use std::collections::HashSet;
 use std::ffi::{CStr, CString, c_char, c_int, c_uchar, c_void};
 use std::ptr::null;
@@ -229,7 +230,8 @@ fn called(maker: &str, product: &str) -> String {
     let product = product.split(" OTP").next().unwrap_or(product);
     let product = product.split(" FIDO+").next().unwrap_or(product).trim();
     let name = match (maker, product) {
-        ("", "") => "Security key".to_owned(),
+        // Translators: A small device to log in with, such as a YubiKey
+        ("", "") => tr!("Security key").to_owned(),
         ("", name) | (name, "") => name.to_owned(),
         (maker, product) => {
             let start: String = maker.chars().take(4).collect();
@@ -473,7 +475,7 @@ pub fn add(known: Vec<Key>, pin: Option<Secret>, tell: Tell) -> Option<Reader> {
             let there = plugged(library);
             if there.len() > 1 {
                 return tell(Read::Ended(
-                    "Connect only the security key that you want to add.".into(),
+                    tr!("Connect only the security key that you want to add.").into(),
                 ));
             }
             let Some(one) = there.into_iter().next() else {
@@ -500,12 +502,12 @@ pub fn add(known: Vec<Key>, pin: Option<Secret>, tell: Tell) -> Option<Reader> {
                 PIN_REQUIRED => Read::NeedsPin(false),
                 WRONG_PIN => Read::NeedsPin(true),
                 error => Read::Ended(match error {
-                    IS_KNOWN => "This security key was added already.".into(),
-                    PIN_BLOCKED => "This security key is blocked, as its PIN was wrong too often.".into(),
-                    PIN_NEEDS_POWER => "The PIN was wrong too often. Disconnect the security key, then connect it again.".into(),
+                    IS_KNOWN => tr!("This security key was added already.").into(),
+                    PIN_BLOCKED => tr!("This security key is blocked, as its PIN was wrong too often.").into(),
+                    PIN_NEEDS_POWER => tr!("The PIN was wrong too often. Disconnect the security key, then connect it again.").into(),
                     error => {
                         tracing::warn!("can't add {}: {}", one.name, described(library, error));
-                        "The security key doesn’t work.".into()
+                        tr!("The security key doesn’t work.").into()
                     }
                 }),
             });

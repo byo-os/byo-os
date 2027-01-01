@@ -1,0 +1,249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "Новая запись"
+
+#. Cuts off the beginning and end of a recording
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "Обрезать"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Воспроизведение"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "Воспроизвести или приостановить"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Назад на 10 секунд"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Вперед на 10 секунд"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "Перейти в начало"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "Диктофон"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "Экспортировать"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Record"
+msgstr "Записать"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "Микрофон по умолчанию"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "Речь (моно, 16 бит)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "Музыка (стерео, 24 бита)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "Нет записей"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "Чтобы начать, нажмите красную кнопку. Запись сохраняется по ходу работы."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "Чтобы начать, выберите «Записать». Запись сохраняется по ходу работы."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "Запись не выбрана"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "Сохранение…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "Ожидание микрофона…"
+
+#. A recording is being made
+#: apps/audio-recorder/src/draw.rs
+msgctxt "state"
+msgid "Recording"
+msgstr "Идет запись"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "Нет звука с микрофона."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "Нет звука с микрофона. Возможно, его звук выключен или выбран другой микрофон."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "Чтобы выбрать часть, которую нужно оставить, перетащите маркеры."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "Останется {length}."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "Обрезка…"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Stop Recording"
+msgstr "Остановить запись"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (оригинал)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "Формат «.{kind}» не поддерживается."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "Файлы WAV можно экспортировать и без него."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "Не удалось запустить ffmpeg: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg завершился ошибкой без сообщения."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "Эта запись была прервана и восстановлена. В ней есть все до момента прерывания."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "Не удалось переименовать запись: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "Не удалось переместить запись в Корзину: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "Экспорт записи"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "Не удалось экспортировать «{name}». {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "Запись {date} в {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "Не удалось начать запись: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "Не удалось открыть «Файлы»: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "Не удалось обрезать запись: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "Экспорт «{name}»"
+
+#. The quality for recordings of people who talk, next to “Music”
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "Речь"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "Папка приложения"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "Микрофон"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "Качество"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "Сохранять записи в"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "Отменить перемещение в Корзину"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "Отменить обрезку"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "Повторить перемещение в Корзину"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "Повторить обрезку"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "Объекта больше нет в Корзине."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "Не удалось восстановить «{name}». {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "достигнута максимальная длина файла WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "не файл WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "записано не в этом приложении"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "ничего не останется"
+
+#~ msgid "Record"
+#~ msgstr "Записать"
+
+#~ msgid "Stop Recording"
+#~ msgstr "Остановить запись"
+
+#~ msgid "Recording"
+#~ msgstr "Запись"

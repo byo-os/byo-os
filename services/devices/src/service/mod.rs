@@ -34,6 +34,7 @@ use std::time::{Duration, Instant};
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
+use byo_kit::tr;
 use byo_kit::web::Fetch;
 use byo_link::account::{Info, Log};
 use byo_link::channel::Peer;
@@ -292,8 +293,8 @@ impl Service {
             service.kept.journal_before = None;
             service.dirty.kept = true;
             service.notify(
-                "The log of who has managed this device was changed",
-                "Someone may have removed something. A new log was started, and the old one was kept.",
+                tr!("The log of who has managed this device was changed"),
+                tr!("Someone may have removed something. A new log was started, and the old one was kept."),
             );
         }
         service.out.batch(|em| {
@@ -328,7 +329,14 @@ impl Service {
 
     pub fn hear(&mut self, input: Input) {
         match input {
-            Input::Commands(commands) => self.commands(commands),
+            Input::Commands(commands) => {
+                // The language may be another one.
+                if byo_kit::formats::is_new(&commands) {
+                    self.dirty.shown = true;
+                    self.questions.keys().for_each(|q| self.draw_question(*q));
+                }
+                self.commands(commands);
+            }
             Input::Net(event) => self.event(event),
             Input::Then(then) => then(self),
             Input::Sleep(true, done) => {

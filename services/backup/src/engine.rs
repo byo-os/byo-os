@@ -16,6 +16,7 @@ use std::{fs, io, thread};
 
 use byo_kit::component::{self, list};
 use byo_kit::folders;
+use byo_kit::tr;
 use rustix::process::{Pid, Signal, kill_process};
 use serde_json::Value;
 
@@ -56,19 +57,19 @@ impl Trouble {
     /// For people, as a sentence
     pub fn text(&self) -> String {
         match self {
-            Self::Missing => "restic isn’t installed.".into(),
-            Self::Old => {
+            Self::Missing => tr!("restic isn’t installed.").into(),
+            Self::Old => tr!(
                 "The installed version of restic is too old. Version 0.17 or later is required."
-                    .into()
-            }
-            Self::NoRepository => "There’s no backup at this location.".into(),
-            Self::Locked => "The backup is in use by another program.".into(),
-            Self::WrongPassword => "The password doesn’t match this backup.".into(),
-            Self::Full => "There isn’t enough space.".into(),
-            Self::Stopped => "It was stopped.".into(),
-            Self::Gone => "It isn’t in the backup.".into(),
-            Self::Failed(why) if why.is_empty() => "restic failed.".into(),
-            Self::Failed(why) => format!("restic failed: {why}"),
+            )
+            .into(),
+            Self::NoRepository => tr!("There’s no backup at this location.").into(),
+            Self::Locked => tr!("The backup is in use by another program.").into(),
+            Self::WrongPassword => tr!("The password doesn’t match this backup.").into(),
+            Self::Full => tr!("There isn’t enough space.").into(),
+            Self::Stopped => tr!("It was stopped.").into(),
+            Self::Gone => tr!("It isn’t in the backup.").into(),
+            Self::Failed(why) if why.is_empty() => tr!("restic failed.").into(),
+            Self::Failed(why) => tr!("restic failed: {error}", error = why),
         }
     }
 }

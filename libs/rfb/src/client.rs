@@ -6,6 +6,7 @@ use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use byo::Prop;
+use byo_kit::tr;
 
 use crate::clipboard::{self, Said};
 use crate::decode::{Inflater, most_zrle, zrle};
@@ -68,20 +69,28 @@ impl std::fmt::Display for Problem {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match self {
             Self::Refused(why) if !why.is_empty() => {
-                write!(f, "The connection was refused: {why}")
+                f.write_str(&tr!("The connection was refused: {error}", error = why))
             }
-            Self::Refused(_) => f.write_str("The connection was refused."),
+            Self::Refused(_) => f.write_str(tr!("The connection was refused.")),
             Self::Password(why) if !why.is_empty() => {
-                write!(f, "Couldn’t sign in: {why}")
+                f.write_str(&tr!("Couldn’t sign in: {error}", error = why))
             }
-            Self::Password(_) => f.write_str("Incorrect password"),
-            Self::Unknown => f.write_str("The other side doesn’t use the VNC protocol."),
-            Self::Security => {
-                f.write_str("The other side requires a way to sign in that isn’t supported.")
+            Self::Password(_) => f.write_str(tr!("Incorrect password")),
+            Self::Unknown => f.write_str(tr!("The other side doesn’t use the VNC protocol.")),
+            Self::Security => f.write_str(tr!(
+                "The other side requires a way to sign in that isn’t supported."
+            )),
+            Self::Lost(why) if !why.is_empty() => {
+                f.write_str(&tr!("The connection was lost: {error}", error = why))
             }
-            Self::Lost(why) if !why.is_empty() => write!(f, "The connection was lost: {why}"),
-            Self::Lost(_) => f.write_str("The connection was closed."),
-            Self::Broken(what) => write!(f, "The connection was closed because of {what}."),
+            Self::Lost(_) => f.write_str(tr!("The connection was closed.")),
+            Self::Broken(what) => {
+                // Translators: {error} is technical, and in English
+                f.write_str(&tr!(
+                    "The connection was closed because of invalid data: {error}",
+                    error = what
+                ))
+            }
         }
     }
 }

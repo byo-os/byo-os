@@ -7,6 +7,7 @@ use byo::Prop;
 use byo_kit::out::{base64, flag, val};
 use byo_kit::page::Page;
 use byo_kit::text_tools::{self, Item as MenuItem};
+use byo_kit::tr;
 
 use super::{ICON, Opened, WebViews, menu};
 use crate::asks::Ask;
@@ -502,9 +503,9 @@ impl WebViews {
             // The first page has sent us on. It would do that again.
             false => {
                 self.view(n, "view_stop_loading", record! {});
-                let text = format!(
-                    "This website redirects to {}, which can’t be opened here.",
-                    address::site(&url)
+                let text = tr!(
+                    "This website redirects to {site}, which can’t be opened here.",
+                    site = address::site(&url)
                 );
                 if let Some(view) = self.views.get_mut(&n) {
                     view.trouble = Some(Trouble::Failed(text));
@@ -704,8 +705,11 @@ impl WebViews {
             && !here.is_private
             && !request.get("is_editable").flag()
             && !selected.trim().is_empty();
-        let search =
-            can_search.then(|| MenuItem::about("search", "Search the Web for", &selected, ""));
+        let search = can_search.then(|| {
+            let words = selected.split_whitespace().collect::<Vec<_>>().join(" ");
+            let words = byo_kit::page::cut(&words, 24);
+            MenuItem::new("search", tr!("Search the Web for “{words}”", words))
+        });
         let id_of = |name: &str| format!("ctx-{name}-{n}");
         let at = [val("at", format!("spot-{n}"))];
         self.page(|page| {

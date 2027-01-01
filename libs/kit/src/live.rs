@@ -3,6 +3,8 @@
 use std::path::PathBuf;
 use std::sync::LazyLock;
 
+use crate::tr;
+
 /// Nothing stays after a restart, and nobody has a password. `byo-session` says so.
 pub fn is_live() -> bool {
     static LIVE: LazyLock<bool> =
@@ -29,8 +31,8 @@ fn based_on(about: &str) -> Option<String> {
     let base = value(about, "BYO_BASE")?;
     Some(
         match value(about, "BYO_VERSION").or_else(|| value(about, "VERSION")) {
-            Some(version) => format!("Version {version}, based on {base}"),
-            None => format!("Based on {base}"),
+            Some(version) => tr!("Version {version}, based on {base}", version, base),
+            None => tr!("Based on {base}", base),
         },
     )
 }

@@ -1,0 +1,1009 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "تعذرت قراءة استجابة \"container\"."
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS، جهاز ظاهري واحد لكل حاوية"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "لم تعد هذه الحاوية موجودة."
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "لا يمكن لهذا المحرك إيقاف الحاويات مؤقتًا."
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "لا يوجد Shell في هذه الحاوية."
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "المحرك لا يستجيب."
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "انقطع الاتصال بالمحرك: {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "المحرك لا يعمل."
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "ليس لديك إذن باستخدام المحرك."
+
+#. The state of a container that isn’t running
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "متوقفة"
+
+#. Docker Compose, which isn’t translated
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "ثبّت الحزمة \"docker-compose\" لاستخدام مشاريع Compose."
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "انتهت بسبب نفاد الذاكرة"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "أرجع المحرك الخطأ {status}."
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "هذا المقبس لا ينتمي إلى محرك حاويات."
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "تعذرت قراءة استجابة المحرك."
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "تشغيل صورة…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "سحب صورة…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "فتح ملف Compose…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "وحدة تخزين جديدة…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "شبكة جديدة…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "تنظيف…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "نسخ الاسم"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "نسخ المعرّف"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "الحاوية"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "بدء"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "فرض الإيقاف"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "إظهار السجلات"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "فتح طرفية"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "فتح في المتصفح"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "الحاويات"
+
+#: apps/containers/src/draw.rs
+msgctxt "container"
+msgid "Images"
+msgstr "الصور"
+
+#. Storage of containers, not loudness
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "وحدات التخزين"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "الشبكات"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "البحث عن محركات"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "معلومات"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "السجلات"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "الطرفية"
+
+#. The state of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "قيد التشغيل"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "لا يعمل"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "غير متوفر"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "غير مدعوم"
+
+#. Programs that run containers, such as Docker
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "المحركات"
+
+#. A program that runs containers, such as Docker
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "المحرك"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "تشغيل صورة"
+
+#. A button that starts a container from an image
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "تشغيل"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "سحب صورة"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "وحدة تخزين جديدة"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "شبكة جديدة"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "تنظيف"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "جارٍ بدء {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "قد يستغرق هذا بضع دقائق."
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "بدء {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "جارٍ البحث عن محركات الحاويات…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "لا يوجد محرك حاويات قيد التشغيل"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "جارٍ الاتصال بـ {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} لا يعمل"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "ليس لديك إذن باستخدام {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "لا يمكن استخدامه إلا للمسؤولين وأعضاء المجموعة \"docker\". يتمتع أعضاء هذه المجموعة بوصول كامل إلى هذا الكمبيوتر. بعد إضافتك، سجّل الخروج ثم سجّل الدخول مرة أخرى."
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name} غير متوفر"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "تاريخ الإنشاء"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "تستخدمها"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "الحالة"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "المعالج"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "المشغّل"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "الشبكة الفرعية"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgctxt "container"
+msgid "Image"
+msgstr "الصورة"
+
+#. Network ports
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "المنافذ"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "لا توجد صور"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "اسحب صورة لتنزيلها."
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "لا توجد وحدات تخزين"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "تحتفظ وحدات التخزين ببيانات الحاويات."
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "لا توجد شبكات"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "لا توجد حاويات"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "شغّل صورة لإنشاء حاوية."
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "لا توجد نتائج للبحث عن \"{text}\""
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "بدون اسم ({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}، داخلية"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "{running} من {total} قيد التشغيل"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "جارٍ العمل…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "المعالج {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "الذاكرة {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "نسخ الكل"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "التمرير إلى الأسفل"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "الحاوية لا تعمل."
+
+#. When the container is started again: always, unless someone has stopped it
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "ما لم تُوقف"
+
+#. When a container starts again
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "عند الفشل"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago}، بالرمز {code}"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "المعرّف"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "الأمر"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "مجلد العمل"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "المستخدم"
+
+#. A label for when the container was started
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "وقت البدء"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Ended"
+msgstr "وقت الانتهاء"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+#. A label for how often the container was restarted, such as “3 times”
+#: apps/containers/src/draw.rs
+msgctxt "count"
+msgid "Restarted"
+msgstr "مرات إعادة التشغيل"
+
+#. How often a container was restarted
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "ولا مرة"
+msgstr[1] "مرة واحدة"
+msgstr[2] "مرتين"
+msgstr[3] "{count} مرات"
+msgstr[4] "{count} مرة"
+msgstr[5] "{count} مرة"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "حد الذاكرة"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "حد المعالج"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "بدون معالجات"
+msgstr[1] "معالج واحد"
+msgstr[2] "معالجان"
+msgstr[3] "{count} معالجات"
+msgstr[4] "{count} معالجًا"
+msgstr[5] "{count} معالج"
+
+#. A container that may do everything on this computer
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "ذات امتيازات"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "نعم، للحاوية وصول كامل إلى المضيف"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "مشروع Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "للحاويات الأخرى فقط"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "على هذا الكمبيوتر فقط"
+
+#. Folders that a container can use. A noun
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "نقاط التركيب"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "وحدة تخزين بدون اسم ({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "وحدة التخزين \"{name}\""
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "في الذاكرة"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}، للقراءة فقط"
+
+#: apps/containers/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "فارغ"
+
+#. The environment variables of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "البيئة"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "إخفاء القيم"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "إظهار القيم"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "النظام"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "المعالجات"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "الاتصال"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "بيانات"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "تشغيل…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "عنوان هذا الكمبيوتر غير صالح."
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "الاتصالات باستخدام TLS غير مدعومة. استخدم ssh بدلاً من ذلك."
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "هذا النوع من الاتصالات غير مدعوم."
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "لا يوجد ما يمكن بدؤه"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "يجب ألا تقل الأسماء عن حرفين: حروف وأرقام و\"_\" و\".\" و\"-\". وتبدأ بحرف أو رقم."
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "أدخل اسم صورة."
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "\"{image}\" ليس اسم صورة صالحًا."
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "المتغير رقم {number} غير صالح. أدخل متغيرًا واحدًا في كل سطر، مثل NAME=value."
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "توجد علامة اقتباس غير مغلقة في الأمر."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "\"{text}\" ليس منفذًا صالحًا. أدخل منافذ مثل 8080:80."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "\"{text}\" ليست وحدة تخزين صالحة. أدخل وحدات تخزين مثل data:/data أو ~/Sites:/srv."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "تعذر إنشاء مجلد للاتصال: {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "تعذر بدء ssh: {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "أُغلق الاتصال."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "تعذر الاتصال بـ \"{host}\": {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "\"{host}\" لا يستجيب."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "تعذر بدء \"{name}\": {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "تعذر إيقاف \"{name}\": {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "تعذرت إعادة تشغيل \"{name}\": {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "تعذر الإيقاف المؤقت لـ \"{name}\": {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "تعذر استئناف \"{name}\": {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "تعذر حذف \"{name}\": {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "تعذر بدء {name}: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "جارٍ سحب \"{name}\""
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "بدأ تشغيل \"{name}\"."
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "اكتمل سحب \"{name}\"."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "تعذر سحب \"{name}\""
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "جارٍ بدء الحاوية…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "جارٍ بدء \"{name}\""
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "تعذر بدء \"{name}\""
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "تعذر إنشاء \"{name}\": {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "فتح ملف Compose"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "ملفات Compose"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "جميع الملفات"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "لم يُعثر على ملفات Compose الخاصة بالمشروع \"{project}\"."
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "لا يمكن لهذا المحرك فتح ملفات Compose."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "تعذر فتح المتصفح: {error}"
+
+#. The container says that it has a problem
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "غير سليمة"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "جارٍ البدء"
+
+#. The state of a container
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "جارٍ إعادة التشغيل"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "أُنشئت"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "جارٍ الحذف…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "فشل"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "انتهت ({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "بدون وسم ({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "ذاكرة التخزين المؤقت للبناء"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "عدد الأسطر المراد تحميلها"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "إظهار الطوابع الزمنية"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "حجم الخط"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "الحاويات المتوقفة"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "الصور غير المستخدمة"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "وحدات التخزين غير المستخدمة"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "الشبكات غير المستخدمة"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "لا توجد حاويات"
+msgstr[1] "حاوية واحدة"
+msgstr[2] "حاويتان"
+msgstr[3] "{count} حاويات"
+msgstr[4] "{count} حاوية"
+msgstr[5] "{count} حاوية"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "لا توجد صور"
+msgstr[1] "صورة واحدة"
+msgstr[2] "صورتان"
+msgstr[3] "{count} صور"
+msgstr[4] "{count} صورة"
+msgstr[5] "{count} صورة"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "لا توجد وحدات تخزين"
+msgstr[1] "وحدة تخزين واحدة"
+msgstr[2] "وحدتا تخزين"
+msgstr[3] "{count} وحدات تخزين"
+msgstr[4] "{count} وحدة تخزين"
+msgstr[5] "{count} وحدة تخزين"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "لا توجد شبكات"
+msgstr[1] "شبكة واحدة"
+msgstr[2] "شبكتان"
+msgstr[3] "{count} شبكات"
+msgstr[4] "{count} شبكة"
+msgstr[5] "{count} شبكة"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "ذاكرة التخزين المؤقت للبناء"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "لم يُحذف أي شيء."
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "حُذف ما يلي: {items}."
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "حُذف ما يلي: {items}. الإجمالي {size}."
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "حُذفت جميع العناصر. {error}"
+msgstr[1] "تعذر حذف عنصر واحد. {error}"
+msgstr[2] "تعذر حذف عنصرين. {error}"
+msgstr[3] "تعذر حذف {count} عناصر. {error}"
+msgstr[4] "تعذر حذف {count} عنصرًا. {error}"
+msgstr[5] "تعذر حذف {count} عنصر. {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "هذا ليس اسم صورة صالحًا."
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "سحب صورة"
+
+#. The verb: downloads an image for containers
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "سحب"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "وحدة تخزين جديدة"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "شبكة جديدة"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "لا يمكنك التراجع عن هذا الإجراء."
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "الحاوية قيد التشغيل وسيجري إيقافها."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "ستُفقد التغييرات التي أُجريت داخل الحاوية."
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "لن تُحذف أي وحدات تخزين: {names}."
+msgstr[1] "سيُحتفظ بوحدة التخزين {names}."
+msgstr[2] "سيُحتفظ بوحدتي التخزين {names}."
+msgstr[3] "سيُحتفظ بوحدات التخزين {names}."
+msgstr[4] "سيُحتفظ بوحدات التخزين {names}."
+msgstr[5] "سيُحتفظ بوحدات التخزين {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "لا توجد وحدات تخزين بدون اسم لحذفها"
+msgstr[1] "حذف وحدة التخزين التي بدون اسم وما فيها من بيانات أيضًا"
+msgstr[2] "حذف وحدتي التخزين اللتين بدون اسم وما فيهما من بيانات أيضًا"
+msgstr[3] "حذف {count} وحدات تخزين بدون اسم وما فيها من بيانات أيضًا"
+msgstr[4] "حذف {count} وحدة تخزين بدون اسم وما فيها من بيانات أيضًا"
+msgstr[5] "حذف {count} وحدة تخزين بدون اسم وما فيها من بيانات أيضًا"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "ستُحذف الصورة أيضًا بالأسماء الأخرى: {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "ستُحذف جميع البيانات الموجودة في وحدة التخزين."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "هل تريد حذف \"{name}\"؟"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "يؤدي هذا إلى إيقاف الحاويات التالية وحذفها: {containers}."
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "يؤدي هذا إلى إيقاف الحاويات {containers} وحذفها، دون حذف أي شبكات: {networks}."
+msgstr[1] "يؤدي هذا إلى إيقاف الحاويات {containers} وحذفها، وحذف الشبكة {networks}."
+msgstr[2] "يؤدي هذا إلى إيقاف الحاويات {containers} وحذفها، وحذف الشبكتين {networks}."
+msgstr[3] "يؤدي هذا إلى إيقاف الحاويات {containers} وحذفها، وحذف الشبكات {networks}."
+msgstr[4] "يؤدي هذا إلى إيقاف الحاويات {containers} وحذفها، وحذف الشبكات {networks}."
+msgstr[5] "يؤدي هذا إلى إيقاف الحاويات {containers} وحذفها، وحذف الشبكات {networks}."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "ستُفقد التغييرات التي أُجريت داخل الحاويات. سيُحتفظ بوحدات التخزين."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "هل تريد حذف حاويات المشروع \"{project}\"؟"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "ينشئ Compose كل ما في هذه الملفات ويبدؤه، وقد يمنح ذلك الحاويات إمكانية الوصول إلى الكمبيوتر:"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "هل تريد بدء \"{name}\"؟"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "يختاره المحرك"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "أمر الصورة"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "السماح بالاتصالات من أجهزة أخرى"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "عنصر واحد في كل سطر"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "إعادة التشغيل تلقائيًا"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "جارٍ البحث عن عناصر غير مستخدمة…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "لا توجد عناصر غير مستخدمة."
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ولا شيء غير ذلك"
+msgstr[1] "وعنصر آخر"
+msgstr[2] "وعنصران آخران"
+msgstr[3] "و{count} عناصر أخرى"
+msgstr[4] "و{count} عنصرًا آخر"
+msgstr[5] "و{count} عنصر آخر"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "لا توجد إدخالات في السجل"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "انتهت الجلسة."
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "اضغط على مفتاح الإدخال لبدء جلسة جديدة."
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "خطأ غير معروف"
+
+#~ msgid "Ended"
+#~ msgstr "انتهت"
+
+#~ msgid "Restarted"
+#~ msgstr "أُعيد التشغيل"
+
+#~ msgid "Empty"
+#~ msgstr "فارغ"
+
+#~ msgid "Images"
+#~ msgstr "الصور"
+
+#~ msgid "Image"
+#~ msgstr "صورة"

@@ -3,6 +3,7 @@
 use byo_kit::device;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use super::{APP, Meter};
 use crate::notation::{self, Color, contrast, readable};
@@ -12,35 +13,39 @@ use crate::pixels::{APERTURES, ENLARGED, SIZE};
 type Item = (&'static str, &'static str, &'static str);
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("share", "Share…", ""),
+            ("share", tr_later!("Share…"), ""),
             ("-", "", ""),
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("copy", "Copy Color as Text", "Ctrl+C"),
-            ("copy-picture", "Copy Color as Image", "Ctrl+Alt+C"),
+            ("copy", tr_later!("Copy Color as Text"), "Ctrl+C"),
+            (
+                "copy-picture",
+                tr_later!("Copy Color as Image"),
+                "Ctrl+Alt+C",
+            ),
             ("-", "", ""),
-            ("clear", "Clear Held Colors", ""),
+            ("clear", tr_later!("Clear Held Colors"), ""),
         ],
     ),
     (
-        "Color",
+        trc_later!("menu", "Color"),
         &[
-            ("hold", "Hold Color", "Space"),
-            ("colors", "Show Colors", "Ctrl+Shift+C"),
-            ("contrast", "Contrast", "Ctrl+K"),
+            ("hold", tr_later!("Hold Color"), "Space"),
+            ("colors", tr_later!("Show Colors"), "Ctrl+Shift+C"),
+            ("contrast", tr_later!("Contrast"), "Ctrl+K"),
             ("-", "", ""),
-            ("lock", "Lock Position", "Ctrl+L"),
-            ("lock-x", "Lock X", "Ctrl+Alt+X"),
-            ("lock-y", "Lock Y", "Ctrl+Alt+Y"),
+            ("lock", tr_later!("Lock Position"), "Ctrl+L"),
+            ("lock-x", tr_later!("Lock X"), "Ctrl+Alt+X"),
+            ("lock-y", tr_later!("Lock Y"), "Ctrl+Alt+Y"),
             ("-", "", ""),
-            ("larger", "Larger Aperture", "Ctrl++"),
-            ("smaller", "Smaller Aperture", "Ctrl+-"),
+            ("larger", tr_later!("Larger Aperture"), "Ctrl++"),
+            ("smaller", tr_later!("Smaller Aperture"), "Ctrl+-"),
         ],
     ),
 ];
@@ -49,17 +54,17 @@ type Write = fn(Color) -> String;
 
 /// How colors can be written
 pub const NOTATIONS: [(&str, &str, Write); 6] = [
-    ("hex", "Hex", notation::hex),
+    ("hex", tr_later!("Hex"), notation::hex),
     ("rgb", "RGB", notation::rgb),
     ("hsl", "HSL", notation::hsl),
     ("hsb", "HSB", notation::hsb),
     ("cmyk", "CMYK", notation::cmyk),
-    ("parts", "0 to 1", notation::parts),
+    ("parts", tr_later!("0 to 1"), notation::parts),
 ];
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Color Meter"),
+        val("title", tr!("Color Meter")),
         val("app-id", APP),
         val("width", "340"),
         val("height", "400"),
@@ -71,7 +76,7 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "w-full h-full flex-col skin-window-content rounded-b-concentric overflow-clip",
+            "w-full h-full flex-col skin-window-content dir-auto rounded-b-concentric overflow-clip",
         ),
         val("events", "keydown,pointerdown"),
         flag("focusable"),
@@ -85,23 +90,28 @@ pub fn menus(app: &Meter) -> Vec<Part> {
     let menu = |(menu, items): &(&'static str, &[Item])| {
         let id = format!("bar-{}", menu.to_lowercase());
         Part::new("menu-item", id, |id, page| {
-            page.put_with("menu-item", id, &[val("label", *menu)], |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("{id}-{i}"), &line);
-                        continue;
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), menu),
+                |page| {
+                    for (i, (name, label, keys)) in items.iter().enumerate() {
+                        if *name == "-" {
+                            let line = [val("type", "separator")];
+                            page.put("menu-item", &format!("{id}-{i}"), &line);
+                            continue;
+                        }
+                        let mut props = vec![val("label", tr_now!(label))];
+                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                        if let Some(is_on) = app.is_on(name) {
+                            props.push(val("type", "checkbox"));
+                            flag_if(&mut props, "checked", is_on);
+                        }
+                        flag_if(&mut props, "disabled", !app.can(name));
+                        page.put("menu-item", &format!("menu-{name}"), &props);
                     }
-                    let mut props = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    if let Some(is_on) = app.is_on(name) {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    flag_if(&mut props, "disabled", !app.can(name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
+                },
+            );
         })
     };
     MENUS.iter().map(menu).collect()
@@ -127,7 +137,7 @@ fn now(app: &Meter, magnified: Option<&Image>) -> Part {
                 ),
                 val("width", &*side),
                 val("height", side),
-                val("label", "Area around the pointer"),
+                val("label", tr!("Area around the pointer")),
             ];
             props.extend(magnified.map(|image| image.prop("background-image")));
             page.put("view", "magnified", &props);
@@ -148,8 +158,13 @@ fn now(app: &Meter, magnified: Option<&Image>) -> Part {
                     "text-xs text-fg-muted w-full truncate",
                 );
                 page.view("buttons", "w-full flex-row gap-1.5 pt-0.5", |page| {
-                    let label = if app.copied { "Copied" } else { "Copy" };
-                    for (name, label) in [("copy", label), ("hold", "Hold")] {
+                    let label = if app.copied {
+                        tr!("Copied")
+                    } else {
+                        tr!("Copy")
+                    };
+                    // Translators: The button that keeps the color that is shown, while the pointer moves on
+                    for (name, label) in [("copy", label), ("hold", tr!("Hold"))] {
                         let mut props = vec![val("label", label), val("class", "flex-1")];
                         flag_if(&mut props, "disabled", app.color.is_none());
                         page.put("button", &format!("do-{name}"), &props);
@@ -166,27 +181,27 @@ fn controls(app: &Meter) -> Part {
             "w-full flex-row items-center gap-2 px-3 pb-3 shrink-0 border-b border-line-faint";
         page.view(id, class, |page| {
             let options = APERTURES.map(|n| match n {
-                1 => "1=1 pixel\n".to_owned(),
-                n => format!("{n}={n} × {n} pixels\n"),
+                1 => format!("1={}\n", tr!("1 pixel")),
+                n => format!("{n}={}\n", tr!("{side} × {side} pixels", side = n)),
             });
             let props = [
                 val("options", options.concat()),
                 val("value", app.aperture.to_string()),
-                val("label", "Aperture"),
+                val("label", trc!("size", "Aperture")),
                 val("class", "flex-1 min-w-0"),
             ];
             page.put("select", "aperture", &props);
-            let options = NOTATIONS.map(|(name, label, _)| format!("{name}={label}\n"));
+            let options = NOTATIONS.map(|(name, label, _)| format!("{name}={}\n", tr_now!(label)));
             let props = [
                 val("options", options.concat()),
                 val("value", &*app.notation),
-                val("label", "Format"),
+                val("label", tr!("Format")),
                 val("class", "flex-1 min-w-0"),
             ];
             page.put("select", "notation", &props);
             let props = [
-                val("label", "Colors"),
-                val("tooltip", "Show Colors"),
+                val("label", tr!("Colors")),
+                val("tooltip", tr!("Show Colors")),
                 val("class", "shrink-0"),
             ];
             page.put("button", "do-colors", &props);
@@ -203,8 +218,8 @@ fn held(app: &Meter) -> Part {
                 if app.held.is_empty() {
                     let class = "text-sm text-fg-muted text-center w-full p-4";
                     let text = match device::is_phone("w") {
-                        true => "Choose Hold to keep a color",
-                        false => "Press Space to hold a color",
+                        true => tr!("Choose Hold to keep a color"),
+                        false => tr!("Press Space to hold a color"),
                     };
                     page.text("held-none", text, class);
                 }
@@ -220,9 +235,10 @@ fn held(app: &Meter) -> Part {
                         page.put("view", &format!("held-color{n}"), &props);
                         let class = "flex-1 min-w-0 truncate text-sm text-fg font-mono";
                         page.text(&format!("held-text{n}"), &app.write(held.color), class);
-                        for (name, label, about) in
-                            [("copy", "Copy", "Copy Color"), ("drop", "×", "Remove")]
-                        {
+                        for (name, label, about) in [
+                            ("copy", tr!("Copy"), tr!("Copy Color")),
+                            ("drop", "×", tr!("Remove")),
+                        ] {
                             let props = [
                                 val("label", label),
                                 val("tooltip", about),
@@ -245,14 +261,15 @@ fn contrasts(app: &Meter) -> Part {
         page.view(id, class, |page| {
             let Some((text, below)) = app.pair() else {
                 let class = "text-sm text-fg-muted w-full";
-                page.text("contrast-none", "Hold two colors to compare their contrast", class);
+                page.text("contrast-none", tr!("Hold two colors to compare their contrast"), class);
                 return;
             };
             let options: String = app.held.iter().rev().fold(String::new(), |all, held| {
                 format!("{all}{}={}\n", held.number, app.write(held.color))
             });
             page.view("pair", "w-full flex-row items-center gap-2", |page| {
-                for (name, label, held) in [("text", "Text", text), ("below", "Background", below)] {
+                // Translators: The color behind a text
+                for (name, label, held) in [("text", tr!("Text"), text), ("below", tr!("Background"), below)] {
                     let props = [
                         val("options", &*options),
                         val("value", held.number.to_string()),
@@ -261,7 +278,7 @@ fn contrasts(app: &Meter) -> Part {
                     ];
                     page.put("select", &format!("pair-{name}"), &props);
                 }
-                let props = [val("label", "⇄"), val("tooltip", "Swap Colors")];
+                let props = [val("label", "⇄"), val("tooltip", tr!("Swap Colors"))];
                 page.put("button", "do-swap", &props);
             });
             let contrast = contrast(text.color, below.color);
@@ -276,7 +293,7 @@ fn contrasts(app: &Meter) -> Part {
                 page.put_with("view", "sample", &props, |page| {
                     let class =
                         format!("text-sm font-semibold text-[{}]", notation::hex(text.color));
-                    page.text("sample-text", "Text", &class);
+                    page.text("sample-text", tr!("Text"), &class);
                 });
                 let about = format!("{contrast:.1} : 1");
                 page.text("sample-contrast", &about, "shrink-0 text-sm text-fg");

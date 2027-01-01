@@ -1,0 +1,215 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "لا يمكن تحديث التطبيق"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "لا يمكن حذف بيانات التطبيق: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "لا يمكن فتح هذا في التطبيق"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "يحتوي على نص طويل جدًا."
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "فتح في المتصفح"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "إزالة التطبيق…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgctxt "page"
+msgid "Home"
+msgstr "الصفحة الرئيسية"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "إعادة تحميل الصفحة"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "إظهار أزرار التنقل"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "إخفاء شريط العنوان"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "فتح مواقع الويب الأخرى هنا"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "رجوع وتقدم"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "البحث في الصفحة"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "غير موجود"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} من {total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "لا ينتمي {site} إلى {name}، لذا فُتح في المتصفح."
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "يتابع {name} على {site}، ربما لتسجيل الدخول."
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "الفتح هنا"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "يحصل {site} على نسخة مما تفتحه بهذا التطبيق."
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "عدم السؤال مرة أخرى"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "هل تريد إعادة تسمية \"{name}\" إلى \"{new}\"؟"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "هل تريد تغيير أيقونة \"{name}\"؟"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "يريد {host} تغيير اسم هذا التطبيق وأيقونته."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "يريد {host} تغيير اسم هذا التطبيق."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "لدى {host} أيقونة جديدة لهذا التطبيق."
+
+#. The verb, on a button
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "تغيير"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "عدم التغيير"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "لا يتأثر موقع الويب، ويمكنك تثبيت التطبيق مرة أخرى من المتصفح. تتضمن بياناته مثلاً حالة تسجيل دخولك."
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "هل تريد إزالة \"{name}\"؟"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "حذف بيانات التطبيق أيضًا"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "الاتصال بموقع الويب غير مشفر."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "لا يمكن الوصول إلى موقع الويب."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "استغرق موقع الويب وقتًا طويلاً جدًا للاستجابة."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "لم يرسل موقع الويب البيانات المطلوبة."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "أرسل موقع الويب استجابة غير صالحة."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "لا يمكن تثبيت سوى مواقع الويب كتطبيقات."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "لا يمكن تثبيت سوى مواقع الويب المشفرة (https) كتطبيقات."
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "هل تريد فتح \"{file}\" في \"{app}\"؟"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "لا توجد عناصر لفتحها في \"{app}\""
+msgstr[1] "هل تريد فتح عنصر واحد في \"{app}\"؟"
+msgstr[2] "هل تريد فتح عنصرين في \"{app}\"؟"
+msgstr[3] "هل تريد فتح {count} عناصر في \"{app}\"؟"
+msgstr[4] "هل تريد فتح {count} عنصرًا في \"{app}\"؟"
+msgstr[5] "هل تريد فتح {count} عنصر في \"{app}\"؟"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "لا يمكن فتح \"{file}\""
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "فُتحت جميع العناصر"
+msgstr[1] "لا يمكن فتح عنصر واحد"
+msgstr[2] "لا يمكن فتح عنصرين"
+msgstr[3] "لا يمكن فتح {count} عناصر"
+msgstr[4] "لا يمكن فتح {count} عنصرًا"
+msgstr[5] "لا يمكن فتح {count} عنصر"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "لا يمكنك فتح أي ملفات."
+msgstr[1] "يمكنك فتح ملف واحد كحد أقصى في المرة الواحدة."
+msgstr[2] "يمكنك فتح ملفين كحد أقصى في المرة الواحدة."
+msgstr[3] "يمكنك فتح {count} ملفات كحد أقصى في المرة الواحدة."
+msgstr[4] "يمكنك فتح {count} ملفًا كحد أقصى في المرة الواحدة."
+msgstr[5] "يمكنك فتح {count} ملف كحد أقصى في المرة الواحدة."
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "لا يمكن قراءة \"{name}\": {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "يمكن لتطبيقات الويب فتح {most} MB كحد أقصى في المرة الواحدة."
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "من {site}"
+
+#~ msgid "Home"
+#~ msgstr "المجلد الرئيسي"

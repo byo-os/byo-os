@@ -5,6 +5,7 @@ use byo_kit::letters::Sections;
 use byo_kit::motion::FIRM;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
+use byo_kit::{tr, trc};
 
 use super::board::At;
 use super::{Entry, Line, Style};
@@ -59,7 +60,7 @@ pub fn inside(launcher: &Launcher, page: &mut Page) {
 
 fn field(page: &mut Page) {
     let props = [
-        val("placeholder", "Search"),
+        val("placeholder", tr!("Search")),
         val("purpose", "search"),
         val("spelling", "off"),
         val("events", "input"),
@@ -122,8 +123,8 @@ fn views(page: &mut Page) {
 
 fn view_parts(launcher: &Launcher) -> Vec<Part> {
     let all = [
-        ("grid", "sf:square.grid.2x2 fd:view-grid", "Icons"),
-        ("list", "sf:list.bullet fd:view-list", "List"),
+        ("grid", "sf:square.grid.2x2 fd:view-grid", tr!("Icons")),
+        ("list", "sf:list.bullet fd:view-list", tr!("List")),
     ];
     let parts = all.map(|(name, icon, label)| {
         let is_chosen = (name == "list") == launcher.start.is_list;
@@ -176,7 +177,7 @@ fn menu(launcher: &Launcher, page: &mut Page) {
     page.view("start-foot", class, |page| {
         let props = [val("name", "sf:person.fill"), val("size", "20")];
         page.put("icon", "me-icon", &props);
-        page.text("me", &launcher.user, "text-sm text-fg pl-1");
+        page.text("me", &launcher.user, "text-sm text-fg ps-1");
         page.view("foot-space", "flex-1", |_| ());
         if launcher.system().is_some() {
             foot_button("settings", "sf:gearshape.fill", page);
@@ -240,7 +241,7 @@ fn search_and_power(launcher: &Launcher, page: &mut Page) {
 /// All of the screen, with what is behind it out of focus. `props` are those of what is around everything.
 pub fn full_screen(launcher: &Launcher, mut props: Vec<Prop>, page: &mut Page) {
     let fades = [
-        val("class", "absolute left-0 top-0 w-full h-full"),
+        val("class", "absolute dir-auto left-0 top-0 w-full h-full"),
         val("enter", "opacity-0"),
         val("exit", "opacity-0"),
         val("transition", "opacity 200ms ease-out"),
@@ -272,8 +273,10 @@ pub fn full_screen(launcher: &Launcher, mut props: Vec<Prop>, page: &mut Page) {
                         field(page);
                         views(page);
                     });
+                    let options =
+                        format!("pinned={}\nall={}", trc!("apps", "Pinned"), tr!("All Apps"));
                     let props = [
-                        val("options", "pinned=Pinned\nall=All Apps"),
+                        val("options", options),
                         val("value", "pinned"),
                         val("events", "change"),
                         val("class", "w-60"),
@@ -388,15 +391,25 @@ fn row_parts(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
     let all = "sf:square.grid.2x2.fill fd:view-app-grid";
     if launcher.start.style == Style::TwoColumns {
         match launcher.start.is_all {
-            true => add("row-all", "Back", "sf:chevron.left fd:go-previous", false),
-            false => add("row-all", "All Apps", all, true),
+            true => add(
+                "row-all",
+                tr!("Back"),
+                "sf:chevron.left fd:go-previous",
+                false,
+            ),
+            false => add("row-all", tr!("All Apps"), all, true),
         }
         return parts;
     }
-    add("row-all", "All Apps", all, true);
-    add("row-places", "Folders", "fd:folder sf:folder.fill", true);
+    add("row-all", tr!("All Apps"), all, true);
+    add(
+        "row-places",
+        tr!("Folders"),
+        "fd:folder sf:folder.fill",
+        true,
+    );
     if launcher.system().is_some() {
-        add("foot-settings", "Settings", "sf:gearshape.fill", false);
+        add("foot-settings", tr!("Settings"), "sf:gearshape.fill", false);
     }
     parts
 }
@@ -451,7 +464,8 @@ pub(super) fn picture(launcher: &Launcher, id: &str, tile: &Tile, size: f64, pag
         for (i, app) in apps.iter().take(columns * columns).enumerate() {
             let [left, top] =
                 [i % columns, i / columns].map(|n| start + n as f64 * (each + around));
-            let class = format!("absolute left-[{left}px] top-[{top}px] w-[{each}px] h-[{each}px]");
+            let class =
+                format!("absolute start-[{left}px] top-[{top}px] w-[{each}px] h-[{each}px]");
             draw::icon(&format!("{id}-{i}"), launcher.app(app), &class, page);
         }
     });
@@ -494,13 +508,13 @@ fn tile_part(launcher: &Launcher, id: String, tile: &Tile, area: [f64; 4], how: 
         };
         let moves = match how.is_still {
             true => "none".to_owned(),
-            false => format!("left {YIELDS}ms ease-out, top {YIELDS}ms ease-out"),
+            false => format!("start {YIELDS}ms ease-out, top {YIELDS}ms ease-out"),
         };
         let [x, y, width, height] = area;
         let side = |name, value: f64| val(name, format!("{value:.1}"));
         let props = [
             val("class", format!("absolute overflow-clip {inside} {look}")),
-            side("left", x),
+            side("start", x),
             side("top", y),
             side("width", width),
             side("height", height),
@@ -520,7 +534,7 @@ fn tile_part(launcher: &Launcher, id: String, tile: &Tile, area: [f64; 4], how: 
                 picture(launcher, &format!("{id}-icon"), tile, how.icon, page);
                 let mut apps = tile.apps().iter().filter_map(|a| launcher.app(a));
                 let app = apps.find(|a| draw::badge_of(Some(*a)).is_some());
-                let place = "absolute top-[-2px] right-[-2px]";
+                let place = "absolute top-[-2px] end-[-2px]";
                 draw::badge(&format!("{id}-badge"), app, place, page);
             });
             let color = match how {
@@ -571,14 +585,14 @@ fn head_part(at: At, name: &str) -> Part {
         page.view(id, &class, |page| {
             let props = [
                 val("icon", "sf:chevron.left fd:go-previous"),
-                val("label", "Back"),
+                val("label", tr!("Back")),
                 val("variant", "ghost"),
             ];
             page.put("button", &at.id("back"), &props);
             let props = [
                 val("value", name),
-                val("placeholder", "Folder"),
-                val("label", "Name"),
+                val("placeholder", tr!("Folder")),
+                val("label", tr!("Name")),
                 val("spelling", "off"),
                 val("variant", "plain"),
                 val("events", "input, change"),
@@ -662,7 +676,7 @@ impl Launcher {
             head.push(Part::new("view", at.id("none"), |id, page| {
                 page.view(id, "w-full p-6 flex-row justify-center", |page| {
                     let class = "text-sm text-fg-muted";
-                    page.text(&format!("{id}-text"), "No pinned apps", class);
+                    page.text(&format!("{id}-text"), tr!("No pinned apps"), class);
                 });
             }));
         }
@@ -673,8 +687,11 @@ impl Launcher {
             false => vec![val("height", format!("{:.0}", grid.height(count)))],
             true => vec![
                 // Not -0, which is written like that
-                val("translate-x", format!("{:.1}", 0.0 - shown as f64 * width)),
-                val("transition", format!("translate-x {}", FIRM.name())),
+                val(
+                    "translate-start",
+                    format!("{:.1}", 0.0 - shown as f64 * width),
+                ),
+                val("transition", format!("translate-start {}", FIRM.name())),
             ],
         };
         if drawn.sent != sent {
@@ -736,7 +753,7 @@ impl Launcher {
         page.patch_with("view", "results", |page| {
             let class = format!("w-full p-6 {shown} flex-row justify-center");
             page.view("nothing", &class, |page| {
-                page.text("nothing-text", "No results", "text-sm text-fg-muted");
+                page.text("nothing-text", tr!("No results"), "text-sm text-fg-muted");
             });
         });
         let results = draw::results(self, found);
@@ -867,7 +884,7 @@ impl Launcher {
         let [top, right, bottom, left] =
             [Side::Top, Side::Right, Side::Bottom, Side::Left].map(|side| self.taken(side) + 12.0);
         let class = format!(
-            "absolute left-[{left}px] right-[{right}px] top-[{top}px] bottom-[{bottom}px] flex-col \
+            "absolute dir-auto left-[{left}px] right-[{right}px] top-[{top}px] bottom-[{bottom}px] flex-col \
              items-center"
         );
         let mut props = vec![val("order", ORDER), val("class", class)];
@@ -901,7 +918,7 @@ impl Launcher {
 
 /// The panel that all but the full screen are in, with where it comes from. See `draw::screen`.
 pub fn panel_class(launcher: &Launcher) -> String {
-    format!("{} flex-col {PANEL}", size(launcher).1)
+    format!("{} dir-auto flex-col {PANEL}", size(launcher).1)
 }
 
 /// What had the focus has it again afterwards.

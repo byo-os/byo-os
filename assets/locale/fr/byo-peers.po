@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "« {device} » ne l’autorise pas."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "L’autre appareil ne l’autorise pas."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "« {device} » n’a pas confirmé cet appareil. Confirmez-le dans Réglages sur « {device} », puis réessayez."
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "L’autre appareil n’a pas confirmé cet appareil. Confirmez-le dans Réglages sur l’autre appareil, puis réessayez."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "Personne n’a répondu sur « {device} »."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "Personne n’a répondu sur l’autre appareil."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "« {device} » ne le prend pas en charge."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "L’autre appareil ne le prend pas en charge."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "« {device} » est verrouillé."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "L’autre appareil est verrouillé."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "« {device} » est occupé."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "L’autre appareil est occupé."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "« {device} » est hors ligne."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "L’autre appareil est hors ligne."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "L’activité de « {device} » est suspendue."
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "L’autre appareil est en veille."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "La connexion à « {device} » a été perdue."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "La connexion à l’autre appareil a été perdue."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "« {device} » a été signalé comme perdu, rien ne lui est donc envoyé."
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "L’autre appareil a été signalé comme perdu, rien ne lui est donc envoyé."
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "Cette app n’est pas autorisée à utiliser d’autres appareils."
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "Les appareils connectés ne sont pas configurés sur cet ordinateur."
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "Impossible de se connecter à « {device} » : {error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "Impossible de se connecter à l’autre appareil : {error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "Personne n’a répondu sur « {device} ». Réessayez."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "Personne n’a répondu sur l’autre appareil. Réessayez."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "« {device} » est verrouillé. Déverrouillez-le, puis réessayez."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "L’autre appareil est verrouillé. Déverrouillez-le, puis réessayez."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "« {device} » est occupé. Réessayez dans un instant."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "L’autre appareil est occupé. Réessayez dans un instant."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "« {device} » est hors ligne. Vérifiez qu’il est allumé et connecté à un réseau."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "L’autre appareil est hors ligne. Vérifiez qu’il est allumé et connecté à un réseau."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "La connexion à « {device} » a été perdue. Réessayez."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "La connexion à l’autre appareil a été perdue. Réessayez."
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "Le service correspondant n’est pas en cours d’exécution."
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "Cet appareil n’est pas encore prêt pour cela. Réessayez dans un instant."
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "Cet élément n’est plus disponible."
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "Les règles de votre famille ou de votre groupe ne l’autorisent pas."
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "Le code a expiré. Créez-en un nouveau sur l’autre appareil."
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "Ce code a déjà été utilisé. Créez-en un nouveau sur l’autre appareil."
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "Ce code est incorrect. Vérifiez-le, puis réessayez."
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "Le code a été mal saisi trop de fois. Créez-en un nouveau sur l’autre appareil."
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "Ce code est destiné à autre chose. Les codes pour vos propres appareils et ceux pour des personnes sont différents."
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "Les numéros ne correspondaient pas, aucune connexion n’a donc été établie. Quelqu’un sur ce réseau pourrait interférer."
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "L’opération a été annulée sur l’autre appareil."
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "Vous êtes déjà connecté avec cet appareil."
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "Ce code vient de cet appareil. Saisissez-le sur l’autre."
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "Les deux appareils étaient déjà configurés. Choisissez « Retirer cet appareil… » sur l’un d’eux, puis réessayez."
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "Aucun des deux appareils n’était encore configuré. Choisissez « Configurer cet appareil… » sur l’un d’eux, puis réessayez."
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "Les codes courts ne fonctionnent que sur le même réseau sans serveur. Utilisez le code QR ou son texte."
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "Cet élément est trop volumineux pour être envoyé."
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "Le serveur n’a plus assez de place pour cet élément."
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "Ce nom ne peut pas être utilisé. Choisissez-en un autre."
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "Ce nom est déjà pris. Choisissez-en un autre."
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "Ce serveur exige une invitation. Demandez-la à la personne qui l’exploite."
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "Personne n’a cette adresse. Vérifiez-la, puis réessayez."
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "Cette adresse mène à une autre personne qu’auparavant. Demandez à la personne si c’est normal."
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "Cette personne ne vous a pas choisi comme personne de confiance."
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "Choisissez d’abord une phrase secrète pour l’accès à distance."
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "La personne qui s’y trouve n’est pas administrateur de cet appareil."
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "Cet appareil ne vous autorise pas à le gérer."
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "Un adulte doit d’abord donner son accord. La demande lui a été envoyée."
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "Ce mot de passe est trop facile à deviner. Choisissez-en un plus long."
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "L’adresse ou le mot de passe est incorrect. Vérifiez les deux, puis réessayez."
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "Ce serveur ne permet pas de se connecter avec un mot de passe."
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "Vous êtes le seul organisateur. Nommez d’abord quelqu’un d’autre organisateur."
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "L’un de vos appareils a refusé cela."
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "Aucune app ne peut ouvrir cet élément."
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "L’autre appareil a une version différente de BYO/OS. Mettez les deux à jour, puis réessayez."
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "Un problème est survenu. Réessayez."
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "L’autre appareil ne répond pas."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "« {device} » ne répond pas."

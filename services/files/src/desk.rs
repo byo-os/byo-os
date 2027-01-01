@@ -5,6 +5,7 @@
 //! goes, so the compositor can move it there with a transform. It can go somewhere else at any
 //! time on the way, so stacks can be closed again while they still open.
 
+use byo_kit::trn;
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -362,18 +363,18 @@ impl View {
         };
         let is_leaving = look == LEAVING;
         let class =
-            format!("absolute left-0 top-0 flex-col items-center rounded-lg {space} {look}");
+            format!("absolute start-0 top-0 flex-col items-center rounded-lg {space} {look}");
         let mut props = vec![
             val("class", class),
             val("width", grid.tile.0.to_string()),
             val("height", grid.tile.1.to_string()),
-            val("translate-x", x.to_string()),
+            val("translate-start", x.to_string()),
             val("translate-y", y.to_string()),
             val("scale", if is_leaving { SMALL } else { "1" }),
             val("events", if is_stack { STACK_EVENTS } else { FILE_EVENTS }),
             val(
                 "transition",
-                groups::moving(&["translate-x", "translate-y"], delay),
+                groups::moving(&["translate-start", "translate-y"], delay),
             ),
         ];
         flag_if(&mut props, "draggable", self.settings.is_editable);
@@ -484,11 +485,11 @@ impl View {
                     if !before.is_empty() {
                         let from = match before.get(&thing.path) {
                             Some(((x, y), true)) => {
-                                let there = format!("translate-x-[{x}] translate-y-[{y}]");
+                                let there = format!("translate-start-[{x}] translate-y-[{y}]");
                                 format!("{there} scale-[{SMALL}] opacity-0")
                             }
                             Some(((x, y), false)) => {
-                                format!("translate-x-[{x}] translate-y-[{y}]")
+                                format!("translate-start-[{x}] translate-y-[{y}]")
                             }
                             None => format!("scale-[{SMALL}]"),
                         };
@@ -523,7 +524,10 @@ impl View {
                     let scrub = desk.scrub.as_ref().filter(|(p, ..)| *p == thing.path);
                     let top = scrub.map_or(0, |(_, top, _)| (*top).min(inside.len() - 1));
                     let label = match (top, inside.len()) {
-                        (0, count) if is_more(&thing.path) => format!("{count} more"),
+                        (0, count) if is_more(&thing.path) => {
+                            // Translators: Files in a stack below the one that is shown
+                            trn!("{count} more", "{count} more", count)
+                        }
                         (0, count) => format!("{} ({count})", shorten(&name, most - 8)),
                         (top, _) => shorten(&inside[top].name, most),
                     };

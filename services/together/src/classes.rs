@@ -101,7 +101,7 @@ static DOMAINS: [Domain; 66] = [
     domain("photos", "order slideshow import-folders", "", "folders"),
     domain("player", "play-next fit-window", "", ""),
     domain("reader", "font spacing theme justify refresh mark-scrolled images layout", "font-size", "closed folder"),
-    domain("region", "locale clock date temperature units", "", ""),
+    domain("region", "locale language clock date short-date first-day numbers digits currency temperature units", "", ""),
     domain("reminders", "start sort completed remind-at", "", "list"),
     domain("remote-desktop", "", "", "clipboard screens share"),
     domain("screensaver", "saver text", "after display-off sleep-power sleep-battery", "folder"),

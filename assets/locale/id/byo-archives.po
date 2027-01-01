@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "Arsip tipe ini tidak dapat dibuat"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "Program lain mengubah arsip pada saat yang sama"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Folder tidak dapat ditempatkan di dalam dirinya sendiri"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "Item ini hanya tautan ke item lain"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "Ruang disk tidak cukup. Isinya memerlukan {size}."
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "“{name}” hanya {small}, tetapi isinya memerlukan {size} atau lebih. File ini mungkin dibuat untuk memenuhi disk."
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "Arsip ZIP"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "Arsip 7z"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "Arsip tar"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "Arsip tar, {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "Dikompresi dengan {format}"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "Arsip {format}"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "File ini kosong"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "Tipe arsip ini tidak didukung"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "Arsip ini berisi terlalu banyak file"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "Tipe arsip ini memerlukan libarchive, yang belum diinstal"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "Arsip RAR yang dilindungi kata sandi tidak didukung"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "“{name}” tidak dapat diubah"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "Nama ini tidak dapat digunakan dalam arsip"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "Arsip telah berubah. Coba lagi."
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "Ini bukan arsip"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "Arsip ini rusak atau tidak lengkap"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "Arsip ini memerlukan kata sandi"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "Kata sandi salah"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "Operasi tidak dapat diselesaikan: {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "Arsip ini menggunakan fitur yang tidak didukung"

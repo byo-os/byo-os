@@ -3,6 +3,7 @@
 use byo::tree::ObjectTree;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::page::cut;
+use byo_kit::tr;
 
 /// What the page looks at
 pub const TYPES: [&str; 6] = [
@@ -204,7 +205,7 @@ impl Model {
 
     pub fn device(&self, id: &str) -> &str {
         let found = self.devices.iter().find(|d| d.id == id);
-        found.map_or("A removed device", |d| &*d.name)
+        found.map_or(tr!("A removed device"), |d| &*d.name)
     }
 
     /// What a member is called, such as `person:k3…` or `group:family/child`
@@ -214,18 +215,16 @@ impl Model {
             found.filter(|n| !n.is_empty())
         };
         let known = match to.split_once(':') {
-            None if to == "own" => Some("Your devices".to_owned()),
+            None if to == "own" => Some(tr!("Your devices").to_owned()),
             Some(("person", id)) => name(&self.people, id),
             Some(("device", id)) => name(&self.devices, id),
             Some(("group", id)) => match id.split_once('/') {
-                Some((id, role)) => {
-                    name(&self.groups, id).map(|n| format!("{n} ({})", roles(role)))
-                }
+                Some((id, role)) => name(&self.groups, id).map(|group| only(&group, role)),
                 None => name(&self.groups, id),
             },
             _ => None,
         };
-        known.unwrap_or_else(|| "No longer connected".to_owned())
+        known.unwrap_or_else(|| tr!("No longer connected").to_owned())
     }
 
     /// With whom a folder could be shared, without those who have it already
@@ -246,13 +245,13 @@ impl Model {
 }
 
 /// Those that `CONNECTED.md` has. Anyone can write another one into the file.
-fn roles(role: &str) -> String {
+fn only(group: &str, role: &str) -> String {
     match role {
-        "child" => "children".to_owned(),
-        "adult" => "adults".to_owned(),
-        "organizer" => "organizers".to_owned(),
-        "administrator" => "administrators".to_owned(),
-        "member" => "members".to_owned(),
-        other => clean(other),
+        "child" => tr!("{group} (children)", group),
+        "adult" => tr!("{group} (adults)", group),
+        "organizer" => tr!("{group} (organizers)", group),
+        "administrator" => tr!("{group} (administrators)", group),
+        "member" => tr!("{group} (members)", group),
+        other => format!("{group} ({})", clean(other)),
     }
 }

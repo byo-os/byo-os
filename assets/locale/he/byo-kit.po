@@ -1,0 +1,597 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "תוכניות"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "מילונים"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "קולות"
+
+#. Language and speech models
+#: libs/kit/src/component/list.rs
+msgid "Models"
+msgstr "מודלים"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "גופנים"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "עבור ״{name}״ נדרשים כתובת https, SHA-256 ושם"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "התקינו את {name} כדי {to}, על ידי הפעלת {command} במסוף."
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "התקינו את {name} כדי {to}. אפשר להשיג זאת באתר {website}."
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "פקודה זו מצריכה את Homebrew, שאינו מותקן. אפשר להוריד אותו מ-brew.sh."
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "השינוי לא אושר."
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "אין במערכת שלכם אפשרות לבקש כאן סיסמה."
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "שגיאה לא ידועה"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "ייתכן שהמערכת תבקש קודם סיסמה."
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "בעצירה…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "כבר לא ניתן לעצור את ההתקנה."
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew מפעיל את הפקודה הזו:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "מתקין את החבילה ״{name}״ מ-Nixpkgs עבור החשבון שלכם בלבד. אפשר גם להפעיל את הפקודה הזו במסוף, ואז לנסות שוב:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "מתקין את החבילה ״{name}״ ואת התלויות שלה ממקורות החבילות של המערכת."
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "אפשר גם להפעיל את הפקודה הזו במסוף, ואז לנסות שוב:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "הפעילו את הפקודה הזו במסוף, ואז נסו שוב."
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "המקור {from} אינו מציע את {name} למחשב הזה."
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "התקינו את {name} באמצעות מנהל החבילות של המערכת, ואז נסו שוב."
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "בהורדה: {name}…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "בהתקנה: {name}…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "התקינו את {name} כדי {to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "פחות מידע"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "הסתרת ההוראות"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "הצגת ההוראות"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "ניהול הרכיבים…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "בהורדה…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "בהתקנה…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "לא ניתן היה להוריד את {name}: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "לא ניתן היה להתקין את {name}: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "השאלה תוצג פעם אחת בלבד. אפשר לשנות זאת בהגדרות."
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "הסתרת הפרטים"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "הצגת הפרטים"
+
+#. How often something repeats before it ends. People can also type it
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "פעם אחת"
+msgstr[1] "פעמיים"
+msgstr[2] "{count} פעמים"
+
+#: libs/kit/src/dates.rs
+msgid "yesterday at {clock}"
+msgstr "אתמול ב-{clock}"
+
+#: libs/kit/src/dates.rs
+msgid "today at {clock}"
+msgstr "היום ב-{clock}"
+
+#: libs/kit/src/dates.rs
+msgid "tomorrow at {clock}"
+msgstr "מחר ב-{clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "מילים נרדפות"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "ניגודים"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "דומים"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "כללי יותר"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "ספציפי יותר"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "קשורים"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "ראו גם"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "אולי התכוונתם אל"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "זה אינו קובץ"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "שמות לא יכולים להכיל את התווים < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "שמות לא יכולים להסתיים בנקודה או ברווח"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "השם הזה שמור לשימוש Windows"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "שמות לא יכולים להכיל ״/״"
+
+#. The name of the folder for files that others may see
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "ציבורי"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "הסרת {what}"
+
+#: libs/kit/src/formats.rs
+msgid "just now"
+msgstr "הרגע"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute ago"
+msgid_plural "{count} minutes ago"
+msgstr[0] "לפני דקה"
+msgstr[1] "לפני שתי דקות"
+msgstr[2] "לפני {count} דקות"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour ago"
+msgid_plural "{count} hours ago"
+msgstr[0] "לפני שעה"
+msgstr[1] "לפני שעתיים"
+msgstr[2] "לפני {count} שעות"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day ago"
+msgid_plural "{count} days ago"
+msgstr[0] "לפני יום"
+msgstr[1] "לפני יומיים"
+msgstr[2] "לפני {count} ימים"
+
+#: libs/kit/src/formats.rs
+msgid "{count} month ago"
+msgid_plural "{count} months ago"
+msgstr[0] "לפני חודש"
+msgstr[1] "לפני חודשיים"
+msgstr[2] "לפני {count} חודשים"
+
+#: libs/kit/src/formats.rs
+msgid "{count} year ago"
+msgid_plural "{count} years ago"
+msgstr[0] "לפני שנה"
+msgstr[1] "לפני שנתיים"
+msgstr[2] "לפני {count} שנים"
+
+#. After the names of people or things: “Ana, Ben and 3 more”
+#: libs/kit/src/formats.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "עוד אחד"
+msgstr[1] "עוד שניים"
+msgstr[2] "עוד {count}"
+
+#. Two of a list with more than two things
+#: libs/kit/src/formats.rs
+msgid "{start}, {next}"
+msgstr "{start}, {next}"
+
+#. The end of a list of things
+#: libs/kit/src/formats.rs
+msgid "{start} and {last}"
+msgstr "{start} ו-{last}"
+
+#: libs/kit/src/formats.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "בייט אחד"
+msgstr[1] "שני בייטים"
+msgstr[2] "{count} בייטים"
+
+#. How much is done or used: “3.1 of 16.0 GB”
+#: libs/kit/src/formats.rs
+msgid "{done} of {total}"
+msgstr "{done} מתוך {total}"
+
+#: libs/kit/src/formats.rs
+msgid "a few seconds remaining"
+msgstr "נותרו כמה שניות"
+
+#: libs/kit/src/formats.rs
+msgid "{count} second remaining"
+msgid_plural "{count} seconds remaining"
+msgstr[0] "נותרה שנייה אחת"
+msgstr[1] "נותרו שתי שניות"
+msgstr[2] "נותרו {count} שניות"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute remaining"
+msgid_plural "{count} minutes remaining"
+msgstr[0] "נותרה דקה אחת"
+msgstr[1] "נותרו שתי דקות"
+msgstr[2] "נותרו {count} דקות"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour remaining"
+msgid_plural "{count} hours remaining"
+msgstr[0] "נותרה שעה אחת"
+msgstr[1] "נותרו שעתיים"
+msgstr[2] "נותרו {count} שעות"
+
+#. Both are short, as in “2 h 15 min”.
+#: libs/kit/src/formats.rs
+msgid "{hours} h {minutes} min remaining"
+msgstr "נותרו {hours} שע׳ ו-{minutes} דק׳"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day remaining"
+msgid_plural "{count} days remaining"
+msgstr[0] "נותר יום אחד"
+msgstr[1] "נותרו יומיים"
+msgstr[2] "נותרו {count} ימים"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "אנשי קשר"
+
+#. Events in a calendar
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "אירועים"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "תזכורות"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "דואר"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "הודעות"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "סימניות"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "היסטוריה"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "מכשירים אחרים"
+
+#. The state of a device
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "בשינה"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "לא מקוון"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "מחשב נייד"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "מחשב שולחני"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "טאבלט"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "שרת"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "מכשיר ללא שם"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "השירות לחיבורים מרוחקים אינו פועל."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "המכשיר ״{name}״ כבר לא מקושר למכשיר הזה."
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "לא ניתן היה להתחבר אל ״{name}״."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "המכשיר ״{name}״ אינו מאפשר גישה מרחוק."
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr ""
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr ""
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "הגדרות {app}"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "בחירת תיקייה"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "סרגל הצד"
+
+#. The verb: has mistakes in a text corrected
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "הגהה"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "שכתוב"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "קיצור הניסוח"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "ניסוח ידידותי"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "ניסוח מקצועי"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "הטקסט השתנה"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "הטקסט המקורי השתנה בינתיים, ולכן הוא לא הוחלף."
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "הטקסט ארוך מדי"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "בחרו קטע קצר יותר מתוכו."
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "כלי הכתיבה לא זמינים"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "בדקו את ההגדרות של כלי הכתיבה."
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "חיפוש ״{text}״ במילון"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "תיאור השינוי הרצוי…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "סיכום"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "פתיחה בתרגום"
+
+#. A submenu with languages, which translates the text
+#: libs/kit/src/text_tools.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "תרגום"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "כלי הכתיבה"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "עצירת ההקראה"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "הקראת הבחירה"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "הקראת הטקסט"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "התחלת הכתבה"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "לא ניתן להעביר את אמצעי האחסון הזה לפח"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "לאמצעי האחסון הזה אין פח"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "אין לכם הרשאה להשתמש בפח של אמצעי האחסון הזה"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "אין לכם הרשאה."
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "הפריט כבר לא קיים."
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "אמצעי האחסון מיועד לקריאה בלבד."
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "כבר קיים פריט בשם הזה."
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "הפריט נמצא בשימוש."
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "הפח נמצא באמצעי אחסון אחר."
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "אין פעולה לבטל."
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "תוכנית אחרת שינתה זאת בינתיים, ולכן לא ניתן לבטל את הפעולה."
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Mini"
+msgstr "זעיר"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Small"
+msgstr "קטן"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Medium"
+msgstr "בינוני"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Large"
+msgstr "גדול"
+
+#~ msgid "Translate"
+#~ msgstr "תרגום"
+
+#~ msgid "Speech Models"
+#~ msgstr "מודלים של דיבור"

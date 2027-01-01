@@ -1,0 +1,714 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "New Project"
+msgstr "Dự án mới"
+
+#: apps/video-editor/src/draw.rs
+msgid "Open Project…"
+msgstr "Mở dự án…"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Save Project"
+msgstr "Lưu dự án"
+
+#: apps/video-editor/src/draw.rs
+msgid "Save Project As…"
+msgstr "Lưu dự án thành…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos or Audio…"
+msgstr "Thêm video hoặc âm thanh…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio Only…"
+msgstr "Chỉ xuất âm thanh…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Share Last Export…"
+msgstr "Chia sẻ bản xuất gần nhất…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Split at Playhead"
+msgstr "Tách tại đầu phát"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim Start to Playhead"
+msgstr "Cắt ngắn phần đầu đến đầu phát"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim End to Playhead"
+msgstr "Cắt ngắn phần cuối đến đầu phát"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Clip"
+msgstr "Clip"
+
+#. The verb: cut off the edges of a picture
+#: apps/video-editor/src/draw.rs
+msgid "Crop"
+msgstr "Cắt xén"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Horizontally"
+msgstr "Lật ngang"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Vertically"
+msgstr "Lật dọc"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate Missing File…"
+msgstr "Định vị tệp bị thiếu…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Audio…"
+msgstr "Thêm âm thanh…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Remove Added Audio"
+msgstr "Gỡ bỏ âm thanh đã thêm"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original Audio"
+msgstr "Âm thanh gốc"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Phát lại"
+
+#: apps/video-editor/src/draw.rs
+msgid "Play or Pause"
+msgstr "Phát hoặc tạm dừng"
+
+#. Plays the video backwards
+#: apps/video-editor/src/draw.rs
+msgid "Rewind"
+msgstr "Tua lại"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fast Forward"
+msgstr "Tua đi"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Frame"
+msgstr "Khung hình trước"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Frame"
+msgstr "Khung hình tiếp theo"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Cut"
+msgstr "Điểm cắt trước"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Cut"
+msgstr "Điểm cắt tiếp theo"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to Start"
+msgstr "Đi tới đầu"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to End"
+msgstr "Đi tới cuối"
+
+#: apps/video-editor/src/draw.rs
+msgid "Show Details"
+msgstr "Hiển thị chi tiết"
+
+#. Any proportions when cropping
+#: apps/video-editor/src/draw.rs
+msgctxt "crop"
+msgid "Free"
+msgstr "Tự do"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Gốc"
+
+#: apps/video-editor/src/draw.rs
+msgid "16:9 (widescreen)"
+msgstr "16:9 (màn hình rộng)"
+
+#: apps/video-editor/src/draw.rs
+msgid "9:16 (portrait)"
+msgstr "9:16 (dọc)"
+
+#: apps/video-editor/src/draw.rs
+msgid "1:1 (square)"
+msgstr "1:1 (vuông)"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Video Editor"
+msgstr "Trình sửa video"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Export"
+msgstr "Xuất"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Add Videos or Audio"
+msgstr "Thêm video hoặc âm thanh"
+
+#: apps/video-editor/src/draw.rs
+msgid "Delete Clip"
+msgstr "Xóa clip"
+
+#: apps/video-editor/src/draw.rs
+msgid "The file may have been moved, renamed or deleted, or can’t be read."
+msgstr "Có thể tệp đã bị di chuyển, đổi tên hoặc xóa, hoặc không thể đọc được."
+
+#: apps/video-editor/src/draw.rs
+msgid "Preview unavailable"
+msgstr "Không thể xem trước"
+
+#: apps/video-editor/src/draw.rs
+msgid "You may still be able to export it."
+msgstr "Có thể bạn vẫn xuất được."
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/export.rs
+msgid "Audio only"
+msgstr "Chỉ âm thanh"
+
+#: apps/video-editor/src/draw.rs
+msgid "The picture is black here."
+msgstr "Hình ở đây màu đen."
+
+#. Lets someone choose a file that can’t be found any more
+#: apps/video-editor/src/draw.rs
+msgid "Locate…"
+msgstr "Định vị…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Opening…"
+msgstr "Đang mở…"
+
+#: apps/video-editor/src/draw.rs
+msgid "No Videos"
+msgstr "Không có video"
+
+#: apps/video-editor/src/draw.rs
+msgid "Drop videos here"
+msgstr "Thả video vào đây"
+
+#: apps/video-editor/src/draw.rs
+msgid "Cut, combine and crop videos, and convert them to other formats. The original files aren’t changed."
+msgstr "Cắt, kết hợp, cắt xén video và chuyển đổi sang các định dạng khác. Các tệp gốc không bị thay đổi."
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos…"
+msgstr "Thêm video…"
+
+#: apps/video-editor/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} điểm ảnh"
+
+#: apps/video-editor/src/draw.rs
+msgid "Aspect ratio"
+msgstr "Tỷ lệ khung hình"
+
+#: apps/video-editor/src/draw.rs
+msgid "Apply to All Clips"
+msgstr "Áp dụng cho tất cả clip"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/video-editor/src/draw.rs
+msgid "Change Crop…"
+msgstr "Thay đổi vùng cắt xén…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop…"
+msgstr "Cắt xén…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Clip audio"
+msgstr "Âm thanh của clip"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume"
+msgstr "Âm lượng"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume above 100% can only be heard in the exported file."
+msgstr "Âm lượng trên 100% chỉ nghe được trong tệp đã xuất."
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio track"
+msgstr "Track âm thanh"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade in"
+msgstr "Hiện dần"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade out"
+msgstr "Mờ dần"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Normal"
+msgstr "Bình thường"
+
+#: apps/video-editor/src/draw.rs
+msgid "Speed"
+msgstr "Tốc độ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Project audio"
+msgstr "Âm thanh của dự án"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio…"
+msgstr "Xuất âm thanh…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Reading files…"
+msgstr "Đang đọc tệp…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Exported “{name}” ({size})"
+msgstr "Đã xuất “{name}” ({size})"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "Đang xuất “{name}”"
+
+#: apps/video-editor/src/draw.rs
+msgid "Do you want to save this project?"
+msgstr "Bạn có muốn lưu dự án này không?"
+
+#: apps/video-editor/src/draw.rs
+msgid "Your edits will be lost if you don’t save them. The original videos aren’t changed."
+msgstr "Các chỉnh sửa của bạn sẽ bị mất nếu bạn không lưu. Các video gốc không bị thay đổi."
+
+#: apps/video-editor/src/draw.rs
+msgid "About {size}"
+msgstr "Khoảng {size}"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "Một số clip là HDR, phiên bản ffmpeg này không thể chuyển đổi tốt (không có zscale). Màu sắc sẽ nhạt hơn."
+
+#: apps/video-editor/src/draw.rs
+msgid "Fewer Options"
+msgstr "Ít tùy chọn hơn"
+
+#: apps/video-editor/src/draw.rs
+msgid "More Options"
+msgstr "Thêm tùy chọn"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/giây"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio bit rate"
+msgstr "Tốc độ bit âm thanh"
+
+#: apps/video-editor/src/draw.rs
+msgid "Format"
+msgstr "Định dạng"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "size"
+msgid "Original"
+msgstr "Gốc"
+
+#: apps/video-editor/src/draw.rs
+msgid "Resolution"
+msgstr "Độ phân giải"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Original"
+msgstr "Gốc"
+
+#: apps/video-editor/src/draw.rs
+msgid "Frame rate"
+msgstr "Tốc độ khung hình"
+
+#: apps/video-editor/src/draw.rs
+msgid "Codec"
+msgstr "Codec"
+
+#. What the exported video should have: a certain quality or a certain file size
+#: apps/video-editor/src/draw.rs
+msgid "Target"
+msgstr "Mục tiêu"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "Quality"
+msgstr "Chất lượng"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "File size"
+msgstr "Kích cỡ tệp"
+
+#: apps/video-editor/src/draw.rs
+msgid "Use hardware encoding if available"
+msgstr "Dùng mã hóa bằng phần cứng nếu có"
+
+#: apps/video-editor/src/draw.rs
+msgid "Much faster, but the file is slightly larger."
+msgstr "Nhanh hơn nhiều nhưng tệp hơi lớn hơn."
+
+#: apps/video-editor/src/draw.rs
+msgid "WebM uses Opus audio."
+msgstr "WebM dùng âm thanh Opus."
+
+#: apps/video-editor/src/export.rs
+msgid "High quality, almost no visible loss"
+msgstr "Chất lượng cao, gần như không thấy suy giảm"
+
+#: apps/video-editor/src/export.rs
+msgid "Web, plays everywhere"
+msgstr "Web, phát được ở mọi nơi"
+
+#: apps/video-editor/src/export.rs
+msgid "Smallest file size"
+msgstr "Kích cỡ tệp nhỏ nhất"
+
+#: apps/video-editor/src/export.rs
+msgid "Animated GIF, without sound"
+msgstr "GIF động, không có âm thanh"
+
+#: apps/video-editor/src/export.rs
+msgid "Without encoding, fast and lossless"
+msgstr "Không mã hóa, nhanh và không suy giảm"
+
+#: apps/video-editor/src/export.rs
+msgid "H.264 (most compatible)"
+msgstr "H.264 (tương thích nhất)"
+
+#: apps/video-editor/src/export.rs
+msgid "HEVC (about half the size)"
+msgstr "HEVC (khoảng một nửa kích cỡ)"
+
+#: apps/video-editor/src/export.rs
+msgid "AV1 (even smaller, but slow)"
+msgstr "AV1 (còn nhỏ hơn nhưng chậm)"
+
+#: apps/video-editor/src/export.rs
+msgid "QuickTime (MOV)"
+msgstr "QuickTime (MOV)"
+
+#: apps/video-editor/src/export.rs
+msgid "Matroska (MKV)"
+msgstr "Matroska (MKV)"
+
+#: apps/video-editor/src/export.rs
+msgid "FLAC (lossless)"
+msgstr "FLAC (không suy giảm)"
+
+#: apps/video-editor/src/export.rs
+msgid "WAV (lossless)"
+msgstr "WAV (không suy giảm)"
+
+#: apps/video-editor/src/export.rs
+msgid "Same as original"
+msgstr "Giống bản gốc"
+
+#: apps/video-editor/src/export.rs
+msgid "There’s nothing to export."
+msgstr "Không có gì để xuất."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips from different files requires encoding."
+msgstr "Việc kết hợp clip từ các tệp khác nhau cần mã hóa."
+
+#: apps/video-editor/src/export.rs
+msgid "The clips use different audio tracks."
+msgstr "Các clip dùng track âm thanh khác nhau."
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "Việc cắt xén, xoay, hiệu ứng mờ dần và thay đổi tốc độ hoặc âm lượng cần mã hóa."
+
+#: apps/video-editor/src/export.rs
+msgid "Added audio requires encoding."
+msgstr "Âm thanh đã thêm cần mã hóa."
+
+#: apps/video-editor/src/export.rs
+msgid "This project has no picture. Choose “Audio only” instead."
+msgstr "Dự án này không có hình. Hãy chọn “Chỉ âm thanh”."
+
+#: apps/video-editor/src/export.rs
+msgid "This format can’t be cut precisely without encoding."
+msgstr "Không thể cắt chính xác định dạng này nếu không mã hóa."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips of a rotated video requires encoding."
+msgstr "Việc kết hợp clip của một video đã xoay cần mã hóa."
+
+#: apps/video-editor/src/export.rs
+msgid "Still checking where this video can be cut."
+msgstr "Vẫn đang kiểm tra những vị trí có thể cắt video này."
+
+#: apps/video-editor/src/export.rs
+msgid "All cuts are exact."
+msgstr "Tất cả các điểm cắt đều chính xác."
+
+#: apps/video-editor/src/export.rs
+msgid "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "Video sẽ bắt đầu {way, select, earlier {sớm hơn} other {muộn hơn}} {much} giây, tại {there} thay vì {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "Một clip sẽ bắt đầu {way, select, earlier {sớm hơn} other {muộn hơn}} {much} giây, tại {there} thay vì {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count} clip sẽ không bắt đầu tại điểm bạn cắt. Clip đầu tiên bắt đầu {way, select, earlier {sớm hơn} other {muộn hơn}} {much} giây, tại {there} thay vì {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "Exact cuts require encoding."
+msgstr "Cắt chính xác cần mã hóa."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining several clips requires encoding."
+msgstr "Việc kết hợp nhiều clip cần mã hóa."
+
+#: apps/video-editor/src/export.rs
+msgid "Fades and speed or volume changes require encoding."
+msgstr "Hiệu ứng mờ dần và thay đổi tốc độ hoặc âm lượng cần mã hóa."
+
+#: apps/video-editor/src/export.rs
+msgid "The project’s audio differs from the file’s audio."
+msgstr "Âm thanh của dự án khác với âm thanh của tệp."
+
+#: apps/video-editor/src/export.rs
+msgid "This clip has no audio."
+msgstr "Clip này không có âm thanh."
+
+#: apps/video-editor/src/export.rs
+msgid "No audio format supports {codec}."
+msgstr "Không có định dạng âm thanh nào hỗ trợ {codec}."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/job.rs
+#: apps/video-editor/src/main.rs
+msgid "“{name}” no longer exists."
+msgstr "“{name}” không còn tồn tại."
+
+#: apps/video-editor/src/export.rs
+msgid "You can export up to {most} clips at once. Export the project in parts, then combine them."
+msgstr "Bạn có thể xuất tối đa {most} clip cùng lúc. Hãy xuất dự án thành từng phần rồi kết hợp lại."
+
+#: apps/video-editor/src/export.rs
+msgid "This folder’s name contains unsupported characters."
+msgstr "Tên của thư mục này chứa các ký tự không được hỗ trợ."
+
+#: apps/video-editor/src/export.rs
+msgid "No file format supports this audio."
+msgstr "Không có định dạng tệp nào hỗ trợ âm thanh này."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/main.rs
+msgid "This project has no audio."
+msgstr "Dự án này không có âm thanh."
+
+#: apps/video-editor/src/export.rs
+msgid "This version of ffmpeg doesn’t include “{encoder}”."
+msgstr "Phiên bản ffmpeg này không có “{encoder}”."
+
+#: apps/video-editor/src/export.rs
+msgid "{size} MB is too small for {length} of video."
+msgstr "{size} MB là quá nhỏ cho video dài {length}."
+
+#: apps/video-editor/src/job.rs
+msgid "This file is used in the project. Choose another name."
+msgstr "Tệp này đang được dùng trong dự án. Hãy chọn tên khác."
+
+#: apps/video-editor/src/job.rs
+msgid "This version of ffmpeg can’t encode {codec} video."
+msgstr "Phiên bản ffmpeg này không thể mã hóa video {codec}."
+
+#: apps/video-editor/src/job.rs
+msgid "No suitable encoder is available."
+msgstr "Không có bộ mã hóa phù hợp."
+
+#: apps/video-editor/src/job.rs
+msgid "The file can’t be written: {error}"
+msgstr "Không thể ghi tệp: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t save the project: {error}"
+msgstr "Không thể lưu dự án: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open “{name}”. {error}"
+msgstr "Không thể mở “{name}”. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t add “{name}”. {error}"
+msgstr "Không thể thêm “{name}”. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "{count} other file also failed."
+msgid_plural "{count} other files also failed."
+msgstr[0] "{count} tệp khác cũng không thành công."
+
+#: apps/video-editor/src/main.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/video-editor/src/main.rs
+msgid "Videos and audio"
+msgstr "Video và âm thanh"
+
+#: apps/video-editor/src/main.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/video-editor/src/main.rs
+msgid "Open Project"
+msgstr "Mở dự án"
+
+#: apps/video-editor/src/main.rs
+msgid "Projects"
+msgstr "Dự án"
+
+#: apps/video-editor/src/main.rs
+msgid "Add Audio"
+msgstr "Thêm âm thanh"
+
+#: apps/video-editor/src/main.rs
+msgid "Audio"
+msgstr "Âm thanh"
+
+#: apps/video-editor/src/main.rs
+msgid "{name} (edited)"
+msgstr "{name} (đã chỉnh sửa)"
+
+#: apps/video-editor/src/main.rs
+msgid "Locate “{name}”"
+msgstr "Định vị “{name}”"
+
+#: apps/video-editor/src/main.rs
+msgid "Checking ffmpeg…"
+msgstr "Đang kiểm tra ffmpeg…"
+
+#: apps/video-editor/src/main.rs
+msgid "Exported “{name}”"
+msgstr "Đã xuất “{name}”"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "Không thể xuất “{name}”. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Export failed"
+msgstr "Xuất không thành công"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open another app: {error}"
+msgstr "Không thể mở ứng dụng khác: {error}"
+
+#: apps/video-editor/src/media.rs
+msgid "This file has no video or audio."
+msgstr "Tệp này không có video hoặc âm thanh."
+
+#: apps/video-editor/src/media.rs
+msgid "Its duration is unknown. The file may be incomplete or still recording."
+msgstr "Không xác định được thời lượng của tệp. Có thể tệp không đầy đủ hoặc vẫn đang được ghi."
+
+#: apps/video-editor/src/media.rs
+msgid "Track {number}"
+msgstr "Track {number}"
+
+#: apps/video-editor/src/project.rs
+msgid "This project was created by a newer version of Video Editor."
+msgstr "Dự án này được tạo bằng một phiên bản mới hơn của Trình sửa video."
+
+#: apps/video-editor/src/project.rs
+#: apps/video-editor/src/store.rs
+msgid "This isn’t a Video Editor project."
+msgstr "Đây không phải là dự án của Trình sửa video."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg isn’t installed"
+msgstr "ffmpeg chưa được cài đặt"
+
+#: apps/video-editor/src/tools.rs
+msgid "Install the Homebrew version: brew install ffmpeg"
+msgstr "Cài đặt phiên bản Homebrew: brew install ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman (openSUSE) include it."
+msgstr "Một số bản phân phối Linux không có thành phần này. Các phiên bản từ RPM Fusion (Fedora) và Packman (openSUSE) có."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg is installed but isn’t working. Try reinstalling it."
+msgstr "ffmpeg đã được cài đặt nhưng không hoạt động. Hãy thử cài đặt lại."
+
+#: apps/video-editor/src/tools.rs
+msgid "Couldn’t start ffmpeg: {error}"
+msgstr "Không thể khởi động ffmpeg: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "The file can’t be found."
+msgstr "Không tìm thấy tệp."
+
+#: apps/video-editor/src/tools.rs
+msgid "Reading the file took too long."
+msgstr "Việc đọc tệp mất quá nhiều thời gian."
+
+#: apps/video-editor/src/tools.rs
+msgid "The disk is full."
+msgstr "Đĩa đã đầy."
+
+#: apps/video-editor/src/tools.rs
+msgid "You don’t have permission to read or write one of the files."
+msgstr "Bạn không có quyền đọc hoặc ghi một trong các tệp."
+
+#: apps/video-editor/src/tools.rs
+msgid "This version of ffmpeg doesn’t support this."
+msgstr "Phiên bản ffmpeg này không hỗ trợ việc này."
+
+#: apps/video-editor/src/tools.rs
+msgid "One of the files is damaged or incomplete."
+msgstr "Một trong các tệp bị hỏng hoặc không đầy đủ."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg reported: {error}"
+msgstr "ffmpeg đã báo cáo: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg gặp lỗi mà không có thông báo lỗi."
+
+#~ msgid "Free"
+#~ msgstr "Trống"
+
+#~ msgid "Original"
+#~ msgstr "Bản gốc"
+
+#~ msgid "Normal"
+#~ msgstr "Bình thường"
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "{count} clip sẽ bắt đầu sớm hơn điểm bạn cắt. Clip đầu tiên bắt đầu {way, select, earlier {sớm hơn} other {muộn hơn}} {much} giây, tại {there} thay vì {wanted}."

@@ -1,0 +1,815 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "Lägg till plats …"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "Erbjud lagring …"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "Spara nyckel för säkerhetskopior …"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "Välj lösenord …"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "Säkerhetskopia"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "Säkerhetskopiera nu"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "Pausa i en dag"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "Ta bort plats …"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Historik"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "Visa filer"
+
+#. Goes to the backup before this one
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "Tidigare"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "Senare"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "Återställ"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "Återställ till …"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "Återställ alla filer …"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "Säkerhetskopior"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "Lägg till plats"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "Säkerhetskopierade filer"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "Säkerhetskopior från andra"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "Ta bort plats"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "Säkerhetskopierar … {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "Säkerhetskopierar …"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "Säkerhetskopieringen misslyckades"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "Ingen säkerhetskopia än"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "Tjänsten för säkerhetskopiering körs inte"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "Säkerhetskopiera ändå"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "Säkerhetskopiering"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "Se filerna som de var och återställ dem."
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "Tidigare versioner"
+
+#. There has been no backup yet
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "Inga än"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "Senaste säkerhetskopian"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "Pausad till {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "Endast när du startar det"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "Så snart som möjligt"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "Nästa säkerhetskopia"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "Äldsta säkerhetskopian"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "Dina filer"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{free} av {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "Tillgängligt"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "Dina enheter kan öppna säkerhetskopiorna. Nyckeln öppnar dem också."
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "Bara den här datorn kan öppna säkerhetskopiorna. Om du förlorar den behöver du nyckeln."
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "Nyckel för säkerhetskopior"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "Andra användare eller program tillåter inte åtkomst till dem."
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "Filer som inte säkerhetskopierades"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "De raderades där, inte av den här datorn."
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "Säkerhetskopior som har försvunnit"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "Någon måste bekräfta"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "Tillåt omedelbart"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "Tillåt efter 1 dag"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "Tillåt efter 3 dagar"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "Tillåt efter 7 dagar"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "Tillåt efter 14 dagar"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "Efter återställning av kontot"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "Om du förlorar alla dina enheter kan den nya enheten där du återställer kontot återställa de här säkerhetskopiorna."
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "”{device}” vill läsa de här säkerhetskopiorna"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "Ditt konto återställdes på den."
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "Säkerhetskopiera den här datorn"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "Välj var krypterade kopior av filerna ska förvaras. Därefter sker det automatiskt."
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "Ställer in …"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "Skivor"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "{free} av {total} tillgängligt"
+
+#. A button that chooses this disk or device for backups
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "Använd"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "En skiva som inte sitter i den här datorn är säkrare."
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "Annan mapp"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "Offline"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "Otillräckligt ledigt utrymme"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "{size} tillgängligt"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "Kontrollerar …"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}, {state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "Installera version 0.17 eller senare."
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "Säkerhetskopiering till enheter kräver en nyare version av restic"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "Återställ från en annan dator"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "Skiva eller mapp"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "Okänd dator"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "På ”{device}”, {size}, {time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "Du kan be om att få återställa säkerhetskopiorna där."
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "Du kan be om att få återställa säkerhetskopiorna där. Det tar {count} dag."
+msgstr[1] "Du kan be om att få återställa säkerhetskopiorna där. Det tar {count} dagar."
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "Tillgängligt från {time}"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "En av dina enheter har nekat detta."
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "Någon måste bekräfta den här datorn där först."
+
+#: apps/backup/src/draw.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "Begär"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{size} i {count} fil"
+msgstr[1] "{size} i {count} filer"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "Beräknar …"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "Säkerhetskopieras"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "Hemmapp"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "Till exempel en på en annan skiva"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "Andra mappar"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "Säkerhetskopiera också"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "Cacher, papperskorgen och sådant som kan hämtas eller byggas på nytt säkerhetskopieras aldrig."
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "Säkerhetskopieras inte"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "Uteslut …"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "Dina andra enheter, eller personer som du litar på, kan förvara sina säkerhetskopior på den här datorn. De är krypterade, så du kan inte läsa dem."
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "Lagring för andra"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "”{name}” är inte ansluten."
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "{size} används"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "Ändra storlek …"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "Sluta erbjuda …"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "Inga säkerhetskopior än"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "Okänd enhet"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}, senast sedd {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "Återställ raderade …"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "Letar efter tidigare versioner …"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "Inga andra versioner av mappen"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} av {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "Säkerhetskopiera till ”{name}”"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "Säkerhetskopiera"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "Eget"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "Ett starkt skapas åt dig."
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "Lösenordet öppnar säkerhetskopiorna om du förlorar den här datorn. Förvara det någon annanstans och visa det inte för någon."
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "QR-kod"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "Nyckel för säkerhetskopior"
+
+#. Label: the person who may store backups here
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "För"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "Upp till"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "Den här datorn"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name} ({size} tillgängligt)"
+
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr "På"
+
+#. The verb: the button that lets others store backups here
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "Erbjud"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "Erbjud lagring"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "Lösenord:"
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "bara i koden nedan"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "Den här sidan öppnar datorns säkerhetskopior om du förlorar den."
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "Öppna Säkerhetskopior på en ny dator, välj ”Lägg till plats” och markera skivan eller enheten med säkerhetskopian. Ange sedan det här lösenordet eller skanna koden."
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "Alla som har den här sidan och säkerhetskopian kan läsa dina filer. Förvara den på en säker plats."
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "Mina enheter"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "Tjänsten för säkerhetskopiering svarar inte."
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "Lösenordet är fel"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "Säkerhetskopian har ett lösenord"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "Ange lösenordet från den andra datorns nyckel för säkerhetskopior."
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "Det går inte att öppna säkerhetskopian"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "Det går inte att ställa in säkerhetskopiering"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "Det går inte att återställa filerna"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "Det går inte att visa nyckeln för säkerhetskopior"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "Det används för alla säkerhetskopior som du ställer in från och med nu. Utan det kan ingen öppna dem, så förvara det säkert."
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "Lösenordet har angetts"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "Det går inte att använda det här lösenordet"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "Enheten är offline."
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "Du kan bara ändra detta på själva enheten."
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "Den andra enheten har en äldre version av BYO/OS."
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "Tjänsten för anslutna enheter körs inte."
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "Något gick fel. Försök igen."
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "{count} fil behövde inte återställas."
+msgstr[1] "{count} filer behövde inte återställas."
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "{count} fil fick ett annat namn eftersom det finns en annan fil med samma namn."
+msgstr[1] "{count} filer fick andra namn eftersom det finns andra filer med samma namn."
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "Logga ut och logga in igen för att använda de återställda inställningarna."
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "{count} fil kunde inte återställas."
+msgstr[1] "{count} filer kunde inte återställas."
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "{count} fil återställdes"
+msgstr[1] "{count} filer återställdes"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "Det går inte att ändra storleken"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "Ange ett heltal på minst 1 GB."
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "Välj en mapp för säkerhetskopior"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "Välj en skiva eller mapp med en säkerhetskopia"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "Uteslut en mapp"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "Uteslut"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "Lägg till en mapp"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "Återställ till"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "Det går inte att använda den här mappen"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "Välj en mapp på den här datorn."
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "Det går inte att ändra vad som händer efter återställning av kontot"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "Spara nyckel för säkerhetskopior"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "Det går inte att skriva ut nyckeln för säkerhetskopior"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "Det går inte att spara nyckeln för säkerhetskopior"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "{size} används. Ange den nya storleken i GB."
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "Ändra storleken för ”{name}”"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "Storlek i GB"
+
+#. The verb, on a button
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "Ändra"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "Vill du sluta lagra säkerhetskopior av dina enheter?"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "Vill du sluta erbjuda lagring för ”{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "Alla deras säkerhetskopior på den här datorn raderas permanent."
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "Radera säkerhetskopior"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "Vill du återställa raderade säkerhetskopior av ”{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "{count} objekt som har raderats sedan {time} kommer tillbaka. Det tar mer utrymme men gör ingen skada."
+msgstr[1] "Alla {count} objekt som har raderats sedan {time} kommer tillbaka. Det tar mer utrymme men gör ingen skada."
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "Vill du radera säkerhetskopiorna av ”{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "De raderas permanent. Enheten kan börja om med en ny säkerhetskopia."
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "Vanligtvis skapas ett starkt lösenord åt dig. Om du väljer ett eget och glömmer det kan ingen öppna säkerhetskopiorna. Det måste ha minst 12 tecken."
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "Välj ett lösenord för säkerhetskopiorna"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "Välj"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "Vill du ta bort ”{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "Inget raderas. Du kan lägga till platsen igen senare."
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "Inga fler säkerhetskopior skickas dit. De som finns där raderas inte, men du behöver deras lösenord för att öppna dem."
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "Vill du återställa alla filer från ”{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "Den senaste säkerhetskopian kopieras till hemmappen. Filer som finns där blir kvar, men inställningar ersätts av dem från säkerhetskopian."
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "Det går inte att be om säkerhetskopiorna"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "Det går inte att neka detta"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "Det går inte att öppna filen"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "Säkerhetskopiera automatiskt"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "Säkerhetskopiera vid batteridrift"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "Så länge laddningen är över 50 %"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "Använd nätverk som kan medföra kostnader"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "Hastighet för att skicka upp"
+
+#. How fast backups may be uploaded
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "Obegränsad"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/s"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/s"
+
+#~ msgid "Ask"
+#~ msgstr "Fråga"

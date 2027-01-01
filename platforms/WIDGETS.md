@@ -31,7 +31,8 @@ The object also says what people have chosen in the system around the app, if th
 
 - **Flags** are there without a value, or not there. Numbers are plain, such as `0.5`. A prop that isn't there has the meaning that the table says, or none. Ignore props that you don't know.
 - **`options`** has a line for each: `value=label`. Only the first `=` counts, and every line has one. In a `select`, a line that is only `-` is a separator.
-- **Icons** are names for an [`icon`](../services/icons/ICONS.md), with spaces between them, such as `sf:xmark fd:window-close`. Take the first that the platform has (`sf:` on Apple's, `fd:` with GTK and Qt), or
+- **Icons** are names for an [`icon`](../services/icons/ICONS.md), with spaces between them, such as `sf:xmark fd:window-close`. Take the first that the platform has (`sf:` on Apple's, `fd:` with GTK and Qt). After names of other libraries, such as `md:`, the engine has added
+  those that mean the same. Or
   say that there is none: with `Input::Widget`, `event: "no-icon"`, and as props the `icon` and the `size` that one would have. Only do that if one misses it, as there are no words, or others next to it have one.
   The daemon then puts one of ours into the widget, and the widget gets the flag `drawn-icon`: leave space for an icon in the same place, but draw neither that nor words instead.
 - **Size**: without a size in `class`, the widget is as large as it wants to be. Tell the engine again if that changes, such as with another `label`.

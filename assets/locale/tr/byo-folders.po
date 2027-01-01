@@ -1,0 +1,349 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "Paylaşılan klasörler"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "Klasör listesi kaydedilemiyor: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "Bu klasör “{folder}” klasörüyle çakışıyor."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "Başka bir servis bu klasörü zaten eşzamanlıyor."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "Bu adla bilinen kimse yok."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "Bu, başka bir aygıtın klasörünün kopyası. Özgün klasörü paylaşın."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing yüklü değil."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "Başkalarıyla paylaşılan klasörler için Syncthing 2.2 veya daha yenisi gerekir."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Syncthing başlatılamıyor."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "Şifreli kopyanın parolası okunamıyor: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "Şifreli kopya orada istenmiyor."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "Orada şifreli kopya için yeterli alan yok."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "Şifreli kopyaya orada izin verilmiyor."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing çalışmıyor"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "Klasör orada değil. Diski bağlı mı?"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "Bu şifreli kopya için ayrılan alan doldu."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” bekleniyor"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "“{device}” artık bu klasörü paylaşmıyor. Buradaki dosyalar kalır."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "Aygıt artık bu klasörü paylaşmıyor. Buradaki dosyalar kalır."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "Aygıt bekleniyor"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "“{device}” bekleniyor, çevrimdışı"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "Aygıt bekleniyor, çevrimdışı"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "Bu klasör yok."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "Bu bir klasör değil."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "Ana klasörünüzde uygulamaların özel dosyaları var. İçindeki bir klasörü seçin."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "Bu klasörde uygulamaların özel dosyaları var."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "Bu klasör sisteme ait."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "Bu klasörün yolu desteklenmeyen karakterler içeriyor."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "Dosyalar Geri Yüklendi"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} dosya “{folder}” klasörüne geri geldi."
+msgstr[1] "{count} dosya “{folder}” klasörüne geri geldi."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "Dosyalar geri yüklenemedi"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "Hâlâ “{folder}” içindeki “.stversions” klasöründeler: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "Böyle bir klasör yok."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "{name} için şifreli kopya"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "“{name}” güncelleniyor"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "Bu, kullanıcıların yapabileceği bir şey değil."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "Bu klasör bu bilgisayarda değil."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "Bu klasör artık paylaşılmıyor."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Bu aygıt artık bağlı değil."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "Kendi aygıtlarınız klasörün kendisini tutabilir."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "Bu aygıtta henüz şifreli kopya yok."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "Bu, bu klasörle yapılamaz."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "Bu klasör yalnızca uzaktan açılabilir."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "Bu klasör zaten bu aygıtta."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "Klasör oluşturulamıyor: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "Bu klasörde zaten bir şey var. Boş bir klasör seçin."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} sizinle “{folder}” klasörünü paylaştı"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "Açabilir ve değiştirebilirsiniz."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "Açabilir ve dosya ekleyebilirsiniz."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "Açabilirsiniz."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "Bu Aygıtta Tut"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} sizinle {count} klasör paylaştı"
+msgstr[1] "{name} sizinle {count} klasör paylaştı"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "“{folder}” klasöründen {count} dosya silindi"
+msgstr[1] "“{folder}” klasöründen {count} dosya silindi"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "Birisi başka bir aygıtta sildi. 30 gün boyunca geri yüklenebilir."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "Paylaşılan Klasörler"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "Klasör duraklatılamadı"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "Klasör burada tutulamıyor"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"“{folder}” için kurtarma belgesi\n"
+"\n"
+"Bu klasörün şifreli bir kopyası “{device}” aygıtında. Tüm aygıtlarınızı kaybederseniz onu okumanın tek yolu bu belgedir. Kimsenin bulamayacağı bir yerde ve aynı aygıtta olmayacak şekilde saklayın.\n"
+"\n"
+"Klasör kimliği: {id}\n"
+"Parola:         {password}\n"
+"\n"
+"Dosyalarınızı geri almak için şifreli klasörü Syncthing bulunan bir bilgisayara kopyalayın ve bir terminalde şunu çalıştırın. Başka bir şey sorulmaz. Parolayı boşluksuz yazın:\n"
+"\n"
+"FOLDER_PASSWORD=<parola> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "{name} için şifreli bir kopya tutulsun mu?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "Şu anda {size} gerektiriyor ve en fazla {largest} kullanır. Siz onu okuyamazsınız, {name} de size ait hiçbir şeyi göremez."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "Klasör daha önce oradaki klasör değil. Diski bağlı mı?"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "Bu diskte yeterli alan yok."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Bu klasörü değiştirme izniniz yok."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing devam edemiyor: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "Mobil veride duraklatıldı"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "Başlatılıyor…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "Değişiklikler aranıyor"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "{count} öge güncellenemedi"
+msgstr[1] "{count} öge güncellenemedi"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "Henüz diğer aygıtlarda değil"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} çevrimdışı"
+msgstr[1] "{names} çevrimdışı"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "Son güncelleme: {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "{count} öge indiriliyor"
+msgstr[1] "{count} öge indiriliyor"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} dosyanın iki sürümü var"
+msgstr[1] "{count} dosyanın iki sürümü var"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "Güncel"

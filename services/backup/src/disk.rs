@@ -111,7 +111,7 @@ fn all() -> Vec<Disk> {
 
 fn name_of(path: &Path) -> String {
     let name = path.file_name().map(|n| n.to_string_lossy().into_owned());
-    name.unwrap_or_else(|| "Disk".into())
+    name.unwrap_or_else(|| byo_kit::tr!("Disk").into())
 }
 
 /// Where the disk with this ID is now, if it is connected

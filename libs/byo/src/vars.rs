@@ -12,7 +12,8 @@
 //! ```
 //!
 //! Variable references can appear as complete prop values or embedded within
-//! strings.
+//! strings, but only in some props, see [`may_refer`]. Anywhere else, they are
+//! text that someone may have written.
 
 use std::borrow::Cow;
 use std::ops::Range;
@@ -26,6 +27,61 @@ pub struct VarRef<'a> {
     pub args: &'a str,
     /// Byte offset range of the entire `$name(args)` in the source string.
     pub span: Range<usize>,
+}
+
+/// Whether a prop of this name can have references in it: `background-image`, `cursor`, `font-family`, `icon`, `icons`
+/// and `image`, also with something before it, such as `action-icon`.
+///
+/// In all others, such as `content`, `label` or `value`, `$img(1)` is only text, and has to stay as it is.
+///
+/// ```
+/// use byo::vars::may_refer;
+///
+/// assert!(may_refer("background-image") && may_refer("action-icon"));
+/// assert!(!may_refer("content") && !may_refer("value"));
+/// ```
+pub fn may_refer(key: &str) -> bool {
+    let last = key.rsplit('-').next().unwrap_or_default();
+    key == "font-family" || matches!(last, "cursor" | "icon" | "icons" | "image")
+}
+
+/// Whether a prop of this name can be the text of a `t`, as in `label=$t(save)`: it is or ends in one of a few words, such as
+/// `label`, `title` or `content`.
+///
+/// Others have a meaning for programs. What is allowed in some of them is checked before anyone knows what the text is.
+pub fn may_be_text(key: &str) -> bool {
+    const LAST: [&str; 15] = [
+        "body",
+        "caption",
+        "content",
+        "description",
+        "detail",
+        "hint",
+        "label",
+        "message",
+        "note",
+        "placeholder",
+        "subtitle",
+        "summary",
+        "text",
+        "title",
+        "tooltip",
+    ];
+    LAST.contains(&key.rsplit('-').next().unwrap_or_default())
+}
+
+/// The ID in `$t(id)`, if that is all there is. It is only a reference if it isn't in quotes.
+///
+/// ```
+/// use byo::vars::text_id;
+///
+/// assert_eq!(text_id("$t(save)"), Some("save"));
+/// assert_eq!(text_id("$t(save) now"), None);
+/// ```
+pub fn text_id(value: &str) -> Option<&str> {
+    let id = value.strip_prefix("$t(")?.strip_suffix(')')?;
+    let is_part = |b: u8| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b':');
+    (!id.is_empty() && id.bytes().all(is_part)).then_some(id)
 }
 
 /// Find all `$name(args)` references in a string.

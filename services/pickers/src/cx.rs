@@ -103,6 +103,9 @@ pub trait Item {
         cx.respond(kind, seq, &[val("error", "unhandled")]);
     }
 
+    /// People read another language now, or write numbers in another way.
+    fn language_changed(&mut self, _: &mut Cx) {}
+
     /// What a thread of [`Cx::work`] has said
     fn done(&mut self, _: Box<dyn Any + Send>, _: &mut Cx) {}
 

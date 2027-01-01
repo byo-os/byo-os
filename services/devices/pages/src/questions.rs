@@ -1,6 +1,7 @@
 //! Alerts, and what happens if someone says yes.
 
 use super::*;
+use byo_kit::tr;
 
 impl Pages {
     pub(crate) fn question(&mut self, question: Question, alert: Alert) {
@@ -53,7 +54,7 @@ impl Pages {
                     LINK,
                     "rename",
                     &props,
-                    Asked::Other("Can’t rename this device"),
+                    Asked::Other(tr!("Can’t rename this device")),
                 );
             }
             Question::RemoveDevice(id) => {
@@ -62,7 +63,7 @@ impl Pages {
                     LINK,
                     "remove",
                     &props,
-                    Asked::Other("Can’t remove this device"),
+                    Asked::Other(tr!("Can’t remove this device")),
                 );
             }
             Question::RemovePerson(id) => {
@@ -71,7 +72,7 @@ impl Pages {
                     LINK,
                     "remove",
                     &props,
-                    Asked::Other("Can’t remove this person"),
+                    Asked::Other(tr!("Can’t remove this person")),
                 );
             }
             Question::Block(id) => {
@@ -80,27 +81,32 @@ impl Pages {
                     LINK,
                     "block",
                     &props,
-                    Asked::Other("Can’t block this person"),
+                    Asked::Other(tr!("Can’t block this person")),
                 );
             }
             Question::RenameAccount if is_named => {
-                let asked = Asked::Other("Can’t change your name");
+                let asked = Asked::Other(tr!("Can’t change your name"));
                 self.ask(LINK, "rename-account", &[val("name", name)], asked);
             }
             Question::SignOut => {
                 if let Some(id) = self.model.this().map(|d| d.id.clone()) {
-                    let asked = Asked::Other("Can’t sign out");
+                    let asked = Asked::Other(tr!("Can’t sign out"));
                     self.ask(LINK, "remove", &[val("device", id)], asked);
                 }
             }
             Question::NewGroup(kind) if is_named => {
                 let props = [val("kind", kind), val("name", name)];
-                let title = "Can’t create the group";
+                let title = tr!("Can’t create the group");
                 self.ask(LINK, "create-group", &props, Asked::Other(title));
             }
             Question::NewList if is_named => {
                 let props = [val("name", name)];
-                self.ask(LINK, "group", &props, Asked::Other("Can’t create the list"));
+                self.ask(
+                    LINK,
+                    "group",
+                    &props,
+                    Asked::Other(tr!("Can’t create the list")),
+                );
             }
             Question::RenameGroup(id) if self.model.group(&id).is_some_and(|g| g.is_shared) => {
                 if is_named {
@@ -109,18 +115,28 @@ impl Pages {
                         LINK,
                         "rename",
                         &props,
-                        Asked::Other("Can’t rename this group"),
+                        Asked::Other(tr!("Can’t rename this group")),
                     );
                 }
             }
             Question::RenameGroup(id) if is_named => {
                 let props = [val("id", id), val("name", name)];
-                self.ask(LINK, "group", &props, Asked::Other("Can’t rename this"));
+                self.ask(
+                    LINK,
+                    "group",
+                    &props,
+                    Asked::Other(tr!("Can’t rename this")),
+                );
             }
             // One without a name is gone.
             Question::RemoveGroup(id) => {
                 let props = [val("id", id), val("name", "")];
-                self.ask(LINK, "group", &props, Asked::Other("Can’t remove the list"));
+                self.ask(
+                    LINK,
+                    "group",
+                    &props,
+                    Asked::Other(tr!("Can’t remove the list")),
+                );
             }
             Question::Role(group, person, role) => self.set_role(&group, &person, role),
             Question::Expel(group, person) => {
@@ -129,7 +145,7 @@ impl Pages {
                     LINK,
                     "remove-member",
                     &props,
-                    Asked::Other("Can’t remove this person"),
+                    Asked::Other(tr!("Can’t remove this person")),
                 );
             }
             Question::Leave(group) => {
@@ -138,7 +154,7 @@ impl Pages {
                     LINK,
                     "leave-group",
                     &props,
-                    Asked::Other("Can’t leave this group"),
+                    Asked::Other(tr!("Can’t leave this group")),
                 );
             }
             Question::NoServer => {
@@ -147,7 +163,7 @@ impl Pages {
                     LINK,
                     "server",
                     &props,
-                    Asked::Other("Can’t remove the server"),
+                    Asked::Other(tr!("Can’t remove the server")),
                 );
             }
             Question::ForgetPassword => {
@@ -157,7 +173,7 @@ impl Pages {
                 self.page(|page| page.message("forget-passphrase", LINK, &[]));
             }
             Question::Forbid(to) => {
-                let title = "Can’t end management";
+                let title = tr!("Can’t end management");
                 self.ask(
                     LINK,
                     "forbid-management",
@@ -179,7 +195,7 @@ impl Pages {
                 self.forget_refusal(&id);
             }
             Question::RefuseChange(id) => {
-                let title = "Can’t refuse the change";
+                let title = tr!("Can’t refuse the change");
                 self.ask(
                     LINK,
                     "refuse-change",
@@ -192,7 +208,7 @@ impl Pages {
                     LINK,
                     "delete-account",
                     &[],
-                    Asked::Other("Can’t delete your account"),
+                    Asked::Other(tr!("Can’t delete your account")),
                 );
             }
             Question::Run(task, devices) => self.run(task, devices, ""),
@@ -202,7 +218,7 @@ impl Pages {
                 }
             }
             Question::RefuseRecovery => {
-                let title = "Can’t refuse the new device";
+                let title = tr!("Can’t refuse the new device");
                 self.ask(LINK, "refuse-recover", &[], Asked::Other(title));
             }
             Question::Allow(to, feature) => self.grant(&to, feature, "always"),
@@ -212,7 +228,7 @@ impl Pages {
 
     pub(crate) fn ask_name(&mut self, question: Question, title: &str, old: &str, yes: &str) {
         let alert = Alert::new(title)
-            .field(old, "Name")
+            .field(old, tr!("Name"))
             .button("yes", yes)
             .cancel();
         self.question(question, alert);

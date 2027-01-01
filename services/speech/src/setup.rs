@@ -118,7 +118,7 @@ impl Setup {
             let body = [
                 val(
                     "class",
-                    "w-full h-full skin-window-content rounded-b-concentric overflow-clip",
+                    "w-full h-full skin-window-content dir-auto rounded-b-concentric overflow-clip",
                 ),
                 flag("focusable"),
                 flag("autofocus"),

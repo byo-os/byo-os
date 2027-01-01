@@ -88,7 +88,7 @@ impl ReadProp for bool {
                 "false" | "0" => false,
                 _ => return false,
             },
-            Prop::Remove { .. } => return false,
+            Prop::Remove { .. } | Prop::Refer { .. } => return false,
         };
         true
     }
@@ -99,7 +99,7 @@ impl ReadProp for String {
         *self = match prop {
             Prop::Value { value, .. } => value.to_string(),
             Prop::Boolean { .. } => "true".to_string(),
-            Prop::Remove { .. } => return false,
+            Prop::Remove { .. } | Prop::Refer { .. } => return false,
         };
         true
     }

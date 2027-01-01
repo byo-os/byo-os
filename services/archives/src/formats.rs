@@ -18,6 +18,7 @@ use zip::{CompressionMethod, ExtraField, ZipArchive, ZipReadOptions};
 use crate::libarchive;
 use crate::names::{self, parts_of};
 use crate::trouble::{Result, Trouble};
+use byo_kit::tr;
 
 /// Nobody can do anything useful with more, and they take memory.
 pub const MAX_ENTRIES: usize = 1_000_000;
@@ -91,12 +92,13 @@ impl Format {
             Packed::Zstd => "Zstandard",
         };
         match self {
-            Self::Zip => "ZIP archive".to_owned(),
-            Self::SevenZip => "7z archive".to_owned(),
-            Self::Tar(Packed::No) => "tar archive".to_owned(),
-            Self::Tar(p) => format!("tar archive, {}", packed(p)),
-            Self::Single(p) => format!("Compressed with {}", packed(p)),
-            Self::Other(name) => format!("{name} archive"),
+            Self::Zip => tr!("ZIP archive").to_owned(),
+            Self::SevenZip => tr!("7z archive").to_owned(),
+            Self::Tar(Packed::No) => tr!("tar archive").to_owned(),
+            // Translators: {format} is how it is compressed, such as “gzip”
+            Self::Tar(p) => tr!("tar archive, {format}", format = packed(p)),
+            Self::Single(p) => tr!("Compressed with {format}", format = packed(p)),
+            Self::Other(name) => tr!("{format} archive", format = name),
         }
     }
 
@@ -135,8 +137,8 @@ impl Format {
             return Ok(Self::Zip);
         }
         Err(Trouble::unsupported(match start.is_empty() {
-            true => "This file is empty",
-            false => "This type of archive isn’t supported",
+            true => tr!("This file is empty"),
+            false => tr!("This type of archive isn’t supported"),
         }))
     }
 }
@@ -276,7 +278,7 @@ pub fn list(path: &Path, format: Format, password: Option<&str>, stop: &Stop) ->
 }
 
 pub fn too_many() -> Trouble {
-    Trouble::unsupported("This archive contains too many files")
+    Trouble::unsupported(tr!("This archive contains too many files"))
 }
 
 /// Read what is in the files that are wanted, in whichever order is the fastest.

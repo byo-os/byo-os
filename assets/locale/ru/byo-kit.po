@@ -1,0 +1,597 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "Программы"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "Словари"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "Голоса"
+
+#. Language and speech models
+#: libs/kit/src/component/list.rs
+msgid "Models"
+msgstr "Модели"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "Шрифты"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "Для «{name}» нужны URL-адрес https, контрольная сумма SHA-256 и имя"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "Установите {name}, чтобы {to}. Для этого выполните в терминале команду {command}."
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "Установите {name}, чтобы {to}. Страница загрузки: {website}."
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "Для этой команды нужен Homebrew, который не установлен. Его можно загрузить с сайта brew.sh."
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "Изменение не было разрешено."
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "В вашей системе нет возможности запросить здесь пароль."
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "Неизвестная ошибка"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "Система может сначала запросить пароль."
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "Остановка…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "Установку уже нельзя остановить."
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew выполнит эту команду:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "Устанавливает пакет «{name}» из Nixpkgs только для вашей учетной записи. Эту команду также можно выполнить в терминале, а затем повторить попытку:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "Устанавливает пакет «{name}» и его зависимости из источников пакетов вашей системы."
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "Эту команду также можно выполнить в терминале, а затем повторить попытку:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "Выполните эту команду в терминале, а затем повторите попытку."
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "На {from} нет версии {name} для этого компьютера."
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "Установите {name} с помощью менеджера пакетов своей системы, а затем повторите попытку."
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "Загрузка: {name}…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "Установка: {name}…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "Установите {name}, чтобы {to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "Меньше сведений"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "Скрыть инструкции"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "Показать инструкции"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "Управление компонентами…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "Загрузка…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "Установка…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "Не удалось загрузить {name}: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "Не удалось установить {name}: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "Этот вопрос задается только один раз. Выбор можно изменить в настройках."
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "Скрыть подробности"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "Показать подробности"
+
+#. How often something repeats before it ends. People can also type it
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} раз"
+msgstr[1] "{count} раза"
+msgstr[2] "{count} раз"
+
+#: libs/kit/src/dates.rs
+msgid "yesterday at {clock}"
+msgstr "вчера в {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "today at {clock}"
+msgstr "сегодня в {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "tomorrow at {clock}"
+msgstr "завтра в {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "Синонимы"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "Антонимы"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "Близкие по значению"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "Более общие"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "Более узкие"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "Похожие"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "См. также"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "Возможно, вы имели в виду"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "это не файл"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "Имена не могут содержать символы < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "Имена не могут заканчиваться точкой или пробелом"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "Это имя зарезервировано в Windows"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "Имена не могут содержать символ «/»"
+
+#. The name of the folder for files that others may see
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "Общедоступные"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "Убрать: {what}"
+
+#: libs/kit/src/formats.rs
+msgid "just now"
+msgstr "только что"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute ago"
+msgid_plural "{count} minutes ago"
+msgstr[0] "{count} минуту назад"
+msgstr[1] "{count} минуты назад"
+msgstr[2] "{count} минут назад"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour ago"
+msgid_plural "{count} hours ago"
+msgstr[0] "{count} час назад"
+msgstr[1] "{count} часа назад"
+msgstr[2] "{count} часов назад"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day ago"
+msgid_plural "{count} days ago"
+msgstr[0] "{count} день назад"
+msgstr[1] "{count} дня назад"
+msgstr[2] "{count} дней назад"
+
+#: libs/kit/src/formats.rs
+msgid "{count} month ago"
+msgid_plural "{count} months ago"
+msgstr[0] "{count} месяц назад"
+msgstr[1] "{count} месяца назад"
+msgstr[2] "{count} месяцев назад"
+
+#: libs/kit/src/formats.rs
+msgid "{count} year ago"
+msgid_plural "{count} years ago"
+msgstr[0] "{count} год назад"
+msgstr[1] "{count} года назад"
+msgstr[2] "{count} лет назад"
+
+#. After the names of people or things: “Ana, Ben and 3 more”
+#: libs/kit/src/formats.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "Еще {count}"
+msgstr[1] "Еще {count}"
+msgstr[2] "Еще {count}"
+
+#. Two of a list with more than two things
+#: libs/kit/src/formats.rs
+msgid "{start}, {next}"
+msgstr "{start}, {next}"
+
+#. The end of a list of things
+#: libs/kit/src/formats.rs
+msgid "{start} and {last}"
+msgstr "{start} и {last}"
+
+#: libs/kit/src/formats.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} байт"
+msgstr[1] "{count} байта"
+msgstr[2] "{count} байт"
+
+#. How much is done or used: “3.1 of 16.0 GB”
+#: libs/kit/src/formats.rs
+msgid "{done} of {total}"
+msgstr "{done} из {total}"
+
+#: libs/kit/src/formats.rs
+msgid "a few seconds remaining"
+msgstr "осталось несколько секунд"
+
+#: libs/kit/src/formats.rs
+msgid "{count} second remaining"
+msgid_plural "{count} seconds remaining"
+msgstr[0] "осталась {count} секунда"
+msgstr[1] "осталось {count} секунды"
+msgstr[2] "осталось {count} секунд"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute remaining"
+msgid_plural "{count} minutes remaining"
+msgstr[0] "осталась {count} минута"
+msgstr[1] "осталось {count} минуты"
+msgstr[2] "осталось {count} минут"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour remaining"
+msgid_plural "{count} hours remaining"
+msgstr[0] "остался {count} час"
+msgstr[1] "осталось {count} часа"
+msgstr[2] "осталось {count} часов"
+
+#. Both are short, as in “2 h 15 min”.
+#: libs/kit/src/formats.rs
+msgid "{hours} h {minutes} min remaining"
+msgstr "осталось {hours} ч {minutes} мин"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day remaining"
+msgid_plural "{count} days remaining"
+msgstr[0] "остался {count} день"
+msgstr[1] "осталось {count} дня"
+msgstr[2] "осталось {count} дней"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "Контакты"
+
+#. Events in a calendar
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "События"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "Напоминания"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "Почта"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "Сообщения"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "Закладки"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "История"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "Другие устройства"
+
+#. The state of a device
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "В режиме сна"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "Не в сети"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "Ноутбук"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "Настольный компьютер"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "Планшет"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "Сервер"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "Устройство без имени"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "Служба удалённых подключений не запущена."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "Устройство «{name}» больше не связано с этим."
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Не удалось подключиться к «{name}»."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "Устройство «{name}» не разрешает удалённый доступ."
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr ""
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr ""
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "Настройки: {app}"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "Выберите папку"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "Боковая панель"
+
+#. The verb: has mistakes in a text corrected
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "Проверить ошибки"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "Переписать"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "Сделать короче"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "Сделать дружелюбнее"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "Сделать официальнее"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "Текст изменился"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "Исходный текст с тех пор изменился, поэтому замена не выполнена."
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "Слишком длинный текст"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "Выберите фрагмент покороче."
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "Инструменты для текста недоступны"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "Проверьте настройки инструментов для текста."
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "Найти «{text}» в словаре"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "Описать изменение…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "Составить сводку"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "Открыть в «Переводчике»"
+
+#. A submenu with languages, which translates the text
+#: libs/kit/src/text_tools.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "Перевести"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "Инструменты для текста"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "Остановить речь"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "Произнести выбранное"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "Произнести текст"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "Начать диктовку"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "этот том нельзя переместить в Корзину"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "на этом томе нет Корзины"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "у вас нет разрешения на использование Корзины этого тома"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "У вас нет разрешения."
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "Объект больше не существует."
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "Том доступен только для чтения."
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "Объект с таким именем уже существует."
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "Объект используется."
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "Корзина находится на другом томе."
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "Нет действий для отмены."
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "Другая программа уже внесла изменения, поэтому отменить действие нельзя."
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Mini"
+msgstr "Мини"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Small"
+msgstr "Маленький"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Medium"
+msgstr "Средний"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Large"
+msgstr "Большой"
+
+#~ msgid "Translate"
+#~ msgstr "Переводчик"
+
+#~ msgid "Speech Models"
+#~ msgstr "Речевые модели"

@@ -1,0 +1,1433 @@
+# Sources used:
+# - https://support.apple.com/hi-in/guide/mac-help/mchlp2919/mac (Mac User Guide, contents)
+# - other pages of the same guide
+# - Microsoft Hindi Style Guide, https://download.microsoft.com/download/2/b/5/2b543b85-0ed4-49a7-8b3a-98ffa7addcfb/hin-ind-StyleGuide.pdf
+# - https://gitlab.gnome.org/GNOME/{nautilus,gtk,gnome-control-center,gnome-text-editor,gnome-software} (po/hi.po)
+
+language = "hi"
+name = "हिन्दी"
+
+[style]
+address = "Polite आप with “…एँ/…ें” imperatives (“चुनें”, “करें”). Buttons are imperatives: “सेव करें”, “रद्द करें”. Use आप अपना, not आप आपका"
+capitals = "Devanagari has no capitals; ignore English Title Case"
+quotes = "“ ” around names of items and features, as Apple does"
+punctuation = "Sentences end with “।”, as on Apple and Android (Microsoft uses “.”). None after labels and buttons. “…” without a space before it"
+numbers = "Western digits 0–9; large numbers are grouped as 12,34,567 (the program does that). “12 MB”, “50%”"
+latin = "Brand and protocol names stay in Latin letters (Dock, PDF, Git); common computer words are written in Devanagari (फ़ाइल, वाई-फ़ाई). Postpositions are separate words after a name: “{name} को”. Don’t add का/की that depends on the gender of {name}: put a noun first (“ऐप {name} का”)"
+plurals = "Two forms; 0 and 1 take the first. Many borrowed nouns don’t change (“2 फ़ाइल” or “2 फ़ाइलें”: use the Hindi plural, as in “फ़ाइलें”)"
+gender = "Nouns have gender and verbs agree. Use impersonal wording where it isn’t known (“{name} को सेव किया गया”)"
+other = "Prefer everyday borrowed words over Sanskritized ones (डिलीट, not विलोपन). Keep nukta (फ़, ज़) and chandrabindu (जाएँ) consistently. Don’t follow English word order; the verb comes last"
+plural_forms = "nplurals=2; plural=(n > 1);"
+
+[[term]]
+en = "File"
+to = "फ़ाइल"
+
+[[term]]
+en = "Edit"
+to = "संपादन"
+note = "menu title; the verb on a button: “संपादित करें”"
+
+[[term]]
+en = "View"
+to = "दृश्य"
+
+[[term]]
+en = "Window"
+to = "विंडो"
+
+[[term]]
+en = "Help"
+to = "सहायता"
+avoid = ["मदद"]
+
+[[term]]
+en = "Go"
+to = "जाएँ"
+
+[[term]]
+en = "Folder"
+to = "फ़ोल्डर"
+
+[[term]]
+en = "Document"
+to = "दस्तावेज़"
+
+[[term]]
+en = "Desktop"
+to = "डेस्कटॉप"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+avoid = ["गोदी"]
+note = "kept in Latin letters, as Apple does"
+
+[[term]]
+en = "Taskbar"
+to = "टास्कबार"
+
+[[term]]
+en = "Menu"
+to = "मेन्यू"
+avoid = ["मेनू", "सूची"]
+
+[[term]]
+en = "Menu bar"
+to = "मेन्यू बार"
+
+[[term]]
+en = "Toolbar"
+to = "टूलबार"
+
+[[term]]
+en = "Sidebar"
+to = "साइडबार"
+avoid = ["पार्श्वपट्टी"]
+
+[[term]]
+en = "Tab"
+to = "टैब"
+
+[[term]]
+en = "Button"
+to = "बटन"
+
+[[term]]
+en = "Checkbox"
+to = "चेकबॉक्स"
+
+[[term]]
+en = "Slider"
+to = "स्लाइडर"
+
+[[term]]
+en = "Field"
+to = "फ़ील्ड"
+
+[[term]]
+en = "Dialog"
+to = "डायलॉग"
+avoid = ["संवाद"]
+
+[[term]]
+en = "Notification"
+to = "सूचना"
+avoid = ["अधिसूचना"]
+note = "feminine; plural सूचनाएँ"
+
+[[term]]
+en = "Alert"
+to = "चेतावनी"
+note = "feminine"
+
+[[term]]
+en = "Shortcut"
+to = "शॉर्टकट"
+
+[[term]]
+en = "Setting"
+to = "सेटिंग"
+note = "feminine"
+
+[[term]]
+en = "Settings"
+to = "सेटिंग्ज़"
+avoid = ["प्राथमिकताएँ"]
+note = "Apple’s spelling"
+
+[[term]]
+en = "Defaults"
+to = "डिफ़ॉल्ट"
+note = "Restore Defaults: “डिफ़ॉल्ट रीस्टोर करें”"
+
+[[term]]
+en = "Preferences"
+to = "प्राथमिकताएँ"
+avoid = ["वरीयताएँ"]
+
+[[term]]
+en = "Appearance"
+to = "अपीयरेंस"
+avoid = ["दिखावट", "रूप-रंग"]
+note = "Apple’s term"
+
+[[term]]
+en = "Theme"
+to = "थीम"
+
+[[term]]
+en = "Accent color"
+to = "ऐक्सेंट रंग"
+
+[[term]]
+en = "Wallpaper"
+to = "वॉलपेपर"
+
+[[term]]
+en = "Icon"
+to = "आइकन"
+avoid = ["प्रतीक"]
+
+[[term]]
+en = "Font"
+to = "फ़ॉन्ट"
+
+[[term]]
+en = "Typeface"
+to = "टाइपफ़ेस"
+
+[[term]]
+en = "Bold"
+to = "बोल्ड"
+
+[[term]]
+en = "Italic"
+to = "इटैलिक"
+avoid = ["तिरछा"]
+
+[[term]]
+en = "Underline"
+to = "अंडरलाइन"
+avoid = ["रेखांकन"]
+
+[[term]]
+en = "Clipboard"
+to = "क्लिपबोर्ड"
+
+[[term]]
+en = "Cut"
+to = "कट करें"
+avoid = ["काटें"]
+
+[[term]]
+en = "Copy"
+to = "कॉपी करें"
+
+[[term]]
+en = "Paste"
+to = "पेस्ट करें"
+avoid = ["चिपकाएँ"]
+
+[[term]]
+en = "Undo"
+to = "पूर्ववत करें"
+avoid = ["अनडू"]
+
+[[term]]
+en = "Redo"
+to = "फिर से करें"
+avoid = ["रीडू"]
+
+[[term]]
+en = "Select"
+to = "चुनें"
+
+[[term]]
+en = "Select All"
+to = "सभी चुनें"
+
+[[term]]
+en = "Find"
+to = "ढूँढें"
+avoid = ["खोजें"]
+note = "“Find” is ढूँढें, “Search” is खोजें"
+
+[[term]]
+en = "Replace"
+to = "बदलें"
+
+[[term]]
+en = "Search"
+to = "खोजें"
+avoid = ["सर्च करें"]
+
+[[term]]
+en = "Filter"
+to = "फ़िल्टर"
+
+[[term]]
+en = "Sort"
+to = "क्रमबद्ध करें"
+avoid = ["छांटें"]
+
+[[term]]
+en = "Delete"
+to = "डिलीट करें"
+avoid = ["मिटाएँ"]
+note = "Apple’s term"
+
+[[term]]
+en = "Remove"
+to = "हटाएँ"
+note = "remove from a list; the item stays"
+
+[[term]]
+en = "Move to Trash"
+to = "रद्दी में डालें"
+
+[[term]]
+en = "Trash"
+to = "रद्दी"
+avoid = ["कूड़ेदान", "ट्रैश"]
+
+[[term]]
+en = "Empty Trash"
+to = "रद्दी ख़ाली करें"
+
+[[term]]
+en = "Restore"
+to = "रीस्टोर करें"
+avoid = ["पुनर्स्थापित करें"]
+
+[[term]]
+en = "Rename"
+to = "नाम बदलें"
+
+[[term]]
+en = "Duplicate"
+to = "डुप्लिकेट करें"
+
+[[term]]
+en = "New"
+to = "नया"
+note = "agrees with the noun: नई, नए"
+
+[[term]]
+en = "Open"
+to = "खोलें"
+
+[[term]]
+en = "Open With"
+to = "इसके साथ खोलें"
+
+[[term]]
+en = "Close"
+to = "बंद करें"
+
+[[term]]
+en = "Save"
+to = "सेव करें"
+avoid = ["सहेजें"]
+note = "Apple and Google say सेव करें; Microsoft and GNOME say सहेजें"
+
+[[term]]
+en = "Save As…"
+to = "इस रूप में सेव करें…"
+
+[[term]]
+en = "Don't Save"
+to = "सेव न करें"
+
+[[term]]
+en = "Cancel"
+to = "रद्द करें"
+avoid = ["कैंसल करें"]
+
+[[term]]
+en = "OK"
+to = "ठीक"
+avoid = ["ओके"]
+
+[[term]]
+en = "Done"
+to = "हो गया"
+avoid = ["संपन्न"]
+
+[[term]]
+en = "Apply"
+to = "लागू करें"
+
+[[term]]
+en = "Add"
+to = "जोड़ें"
+
+[[term]]
+en = "Create"
+to = "बनाएँ"
+
+[[term]]
+en = "Continue"
+to = "जारी रखें"
+
+[[term]]
+en = "Skip"
+to = "छोड़ें"
+
+[[term]]
+en = "Back"
+to = "वापस"
+avoid = ["पीछे"]
+
+[[term]]
+en = "Next"
+to = "आगे"
+avoid = ["अगला"]
+note = "button to the next page; “अगला” before a noun"
+
+[[term]]
+en = "Previous"
+to = "पिछला"
+
+[[term]]
+en = "Quit"
+to = "बंद करें"
+avoid = ["निकास"]
+note = "quit an app: “बंद करें”, as for Close; name the app where both occur"
+
+[[term]]
+en = "Force Quit"
+to = "ज़बरदस्ती बंद करें"
+
+[[term]]
+en = "Restart"
+to = "रीस्टार्ट करें"
+avoid = ["पुनः प्रारंभ करें"]
+
+[[term]]
+en = "Shut Down"
+to = "शट डाउन करें"
+
+[[term]]
+en = "Sleep"
+to = "स्लीप"
+avoid = ["निद्रा"]
+
+[[term]]
+en = "Lock Screen"
+to = "स्क्रीन लॉक करें"
+
+[[term]]
+en = "Log In"
+to = "लॉग इन करें"
+
+[[term]]
+en = "Log Out"
+to = "लॉग आउट करें"
+
+[[term]]
+en = "User"
+to = "यूज़र"
+avoid = ["उपयोगकर्ता", "उपयोक्ता"]
+note = "Apple’s term"
+
+[[term]]
+en = "Account"
+to = "खाता"
+avoid = ["अकाउंट"]
+
+[[term]]
+en = "Administrator"
+to = "ऐडमिनिस्ट्रेटर"
+avoid = ["प्रशासक"]
+
+[[term]]
+en = "Guest"
+to = "मेहमान"
+
+[[term]]
+en = "Password"
+to = "पासवर्ड"
+
+[[term]]
+en = "Passkey"
+to = "पासकी"
+
+[[term]]
+en = "Username"
+to = "यूज़र नाम"
+
+[[term]]
+en = "Email"
+to = "ईमेल"
+
+[[term]]
+en = "Email address"
+to = "ईमेल पता"
+
+[[term]]
+en = "Mailbox"
+to = "मेलबॉक्स"
+
+[[term]]
+en = "Inbox"
+to = "इनबॉक्स"
+
+[[term]]
+en = "Drafts"
+to = "ड्राफ़्ट"
+
+[[term]]
+en = "Sent"
+to = "भेजे गए"
+
+[[term]]
+en = "Junk"
+to = "जंक"
+avoid = ["रद्दी"]
+note = "“रद्दी” is the Trash"
+
+[[term]]
+en = "Attachment"
+to = "अटैचमेंट"
+avoid = ["अनुलग्नक"]
+
+[[term]]
+en = "Reply"
+to = "जवाब दें"
+avoid = ["उत्तर दें"]
+
+[[term]]
+en = "Forward"
+to = "फ़ॉरवर्ड करें"
+avoid = ["अग्रेषित करें"]
+
+[[term]]
+en = "Message"
+to = "संदेश"
+
+[[term]]
+en = "Chat"
+to = "चैट"
+
+[[term]]
+en = "Contact"
+to = "संपर्क"
+
+[[term]]
+en = "Group"
+to = "समूह"
+
+[[term]]
+en = "Invite"
+to = "आमंत्रित करें"
+
+[[term]]
+en = "Share"
+to = "शेयर करें"
+avoid = ["साझा करें"]
+
+[[term]]
+en = "Shared"
+to = "शेयर किया गया"
+avoid = ["साझा"]
+
+[[term]]
+en = "Link"
+to = "लिंक"
+note = "address"
+
+[[term]]
+en = "Link"
+to = "लिंक करें"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "डिवाइस"
+avoid = ["उपकरण", "युक्ति"]
+note = "masculine"
+
+[[term]]
+en = "Computer"
+to = "कंप्यूटर"
+avoid = ["संगणक"]
+
+[[term]]
+en = "Phone"
+to = "फ़ोन"
+
+[[term]]
+en = "Tablet"
+to = "टैबलेट"
+
+[[term]]
+en = "Display"
+to = "डिस्प्ले"
+
+[[term]]
+en = "Screen"
+to = "स्क्रीन"
+note = "feminine"
+
+[[term]]
+en = "Resolution"
+to = "रिज़ॉल्यूशन"
+
+[[term]]
+en = "Brightness"
+to = "ब्राइटनेस"
+avoid = ["चमक"]
+
+[[term]]
+en = "Battery"
+to = "बैटरी"
+
+[[term]]
+en = "Charging"
+to = "चार्ज हो रहा है"
+
+[[term]]
+en = "Power"
+to = "पावर"
+avoid = ["ऊर्जा"]
+
+[[term]]
+en = "Network"
+to = "नेटवर्क"
+
+[[term]]
+en = "Wi-Fi"
+to = "वाई-फ़ाई"
+
+[[term]]
+en = "Bluetooth"
+to = "ब्लूटूथ"
+
+[[term]]
+en = "Connect"
+to = "कनेक्ट करें"
+avoid = ["जोड़ें"]
+note = "“जोड़ें” is Add"
+
+[[term]]
+en = "Disconnect"
+to = "डिस्कनेक्ट करें"
+
+[[term]]
+en = "Connected"
+to = "कनेक्टेड"
+
+[[term]]
+en = "Offline"
+to = "ऑफ़लाइन"
+
+[[term]]
+en = "Airplane mode"
+to = "हवाई जहाज़ मोड"
+
+[[term]]
+en = "Hotspot"
+to = "हॉटस्पॉट"
+
+[[term]]
+en = "Router"
+to = "राउटर"
+
+[[term]]
+en = "Server"
+to = "सर्वर"
+
+[[term]]
+en = "Address"
+to = "पता"
+
+[[term]]
+en = "Port"
+to = "पोर्ट"
+
+[[term]]
+en = "Proxy"
+to = "प्रॉक्सी"
+
+[[term]]
+en = "Firewall"
+to = "फ़ायरवॉल"
+
+[[term]]
+en = "Permission"
+to = "अनुमति"
+note = "feminine"
+
+[[term]]
+en = "Allow"
+to = "अनुमति दें"
+
+[[term]]
+en = "Don't Allow"
+to = "अनुमति न दें"
+
+[[term]]
+en = "Allow Once"
+to = "एक बार अनुमति दें"
+
+[[term]]
+en = "Block"
+to = "ब्लॉक करें"
+avoid = ["अवरुद्ध करें"]
+
+[[term]]
+en = "Privacy"
+to = "गोपनीयता"
+avoid = ["निजता"]
+
+[[term]]
+en = "Security"
+to = "सुरक्षा"
+
+[[term]]
+en = "Encryption"
+to = "एन्क्रिप्शन"
+avoid = ["कूटलेखन"]
+
+[[term]]
+en = "Encrypted"
+to = "एन्क्रिप्ट किया गया"
+
+[[term]]
+en = "Certificate"
+to = "सर्टिफ़िकेट"
+avoid = ["प्रमाणपत्र"]
+
+[[term]]
+en = "Key"
+to = "की"
+avoid = ["कुंजी"]
+note = "cryptographic key; “कुंजी” where “की” would read as the postposition, which is usual: use कुंजी in sentences"
+
+[[term]]
+en = "Fingerprint"
+to = "फ़िंगरप्रिंट"
+
+[[term]]
+en = "Update"
+to = "अपडेट"
+avoid = ["अद्यतन"]
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "अपडेट करें"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "इंस्टॉल करें"
+avoid = ["स्थापित करें"]
+
+[[term]]
+en = "Uninstall"
+to = "अनइंस्टॉल करें"
+avoid = ["अस्थापित करें"]
+
+[[term]]
+en = "Version"
+to = "संस्करण"
+avoid = ["वर्शन"]
+
+[[term]]
+en = "Download"
+to = "डाउनलोड"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "डाउनलोड करें"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "अपलोड करें"
+
+[[term]]
+en = "Downloads"
+to = "डाउनलोड"
+note = "the folder"
+
+[[term]]
+en = "Sync"
+to = "सिंक करें"
+
+[[term]]
+en = "Backup"
+to = "बैकअप"
+
+[[term]]
+en = "Back Up"
+to = "बैकअप लें"
+
+[[term]]
+en = "Disk"
+to = "डिस्क"
+
+[[term]]
+en = "Drive"
+to = "ड्राइव"
+
+[[term]]
+en = "Volume"
+to = "वॉल्यूम"
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "वॉल्यूम"
+avoid = ["आवाज़"]
+note = "of sound. Apple’s term also for sound"
+
+[[term]]
+en = "Partition"
+to = "पार्टीशन"
+
+[[term]]
+en = "Format"
+to = "फ़ॉर्मैट करें"
+avoid = ["प्रारूप"]
+
+[[term]]
+en = "Erase"
+to = "मिटाएँ"
+note = "erase a disk"
+
+[[term]]
+en = "Mount"
+to = "माउंट करें"
+
+[[term]]
+en = "Eject"
+to = "इजेक्ट करें"
+avoid = ["बाहर निकालें"]
+
+[[term]]
+en = "Storage"
+to = "स्टोरेज"
+avoid = ["भंडारण"]
+
+[[term]]
+en = "Memory"
+to = "मेमोरी"
+
+[[term]]
+en = "Processor"
+to = "प्रोसेसर"
+
+[[term]]
+en = "Graphics"
+to = "ग्राफ़िक्स"
+
+[[term]]
+en = "Process"
+to = "प्रोसेस"
+avoid = ["प्रक्रिया"]
+
+[[term]]
+en = "Task"
+to = "कार्य"
+avoid = ["टास्क"]
+
+[[term]]
+en = "App"
+to = "ऐप"
+
+[[term]]
+en = "Application"
+to = "ऐप्लिकेशन"
+avoid = ["अनुप्रयोग"]
+
+[[term]]
+en = "Service"
+to = "सेवा"
+
+[[term]]
+en = "Component"
+to = "कॉम्पोनेंट"
+avoid = ["घटक"]
+
+[[term]]
+en = "Extension"
+to = "एक्सटेंशन"
+
+[[term]]
+en = "Browser"
+to = "ब्राउज़र"
+
+[[term]]
+en = "Website"
+to = "वेबसाइट"
+
+[[term]]
+en = "Web page"
+to = "वेब पेज"
+
+[[term]]
+en = "Bookmark"
+to = "बुकमार्क"
+
+[[term]]
+en = "History"
+to = "इतिहास"
+avoid = ["हिस्ट्री"]
+
+[[term]]
+en = "Private window"
+to = "निजी विंडो"
+
+[[term]]
+en = "Cookie"
+to = "कुकी"
+
+[[term]]
+en = "Reload"
+to = "रीलोड करें"
+
+[[term]]
+en = "Home page"
+to = "होम पेज"
+
+[[term]]
+en = "Address bar"
+to = "पता बार"
+
+[[term]]
+en = "Terminal"
+to = "टर्मिनल"
+
+[[term]]
+en = "Command"
+to = "कमांड"
+
+[[term]]
+en = "Console"
+to = "कंसोल"
+
+[[term]]
+en = "Log"
+to = "लॉग"
+
+[[term]]
+en = "Error"
+to = "त्रुटि"
+avoid = ["एरर"]
+note = "feminine"
+
+[[term]]
+en = "Warning"
+to = "चेतावनी"
+
+[[term]]
+en = "Crash"
+to = "क्रैश"
+
+[[term]]
+en = "Report"
+to = "रिपोर्ट"
+
+[[term]]
+en = "Feedback"
+to = "फ़ीडबैक"
+
+[[term]]
+en = "License"
+to = "लाइसेंस"
+
+[[term]]
+en = "Source code"
+to = "सोर्स कोड"
+avoid = ["स्रोत कूट"]
+
+[[term]]
+en = "Repository"
+to = "रिपॉज़िटरी"
+
+[[term]]
+en = "Branch"
+to = "ब्रांच"
+avoid = ["शाखा"]
+
+[[term]]
+en = "Commit"
+to = "कमिट"
+
+[[term]]
+en = "Merge"
+to = "मर्ज"
+
+[[term]]
+en = "Conflict"
+to = "विरोध"
+avoid = ["टकराव"]
+note = "merge conflict; “टकराव” is acceptable but we say विरोध"
+
+[[term]]
+en = "Container"
+to = "कंटेनर"
+
+[[term]]
+en = "Virtual machine"
+to = "वर्चुअल मशीन"
+
+[[term]]
+en = "Image"
+to = "इमेज"
+note = "of a container or disk. image of a disk or container"
+
+[[term]]
+en = "Snapshot"
+to = "स्नैपशॉट"
+
+[[term]]
+en = "Photo"
+to = "तस्वीर"
+avoid = ["फ़ोटो"]
+
+[[term]]
+en = "Picture"
+to = "तस्वीर"
+
+[[term]]
+en = "Image"
+to = "इमेज"
+avoid = ["छवि"]
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "वीडियो"
+
+[[term]]
+en = "Album"
+to = "एल्बम"
+
+[[term]]
+en = "Camera"
+to = "कैमरा"
+
+[[term]]
+en = "Microphone"
+to = "माइक्रोफ़ोन"
+
+[[term]]
+en = "Screenshot"
+to = "स्क्रीनशॉट"
+
+[[term]]
+en = "Screen recording"
+to = "स्क्रीन रिकॉर्डिंग"
+
+[[term]]
+en = "Record"
+to = "रिकॉर्ड करें"
+
+[[term]]
+en = "Recording"
+to = "रिकॉर्डिंग"
+
+[[term]]
+en = "Crop"
+to = "क्रॉप करें"
+
+[[term]]
+en = "Rotate"
+to = "घुमाएँ"
+
+[[term]]
+en = "Flip"
+to = "फ़्लिप करें"
+avoid = ["पलटें"]
+
+[[term]]
+en = "Zoom In"
+to = "ज़ूम इन करें"
+
+[[term]]
+en = "Zoom Out"
+to = "ज़ूम आउट करें"
+
+[[term]]
+en = "Full Screen"
+to = "फ़ुल स्क्रीन"
+avoid = ["पूर्ण स्क्रीन"]
+
+[[term]]
+en = "Play"
+to = "चलाएँ"
+avoid = ["खेलें"]
+note = "“खेलें” only for games"
+
+[[term]]
+en = "Pause"
+to = "पॉज़ करें"
+avoid = ["विराम"]
+
+[[term]]
+en = "Stop"
+to = "रोकें"
+
+[[term]]
+en = "Mute"
+to = "म्यूट करें"
+
+[[term]]
+en = "Playlist"
+to = "प्लेलिस्ट"
+
+[[term]]
+en = "Episode"
+to = "एपिसोड"
+
+[[term]]
+en = "Podcast"
+to = "पॉडकास्ट"
+
+[[term]]
+en = "Audiobook"
+to = "ऑडियोबुक"
+
+[[term]]
+en = "Chapter"
+to = "अध्याय"
+avoid = ["चैप्टर"]
+
+[[term]]
+en = "Feed"
+to = "फ़ीड"
+
+[[term]]
+en = "Article"
+to = "लेख"
+
+[[term]]
+en = "Book"
+to = "किताब"
+avoid = ["पुस्तक"]
+
+[[term]]
+en = "Dictionary"
+to = "शब्दकोश"
+avoid = ["डिक्शनरी"]
+
+[[term]]
+en = "Translation"
+to = "अनुवाद"
+
+[[term]]
+en = "Calendar"
+to = "कैलेंडर"
+avoid = ["पंचांग"]
+
+[[term]]
+en = "Event"
+to = "इवेंट"
+avoid = ["कार्यक्रम"]
+
+[[term]]
+en = "Reminder"
+to = "रिमाइंडर"
+avoid = ["अनुस्मारक"]
+
+[[term]]
+en = "Due date"
+to = "नियत तारीख़"
+avoid = ["देय तिथि"]
+
+[[term]]
+en = "List"
+to = "सूची"
+
+[[term]]
+en = "Note"
+to = "नोट"
+avoid = ["टिप्पणी"]
+
+[[term]]
+en = "Spreadsheet"
+to = "स्प्रेडशीट"
+
+[[term]]
+en = "Table"
+to = "तालिका"
+avoid = ["टेबल"]
+
+[[term]]
+en = "Row"
+to = "पंक्ति"
+avoid = ["रो"]
+
+[[term]]
+en = "Column"
+to = "कॉलम"
+avoid = ["स्तंभ"]
+
+[[term]]
+en = "Cell"
+to = "सेल"
+
+[[term]]
+en = "Page"
+to = "पेज"
+avoid = ["पृष्ठ"]
+
+[[term]]
+en = "Print"
+to = "प्रिंट करें"
+avoid = ["छापें"]
+
+[[term]]
+en = "Printer"
+to = "प्रिंटर"
+
+[[term]]
+en = "Scanner"
+to = "स्कैनर"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "स्थान"
+avoid = ["लोकेशन"]
+
+[[term]]
+en = "Map"
+to = "मानचित्र"
+avoid = ["नक्शा"]
+
+[[term]]
+en = "Directions"
+to = "दिशा-निर्देश"
+note = "directions on a map"
+
+[[term]]
+en = "Weather"
+to = "मौसम"
+
+[[term]]
+en = "Forecast"
+to = "पूर्वानुमान"
+
+[[term]]
+en = "Temperature"
+to = "तापमान"
+
+[[term]]
+en = "Language"
+to = "भाषा"
+
+[[term]]
+en = "Region"
+to = "क्षेत्र"
+
+[[term]]
+en = "Time zone"
+to = "समय क्षेत्र"
+
+[[term]]
+en = "Keyboard"
+to = "कीबोर्ड"
+
+[[term]]
+en = "Keyboard layout"
+to = "कीबोर्ड लेआउट"
+
+[[term]]
+en = "Input method"
+to = "इनपुट विधि"
+
+[[term]]
+en = "Mouse"
+to = "माउस"
+
+[[term]]
+en = "Trackpad"
+to = "ट्रैकपैड"
+
+[[term]]
+en = "Pointer"
+to = "पॉइंटर"
+
+[[term]]
+en = "Scroll"
+to = "स्क्रोल करें"
+
+[[term]]
+en = "Scroll bar"
+to = "स्क्रोल बार"
+
+[[term]]
+en = "Click"
+to = "क्लिक करें"
+
+[[term]]
+en = "Double-click"
+to = "डबल-क्लिक करें"
+
+[[term]]
+en = "Drag"
+to = "ड्रैग करें"
+avoid = ["खींचें"]
+
+[[term]]
+en = "Drop"
+to = "ड्रॉप करें"
+avoid = ["छोड़ें"]
+
+[[term]]
+en = "Accessibility"
+to = "ऐक्सेसिबिलिटी"
+avoid = ["अभिगम्यता"]
+note = "Apple’s term"
+
+[[term]]
+en = "Contrast"
+to = "कंट्रास्ट"
+
+[[term]]
+en = "Dark"
+to = "गहरा"
+avoid = ["डार्क"]
+
+[[term]]
+en = "Light"
+to = "हल्का"
+avoid = ["लाइट"]
+
+[[term]]
+en = "Automatic"
+to = "स्वचालित"
+avoid = ["ऑटोमैटिक"]
+
+[[term]]
+en = "On"
+to = "चालू"
+
+[[term]]
+en = "Off"
+to = "बंद"
+
+[[term]]
+en = "Enabled"
+to = "सक्षम"
+
+[[term]]
+en = "Disabled"
+to = "अक्षम"
+
+[[term]]
+en = "None"
+to = "कोई नहीं"
+note = "“कुछ नहीं” for things that are not countable"
+
+[[term]]
+en = "All"
+to = "सभी"
+
+[[term]]
+en = "Other"
+to = "अन्य"
+
+[[term]]
+en = "Unknown"
+to = "अज्ञात"
+
+[[term]]
+en = "Untitled"
+to = "बिना शीर्षक"
+
+[[term]]
+en = "Loading…"
+to = "लोड हो रहा है…"
+
+[[term]]
+en = "Waiting…"
+to = "प्रतीक्षा हो रही है…"
+
+[[term]]
+en = "Progress"
+to = "प्रगति"
+
+[[term]]
+en = "Agent"
+to = "एजेंट"
+
+[[term]]
+en = "Assistant"
+to = "सहायक"
+avoid = ["असिस्टेंट"]
+
+[[term]]
+en = "Model"
+to = "मॉडल"
+
+[[term]]
+en = "Prompt"
+to = "प्रॉम्प्ट"
+
+[[term]]
+en = "Provider"
+to = "प्रदाता"
+
+[[term]]
+en = "API key"
+to = "API कुंजी"
+
+[[term]]
+en = "Plug-in"
+to = "प्लग-इन"
+
+[[term]]
+en = "Pin"
+to = "पिन करें"
+
+[[term]]
+en = "Archive"
+to = "आर्काइव"
+avoid = ["अभिलेखागार"]
+
+[[term]]
+en = "Extract"
+to = "एक्स्ट्रैक्ट करें"
+avoid = ["निकालें"]
+
+[[term]]
+en = "Compress"
+to = "कंप्रेस करें"
+avoid = ["संपीड़ित करें"]
+
+[[term]]
+en = "Torrent"
+to = "टोरेंट"
+
+[[term]]
+en = "Seed"
+to = "सीड करें"
+avoid = ["बीज"]
+
+[[term]]
+en = "Peer"
+to = "पीयर"
+
+[[term]]
+en = "Shelf"
+to = "शेल्फ़"
+
+[[term]]
+en = "Workspace"
+to = "वर्कस्पेस"
+
+[[term]]
+en = "Gallery"
+to = "गैलरी"
+
+[[term]]
+en = "Draft"
+to = "ड्राफ़्ट"
+
+[[term]]
+en = "Template"
+to = "टेम्पलेट"
+
+[[term]]
+en = "Glossary"
+to = "शब्दावली"
+
+[[term]]
+en = "String"
+to = "स्ट्रिंग"
+avoid = ["तार", "डोरी"]
+
+[[term]]
+en = "Fuzzy"
+to = "जाँच बाक़ी"
+avoid = ["अस्पष्ट"]

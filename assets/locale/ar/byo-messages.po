@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "تعذر حفظ الرسالة على هذا الجهاز."
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "هذا الجهاز غير متصل بحساب بعد."
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "لا يوجد أحد آخر في هذه المجموعة بعد."
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "لم تعد عضوًا في هذه المجموعة."
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "لقد حظرت {person}."
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} ليس من جهات اتصالك."
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "هذه المحادثة غير موجودة."
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "الرسالة فارغة."
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "لا يمكن أن تحتوي الرسالة على ملفات."
+msgstr[1] "يمكن أن تحتوي الرسالة على ملف واحد كحد أقصى."
+msgstr[2] "يمكن أن تحتوي الرسالة على ملفين كحد أقصى."
+msgstr[3] "يمكن أن تحتوي الرسالة على {count} ملفات كحد أقصى."
+msgstr[4] "يمكن أن تحتوي الرسالة على {count} ملفًا كحد أقصى."
+msgstr[5] "يمكن أن تحتوي الرسالة على {count} ملف كحد أقصى."
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "لا يمكن تغيير إلا رسائلك أنت."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "لم تعد هذه الرسالة موجودة."
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "لا يمكن أن يكون هذا تفاعلاً."
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "محادثة سابقة"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "هذا الشخص محظور."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "لم يعد هذا الشخص من جهات اتصالك."
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "لم يقبلها \"{device}\"."
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "لم يقبلها الجهاز الآخر."
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "تعذر تسليمها خلال 30 يومًا."
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "الرسالة طويلة جدًا. أرسلها كملف بدلاً من ذلك."
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "حُذفت الرسالة"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "لا توجد ملفات"
+msgstr[1] "ملف واحد"
+msgstr[2] "ملفان"
+msgstr[3] "{count} ملفات"
+msgstr[4] "{count} ملفًا"
+msgstr[5] "{count} ملف"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "تعذر تغيير المحادثة: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "تعذر البحث في الرسائل."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "لم يعد \"{device}\" يوفر هذا الملف."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "لم يعد الجهاز الآخر يوفر هذا الملف."
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "لا توجد رسائل سابقة"
+msgstr[1] "رسالة سابقة واحدة"
+msgstr[2] "رسالتان سابقتان"
+msgstr[3] "{count} رسائل سابقة"
+msgstr[4] "{count} رسالة سابقة"
+msgstr[5] "{count} رسالة سابقة"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "الدردشة"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "رد"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "تمييز كمقروءة"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "تعذرت قراءة \"{name}\"."
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "\"{name}\" ليس ملفًا. اضغط المجلدات إلى أرشيف لإرسالها."
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "جهاز بدون اسم"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "شخص بدون اسم"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "مجموعة بدون اسم"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "عضو سابق"

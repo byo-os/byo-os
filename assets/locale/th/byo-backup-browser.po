@@ -1,0 +1,808 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "เพิ่มตำแหน่ง…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "ให้พื้นที่จัดเก็บข้อมูล…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "บันทึกกุญแจข้อมูลสำรอง…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "เลือกรหัสผ่าน…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "การสำรองข้อมูล"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "สำรองข้อมูลเดี๋ยวนี้"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "พักหนึ่งวัน"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "เอาตำแหน่งออก…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "ประวัติ"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "แสดงไฟล์"
+
+#. Goes to the backup before this one
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "ก่อนหน้า"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "ถัดไป"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "กู้คืน"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "กู้คืนไปที่…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "กู้คืนไฟล์ทั้งหมด…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "ข้อมูลสำรอง"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "เพิ่มตำแหน่ง"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "ไฟล์ที่สำรองไว้"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "ข้อมูลสำรองจากผู้อื่น"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "เอาตำแหน่งออก"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "กำลังสำรองข้อมูล… {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "กำลังสำรองข้อมูล…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "สำรองข้อมูลไม่สำเร็จ"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "ยังไม่มีข้อมูลสำรอง"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "บริการสำรองข้อมูลไม่ได้ทำงานอยู่"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "สำรองข้อมูลต่อไป"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "การสำรองข้อมูล"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "ดูไฟล์ของคุณในสภาพเดิม แล้วกู้คืน"
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "เวอร์ชันก่อนหน้า"
+
+#. There has been no backup yet
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "ยังไม่มี"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "สำรองข้อมูลล่าสุด"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "พักจนถึง {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "เฉพาะเมื่อคุณเริ่มเอง"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "โดยเร็วที่สุด"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "สำรองข้อมูลครั้งถัดไป"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "ข้อมูลสำรองเก่าที่สุด"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "ไฟล์ของคุณ"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{free} จาก {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "พร้อมใช้งาน"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "อุปกรณ์ของคุณเปิดข้อมูลสำรองได้ และใช้กุญแจเปิดได้ด้วย"
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "คอมพิวเตอร์เครื่องนี้เท่านั้นที่เปิดข้อมูลสำรองได้ หากทำหาย คุณต้องใช้กุญแจ"
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "กุญแจข้อมูลสำรอง"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "ผู้ใช้หรือโปรแกรมอื่นไม่อนุญาตให้เข้าถึงไฟล์เหล่านี้"
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "ไฟล์ที่ไม่ได้สำรอง"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "ข้อมูลสำรองถูกลบที่นั่น ไม่ใช่โดยคอมพิวเตอร์เครื่องนี้"
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "ข้อมูลสำรองที่หายไป"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "ต้องมีคนยืนยัน"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "อนุญาตทันที"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "อนุญาตหลังจาก 1 วัน"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "อนุญาตหลังจาก 3 วัน"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "อนุญาตหลังจาก 7 วัน"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "อนุญาตหลังจาก 14 วัน"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "หลังจากกู้คืนบัญชี"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "หากคุณทำอุปกรณ์หายทั้งหมด อุปกรณ์เครื่องใหม่ที่คุณใช้กู้คืนบัญชีจะกู้คืนข้อมูลสำรองเหล่านี้ได้"
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "“{device}” ต้องการอ่านข้อมูลสำรองเหล่านี้"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "มีการกู้คืนบัญชีของคุณบนอุปกรณ์นี้"
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "สำรองข้อมูลคอมพิวเตอร์เครื่องนี้"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "เลือกที่เก็บสำเนาไฟล์ของคุณแบบเข้ารหัส หลังจากนั้นระบบจะทำงานโดยอัตโนมัติ"
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "กำลังตั้งค่า…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "ดิสก์"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "ว่าง {free} จาก {total}"
+
+#. A button that chooses this disk or device for backups
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "ใช้"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "ดิสก์ที่ไม่ได้อยู่ในคอมพิวเตอร์เครื่องนี้จะปลอดภัยกว่า"
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "โฟลเดอร์อื่น"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "ออฟไลน์"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "พื้นที่ว่างไม่พอ"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "ว่าง {size}"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "กำลังตรวจสอบ…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}, {state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "ติดตั้งเวอร์ชัน 0.17 ขึ้นไป"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "การสำรองข้อมูลไปยังอุปกรณ์ต้องใช้ restic เวอร์ชันใหม่กว่านี้"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "กู้คืนจากคอมพิวเตอร์เครื่องอื่น"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "ดิสก์หรือโฟลเดอร์"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "คอมพิวเตอร์ที่ไม่รู้จัก"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "บน “{device}”, {size}, {time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "คุณขอกู้คืนข้อมูลสำรองจากที่นั่นได้"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "คุณขอกู้คืนข้อมูลสำรองจากที่นั่นได้ โดยใช้เวลา {count} วัน"
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "ใช้ได้ตั้งแต่ {time}"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "อุปกรณ์เครื่องหนึ่งของคุณปฏิเสธคำขอนี้"
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "ต้องมีคนยืนยันคอมพิวเตอร์เครื่องนี้ที่นั่นก่อน"
+
+#: apps/backup/src/draw.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "ขอ"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{size} ใน {count} ไฟล์"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "กำลังคำนวณ…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "สำรองข้อมูลแล้ว"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "โฟลเดอร์บ้าน"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "เช่น โฟลเดอร์บนดิสก์อื่น"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "โฟลเดอร์อื่น"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "สำรองข้อมูลเพิ่ม"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "ระบบจะไม่สำรองแคช ถังขยะ และสิ่งที่ดาวน์โหลดหรือสร้างใหม่ได้"
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "ไม่ได้สำรองข้อมูล"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "ยกเว้น…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "อุปกรณ์เครื่องอื่นของคุณหรือคนที่คุณไว้ใจเก็บข้อมูลสำรองไว้บนคอมพิวเตอร์เครื่องนี้ได้ ข้อมูลจะเข้ารหัสไว้ คุณจึงอ่านไม่ได้"
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "พื้นที่จัดเก็บข้อมูลสำหรับผู้อื่น"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}” ไม่ได้เชื่อมต่ออยู่"
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "ใช้ไป {size}"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "เปลี่ยนขนาด…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "เลิกให้พื้นที่…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "ยังไม่มีข้อมูลสำรอง"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "อุปกรณ์ที่ไม่รู้จัก"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size} เห็นล่าสุด {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "กู้คืนที่ลบไป…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "กำลังค้นหาเวอร์ชันก่อนหน้า…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "ไม่มีเวอร์ชันอื่นของโฟลเดอร์นี้"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} จาก {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "สำรองข้อมูลไปยัง “{name}”"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "สำรองข้อมูล"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "กำหนดเอง"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "ระบบจะสร้างรหัสผ่านที่คาดเดายากให้คุณ"
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "รหัสผ่านนี้ใช้เปิดข้อมูลสำรองหากคุณทำคอมพิวเตอร์เครื่องนี้หาย เก็บไว้ที่อื่นและอย่าให้ใครดู"
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "คิวอาร์โค้ด"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "กุญแจข้อมูลสำรอง"
+
+#. Label: the person who may store backups here
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "สำหรับ"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "ไม่เกิน"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "คอมพิวเตอร์เครื่องนี้"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name} (ว่าง {size})"
+
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr "เก็บบนดิสก์"
+
+#. The verb: the button that lets others store backups here
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "ให้พื้นที่"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "ให้พื้นที่จัดเก็บข้อมูล"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "รหัสผ่าน:"
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "อยู่ในโค้ดด้านล่างเท่านั้น"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "หน้านี้ใช้เปิดข้อมูลสำรองของคอมพิวเตอร์หากคุณทำเครื่องหาย"
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "บนคอมพิวเตอร์เครื่องใหม่ ให้เปิดแอปข้อมูลสำรอง เลือก “เพิ่มตำแหน่ง” แล้วเลือกดิสก์หรืออุปกรณ์ที่มีข้อมูลสำรอง จากนั้นป้อนรหัสผ่านนี้หรือสแกนโค้ด"
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "ทุกคนที่มีหน้านี้และข้อมูลสำรองของคุณจะอ่านไฟล์ของคุณได้ เก็บไว้ในที่ปลอดภัย"
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "อุปกรณ์ของฉัน"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "บริการสำรองข้อมูลไม่ตอบสนอง"
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "รหัสผ่านไม่ถูกต้อง"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "ข้อมูลสำรองนี้มีรหัสผ่าน"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "ป้อนรหัสผ่านจากกุญแจข้อมูลสำรองของคอมพิวเตอร์อีกเครื่อง"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "เปิดข้อมูลสำรองไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "ตั้งค่าการสำรองข้อมูลไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "กู้คืนไฟล์ไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "แสดงกุญแจข้อมูลสำรองไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "รหัสผ่านนี้จะใช้กับข้อมูลสำรองทั้งหมดที่คุณตั้งค่าหลังจากนี้ หากไม่มีรหัสผ่าน จะไม่มีใครเปิดข้อมูลสำรองได้ จึงควรเก็บไว้ในที่ปลอดภัย"
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "ตั้งรหัสผ่านแล้ว"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "ใช้รหัสผ่านนี้ไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "อุปกรณ์ออฟไลน์อยู่"
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "คุณเปลี่ยนสิ่งนี้ได้บนตัวอุปกรณ์เองเท่านั้น"
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "อุปกรณ์อีกเครื่องมี BYO/OS เวอร์ชันเก่ากว่า"
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "บริการสำหรับอุปกรณ์ที่เชื่อมต่อไม่ได้ทำงานอยู่"
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "เกิดข้อผิดพลาด ลองอีกครั้ง"
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "มี {count} ไฟล์ที่ไม่จำเป็นต้องกู้คืน"
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "{count} ไฟล์ได้ชื่อใหม่ เนื่องจากมีไฟล์อื่นชื่อเดียวกันอยู่แล้ว"
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "หากต้องการใช้การตั้งค่าที่กู้คืน ให้ออกจากระบบแล้วเข้าสู่ระบบอีกครั้ง"
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "กู้คืนไม่ได้ {count} ไฟล์"
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "กู้คืนแล้ว {count} ไฟล์"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "เปลี่ยนขนาดไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "ป้อนจำนวนเต็มตั้งแต่ 1 GB ขึ้นไป"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "เลือกโฟลเดอร์สำหรับข้อมูลสำรอง"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "เลือกดิสก์หรือโฟลเดอร์ที่มีข้อมูลสำรอง"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "ยกเว้นโฟลเดอร์"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "ยกเว้น"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "เพิ่มโฟลเดอร์"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "กู้คืนไปที่"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "ใช้โฟลเดอร์นี้ไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "เลือกโฟลเดอร์บนคอมพิวเตอร์เครื่องนี้"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "เปลี่ยนสิ่งที่จะเกิดขึ้นหลังจากกู้คืนบัญชีไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "บันทึกกุญแจข้อมูลสำรอง"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "พิมพ์กุญแจข้อมูลสำรองไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "บันทึกกุญแจข้อมูลสำรองไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "ใช้ไปแล้ว {size} ป้อนขนาดใหม่เป็น GB"
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "เปลี่ยนขนาดสำหรับ “{name}”"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "ขนาดเป็น GB"
+
+#. The verb, on a button
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "เปลี่ยน"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "เลิกจัดเก็บข้อมูลสำรองของอุปกรณ์ของคุณหรือไม่"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "เลิกให้พื้นที่จัดเก็บข้อมูลกับ “{name}” หรือไม่"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "ข้อมูลสำรองทั้งหมดจากผู้ใช้หรืออุปกรณ์นี้บนคอมพิวเตอร์เครื่องนี้จะถูกลบอย่างถาวร"
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "ลบข้อมูลสำรอง"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "กู้คืนข้อมูลสำรองที่ลบไปของ “{name}” หรือไม่"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "{count} รายการที่ถูกลบตั้งแต่ {time} จะกลับมา ซึ่งจะใช้พื้นที่มากขึ้นแต่ไม่มีผลเสีย"
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "ลบข้อมูลสำรองของ “{name}” หรือไม่"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "ข้อมูลสำรองจะถูกลบอย่างถาวร อุปกรณ์เริ่มสำรองข้อมูลใหม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "ปกติระบบจะสร้างรหัสผ่านที่คาดเดายากให้คุณ หากคุณกำหนดเองแล้วลืม จะไม่มีใครเปิดข้อมูลสำรองของคุณได้ รหัสผ่านต้องมีอย่างน้อย 12 อักขระ"
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "เลือกรหัสผ่านสำหรับข้อมูลสำรอง"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "เลือก"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "เอา “{name}” ออกหรือไม่"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "ไม่มีสิ่งใดถูกลบ คุณเพิ่มกลับเข้ามาภายหลังได้"
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "ระบบจะไม่สำรองข้อมูลไปที่นั่นอีก ข้อมูลสำรองที่มีอยู่จะไม่ถูกลบ แต่คุณต้องใช้รหัสผ่านเพื่อเปิด"
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "กู้คืนไฟล์ทั้งหมดจาก “{name}” หรือไม่"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "ระบบจะคัดลอกข้อมูลสำรองล่าสุดไปยังโฟลเดอร์บ้านของคุณ ไฟล์ที่มีอยู่จะยังคงอยู่ แต่การตั้งค่าจะถูกแทนที่ด้วยการตั้งค่าจากข้อมูลสำรอง"
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "ขอข้อมูลสำรองไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "ปฏิเสธคำขอนี้ไม่ได้"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "เปิดไฟล์ไม่ได้"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "สำรองข้อมูลโดยอัตโนมัติ"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "สำรองข้อมูลขณะใช้แบตเตอรี่"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "ตราบใดที่แบตเตอรี่เหลือมากกว่า 50%"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "ใช้เครือข่ายที่อาจมีค่าใช้จ่าย"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "ความเร็วอัปโหลด"
+
+#. How fast backups may be uploaded
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "ไม่จำกัด"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/วินาที"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/วินาที"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/วินาที"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/วินาที"
+
+#~ msgid "Ask"
+#~ msgstr "ถาม"

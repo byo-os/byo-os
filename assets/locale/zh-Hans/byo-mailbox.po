@@ -1,0 +1,814 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "无法打开草稿"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "此邮件已发送"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "“邮件”正在重试将其添加到“已发送”文件夹。"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "无法保存草稿"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "邮件服务未运行。更改将在服务可用时保存。"
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "无法保存更改。{error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "输入至少一位收件人。"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "正在发送…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "正在发送“{subject}”…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "邮件"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "撤销发送"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "无法发送此消息"
+
+#. The verb, on a button: attach files to a message
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "添加附件"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "新建邮件"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "获取新邮件"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "保存附件…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "添加账户…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "账户"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "清空文件夹"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "在服务器上搜索"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "邮件"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "编辑草稿"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "回复"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "回复全部"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "转发"
+
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "已读"
+
+#: apps/mail/src/draw.rs
+msgctxt "message"
+msgid "Flagged"
+msgstr "已加旗标"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "总结"
+
+#. The verb: moves messages to the archive
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "归档"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Junk"
+msgstr "垃圾邮件"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "非垃圾邮件"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "移到"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "按对话整理"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "仅未读"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "载入图像"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "显示为纯文本"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "显示所有收件人"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "重新载入邮件"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "文件夹"
+
+#. The verb: mark a message with a flag
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "加旗标"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "回复和转发"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "归档和删除"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "所有收件箱"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "收件箱"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "已加旗标"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "草稿"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "发件箱"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "离线"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "需要登录"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "密码…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "不安全"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "检查…"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "已锁定"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "解锁"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "服务器上的结果"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "结果"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "显示全部"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "邮件服务未运行，或“邮件”未获准使用该服务。"
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "无账户"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "无未读邮件"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "无消息"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "无收件人"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "收件人：{people}"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr "标记为已读"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Unread"
+msgstr "标记为未读"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "无主题"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "等待发送"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "未选择邮件"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} 封邮件"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "标记为未读"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "标记为已读"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "无法发送此邮件。{error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "等待发送。{error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "取消并编辑"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "抄送：{people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "收起"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "发件人的名字看起来像电子邮件地址，但此邮件实际发自 {address}。"
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "地址 {address} 包含外观相似的字符。发件人可能并非你以为的人。"
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "回复将发送到与发件人不同的域名。"
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "此邮件已加密，无法显示。"
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "未载入 {count} 张远程图像。载入图像可能会让发件人知道你已阅读此邮件。"
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "全部保存…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}，可作为程序运行"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "这将从这台电脑和服务器上删除邮件。此操作无法撤销。"
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "打开此链接？"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "此地址包含不常见的字符。它可能在仿冒你熟悉的网站。"
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "此网站未加密。网络上的其他人可以读取你输入的内容。"
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "保存草稿"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "添加文件…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "删除草稿"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "多格式文本"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "粗体"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "斜体"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "下划线"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "项目符号列表"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "编号列表"
+
+#. A paragraph style for text that someone else has written
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "引用"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "添加链接…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "移除链接"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "显示抄送和密送"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "添加文件"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "添加链接"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "文本样式"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "列表"
+
+#. The name of a group of buttons that put something into an email
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "插入"
+
+#. The people who get an email
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "收件人"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "抄送"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "密送"
+
+#. The subject line of an email
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "主题"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "抄送、密送"
+
+#. Who sends an email, in front of the address
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "发件人"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "正在添加附件…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "链接地址"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "已删除 {count} 封邮件"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "已归档 {count} 封邮件"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "已移动 {count} 封邮件"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "已将 {count} 封邮件移到垃圾邮件"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "已将 {count} 封邮件移到收件箱"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "邮件尚未到达此处"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "此设备上的“邮件”可能尚未收到该邮件，或没有该账户。"
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "无法在服务器上搜索"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "没有应用可以打开此项目，或“邮件”未获准打开其他应用。"
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "无法打开此项目"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "内容过长。"
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "写作工具已在“设置”中关闭。"
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "写作工具服务未运行，或“邮件”未获准使用该服务。"
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "无法总结此邮件"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "无法打开附件"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "无法保存附件"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "无法添加此文件作为附件"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "无法完成此操作"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "删除这 {count} 封邮件？"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "无法打开此链接"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "它未指向网站。"
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "用于打开文件和链接的服务未运行。"
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "保存到此处"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "无法连接到服务器"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "删除此文件夹中的全部 {count} 封邮件？"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "每分钟"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "每 5 分钟"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "每 15 分钟"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "每 30 分钟"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "每小时"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 秒"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 秒"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 秒"
+
+#. An option in the settings: ask each time
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "询问"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "检查新邮件"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "适用于不主动通知新邮件的服务器"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "新邮件通知"
+
+#. A heading above settings for reading mail
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "阅读"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "按对话整理"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "载入远程图像"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "发件人可以知道你何时阅读其邮件"
+
+#. Settings for writing messages
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "撰写"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "撤销发送的时限"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "无（仅限这台电脑）"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "账户"
+
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "未更改"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "加密"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "添加账户"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "检查服务器"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "无法验证服务器的身份"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "移除此账户？"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "输入 {address} 的密码。密码会保存在“密码”中。"
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "正在移除…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "仍然信任"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "“邮件”会使用地址中“@”之后的部分查询服务器。你可以在发送密码之前检查服务器。"
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "对收件人显示"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "电子邮件地址"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "这些是此提供商的已知服务器。"
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "提供商列出了这些服务器。"
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "该域名列出了这些服务器。"
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "此地址没有列出任何服务器。以下是猜测结果，请仔细检查。"
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "请向提供商询问应输入哪些服务器。"
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source}你的密码会发送到这些服务器。"
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "打开 {website}"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "接收邮件"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "发送邮件"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "用户名"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "如果不加密，网络上的任何人都可以读取你的邮件和密码。仅允许用于这台电脑上的服务器。"
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "这台电脑不信任 {server} 的证书。可能有人正在截取连接，并会获取你的密码。仅当这是你自己的服务器且以下是其指纹 (SHA-256) 时才继续："
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "你之前信任的是另一份证书。除非你知道证书已更换，否则请勿继续。"
+
+#. The text at the end of each email
+#: apps/mail/src/setup.rs
+msgctxt "mail"
+msgid "Signature"
+msgstr "签名"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "账户名称"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "{address} 的邮件将从这台电脑上删除，包括尚未到达服务器的更改。服务器上的邮件会保留。"
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "同时删除已保存的密码"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "已加旗标"
+
+#~ msgid "Junk"
+#~ msgstr "垃圾邮件"
+
+#~ msgid "Unread"
+#~ msgstr "未读"
+
+#~ msgid "Signature"
+#~ msgstr "签名"

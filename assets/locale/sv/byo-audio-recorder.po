@@ -1,0 +1,249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "Ny inspelning"
+
+#. Cuts off the beginning and end of a recording
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "Putsa"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Uppspelning"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "Spela upp eller pausa"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Hoppa bakåt 10 sekunder"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Hoppa framåt 10 sekunder"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "Gå till början"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "Ljudinspelare"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "Exportera"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Record"
+msgstr "Spela in"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "Förvald mikrofon"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "Tal (mono, 16 bitar)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "Musik (stereo, 24 bitar)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "Inga inspelningar"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "Tryck på den röda knappen för att starta. Inspelningen sparas löpande."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "Välj Spela in för att starta. Inspelningen sparas löpande."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "Ingen inspelning har markerats"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "Sparar …"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "Väntar på mikrofonen …"
+
+#. A recording is being made
+#: apps/audio-recorder/src/draw.rs
+msgctxt "state"
+msgid "Recording"
+msgstr "Spelar in"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "Inget ljud från mikrofonen."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "Inget ljud från mikrofonen. Ljudet kan vara avstängt eller en annan mikrofon vald."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "Dra i handtagen för att markera delen som ska behållas."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "{length} behålls."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "Putsar …"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Stop Recording"
+msgstr "Stoppa inspelning"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (original)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "”.{kind}” är inte ett format som stöds."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "Du kan exportera WAV-filer utan det."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "Det gick inte att starta ffmpeg: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg misslyckades utan felmeddelande."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "Inspelningen avbröts och har återskapats. Den innehåller allt fram till avbrottet."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "Det gick inte att byta namn på inspelningen: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "Det gick inte att flytta inspelningen till papperskorgen: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "Exportera inspelning"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "Det gick inte att exportera ”{name}”. {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "Inspelning {date} {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "Det gick inte att starta inspelningen: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "Det gick inte att öppna Filer: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "Det gick inte att putsa inspelningen: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "Exporterar ”{name}”"
+
+#. The quality for recordings of people who talk, next to “Music”
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "Tal"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "Appens mapp"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "Kvalitet"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "Spara inspelningar i"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "Ångra flytt till papperskorgen"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "Ångra putsning"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "Gör om flytt till papperskorgen"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "Gör om putsning"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "Den finns inte längre i papperskorgen."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "Det gick inte att återställa ”{name}”. {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "en WAV-fils maximala längd har nåtts"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "inte en WAV-fil"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "inte inspelad med den här appen"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "inget skulle bli kvar"
+
+#~ msgid "Record"
+#~ msgstr "Spela in"
+
+#~ msgid "Stop Recording"
+#~ msgstr "Stoppa inspelning"
+
+#~ msgid "Recording"
+#~ msgstr "Inspelning"

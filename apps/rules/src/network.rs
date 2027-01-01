@@ -7,6 +7,7 @@ use byo_kit::component::Installer;
 use byo_kit::find::{rank, simplify};
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has, number};
+use byo_kit::{tr, tr_later, tr_now};
 use byo_network_firewall::{
     AppRule, Apps, Connection, FIREWALLD, Incoming, Kind, OPENSNITCH, State, is_port,
 };
@@ -18,7 +19,7 @@ use crate::fields::{self, Input};
 const SERVICE: &str = "network-firewall:main";
 
 /// The title of the sheet for that
-pub const ALLOW: &str = "Allow Service or Port";
+pub const ALLOW: &str = tr_later!("Allow Service or Port");
 
 /// How many names are suggested at once
 const MOST: usize = 5;
@@ -193,8 +194,10 @@ impl App {
         let error = get(props, "error");
         if asked == Asked::NetworkChange {
             let words = |error| match error {
-                "unhandled" => "The network firewall service isn’t running.",
-                "not-allowed" => "Open Firewall from the launcher or the dock, then try again.",
+                "unhandled" => tr!("The network firewall service isn’t running."),
+                "not-allowed" => {
+                    tr!("Open Firewall from the launcher or the dock, then try again.")
+                }
                 other => other,
             };
             self.network.trouble = error.map(|e| words(e).to_owned());
@@ -254,7 +257,7 @@ impl App {
             input,
             mistake: None,
         });
-        self.page(|page| fields::window(ALLOW, page));
+        self.page(|page| fields::window(tr_now!(ALLOW), page));
         self.draw();
         self.page(|page| page.focus(&focus, ""));
     }
@@ -268,7 +271,8 @@ impl App {
         let small = typed.to_lowercase();
         let is_service = services.iter().flatten().any(|s| s.to_lowercase() == small);
         if !is_port(&small) && !is_service {
-            add.mistake = Some("Enter the name of a service, or a port such as 8080/tcp.".into());
+            add.mistake =
+                Some(tr!("Enter the name of a service, or a port such as 8080/tcp.").into());
             return self.draw();
         }
         let props = [
@@ -291,9 +295,11 @@ impl App {
             return self.change_network(&props);
         }
         self.network.question = props;
-        let alert = Alert::new("Remove the rule for SSH?")
-            .text("You may no longer be able to connect to this computer from another one.")
-            .danger("remove", "Remove")
+        let alert = Alert::new(tr!("Remove the rule for SSH?"))
+            .text(tr!(
+                "You may no longer be able to connect to this computer from another one."
+            ))
+            .danger("remove", tr!("Remove"))
             .cancel()
             .parent("w");
         self.page(|page| alert.put("net-question", page));
@@ -305,15 +311,15 @@ impl App {
             return;
         };
         let title = match rule.program.as_str() {
-            "" => format!("Delete “{}”?", rule.name),
+            "" => tr!("Delete “{name}”?", name = rule.name),
             path => {
                 let program = byo_network_firewall::file_name(path);
-                format!("Delete the rule for “{program}”?")
+                tr!("Delete the rule for “{program}”?", program)
             }
         };
         let alert = Alert::new(&title)
-            .text("You’re asked again the next time it matters.")
-            .danger("remove", "Delete")
+            .text(tr!("You’re asked again the next time it matters."))
+            .danger("remove", tr!("Delete"))
             .cancel()
             .parent("w");
         self.network.question = vec![val("what", "delete-rule"), val("value", name)];

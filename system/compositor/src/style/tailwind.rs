@@ -4,6 +4,8 @@
 //! class by setting the corresponding field on [`ViewFields`]. Unknown classes
 //! are silently ignored.
 
+use std::borrow::Cow;
+
 use crate::props::types::parse_f32;
 use bevy::prelude::*;
 
@@ -35,14 +37,14 @@ pub fn applicable(class_str: &str, around: Around, mut apply: impl FnMut(&str)) 
             continue;
         };
         let Some(name) = class.strip_prefix("skin-") else {
-            apply(class);
+            apply(&sided(class, around));
             continue;
         };
         for class in theme.skin(name).split_whitespace() {
             // One can't have others in it, so that this has an end.
             let class = without_variants(class, &theme, around);
             if let Some(class) = class.filter(|c| !c.starts_with("skin-")) {
-                apply(class);
+                apply(&sided(class, around));
             }
         }
         // Nobody else can write this, as it would be a skin of that name.
@@ -50,6 +52,50 @@ pub fn applicable(class_str: &str, around: Around, mut apply: impl FnMut(&str)) 
             apply(&format!("{SKIN_IMAGE}{name}"));
         }
     }
+}
+
+/// `pl-4` for `ps-4`, or `pr-4` if rows begin at the right, and the same for all others that are about the start and the end
+fn sided(class: &str, around: Around) -> Cow<'_, str> {
+    const SIDES: [(&str, &str, &str); 14] = [
+        ("ps", "pl", "pr"),
+        ("pe", "pr", "pl"),
+        ("ms", "ml", "mr"),
+        ("me", "mr", "ml"),
+        ("start", "left", "right"),
+        ("end", "right", "left"),
+        ("border-s", "border-l", "border-r"),
+        ("border-e", "border-r", "border-l"),
+        ("rounded-s", "rounded-l", "rounded-r"),
+        ("rounded-e", "rounded-r", "rounded-l"),
+        ("rounded-ss", "rounded-tl", "rounded-tr"),
+        ("rounded-se", "rounded-tr", "rounded-tl"),
+        ("rounded-es", "rounded-bl", "rounded-br"),
+        ("rounded-ee", "rounded-br", "rounded-bl"),
+    ];
+    if class == "text-start" || class == "text-end" {
+        let is_left = (class == "text-start") != around.is_rtl();
+        return if is_left { "text-left" } else { "text-right" }.into();
+    }
+    let plain = class.strip_prefix('-').unwrap_or(class);
+    let sign = &class[..class.len() - plain.len()];
+    if let Some(rest) = plain.strip_prefix("translate-start-") {
+        // That is how far from the start, so it goes the other way if it is at the right.
+        let sign = if sign.is_empty() == around.is_rtl() {
+            "-"
+        } else {
+            ""
+        };
+        return format!("{sign}translate-x-{rest}").into();
+    }
+    for (name, ltr, rtl) in SIDES {
+        if let Some(rest) = plain.strip_prefix(name)
+            && (rest.is_empty() || rest.starts_with('-'))
+        {
+            let side = if around.is_rtl() { rtl } else { ltr };
+            return format!("{sign}{side}{rest}").into();
+        }
+    }
+    class.into()
 }
 
 /// What is left of a class like `dark:bg-black`, if it counts
@@ -65,6 +111,8 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, around: Around) -> Op
             "motion-safe" => !theme.has_reduced_motion,
             "phone" => theme.is_phone,
             "desktop" => !theme.is_phone,
+            "rtl" => around.is_rtl(),
+            "ltr" => !around.is_rtl(),
             "gpu" => !theme.drawn.is_software,
             "software" => theme.drawn.is_software,
             "flat" => theme.drawn.is_flat,
@@ -146,8 +194,9 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
             props.text_align = Some(ByoTextAlign::Right);
             return;
         }
-        // Where one begins to read it, which is at the right in Arabic or Hebrew
-        "text-start" => {
+        // Where one begins to read each paragraph, which is at the right in Arabic or Hebrew. `text-start` is about the view, see
+        // `sided`.
+        "text-auto" => {
             props.text_align = Some(ByoTextAlign::Start);
             return;
         }
@@ -334,7 +383,7 @@ pub fn spacing_scale(s: &str) -> Option<Val> {
 }
 
 /// Negate a `Val`'s inner value by a sign multiplier.
-fn negate_val(val: Val, sign: f32) -> Val {
+pub(super) fn negate_val(val: Val, sign: f32) -> Val {
     if sign >= 0.0 {
         return val;
     }
@@ -1530,13 +1579,13 @@ fn apply_2d_transform_class(
     // scale-x-{n}, scale-y-{n}, scale-{n}
     if let Some(rest) = class.strip_prefix("scale-x-") {
         if let Some(v) = parse_scale_value(rest) {
-            *scale_x = Some(v);
+            *scale_x = Some(v * sign);
         }
         return;
     }
     if let Some(rest) = class.strip_prefix("scale-y-") {
         if let Some(v) = parse_scale_value(rest) {
-            *scale_y = Some(v);
+            *scale_y = Some(v * sign);
         }
         return;
     }
@@ -1878,13 +1927,13 @@ fn apply_transform_class(style: &mut TransformStyle, class: &str) {
     // ── Scale ────────────────────────────────────────────────────────
     if let Some(rest) = class.strip_prefix("scale-x-") {
         if let Some(v) = parse_scale_value(rest) {
-            style.scale_x = Some(v);
+            style.scale_x = Some(v * sign);
         }
         return;
     }
     if let Some(rest) = class.strip_prefix("scale-y-") {
         if let Some(v) = parse_scale_value(rest) {
-            style.scale_y = Some(v);
+            style.scale_y = Some(v * sign);
         }
         return;
     }
@@ -2250,6 +2299,21 @@ mod tests {
         let mut props = ViewFields::default();
         apply_classes(&mut props, classes);
         props
+    }
+
+    /// The start is the right side if it is written from there.
+    #[test]
+    fn starts_and_ends() {
+        let of = |classes: &str, around| {
+            let mut all = Vec::new();
+            applicable(classes, around, |class| all.push(class.to_owned()));
+            all.join(" ")
+        };
+        let classes = "ps-4 -ms-2 end-0 border-s rounded-e-lg rounded-ss-md text-start rtl:p-1 pl-2 rounded-sm border-slate-500 me-auto start translate-start-4 -translate-start-full";
+        let ltr = "pl-4 -ml-2 right-0 border-l rounded-r-lg rounded-tl-md text-left pl-2 rounded-sm border-slate-500 mr-auto left translate-x-4 -translate-x-full";
+        let rtl = "pr-4 -mr-2 left-0 border-r rounded-l-lg rounded-tr-md text-right p-1 pl-2 rounded-sm border-slate-500 ml-auto right -translate-x-4 translate-x-full";
+        assert_eq!(of(classes, Around::NOTHING), ltr);
+        assert_eq!(of(classes, crate::style::breakpoint::RTL), rtl);
     }
 
     fn assert_color_approx(actual: Color, expected: Color) {
@@ -3061,6 +3125,7 @@ mod tests {
 
     #[test]
     fn scale_x_75() {
+        assert_eq!(props_from("-scale-x-100").scale_x, Some(-1.0));
         let p = props_from("scale-x-75");
         assert_eq!(p.scale_x, Some(0.75));
     }

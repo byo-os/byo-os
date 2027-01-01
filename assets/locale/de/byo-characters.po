@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "Smileys und Gefühle"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "Menschen und Körper"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "Tiere und Natur"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "Essen und Trinken"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "Reisen und Orte"
+
+#. A group of emoji, such as sports and games
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "Aktivitäten"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "Gegenstände"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "Symbole und Schilder"
+
+#. A group of emoji: flags of countries
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "Flaggen"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "Pfeile"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "Mathematik"
+
+#: services/characters/src/categories.rs
+msgctxt "characters"
+msgid "Currency"
+msgstr "Währung"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "Satzzeichen"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "Zahlen"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "Buchstabenähnliche Symbole"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "Formen"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "Sterne und Ornamente"
+
+#. A category of characters, such as ⌘
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "Technik"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "Linien und Blöcke"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "Spiele"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "Braille"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "Phonetik"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "Kombinierende Akzente"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "Leerzeichen und unsichtbare Zeichen"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "Zuletzt verwendet"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "Häufige Symbole"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "Steuerzeichen"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "Privater Gebrauch"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "Surrogat (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "Kein Zeichen"
+
+#. There is no character with this number in Unicode
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "Nicht zugewiesen"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "Großbuchstabe"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "Kleinbuchstabe"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "Titelbuchstabe"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "Modifizierender Buchstabe"
+
+#. A kind of character, such as in an alphabet
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "Buchstabe"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "Zeichen ohne Vorschub"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "Zeichen mit Vorschub"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "Umschließendes Zeichen"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "Ziffer"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "Buchstabenzahl"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "Andere Zahl"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "Verbindendes Satzzeichen"
+
+#. A kind of character, such as –
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "Strich"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "Öffnende Klammer"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "Schließende Klammer"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "Öffnendes Anführungszeichen"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "Schließendes Anführungszeichen"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "Mathematisches Symbol"
+
+#: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "Währungszeichen"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "Modifizierendes Symbol"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "Symbol"
+
+#. The category of characters such as the space between words
+#: services/characters/src/details.rs
+msgctxt "characters"
+msgid "Space"
+msgstr "Leerzeichen"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "Zeilentrennzeichen"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "Absatztrennzeichen"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "Formatierungszeichen"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "Emoji: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "Zeichen"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "In „Zeichentabelle“ öffnen"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "Gelb"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "Hell"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "Mittelhell"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "Mittel"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "Mitteldunkel"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "Dunkel"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "Hier erscheinen deine Favoriten"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "Hier erscheinen Zeichen, die du verwendest"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "Aus Favoriten entfernen"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "Zu Favoriten hinzufügen"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "Hautfarbe"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "Im Block anzeigen"
+
+#~ msgid "Currency"
+#~ msgstr "Währungen"
+
+#~ msgid "Space"
+#~ msgstr "Leerzeichen"

@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Iniciar sessão"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Desbloquear"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/setup.rs
+msgid "PIN"
+msgstr "PIN"
+
+#: services/lock/src/draw.rs
+msgid "Use PIN"
+msgstr "Utilizar PIN"
+
+#: services/lock/src/draw.rs
+msgid "Use Pattern"
+msgstr "Utilizar padrão"
+
+#: services/lock/src/draw.rs
+msgid "Use Password"
+msgstr "Utilizar palavra-passe"
+
+#: services/lock/src/draw.rs
+msgid "Use Face"
+msgstr "Utilizar rosto"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Nome de utilizador"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Escolha um utilizador"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Mudar de utilizador"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Outro utilizador…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Ocultar teclado"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Mostrar teclado"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Suspender"
+
+#: services/lock/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Reiniciar"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Desligar"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "No camera was found."
+msgstr "Não foi encontrada nenhuma câmara."
+
+#: services/lock/src/face.rs
+msgid "The face models aren’t installed."
+msgstr "Os modelos de rosto não estão instalados."
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "Look at the camera."
+msgstr "Olhe para a câmara."
+
+#: services/lock/src/face.rs
+msgid "Only one person should be in front of the camera."
+msgstr "Só deve estar uma pessoa em frente à câmara."
+
+#: services/lock/src/face.rs
+msgid "Move closer to the camera."
+msgstr "Aproxime-se da câmara."
+
+#: services/lock/src/face.rs
+msgid "It’s hard to see you. Try more light in front of you, and less behind you."
+msgstr "É difícil ver o seu rosto. Experimente com mais luz à sua frente e menos atrás de si."
+
+#: services/lock/src/face.rs
+msgid "Turn your head slowly."
+msgstr "Vire a cabeça lentamente."
+
+#: services/lock/src/face.rs
+msgid "Your face couldn’t be recorded. Try again with more light."
+msgstr "Não foi possível registar o seu rosto. Tente novamente com mais luz."
+
+#: services/lock/src/fingers.rs
+msgid "Right Index Finger"
+msgstr "Indicador direito"
+
+#: services/lock/src/fingers.rs
+msgid "Right Thumb"
+msgstr "Polegar direito"
+
+#: services/lock/src/fingers.rs
+msgid "Right Middle Finger"
+msgstr "Dedo médio direito"
+
+#: services/lock/src/fingers.rs
+msgid "Right Ring Finger"
+msgstr "Anelar direito"
+
+#: services/lock/src/fingers.rs
+msgid "Right Little Finger"
+msgstr "Mindinho direito"
+
+#: services/lock/src/fingers.rs
+msgid "Left Index Finger"
+msgstr "Indicador esquerdo"
+
+#: services/lock/src/fingers.rs
+msgid "Left Thumb"
+msgstr "Polegar esquerdo"
+
+#: services/lock/src/fingers.rs
+msgid "Left Middle Finger"
+msgstr "Dedo médio esquerdo"
+
+#: services/lock/src/fingers.rs
+msgid "Left Ring Finger"
+msgstr "Anelar esquerdo"
+
+#: services/lock/src/fingers.rs
+msgid "Left Little Finger"
+msgstr "Mindinho esquerdo"
+
+#: services/lock/src/fingers.rs
+#: services/lock/src/setup.rs
+msgid "No fingerprint reader was found."
+msgstr "Não foi encontrado nenhum leitor de impressões digitais."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t know any fingers."
+msgstr "O leitor de impressões digitais não conhece nenhum dedo."
+
+#: services/lock/src/fingers.rs
+msgid "You aren’t allowed to use the fingerprint reader."
+msgstr "Não tem permissão para utilizar o leitor de impressões digitais."
+
+#: services/lock/src/fingers.rs
+msgid "Another program is using the fingerprint reader."
+msgstr "Outro programa está a utilizar o leitor de impressões digitais."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t work."
+msgstr "O leitor de impressões digitais não funciona."
+
+#: services/lock/src/fingers.rs
+msgid "Try again."
+msgstr "Tente novamente."
+
+#: services/lock/src/fingers.rs
+msgid "Swipe your finger a bit longer."
+msgstr "Deslize o dedo durante um pouco mais de tempo."
+
+#: services/lock/src/fingers.rs
+msgid "Put your finger on the middle of the reader."
+msgstr "Coloque o dedo no meio do leitor."
+
+#: services/lock/src/fingers.rs
+msgid "Lift your finger, then try again."
+msgstr "Levante o dedo e tente novamente."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader knows this finger already."
+msgstr "O leitor de impressões digitais já conhece este dedo."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader has no space for another finger."
+msgstr "O leitor de impressões digitais não tem espaço para outro dedo."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader was disconnected."
+msgstr "O leitor de impressões digitais foi desligado do computador."
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Falha ao iniciar sessão"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Não foi possível iniciar a sessão"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Não é possível bloquear o ecrã"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Não é possível verificar palavras-passe neste computador."
+
+#. The name of the program that locks the screen
+#: services/lock/src/main.rs
+msgctxt "noun"
+msgid "Lock"
+msgstr "Bloqueio do ecrã"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect password"
+msgstr "Palavra-passe incorreta"
+
+#: services/lock/src/main.rs
+msgid "A PIN has only digits"
+msgstr "Um PIN só tem algarismos"
+
+#: services/lock/src/main.rs
+msgid "Incorrect pattern"
+msgstr "Padrão incorreto"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect PIN"
+msgstr "PIN incorreto"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your password."
+msgstr "Demasiadas tentativas. Introduza a sua palavra-passe."
+
+#. What is shown while the screen is locked. A noun
+#: services/lock/src/main.rs
+msgid "Lock Screen"
+msgstr "Ecrã bloqueado"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your PIN."
+msgstr "Demasiadas tentativas. Introduza o seu PIN."
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Draw your pattern."
+msgstr "Demasiadas tentativas. Desenhe o seu padrão."
+
+#: services/lock/src/main.rs
+msgid "Face not recognized"
+msgstr "Rosto não reconhecido"
+
+#: services/lock/src/main.rs
+msgid "Fingerprint not recognized"
+msgstr "Impressão digital não reconhecida"
+
+#: services/lock/src/main.rs
+msgid "Looking for your face…"
+msgstr "À procura do seu rosto…"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader or your security key"
+msgstr "Toque no leitor de impressões digitais ou na sua chave de segurança"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader"
+msgstr "Toque no leitor de impressões digitais"
+
+#: services/lock/src/main.rs
+msgid "Touch your security key"
+msgstr "Toque na sua chave de segurança"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Não é possível verificar palavras-passe neste computador"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Não é possível verificar palavras-passe neste computador ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Demasiadas tentativas. Tente novamente mais tarde."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "A autenticação falhou ({result})"
+
+#. What someone draws with a finger to unlock the screen
+#: services/lock/src/pattern.rs
+msgid "Pattern"
+msgstr "Padrão"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Deslize para cima para desbloquear"
+
+#: services/lock/src/setup.rs
+msgid "Set PIN"
+msgstr "Definir PIN"
+
+#: services/lock/src/setup.rs
+msgid "Set Pattern"
+msgstr "Definir padrão"
+
+#: services/lock/src/setup.rs
+msgid "Add Fingerprint"
+msgstr "Adicionar impressão digital"
+
+#: services/lock/src/setup.rs
+msgid "Add Security Key"
+msgstr "Adicionar chave de segurança"
+
+#: services/lock/src/setup.rs
+msgid "Set Up Face Recognition"
+msgstr "Configurar reconhecimento facial"
+
+#: services/lock/src/setup.rs
+msgid "It doesn’t work on this computer."
+msgstr "Não funciona neste computador."
+
+#: services/lock/src/setup.rs
+msgid "This couldn’t be saved ({reason})."
+msgstr "Não foi possível guardar isto ({reason})."
+
+#: services/lock/src/setup.rs
+msgid "Your account has no password. Set one first."
+msgstr "A sua conta não tem palavra-passe. Defina primeiro uma."
+
+#: services/lock/src/setup.rs
+msgid "The PINs don’t match. Try again."
+msgstr "Os PIN não coincidem. Tente novamente."
+
+#: services/lock/src/setup.rs
+msgid "Connect at least 4 dots."
+msgstr "Ligue, pelo menos, 4 pontos."
+
+#: services/lock/src/setup.rs
+msgid "The patterns don’t match. Try again."
+msgstr "Os padrões não coincidem. Tente novamente."
+
+#: services/lock/src/setup.rs
+msgid "Add Another Finger…"
+msgstr "Adicionar outro dedo…"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Key…"
+msgstr "Adicionar outra chave…"
+
+#: services/lock/src/setup.rs
+msgid "Add Finger"
+msgstr "Adicionar dedo"
+
+#: services/lock/src/setup.rs
+msgid "Use Known Fingers"
+msgstr "Utilizar dedos conhecidos"
+
+#: services/lock/src/setup.rs
+msgid "Start"
+msgstr "Iniciar"
+
+#: services/lock/src/setup.rs
+msgid "Enter your password to change how the screen is unlocked."
+msgstr "Introduza a sua palavra-passe para alterar a forma de desbloquear o ecrã."
+
+#: services/lock/src/setup.rs
+msgid "Checking this computer…"
+msgstr "A verificar este computador…"
+
+#: services/lock/src/setup.rs
+msgid "Choose a PIN of 4 to 16 digits."
+msgstr "Escolha um PIN de 4 a 16 algarismos."
+
+#: services/lock/src/setup.rs
+msgid "New PIN"
+msgstr "Novo PIN"
+
+#: services/lock/src/setup.rs
+msgid "After 5 wrong attempts, only your password unlocks the screen."
+msgstr "Após 5 tentativas erradas, só a sua palavra-passe desbloqueia o ecrã."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN again."
+msgstr "Introduza novamente o PIN."
+
+#: services/lock/src/setup.rs
+msgid "Draw a pattern that connects at least 4 dots."
+msgstr "Desenhe um padrão que ligue, pelo menos, 4 pontos."
+
+#: services/lock/src/setup.rs
+msgid "Draw the pattern again."
+msgstr "Desenhe novamente o padrão."
+
+#: services/lock/src/setup.rs
+msgid "Others can easily see a pattern while you draw it. A PIN is safer."
+msgstr "É fácil outras pessoas verem um padrão enquanto o desenha. Um PIN é mais seguro."
+
+#: services/lock/src/setup.rs
+msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
+msgstr "{finger}: toque no leitor de impressões digitais e levante o dedo, repetidamente, até terminar."
+
+#: services/lock/src/setup.rs
+msgid "The reader knows these already: {names}"
+msgstr "O leitor já conhece estes: {names}"
+
+#: services/lock/src/setup.rs
+msgid "Finger"
+msgstr "Dedo"
+
+#: services/lock/src/setup.rs
+msgid "All fingers that the reader knows unlock the screen."
+msgstr "Todos os dedos que o leitor conhece desbloqueiam o ecrã."
+
+#: services/lock/src/setup.rs
+msgid "Connect your security key, and touch it once it blinks."
+msgstr "Ligue a sua chave de segurança e toque nela quando piscar."
+
+#: services/lock/src/setup.rs
+msgid "Whoever has this key can unlock the screen with it."
+msgstr "Quem tiver esta chave pode desbloquear o ecrã com ela."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN of your security key."
+msgstr "Introduza o PIN da sua chave de segurança."
+
+#: services/lock/src/setup.rs
+msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+msgstr "A câmara observa o seu rosto e converte-o em números que permanecem neste computador. Nenhuma imagem é guardada."
+
+#: services/lock/src/setup.rs
+msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+msgstr "É menos seguro do que um PIN: alguém parecido consigo, ou uma boa fotografia sua, pode desbloquear o ecrã."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your fingerprint now."
+msgstr "Já pode desbloquear o ecrã com a sua impressão digital."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your security key now."
+msgstr "Já pode desbloquear o ecrã com a sua chave de segurança."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your face now."
+msgstr "Já pode desbloquear o ecrã com o seu rosto."
+
+#. A small device to log in with, such as a YubiKey
+#: services/lock/src/tokens.rs
+msgid "Security key"
+msgstr "Chave de segurança"
+
+#: services/lock/src/tokens.rs
+msgid "Connect only the security key that you want to add."
+msgstr "Ligue apenas a chave de segurança que pretende adicionar."
+
+#: services/lock/src/tokens.rs
+msgid "This security key was added already."
+msgstr "Esta chave de segurança já foi adicionada."
+
+#: services/lock/src/tokens.rs
+msgid "This security key is blocked, as its PIN was wrong too often."
+msgstr "Esta chave de segurança está bloqueada, pois o PIN foi introduzido incorretamente demasiadas vezes."
+
+#: services/lock/src/tokens.rs
+msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
+msgstr "O PIN foi introduzido incorretamente demasiadas vezes. Retire a chave de segurança e volte a ligá-la."
+
+#: services/lock/src/tokens.rs
+msgid "The security key doesn’t work."
+msgstr "A chave de segurança não funciona."
+
+#: services/lock/src/ways.rs
+msgid "Use only digits."
+msgstr "Utilize apenas algarismos."
+
+#: services/lock/src/ways.rs
+msgid "Use at least 4 digits."
+msgstr "Utilize, pelo menos, 4 algarismos."
+
+#: services/lock/src/ways.rs
+msgid "Use at most 16 digits."
+msgstr "Utilize, no máximo, 16 algarismos."
+
+#: services/lock/src/ways.rs
+msgid "This PIN is too easy to guess."
+msgstr "Este PIN é demasiado fácil de adivinhar."
+
+#~ msgid "Restart"
+#~ msgstr "Reiniciar"
+
+#~ msgid "Lock"
+#~ msgstr "Bloquear"

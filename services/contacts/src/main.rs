@@ -18,6 +18,7 @@ use byo_kit::findable::{Findable, Item};
 use byo_kit::objects::local;
 use byo_kit::out::{SharedOut, base64, flag, lines, val};
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 use byo_kit::undo::History;
 use byo_kit::uri::{decode, encode};
 use byo_kit::watch::Watch;
@@ -91,8 +92,8 @@ fn change(props: &[Prop]) -> Result<Change, String> {
     let birthday = match get(props, "birthday") {
         Some("") => Some(None),
         Some(text) => {
-            let day =
-                Day::parse(text).ok_or("The birthday must look like 1985-04-12 or --04-12.")?;
+            let day = Day::parse(text)
+                .ok_or(tr!("The birthday must look like 1985-04-12 or --04-12."))?;
             Some(Some(day))
         }
         None => None,
@@ -106,10 +107,10 @@ fn change(props: &[Prop]) -> Result<Change, String> {
         Some(path) => {
             let size = std::fs::metadata(path).map_err(|e| e.to_string())?.len();
             if size > LARGEST_PHOTO {
-                return Err("This image is too large.".into());
+                return Err(tr!("This image is too large.").into());
             }
             let data = std::fs::read(path).map_err(|e| e.to_string())?;
-            let photo = picture::to_keep(&data).ok_or("This file isn’t a supported image.")?;
+            let photo = picture::to_keep(&data).ok_or(tr!("This file isn’t a supported image."))?;
             Some(Some(photo))
         }
         None => None,
@@ -136,7 +137,12 @@ fn birthday_in(day: Day, year: i16) -> Option<Date> {
 impl Contacts {
     fn new(out: SharedOut, store: Store) -> Self {
         Self {
-            findable: Findable::new(out.clone(), "Contacts", "byo-address-book"),
+            findable: Findable::new(
+                out.clone(),
+                byo_kit::here!(),
+                byo_kit::tr_later!("Contacts"),
+                "byo-address-book",
+            ),
             out,
             store,
             told: BTreeMap::new(),
@@ -146,6 +152,7 @@ impl Contacts {
     }
 
     fn start(&mut self) {
+        byo_kit::formats::observe(&self.out);
         self.out
             .batch(|em| em.upsert("contacts", ALL, &[val("version", "0")]));
         self.tell();
@@ -218,7 +225,10 @@ impl Contacts {
 
     fn contact(&self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let id = get(props, "id").unwrap_or_default();
-        let (book, c) = self.store.get(id).ok_or("The contact doesn’t exist.")?;
+        let (book, c) = self
+            .store
+            .get(id)
+            .ok_or(tr!("The contact doesn’t exist."))?;
         let mut all = vec![
             val("id", &*c.id),
             val("book", book),
@@ -315,9 +325,12 @@ impl Contacts {
     fn photo(&self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let id = get(props, "id").unwrap_or_default();
         let size = number(props, "size").unwrap_or(128.0).clamp(16.0, 1024.0);
-        let photo = self.store.photo(id).ok_or("This contact has no photo.")?;
+        let photo = self
+            .store
+            .photo(id)
+            .ok_or(tr!("This contact has no photo."))?;
         let photo = picture::square(&photo, size as u32).and_then(|p| p.to_png());
-        let photo = photo.ok_or("The photo couldn’t be read.")?;
+        let photo = photo.ok_or(tr!("The photo couldn’t be read."))?;
         Ok(vec![val("type", "image/png"), val("data", base64(&photo))])
     }
 

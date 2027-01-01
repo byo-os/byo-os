@@ -2,6 +2,7 @@
 
 use byo_kit::address::Address;
 use byo_kit::formats;
+use byo_kit::tr;
 use serde_json::{Value, json};
 
 use crate::engines::{ENGINES, Engine, Kind};
@@ -275,7 +276,7 @@ pub fn write(
         (_, Some(e)) => Err(Trouble::Said(byo_acp::words::line(&e, 200))),
         (Err(e), _) => Err(e),
         _ if all.len() >= LONGEST_ANSWER => {
-            Err(Trouble::Said("The answer is too long.".to_owned()))
+            Err(Trouble::Said(tr!("The answer is too long.").to_owned()))
         }
         _ => Ok(all),
     }

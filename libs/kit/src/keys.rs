@@ -17,6 +17,9 @@ impl Default for KeyStyle {
     }
 }
 
+/// An invisible letter of a language that is written from left to right
+const LEFT_TO_RIGHT: char = '\u{200e}';
+
 impl KeyStyle {
     pub fn from_props(props: &[Prop]) -> Self {
         Self::from_name(crate::props::get(props, "style"))
@@ -55,7 +58,12 @@ impl KeyStyle {
         };
         let symbols = ["⌃", "⌥", "⇧", "⌘"].iter().zip(mods);
         let symbols = symbols.filter(|(_, is_there)| *is_there).map(|(s, _)| *s);
-        symbols.chain([symbol]).collect()
+        let all: String = symbols.chain([symbol]).collect();
+        match crate::localized::is_mirrored() {
+            // The signs would be after the letter otherwise.
+            true => format!("{LEFT_TO_RIGHT}{all}{LEFT_TO_RIGHT}"),
+            false => all,
+        }
     }
 
     /// The keys that are really pressed for these, for menus of the platform: `Shift+Meta+N` on a Mac. The names are those of

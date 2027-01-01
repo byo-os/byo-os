@@ -7,6 +7,7 @@ use byo_kit::linked::Device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, Sheet, flag_if};
 use byo_kit::{form, split};
+use byo_kit::{tr, tr_later, trc, trc_later, trn};
 
 use super::{APP, App, Computer, Entry, Running};
 
@@ -18,34 +19,41 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("add", "Add Computer…", "Ctrl+N"),
-            ("run", "Run Command…", "Ctrl+Shift+R"),
+            ("add", tr_later!("Add Computer…"), "Ctrl+N"),
+            ("run", tr_later!("Run Command…"), "Ctrl+Shift+R"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
-        ],
-    ),
-    ("Edit", &[("remove", "Remove Computer…", "Ctrl+Backspace")]),
-    (
-        "Computer",
-        &[
-            ("connect", "Connect", "Ctrl+K"),
-            ("disconnect", "Disconnect", "Ctrl+Shift+K"),
-            LINE,
-            ("files", "Show in Files", "Ctrl+Shift+F"),
-            ("refresh", "Refresh Apps", "Ctrl+R"),
-            LINE,
-            ("install", "Install Helper…", ""),
-            LINE,
-            ("terminals", "Use Linked Devices in Terminals", ""),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "Edit"),
+        &[("remove", tr_later!("Remove Computer…"), "Ctrl+Backspace")],
+    ),
+    (
+        trc_later!("menu", "Computer"),
         &[
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Alt+F"),
+            ("connect", tr_later!("Connect"), "Ctrl+K"),
+            ("disconnect", tr_later!("Disconnect"), "Ctrl+Shift+K"),
+            LINE,
+            ("files", tr_later!("Show in Files"), "Ctrl+Shift+F"),
+            ("refresh", tr_later!("Refresh Apps"), "Ctrl+R"),
+            LINE,
+            ("install", tr_later!("Install Helper…"), ""),
+            LINE,
+            (
+                "terminals",
+                tr_later!("Use Linked Devices in Terminals"),
+                "",
+            ),
+        ],
+    ),
+    (
+        trc_later!("menu", "View"),
+        &[
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
@@ -72,7 +80,7 @@ pub struct Drawn {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Remote Apps"),
+        val("title", tr!("Remote Apps")),
         val("app-id", APP),
         val("width", "820"),
         val("height", "600"),
@@ -97,7 +105,7 @@ pub fn window(page: &mut Page) {
             page.put_with("view", "rest", &rest, |page| {
                 page.put_with("navigation-view", "nav", &navigation(None), |page| {
                     page.slot("sidebar", |page| {
-                        let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
+                        let class = "w-full h-full flex-col skin-sidebar-back rounded-es-concentric";
                         page.view("side", class, |page| {
                             let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                             page.put("source-list", "computers", &list);
@@ -120,8 +128,8 @@ fn navigation(app: Option<&App>) -> [Prop; 9] {
     [
         val("route", app.map_or_else(|| "/".into(), App::route)),
         val("toolbar", "bar-top"),
-        val("title", computer.map_or("Remote Apps", |c| &*c.name)),
-        val("sidebar-title", "Remote Apps"),
+        val("title", computer.map_or(tr!("Remote Apps"), |c| &*c.name)),
+        val("sidebar-title", tr!("Remote Apps")),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),
         val("name", APP),
@@ -178,12 +186,12 @@ fn toolbar(app: &App) -> Vec<Part> {
     };
     let toggle = (!app.is_narrow()).then(|| split::toggle("nav"));
     let rest = [
-        button("add", ADD, "Add Computer"),
+        button("add", ADD, tr!("Add Computer")),
         Part::new("toolbar-space", "space", |id, page| {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
-        button("run", RUN, "Run Command"),
-        button("files", FILES, "Show in Files"),
+        button("run", RUN, tr!("Run Command")),
+        button("files", FILES, tr!("Show in Files")),
     ];
     toggle.into_iter().chain(rest).collect()
 }
@@ -211,13 +219,13 @@ fn side(i: usize, computer: &Computer) -> Part {
 /// How it is with a computer, in a word or two
 pub fn state_of(computer: &Computer) -> &'static str {
     match &*computer.state {
-        "connected" if computer.is_silent => "Not responding",
-        "connected" => "Connected",
-        "connecting" => "Connecting…",
-        "lost" if computer.is_trying => "Reconnecting…",
-        "lost" => "Connection lost",
-        "failed" => "Can’t connect",
-        _ => "Not connected",
+        "connected" if computer.is_silent => tr!("Not responding"),
+        "connected" => tr!("Connected"),
+        "connecting" => tr!("Connecting…"),
+        "lost" if computer.is_trying => tr!("Reconnecting…"),
+        "lost" => tr!("Connection lost"),
+        "failed" => tr!("Can’t connect"),
+        _ => tr!("Not connected"),
     }
 }
 
@@ -225,12 +233,12 @@ pub fn state_of(computer: &Computer) -> &'static str {
 
 fn content(app: &App) -> Vec<Part> {
     if !app.is_there {
-        return vec![nothing("The remote apps service isn’t running").part("nothing")];
+        return vec![nothing(tr!("The remote apps service isn’t running")).part("nothing")];
     }
     let Some(computer) = app.computer() else {
-        let nothing = nothing("No Computers")
-            .note("Add a computer to use its apps and files over SSH.")
-            .button("page-add", "Add Computer…", "primary");
+        let nothing = nothing(tr!("No Computers"))
+            .note(tr!("Add a computer to use its apps and files over SSH."))
+            .button("page-add", tr!("Add Computer…"), "primary");
         return vec![nothing.part("nothing")];
     };
     let mut all = vec![head(computer)];
@@ -243,7 +251,8 @@ fn content(app: &App) -> Vec<Part> {
     if !entries.is_empty() {
         all.push(apps(computer, entries));
     } else if is_connected(computer) && computer.helper == "installed" {
-        let nothing = nothing("No Apps").note("Only apps that work with BYO/OS are shown.");
+        let nothing =
+            nothing(tr!("No Apps")).note(tr!("Only apps that work with BYO/OS are shown."));
         all.push(nothing.part("nothing"));
     }
     all
@@ -257,10 +266,10 @@ fn head(computer: &Computer) -> Part {
     let mut state = state_of(computer).to_owned();
     let address = match computer.device.is_empty() {
         true => &*computer.address,
-        false => "Linked device",
+        false => tr!("Linked device"),
     };
     if let Some(latency) = computer.latency.filter(|_| !computer.is_silent) {
-        state.push_str(&format!(", {latency} ms"));
+        state = tr!("{state}, {number} ms", state, number = latency);
     }
     Part::new("form-group", "head", |id, page| {
         form::card(id, "", page, |page| {
@@ -273,13 +282,13 @@ fn head(computer: &Computer) -> Part {
                 |page| {
                     page.text("head-state", &state, "text-sm text-fg-muted shrink-0");
                     if is_connected(computer) || is_busy(computer) {
-                        button("do-disconnect", "Disconnect", "", "sm", page);
+                        button("do-disconnect", tr!("Disconnect"), "", "sm", page);
                     }
                     if can_connect(computer) {
                         let label = if computer.state == "lost" || computer.is_silent {
-                            "Reconnect"
+                            tr!("Reconnect")
                         } else {
-                            "Connect"
+                            tr!("Connect")
                         };
                         button("do-connect", label, "primary", "sm", page);
                     }
@@ -313,27 +322,30 @@ fn helper(app: &App, computer: &Computer) -> Option<Part> {
         return None;
     }
     let (label, name, action) = match &*computer.helper {
-        _ if !computer.installing.is_empty() => ("Installing the helper…", "stop-install", "Stop"),
+        _ if !computer.installing.is_empty() => {
+            (tr!("Installing the helper…"), "stop-install", tr!("Stop"))
+        }
         // The service hasn't said yet that it has begun.
-        _ if is_installing(app, computer) => ("Installing the helper…", "", ""),
+        _ if is_installing(app, computer) => (tr!("Installing the helper…"), "", ""),
         "missing" => (
-            "The helper isn’t installed on this computer",
+            tr!("The helper isn’t installed on this computer"),
             "install",
-            "Install…",
+            tr!("Install…"),
         ),
         "old" => (
-            "The helper on this computer is a different version",
+            tr!("The helper on this computer is a different version"),
             "install",
-            "Update…",
+            tr!("Update…"),
         ),
         _ => return None,
     };
     let note = match &*computer.installing {
-        "" => "It lists the apps there, and keeps them running while the connection is lost.",
+        "" => tr!("It lists the apps there, and keeps them running while the connection is lost."),
         step => step,
     };
     Some(Part::new("form-group", "helper", |id, page| {
-        form::card(id, "Helper", page, |page| {
+        // Translators: A small program that runs on the other computer
+        form::card(id, tr!("Helper"), page, |page| {
             form::row("helper-row", label, note, page, |page| {
                 if !action.is_empty() {
                     button(&format!("do-{name}"), action, "", "sm", page);
@@ -356,22 +368,22 @@ fn open_apps(app: &App, running: &[&Running]) -> Part {
     };
     let rows: Vec<_> = running.iter().map(|r| (name(r), *r)).collect();
     Part::new("form-group", "running", |id, page| {
-        form::card(id, "Open apps", page, |page| {
+        form::card(id, tr!("Open apps"), page, |page| {
             for (i, (name, running)) in rows.iter().enumerate() {
                 let note = match (&*running.state, running.can_wait) {
-                    ("waiting", _) => "Opening…",
+                    ("waiting", _) => tr!("Opening…"),
                     ("lost", true) => {
-                        "Connection lost. The app is still running on the other computer."
+                        tr!("Connection lost. The app is still running on the other computer.")
                     }
-                    ("lost", false) => "Connection lost",
-                    ("gone", _) => "No longer running",
+                    ("lost", false) => tr!("Connection lost"),
+                    ("gone", _) => tr!("No longer running"),
                     _ => "",
                 };
                 form::row(&format!("running-{i}"), name, note, page, |page| {
                     if running.state == "gone" {
-                        button(&format!("again-{i}"), "Open Again", "", "sm", page);
+                        button(&format!("again-{i}"), tr!("Open Again"), "", "sm", page);
                     }
-                    button(&format!("quit-{i}"), "Quit", "", "sm", page);
+                    button(&format!("quit-{i}"), tr!("Quit"), "", "sm", page);
                 });
             }
         });
@@ -381,11 +393,14 @@ fn open_apps(app: &App, running: &[&Running]) -> Part {
 fn apps(computer: &Computer, entries: &[Entry]) -> Part {
     let note = match computer.others {
         0 => String::new(),
-        1 => "1 other app doesn’t work with BYO/OS.".to_owned(),
-        count => format!("{count} other apps don’t work with BYO/OS."),
+        count => trn!(
+            "{count} other app doesn’t work with BYO/OS.",
+            "{count} other apps don’t work with BYO/OS.",
+            count
+        ),
     };
     Part::new("form-group", "apps", |id, page| {
-        form::card_with_note(id, "Apps", &note, page, |page| {
+        form::card_with_note(id, tr!("Apps"), &note, page, |page| {
             for (i, entry) in entries.iter().enumerate() {
                 // Those with a path only exist on the other computer.
                 let icon = match entry.icon.is_empty() || entry.icon.contains('/') {
@@ -395,12 +410,12 @@ fn apps(computer: &Computer, entries: &[Entry]) -> Part {
                 let row = format!("app-{i}");
                 form::row_with_icon(&row, icon, &entry.name, &entry.comment, page, |page| {
                     let keep = if entry.is_kept {
-                        "Remove from Launcher"
+                        tr!("Remove from Launcher")
                     } else {
-                        "Add to Launcher"
+                        tr!("Add to Launcher")
                     };
                     button(&format!("keep-{i}"), keep, "ghost", "sm", page);
-                    button(&format!("open-{i}"), "Open", "", "sm", page);
+                    button(&format!("open-{i}"), tr!("Open"), "", "sm", page);
                 });
             }
         });
@@ -414,30 +429,35 @@ pub fn adding(devices: &[Device], page: &mut Page) {
     let sheet = Sheet {
         id: "add",
         is_fixed: true,
-        ..Sheet::new(APP, "Add Computer", 440)
+        ..Sheet::new(APP, tr!("Add Computer"), 440)
     };
     let content = |page: &mut Page| {
         page.put_with("form-group", "add-form", &[], |page| {
-            field("address", "Address", "ana@office.example.com", page);
-            field("name", "Name", "Optional", page);
-            field("port", "Port", "Default", page);
+            field("address", tr!("Address"), "ana@office.example.com", page);
+            field("name", tr!("Name"), tr!("Optional"), page);
+            field("port", trc!("network", "Port"), tr!("Default"), page);
         });
         if !devices.is_empty() {
-            form::card("add-devices", "Devices of other people", page, |page| {
-                for (i, device) in devices.iter().take(MOST_DEVICES).enumerate() {
-                    let row = format!("add-device-row-{i}");
-                    form::row(&row, &device.name, "", page, |page| {
-                        button(&format!("add-device-{i}"), "Add", "", "sm", page);
-                    });
-                }
-            });
+            form::card(
+                "add-devices",
+                tr!("Devices of other people"),
+                page,
+                |page| {
+                    for (i, device) in devices.iter().take(MOST_DEVICES).enumerate() {
+                        let row = format!("add-device-row-{i}");
+                        form::row(&row, &device.name, "", page, |page| {
+                            button(&format!("add-device-{i}"), tr!("Add"), "", "sm", page);
+                        });
+                    }
+                },
+            );
         }
         // Nothing is in it until something went wrong, so it has no gap of its own.
         page.view("add-notes", "w-full shrink-0 flex-col -mt-3", |_| ());
     };
     let actions = Actions::new()
-        .cancel("add-no", "Cancel")
-        .confirm("add-yes", "Add");
+        .cancel("add-no", tr!("Cancel"))
+        .confirm("add-yes", tr!("Add"));
     sheet.draw(page, content, actions);
 }
 
@@ -470,7 +490,7 @@ pub fn adding_note(app: &App, page: &mut Page) {
 
 pub fn log(details: &str, page: &mut Page) {
     let window = [
-        val("title", "Installing the Helper"),
+        val("title", tr!("Installing the Helper")),
         val("app-id", APP),
         val("parent", "w"),
         val("width", "560"),
@@ -479,8 +499,8 @@ pub fn log(details: &str, page: &mut Page) {
         flag("modal"),
     ];
     let body = byo_kit::page::sheet("keydown");
-    let actions = Actions::new().confirm("log-done", "Done");
-    let dialog = Dialog::new("log-dialog", "Installing the Helper", actions).fills();
+    let actions = Actions::new().confirm("log-done", tr!("Done"));
+    let dialog = Dialog::new("log-dialog", tr!("Installing the Helper"), actions).fills();
     page.put_with("app-window", "log", &window, |page| {
         page.put_with("view", "log-body", &body, |page| {
             dialog.draw(page, |page| {
@@ -526,24 +546,29 @@ pub fn can(app: &App, name: &str) -> bool {
 fn titles(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in all.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    for (i, (name, label, keys)) in all.iter().enumerate() {
+                        if *name == "-" {
+                            let line = [val("type", "separator")];
+                            page.put("menu-item", &format!("line-{title}-{i}"), &line);
+                            continue;
+                        }
+                        let mut props = vec![val("label", *label)];
+                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                        props.extend(byo_kit::bar::standard(title, name));
+                        if *name == "terminals" {
+                            props.push(val("type", "checkbox"));
+                            flag_if(&mut props, "checked", app.has_terminals);
+                        }
+                        flag_if(&mut props, "disabled", !can(app, name));
+                        page.put("menu-item", &format!("menu-{name}"), &props);
                     }
-                    let mut props = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    if *name == "terminals" {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", app.has_terminals);
-                    }
-                    flag_if(&mut props, "disabled", !can(app, name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
+                },
+            );
         })
     });
     menus.collect()

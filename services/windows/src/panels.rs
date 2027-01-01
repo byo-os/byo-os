@@ -348,7 +348,7 @@ impl Panel {
             false => ("text-xs font-semibold", "w-5 h-5"),
         };
         let ends = if self.on_phone {
-            "gap-2 pl-3 pr-1.5"
+            "gap-2 ps-3 pe-1.5"
         } else {
             "gap-1 px-1.5"
         };
@@ -356,7 +356,7 @@ impl Panel {
             Prop::val(
                 "class",
                 format!(
-                    "relative w-full flex-row items-center {ends} shrink-0 skin-floating-panel-title"
+                    "relative dir-auto w-full flex-row items-center {ends} shrink-0 skin-floating-panel-title"
                 ),
             ),
             length("height", bar),

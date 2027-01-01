@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/preview/src/lib.rs
+msgid "This file no longer exists"
+msgstr "此檔案已不存在"
+
+#: services/preview/src/lib.rs
+msgid "You don’t have permission to open this file"
+msgstr "你沒有打開此檔案的權限"
+
+#: services/preview/src/lib.rs
+msgid "This file can’t be opened"
+msgstr "無法打開此檔案"
+
+#: services/preview/src/lib.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} 個項目"
+
+#: services/preview/src/lib.rs
+msgid "Stored in the cloud. Open to download."
+msgstr "儲存在雲端。打開即可下載。"
+
+#: services/preview/src/lib.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} 位元組"

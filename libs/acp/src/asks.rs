@@ -9,6 +9,7 @@ use serde_json::{Value, json};
 use crate::rpc::Launch;
 use crate::session::{Piece, Tool};
 use crate::words;
+use byo_kit::{tr, trc};
 
 /// What a `PermissionOption` does
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -47,8 +48,8 @@ impl Choice {
         };
         match self.kind {
             _ if is_clear => self.name.clone(),
-            Kind::RejectAlways => format!("Never: {}", self.name),
-            _ => format!("Always: {}", self.name),
+            Kind::RejectAlways => tr!("Never: {choice}", choice = self.name),
+            _ => tr!("Always: {choice}", choice = self.name),
         }
     }
 }
@@ -106,12 +107,18 @@ impl Ask {
     pub fn summary(&self) -> String {
         match &self.about {
             About::Tool { tool, .. } => match tool.command() {
-                Some(command) => format!("Run {}", words::line(&words::reveal(&command), 120)),
+                Some(command) => tr!(
+                    "Run {command}",
+                    command = words::line(&words::reveal(&command), 120)
+                ),
                 None => words::line(&tool.title, 120),
             },
-            About::Read { path, .. } => format!("Read {}", crate::paths::show(path)),
-            About::Write { path, .. } => format!("Change {}", crate::paths::show(path)),
-            About::Run { launch, .. } => format!("Run {}", words::line(&command_of(launch), 120)),
+            About::Read { path, .. } => tr!("Read {file}", file = crate::paths::show(path)),
+            About::Write { path, .. } => tr!("Change {file}", file = crate::paths::show(path)),
+            About::Run { launch, .. } => tr!(
+                "Run {command}",
+                command = words::line(&command_of(launch), 120)
+            ),
             About::Form { message, .. } | About::Website { message, .. } => {
                 words::line(message, 120)
             }
@@ -175,10 +182,10 @@ pub fn choices(value: &Value) -> Vec<Choice> {
             kind,
         ) {
             (name, _) if !name.is_empty() => name,
-            (_, Kind::Allow) => "Allow".to_owned(),
-            (_, Kind::AllowAlways) => "Always Allow".to_owned(),
-            (_, Kind::Reject) => "Don’t Allow".to_owned(),
-            (_, Kind::RejectAlways) => "Never Allow".to_owned(),
+            (_, Kind::Allow) => tr!("Allow").to_owned(),
+            (_, Kind::AllowAlways) => tr!("Always Allow").to_owned(),
+            (_, Kind::Reject) => tr!("Don’t Allow").to_owned(),
+            (_, Kind::RejectAlways) => tr!("Never Allow").to_owned(),
         };
         Some(Choice { id, name, kind })
     };
@@ -214,7 +221,7 @@ pub fn input_of(tool: &Tool) -> Vec<(String, String)> {
             rest.map(|(name, value)| (words::reveal(name), show(value)))
                 .collect()
         }
-        other => vec![("Input".to_owned(), show(other))],
+        other => vec![(trc!("data", "Input").to_owned(), show(other))],
     }
 }
 
@@ -358,7 +365,7 @@ impl Field {
     fn value(&self) -> Result<Option<Value>, String> {
         let title = &self.title;
         let missing = || match self.is_required {
-            true => Err(format!("“{title}” is required")),
+            true => Err(tr!("“{title}” is required", title)),
             false => Ok(None),
         };
         match (&self.shape, &self.entered) {
@@ -367,8 +374,8 @@ impl Field {
                     return missing();
                 }
                 match text.chars().count() {
-                    count if count < *least => Err(format!("“{title}” is too short")),
-                    count if count > *most => Err(format!("“{title}” is too long")),
+                    count if count < *least => Err(tr!("“{title}” is too short", title)),
+                    count if count > *most => Err(tr!("“{title}” is too long", title)),
                     _ => Ok(Some(json!(text))),
                 }
             }
@@ -389,11 +396,11 @@ impl Field {
                     false => text.parse::<f64>().ok().map(|n| (n, json!(n))),
                 };
                 let Some((number, value)) = number.filter(|(n, _)| n.is_finite()) else {
-                    return Err(format!("“{title}” isn’t a valid number"));
+                    return Err(tr!("“{title}” isn’t a valid number", title));
                 };
                 match number {
-                    n if n < *least => Err(format!("“{title}” must be at least {least}")),
-                    n if n > *most => Err(format!("“{title}” must be at most {most}")),
+                    n if n < *least => Err(tr!("“{title}” must be at least {least}", title, least)),
+                    n if n > *most => Err(tr!("“{title}” must be at most {most}", title, most)),
                     _ => Ok(Some(value)),
                 }
             }
@@ -408,9 +415,11 @@ impl Field {
                 }
                 match on.len() {
                     count if count < *least => {
-                        Err(format!("Choose at least {least} for “{title}”"))
+                        Err(tr!("Choose at least {least} for “{title}”", least, title))
                     }
-                    count if count > *most => Err(format!("Choose at most {most} for “{title}”")),
+                    count if count > *most => {
+                        Err(tr!("Choose at most {most} for “{title}”", most, title))
+                    }
                     _ => {
                         let ids = on.iter().filter_map(|i| Some(&all.get(*i)?.0));
                         Ok(Some(json!(ids.collect::<Vec<_>>())))

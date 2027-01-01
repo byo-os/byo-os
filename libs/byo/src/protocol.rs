@@ -94,6 +94,9 @@ pub enum Prop {
     Boolean { key: ByteStr },
     /// `~key` — remove a property (no-op in upsert/event context)
     Remove { key: ByteStr },
+    /// `key=$t(id)` without quotes — the text of a `t` object. The orchestrator puts that in its place, so
+    /// only what reads commands of programs directly ever sees one. See [`crate::vars::may_be_text`].
+    Refer { key: ByteStr, id: ByteStr },
 }
 
 impl Prop {
@@ -115,10 +118,21 @@ impl Prop {
         Self::Remove { key: key.into() }
     }
 
+    /// Set a property to the text of a `t` object, which has to be one of the same program.
+    pub fn refer(key: impl Into<ByteStr>, id: impl Into<ByteStr>) -> Self {
+        Self::Refer {
+            key: key.into(),
+            id: id.into(),
+        }
+    }
+
     /// Returns the key name, regardless of variant.
     pub fn key(&self) -> &str {
         match self {
-            Self::Value { key, .. } | Self::Boolean { key } | Self::Remove { key } => key,
+            Self::Value { key, .. }
+            | Self::Boolean { key }
+            | Self::Remove { key }
+            | Self::Refer { key, .. } => key,
         }
     }
 }

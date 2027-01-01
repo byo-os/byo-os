@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "تصویر، {width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "تصویر"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name} و {count} مورد دیگر"
+msgstr[1] "{name} و {count} مورد دیگر"
+
+#. Files that were copied
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} مورد دیگر"
+msgstr[1] "{count} مورد دیگر"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "برنامهٔ ناشناخته"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "متن قالب‌بندی‌شده"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "تاریخچهٔ بریده‌دان"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "جستجو در تاریخچهٔ بریده‌دان"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "باز کردن در پنجره"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "چسباندن به صورت متن ساده"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "متن"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "پیوندها"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "رنگ‌ها"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "تصویرها"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "تاریخچهٔ بریده‌دان (مکث‌شده)"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "بریده‌دان"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "حذف موارد سنجاق‌نشده"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "تاریخچهٔ بریده‌دان مکث شده است. برای ادامه، «از سرگیری» را از منوی بریده‌دان در نوار منو انتخاب کنید."
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "مواردی که رونوشت می‌گیرید در اینجا ظاهر می‌شوند"

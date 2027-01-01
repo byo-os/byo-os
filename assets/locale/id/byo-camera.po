@@ -1,0 +1,227 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "Buka Izin Tamu"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "Tambahkan perangkat ini di Pengaturan"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "Teks"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "Salin Teks"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 Detik"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 Detik"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "Buka Gambar Terakhir"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "Ambil Foto"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "Foto"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "Kamera Berikutnya"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "Cerminkan Pratinjau"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "Tampilkan Kisi"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "Timer"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "Kamera"
+
+#. The light of a camera
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "Lampu Kilat"
+
+#. Waits some seconds before the photo is taken
+#: apps/camera/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "Timer"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr "Kisi"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "Efek"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "Menyimpan…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "Memulai…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "Kamera Tidak Tersedia"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS belum dapat menggunakan kamera perangkat ini."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "Sambungkan kamera untuk mengambil foto dan video."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "Kamera Tidak Ditemukan"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "Rekam"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "Batalkan Timer"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "Hentikan Rekaman"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "Rekam Video"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "Perekaman tidak dapat dimulai: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "Tautan tidak dapat dibuka: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "Pengaturan tidak dapat dibuka: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "File tidak dapat dibuka: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "File tidak dapat dibuka: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "Foto tidak dapat disimpan. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "Sebuah video terhenti dan telah dipulihkan."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "Tidak dapat menulis ke “{folder}”: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "Mikrofon default"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "Simpan ke"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "Resolusi"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "Cerminkan pratinjau"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "Kamera belakang tidak pernah dicerminkan."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "Simpan seperti pratinjau"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "Foto dan video juga dicerminkan."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "Tampilkan kisi"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "Video tidak dapat disimpan: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "Perekaman berakhir lebih awal. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "Suara tidak lagi direkam. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "Video direkam tanpa suara. {error}"
+
+#~ msgid "Timer"
+#~ msgstr "Timer"

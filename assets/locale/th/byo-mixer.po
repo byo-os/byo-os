@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. What a loudspeaker plays, as a source of sound to record
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "มอนิเตอร์"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "เสียง"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "เพิ่มระดับเสียง"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "ลดระดับเสียง"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "มิกเซอร์"
+
+#. Where people connect apps and devices with cables, as in an old telephone exchange
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "แผงต่อสาย"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "แสดงช่องเสียง"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "มิกเซอร์เสียง"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "โหมด"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "บริการเสียงไม่ตอบสนอง"
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "มิกเซอร์เสียงต้องใช้ PipeWire"
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "เสียงไม่พร้อมใช้งาน"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "แอป"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "แอปที่ใช้ไมโครโฟน"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "เปิดเสียง"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "ระดับเสียง"
+
+#. For sound, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "เอาต์พุต"
+
+#. For sound, such as a microphone
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "อินพุต"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "ไม่มีอุปกรณ์เอาต์พุต"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "ไม่มีอุปกรณ์อินพุต"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "อุปกรณ์นี้ไม่มีตัวควบคุมระดับเสียง"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "ค่าเริ่มต้น ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "หลายอุปกรณ์"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "บน macOS ยังไม่รองรับการเปลี่ยนระดับเสียงและอุปกรณ์ของแต่ละแอป"
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "ไม่มีแอปที่กำลังเล่นเสียง"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} สตรีม"
+
+#. Where sound comes from: apps and microphones
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "ต้นทาง"
+
+#. Where sound goes, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "ปลายทาง"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr "ซ้าย"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Mono"
+msgstr "โมโน"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr "กลาง"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "ซับวูฟเฟอร์"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "หลังซ้าย"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "หลังขวา"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "ข้างซ้าย"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "ข้างขวา"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "ช่องสัญญาณ {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "แสดงระดับเสียง"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "แสดงระดับเสียงอินพุต"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "เปิดไมโครโฟนขณะที่มิกเซอร์เสียงเปิดอยู่"
+
+#~ msgid "Mono"
+#~ msgstr "ขาวดำ"

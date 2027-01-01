@@ -2,6 +2,8 @@
 
 use std::{fmt, io};
 
+use byo_kit::tr;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Error {
     /// Someone doesn't allow it there, or has just said no.
@@ -79,28 +81,64 @@ impl Error {
 
     /// For people. `device` is its name, such as “Ana’s laptop”, or nothing if it isn't known.
     pub fn text(&self, device: &str) -> String {
-        let (who, it): (String, String) = match device {
-            "" => ("The other device".into(), "the other device".into()),
-            name => (format!("“{name}”"), format!("“{name}”")),
-        };
+        let is_known = !device.is_empty();
         match self {
-            Self::Denied => format!("{who} doesn’t allow this."),
-            Self::Unconfirmed => format!(
-                "{who} hasn’t confirmed this device. Confirm it in Settings on {it}, then try again."
-            ),
-            Self::Unanswered => format!("Nobody answered on {it}."),
-            Self::Unknown => format!("{who} doesn’t support this."),
-            Self::Locked => format!("{who} is locked."),
-            Self::Busy => format!("{who} is busy."),
-            Self::Offline => format!("{who} is offline."),
-            Self::Asleep => format!("{who} is asleep."),
-            Self::Lost => format!("The connection to {it} was lost."),
-            Self::ReportedLost => {
-                format!("{who} was reported as lost, so nothing is sent to it.")
+            Self::Denied if is_known => tr!("“{device}” doesn’t allow this.", device),
+            Self::Denied => tr!("The other device doesn’t allow this.").to_owned(),
+            Self::Unconfirmed if is_known => tr!("“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again.", device),
+            Self::Unconfirmed => tr!("The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again.").to_owned(),
+            Self::Unanswered if is_known => tr!("Nobody answered on “{device}”.", device),
+            Self::Unanswered => tr!("Nobody answered on the other device.").to_owned(),
+            Self::Unknown if is_known => tr!("“{device}” doesn’t support this.", device),
+            Self::Unknown => tr!("The other device doesn’t support this.").to_owned(),
+            Self::Locked if is_known => tr!("“{device}” is locked.", device),
+            Self::Locked => tr!("The other device is locked.").to_owned(),
+            Self::Busy if is_known => tr!("“{device}” is busy.", device),
+            Self::Busy => tr!("The other device is busy.").to_owned(),
+            Self::Offline if is_known => tr!("“{device}” is offline.", device),
+            Self::Offline => tr!("The other device is offline.").to_owned(),
+            Self::Asleep if is_known => tr!("“{device}” is asleep.", device),
+            Self::Asleep => tr!("The other device is asleep.").to_owned(),
+            Self::Lost if is_known => tr!("The connection to “{device}” was lost.", device),
+            Self::Lost => tr!("The connection to the other device was lost.").to_owned(),
+            Self::ReportedLost if is_known => tr!("“{device}” was reported as lost, so nothing is sent to it.", device),
+            Self::ReportedLost => tr!("The other device was reported as lost, so nothing is sent to it.").to_owned(),
+            Self::NotAllowed => tr!("This app isn’t allowed to use other devices.").to_owned(),
+            Self::NotReady => tr!("Connected devices aren’t set up on this computer.").to_owned(),
+            Self::Failed(error) if is_known => tr!("Can’t connect to “{device}”: {error}", device, error),
+            Self::Failed(error) => tr!("Can’t connect to the other device: {error}", error),
+        }
+    }
+
+    /// The same, with what someone can do about it, if that isn't in it
+    fn advice(&self, device: &str) -> String {
+        let is_known = !device.is_empty();
+        match self {
+            Self::Unanswered if is_known => {
+                tr!("Nobody answered on “{device}”. Try again.", device)
             }
-            Self::NotAllowed => "This app isn’t allowed to use other devices.".into(),
-            Self::NotReady => "Connected devices aren’t set up on this computer.".into(),
-            Self::Failed(why) => format!("Can’t connect to {it}: {why}"),
+            Self::Unanswered => tr!("Nobody answered on the other device. Try again.").to_owned(),
+            Self::Locked if is_known => {
+                tr!("“{device}” is locked. Unlock it, then try again.", device)
+            }
+            Self::Locked => {
+                tr!("The other device is locked. Unlock it, then try again.").to_owned()
+            }
+            Self::Busy if is_known => tr!("“{device}” is busy. Try again in a moment.", device),
+            Self::Busy => tr!("The other device is busy. Try again in a moment.").to_owned(),
+            Self::Offline if is_known => tr!(
+                "“{device}” is offline. Make sure that it is on and connected to a network.",
+                device
+            ),
+            Self::Offline => tr!(
+                "The other device is offline. Make sure that it is on and connected to a network."
+            )
+            .to_owned(),
+            Self::Lost if is_known => {
+                tr!("The connection to “{device}” was lost. Try again.", device)
+            }
+            Self::Lost => tr!("The connection to the other device was lost. Try again.").to_owned(),
+            _ => self.text(device),
         }
     }
 }
@@ -109,73 +147,81 @@ impl Error {
 /// says nothing to them.
 pub fn reason(word: &str, device: &str) -> Option<String> {
     let simple = match word {
-        "unhandled" => "The service for this isn’t running.",
-        "not-ready" => "This device isn’t ready for this yet. Try again in a moment.",
-        "unknown" | "not-found" => "This is no longer available.",
-        "not-allowed" => "The rules of your family or group don’t allow this.",
-        "expired" => "The code has expired. Create a new one on the other device.",
-        "used" => "This code was used already. Create a new one on the other device.",
-        "wrong" | "wrong-code" => "This code is incorrect. Check it, then try again.",
+        "unhandled" => tr!("The service for this isn’t running."),
+        "not-ready" => tr!("This device isn’t ready for this yet. Try again in a moment."),
+        "unknown" | "not-found" => tr!("This is no longer available."),
+        "not-allowed" => tr!("The rules of your family or group don’t allow this."),
+        "expired" => tr!("The code has expired. Create a new one on the other device."),
+        "used" => tr!("This code was used already. Create a new one on the other device."),
+        "wrong" | "wrong-code" => tr!("This code is incorrect. Check it, then try again."),
         "void" | "too-many" => {
-            "The code was entered incorrectly too many times. Create a new one on the other device."
+            tr!(
+                "The code was entered incorrectly too many times. Create a new one on the other device."
+            )
         }
         "wrong-purpose" => {
-            "This code is for something else. Codes for your own devices and for people are different."
+            tr!(
+                "This code is for something else. Codes for your own devices and for people are different."
+            )
         }
         "mismatch" => {
-            "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+            tr!(
+                "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+            )
         }
-        "cancelled" => "This was canceled on the other device.",
-        "known" => "You’re already connected with this device.",
-        "self" => "This code is from this device. Enter it on the other one.",
+        "cancelled" => tr!("This was canceled on the other device."),
+        "known" => tr!("You’re already connected with this device."),
+        "self" => tr!("This code is from this device. Enter it on the other one."),
         "both" => {
-            "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+            tr!(
+                "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+            )
         }
         "neither" => {
-            "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+            tr!(
+                "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+            )
         }
         "no-server" => {
-            "Short codes only work in the same network without a server. Use the QR code or its text."
+            tr!(
+                "Short codes only work in the same network without a server. Use the QR code or its text."
+            )
         }
-        "too-large" => "This is too large to be sent.",
-        "full" => "The server has no more room for this.",
-        "name" => "This name can’t be used. Choose another one.",
-        "taken" => "Someone else has this name. Choose another one.",
-        "invitation" => "This server requires an invitation. Ask the person who runs it.",
-        "no-address" => "Nobody has this address. Check it, then try again.",
+        "too-large" => tr!("This is too large to be sent."),
+        "full" => tr!("The server has no more room for this."),
+        "name" => tr!("This name can’t be used. Choose another one."),
+        "taken" => tr!("Someone else has this name. Choose another one."),
+        "invitation" => tr!("This server requires an invitation. Ask the person who runs it."),
+        "no-address" => tr!("Nobody has this address. Check it, then try again."),
         "address-changed" => {
-            "This address leads to someone else than before. Ask the person whether that is right."
+            tr!(
+                "This address leads to someone else than before. Ask the person whether that is right."
+            )
         }
-        "not-trusted" => "This person hasn’t chosen you as a trusted person.",
-        "no-passphrase" => "Choose a passphrase for remote access first.",
-        "not-administrator" => "The person there isn’t an administrator of that device.",
-        "not-managed" => "This device doesn’t allow you to manage it.",
-        "asked" => "An adult has to allow this first. They have been asked.",
-        "weak" => "This password is too easy to guess. Choose a longer one.",
-        "wrong-password" => "The address or password is incorrect. Check both, then try again.",
-        "no-password" => "This server doesn’t let anyone sign in with a password.",
-        "last-organizer" => "You’re the only organizer. Make someone else an organizer first.",
-        "refused" => "One of your devices has refused this.",
-        "no-app" => "No app can open this.",
+        "not-trusted" => tr!("This person hasn’t chosen you as a trusted person."),
+        "no-passphrase" => tr!("Choose a passphrase for remote access first."),
+        "not-administrator" => tr!("The person there isn’t an administrator of that device."),
+        "not-managed" => tr!("This device doesn’t allow you to manage it."),
+        "asked" => tr!("An adult has to allow this first. They have been asked."),
+        "weak" => tr!("This password is too easy to guess. Choose a longer one."),
+        "wrong-password" => {
+            tr!("The address or password is incorrect. Check both, then try again.")
+        }
+        "no-password" => tr!("This server doesn’t let anyone sign in with a password."),
+        "last-organizer" => tr!("You’re the only organizer. Make someone else an organizer first."),
+        "refused" => tr!("One of your devices has refused this."),
+        "no-app" => tr!("No app can open this."),
         "version" => {
-            "The other device has a different version of BYO/OS. Update both, then try again."
+            tr!("The other device has a different version of BYO/OS. Update both, then try again.")
         }
-        "" | "failed" => "Something went wrong. Try again.",
-        "timeout" => match device {
-            "" => "The other device isn’t responding.",
-            name => return Some(format!("“{name}” isn’t responding.")),
-        },
+        "" | "failed" => tr!("Something went wrong. Try again."),
+        "timeout" if device.is_empty() => tr!("The other device isn’t responding."),
+        "timeout" => return Some(tr!("“{device}” isn’t responding.", device)),
         _ => {
-            let error = Error::of(word);
-            let advice = match &error {
-                Error::Failed(_) => return None,
-                Error::Locked => " Unlock it, then try again.",
-                Error::Busy => " Try again in a moment.",
-                Error::Offline => " Make sure that it is on and connected to a network.",
-                Error::Lost | Error::Unanswered => " Try again.",
-                _ => "",
+            return match Error::of(word) {
+                Error::Failed(_) => None,
+                error => Some(error.advice(device)),
             };
-            return Some(error.text(device) + advice);
         }
     };
     Some(simple.to_owned())

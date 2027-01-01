@@ -1,0 +1,210 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "وارد {name} نشده‌اید. در برنامهٔ عامل‌ها وارد {name} شوید."
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name} از نسخهٔ دیگری از پروتکل استفاده می‌کند."
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name} از انجام این کار خودداری کرد."
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "پاسخ بیش از حد طولانی است."
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name} پیش از پایان کار متوقف شد."
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "{name} نصب نیست."
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "عامل بسته شد."
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "کار {name} بیش از حد طول کشید."
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "درج در پایین"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "تغییر دلخواه را توضیح دهید"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "در حال کار…"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "اشتباهی یافت نشد"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "پاسخ خالی است"
+
+#. The verb: has mistakes in a text corrected
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "ویراستاری"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "بازنویسی"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "کوتاه‌تر کردن"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "دوستانه کردن"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "رسمی کردن"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "خلاصه کردن"
+
+#: services/assistant/src/prompts.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "ترجمه"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "توضیح تغییر دلخواه"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "این مدل روی سرورهای Ollama (ollama.com) اجرا می‌شود، نه روی این رایانه."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "با {name}، تحت حساب شما نزد {company} یا ارائه‌دهنده‌ای که در آن راه‌اندازی کرده‌اید، فرستاده می‌شود."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "به ارائه‌دهنده‌ای که {name} برای آن راه‌اندازی شده است فرستاده می‌شود."
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name} روی این رایانه اجرا می‌شود، اما بسته به مدل و تنظیماتش می‌تواند متن را به شرکت‌های دیگر بفرستد."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "از طریق اتصال رمزنگاری‌شده فرستاده می‌شود."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "بدون رمزنگاری فرستاده می‌شود، بنابراین دیگران در شبکه می‌توانند آن را بخوانند."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name} پاسخ نمی‌دهد."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "{name} روی این رایانه در حال اجرا نیست، یا سرور آن خاموش است."
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "{name} مدلی روی این رایانه ندارد. ابتدا یکی را در {name} بارگیری کنید."
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "مدل «{wanted}» در {name} موجود نیست. مدل دیگری را در تنظیمات انتخاب کنید."
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "بسته به تنظیماتش می‌تواند متن را به شرکت‌های دیگر بفرستد."
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "روی این رایانه اجرا می‌شود."
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "هنوز مدلی روی این رایانه ندارد."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "متن به ارائه‌دهنده‌ای که {name} برای آن راه‌اندازی شده است فرستاده می‌شود."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "متن به {name} فرستاده می‌شود."
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "سرور به کلید نیاز دارد که هنوز پشتیبانی نمی‌شود."
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "سرور با وضعیت {status} پاسخ داد."
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "این کار به curl نیاز دارد که نصب نیست."
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "پاسخ خالی بود."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "ابزارهای نگارش خاموش هستند."
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "متنی که ترجمه می‌کنید به {name} فرستاده می‌شود."
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "این کار به ابزارهای نگارش هم اجازه می‌دهد وقتی یکی از آن‌ها را انتخاب کنید متن بفرستند."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "ابزارهای نگارش متنی را که انتخاب می‌کنید، یا اگر چیزی انتخاب نشده باشد همهٔ متن کادر را، به {name} می‌فرستند."
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "متن فقط وقتی فرستاده می‌شود که ابزار نگارشی انتخاب کنید یا چیزی را ترجمه کنید."
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "برای نگه داشتن آن روی این رایانه، مدلی را در برنامه‌ای مانند Ollama یا LM Studio انتخاب کنید."
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "متن به {name} فرستاده شود؟"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "فرستادن متن"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "استفاده از {name} روی این رایانه"
+
+#~ msgid "Translate"
+#~ msgstr "ترجمه"

@@ -1,0 +1,497 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/installer/src/disks.rs
+msgid "External disk"
+msgstr "एक्सटर्नल डिस्क"
+
+#: apps/installer/src/disks.rs
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Disk"
+msgstr "डिस्क"
+
+#. Why a disk can’t be chosen
+#: apps/installer/src/disks.rs
+msgid "In use"
+msgstr "उपयोग में"
+
+#: apps/installer/src/disks.rs
+msgid "Too small"
+msgstr "बहुत छोटी"
+
+#: apps/installer/src/engine.rs
+msgid "Preparing the disk"
+msgstr "डिस्क तैयार हो रही है"
+
+#: apps/installer/src/engine.rs
+msgid "Installing the system"
+msgstr "सिस्टम इंस्टॉल हो रहा है"
+
+#: apps/installer/src/engine.rs
+msgid "Copying the system"
+msgstr "सिस्टम कॉपी हो रहा है"
+
+#: apps/installer/src/engine.rs
+msgid "Setting up your account"
+msgstr "आपका खाता सेटअप हो रहा है"
+
+#: apps/installer/src/engine.rs
+msgid "Making the disk start up"
+msgstr "डिस्क को स्टार्ट होने लायक़ बनाया जा रहा है"
+
+#: apps/installer/src/plan.rs
+msgid "Enter an account name"
+msgstr "खाते का नाम डालें"
+
+#: apps/installer/src/plan.rs
+msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
+msgstr "सिर्फ़ छोटे रोमन अक्षर, अंक, - और _ का उपयोग करें, और शुरुआत अक्षर से करें"
+
+#: apps/installer/src/plan.rs
+msgid "The account name is too long"
+msgstr "खाते का नाम बहुत लंबा है"
+
+#: apps/installer/src/plan.rs
+msgid "The system uses this account name"
+msgstr "सिस्टम खाते के इस नाम का उपयोग करता है"
+
+#: apps/installer/src/plan.rs
+msgid "Use only letters, digits and - in the computer name"
+msgstr "कंप्यूटर के नाम में सिर्फ़ रोमन अक्षर, अंक और - का उपयोग करें"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "The name can’t contain “:”, “,” or “=”"
+msgstr "नाम में “:”, “,” या “=” नहीं हो सकता"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "Enter a password"
+msgstr "पासवर्ड डालें"
+
+#: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "The disk is no longer connected"
+msgstr "डिस्क अब कनेक्टेड नहीं है"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” can’t be used: {why}"
+msgstr "“{name}” का उपयोग नहीं किया जा सकता: {why}"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” has changed since you chose it. Nothing was written to it."
+msgstr "आपके चुनने के बाद से “{name}” में बदलाव हुआ है। उस पर कुछ नहीं लिखा गया।"
+
+#: apps/installer/src/plan.rs
+msgid "There is no longer enough free space on the disk"
+msgstr "डिस्क पर अब पर्याप्त ख़ाली जगह नहीं है"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "डिवाइस जोड़ें…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "परिवार"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Install {system}"
+msgstr "{system} इंस्टॉल करें"
+
+#: apps/installer/src/window/draw.rs
+msgid "Welcome to {system}"
+msgstr "{system} में आपका स्वागत है"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Time Zone"
+msgstr "समय क्षेत्र"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Account"
+msgstr "आपका खाता"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "आपके डिवाइस"
+
+#: apps/installer/src/window/draw.rs
+msgid "Ready to Install"
+msgstr "इंस्टॉल के लिए तैयार"
+
+#: apps/installer/src/window/draw.rs
+msgid "Installing {system}"
+msgstr "{system} इंस्टॉल हो रहा है"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Is Installed"
+msgstr "{system} इंस्टॉल हो गया"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Couldn’t Be Installed"
+msgstr "{system} इंस्टॉल नहीं हो सका"
+
+#: apps/installer/src/window/draw.rs
+msgid "Try {system}"
+msgstr "{system} आज़माएँ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep Trying"
+msgstr "आज़माना जारी रखें"
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart Now"
+msgstr "अभी रीस्टार्ट करें"
+
+#: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "डिस्क यूटिलिटी खोलें"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
+msgstr "कंप्यूटर को चालू और पावर से कनेक्टेड रखें। इस बीच आप दूसरे ऐप का उपयोग कर सकते हैं।"
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
+msgstr "इसका उपयोग करने के लिए कंप्यूटर रीस्टार्ट करें। स्क्रीन काली होने पर डिस्क या USB ड्राइव निकाल लें।"
+
+#: apps/installer/src/window/draw.rs
+msgid "You can also continue to try the system. Changes that you make are lost when you restart."
+msgstr "आप सिस्टम को आज़माना जारी भी रख सकते हैं। आपके किए गए बदलाव रीस्टार्ट करने पर खो जाते हैं।"
+
+#: apps/installer/src/window/draw.rs
+msgid "The language of the system and its apps, and how dates and numbers are written"
+msgstr "सिस्टम और उसके ऐप की भाषा, और तारीख़ें और संख्याएँ लिखने का तरीक़ा"
+
+#: apps/installer/src/window/draw.rs
+msgid "Language and region"
+msgstr "भाषा और क्षेत्र"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose the layout that matches what is printed on your keyboard."
+msgstr "वह लेआउट चुनें जो आपके कीबोर्ड पर छपे अक्षरों से मेल खाता है।"
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Layouts"
+msgstr "लेआउट खोजें"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose a city in your time zone."
+msgstr "अपने समय क्षेत्र का कोई शहर चुनें।"
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Cities"
+msgstr "शहर खोजें"
+
+#: apps/installer/src/window/draw.rs
+msgid "Type here to try the current layout"
+msgstr "मौजूदा लेआउट आज़माने के लिए यहाँ टाइप करें"
+
+#: apps/installer/src/window/draw.rs
+msgid "Erase {name}"
+msgstr "{name} मिटाएँ"
+
+#: apps/installer/src/window/draw.rs
+msgid "{name}, erased"
+msgstr "{name}, मिटाई गई"
+
+#: apps/installer/src/window/draw.rs
+msgid "{size} of free space on {name}"
+msgstr "{name} पर {size} ख़ाली जगह"
+
+#: apps/installer/src/window/draw.rs
+msgid "{path} has no partitions."
+msgstr "{path} पर कोई पार्टीशन नहीं है।"
+
+#: apps/installer/src/window/draw.rs
+msgid "This deletes everything on {path}: {names}."
+msgstr "इससे {path} का सब कुछ डिलीट हो जाता है: {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "What is on {path} stays there: {names}."
+msgstr "{path} पर जो है, वह वहीं रहता है: {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
+msgstr "ऐसी कोई डिस्क नहीं है जिसका उपयोग किया जा सके। कम से कम 26 GB की डिस्क चाहिए, और उस पर कुछ भी उपयोग में नहीं होना चाहिए। दूसरी डिस्क कनेक्ट करें और “रीफ़्रेश करें” चुनें।"
+
+#: apps/installer/src/window/draw.rs
+msgid "Where to install {system}"
+msgstr "{system} कहाँ इंस्टॉल करें"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
+msgstr "पासवर्ड के बिना कोई भी फ़ाइलें नहीं पढ़ सकता, चाहे डिस्क किसी दूसरे कंप्यूटर में लगा दी जाए।"
+
+#: apps/installer/src/window/draw.rs
+msgid "Encrypt the disk"
+msgstr "डिस्क एन्क्रिप्ट करें"
+
+#: apps/installer/src/window/draw.rs
+msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
+msgstr "कंप्यूटर के हर बार स्टार्ट होने पर आप इसे डालते हैं। इसे भूल जाने पर आपकी फ़ाइलें वापस नहीं पाई जा सकतीं।"
+
+#: apps/installer/src/window/draw.rs
+msgid "Repeat password"
+msgstr "पासवर्ड दोहराएँ"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Full name"
+msgstr "पूरा नाम"
+
+#: apps/installer/src/window/draw.rs
+msgid "Also the name of your home folder"
+msgstr "आपके होम फ़ोल्डर का नाम भी"
+
+#: apps/installer/src/window/draw.rs
+msgid "Account name"
+msgstr "खाते का नाम"
+
+#: apps/installer/src/window/draw.rs
+msgid "How other devices see this computer"
+msgstr "दूसरे डिवाइस को यह कंप्यूटर इस नाम से दिखता है"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Computer name"
+msgstr "कंप्यूटर का नाम"
+
+#: apps/installer/src/window/draw.rs
+msgid "Without asking for the password when the computer starts"
+msgstr "कंप्यूटर स्टार्ट होने पर पासवर्ड पूछे बिना"
+
+#: apps/installer/src/window/draw.rs
+msgid "Log in automatically"
+msgstr "अपने-आप लॉग इन करें"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nothing has been changed on the disk yet."
+msgstr "डिस्क पर अभी तक कुछ नहीं बदला गया है।"
+
+#: apps/installer/src/window/draw.rs
+msgid "Starting"
+msgstr "शुरू हो रहा है"
+
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr ""
+
+#: apps/installer/src/window/work.rs
+msgid "The installer can’t be started: {reason}"
+msgstr "इंस्टॉलर शुरू नहीं किया जा सकता: {reason}"
+
+#: apps/installer/src/window/work.rs
+msgid "The installation ended unexpectedly."
+msgstr "इंस्टॉलेशन अचानक बंद हो गया।"
+
+#: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "स्वागत है"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The passwords don’t match"
+msgstr "पासवर्ड मेल नहीं खाते"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The keyboard layout couldn’t be changed."
+msgstr "कीबोर्ड लेआउट नहीं बदला जा सका।"
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "डिस्क यूटिलिटी नहीं खोली जा सकी।"
+
+#: apps/installer/src/window.rs
+msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
+msgstr "डेस्कटॉप इस लेआउट के साथ फिर से शुरू होता है। पहले दूसरे ऐप में अपना काम सेव करें। इसके बाद इंस्टॉलर यहीं से जारी रहता है।"
+
+#: apps/installer/src/window.rs
+msgid "Use this keyboard layout?"
+msgstr "इस कीबोर्ड लेआउट का उपयोग करें?"
+
+#: apps/installer/src/window.rs
+msgid "Use Layout"
+msgstr "लेआउट का उपयोग करें"
+
+#: apps/installer/src/window.rs
+msgid "Erase “{name}” and install {system}?"
+msgstr "“{name}” को मिटाकर {system} इंस्टॉल करें?"
+
+#: apps/installer/src/window.rs
+msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+msgstr "इस डिस्क की सभी फ़ाइलें और सिस्टम डिलीट हो जाएँगे। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: apps/installer/src/window.rs
+msgid "Erase and Install"
+msgstr "मिटाएँ और इंस्टॉल करें"
+
+#: apps/installer/src/window.rs
+msgid "Install {system} on “{name}”?"
+msgstr "“{name}” पर {system} इंस्टॉल करें?"
+
+#: apps/installer/src/window.rs
+msgid "New partitions are made in the free space. What else is on the disk stays there."
+msgstr "ख़ाली जगह में नए पार्टीशन बनाए जाते हैं। डिस्क पर बाक़ी सब कुछ वहीं रहता है।"
+
+#: apps/installer/src/window.rs
+msgid "Time zone"
+msgstr "समय क्षेत्र"
+
+#: apps/installer/src/window.rs
+msgid "Encryption"
+msgstr "एन्क्रिप्शन"
+
+#: apps/installer/src/window.rs
+msgid "Account"
+msgstr "खाता"
+
+#: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Start the computer from a disc or USB drive to install the system."
+msgstr "सिस्टम इंस्टॉल करने के लिए कंप्यूटर को डिस्क या USB ड्राइव से स्टार्ट करें।"
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "आप इस कंप्यूटर पर कुछ भी बदले बिना {system} आज़मा सकते हैं, या उसे किसी डिस्क पर इंस्टॉल कर सकते हैं। आज़माते समय आप जो भी करते हैं, वह रीस्टार्ट करने पर खो जाता है।"
+
+#~ msgid "Security"
+#~ msgstr "सुरक्षा"

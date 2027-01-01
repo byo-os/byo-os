@@ -5,6 +5,7 @@ use byo_kit::diff::{self, Kind};
 use byo_kit::floating::{self, Floating, Rect};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts};
+use byo_kit::tr;
 
 use crate::prompts::Action;
 
@@ -45,17 +46,17 @@ impl Look<'_> {
 
     /// Those at the left, and at the right, where the default one is the last
     pub fn buttons(&self) -> (Vec<Button>, Vec<Button>) {
-        let cancel = ("cancel", "Cancel", false);
-        let again = ("again", "Try Again", false);
+        let cancel = ("cancel", tr!("Cancel"), false);
+        let again = ("again", tr!("Try Again"), false);
         match self.shown {
-            Shown::Wish(_) => (vec![], vec![cancel, ("go", "Continue", true)]),
+            Shown::Wish(_) => (vec![], vec![cancel, ("go", tr!("Continue"), true)]),
             Shown::Working(_) => (vec![], vec![cancel]),
-            Shown::Failed(_) => (vec![], vec![cancel, ("again", "Try Again", true)]),
-            Shown::Done(_) if self.is_same() => (vec![again], vec![("cancel", "Close", true)]),
+            Shown::Failed(_) => (vec![], vec![cancel, ("again", tr!("Try Again"), true)]),
+            Shown::Done(_) if self.is_same() => (vec![again], vec![("cancel", tr!("Close"), true)]),
             Shown::Done(_) => {
-                let insert = ("insert", "Insert Below", false);
-                let replace = ("replace", "Replace", false);
-                let copy = ("copy", "Copy", false);
+                let insert = ("insert", tr!("Insert Below"), false);
+                let replace = ("replace", tr!("Replace"), false);
+                let copy = ("copy", tr!("Copy"), false);
                 let mut right = vec![cancel];
                 let mut left = vec![again];
                 // A summary usually isn't for replacing what it is about.
@@ -198,7 +199,7 @@ impl Panel {
                 page.view(id, "w-full flex-col", |page| {
                     let props = [
                         val("value", &**wish),
-                        val("placeholder", "Describe your change"),
+                        val("placeholder", tr!("Describe your change")),
                         val("events", "input"),
                         val("class", "w-full"),
                     ];
@@ -208,9 +209,9 @@ impl Panel {
         }
         let plain = |text: &str, class: &str| vec![val("content", text), val("class", class)];
         let props = match look.shown {
-            Shown::Working(text) if text.is_empty() => plain("Working…", NOTE),
-            Shown::Done(_) if look.is_same() => plain("No mistakes found", NOTE),
-            Shown::Done(text) if text.is_empty() => plain("The answer is empty", NOTE),
+            Shown::Working(text) if text.is_empty() => plain(tr!("Working…"), NOTE),
+            Shown::Done(_) if look.is_same() => plain(tr!("No mistakes found"), NOTE),
+            Shown::Done(text) if text.is_empty() => plain(tr!("The answer is empty"), NOTE),
             Shown::Done(text) if look.action.shows_changes() => {
                 let mut props = changes(look.text.trim(), text).to_vec();
                 props.push(val("class", TEXT));

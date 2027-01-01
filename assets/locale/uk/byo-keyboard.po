@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "Сховати клавіатуру"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "Показати клавіатуру"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "Екранна клавіатура"
+
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Go"
+msgstr "Перейти"
+
+#. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Next"
+msgstr "Далі"
+
+#. The verb: has mistakes in a text corrected
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "Вичитати"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "Переписати"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "Зробити стислішим"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "Зробити дружнішим"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "Зробити професійнішим"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr "Наліпка"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr "Більше не пропонувати"
+
+#. The keyboard on the screen is as wide as the screen
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr "На всю ширину"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr "Для лівої руки"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr "Для правої руки"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr "Розділена"
+
+#. The on-screen keyboard floats above everything else
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "На рухомій панелі"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "Перейти"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "Вперед"
+
+#~ msgid "Go"
+#~ msgstr "Перейти"

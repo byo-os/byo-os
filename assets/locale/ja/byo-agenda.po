@@ -1,0 +1,314 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "新規イベント"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "新規カレンダー"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "イベントを削除"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "日"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "週"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "月"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "ブルー"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "ターコイズ"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "グリーン"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "ゴールド"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "オレンジ"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "レッド"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "ピンク"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "パープル"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "カレンダー"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "表示"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "カレンダー"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "イベント"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "Only this"
+msgstr "このイベントのみ"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "This and later"
+msgstr "これ以降すべて"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "すべて"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "場所"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "終日"
+
+#. A label for the date and time when the event begins
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "開始"
+
+#. Label of the time when an event ends
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "終了"
+
+#. A label for how often the event repeats
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "繰り返し"
+
+#. A label for the date on which an event stops repeating
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "終了日"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "日付または「{example}」"
+
+#. When to be reminded of an event
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "通知"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "イベント当日"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1日前"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1週間前"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "イベントの時刻"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5分前"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10分前"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30分前"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1時間前"
+
+#. A web address. The noun
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "リンク"
+
+#: apps/agenda/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "メモ"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "イベントなし"
+
+#. Events of a day that there is no space for
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "ほか{count}件"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "カレンダーサービスが動作していないか、「カレンダー」に使用が許可されていません。"
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "このカレンダーを変更する権限がありません。"
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "操作を完了できませんでした"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "月曜日"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "土曜日"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "日曜日"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15分"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30分"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45分"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1時間"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1時間30分"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2時間"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "デフォルトの表示"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "週の最初の曜日"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "新規イベント"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "長さ"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "終日イベントには適用されません"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "毎日"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "平日のみ"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "毎週"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "2週間ごと"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "毎月"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "毎年"
+
+#~ msgid "Notes"
+#~ msgstr "メモ"
+
+#~ msgid "View"
+#~ msgstr "表示"
+
+#~ msgid "Repeat"
+#~ msgstr "繰り返し"
+
+#~ msgid "Only this"
+#~ msgstr "このイベントのみ"
+
+#~ msgid "Future"
+#~ msgstr "以降すべて"

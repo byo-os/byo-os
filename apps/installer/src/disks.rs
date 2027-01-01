@@ -1,5 +1,6 @@
 //! The disks of this computer, as `lsblk` describes them, and where a system could go on them. Nothing here changes anything.
 
+use byo_kit::tr;
 use std::process::Command;
 use std::time::Duration;
 
@@ -60,8 +61,8 @@ impl Disk {
     /// What to call it, such as `Samsung SSD 980`
     pub fn name(&self) -> &str {
         match self.model.as_str() {
-            "" if self.is_removable => "External disk",
-            "" => "Disk",
+            "" if self.is_removable => tr!("External disk"),
+            "" => tr!("Disk"),
             model => model,
         }
     }
@@ -72,9 +73,10 @@ impl Disk {
             return Some("Read-only");
         }
         if self.is_used {
-            return Some("In use");
+            // Translators: Why a disk can’t be chosen
+            return Some(tr!("In use"));
         }
-        (self.size < LEAST).then_some("Too small")
+        (self.size < LEAST).then_some(tr!("Too small"))
     }
 
     /// The largest space without a partition, if it is large enough. New partitions are only made in a GPT.

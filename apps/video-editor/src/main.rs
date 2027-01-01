@@ -34,6 +34,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::uri;
+use byo_kit::{tr, tr_now, trn};
 
 use crate::export::{Codec, Container, Options, Preset, SoundKind};
 use crate::geometry::{Handle, Rect};
@@ -325,6 +326,7 @@ impl App {
                 page.put("setting", &format!("set-{key}"), &props);
             }
         });
+        byo_kit::formats::observe(&self.out);
         self.look_for_tools();
     }
 
@@ -436,7 +438,7 @@ impl App {
             result = result.and(saved);
         }
         if let Err(e) = result {
-            self.problem = format!("Couldn’t save the project: {e}");
+            self.problem = tr!("Couldn’t save the project: {error}", error = e);
             self.draw();
         }
     }
@@ -486,7 +488,11 @@ impl App {
                     position: Time::ZERO,
                 }),
                 Err(e) => {
-                    self.problem = format!("Couldn’t open “{}”. {e}", name_of(&path));
+                    self.problem = tr!(
+                        "Couldn’t open “{name}”. {error}",
+                        name = name_of(&path),
+                        error = e
+                    );
                     self.draw();
                 }
             },
@@ -573,14 +579,24 @@ impl App {
                 }
                 Err(e) => {
                     self.library.remove(&path);
-                    problems.push(format!("Couldn’t add “{}”. {e}", name_of(&path)));
+                    problems.push(tr!(
+                        "Couldn’t add “{name}”. {error}",
+                        name = name_of(&path),
+                        error = e
+                    ));
                 }
             }
         }
         let count = problems.len();
         let problem = match problems.into_iter().next() {
-            Some(first) if count == 2 => format!("{first} 1 other file also failed."),
-            Some(first) if count > 2 => format!("{first} {} other files also failed.", count - 1),
+            Some(first) if count > 1 => format!(
+                "{first} {}",
+                trn!(
+                    "{count} other file also failed.",
+                    "{count} other files also failed.",
+                    count - 1
+                )
+            ),
             other => other.unwrap_or_default(),
         };
         match purpose {
@@ -689,7 +705,7 @@ impl App {
         };
         let first = self.project.clips.first().map(|c| c.path.clone());
         let title = self.file.as_deref().or(first.as_deref()).map(stem);
-        let title = title.unwrap_or_else(|| "Video".to_owned());
+        let title = title.unwrap_or_else(|| tr!("Video").to_owned());
         let folder = self
             .file
             .as_deref()
@@ -699,44 +715,56 @@ impl App {
             Asking::Add => vec![
                 val("mode", "open"),
                 flag("multiple"),
-                val("title", "Add Videos or Audio"),
+                val("title", tr!("Add Videos or Audio")),
                 val(
                     "filters",
-                    format!("Videos and audio:{VIDEOS} {SOUNDS};All files:*"),
+                    format!(
+                        "{}:{VIDEOS} {SOUNDS};{}:*",
+                        tr!("Videos and audio"),
+                        tr!("All files")
+                    ),
                 ),
             ],
             Asking::Open => vec![
                 val("mode", "open"),
-                val("title", "Open Project"),
-                val("filters", format!("Projects:*.{ENDING}")),
+                val("title", tr!("Open Project")),
+                val("filters", format!("{}:*.{ENDING}", tr!("Projects"))),
             ],
             Asking::Save => vec![
                 val("mode", "save"),
-                val("title", "Save Project"),
+                val("title", tr!("Save Project")),
                 val("name", format!("{title}.{ENDING}")),
-                val("filters", format!("Projects:*.{ENDING}")),
+                val("filters", format!("{}:*.{ENDING}", tr!("Projects"))),
             ],
             Asking::Sound => vec![
                 val("mode", "open"),
-                val("title", "Add Audio"),
+                val("title", tr!("Add Audio")),
                 val(
                     "filters",
-                    format!("Audio:{SOUNDS};Videos:{VIDEOS};All files:*"),
+                    format!(
+                        "{}:{SOUNDS};{}:{VIDEOS};{}:*",
+                        tr!("Audio"),
+                        tr!("Videos"),
+                        tr!("All files")
+                    ),
                 ),
             ],
             Asking::Export => {
                 let ending = export::ending(&self.project, &self.library, &self.options);
                 vec![
                     val("mode", "save"),
-                    val("title", "Export"),
-                    val("name", format!("{title} (edited).{ending}")),
+                    val("title", tr!("Export")),
+                    val(
+                        "name",
+                        format!("{}.{ending}", tr!("{name} (edited)", name = title)),
+                    ),
                     val("filters", format!("{}:*.{ending}", ending.to_uppercase())),
                 ]
             }
             Asking::Instead(path) => vec![
                 val("mode", "open"),
-                val("title", format!("Locate “{}”", name_of(path))),
-                val("filters", "All files:*"),
+                val("title", tr!("Locate “{name}”", name = name_of(path))),
+                val("filters", format!("{}:*", tr!("All files"))),
             ],
         };
         let is_save = matches!(what, Asking::Save | Asking::Export);
@@ -858,14 +886,15 @@ impl App {
     /// Why nothing can be exported, if so
     fn obstacle(&self) -> Option<String> {
         match &self.abilities {
+            Some(Err(e)) if e == tools::MISSING => return Some(tr_now!(tools::MISSING).to_owned()),
             Some(Err(e)) => return Some(e.clone()),
-            None => return Some("Checking ffmpeg…".to_owned()),
+            None => return Some(tr!("Checking ffmpeg…").to_owned()),
             Some(Ok(_)) => {}
         }
         match self.options.preset {
             Preset::Copy => export::copied(&self.project, &self.library).err(),
             Preset::Sound if !self.project.has_sound(&self.library) => {
-                Some("This project has no audio.".to_owned())
+                Some(tr!("This project has no audio.").to_owned())
             }
             _ => None,
         }
@@ -935,15 +964,15 @@ impl App {
                     bytes,
                 });
                 if is_long {
-                    self.notify(&format!("Exported “{name}”"), "");
+                    self.notify(&tr!("Exported “{name}”", name), "");
                 }
             }
             Err(Failure::Cancelled) => {}
             Err(Failure::Error(e)) => {
-                self.problem = format!("Couldn’t export “{name}”. {e}");
+                self.problem = tr!("Couldn’t export “{name}”. {error}", name, error = e);
                 if is_long || !self.is_open {
                     let problem = self.problem.clone();
-                    self.notify("Export failed", &problem);
+                    self.notify(tr!("Export failed"), &problem);
                 }
             }
         }
@@ -952,7 +981,7 @@ impl App {
 
     fn notify(&self, summary: &str, body: &str) {
         let props = [
-            val("app", "Video Editor"),
+            val("app", tr!("Video Editor")),
             val("app-id", APP),
             val("summary", summary),
             val("body", body),
@@ -1011,7 +1040,7 @@ impl App {
         };
         if !path.exists() {
             self.exported = None;
-            self.problem = format!("“{}” no longer exists.", name_of(&path));
+            self.problem = tr!("“{name}” no longer exists.", name = name_of(&path));
             return;
         }
         let mut props = vec![val("parent", "w"), val("paths", path.to_string_lossy())];
@@ -1881,7 +1910,7 @@ impl App {
                 if !self.dropped(seq, &props)
                     && let Some(error) = get(&props, "error")
                 {
-                    self.problem = format!("Couldn’t open another app: {error}");
+                    self.problem = tr!("Couldn’t open another app: {error}", error);
                     self.draw();
                 }
             }
@@ -1891,7 +1920,12 @@ impl App {
 
     fn input(&mut self, input: Input) {
         match input {
-            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Commands(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    self.draw();
+                }
+                commands.into_iter().for_each(|c| self.command(c));
+            }
             Input::Gone => {}
             Input::Abilities(found) => {
                 self.abilities = Some(found);
@@ -1952,7 +1986,10 @@ impl App {
             }
             running.has_task = true;
             let props = [
-                val("title", format!("Exporting “{}”", name_of(&running.to))),
+                val(
+                    "title",
+                    tr!("Exporting “{name}”", name = name_of(&running.to)),
+                ),
                 val("app-id", APP),
                 val("can", "pause cancel"),
                 val("progress", format!("{:.1}", running.share * 100.0)),

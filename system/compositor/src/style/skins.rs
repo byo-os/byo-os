@@ -103,13 +103,13 @@ const WIDGETS: &[(&str, &str)] = &[
     ("slider-rest", "hidden"),
     (
         "slider-knob",
-        "self-center w-4 h-4 -ml-2 rounded-full bg-white border border-line-strong/50 shadow-sm",
+        "self-center w-4 h-4 -ms-2 rounded-full bg-white border border-line-strong/50 shadow-sm",
     ),
     ("slider-face", ""),
     ("slider-grip", ""),
     (
         "slider-mark",
-        "self-center w-0.5 h-2.5 -ml-px rounded-full bg-fg-faint",
+        "self-center w-0.5 h-2.5 -ms-px rounded-full bg-fg-faint",
     ),
     // On top of these, if it has ticks that it can point at
     ("slider-knob-ticks", ""),
@@ -329,9 +329,9 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     (
         "row-sign",
-        "w-[6px] h-[6px] border-r-[1.5px] border-b-[1.5px] border-fg-muted -rotate-45",
+        "w-[6px] h-[6px] border-r-[1.5px] border-b-[1.5px] border-fg-muted -rotate-45 rtl:rotate-135",
     ),
-    ("row-sign-open", "rotate-45"),
+    ("row-sign-open", "rotate-45 rtl:rotate-45"),
     ("row-sign-minus", "hidden"),
     ("row-sign-plus", "hidden"),
     (
@@ -887,7 +887,7 @@ mod tests {
     use crate::props::view::ViewFields;
     use crate::style::tailwind::{apply_classes, apply_text_classes};
 
-    const VARIANTS: [&str; 4] = ["light", "dark", "multicolor", "contrast-more"];
+    const VARIANTS: [&str; 5] = ["light", "dark", "multicolor", "contrast-more", "rtl"];
 
     /// Whether a view or a text looks different with a class
     fn does_something(class: &str) -> bool {

@@ -7,6 +7,7 @@ use byo_kit::find::rank;
 use byo_kit::native::Native;
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has, number};
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::answer;
 use crate::library::{Family, Library};
@@ -28,13 +29,13 @@ const PARTS: [&str; 4] = ["search", "style", "size", "preview"];
 
 /// Lists of families: what a category is, and what it is called
 const CATEGORIES: [(&str, &str); 7] = [
-    ("sans-serif", "Sans serif"),
-    ("serif", "Serif"),
-    (MONO, "Monospaced"),
-    ("handwriting", "Handwriting"),
-    ("display", "Display"),
-    ("symbols", "Symbols"),
-    ("emoji", "Emoji"),
+    ("sans-serif", tr_later!("Sans serif")),
+    ("serif", tr_later!("Serif")),
+    (MONO, tr_later!("Monospaced")),
+    ("handwriting", tr_later!("Handwriting")),
+    ("display", tr_later!("font", "Display")),
+    ("symbols", tr_later!("Symbols")),
+    ("emoji", tr_later!("Emoji")),
 ];
 
 /// One of the styles of a family
@@ -223,8 +224,8 @@ impl Entry {
 /// What people know a family as
 pub fn label<'a>(family: &'a str, limits: &Limits) -> &'a str {
     match family {
-        "" if !limits.is_mono() => "System font",
-        "" | MONO => "System monospaced",
+        "" if !limits.is_mono() => tr!("System font"),
+        "" | MONO => tr!("System monospaced"),
         name => name,
     }
 }
@@ -270,11 +271,15 @@ pub fn categories(
         // It would be the same as all of them.
         kinds.clear();
     }
-    let mut all = vec![("all", "All fonts")];
+    let mut all = vec![("all", tr!("All fonts"))];
     if !entries(library, recent, limits, "recent", "").is_empty() {
-        all.push(("recent", "Recently used"));
+        all.push(("recent", tr!("Recently used")));
     }
-    all.extend(kinds);
+    all.extend(
+        kinds
+            .into_iter()
+            .map(|(kind, label)| (kind, tr_now!(label))),
+    );
     all
 }
 
@@ -341,7 +346,7 @@ pub fn styles(family: Option<&Family>) -> Vec<Named> {
         let says_it = says_it.iter().any(|word| small.contains(word));
         Named {
             name: match style.is_italic && !says_it {
-                true => format!("{} Italic", style.name),
+                true => tr!("{style} Italic", style = style.name),
                 false => style.name,
             },
             look: Look {
@@ -353,19 +358,18 @@ pub fn styles(family: Option<&Family>) -> Vec<Named> {
     });
     let mut all: Vec<_> = named.collect();
     if all.is_empty() {
-        let usual = [("Regular", 400), ("Bold", 700)];
-        all.extend(usual.into_iter().flat_map(|(name, weight)| {
+        let usual = [
+            (tr!("Regular"), tr!("Italic"), 400),
+            (tr!("Bold"), tr!("Bold Italic"), 700),
+        ];
+        all.extend(usual.into_iter().flat_map(|(name, italic, weight)| {
             let look = |is_italic| Look {
                 weight,
                 is_italic,
                 ..Look::default()
             };
-            let italic = match name {
-                "Regular" => "Italic".to_owned(),
-                name => format!("{name} Italic"),
-            };
-            [(name.to_owned(), false), (italic, true)].map(|(name, is_italic)| Named {
-                name,
+            [(name, false), (italic, true)].map(|(name, is_italic)| Named {
+                name: name.to_owned(),
                 look: look(is_italic),
             })
         }));
@@ -421,7 +425,8 @@ pub fn sample(family: Option<&Family>) -> String {
     }
 }
 
-const PANGRAM: &str = "The quick brown fox jumps over the lazy dog";
+// It has all letters, which a translation wouldn't have.
+const PANGRAM: &str = "The quick brown fox jumps over the lazy dog"; // Not translated
 
 /// Whether the name of a family can be read in its own font
 pub fn has_letters(family: &Family) -> bool {

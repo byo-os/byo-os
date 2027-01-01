@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use serde_json::Value;
 
 use crate::time::{Rate, Time};
+use byo_kit::tr;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Video {
@@ -73,15 +74,15 @@ impl Media {
         let video = of_kind("video").find(|s| !is_cover(s)).and_then(video);
         let audios: Vec<_> = of_kind("audio").enumerate().map(audio).collect();
         if video.is_none() && audios.is_empty() {
-            return Err("This file has no video or audio.".to_owned());
+            return Err(tr!("This file has no video or audio.").to_owned());
         }
         let format = &all["format"];
         let time = |v: &Value| v.as_str().and_then(Time::parse);
         let longest = streams.iter().filter_map(|s| time(&s["duration"])).max();
         let length = time(&format["duration"]).or(longest);
-        let length = length
-            .filter(|l| *l > Time::ZERO)
-            .ok_or("Its duration is unknown. The file may be incomplete or still recording.")?;
+        let length = length.filter(|l| *l > Time::ZERO).ok_or(tr!(
+            "Its duration is unknown. The file may be incomplete or still recording."
+        ))?;
         Ok(Self {
             path: path.to_owned(),
             length,
@@ -179,10 +180,11 @@ fn video(stream: &Value) -> Option<Video> {
 fn audio((i, stream): (usize, &Value)) -> Audio {
     let tags = &stream["tags"];
     let (title, language) = (text(&tags["title"]), text(&tags["language"]));
-    let language = Some(language).filter(|l| *l != "und").unwrap_or_default();
+    let language = Some(language).filter(|l| !l.is_empty() && *l != "und");
+    let language = language.map_or(String::new(), byo_kit::language::shown);
     let label = match (title.is_empty(), language.is_empty()) {
-        (true, true) => format!("Track {}", i + 1),
-        (true, false) => format!("Track {} ({language})", i + 1),
+        (true, true) => tr!("Track {number}", number = i + 1),
+        (true, false) => format!("{} ({language})", tr!("Track {number}", number = i + 1)),
         (false, true) => title.to_owned(),
         (false, false) => format!("{title} ({language})"),
     };
@@ -280,7 +282,7 @@ pub mod tests {
         assert_eq!(media.bytes, 1234);
         assert_eq!(name_of(&media.path), "b.mov");
         let labels: Vec<_> = media.audios.iter().map(|a| a.label.as_str()).collect();
-        assert_eq!(labels, ["Track 1", "Director  (de)"]);
+        assert_eq!(labels, ["Track 1", "Director  (German)"]);
         let keys = parse_keys("300,K__\n320,___\n900,K_\nN/A,K__\nx\n", &media);
         assert_eq!(keys, [Time::ZERO, Time::from_seconds(1.0)]);
     }

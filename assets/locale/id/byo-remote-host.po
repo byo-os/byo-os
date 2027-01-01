@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Stands in for the name of a screen that is shown on another computer
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "Jarak jauh"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "Layar {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "Perangkat lain"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "Komputer lain"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "Semua yang ada di layar ini akan terlihat oleh komputer lain. Dengan kontrol, komputer itu juga dapat menggunakan semua aplikasi dan file Anda. Anda dapat berhenti berbagi di bar menu kapan saja."
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "Izinkan “{name}” mengontrol layar ini?"
+
+#. A button that lets someone see the screen, but not control it
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "Hanya Lihat"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "Desktop Jarak Jauh"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "Akses administrator dimulai"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "Berbagi layar dimulai"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "“{name}” memiliki akses administrator"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "“{name}” dapat melihat dan mengontrol layar ini"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "“{name}” dapat melihat layar ini"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "Putuskan Sambungan “{name}”"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "Menampilkan layar"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "Menyambungkan ke “{name}”…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "Menunggu persetujuan di “{name}”…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "“{name}” menampilkan layar komputer ini"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "Menunggu “{name}”…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "Berhenti Menampilkan di “{name}”"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "Berhenti Berbagi"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "Layar dibagikan dengan {count} perangkat"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "Berbagi Layar"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "Layar tidak dapat ditampilkan"

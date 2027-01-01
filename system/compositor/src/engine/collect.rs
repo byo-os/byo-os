@@ -17,6 +17,7 @@ use bevy::ui::widget::TextShadow;
 use bevy::ui::{ComputedStackIndex, InterpolationColorSpace, UiGlobalTransform};
 use ttf_parser::Face;
 
+use super::menus::told;
 use super::scene::{
     BoxLook, Dialog, Element, Font, FontId, Frame, GlyphRun, Gradient, GradientShape, ImageId,
     ImageLook, Look, Mark, Menu, NodeId, OutlineLook, Picture, Rgba, Shadow, Text as DrawnText,
@@ -514,7 +515,7 @@ impl Walk<'_, '_, '_> {
         {
             let id = object.and_then(|o| o.id.as_deref());
             let focus = self.parts.focus.as_ref();
-            let mut props = props.0.clone();
+            let mut props = told(&props.0);
             let name = props.remove("widget").unwrap_or_default();
             return Look::Widget(Arc::new(Widget {
                 name,

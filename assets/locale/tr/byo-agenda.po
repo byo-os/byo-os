@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "Yeni Etkinlik"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "Yeni Takvim"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "Etkinliği Sil"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "Gün"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "Hafta"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "Ay"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "Mavi"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "Turkuaz"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "Yeşil"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "Altın"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "Turuncu"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "Kırmızı"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "Pembe"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "Mor"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "Takvim"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "Gezinme"
+
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Görünüş"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "Takvimler"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "Etkinlik"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "Only this"
+msgstr "Yalnızca bu"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "This and later"
+msgstr "Bu ve sonrakiler"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "Tümü"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "Konum"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "Tüm gün"
+
+#. A label for the date and time when the event begins
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "Başlangıç"
+
+#. Label of the time when an event ends
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "Bitiş"
+
+#. A label for how often the event repeats
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "Yineleme"
+
+#. A label for the date on which an event stops repeating
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "Son tekrar"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Tarih veya “{example}”"
+
+#. When to be reminded of an event
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "Uyarı"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "Etkinlik gününde"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1 gün önce"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1 hafta önce"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "Etkinlik anında"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5 dakika önce"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10 dakika önce"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30 dakika önce"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1 saat önce"
+
+#. A web address. The noun
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "Bağlantı"
+
+#: apps/agenda/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "Notlar"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "Etkinlik Yok"
+
+#. Events of a day that there is no space for
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} tane daha"
+msgstr[1] "{count} tane daha"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "Takvim servisi çalışmıyor veya Takvim’in onu kullanma izni yok."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "Bu takvimi değiştirme izniniz yok."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "İşlem tamamlanamadı"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "Pazartesi"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "Cumartesi"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "Pazar"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 dakika"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 dakika"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 dakika"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 saat"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1½ saat"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 saat"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "Varsayılan görünüş"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "Haftanın ilk günü"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "Yeni etkinlikler"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "Süre"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "Tüm gün süren etkinlikler için değil"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "Her gün"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "Hafta içi her gün"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "Her hafta"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "2 haftada bir"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "Her ay"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "Her yıl"
+
+#~ msgid "Notes"
+#~ msgstr "Notlar"
+
+#~ msgid "View"
+#~ msgstr "Görünüş"
+
+#~ msgid "Repeat"
+#~ msgstr "Yineleme"
+
+#~ msgid "Only this"
+#~ msgstr "Yalnızca bu"
+
+#~ msgid "Future"
+#~ msgstr "Gelecektekiler"

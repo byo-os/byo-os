@@ -74,6 +74,7 @@ members = [
     "apps/character-map",
     "apps/lexicon",
     "apps/translate",
+    "apps/translations",
     "services/fonts",
     "apps/viewer",
     "libs/acp",
@@ -95,8 +96,10 @@ members = [
     "libs/pointers",
     "libs/raster",
     "libs/rfb",
+    "libs/strings",
     "libs/remote-frames",
     "libs/scenes",
+    "libs/symbols",
     "libs/remote-objects",
     "system/compositor",
     "platforms/android",
@@ -141,6 +144,7 @@ members = [
     "services/search",
     "services/screensaver",
     "services/icons",
+    "services/localization",
     "services/menus",
     "services/popups",
     "services/settings",
@@ -171,6 +175,7 @@ byo-faces = { path = "libs/faces" }
 byo-kit = { path = "libs/kit" }
 byo-widgets = { path = "services/widgets" }
 byo-scenes = { path = "libs/scenes" }
+byo-symbols = { path = "libs/symbols" }
 byo-words = { path = "libs/words" }
 byo-feeds = { path = "libs/feeds" }
 byo-buffer-feeds = { path = "services/feeds" }

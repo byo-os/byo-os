@@ -6,6 +6,7 @@ use std::fs::Metadata;
 use std::io;
 use std::path::{Path, PathBuf};
 
+use byo_kit::tr;
 use sysinfo::{DiskRefreshKind, Disks};
 
 use crate::facts;
@@ -81,7 +82,7 @@ fn name_of(path: &Path, device: &str) -> String {
     if cfg!(windows) {
         let letter = path.display().to_string();
         let name = Some(device).filter(|d| !d.is_empty());
-        let name = name.unwrap_or("Local Disk");
+        let name = name.unwrap_or(tr!("Local Disk"));
         return format!("{name} ({})", letter.trim_end_matches('\\'));
     }
     let name = path.file_name().map(|n| n.to_string_lossy().into_owned());

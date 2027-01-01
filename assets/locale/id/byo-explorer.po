@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "Buka di Tab Baru"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "Kompres"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "Kompres sebagai tar.gz"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "Hapus Langsung"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "Tutup Semua Jendela"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "Buka Lagi Tab yang Ditutup"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "Salin sebagai Jalur"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "Pindahkan Item ke Sini"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "Ikon"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "Pohon"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "Kolom"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Perbesar Ukuran Ikon"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Perkecil Ukuran Ikon"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "Tumpukan"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Tampilkan File Tersembunyi"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "Naik"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "Rumah"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "Buka Folder…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "Tanggal Terakhir Dibuka"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "Tanggal Ditambahkan"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "Tanggal Diubah"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "Tanggal Dibuat"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "Tag"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "Aplikasi"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "Ini adalah file, bukan folder."
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "Anda tidak memiliki izin untuk membukanya."
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "Tidak ada folder dengan jalur ini."
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "Buka Folder"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "Tidak ada aplikasi yang dapat membuka file ini"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "File tidak dapat dibuka"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} atau {other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "Buka"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "File tidak dapat dibuka karena byo-apps tidak berjalan"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "Ekstrak"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "Tampilkan isinya"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "Jendela baru dibuka di"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "Folder rumah"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "Saat membuka arsip"

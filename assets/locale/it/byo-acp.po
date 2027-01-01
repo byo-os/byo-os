@@ -1,0 +1,288 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "Inserisci un nome"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "Il comando è incompleto o ha virgolette non chiuse"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "“{line}” non è una variabile valida. Usa la forma NOME=valore."
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "“{name}” non è un nome di variabile valido"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "“{name}” sembra un dato segreto, ma le variabili vengono salvate in un file non crittografato. Accedi invece dall’agente stesso."
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "Il registro non contiene agenti"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "È necessario curl, che non è installato"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "L’elenco è troppo grande"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "Mai: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "Sempre: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "Eseguire {command}"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "Leggere {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "Modificare {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "Consenti sempre"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "Non consentire mai"
+
+#: libs/acp/src/asks.rs
+msgctxt "data"
+msgid "Input"
+msgstr "Dati di input"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "“{title}” è obbligatorio"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "“{title}” è troppo breve"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "“{title}” è troppo lungo"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "“{title}” non è un numero valido"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "“{title}” deve essere almeno {least}"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "“{title}” deve essere al massimo {most}"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "Scegli almeno {least} opzioni per “{title}”"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "Scegli al massimo {most} opzioni per “{title}”"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "Immagine incollata"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "Nuova sessione"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "L’agente è stato interrotto perché il servizio in cui era in esecuzione è terminato."
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "{agent} è stato interrotto"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "Impossibile salvare l’elenco degli agenti"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "Agenti"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "Questo agente non è più nell’elenco."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "{name} non è installato."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "{name} non è installato. Per ottenerlo, visita {website}"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "La cartella “{folder}” non esiste."
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "Impossibile mostrare i messaggi precedenti"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "Questo agente non può continuare sessioni precedenti."
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "Questo agente non supporta le immagini."
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "Impossibile elencare le sessioni precedenti"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent} ha smesso di funzionare"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "Impossibile avviare l’agente: {error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "Disconnessione dall’account effettuata"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "Impossibile uscire dall’account"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "{agent} richiede l’accesso"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "L’agente usa la versione {version} del protocollo, ma questa app supporta solo la versione {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "L’agente usa una versione sconosciuta del protocollo, ma questa app supporta solo la versione {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "L’agente ha raggiunto il limite di output"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "L’agente ha raggiunto il limite di richieste"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "L’agente ha rifiutato di continuare"
+
+#. Someone has stopped the agent
+#: libs/acp/src/link.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "Interrotto"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent} non è riuscito a terminare"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent} ha terminato"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "Questo agente non supporta la funzione."
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "Nessuna sessione precedente"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "L’agente è stato riavviato"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "L’accesso non è riuscito o è stato annullato"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent} attende la tua risposta"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "Si è verificato un errore"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "L’agente si è chiuso."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "Impossibile trovare il programma dell’agente."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "L’agente si è chiuso con stato {code}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "L’agente si è arrestato in modo anomalo con il segnale {signal}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "L’agente si è arrestato in modo anomalo."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "L’agente si è chiuso: {error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "un messaggio è troppo lungo"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "Impossibile leggere la risposta dell’agente: {error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "(Audio, {kind})"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "Modalità"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "Immagine"
+
+#~ msgid "Input"
+#~ msgstr "Input"
+
+#~ msgid "Stopped"
+#~ msgstr "Interrotto"

@@ -1,0 +1,40 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/about/src/lib.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. The model of a computer or a part, such as a product name
+#: apps/about/src/lib.rs
+msgid "Model"
+msgstr "모델"
+
+#: apps/about/src/lib.rs
+msgid "Processor"
+msgstr "프로세서"
+
+#: apps/about/src/lib.rs
+msgid "Base system"
+msgstr "기본 시스템"
+
+#: apps/about/src/lib.rs
+msgid "Kernel"
+msgstr "커널"
+
+#: apps/about/src/lib.rs
+msgid "Version {number}"
+msgstr "버전 {number}"
+
+#: apps/about/src/main.rs
+msgid "About This Computer"
+msgstr "이 컴퓨터에 관하여"
+
+#: apps/about/src/main.rs
+msgid "More Info…"
+msgstr "추가 정보…"

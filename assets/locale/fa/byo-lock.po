@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "ورود"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "باز کردن قفل"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/setup.rs
+msgid "PIN"
+msgstr "پین"
+
+#: services/lock/src/draw.rs
+msgid "Use PIN"
+msgstr "استفاده از پین"
+
+#: services/lock/src/draw.rs
+msgid "Use Pattern"
+msgstr "استفاده از الگو"
+
+#: services/lock/src/draw.rs
+msgid "Use Password"
+msgstr "استفاده از گذرواژه"
+
+#: services/lock/src/draw.rs
+msgid "Use Face"
+msgstr "استفاده از چهره"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "نام کاربری"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "کاربری را انتخاب کنید"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "تعویض کاربر"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "کاربر دیگر…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "پنهان کردن صفحه‌کلید"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "نمایش صفحه‌کلید"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "خواب"
+
+#: services/lock/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "راه‌اندازی دوباره"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "خاموش کردن"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "No camera was found."
+msgstr "دوربینی یافت نشد."
+
+#: services/lock/src/face.rs
+msgid "The face models aren’t installed."
+msgstr "مدل‌های تشخیص چهره نصب نشده‌اند."
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "Look at the camera."
+msgstr "به دوربین نگاه کنید."
+
+#: services/lock/src/face.rs
+msgid "Only one person should be in front of the camera."
+msgstr "فقط یک نفر باید جلوی دوربین باشد."
+
+#: services/lock/src/face.rs
+msgid "Move closer to the camera."
+msgstr "به دوربین نزدیک‌تر شوید."
+
+#: services/lock/src/face.rs
+msgid "It’s hard to see you. Try more light in front of you, and less behind you."
+msgstr "شما به‌سختی دیده می‌شوید. نور جلوی خود را بیشتر و نور پشت سرتان را کمتر کنید."
+
+#: services/lock/src/face.rs
+msgid "Turn your head slowly."
+msgstr "سرتان را آهسته بچرخانید."
+
+#: services/lock/src/face.rs
+msgid "Your face couldn’t be recorded. Try again with more light."
+msgstr "چهرهٔ شما ثبت نشد. با نور بیشتر دوباره تلاش کنید."
+
+#: services/lock/src/fingers.rs
+msgid "Right Index Finger"
+msgstr "انگشت اشارهٔ راست"
+
+#: services/lock/src/fingers.rs
+msgid "Right Thumb"
+msgstr "شست راست"
+
+#: services/lock/src/fingers.rs
+msgid "Right Middle Finger"
+msgstr "انگشت میانی راست"
+
+#: services/lock/src/fingers.rs
+msgid "Right Ring Finger"
+msgstr "انگشت حلقهٔ راست"
+
+#: services/lock/src/fingers.rs
+msgid "Right Little Finger"
+msgstr "انگشت کوچک راست"
+
+#: services/lock/src/fingers.rs
+msgid "Left Index Finger"
+msgstr "انگشت اشارهٔ چپ"
+
+#: services/lock/src/fingers.rs
+msgid "Left Thumb"
+msgstr "شست چپ"
+
+#: services/lock/src/fingers.rs
+msgid "Left Middle Finger"
+msgstr "انگشت میانی چپ"
+
+#: services/lock/src/fingers.rs
+msgid "Left Ring Finger"
+msgstr "انگشت حلقهٔ چپ"
+
+#: services/lock/src/fingers.rs
+msgid "Left Little Finger"
+msgstr "انگشت کوچک چپ"
+
+#: services/lock/src/fingers.rs
+#: services/lock/src/setup.rs
+msgid "No fingerprint reader was found."
+msgstr "حسگر اثر انگشتی یافت نشد."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t know any fingers."
+msgstr "حسگر اثر انگشت هیچ انگشتی را نمی‌شناسد."
+
+#: services/lock/src/fingers.rs
+msgid "You aren’t allowed to use the fingerprint reader."
+msgstr "شما اجازهٔ استفاده از حسگر اثر انگشت را ندارید."
+
+#: services/lock/src/fingers.rs
+msgid "Another program is using the fingerprint reader."
+msgstr "برنامهٔ دیگری در حال استفاده از حسگر اثر انگشت است."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t work."
+msgstr "حسگر اثر انگشت کار نمی‌کند."
+
+#: services/lock/src/fingers.rs
+msgid "Try again."
+msgstr "دوباره تلاش کنید."
+
+#: services/lock/src/fingers.rs
+msgid "Swipe your finger a bit longer."
+msgstr "انگشتتان را کمی طولانی‌تر بکشید."
+
+#: services/lock/src/fingers.rs
+msgid "Put your finger on the middle of the reader."
+msgstr "انگشتتان را وسط حسگر بگذارید."
+
+#: services/lock/src/fingers.rs
+msgid "Lift your finger, then try again."
+msgstr "انگشتتان را بردارید و دوباره تلاش کنید."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader knows this finger already."
+msgstr "حسگر اثر انگشت این انگشت را از پیش می‌شناسد."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader has no space for another finger."
+msgstr "حسگر اثر انگشت برای انگشت دیگری جا ندارد."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader was disconnected."
+msgstr "اتصال حسگر اثر انگشت قطع شد."
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "ورود ناموفق بود"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "نشست آغاز نشد"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "نمی‌توان صفحه را قفل کرد"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "روی این رایانه نمی‌توان گذرواژه‌ها را بررسی کرد."
+
+#. The name of the program that locks the screen
+#: services/lock/src/main.rs
+msgctxt "noun"
+msgid "Lock"
+msgstr "قفل"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect password"
+msgstr "گذرواژهٔ نادرست"
+
+#: services/lock/src/main.rs
+msgid "A PIN has only digits"
+msgstr "پین فقط از رقم تشکیل می‌شود"
+
+#: services/lock/src/main.rs
+msgid "Incorrect pattern"
+msgstr "الگو نادرست است"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect PIN"
+msgstr "پین نادرست است"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your password."
+msgstr "تعداد تلاش‌ها بیش از حد بود. گذرواژهٔ خود را وارد کنید."
+
+#. What is shown while the screen is locked. A noun
+#: services/lock/src/main.rs
+msgid "Lock Screen"
+msgstr "صفحهٔ قفل"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your PIN."
+msgstr "تعداد تلاش‌ها بیش از حد بود. پین خود را وارد کنید."
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Draw your pattern."
+msgstr "تعداد تلاش‌ها بیش از حد بود. الگوی خود را بکشید."
+
+#: services/lock/src/main.rs
+msgid "Face not recognized"
+msgstr "چهره شناخته نشد"
+
+#: services/lock/src/main.rs
+msgid "Fingerprint not recognized"
+msgstr "اثر انگشت شناخته نشد"
+
+#: services/lock/src/main.rs
+msgid "Looking for your face…"
+msgstr "در حال جستجوی چهرهٔ شما…"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader or your security key"
+msgstr "حسگر اثر انگشت یا کلید امنیتی خود را لمس کنید"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader"
+msgstr "حسگر اثر انگشت را لمس کنید"
+
+#: services/lock/src/main.rs
+msgid "Touch your security key"
+msgstr "کلید امنیتی خود را لمس کنید"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "روی این رایانه نمی‌توان گذرواژه‌ها را بررسی کرد"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "روی این رایانه نمی‌توان گذرواژه‌ها را بررسی کرد ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "تلاش‌ها بیش از حد بود. بعداً دوباره تلاش کنید."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "احراز هویت ناموفق بود ({result})"
+
+#. What someone draws with a finger to unlock the screen
+#: services/lock/src/pattern.rs
+msgid "Pattern"
+msgstr "الگو"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "برای باز کردن قفل، به بالا بکشید"
+
+#: services/lock/src/setup.rs
+msgid "Set PIN"
+msgstr "تعیین پین"
+
+#: services/lock/src/setup.rs
+msgid "Set Pattern"
+msgstr "تعیین الگو"
+
+#: services/lock/src/setup.rs
+msgid "Add Fingerprint"
+msgstr "افزودن اثر انگشت"
+
+#: services/lock/src/setup.rs
+msgid "Add Security Key"
+msgstr "افزودن کلید امنیتی"
+
+#: services/lock/src/setup.rs
+msgid "Set Up Face Recognition"
+msgstr "راه‌اندازی تشخیص چهره"
+
+#: services/lock/src/setup.rs
+msgid "It doesn’t work on this computer."
+msgstr "روی این رایانه کار نمی‌کند."
+
+#: services/lock/src/setup.rs
+msgid "This couldn’t be saved ({reason})."
+msgstr "ذخیره نشد ({reason})."
+
+#: services/lock/src/setup.rs
+msgid "Your account has no password. Set one first."
+msgstr "حساب شما گذرواژه ندارد. نخست گذرواژه‌ای تعیین کنید."
+
+#: services/lock/src/setup.rs
+msgid "The PINs don’t match. Try again."
+msgstr "پین‌ها یکسان نیستند. دوباره تلاش کنید."
+
+#: services/lock/src/setup.rs
+msgid "Connect at least 4 dots."
+msgstr "دست‌کم ۴ نقطه را به هم وصل کنید."
+
+#: services/lock/src/setup.rs
+msgid "The patterns don’t match. Try again."
+msgstr "الگوها یکسان نیستند. دوباره تلاش کنید."
+
+#: services/lock/src/setup.rs
+msgid "Add Another Finger…"
+msgstr "افزودن انگشتی دیگر…"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Key…"
+msgstr "افزودن کلیدی دیگر…"
+
+#: services/lock/src/setup.rs
+msgid "Add Finger"
+msgstr "افزودن انگشت"
+
+#: services/lock/src/setup.rs
+msgid "Use Known Fingers"
+msgstr "استفاده از انگشت‌های شناخته‌شده"
+
+#: services/lock/src/setup.rs
+msgid "Start"
+msgstr "شروع"
+
+#: services/lock/src/setup.rs
+msgid "Enter your password to change how the screen is unlocked."
+msgstr "برای تغییر روش باز کردن قفل صفحه، گذرواژهٔ خود را وارد کنید."
+
+#: services/lock/src/setup.rs
+msgid "Checking this computer…"
+msgstr "در حال بررسی این رایانه…"
+
+#: services/lock/src/setup.rs
+msgid "Choose a PIN of 4 to 16 digits."
+msgstr "پینی ۴ تا ۱۶ رقمی انتخاب کنید."
+
+#: services/lock/src/setup.rs
+msgid "New PIN"
+msgstr "پین جدید"
+
+#: services/lock/src/setup.rs
+msgid "After 5 wrong attempts, only your password unlocks the screen."
+msgstr "پس از ۵ تلاش نادرست، فقط گذرواژهٔ شما قفل صفحه را باز می‌کند."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN again."
+msgstr "پین را دوباره وارد کنید."
+
+#: services/lock/src/setup.rs
+msgid "Draw a pattern that connects at least 4 dots."
+msgstr "الگویی بکشید که دست‌کم ۴ نقطه را به هم وصل کند."
+
+#: services/lock/src/setup.rs
+msgid "Draw the pattern again."
+msgstr "الگو را دوباره بکشید."
+
+#: services/lock/src/setup.rs
+msgid "Others can easily see a pattern while you draw it. A PIN is safer."
+msgstr "دیگران به‌آسانی می‌توانند الگو را هنگام کشیدن ببینند. پین امن‌تر است."
+
+#: services/lock/src/setup.rs
+msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
+msgstr "{finger}: حسگر اثر انگشت را لمس کنید و انگشتتان را بردارید، و این کار را تا پایان تکرار کنید."
+
+#: services/lock/src/setup.rs
+msgid "The reader knows these already: {names}"
+msgstr "حسگر از پیش این‌ها را می‌شناسد: {names}"
+
+#: services/lock/src/setup.rs
+msgid "Finger"
+msgstr "انگشت"
+
+#: services/lock/src/setup.rs
+msgid "All fingers that the reader knows unlock the screen."
+msgstr "همهٔ انگشت‌هایی که حسگر می‌شناسد قفل صفحه را باز می‌کنند."
+
+#: services/lock/src/setup.rs
+msgid "Connect your security key, and touch it once it blinks."
+msgstr "کلید امنیتی خود را وصل کنید و وقتی چشمک زد آن را لمس کنید."
+
+#: services/lock/src/setup.rs
+msgid "Whoever has this key can unlock the screen with it."
+msgstr "هر کس این کلید را داشته باشد می‌تواند قفل صفحه را با آن باز کند."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN of your security key."
+msgstr "پین کلید امنیتی خود را وارد کنید."
+
+#: services/lock/src/setup.rs
+msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+msgstr "دوربین به چهرهٔ شما نگاه می‌کند و آن را به عددهایی تبدیل می‌کند که روی این رایانه می‌مانند. هیچ تصویری نگه داشته نمی‌شود."
+
+#: services/lock/src/setup.rs
+msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+msgstr "امنیت این روش از پین کمتر است: شاید کسی که شبیه شماست، یا عکس خوبی از شما، بتواند قفل صفحه را باز کند."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your fingerprint now."
+msgstr "اکنون می‌توانید قفل صفحه را با اثر انگشت خود باز کنید."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your security key now."
+msgstr "اکنون می‌توانید قفل صفحه را با کلید امنیتی خود باز کنید."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your face now."
+msgstr "اکنون می‌توانید قفل صفحه را با چهرهٔ خود باز کنید."
+
+#. A small device to log in with, such as a YubiKey
+#: services/lock/src/tokens.rs
+msgid "Security key"
+msgstr "کلید امنیتی"
+
+#: services/lock/src/tokens.rs
+msgid "Connect only the security key that you want to add."
+msgstr "فقط کلید امنیتی‌ای را که می‌خواهید بیفزایید وصل کنید."
+
+#: services/lock/src/tokens.rs
+msgid "This security key was added already."
+msgstr "این کلید امنیتی پیش‌تر افزوده شده است."
+
+#: services/lock/src/tokens.rs
+msgid "This security key is blocked, as its PIN was wrong too often."
+msgstr "این کلید امنیتی مسدود شده است، زیرا پین آن بارها نادرست وارد شد."
+
+#: services/lock/src/tokens.rs
+msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
+msgstr "پین بارها نادرست وارد شد. کلید امنیتی را جدا کنید و دوباره وصل کنید."
+
+#: services/lock/src/tokens.rs
+msgid "The security key doesn’t work."
+msgstr "کلید امنیتی کار نمی‌کند."
+
+#: services/lock/src/ways.rs
+msgid "Use only digits."
+msgstr "فقط از رقم استفاده کنید."
+
+#: services/lock/src/ways.rs
+msgid "Use at least 4 digits."
+msgstr "دست‌کم ۴ رقم به کار ببرید."
+
+#: services/lock/src/ways.rs
+msgid "Use at most 16 digits."
+msgstr "حداکثر ۱۶ رقم به کار ببرید."
+
+#: services/lock/src/ways.rs
+msgid "This PIN is too easy to guess."
+msgstr "حدس زدن این پین بسیار آسان است."
+
+#~ msgid "Restart"
+#~ msgstr "راه‌اندازی دوباره"
+
+#~ msgid "Lock"
+#~ msgstr "قفل کردن"

@@ -1,0 +1,450 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/forecast/src/consent.rs
+msgid "Search online?"
+msgstr "Искать в интернете?"
+
+#: apps/forecast/src/consent.rs
+msgid "Get forecasts online?"
+msgstr "Получать прогнозы из интернета?"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap Foundation. Nothing is sent until you agree."
+msgstr "Ваш запрос «{text}» и ваш IP-адрес отправляются на {host} — сервер фонда OpenStreetMap Foundation. Без вашего согласия ничего не отправляется."
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "Ваш запрос «{text}» и ваш IP-адрес отправляются на {host}. Без вашего согласия ничего не отправляется."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a server of the Norwegian Meteorological Institute. Nothing is sent until you agree."
+msgstr "Координаты места «{place}», округленные примерно до километра, и ваш IP-адрес отправляются на {host} — сервер Норвежского метеорологического института. Без вашего согласия ничего не отправляется."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "Координаты места «{place}», округленные примерно до километра, и ваш IP-адрес отправляются на {host}. Без вашего согласия ничего не отправляется."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Each request includes the languages you read and the name of this app. Nothing is sent while you type."
+msgstr "Если вы согласитесь, этот сервер будет получать и следующие запросы. Каждый запрос содержит языки, на которых вы читаете, и название этого приложения. Пока вы вводите текст, ничего не отправляется."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, forecasts are requested from this server for each place while it’s shown here or in the menu bar, at most every half hour. Requests include the name of this app. The names of your places aren’t sent, and your own location isn’t looked up."
+msgstr "Если вы согласитесь, прогнозы для каждого места будут запрашиваться с этого сервера, пока оно показано здесь или в строке меню, не чаще раза в полчаса. Запросы содержат название этого приложения. Названия мест не отправляются, а ваша собственная геопозиция не определяется."
+
+#: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Искать"
+
+#: apps/forecast/src/consent.rs
+msgid "Get Forecast"
+msgstr "Получить прогноз"
+
+#: apps/forecast/src/draw.rs
+msgid "Add Place"
+msgstr "Добавить место"
+
+#: apps/forecast/src/draw.rs
+msgid "Remove Place"
+msgstr "Убрать место"
+
+#: apps/forecast/src/draw.rs
+msgctxt "menu"
+msgid "Place"
+msgstr "Место"
+
+#: apps/forecast/src/draw.rs
+msgid "Full Screen"
+msgstr "Во весь экран"
+
+#: apps/forecast/src/draw.rs
+msgid "Show in Menu Bar"
+msgstr "Показывать в строке меню"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/main.rs
+msgid "Weather"
+msgstr "Погода"
+
+#: apps/forecast/src/draw.rs
+msgid "The weather service isn’t running"
+msgstr "Служба погоды не запущена"
+
+#: apps/forecast/src/draw.rs
+msgid "No Forecast"
+msgstr "Нет прогноза"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecasts come from an online server. You have to allow this first."
+msgstr "Прогнозы поступают с сервера в интернете. Сначала это нужно разрешить."
+
+#: apps/forecast/src/draw.rs
+msgid "Get Forecast…"
+msgstr "Получить прогноз…"
+
+#: apps/forecast/src/draw.rs
+msgid "Loading forecast…"
+msgstr "Загрузка прогноза…"
+
+#: apps/forecast/src/draw.rs
+msgid "Feels like {temperature}"
+msgstr "Ощущается как {temperature}"
+
+#: apps/forecast/src/draw.rs
+msgid "Low {low}, high {high}"
+msgstr "Мин. {low}, макс. {high}"
+
+#: apps/forecast/src/draw.rs
+msgid "{trouble} This is the forecast from {since}."
+msgstr "{trouble} Это прогноз от {since}."
+
+#: apps/forecast/src/draw.rs
+msgid "Forecast updates are turned off."
+msgstr "Обновление прогнозов выключено."
+
+#: apps/forecast/src/draw.rs
+msgid "Allow…"
+msgstr "Разрешить…"
+
+#: apps/forecast/src/draw.rs
+msgid "Hourly forecast"
+msgstr "Почасовой прогноз"
+
+#: apps/forecast/src/draw.rs
+msgid "Now"
+msgstr "Сейчас"
+
+#: apps/forecast/src/draw.rs
+msgid "Daily forecast"
+msgstr "Прогноз по дням"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/settings.rs
+msgid "Wind"
+msgstr "Ветер"
+
+#: apps/forecast/src/draw.rs
+msgctxt "amount"
+msgid "Rain"
+msgstr "Дождь"
+
+#: apps/forecast/src/draw.rs
+msgid "Humidity"
+msgstr "Влажность"
+
+#. The pressure of the air
+#: apps/forecast/src/draw.rs
+msgid "Pressure"
+msgstr "Давление"
+
+#: apps/forecast/src/draw.rs
+msgid "Clear-sky UV index"
+msgstr "УФ-индекс при ясном небе"
+
+#: apps/forecast/src/draw.rs
+msgid "Current conditions"
+msgstr "Текущая погода"
+
+#: apps/forecast/src/draw.rs
+msgid "As of {since}. Values are rounded and summarized by day."
+msgstr "По данным на {since}. Значения округлены и сведены по дням."
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place to see its weather"
+msgstr "Чтобы увидеть погоду, добавьте место"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place"
+msgstr "Добавление места"
+
+#: apps/forecast/src/draw.rs
+msgid "Enter the name of a town and press Enter. Nothing is sent while you type."
+msgstr "Введите название города и нажмите Enter. Пока вы вводите текст, ничего не отправляется."
+
+#: apps/forecast/src/draw.rs
+msgid "Lisbon"
+msgstr "Москва"
+
+#: apps/forecast/src/draw.rs
+msgid "Place"
+msgstr "Место"
+
+#: apps/forecast/src/draw.rs
+msgid "Results"
+msgstr "Результаты"
+
+#: apps/forecast/src/main.rs
+msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
+msgstr "Служба погоды не запущена, или «Погоде» не разрешено ее использовать."
+
+#: apps/forecast/src/main.rs
+msgid "This is no longer allowed in Settings."
+msgstr "Это больше не разрешено в настройках."
+
+#: apps/forecast/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Не удалось завершить действие"
+
+#: apps/forecast/src/main.rs
+msgid "Next update at {time}."
+msgstr "Следующее обновление в {time}."
+
+#: apps/forecast/src/main.rs
+msgid "Allowed"
+msgstr "Разрешено"
+
+#: apps/forecast/src/main.rs
+msgid "The forecast is up to date. {next}"
+msgstr "Прогноз актуален. {next}"
+
+#: apps/forecast/src/main.rs
+msgid "No results for “{text}”"
+msgstr "По запросу «{text}» ничего не найдено"
+
+#: apps/forecast/src/main.rs
+msgid "No server is configured for this."
+msgstr "Сервер для этого не настроен."
+
+#: apps/forecast/src/main.rs
+msgid "Nothing was sent."
+msgstr "Ничего не отправлено."
+
+#: apps/forecast/src/main.rs
+msgid "Weather in {place}"
+msgstr "Погода: {place}"
+
+#: apps/forecast/src/settings.rs
+msgid "Celsius"
+msgstr "Цельсий"
+
+#: apps/forecast/src/settings.rs
+msgid "Fahrenheit"
+msgstr "Фаренгейт"
+
+#. The unit of speed, for wind
+#: apps/forecast/src/settings.rs
+msgid "Knots"
+msgstr "Узлы"
+
+#: apps/forecast/src/settings.rs
+msgid "Ask first"
+msgstr "Сначала спрашивать"
+
+#: apps/forecast/src/settings.rs
+msgid "Units"
+msgstr "Единицы"
+
+#: apps/forecast/src/settings.rs
+msgctxt "weather"
+msgid "Temperature"
+msgstr "Температура"
+
+#: apps/forecast/src/settings.rs
+msgid "Show weather in the menu bar"
+msgstr "Показывать погоду в строке меню"
+
+#: apps/forecast/src/settings.rs
+msgid "After you’ve added a place"
+msgstr "После того как вы добавите место"
+
+#: apps/forecast/src/settings.rs
+msgid "Forecast provider"
+msgstr "Поставщик прогнозов"
+
+#: apps/forecast/src/settings.rs
+msgid "Get forecasts online"
+msgstr "Получать прогнозы из интернета"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends the approximate location of your places to a server"
+msgstr "Приблизительные координаты ваших мест отправляются на сервер"
+
+#: apps/forecast/src/settings.rs
+msgid "Search for places online"
+msgstr "Искать места в интернете"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends your search text to a server"
+msgstr "Поисковые запросы отправляются на сервер"
+
+#: apps/forecast/src/words.rs
+msgid "yesterday at {time}"
+msgstr "вчера в {time}"
+
+#: apps/forecast/src/words.rs
+msgid "The server can’t be reached."
+msgstr "Сервер недоступен."
+
+#: apps/forecast/src/words.rs
+msgid "The server is busy."
+msgstr "Сервер перегружен."
+
+#: apps/forecast/src/words.rs
+msgid "The server rejected the request."
+msgstr "Сервер отклонил запрос."
+
+#: apps/forecast/src/words.rs
+msgid "The server sent an invalid response."
+msgstr "Сервер прислал недопустимый ответ."
+
+#: apps/forecast/src/words.rs
+msgid "No new forecast is available."
+msgstr "Нового прогноза нет."
+
+#: apps/forecast/src/words.rs
+msgid "km/h"
+msgstr "км/ч"
+
+#: apps/forecast/src/words.rs
+msgid "mph"
+msgstr "миль/ч"
+
+#: apps/forecast/src/words.rs
+msgid "m/s"
+msgstr "м/с"
+
+#. Knots
+#: apps/forecast/src/words.rs
+msgid "kn"
+msgstr "уз"
+
+#: apps/forecast/src/words.rs
+msgid "mm"
+msgstr "мм"
+
+#. Inches
+#: apps/forecast/src/words.rs
+msgid "in"
+msgstr "дюйм."
+
+#: apps/forecast/src/words.rs
+msgid "hPa"
+msgstr "гПа"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "N"
+msgstr "С"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NE"
+msgstr "СВ"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "E"
+msgstr "В"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SE"
+msgstr "ЮВ"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "S"
+msgstr "Ю"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SW"
+msgstr "ЮЗ"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "W"
+msgstr "З"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NW"
+msgstr "СЗ"
+
+#: apps/forecast/src/words.rs
+msgctxt "wind"
+msgid "Calm"
+msgstr "Штиль"
+
+#. {wind} is a speed, and {from} a direction such as SW.
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}, gusts of {gust}"
+msgstr "{wind}, {from}, порывы до {gust}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}"
+msgstr "{wind}, {from}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind}, gusts of {gust}"
+msgstr "{wind}, порывы до {gust}"
+
+#: apps/forecast/src/words.rs
+msgctxt "rain"
+msgid "None"
+msgstr "Нет"
+
+#: apps/forecast/src/words.rs
+msgid "{chance} likely"
+msgstr "вероятность {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "{amount}, {chance} likely"
+msgstr "{amount}, вероятность {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "Sunrise"
+msgstr "Восход"
+
+#: apps/forecast/src/words.rs
+msgid "Sunset"
+msgstr "Закат"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Sun"
+msgstr "Солнце"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Up all day"
+msgstr "Не заходит весь день"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Down all day"
+msgstr "Не восходит весь день"
+
+#: apps/forecast/src/words.rs
+msgid "Times are in this computer’s time zone, because the time zone of {place} is unknown."
+msgstr "Время указано в часовом поясе этого компьютера, так как часовой пояс места «{place}» неизвестен."
+
+#: apps/forecast/src/words.rs
+msgid "Times are local to {place}."
+msgstr "Время указано местное: {place}."
+
+#: apps/forecast/src/words.rs
+msgid "Today between {low} and {high}"
+msgstr "Сегодня от {low} до {high}"
+
+#: apps/forecast/src/words.rs
+msgid "Tomorrow between {low} and {high}, {text}"
+msgstr "Завтра от {low} до {high}, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "Дождь"
+
+#~ msgid "Temperature"
+#~ msgstr "Температура"
+
+#~ msgid "Calm"
+#~ msgstr "Штиль"

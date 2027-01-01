@@ -1,0 +1,617 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. A picture can be cut to any shape
+#: apps/photos/src/crop.rs
+msgid "Freeform"
+msgstr "Tự do"
+
+#: apps/photos/src/crop.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Gốc"
+
+#: apps/photos/src/crop.rs
+msgid "Square"
+msgstr "Vuông"
+
+#: apps/photos/src/decode.rs
+msgid "The file no longer exists."
+msgstr "Tệp không còn tồn tại."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be read: {error}"
+msgstr "Không thể đọc tệp: {error}"
+
+#: apps/photos/src/decode.rs
+msgid "The item isn’t a file."
+msgstr "Mục này không phải là tệp."
+
+#: apps/photos/src/decode.rs
+msgid "The file is too large."
+msgstr "Tệp quá lớn."
+
+#: apps/photos/src/decode.rs
+msgid "You don’t have permission to open the file."
+msgstr "Bạn không có quyền mở tệp."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be converted."
+msgstr "Không thể chuyển đổi tệp."
+
+#: apps/photos/src/decode.rs
+msgid "This image format isn’t supported."
+msgstr "Định dạng hình ảnh này không được hỗ trợ."
+
+#: apps/photos/src/decode.rs
+msgid "Install FFmpeg to edit images of this format."
+msgstr "Cài đặt FFmpeg để sửa hình ảnh có định dạng này."
+
+#: apps/photos/src/draw.rs
+msgid "Add to Album"
+msgstr "Thêm vào album"
+
+#: apps/photos/src/draw.rs
+msgid "New Album"
+msgstr "Album mới"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Add Folder…"
+msgstr "Thêm thư mục…"
+
+#: apps/photos/src/draw.rs
+msgctxt "menu"
+msgid "Photo"
+msgstr "Ảnh"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/edit.rs
+msgid "Revert to Original"
+msgstr "Hoàn nguyên về bản gốc"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Thêm vào mục ưa thích"
+
+#: apps/photos/src/draw.rs
+msgid "Remove from Album"
+msgstr "Gỡ bỏ khỏi album"
+
+#: apps/photos/src/draw.rs
+msgid "Show in Maps"
+msgstr "Hiển thị trong Bản đồ"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Years"
+msgstr "Năm"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Months"
+msgstr "Tháng"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Days"
+msgstr "Ngày"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "All Photos"
+msgstr "Tất cả ảnh"
+
+#: apps/photos/src/draw.rs
+msgid "Play Slideshow"
+msgstr "Phát trình chiếu"
+
+#: apps/photos/src/draw.rs
+msgid "Delete Album"
+msgstr "Xóa album"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Photos"
+msgstr "Ảnh"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Remove from Favorites"
+msgstr "Gỡ bỏ khỏi mục ưa thích"
+
+#: apps/photos/src/draw.rs
+msgid "Group By"
+msgstr "Nhóm theo"
+
+#: apps/photos/src/draw.rs
+msgid "Import Selected"
+msgstr "Nhập mục đã chọn"
+
+#: apps/photos/src/draw.rs
+msgid "Import All New Items"
+msgstr "Nhập tất cả mục mới"
+
+#: apps/photos/src/draw.rs
+msgid "Import {count} New Item"
+msgid_plural "Import {count} New Items"
+msgstr[0] "Nhập {count} mục mới"
+
+#: apps/photos/src/draw.rs
+msgid "Info"
+msgstr "Thông tin"
+
+#: apps/photos/src/draw.rs
+msgid "Albums"
+msgstr "Album"
+
+#: apps/photos/src/draw.rs
+msgid "Video"
+msgstr "Video"
+
+#. On a photo of a memory card that is in the library already
+#: apps/photos/src/draw.rs
+msgid "Imported"
+msgstr "Đã nhập"
+
+#: apps/photos/src/draw.rs
+msgid "Dimensions"
+msgstr "Kích thước"
+
+#: apps/photos/src/draw.rs
+msgid "Duration"
+msgstr "Thời lượng"
+
+#: apps/photos/src/draw.rs
+msgid "Camera"
+msgstr "Camera"
+
+#: apps/photos/src/draw.rs
+msgid "Lens"
+msgstr "Ống kính"
+
+#: apps/photos/src/draw.rs
+msgctxt "time"
+msgid "Exposure"
+msgstr "Thời gian phơi sáng"
+
+#: apps/photos/src/draw.rs
+msgid "Aperture"
+msgstr "Khẩu độ"
+
+#: apps/photos/src/draw.rs
+msgid "Focal length"
+msgstr "Tiêu cự"
+
+#: apps/photos/src/draw.rs
+msgid "{length} mm"
+msgstr "{length} mm"
+
+#: apps/photos/src/draw.rs
+msgid "Location"
+msgstr "Vị trí"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/settings.rs
+msgid "Folders"
+msgstr "Thư mục"
+
+#. A tab with sliders for the light and colors of a photo
+#: apps/photos/src/edit.rs
+msgid "Adjust"
+msgstr "Điều chỉnh"
+
+#: apps/photos/src/edit.rs
+msgid "Filters"
+msgstr "Bộ lọc"
+
+#: apps/photos/src/edit.rs
+msgid "Crop"
+msgstr "Cắt xén"
+
+#: apps/photos/src/edit.rs
+msgid "Tools"
+msgstr "Công cụ"
+
+#. The verb, on a button: improves a photo automatically
+#: apps/photos/src/edit.rs
+msgid "Enhance"
+msgstr "Cải thiện"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Adjustments"
+msgstr "Đặt lại điều chỉnh"
+
+#: apps/photos/src/edit.rs
+msgid "Straighten"
+msgstr "Làm thẳng"
+
+#: apps/photos/src/edit.rs
+msgid "Aspect ratio"
+msgstr "Tỷ lệ khung hình"
+
+#. The verb: mirror a photo
+#: apps/photos/src/edit.rs
+msgid "Flip"
+msgstr "Lật"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Crop"
+msgstr "Đặt lại cắt xén"
+
+#: apps/photos/src/import.rs
+msgid "There isn’t enough free space."
+msgstr "Không đủ dung lượng trống."
+
+#: apps/photos/src/import.rs
+msgid "“{name}” can’t be copied. {why}"
+msgstr "Không thể sao chép “{name}”. {why}"
+
+#: apps/photos/src/library.rs
+msgid "Undo Favorite"
+msgstr "Hoàn tác mục ưa thích"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album Change"
+msgstr "Hoàn tác thay đổi album"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album"
+msgstr "Hoàn tác album"
+
+#: apps/photos/src/library.rs
+msgid "Undo Rename"
+msgstr "Hoàn tác đổi tên"
+
+#: apps/photos/src/library.rs
+msgid "Undo Edit"
+msgstr "Hoàn tác sửa"
+
+#: apps/photos/src/library.rs
+msgid "Undo Move to Trash"
+msgstr "Hoàn tác chuyển vào Thùng rác"
+
+#: apps/photos/src/library.rs
+msgid "Redo Favorite"
+msgstr "Làm lại mục ưa thích"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album Change"
+msgstr "Làm lại thay đổi album"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album"
+msgstr "Làm lại album"
+
+#: apps/photos/src/library.rs
+msgid "Redo Rename"
+msgstr "Làm lại đổi tên"
+
+#: apps/photos/src/library.rs
+msgid "Redo Edit"
+msgstr "Làm lại sửa"
+
+#: apps/photos/src/library.rs
+msgid "Redo Move to Trash"
+msgstr "Làm lại chuyển vào Thùng rác"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album"
+msgstr "Album chưa đặt tên"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album {n}"
+msgstr "Album chưa đặt tên {n}"
+
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "Phơi sáng"
+
+#: apps/photos/src/look.rs
+msgid "Contrast"
+msgstr "Độ tương phản"
+
+#: apps/photos/src/look.rs
+msgid "Highlights"
+msgstr "Vùng sáng"
+
+#. A slider that changes how light the dark parts of a photo are
+#: apps/photos/src/look.rs
+msgid "Shadows"
+msgstr "Vùng tối"
+
+#: apps/photos/src/look.rs
+msgid "Saturation"
+msgstr "Độ bão hòa"
+
+#: apps/photos/src/look.rs
+msgid "Warmth"
+msgstr "Độ ấm"
+
+#. A slider that makes a photo more green or more purple
+#: apps/photos/src/look.rs
+msgid "Tint"
+msgstr "Sắc thái"
+
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "Bản gốc"
+
+#. A filter that makes the colors of photos stronger
+#: apps/photos/src/look.rs
+msgid "Vivid"
+msgstr "Rực rỡ"
+
+#. A filter that makes photos more yellow
+#: apps/photos/src/look.rs
+msgid "Warm"
+msgstr "Ấm"
+
+#. A filter that makes colors more blue, the opposite of Warm
+#: apps/photos/src/look.rs
+msgid "Cool"
+msgstr "Lạnh"
+
+#: apps/photos/src/look.rs
+msgctxt "photo"
+msgid "Fade"
+msgstr "Phai màu"
+
+#. A filter for photos
+#: apps/photos/src/look.rs
+msgid "Dramatic"
+msgstr "Kịch tính"
+
+#: apps/photos/src/look.rs
+msgid "Mono"
+msgstr "Đơn sắc"
+
+#. A black and white look with much contrast, as in old films
+#: apps/photos/src/look.rs
+msgid "Noir"
+msgstr "Noir"
+
+#: apps/photos/src/look.rs
+msgid "Sepia"
+msgstr "Nâu đỏ"
+
+#. All photos and videos that there are
+#: apps/photos/src/main.rs
+msgid "Library"
+msgstr "Thư viện"
+
+#: apps/photos/src/main.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "Đã chỉnh sửa"
+
+#: apps/photos/src/main.rs
+msgid "Places"
+msgstr "Địa điểm"
+
+#: apps/photos/src/main.rs
+msgid "Hide Info"
+msgstr "Ẩn thông tin"
+
+#: apps/photos/src/main.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "Đang xuất {count} mục…"
+
+#: apps/photos/src/main.rs
+msgid "Importing…"
+msgstr "Đang nhập…"
+
+#: apps/photos/src/main.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "Đang tải ảnh: {done, number}/{all, number}"
+
+#: apps/photos/src/main.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "Thư mục “{folder}” không khả dụng."
+
+#: apps/photos/src/main.rs
+msgid "No Photos on This Device"
+msgstr "Không có ảnh trên thiết bị này"
+
+#: apps/photos/src/main.rs
+msgid "Loading Photos…"
+msgstr "Đang tải ảnh…"
+
+#: apps/photos/src/main.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Thêm thư mục chứa ảnh hoặc nhập ảnh từ camera."
+
+#: apps/photos/src/main.rs
+msgid "No Photos"
+msgstr "Không có ảnh"
+
+#: apps/photos/src/main.rs
+msgid "No Favorites"
+msgstr "Không có mục ưa thích"
+
+#: apps/photos/src/main.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "Chọn một ảnh và nhấn hình trái tim để thêm vào đây."
+
+#: apps/photos/src/main.rs
+msgid "No Videos"
+msgstr "Không có video"
+
+#: apps/photos/src/main.rs
+msgid "No Edited Photos"
+msgstr "Không có ảnh đã sửa"
+
+#: apps/photos/src/main.rs
+msgid "No Places"
+msgstr "Không có địa điểm"
+
+#: apps/photos/src/main.rs
+msgid "Photos that contain a location appear here."
+msgstr "Các ảnh có chứa vị trí xuất hiện tại đây."
+
+#: apps/photos/src/main.rs
+msgid "Drag photos here to add them to this album."
+msgstr "Kéo ảnh vào đây để thêm vào album này."
+
+#: apps/photos/src/main.rs
+msgid "The photos couldn’t be imported"
+msgstr "Không thể nhập ảnh"
+
+#: apps/photos/src/main.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "Đang nhập {count} mục"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be imported"
+msgstr "Không thể nhập một số mục"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still there. {why}"
+msgstr "“{name}” vẫn còn ở đó. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "Không thể chuyển một số mục vào Thùng rác"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "“{name}” vẫn ở trong Thùng rác. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be put back"
+msgstr "Không thể đặt một số mục lại chỗ cũ"
+
+#: apps/photos/src/main.rs
+msgid "The photo couldn’t be edited"
+msgstr "Không thể sửa ảnh"
+
+#: apps/photos/src/main.rs
+msgid "Save your changes to this photo?"
+msgstr "Lưu các thay đổi của bạn đối với ảnh này?"
+
+#: apps/photos/src/main.rs
+msgid "The original photo isn’t changed."
+msgstr "Ảnh gốc không bị thay đổi."
+
+#: apps/photos/src/main.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "Hãy thử lại sau giây lát. Nếu vẫn không được, hãy hoàn nguyên các ảnh không thể sửa."
+
+#: apps/photos/src/main.rs
+msgid "Some edits aren’t finished yet"
+msgstr "Một số chỉnh sửa chưa hoàn tất"
+
+#: apps/photos/src/main.rs
+msgid "Add a Folder to Photos"
+msgstr "Thêm thư mục vào Ảnh"
+
+#: apps/photos/src/main.rs
+msgid "Choose Where to Import From"
+msgstr "Chọn nơi để nhập"
+
+#: apps/photos/src/main.rs
+msgid "Choose"
+msgstr "Chọn"
+
+#: apps/photos/src/main.rs
+msgid "Export To"
+msgstr "Xuất vào"
+
+#: apps/photos/src/main.rs
+msgid "Export"
+msgstr "Xuất"
+
+#: apps/photos/src/main.rs
+msgid "Rename this place"
+msgstr "Đổi tên địa điểm này"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be exported"
+msgstr "Không thể xuất một số mục"
+
+#: apps/photos/src/painter.rs
+msgid "There isn’t enough memory to edit this photo."
+msgstr "Không đủ bộ nhớ để sửa ảnh này."
+
+#: apps/photos/src/render.rs
+msgid "The photo is too large."
+msgstr "Ảnh quá lớn."
+
+#: apps/photos/src/settings.rs
+msgid "Newest first"
+msgstr "Mới nhất trước"
+
+#: apps/photos/src/settings.rs
+msgid "Oldest first"
+msgstr "Cũ nhất trước"
+
+#: apps/photos/src/settings.rs
+msgid "By day"
+msgstr "Theo ngày"
+
+#: apps/photos/src/settings.rs
+msgid "By month"
+msgstr "Theo tháng"
+
+#: apps/photos/src/settings.rs
+msgid "No subfolders"
+msgstr "Không có thư mục con"
+
+#: apps/photos/src/settings.rs
+msgid "Sort photos"
+msgstr "Sắp xếp ảnh"
+
+#: apps/photos/src/settings.rs
+msgid "Show each slide for"
+msgstr "Hiển thị mỗi trang chiếu trong"
+
+#: apps/photos/src/settings.rs
+msgid "Organize imported photos"
+msgstr "Sắp xếp ảnh đã nhập"
+
+#: apps/photos/src/words.rs
+msgid "No items"
+msgstr "Không có mục nào"
+
+#: apps/photos/src/words.rs
+msgid "{count} photo"
+msgid_plural "{count} photos"
+msgstr[0] "{count} ảnh"
+
+#: apps/photos/src/words.rs
+msgid "{count} video"
+msgid_plural "{count} videos"
+msgstr[0] "{count} video"
+
+#: apps/photos/src/words.rs
+msgid "{photos, plural, one {# photo} other {# photos}}, {videos, plural, one {# video} other {# videos}}"
+msgstr "{photos, plural, other {# ảnh}}, {videos, plural, other {# video}}"
+
+#: apps/photos/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} mục"
+
+#. How long the light came into a camera, in seconds: “1/250 s”
+#: apps/photos/src/words.rs
+msgid "1/{part} s"
+msgstr "1/{part} giây"
+
+#: apps/photos/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} giây"
+
+#~ msgid "Fade"
+#~ msgstr "Phai màu"
+
+#~ msgid "Edited"
+#~ msgstr "Đã sửa"

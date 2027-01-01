@@ -1,0 +1,726 @@
+# Words that are the same in all programs. See LOCALIZATION.md.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Project-Id-Version: BYO/OS\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "File"
+msgstr "ファイル"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Edit"
+msgstr "編集"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "View"
+msgstr "表示"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Insert"
+msgstr "挿入"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Format"
+msgstr "フォーマット"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Go"
+msgstr "移動"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Window"
+msgstr "ウィンドウ"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Help"
+msgstr "ヘルプ"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Tools"
+msgstr "ツール"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save As…"
+msgstr "別名で保存…"
+
+msgid "Save…"
+msgstr "保存…"
+
+msgid "Don’t Save"
+msgstr "保存しない"
+
+msgid "Don't Save"
+msgstr "保存しない"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Delete…"
+msgstr "削除…"
+
+msgid "Remove"
+msgstr "取り除く"
+
+msgid "Remove…"
+msgstr "取り除く…"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Add…"
+msgstr "追加…"
+
+msgid "Create"
+msgstr "作成"
+
+msgid "Continue"
+msgstr "続ける"
+
+msgid "Skip"
+msgstr "スキップ"
+
+msgid "Try Again"
+msgstr "再試行"
+
+msgid "Allow"
+msgstr "許可"
+
+msgid "Don’t Allow"
+msgstr "許可しない"
+
+msgid "Don't Allow"
+msgstr "許可しない"
+
+msgid "Allow Once"
+msgstr "一度だけ許可"
+
+msgid "More Info"
+msgstr "詳しい情報"
+
+msgid "Restore Defaults"
+msgstr "デフォルトに戻す"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings…"
+msgstr "設定…"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Print"
+msgstr "印刷"
+
+msgid "Print…"
+msgstr "印刷…"
+
+msgid "Share"
+msgstr "共有"
+
+msgid "Share…"
+msgstr "共有…"
+
+msgid "Undo"
+msgstr "取り消す"
+
+msgid "Redo"
+msgstr "やり直す"
+
+msgid "Cut"
+msgstr "カット"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Paste"
+msgstr "ペースト"
+
+msgid "Select All"
+msgstr "すべてを選択"
+
+msgid "Quit"
+msgstr "終了"
+
+msgid "Find"
+msgstr "検索"
+
+msgid "Find…"
+msgstr "検索…"
+
+msgid "Find Next"
+msgstr "次を検索"
+
+msgid "Find Previous"
+msgstr "前を検索"
+
+msgid "Replace"
+msgstr "置換"
+
+msgid "Replace…"
+msgstr "置換…"
+
+msgid "Replace All"
+msgstr "すべて置換"
+
+#. The verb: a window or so
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Close Window"
+msgstr "ウィンドウを閉じる"
+
+#. The verb, such as on a button
+msgid "Open"
+msgstr "開く"
+
+msgid "Open…"
+msgstr "開く…"
+
+msgid "Open With"
+msgstr "このアプリケーションで開く"
+
+msgid "Open With…"
+msgstr "このアプリケーションで開く…"
+
+#. To the page before
+msgid "Back"
+msgstr "戻る"
+
+msgid "Forward"
+msgstr "進む"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Previous"
+msgstr "前へ"
+
+#. The verb, not the menu
+msgid "Edit"
+msgstr "編集"
+
+msgid "Edit…"
+msgstr "編集…"
+
+msgid "Rename"
+msgstr "名称変更"
+
+msgid "Rename…"
+msgstr "名称変更…"
+
+msgid "Duplicate"
+msgstr "複製"
+
+#. The verb: make a new one
+msgid "New"
+msgstr "新規"
+
+msgid "New Window"
+msgstr "新規ウィンドウ"
+
+msgid "New Tab"
+msgstr "新規タブ"
+
+msgid "New Folder"
+msgstr "新規フォルダー"
+
+msgid "Close Tab"
+msgstr "タブを閉じる"
+
+msgid "Choose…"
+msgstr "選択…"
+
+msgid "Change…"
+msgstr "変更…"
+
+msgid "Apply"
+msgstr "適用"
+
+msgid "Reset"
+msgstr "リセット"
+
+#. The verb: what was entered or a list
+msgid "Clear"
+msgstr "消去"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Reload"
+msgstr "再読み込み"
+
+msgid "Update"
+msgstr "アップデート"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "Install…"
+msgstr "インストール…"
+
+msgid "Uninstall"
+msgstr "アンインストール"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Export…"
+msgstr "書き出す…"
+
+msgid "Import…"
+msgstr "読み込む…"
+
+#. The verb
+msgid "Show"
+msgstr "表示"
+
+msgid "Hide"
+msgstr "非表示"
+
+msgid "Show in Files"
+msgstr "「ファイル」で表示"
+
+msgid "Show Info"
+msgstr "情報を見る"
+
+msgid "Move to Trash"
+msgstr "ゴミ箱に入れる"
+
+msgid "Zoom In"
+msgstr "拡大"
+
+msgid "Zoom Out"
+msgstr "縮小"
+
+msgid "Actual Size"
+msgstr "実際のサイズ"
+
+msgid "Zoom to Fit"
+msgstr "サイズを合わせる"
+
+msgid "Enter Full Screen"
+msgstr "フルスクリーンにする"
+
+msgid "Exit Full Screen"
+msgstr "フルスクリーンを解除"
+
+msgid "Customize Toolbar…"
+msgstr "ツールバーをカスタマイズ…"
+
+msgid "Hide Sidebar"
+msgstr "サイドバーを非表示"
+
+msgid "Show Sidebar"
+msgstr "サイドバーを表示"
+
+msgid "Play"
+msgstr "再生"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Resume"
+msgstr "再開"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Mute"
+msgstr "ミュート"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Connect…"
+msgstr "接続…"
+
+msgid "Disconnect"
+msgstr "接続解除"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Not connected"
+msgstr "未接続"
+
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgid "Waiting…"
+msgstr "待機中…"
+
+msgid "Searching…"
+msgstr "検索中…"
+
+msgid "Paused"
+msgstr "一時停止中"
+
+msgid "No Results"
+msgstr "検索結果なし"
+
+msgid "No results"
+msgstr "検索結果なし"
+
+msgid "Untitled"
+msgstr "名称未設定"
+
+#. No item is chosen
+msgid "None"
+msgstr "なし"
+
+#. Everything of a list
+msgid "All"
+msgstr "すべて"
+
+#. The rest of a list of kinds
+msgid "Other"
+msgstr "その他"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Default"
+msgstr "デフォルト"
+
+#. Something that people have chosen themselves
+msgid "Custom"
+msgstr "カスタム"
+
+msgid "Custom…"
+msgstr "カスタム…"
+
+#. A state
+msgid "On"
+msgstr "オン"
+
+#. A state
+msgid "Off"
+msgstr "オフ"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "Never"
+msgstr "しない"
+
+msgid "Always"
+msgstr "常に"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "Yesterday"
+msgstr "昨日"
+
+msgid "Tomorrow"
+msgstr "明日"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "Size"
+msgstr "サイズ"
+
+#. What kind of file something is
+msgid "Kind"
+msgstr "種類"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Time"
+msgstr "時刻"
+
+msgid "Description"
+msgstr "説明"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Version"
+msgstr "バージョン"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "Email"
+msgstr "メール"
+
+#. Such as of a server or a person
+msgid "Address"
+msgstr "アドレス"
+
+msgid "Folder"
+msgstr "フォルダー"
+
+#. A file, not the menu
+msgid "File"
+msgstr "ファイル"
+
+msgid "Files"
+msgstr "ファイル"
+
+msgid "Device"
+msgstr "デバイス"
+
+msgid "Devices"
+msgstr "デバイス"
+
+msgid "Computer"
+msgstr "コンピューター"
+
+msgid "Phone"
+msgstr "スマートフォン"
+
+msgid "Color"
+msgstr "カラー"
+
+msgid "Font"
+msgstr "フォント"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Region"
+msgstr "地域"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Appearance"
+msgstr "外観"
+
+msgid "Advanced"
+msgstr "詳細設定"
+
+msgid "Privacy"
+msgstr "プライバシー"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Keyboard"
+msgstr "キーボード"
+
+#. The hardware
+msgid "Display"
+msgstr "ディスプレイ"
+
+msgid "Sound"
+msgstr "サウンド"
+
+msgid "Network"
+msgstr "ネットワーク"
+
+msgid "Battery"
+msgstr "バッテリー"
+
+msgid "Storage"
+msgstr "ストレージ"
+
+#. RAM
+msgid "Memory"
+msgstr "メモリ"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "Learn More"
+msgstr "さらに詳しく"
+
+msgid "Get Started"
+msgstr "始める"
+
+msgid "Sign In"
+msgstr "サインイン"
+
+msgid "Sign In…"
+msgstr "サインイン…"
+
+msgid "Sign Out"
+msgstr "サインアウト"
+
+msgid "Turn On"
+msgstr "オンにする"
+
+msgid "Turn Off"
+msgstr "オフにする"
+
+#. The side
+msgid "Left"
+msgstr "左"
+
+#. The side
+msgid "Right"
+msgstr "右"
+
+msgid "Center"
+msgstr "中央"
+
+#. The edge
+msgid "Top"
+msgstr "上"
+
+msgid "Bottom"
+msgstr "下"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Large"
+msgstr "大"
+
+#. The appearance, as opposed to dark
+msgid "Light"
+msgstr "ライト"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "Desktop"
+msgstr "デスクトップ"
+
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "Documents"
+msgstr "ドキュメント"
+
+msgid "Pictures"
+msgstr "ピクチャ"
+
+msgid "Music"
+msgstr "ミュージック"
+
+msgid "Videos"
+msgstr "ビデオ"
+
+#. The place
+msgid "Trash"
+msgstr "ゴミ箱"
+
+msgid "Quick Look"
+msgstr "クイックルック"
+
+#. The verb
+msgid "Send"
+msgstr "送信"
+
+msgid "Send…"
+msgstr "送信…"
+
+msgid "Receive"
+msgstr "受信"
+
+#. Such as files that were opened lately
+msgid "Recent"
+msgstr "最近使った項目"
+
+msgid "Favorites"
+msgstr "お気に入り"
+
+msgid "Sort By"
+msgstr "並べ替え"
+
+msgid "View As"
+msgstr "表示方法"
+
+#. A way to show items
+msgid "List"
+msgstr "リスト"
+
+msgid "Grid"
+msgstr "グリッド"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Warning"
+msgstr "警告"
+
+#. Shown for a moment after copying something
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "Move Up"
+msgstr "上へ移動"
+
+msgid "Move Down"
+msgstr "下へ移動"
+
+msgid "Rotate Left"
+msgstr "左に回転"
+
+msgid "Rotate Right"
+msgstr "右に回転"
+
+msgid "Previous Tab"
+msgstr "前のタブ"
+
+msgid "Next Tab"
+msgstr "次のタブ"
+
+#. The verb: keep at the top
+msgid "Pin"
+msgstr "固定"
+
+msgid "Unpin"
+msgstr "固定を解除"
+
+msgid "Preview"
+msgstr "プレビュー"
+
+msgid "Options"
+msgstr "オプション"
+
+msgid "Not Now"
+msgstr "後で"

@@ -1,0 +1,430 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Separate session"
+msgstr "הפעלה נפרדת"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Shared screen"
+msgstr "מסך משותף"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "The port must be a number from 1 to 65535"
+msgstr "הפתחה חייבת להיות מספר מ-1 עד 65535"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Used as second display"
+msgstr "משמש כצג שני"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Shows this screen"
+msgstr "מציג את המסך הזה"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Linked device"
+msgstr "מכשיר מקושר"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer…"
+msgstr "הוספת מחשב…"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "מחשב"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Open Separate Session"
+msgstr "פתיחת הפעלה נפרדת"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Show My Screen There"
+msgstr "הצגת המסך שלי שם"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Use as Second Display"
+msgstr "שימוש כצג שני"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Connection"
+msgstr "חיבור"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect"
+msgstr "התחברות מחדש"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Request Control"
+msgstr "בקשת שליטה"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session…"
+msgstr "סיום ההפעלה…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Match Window Size"
+msgstr "התאמה לגודל החלון"
+
+#. Shows the other computer without controlling it
+#: apps/remote-desktop/src/draw.rs
+msgid "View Only"
+msgstr "צפייה בלבד"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Remote Desktop"
+msgstr "שולחן עבודה מרוחק"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "No Computers"
+msgstr "אין מחשבים"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add a computer to view and control its screen."
+msgstr "הוסיפו מחשב כדי לצפות במסך שלו ולשלוט בו."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer"
+msgstr "הוספת מחשב"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Edit Computer"
+msgstr "עריכת המחשב"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "A desktop of your own on a computer with BYO/OS. Its apps keep running while you’re disconnected."
+msgstr "שולחן עבודה משלכם במחשב עם BYO/OS. היישומים שלו ממשיכים לפעול כשאתם מנותקים."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen that people see on a computer with BYO/OS. Someone there has to allow it."
+msgstr "המסך שאנשים רואים במחשב עם BYO/OS. מישהו שם צריך לאפשר זאת."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen of a Mac or another computer with a VNC server"
+msgstr "המסך של מחשב Mac או מחשב אחר עם שרת VNC"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Same as address"
+msgstr "כמו הכתובת"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "VNC port"
+msgstr "פתחת VNC"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "SSH port"
+msgstr "פתחת SSH"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Without SSH, the screen and everything you type are sent unencrypted"
+msgstr "ללא SSH, המסך וכל מה שתקלידו יישלחו ללא הצפנה"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect through SSH"
+msgstr "התחברות דרך SSH"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only"
+msgstr "צפייה בלבד"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "להסיר את ״{name}״?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The computer will be removed from the list. A session that is running there isn’t ended."
+msgstr "המחשב יוסר מהרשימה. הפעלה שפועלת שם לא תסתיים."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen"
+msgstr "מסך"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen {number}"
+msgstr "מסך {number}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Waiting for it to reconnect…"
+msgstr "בהמתנה להתחברות מחדש…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnecting…"
+msgstr "בהתחברות מחדש…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect Now"
+msgstr "התחברות מחדש עכשיו"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and faster screen, update BYO/OS on this computer."
+msgstr "ב-״{name}״ מותקנת גרסה חדשה יותר של BYO/OS, ולכן המסך שלו נשלח כתמונות. לקבלת מסך חד ומהיר יותר, עדכנו את BYO/OS במחשב הזה."
+
+#: apps/remote-desktop/src/draw.rs
+msgid ""
+"You haven’t connected to this computer before, so its identity can’t be verified. Compare the fingerprint with the one that the computer shows.\n"
+"{kind}: {fingerprint}"
+msgstr ""
+"לא התחברתם למחשב הזה בעבר, ולכן לא ניתן לאמת את הזהות שלו. השוו את טביעת האצבע לזו שהמחשב מציג.\n"
+"{kind}: {fingerprint}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect to “{name}”?"
+msgstr "להתחבר אל ״{name}״?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the password for “{name}”"
+msgstr "הזינו את הסיסמה עבור ״{name}״"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The key is saved in {path}."
+msgstr "המפתח נשמר ב-{path}."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the passphrase for your SSH key"
+msgstr "הזינו את משפט הסיסמה של מפתח ה-SSH שלכם"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” requires more information"
+msgstr "״{name}״ דורש מידע נוסף"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Continue connecting to “{name}”?"
+msgstr "להמשיך להתחבר אל ״{name}״?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End the session on “{name}”?"
+msgstr "לסיים את ההפעלה ב-״{name}״?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "All apps in the session will quit, and unsaved changes will be lost. To keep it running, disconnect instead."
+msgstr "כל היישומים בהפעלה ייסגרו, ושינויים שלא נשמרו יאבדו. כדי שהיא תמשיך לפעול, התנתקו במקום זאת."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session"
+msgstr "סיום ההפעלה"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers can’t be read because of a mistake in “{path}”."
+msgstr "לא ניתן לקרוא את רשימת המחשבים בגלל טעות ב-״{path}״."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers couldn’t be saved."
+msgstr "לא ניתן היה לשמור את רשימת המחשבים."
+
+#: apps/remote-desktop/src/main.rs
+msgid "“{name}” doesn’t let you see its screen."
+msgstr "״{name}״ לא מאפשר לכם לראות את המסך שלו."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The device can’t be reached."
+msgstr "לא ניתן ליצור קשר עם המכשיר."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Another device"
+msgstr "מכשיר אחר"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Too many screens are open. Close one to connect to another computer."
+msgstr "יותר מדי מסכים פתוחים. סגרו אחד מהם כדי להתחבר למחשב אחר."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Showing My Screen There"
+msgstr "הפסקת הצגת המסך שלי שם"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Using as Second Display"
+msgstr "הפסקת השימוש כצג שני"
+
+#: apps/remote-desktop/src/main.rs
+msgid "This screen can’t be shown on “{name}”."
+msgstr "לא ניתן להציג את המסך הזה ב-״{name}״."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Enter the address of the computer"
+msgstr "הזינו את הכתובת של המחשב"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The address can’t contain spaces or special characters"
+msgstr "הכתובת לא יכולה להכיל רווחים או תווים מיוחדים"
+
+#: apps/remote-desktop/src/main.rs
+msgid "{person} on {computer}"
+msgstr "{person} ב-{computer}"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Share the clipboard"
+msgstr "שיתוף לוח העריכה"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Text and images that you copy can be pasted on the other computer while you use its screen, and the other way around"
+msgstr "ניתן להדביק במחשב האחר טקסט ותמונות שתעתיקו, ולהיפך, בזמן שאתם משתמשים במסך שלו"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Show the last screen in the list"
+msgstr "הצגת המסך האחרון ברשימה"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Saves a small picture of each screen on this computer"
+msgstr "שומר במחשב הזה תמונה קטנה של כל מסך"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "This computer"
+msgstr "המחשב הזה"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "When another computer requests this screen"
+msgstr "כשמחשב אחר מבקש את המסך הזה"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Only people who can log in to this computer over SSH can send requests"
+msgstr "רק אנשים שיכולים להתחבר למחשב הזה דרך SSH יכולים לשלוח בקשות"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Ask"
+msgstr "לשאול"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Decline"
+msgstr "דחייה"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "OpenSSH אינו מותקן במחשב הזה"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "BYO/OS isn’t installed on “{name}”. To use its built-in screen sharing, edit the connection and choose VNC."
+msgstr "BYO/OS אינה מותקנת ב-״{name}״. כדי להשתמש בשיתוף המסך המובנה שלו, ערכו את החיבור ובחרו VNC."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "Can’t find “{name}”. Check the address."
+msgstr "לא ניתן למצוא את ״{name}״. בדקו את הכתובת."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure screen sharing is turned on there."
+msgstr "״{name}״ סירב לחיבור. ודאו ששיתוף המסך מופעל שם."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure an SSH server is running there."
+msgstr "״{name}״ סירב לחיבור. ודאו ששרת SSH פועל שם."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "״{name}״ לא מגיב"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "לא ניתן להגיע אל ״{name}״ מהרשת הזו"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "המפתח המארח של ״{name}״ השתנה. ייתכן שמישהו מיירט את החיבור, או שהמחשב הוגדר מחדש. אם ציפיתם לכך, הסירו את המפתח הישן שלו מ-~/.ssh/known_hosts."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "הזהות של ״{name}״ לא אושרה"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "״{name}״ דחה את שם המשתמש, הסיסמה או המפתח"
+
+#: apps/remote-desktop/src/ssh.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "Can’t connect to “{name}”"
+msgstr "לא ניתן להתחבר אל ״{name}״"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Uses this device as a display"
+msgstr "משתמש במכשיר הזה כצג"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Shows its screen here"
+msgstr "מציג כאן את המסך שלו"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Requesting control…"
+msgstr "בבקשת שליטה…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Not responding"
+msgstr "לא מגיב"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "< 1 ms"
+msgstr "< 1 מ״ש"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "{number} ms"
+msgstr "{number} מ״ש"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only · {time}"
+msgstr "צפייה בלבד · {time}"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection to “{name}” was lost"
+msgstr "החיבור אל ״{name}״ אבד"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Starting a session…"
+msgstr "בהתחלת ההפעלה…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "בהמתנה לאישור ב-״{name}״…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” declined the request"
+msgstr "״{name}״ דחה את הבקשה"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Nobody is logged in to BYO/OS on “{name}”"
+msgstr "אף אחד לא מחובר אל BYO/OS ב-״{name}״"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Someone else is already viewing the screen of “{name}”"
+msgstr "מישהו אחר כבר צופה במסך של ״{name}״"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "This session was opened on another computer"
+msgstr "ההפעלה הזו נפתחה במחשב אחר"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session has ended"
+msgstr "ההפעלה הסתיימה"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Start New Session"
+msgstr "התחלת הפעלה חדשה"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” stopped sharing its screen"
+msgstr "״{name}״ הפסיק לשתף את המסך שלו"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session on “{name}” couldn’t be started. For details, see ~/.local/share/byo-os/remote/session.log there."
+msgstr "לא ניתן היה להתחיל את ההפעלה ב-״{name}״. לפרטים, ראו שם את ~/.local/share/byo-os/remote/session.log."
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Screen sharing is turned off on “{name}”"
+msgstr "שיתוף המסך כבוי ב-״{name}״"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "You can only view this screen"
+msgstr "ניתן רק לצפות במסך הזה"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection was canceled"
+msgstr "החיבור בוטל"

@@ -16,6 +16,7 @@ use crate::compose::{File, Letter};
 use crate::mime::{self, Person};
 use crate::smtp::Envelope;
 use crate::store::write;
+use byo_kit::{tr, tr_later, tr_now};
 
 /// Few servers take more than this with one mail.
 pub const LARGEST: u64 = 50 << 20;
@@ -107,19 +108,19 @@ impl Draft {
         for text in [&self.to, &self.cc, &self.bcc] {
             let people = mime::people(text);
             if people.is_empty() && !text.trim().is_empty() {
-                return Err(format!(
-                    "“{}” isn’t a valid email address.",
-                    crate::codec::line(text, 80)
+                return Err(tr!(
+                    "“{address}” isn’t a valid email address.",
+                    address = crate::codec::line(text, 80)
                 ));
             }
             all.extend(people);
         }
         match all.iter().find(|p| !mime::is_address(&p.address)) {
-            Some(wrong) => Err(format!(
-                "“{}” isn’t a valid email address.",
-                crate::codec::line(wrong.title(), 80)
+            Some(wrong) => Err(tr!(
+                "“{address}” isn’t a valid email address.",
+                address = crate::codec::line(wrong.title(), 80)
             )),
-            None if all.is_empty() => Err("Enter at least one recipient.".into()),
+            None if all.is_empty() => Err(tr!("Enter at least one recipient.").into()),
             None => Ok(all),
         }
     }
@@ -162,7 +163,7 @@ impl Drafts {
             }
             if draft.state == State::Sending {
                 draft.state = State::Failed;
-                draft.error = UNSURE.into();
+                draft.error = tr_now!(UNSURE).into();
             }
             all.insert(id, draft);
         }
@@ -218,9 +219,9 @@ impl Drafts {
         let draft = self.get(id).ok_or(io::ErrorKind::NotFound)?;
         let size: u64 = draft.files.iter().map(|f| f.size).sum();
         if size + data.len() as u64 > LARGEST {
-            return Err(io::Error::other(
-                "Attachments can’t be larger than 50 MB in total.",
-            ));
+            return Err(io::Error::other(tr!(
+                "Attachments can’t be larger than 50 MB in total."
+            )));
         }
         let next = draft.files.iter().map(|f| f.number).max().unwrap_or(0) + 1;
         write(&self.file(id, next), data)?;
@@ -254,7 +255,7 @@ impl Drafts {
 
     /// The mail itself, and who gets it
     pub fn letter(&self, id: &str, from: &Person) -> Result<(Letter, Envelope), String> {
-        let draft = self.get(id).ok_or("The draft doesn’t exist.")?;
+        let draft = self.get(id).ok_or(tr!("The draft doesn’t exist."))?;
         let people = draft.people()?;
         let mut files = Vec::new();
         for file in &draft.files {
@@ -262,7 +263,13 @@ impl Drafts {
             files.push(File {
                 name: file.name.clone(),
                 kind: file.kind.clone(),
-                data: data.map_err(|e| format!("“{}” can’t be read: {e}", file.name))?,
+                data: data.map_err(|e| {
+                    tr!(
+                        "“{file}” can’t be read: {error}",
+                        file = file.name,
+                        error = e
+                    )
+                })?,
             });
         }
         let mut to: Vec<String> = Vec::new();
@@ -289,21 +296,23 @@ impl Drafts {
     }
 }
 
-pub const UNSURE: &str = "The connection was lost before the server confirmed this message, so it \
+pub const UNSURE: &str = tr_later!(
+    "The connection was lost before the server confirmed this message, so it \
                           may have been sent. Check the Sent folder or ask the recipient before you \
-                          send it again.";
+                          send it again."
+);
 
 /// Read a file that someone wants to send.
 pub fn read(path: &Path) -> io::Result<Vec<u8>> {
     // Pipes and devices would never end.
     let about = std::fs::metadata(path)?;
     if !about.is_file() {
-        return Err(io::Error::other("Only files can be attached."));
+        return Err(io::Error::other(tr!("Only files can be attached.")));
     }
     if about.len() > LARGEST {
-        return Err(io::Error::other(
-            "Attachments can’t be larger than 50 MB in total.",
-        ));
+        return Err(io::Error::other(tr!(
+            "Attachments can’t be larger than 50 MB in total."
+        )));
     }
     std::fs::read(path)
 }

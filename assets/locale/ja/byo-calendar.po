@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "開始と終了は、両方とも日付か、両方とも時刻である必要があります。"
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "終了は開始より後である必要があります。"
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "期限が正しくありません。"
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "優先度はhigh、medium、low、noneのいずれかである必要があります。"
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day}{time}"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "カレンダー"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "リマインダー"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "リマインダーがありません。"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "イベントがありません。"
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "イベント"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "5分後に再通知"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "リマインダー"
+
+#. The verb, on a button: mark a reminder as completed
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "完了にする"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "1時間後に再通知"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "イベントに開始時刻がありません。"
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "変更できるカレンダーがありません。"
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "ファイルを読み込めませんでした。"
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "カレンダーがありません。"
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "ファイルがありません。"
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "繰り返しのリマインダーには期限が必要です。"
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "リマインダーをそれ自身のサブタスクにすることはできません。"
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "このリストにはイベントも含まれているため、「リマインダー」では削除できません。"

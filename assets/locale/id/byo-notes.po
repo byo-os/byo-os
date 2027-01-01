@@ -1,0 +1,344 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "New Note"
+msgstr "Catatan Baru"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "Ekspor sebagai Markdown…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "Ekspor sebagai Teks…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "Urungkan Hapus"
+
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr "Judul Utama"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "Judul"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "Subjudul"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "Isi"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "Kutipan"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "Blok Kode"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "Daftar Berpoin"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "Daftar Bernomor"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "Tebal"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "Miring"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "Garis Bawah"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "Coret"
+
+#: apps/notes/src/draw.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Kode"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "Tambah Tautan…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "Catatan"
+
+#. A menu item with a check mark: whether the note stays at the top
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "Disematkan"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "Pindahkan ke"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "Kembalikan"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "Urutkan Menurut Tanggal Diedit"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "Urutkan Menurut Judul"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "Hapus Permanen"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
+msgid "Notes"
+msgstr "Catatan"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "Folder"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "Gaya"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "Gaya Teks"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "Daftar"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "Tambah Tautan"
+
+#. The list of deleted notes
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "Baru Dihapus"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "Hasil"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "Semua Catatan"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "Hapus Semua"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "Tidak dapat ditampilkan"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "Tidak ada teks tambahan"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "Tidak Ada Catatan yang Dipilih"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "File ini bukan teks atau terlalu besar untuk dibuka"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "Catatan ini akan dihapus permanen 30 hari setelah dipindahkan ke sini."
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "Mulai menulis"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "Alamat tautan"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "Hapus Tautan"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "Anda tidak dapat mengurungkan tindakan ini."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "Catatan tidak dapat dibuka"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "Catatan tidak dapat disimpan"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "Catatan ini juga diubah di tempat lain"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "Kedua versi disimpan sebagai catatan terpisah."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "Catatan tidak dapat dibuat"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Tindakan tidak dapat diselesaikan"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "Hapus catatan ini secara permanen?"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "Beberapa catatan tidak dapat dihapus"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "Catatan tidak dapat dikembalikan"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "Folder tidak dapat dibuat"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "Nama folder tidak dapat diganti"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "Folder tidak dapat dihapus"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” tidak dapat dibuka"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "Ini bukan file teks."
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "Ekspor Catatan"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "Ekspor"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "Catatan tidak dapat diekspor"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "Impor Catatan"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "Teks"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "Hapus semua catatan di “Baru Dihapus” secara permanen?"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "Tanggal diedit"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "Urutkan menurut"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "Catatan baru"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "Folder default"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "Jika tidak ada folder yang dipilih"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "Mulai dengan"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "Ini bukan catatan."
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "Hanya catatan yang telah dihapus yang dapat dihapus permanen."
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "Folder ini tidak dapat dihapus."
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Tidak Ada Catatan"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr "Catatan Terbaru"
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "Catatan"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "Tidak ada catatan"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} catatan"
+
+#~ msgid "Code"
+#~ msgstr "Kode"

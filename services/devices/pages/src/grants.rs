@@ -1,6 +1,7 @@
 //! What others may do on this device. `byo-devices` keeps it.
 
 use super::*;
+use byo_kit::{tr, tr_now};
 
 /// What the level for shared folders and printers is about
 const SHARED: [&str; 3] = ["shares", "sync", "print"];
@@ -22,18 +23,19 @@ impl Pages {
         if feature.is_strong && answer == "always" && !is_own {
             let name = self.name_of_place();
             let title = match self.is_for_children {
-                true => format!("Always allow children in “{name}” to do this?"),
-                false => format!("Always allow “{name}” to do this?"),
+                true => tr!("Always allow children in “{name}” to do this?", name),
+                false => tr!("Always allow “{name}” to do this?", name),
             };
-            let text = format!(
-                "“{}” is allowed without asking you, also while you aren’t at this device.",
-                feature.label
+            // Translators: {feature} is such as “Use my agents”.
+            let text = tr!(
+                "“{feature}” is allowed without asking you, also while you aren’t at this device.",
+                feature = tr_now!(feature.label)
             );
             self.ask_first(
                 Question::Allow(to, feature.name),
                 &title,
                 &text,
-                "Always Allow",
+                tr!("Always Allow"),
             );
             return true;
         }
@@ -157,14 +159,14 @@ impl Pages {
         let model = &self.model;
         let name = match place {
             Place::This => model.this().map(|d| &d.name),
-            Place::Account => return "Account".to_owned(),
-            Place::Recovery => return "Sign-In and Recovery".to_owned(),
-            Place::Folders => return "Shared Folders".to_owned(),
-            Place::Family => return "Family".to_owned(),
-            Place::People => return "People and Groups".to_owned(),
-            Place::Management => return "Help and Management".to_owned(),
-            Place::Rules => return "What Adults Decide".to_owned(),
-            Place::Allowed(_) => return "Permissions".to_owned(),
+            Place::Account => return tr!("Account").to_owned(),
+            Place::Recovery => return tr!("Sign-In and Recovery").to_owned(),
+            Place::Folders => return tr!("Shared Folders").to_owned(),
+            Place::Family => return tr!("Family").to_owned(),
+            Place::People => return tr!("People and Groups").to_owned(),
+            Place::Management => return tr!("Help and Management").to_owned(),
+            Place::Rules => return tr!("What Adults Decide").to_owned(),
+            Place::Allowed(_) => return tr!("Permissions").to_owned(),
             Place::Device(id) => model.device(id).map(|d| &d.name),
             Place::Person(id) => model.person(id).map(|p| &p.name),
             Place::Group(id) => model.group(id).map(|g| &g.name),
@@ -177,7 +179,7 @@ impl Pages {
             }
         };
         match (name, place) {
-            (None, Place::This) => "This Device".to_owned(),
+            (None, Place::This) => tr!("This Device").to_owned(),
             (name, _) => name.cloned().unwrap_or_default(),
         }
     }

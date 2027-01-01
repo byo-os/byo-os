@@ -10,6 +10,7 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 use byo_kit::native::Native;
+use byo_kit::{tr, trc_later};
 
 use crate::customize::Dialog;
 use crate::native_bars;
@@ -22,9 +23,9 @@ pub type Em = Emitter<Vec<u8>>;
 
 /// Those that there can be any number of, and what they are called
 pub const COMMON: [(&str, &str); 3] = [
-    ("space", "Space"),
-    ("flexible-space", "Flexible Space"),
-    ("separator", "Separator"),
+    ("space", trc_later!("toolbar", "Space")),
+    ("flexible-space", trc_later!("toolbar", "Flexible Space")),
+    ("separator", trc_later!("toolbar", "Separator")),
 ];
 
 /// Between two things, as in the classes of the row
@@ -547,7 +548,7 @@ impl Bar {
                 em.upsert_with("view", &self.part("start"), &place, |em| {
                     let props = [
                         Prop::val("icon", "sf:chevron.left fd:go-previous"),
-                        Prop::val("label", "Back"),
+                        Prop::val("label", tr!("Back")),
                         Prop::val("variant", "bubble"),
                         Prop::flag(toolbar::GOES_BACK),
                         Prop::val(SOLID, self.is_solid().to_string()),
@@ -591,7 +592,7 @@ impl Bar {
                     false => "sf:chevron.right.2 fd:pan-end sf:ellipsis",
                 },
             ),
-            Prop::val("label", "More"),
+            Prop::val("label", tr!("More")),
             Prop::val("variant", "bubble"),
             Prop::val(SOLID, self.is_solid().to_string()),
             Prop::flag(OPENS_MENU),
@@ -1260,8 +1261,8 @@ impl Bars {
                     em.upsert_with("popup", &bar.part("menu"), &popup, |em| {
                         let has_captions = toolbar::shows_captions(false);
                         for (name, label, is_it) in [
-                            ("captions", "Icon and Text", has_captions),
-                            ("icons", "Icon Only", !has_captions),
+                            ("captions", tr!("Icon and Text"), has_captions),
+                            ("icons", tr!("Icon Only"), !has_captions),
                         ] {
                             // There is no space for names on a phone.
                             if bar.is_on_phone() {
@@ -1276,7 +1277,7 @@ impl Bars {
                             let line = [Prop::val("type", "separator")];
                             em.upsert("menu-item", &bar.part("look-line"), &line)?;
                         }
-                        let label = [Prop::val("label", "Customize Toolbar…")];
+                        let label = [Prop::val("label", tr!("Customize Toolbar…"))];
                         em.upsert("menu-item", &bar.part("customize"), &label)
                     })
                 })?;

@@ -260,14 +260,14 @@ impl Launcher {
     fn preview_props(&self, side: Side, start: f64) -> Vec<Prop> {
         let far = self.place.space() + AWAY;
         let (at, way) = match side {
-            Side::Bottom => (format!("left-[{start}px] bottom-[{far}px]"), "row"),
-            Side::Top => (format!("left-[{start}px] top-[{far}px]"), "row"),
+            Side::Bottom => (format!("start-[{start}px] bottom-[{far}px]"), "row"),
+            Side::Top => (format!("start-[{start}px] top-[{far}px]"), "row"),
             Side::Left => (format!("left-[{far}px] top-[{start}px]"), "col"),
             Side::Right => (format!("right-[{far}px] top-[{start}px]"), "col"),
         };
         let look = draw::PANEL;
         let class = format!(
-            "absolute {at} flex-{way} gap-[{GAP}px] p-[{PADDING}px] pointer-events-auto {look}"
+            "absolute dir-auto {at} flex-{way} gap-[{GAP}px] p-[{PADDING}px] pointer-events-auto {look}"
         );
         let mut props = vec![
             self.panel_order(),

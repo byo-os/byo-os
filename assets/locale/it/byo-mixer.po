@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. What a loudspeaker plays, as a source of sound to record
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "Monitor"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "Suono"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "Aumenta volume"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "Riduci volume"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "Mixer"
+
+#. Where people connect apps and devices with cables, as in an old telephone exchange
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "Collegamenti"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "Mostra canali"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "Mixer audio"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "Modalità"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "Il servizio audio non risponde."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "Mixer audio richiede PipeWire."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "Audio non disponibile"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "App"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "App che usano il microfono"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "Attiva audio"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "Volume"
+
+#. For sound, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "Uscita"
+
+#. For sound, such as a microphone
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "Input"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "Nessun dispositivo di uscita"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "Nessun dispositivo di ingresso"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "Questo dispositivo non ha il controllo del volume"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "Predefinito ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "Più dispositivi"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "La modifica del volume e del dispositivo delle singole app non è ancora supportata su macOS."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "Nessuna app sta riproducendo audio"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} flusso"
+msgstr[1] "{count} flussi"
+
+#. Where sound comes from: apps and microphones
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "Origini"
+
+#. Where sound goes, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "Destinazioni"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr "Sinistro"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr "Centrale"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "Posteriore sinistro"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "Posteriore destro"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "Laterale sinistro"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "Laterale destro"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "Canale {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "Mostra livelli"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "Mostra livello di ingresso"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "Il microfono resta acceso mentre Mixer audio è aperto"
+
+#~ msgid "Mono"
+#~ msgstr "Mono"

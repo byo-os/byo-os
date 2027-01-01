@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "Uygulama güncellenemiyor"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "Uygulamanın verileri silinemiyor: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "Bu, uygulamada açılamıyor"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "İçinde çok fazla metin var."
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "Tarayıcıda Aç"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "Uygulamayı Kaldır…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgctxt "page"
+msgid "Home"
+msgstr "Ana Sayfa"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "Sayfayı Yeniden Yükle"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "Gezinme Düğmelerini Göster"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "Başlık Çubuğunu Gizle"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "Diğer Web Sitelerini Burada Aç"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "Geri ve İleri"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "Sayfada bul"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "Bulunamadı"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site}, {name} uygulamasının parçası olmadığı için tarayıcıda açıldı."
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} şu sitede devam ediyor, giriş yapmanız gerekebilir: {site}."
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "Burada Aç"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "Bu uygulamayla açtıklarınızın bir kopyası şu siteye gider: {site}."
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Bir daha sorma"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "“{name}” uygulamasının adı “{new}” olarak değiştirilsin mi?"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "“{name}” simgesi değiştirilsin mi?"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host} bu uygulamanın adını ve simgesini değiştirmek istiyor."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host} bu uygulamanın adını değiştirmek istiyor."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host} bu uygulama için yeni bir simge sunuyor."
+
+#. The verb, on a button
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "Değiştir"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "Değiştirme"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "Web sitesi etkilenmez ve uygulamayı tarayıcıdan yeniden yükleyebilirsiniz. Verileri, örneğin giriş yapmış olduğunuz bilgisini içerir."
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” kaldırılsın mı?"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "Uygulamanın verilerini de sil"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "Web sitesiyle bağlantı şifreli değil."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "Web sitesine ulaşılamıyor."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "Web sitesinin yanıt vermesi çok uzun sürdü."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "Web sitesi istenen verileri göndermedi."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "Web sitesi geçersiz bir yanıt gönderdi."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "Yalnızca web siteleri uygulama olarak yüklenebilir."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "Yalnızca şifreli web siteleri (https) uygulama olarak yüklenebilir."
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "“{file}”, “{app}” uygulamasında açılsın mı?"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "{count} öge “{app}” uygulamasında açılsın mı?"
+msgstr[1] "{count} öge “{app}” uygulamasında açılsın mı?"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "“{file}” açılamıyor"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "{count} öge açılamıyor"
+msgstr[1] "{count} öge açılamıyor"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "Bir defada en fazla {count} dosya açabilirsiniz."
+msgstr[1] "Bir defada en fazla {count} dosya açabilirsiniz."
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "“{name}” okunamıyor: {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "Web uygulamaları bir defada en fazla {most} MB açabilir."
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "Kaynak: {site}"
+
+#~ msgid "Home"
+#~ msgstr "Ana Klasör"

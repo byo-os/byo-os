@@ -1,179 +1,198 @@
 //! What is shown in a font: letters, alphabets and pangrams.
 
 use super::fonts::{Details, Family, SCRIPTS};
+use byo_kit::tr_later;
 
 /// Pangrams: what they are called in the menu, the script, and the text.
 ///
 /// "Without" says which letters of the alphabet aren't in it.
+// Not translated
 static PANGRAMS: [(&str, &str, &str); 33] = [
     (
-        "English: fox",
+        tr_later!("English: fox"),
         "Latn",
         "The quick brown fox jumps over the lazy dog",
     ),
     (
-        "English: sphinx",
+        tr_later!("English: sphinx"),
         "Latn",
         "Sphinx of black quartz, judge my vow",
     ),
     (
-        "English: jugs",
+        tr_later!("English: jugs"),
         "Latn",
         "Pack my box with five dozen liquor jugs",
     ),
     (
-        "German: boxers",
+        tr_later!("German: boxers"),
         "Latn",
         "Victor jagt zwölf Boxkämpfer quer über den großen Sylter Deich",
     ),
     (
-        "German: dwarf",
+        tr_later!("German: dwarf"),
         "Latn",
         "Falsches Üben von Xylophonmusik quält jeden größeren Zwerg",
     ),
     // Without letters with accents
     (
-        "French: whisky",
+        tr_later!("French: whisky"),
         "Latn",
         "Portez ce vieux whisky au juge blond qui fume",
     ),
     // Without some of the letters with accents
     (
-        "French: kiwis",
+        tr_later!("French: kiwis"),
         "Latn",
         "Voix ambiguë d’un cœur qui au zéphyr préfère les jattes de kiwis",
     ),
     (
-        "Spanish",
+        tr_later!("Spanish"),
         "Latn",
         "El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón \
          detrás del palenque de paja.",
     ),
     // Without K, W and Y, which only foreign words have
     (
-        "Portuguese",
+        tr_later!("Portuguese"),
         "Latn",
         "Luís argüia à Júlia que «brações, fé, chá, óxido, pôr, zângão» eram palavras do português",
     ),
     // Without J, K, W, X and Y, which only foreign words have, and letters with accents
     (
-        "Italian",
+        tr_later!("Italian"),
         "Latn",
         "Ma la volpe, col suo balzo, ha raggiunto il quieto Fido",
     ),
     (
-        "Dutch",
+        tr_later!("Dutch"),
         "Latn",
         "Pa’s wijze lynx bezag vroom het fikse aquaduct",
     ),
     (
-        "Danish",
+        tr_later!("Danish"),
         "Latn",
         "Quizdeltagerne spiste jordbær med fløde, mens cirkusklovnen Walther spillede på xylofon",
     ),
     // Without Q, X and Z
     (
-        "Swedish",
+        tr_later!("Swedish"),
         "Latn",
         "Flygande bäckasiner söka hwila på mjuka tuvor",
     ),
     // Without some letters that only foreign words have
     (
-        "Finnish",
+        tr_later!("Finnish"),
         "Latn",
         "Albert osti fagotin ja töräytti puhkuvan melodian",
     ),
     (
-        "Icelandic",
+        tr_later!("Icelandic"),
         "Latn",
         "Kæmi ný öxi hér, ykist þjófum nú bæði víl og ádrepa",
     ),
-    ("Polish", "Latn", "Pchnąć w tę łódź jeża lub ośm skrzyń fig"),
+    (
+        // Translators: The language of Poland
+        tr_later!("Polish"),
+        "Latn",
+        "Pchnąć w tę łódź jeża lub ośm skrzyń fig",
+    ),
     // All letters with accents, but not all others
-    ("Czech", "Latn", "Příliš žluťoučký kůň úpěl ďábelské ódy"),
+    (
+        tr_later!("Czech"),
+        "Latn",
+        "Příliš žluťoučký kůň úpěl ďábelské ódy",
+    ),
     // Without a few ordinary letters, such as F and G
     (
-        "Slovak",
+        tr_later!("Slovak"),
         "Latn",
         "Kŕdeľ šťastných ďatľov učí pri ústí Váhu mĺkveho koňa obhrýzať kôru a žrať čerstvé mäso",
     ),
     // All letters with accents, but not all others
-    ("Hungarian", "Latn", "Árvíztűrő tükörfúrógép"),
+    (tr_later!("Hungarian"), "Latn", "Árvíztűrő tükörfúrógép"),
     (
-        "Croatian",
+        tr_later!("Croatian"),
         "Latn",
         "Gojazni đačić s biciklom drži hmelj i finu vatu u džepu nošnje",
     ),
     (
-        "Turkish",
+        tr_later!("Turkish"),
         "Latn",
         "Pijamalı hasta yağız şoföre çabucak güvendi",
     ),
     (
-        "Lithuanian",
+        tr_later!("Lithuanian"),
         "Latn",
         "Įlinkdama fechtuotojo špaga sublykčiojusi pragręžė apvalų arbūzą",
     ),
     // All letters with accents, but not all others
-    ("Esperanto", "Latn", "Eĥoŝanĝo ĉiuĵaŭde"),
+    (tr_later!("Esperanto"), "Latn", "Eĥoŝanĝo ĉiuĵaŭde"),
     (
-        "Russian",
+        tr_later!("Russian"),
         "Cyrl",
         "Съешь же ещё этих мягких французских булок, да выпей чаю",
     ),
     (
-        "Ukrainian",
+        tr_later!("Ukrainian"),
         "Cyrl",
         "Жебракують філософи при ґанку церкви в Гадячі, ще й шатро їхнє п’яне знаємо",
     ),
     (
-        "Bulgarian",
+        tr_later!("Bulgarian"),
         "Cyrl",
         "Ах, чудна българска земьо, полюшвай цъфтящи жита",
     ),
     // Without ς, and ι only has an accent
-    ("Greek", "Grek", "Ξεσκεπάζω την ψυχοφθόρα βδελυγμία"),
-    // נ is only there as it is at the end of a word.
-    ("Hebrew", "Hebr", "דג סקרן שט בים מאוכזב ולפתע מצא חברה"),
     (
-        "Arabic",
+        tr_later!("Greek"),
+        "Grek",
+        "Ξεσκεπάζω την ψυχοφθόρα βδελυγμία",
+    ),
+    // נ is only there as it is at the end of a word.
+    (
+        tr_later!("Hebrew"),
+        "Hebr",
+        "דג סקרן שט בים מאוכזב ולפתע מצא חברה",
+    ),
+    (
+        tr_later!("Arabic"),
         "Arab",
         "نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق",
     ),
     // Many letters, but not all
     (
-        "Hindi",
+        tr_later!("Hindi"),
         "Deva",
         "ऋषियों को सताने वाले दुष्ट राक्षसों के राजा रावण का सर्वनाश करने वाले विष्णुवतार भगवान \
          श्रीराम, अयोध्या के महाराज दशरथ के बड़े सपुत्र थे।",
     ),
     // Without ฃ and ฅ, which nobody uses any more
     (
-        "Thai",
+        tr_later!("Thai"),
         "Thai",
         "เป็นมนุษย์สุดประเสริฐเลิศคุณค่า กว่าบรรดาฝูงสัตว์เดรัจฉาน จงฝ่าฟันพัฒนาวิชาการ อย่าล้างผลาญฤๅเข่นฆ่าบีฑาใคร \
          ไม่ถือโทษโกรธแช่งซัดฮึดฮัดด่า หัดอภัยเหมือนกีฬาอัชฌาสัย ปฏิบัติประพฤติกฎกำหนดใจ พูดจาให้จ๊ะๆ จ๋าๆ น่าฟังเอย",
     ),
     // The Iroha, with each sound of its time once, so without ん and marks for voiced sounds
     (
-        "Japanese",
+        tr_later!("Japanese"),
         "Jpan",
         "いろはにほへと ちりぬるを わかよたれそ つねならむ うゐのおくやま けふこえて あさきゆめみし ゑひもせす",
     ),
     // All 14 simple consonants, but not all vowels
-    ("Korean", "Kore", "다람쥐 헌 쳇바퀴에 타고파"),
+    (tr_later!("Korean"), "Kore", "다람쥐 헌 쳇바퀴에 타고파"),
 ];
 
 /// Chinese can't have pangrams. This is how the Thousand Character Classic begins, in which no
 /// character is there twice.
 static CHINESE: [(&str, &str, &str); 2] = [
     (
-        "Chinese, simplified",
+        tr_later!("Chinese, simplified"),
         "Hans",
         "天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。",
     ),
     (
-        "Chinese, traditional",
+        tr_later!("Chinese, traditional"),
         "Hant",
         "天地玄黃，宇宙洪荒。日月盈昃，辰宿列張。",
     ),

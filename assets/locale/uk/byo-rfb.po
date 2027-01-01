@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused: {error}"
+msgstr "У з’єднанні відмовлено: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused."
+msgstr "У з’єднанні відмовлено."
+
+#: libs/rfb/src/client.rs
+msgid "Couldn’t sign in: {error}"
+msgstr "Не вдалося ввійти: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "Incorrect password"
+msgstr "Неправильний пароль"
+
+#: libs/rfb/src/client.rs
+msgid "The other side doesn’t use the VNC protocol."
+msgstr "Інша сторона не використовує протокол VNC."
+
+#: libs/rfb/src/client.rs
+msgid "The other side requires a way to sign in that isn’t supported."
+msgstr "Інша сторона вимагає непідтримуваного способу входу."
+
+#: libs/rfb/src/client.rs
+msgid "The connection was lost: {error}"
+msgstr "З’єднання втрачено: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was closed."
+msgstr "З’єднання закрито."
+
+#. {error} is technical, and in English
+#: libs/rfb/src/client.rs
+msgid "The connection was closed because of invalid data: {error}"
+msgstr "З’єднання закрито через неприпустимі дані: {error}"

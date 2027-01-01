@@ -1,0 +1,288 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "Введіть назву"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "Команда неповна або містить незакриті лапки"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "«{line}» — неприпустима змінна. Використовуйте форму NAME=value."
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "«{name}» — неприпустима назва змінної"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "«{name}» схоже на секрет, але змінні зберігаються в незашифрованому файлі. Натомість увійдіть через самого агента."
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "У реєстрі немає агентів"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "Для цього потрібен curl, який не встановлено"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "Список завеликий"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "Ніколи: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "Завжди: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "Виконати {command}"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "Прочитати {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "Змінити {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "Завжди дозволяти"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "Ніколи не дозволяти"
+
+#: libs/acp/src/asks.rs
+msgctxt "data"
+msgid "Input"
+msgstr "Вхідні дані"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "Поле «{title}» обов’язкове"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "Поле «{title}» закоротке"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "Поле «{title}» задовге"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "У полі «{title}» неприпустиме число"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "Значення «{title}» має бути не менше ніж {least}"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "Значення «{title}» має бути не більше ніж {most}"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "Виберіть для «{title}» щонайменше {least}"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "Виберіть для «{title}» щонайбільше {most}"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "Вставлене зображення"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "Новий сеанс"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "Роботу агента перервано, бо завершилася служба, у якій він працював."
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "Роботу перервано: {agent}"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "Не вдалося зберегти список агентів"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "Агенти"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "Цього агента більше немає у списку."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "{name} не встановлено."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "{name} не встановлено. Його можна отримати тут: {website}"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "Папки «{folder}» не існує."
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "Раніші повідомлення не можна показати"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "Цей агент не може продовжувати попередні сеанси."
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "Цей агент не підтримує зображень."
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "Не вдалося отримати список попередніх сеансів"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent}: роботу припинено"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "Не вдалося запустити агента: {error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "Ви вийшли"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "Не вдалося вийти"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "{agent}: потрібен вхід"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "Агент використовує версію протоколу {version}, але ця програма підтримує лише версію {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "Агент використовує невідому версію протоколу, але ця програма підтримує лише версію {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "Агент досяг ліміту виведення"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "Агент досяг ліміту запитів"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "Агент відмовився продовжувати"
+
+#. Someone has stopped the agent
+#: libs/acp/src/link.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "Зупинено"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent}: не вдалося завершити"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent}: готово"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "Цей агент цього не підтримує."
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "Немає попередніх сеансів"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "Агента перезапущено"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "Увійти не вдалося, або вхід скасовано"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent}: очікується ваша відповідь"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "Сталася помилка"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "Агент завершив роботу."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "Програму агента не знайдено."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "Агент завершив роботу зі станом {code}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "Збій агента із сигналом {signal}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "Стався збій агента."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "Агент завершив роботу: {error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "повідомлення задовге"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "Не вдалося прочитати відповідь агента: {error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "(Аудіо, {kind})"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "Режим"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "Зображення"
+
+#~ msgid "Input"
+#~ msgstr "Введення"
+
+#~ msgid "Stopped"
+#~ msgstr "Зупинено"

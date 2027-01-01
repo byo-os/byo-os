@@ -1,6 +1,7 @@
 //! What the objects of `byo-devices` mean for what is shown.
 
 use super::*;
+use byo_kit::tr;
 
 impl Pages {
     /// Who the grants on this page are for, as `devices.toml` writes it
@@ -251,7 +252,7 @@ impl Pages {
                 digits.clear();
                 *is_confirmed = false;
                 *error = match &*invite.error {
-                    "expired" => "Nobody has approved this in time. Sign in again.".to_owned(),
+                    "expired" => tr!("Nobody has approved this in time. Sign in again.").to_owned(),
                     why => words::error(why),
                 };
             }

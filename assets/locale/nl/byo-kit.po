@@ -1,0 +1,585 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "Programma’s"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "Woordenboeken"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "Stemmen"
+
+#. Language and speech models
+#: libs/kit/src/component/list.rs
+msgid "Models"
+msgstr "Modellen"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "Lettertypen"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "‘{name}’ heeft een https-URL, een SHA-256 en een naam nodig"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "Installeer {name} om {to} door {command} uit te voeren in een terminal."
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "Installeer {name} om {to}. Verkrijgbaar via {website}."
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "Voor dit commando is Homebrew nodig, maar dat is niet geïnstalleerd. Je vindt het op brew.sh."
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "De wijziging is niet geautoriseerd."
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "Je systeem kan hier niet om een wachtwoord vragen."
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "Onbekende fout"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "Je systeem vraagt mogelijk eerst om een wachtwoord."
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "Stoppen…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "De installatie kan niet meer worden gestopt."
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew voert dit commando uit:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "Installeert het pakket ‘{name}’ uit Nixpkgs, alleen voor jouw account. Je kunt dit commando ook in een terminal uitvoeren en het daarna opnieuw proberen:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "Installeert het pakket ‘{name}’ en wat daarvoor nodig is uit de pakketbronnen van je systeem."
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "Je kunt dit commando ook in een terminal uitvoeren en het daarna opnieuw proberen:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "Voer dit commando uit in een terminal en probeer het opnieuw."
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} biedt {name} niet aan voor deze computer."
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "Installeer {name} met de pakketbeheerder van je systeem en probeer het opnieuw."
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "{name} downloaden…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "{name} installeren…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "Installeer {name} om {to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "Minder info"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "Verberg instructies"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "Toon instructies"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "Beheer onderdelen…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "Downloaden…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "Installeren…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "Kan {name} niet downloaden: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "Kan {name} niet installeren: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "Dit wordt maar één keer gevraagd. Je kunt het wijzigen in Instellingen."
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "Verberg details"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "Toon details"
+
+#. How often something repeats before it ends. People can also type it
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} keer"
+msgstr[1] "{count} keer"
+
+#: libs/kit/src/dates.rs
+msgid "yesterday at {clock}"
+msgstr "gisteren om {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "today at {clock}"
+msgstr "vandaag om {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "tomorrow at {clock}"
+msgstr "morgen om {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "Synoniemen"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "Antoniemen"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "Vergelijkbaar"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "Algemener"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "Specifieker"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "Verwant"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "Zie ook"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "Bedoelde je"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "het is geen bestand"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "Namen mogen geen < > : \" / \\ | ? * bevatten"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "Namen mogen niet eindigen op een punt of spatie"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "Deze naam is gereserveerd door Windows"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "Namen mogen geen ‘/’ bevatten"
+
+#. The name of the folder for files that others may see
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "Openbaar"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "Verwijder {what}"
+
+#: libs/kit/src/formats.rs
+msgid "just now"
+msgstr "zojuist"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute ago"
+msgid_plural "{count} minutes ago"
+msgstr[0] "{count} minuut geleden"
+msgstr[1] "{count} minuten geleden"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour ago"
+msgid_plural "{count} hours ago"
+msgstr[0] "{count} uur geleden"
+msgstr[1] "{count} uur geleden"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day ago"
+msgid_plural "{count} days ago"
+msgstr[0] "{count} dag geleden"
+msgstr[1] "{count} dagen geleden"
+
+#: libs/kit/src/formats.rs
+msgid "{count} month ago"
+msgid_plural "{count} months ago"
+msgstr[0] "{count} maand geleden"
+msgstr[1] "{count} maanden geleden"
+
+#: libs/kit/src/formats.rs
+msgid "{count} year ago"
+msgid_plural "{count} years ago"
+msgstr[0] "{count} jaar geleden"
+msgstr[1] "{count} jaar geleden"
+
+#. After the names of people or things: “Ana, Ben and 3 more”
+#: libs/kit/src/formats.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "nog {count}"
+msgstr[1] "nog {count}"
+
+#. Two of a list with more than two things
+#: libs/kit/src/formats.rs
+msgid "{start}, {next}"
+msgstr "{start}, {next}"
+
+#. The end of a list of things
+#: libs/kit/src/formats.rs
+msgid "{start} and {last}"
+msgstr "{start} en {last}"
+
+#: libs/kit/src/formats.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} byte"
+msgstr[1] "{count} bytes"
+
+#. How much is done or used: “3.1 of 16.0 GB”
+#: libs/kit/src/formats.rs
+msgid "{done} of {total}"
+msgstr "{done} van {total}"
+
+#: libs/kit/src/formats.rs
+msgid "a few seconds remaining"
+msgstr "nog een paar seconden"
+
+#: libs/kit/src/formats.rs
+msgid "{count} second remaining"
+msgid_plural "{count} seconds remaining"
+msgstr[0] "nog {count} seconde"
+msgstr[1] "nog {count} seconden"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute remaining"
+msgid_plural "{count} minutes remaining"
+msgstr[0] "nog {count} minuut"
+msgstr[1] "nog {count} minuten"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour remaining"
+msgid_plural "{count} hours remaining"
+msgstr[0] "nog {count} uur"
+msgstr[1] "nog {count} uur"
+
+#. Both are short, as in “2 h 15 min”.
+#: libs/kit/src/formats.rs
+msgid "{hours} h {minutes} min remaining"
+msgstr "nog {hours} u {minutes} min"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day remaining"
+msgid_plural "{count} days remaining"
+msgstr[0] "nog {count} dag"
+msgstr[1] "nog {count} dagen"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "Contacten"
+
+#. Events in a calendar
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "Activiteiten"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "Herinneringen"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "Berichten"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "Bladwijzers"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "Geschiedenis"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "Andere apparaten"
+
+#. The state of a device
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "In sluimerstand"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "Offline"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "Laptop"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "Desktopcomputer"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "Tablet"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "Server"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "Naamloos apparaat"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "De service voor verbindingen op afstand is niet actief."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "‘{name}’ is niet meer met dit apparaat gekoppeld."
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Kan geen verbinding maken met ‘{name}’."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "‘{name}’ staat geen toegang op afstand toe."
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr ""
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr ""
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "Instellingen van {app}"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "Kies een map"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "Zijbalk"
+
+#. The verb: has mistakes in a text corrected
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "Proeflees"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "Herschrijf"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "Maak beknopt"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "Maak vriendelijk"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "Maak professioneel"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "De tekst is gewijzigd"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "De oorspronkelijke tekst is intussen gewijzigd en daarom niet vervangen."
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "De tekst is te lang"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "Selecteer een korter gedeelte."
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "Schrijfhulp is niet beschikbaar"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "Controleer de instellingen van Schrijfhulp."
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "Zoek ‘{text}’ op"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "Beschrijf je wijziging…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "Vat samen"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "Open in Vertaal"
+
+#. A submenu with languages, which translates the text
+#: libs/kit/src/text_tools.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "Vertaal"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "Schrijfhulp"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "Stop met voorlezen"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "Lees selectie voor"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "Lees tekst voor"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "Start dictee"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "dit volume kan niet naar de prullenmand worden verplaatst"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "dit volume heeft geen prullenmand"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "je hebt geen toestemming om de prullenmand van dit volume te gebruiken"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "Je hebt hier geen toestemming voor."
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "Het onderdeel bestaat niet meer."
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "Het volume is alleen-lezen."
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "Er bestaat al een onderdeel met deze naam."
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "Het onderdeel is in gebruik."
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "De prullenmand staat op een ander volume."
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "Er is niets om ongedaan te maken."
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "Een ander programma heeft dit intussen gewijzigd, dus het kan niet ongedaan worden gemaakt."
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Mini"
+msgstr "Mini"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Small"
+msgstr "Klein"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Medium"
+msgstr "Middel"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Large"
+msgstr "Groot"
+
+#~ msgid "Translate"
+#~ msgstr "Vertaal"
+
+#~ msgid "Speech Models"
+#~ msgstr "Spraakmodellen"

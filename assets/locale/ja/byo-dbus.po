@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "インストールがキャンセルされました。"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "署名がシステムで信頼されていないため、パッケージはインストールされませんでした。"
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "このパッケージではライセンスへの同意が必要です。代わりにターミナルでインストールしてください。"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKitが不明なエラーを報告しました。"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "「{name}」が取り除かれることになるため、パッケージはインストールされませんでした。"
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "パッケージの入手先を読み取り中"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "ダウンロード中"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "インストール中"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "依存関係を解決中"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "署名を確認中"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "別のインストールの完了を待っています"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "パスワードの入力を待っています"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count}個のパッケージ"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count}個のパッケージ、{size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKitが応答していません：{error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKitが予期せず終了しました。"
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr "「{name}」はシステムのパッケージ提供元に見つかりませんでした。"
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "システムのD-Busに接続できません：{error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "アプリ"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "パスワード"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "「{name}」はシステムのパッケージの入手先に見つかりませんでした。入手先を更新してから、もう一度試してください。"

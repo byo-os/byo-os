@@ -289,8 +289,13 @@ impl TextPipeline {
                         builder.push(StyleProperty::FontFeatures(features.into()), range.clone());
                         builder.push(
                             StyleProperty::FontVariations((&text_font.font_variations).into()),
-                            range,
+                            range.clone(),
                         );
+                        // BYO/OS: see `TextFont::language`
+                        let language = text_font.language.as_deref();
+                        if let Some(Ok(language)) = language.map(parley::style::Language::parse) {
+                            builder.push(StyleProperty::Locale(Some(language)), range);
+                        }
                     }
                     TextElement::Box(inline_box) => {
                         let size = inline_box.size * scale_factor;

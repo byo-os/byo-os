@@ -1,0 +1,1113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "保存报告…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "保存包含名称、地址和序列号的报告…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "复制此部分"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "上一部分"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "下一部分"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "设备信息"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "搜索结果"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} 个结果"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "部分"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "正在收集信息…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "没有可用信息"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "这台电脑"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "支持软件"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "虚拟机"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "笔记本电脑"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "平板电脑"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "一体机"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "服务器"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "台式电脑"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "单板计算机"
+
+#. The model of a computer or a part, such as a product name
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "型号"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "处理器"
+
+#. The graphics card of the computer
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "图形"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "主板"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "固件"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "序列号"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "系统"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "操作系统"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "内核"
+
+#. How long the computer has been running since it was started
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "运行时间"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "系列 {family}，型号 {model}，步进 {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "制造商"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "架构"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "微码"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "处理器"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "核心数"
+
+#. How many things a processor can do at once
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "线程数"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "最高频率"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "最低频率"
+
+#. What decides how fast the processor runs (Linux cpufreq)
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "调频策略"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "功能特性"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "支持的特性"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level} 数据"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level} 指令"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "缓存"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "已缓存的文件"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "等待写入"
+
+#. Memory that several programs use together
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "共享"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "memory"
+msgid "Installed"
+msgstr "已安装"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "模块 {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "速度"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "部件号"
+
+#. Software for hardware, not a person
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "驱动程序"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "驱动程序版本"
+
+#. The share that is used, in percent
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgctxt "usage"
+msgid "In use"
+msgstr "使用率"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "已使用的内存"
+
+#. What connects the hardware in a computer
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "总线"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "内建显示器"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} 英寸（{width} × {height} 厘米）"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "原生分辨率"
+
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "制造日期"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "连接到"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "系统"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "个人文件夹"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "启动"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "存储卡"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "光驱"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "虚拟磁盘"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "可移除磁盘"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "硬盘"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "分区 {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "以太网"
+
+#. A kind of network connection
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "网桥"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN 或虚拟机"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "虚拟"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "地址"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "路由器"
+
+#. How strong the Wi-Fi signal is
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "信号"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "接收"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "发送"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "MAC 地址"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "DNS 服务器"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "适配器 {name}"
+
+#. A network interface, such as eth0
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "接口"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "芯片"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "未知设备"
+
+#. Electrical power, such as in watts
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "功率"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "USB 版本"
+
+#. Where a USB device is plugged in
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "端口"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "显卡制造商"
+
+#: apps/device-info/src/linux.rs
+msgctxt "connection"
+msgid "Link"
+msgstr "链路"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "触控板"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "触控屏"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "游戏控制器"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "鼠标"
+
+#. An input device with a few buttons, such as the power button
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "按钮"
+
+#. How a device is connected
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "内建"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "内建 (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "内建 (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "连接"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "电源适配器（{name}）"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "已接通电源，未充电"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "正在充电"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "正在放电"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "已充满"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "电池（{name}）"
+
+#. How full a battery is
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "电量"
+
+#. Whether a disk works as it should
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "健康状况"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "充满电容量"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "循环计数"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "电压"
+
+#. The chemistry of a battery, such as lithium-ion
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "技术"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "温度 {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} 转/分"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "风扇 {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "功率 {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "电压 {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "电流 {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "温度"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "内核构建"
+
+#. How many software packages are installed
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "软件包"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "处理器（{name}）"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "图形（{name}）"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "磁盘（{name}）"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "主板（{name}）"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi（{name}）"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} 字节"
+
+#. How busy the processor is
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "活动"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "平均负载（1、5、15 分钟）"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "核心使用率"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "核心 {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "使用情况"
+
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "已使用"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "可用"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "已使用的交换空间"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "可移除，只读"
+
+#. About a disk, such as a USB stick
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "可移除"
+
+#. About a disk
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "只读"
+
+#: apps/device-info/src/live.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "格式"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "挂载点"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "型号标识符"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "型号编号"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "硬件 UUID"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "性能"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "能效"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "级别 {number}"
+
+#. How fast the processor runs
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "频率"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "{name}核心"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1 指令"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1 数据"
+
+#. A memory module
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "模块"
+
+#. Apple’s software for graphics. Don’t translate it
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "开，主显示器"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "分辨率"
+
+#. A label before the size that everything looks like, such as 1440 × 900
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "缩放为"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "磁盘"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "内置"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "外置"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "位置"
+
+#. The channel of a Wi-Fi network
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "信道"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "信号与噪声"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "安全性"
+
+#. The Bluetooth hardware of the computer
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "适配器"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "芯片"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "左 {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "右 {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "充电盒 {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "输出与输入"
+
+#. For sound, such as loudspeakers
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "输出"
+
+#. For sound, such as a microphone
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "输入"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "默认用于"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "输出声道"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "输入声道"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "采样率"
+
+#. Where a card is plugged in
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "插槽"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "链路速度"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "链路宽度"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "鼠标或触控板"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "触摸或笔"
+
+#. How worn the battery is
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "状况"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "电源适配器"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "启动磁盘"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "系统完整性保护"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "用户"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}，还剩 {time}"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "正在收集有关这台电脑的信息"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "保存报告"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "文本"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "无法保存报告"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "概览"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "显示器"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "输入设备"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "传感器"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "软件"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used}/{total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} 天"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} 小时"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} 分钟"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "不到 1 分钟"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "设备信息，{time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "版本 {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent}（推荐）"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "缩放比例"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "已静音"
+
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "使用中"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "音量"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "Wi-Fi 连接"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "以太网连接"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "VPN 连接"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "{name} 连接"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "信号强度"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "已加密"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "当前状态"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "充满所需时间"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "剩余时间"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "低电量"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "平衡"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "高性能"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "电源模式"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "桌面组件"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "无响应"
+
+#. The state of a program
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "正在运行"
+
+#~ msgid "Installed"
+#~ msgstr "已安装"
+
+#~ msgid "Link"
+#~ msgstr "链接"
+
+#~ msgid "Received"
+#~ msgstr "已接收"
+
+#~ msgid "Sent"
+#~ msgstr "已发送"
+
+#~ msgid "Format"
+#~ msgstr "格式"

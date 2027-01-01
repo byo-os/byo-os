@@ -5,6 +5,7 @@ use byo_kit::dictionary::{self, Article, Size};
 use byo_kit::floating::{self, Floating, Rect};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut};
+use byo_kit::tr;
 
 const WIDTH: f64 = 380.0;
 const HIGHEST: f64 = 340.0;
@@ -46,7 +47,7 @@ impl Panel {
             parts: Parts::default(),
         };
         let place = Floating {
-            title: "Dictionary",
+            title: tr!("Dictionary"),
             width: WIDTH,
             max_height: Some(HIGHEST),
             anchor,
@@ -88,7 +89,11 @@ impl Panel {
                     Shown::Unknown(near) => unknown(&text, &self.word, near, page),
                     Shown::Nothing => {
                         let class = "text-sm text-fg w-full";
-                        page.text(&format!("{text}-none"), "No dictionaries installed", class);
+                        page.text(
+                            &format!("{text}-none"),
+                            tr!("No dictionaries installed"),
+                            class,
+                        );
                         Vec::new()
                     }
                 };
@@ -96,8 +101,8 @@ impl Panel {
         });
         self.links = links;
         let label = match shown {
-            Shown::Nothing => "Get Dictionaries",
-            _ => "Open in Dictionary",
+            Shown::Nothing => tr!("Get Dictionaries"),
+            _ => tr!("Open in Dictionary"),
         };
         let foot = Part::new("view", self.part("foot"), |id, page| {
             page.view(id, "w-full flex-row justify-end shrink-0", |page| {
@@ -118,7 +123,7 @@ impl Panel {
 
 /// What to say if there is nothing. The words can be pressed like those in articles.
 fn unknown(start: &str, word: &str, near: &[String], page: &mut Page) -> Vec<String> {
-    let text = format!("No results for “{}”", cut(word, 40));
+    let text = tr!("No results for “{text}”", text = cut(word, 40));
     page.text(&format!("{start}-none"), &text, "text-sm text-fg w-full");
     dictionary::draw_near(start, near, page);
     near.to_vec()

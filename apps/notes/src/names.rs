@@ -4,11 +4,11 @@
 /// In bytes, so that there is space for a number and the ending. Most disks take 255.
 const LONGEST: usize = 120;
 
-/// What a note without any text is called
-pub const NOTHING: &str = "New Note";
+/// What the file of a note without any text is called. It is the same in all languages, as it is renamed once there is a text.
+pub const NOTHING: &str = "New Note"; // Not translated
 
 /// What it was called before. Files with this name are still renamed once there is a text.
-const BEFORE: &str = "New note";
+const BEFORE: &str = "New note"; // Not translated
 
 /// Files that Windows can't have, with any ending
 const DEVICES: [&str; 4] = ["con", "prn", "aux", "nul"];

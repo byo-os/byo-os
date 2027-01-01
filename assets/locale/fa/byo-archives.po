@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "نمی‌توان بایگانی‌هایی از این نوع ایجاد کرد"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "برنامهٔ دیگری هم‌زمان بایگانی را تغییر داد"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "نمی‌توان پوشه را درون خودش قرار داد"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "این مورد فقط پیوندی به موردی دیگر است"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "فضای دیسک کافی نیست. محتوا به {size} نیاز دارد."
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "«{name}» فقط {small} است، اما محتوای آن به {size} یا بیشتر نیاز دارد. شاید برای پر کردن دیسک ساخته شده باشد."
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "بایگانی ZIP"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "بایگانی 7z"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "بایگانی tar"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "بایگانی tar، {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "فشرده‌شده با {format}"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "بایگانی {format}"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "این پرونده خالی است"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "از این نوع بایگانی پشتیبانی نمی‌شود"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "این بایگانی پرونده‌های بیش از حد زیادی دارد"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "این نوع بایگانی به libarchive نیاز دارد که نصب نیست"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "از بایگانی‌های RAR محافظت‌شده با گذرواژه پشتیبانی نمی‌شود"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "نمی‌توان «{name}» را تغییر داد"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "نمی‌توان از این نام در بایگانی استفاده کرد"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "بایگانی تغییر کرده است. دوباره تلاش کنید."
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "این یک بایگانی نیست"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "این بایگانی آسیب دیده یا ناقص است"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "این بایگانی به گذرواژه نیاز دارد"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "گذرواژهٔ نادرست"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "عملیات کامل نشد: {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "این بایگانی از قابلیت‌هایی استفاده می‌کند که پشتیبانی نمی‌شوند"

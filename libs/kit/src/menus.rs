@@ -5,10 +5,12 @@ use byo::Prop;
 
 use crate::bar::{standard, title};
 use crate::keys::is_shortcut;
+use crate::localized::Domain;
 use crate::out::{flag, val};
 use crate::page::{Page, Part};
 
-/// What the menus of an app have: names, labels and shortcuts. One that is called `-` is a line.
+/// What the menus of an app have: names, labels and shortcuts. One that is called `-` is a line. The labels are marked with
+/// [`tr_later!`](crate::tr_later), and the titles of the menus with `trc_later!("menu", …)`. They are translated when they are drawn.
 pub type Items<'a> = &'a [(&'a str, &'a str, &'a str)];
 
 /// An item that is about to be drawn, which can be changed before
@@ -45,11 +47,15 @@ impl Item<'_> {
 
 /// The menus of an app, as items for its `menu`. Their IDs are `menu-` and the name. `change` says what they are like
 /// now.
-pub fn draw<'a>(all: &'a [(&'a str, Items<'a>)], change: impl Fn(&mut Item<'a>)) -> Vec<Part> {
+pub fn draw<'a>(
+    texts: Domain,
+    all: &'a [(&'a str, Items<'a>)],
+    change: impl Fn(&mut Item<'a>),
+) -> Vec<Part> {
     let menus = all.iter().map(|(label, all)| {
         Part::new("menu-item", format!("title-{label}"), |id, page| {
-            page.put_with("menu-item", id, &title(label), |page| {
-                items(page, "menu", label, all, &change);
+            page.put_with("menu-item", id, &title(texts, label), |page| {
+                items(texts, page, "menu", label, all, &change);
             });
         })
     });
@@ -66,6 +72,7 @@ pub fn pressed<'a>(all: &'a [(&'a str, Items<'a>)], key: &[Prop]) -> Option<&'a 
 
 /// The items of one menu, whose IDs start with `start`
 pub fn items<'a, I>(
+    texts: Domain,
     page: &mut Page<I>,
     start: &str,
     title: &str,
@@ -83,7 +90,7 @@ pub fn items<'a, I>(
         }
         let mut item = Item {
             name,
-            label,
+            label: texts.of(label),
             standard: name,
             props: Vec::new(),
             inside: Vec::new(),
@@ -124,7 +131,7 @@ mod tests {
 
     #[test]
     fn a_table_becomes_menus() {
-        let menus = draw(&MENUS, |item| match item.name {
+        let menus = draw(crate::here!(), &MENUS, |item| match item.name {
             "copy" => item.disable(true),
             "wrap" => item.check(true),
             "zoom" => item.inside = vec![("menu-zoom-1".into(), vec![val("label", "100%")])],

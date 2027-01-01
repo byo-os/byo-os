@@ -1,6 +1,7 @@
 //! Reminders: what someone has to do, maybe until some time. Files call them `VTODO`.
 
 use super::*;
+use byo_kit::tr;
 
 /// What `X-APPLE-SORT-ORDER` counts from without being there, as Apple and Nextcloud do it
 const ORDER_FROM: i64 = 978_307_200;
@@ -278,7 +279,7 @@ fn apply(todo: &mut Component, change: &TodoChange) -> io::Result<()> {
             .for_each(|n| todo.remove(n)),
         Some(rule) => {
             let due = due_of(todo)
-                .ok_or_else(|| io::Error::other("Repeating reminders need a due date."))?;
+                .ok_or_else(|| io::Error::other(tr!("Repeating reminders need a due date.")))?;
             todo.set(Line::new("RRULE", &**rule));
             // Rules begin with that.
             if todo.line("DTSTART").is_none() {
@@ -467,7 +468,7 @@ impl Store {
     fn list_of(&self, id: &str) -> io::Result<usize> {
         let mut all = self.calendars.iter();
         let place = all.position(|c| c.todo_file(id).is_some());
-        let place = place.ok_or_else(|| not_found("reminder"))?;
+        let place = place.ok_or_else(|| not_found(tr!("The reminder doesn’t exist.")))?;
         match self.calendars[place].is_read_only {
             true => Err(io::ErrorKind::PermissionDenied.into()),
             false => Ok(place),
@@ -514,7 +515,7 @@ impl Store {
         let mut roots = calendar.files[&path].roots.clone();
         let mut all = roots.iter_mut().flat_map(|r| &mut r.children);
         let todo = all.find(|c| is_main(c) && c.text("UID") == id);
-        f(todo.ok_or_else(|| not_found("reminder"))?)?;
+        f(todo.ok_or_else(|| not_found(tr!("The reminder doesn’t exist.")))?)?;
         self.save(list, &path, roots)
     }
 
@@ -585,7 +586,7 @@ impl Store {
         if let Some(place) = self.calendars.iter().position(is_one) {
             return Ok(place);
         }
-        let id = self.create_list("Reminders")?;
+        let id = self.create_list(tr!("Reminders"))?;
         self.writable(Some(&id))
     }
 
@@ -598,9 +599,15 @@ impl Store {
                     id == parent || self.below(id).iter().any(|below| below == parent)
                 });
                 if is_inside {
-                    return Err(io::Error::other("A reminder can’t be a subtask of itself."));
+                    return Err(io::Error::other(tr!(
+                        "A reminder can’t be a subtask of itself."
+                    )));
                 }
-                Some(self.todo(parent).ok_or_else(|| not_found("reminder"))?.list)
+                Some(
+                    self.todo(parent)
+                        .ok_or_else(|| not_found(tr!("The reminder doesn’t exist.")))?
+                        .list,
+                )
             }
             None => None,
         };
@@ -726,9 +733,9 @@ impl Store {
         let place = self.writable(Some(id))?;
         let calendar = &self.calendars[place];
         if !calendar.is_list() || !calendar.is_folder() || calendar.has("VEVENT") {
-            return Err(io::Error::other(
-                "This list also contains events, so it can’t be deleted in Reminders.",
-            ));
+            return Err(io::Error::other(tr!(
+                "This list also contains events, so it can’t be deleted in Reminders."
+            )));
         }
         let path = calendar.path.clone();
         let files: Vec<PathBuf> = std::fs::read_dir(&path)?
@@ -749,7 +756,7 @@ impl Store {
 
     /// Copy the reminders in a file into a list. Returns how many there were.
     pub fn import_todos(&mut self, path: &Path, list: Option<&str>) -> io::Result<usize> {
-        let file = File::read(path).ok_or_else(|| invalid("The file couldn’t be read."))?;
+        let file = File::read(path).ok_or_else(|| invalid(tr!("The file couldn’t be read.")))?;
         let all = file.roots.into_iter().flat_map(|r| r.children);
         let mut sets: Vec<(String, Vec<Component>)> = Vec::new();
         for mut todo in all.filter(is_todo) {

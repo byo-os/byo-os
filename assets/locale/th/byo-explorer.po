@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "เปิดในแท็บใหม่"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "บีบอัด"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "บีบอัดเป็น tar.gz"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "ลบทันที"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "ปิดหน้าต่างทั้งหมด"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "เปิดแท็บที่ปิดอีกครั้ง"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "คัดลอกเป็นเส้นทาง"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "ย้ายรายการมาที่นี่"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "ไอคอน"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "แผนผังต้นไม้"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "คอลัมน์"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "เพิ่มขนาดไอคอน"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "ลดขนาดไอคอน"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "กองซ้อน"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "แสดงไฟล์ที่ซ่อนอยู่"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "ขึ้น"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "บ้าน"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "ไปที่โฟลเดอร์…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "วันที่เปิดล่าสุด"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "วันที่เพิ่ม"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "วันที่แก้ไข"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "วันที่สร้าง"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "แท็ก"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "แอปพลิเคชัน"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "นี่เป็นไฟล์ ไม่ใช่โฟลเดอร์"
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "คุณไม่มีสิทธิ์เปิดโฟลเดอร์นี้"
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "ไม่มีโฟลเดอร์ที่มีเส้นทางนี้"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "ไปที่โฟลเดอร์"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "ไม่มีแอปที่เปิดไฟล์นี้ได้"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "เปิดไฟล์ไม่ได้"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} หรือ {other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "ไป"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "เปิดไฟล์ไม่ได้เนื่องจาก byo-apps ไม่ได้ทำงานอยู่"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "แตกไฟล์"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "แสดงเนื้อหา"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "เปิดหน้าต่างใหม่ใน"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "โฟลเดอร์บ้าน"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "เมื่อเปิดไฟล์เก็บถาวร"

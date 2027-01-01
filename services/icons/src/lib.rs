@@ -17,6 +17,7 @@ use byo_kit::props::{get, has};
 mod apps;
 mod calendar;
 mod list;
+mod mirrored;
 mod tiles;
 mod tint;
 
@@ -134,8 +135,10 @@ fn color_of(class: &str) -> &str {
 
 /// The names without those that can't be right
 fn names_of(text: &str) -> Vec<String> {
-    let names = text.split_whitespace().take(MOST_NAMES);
-    names.map(str::to_owned).collect()
+    let names: Vec<&str> = text.split_whitespace().take(MOST_NAMES).collect();
+    let names = names.join(" ");
+    let names = byo_symbols::spelled_out(&names);
+    names.split_whitespace().map(str::to_owned).collect()
 }
 
 /// Those of apps and files look the same everywhere.
@@ -405,7 +408,12 @@ impl Icons {
                     is_shape,
                     key: (name, .., tile),
                 }) => {
-                    let mut props = vec![val("class", "w-full h-full"), image];
+                    // The compositor knows which way lines go around it.
+                    let class = match mirrored::is(&name) {
+                        true => "w-full h-full rtl:-scale-x-100",
+                        false => "w-full h-full",
+                    };
+                    let mut props = vec![val("class", class), image];
                     if is_shape {
                         props.push(val("background-image-color", color_of(&shown.class)));
                     } else if tile.is_none() && is_symbol(&name) {
@@ -486,7 +494,7 @@ impl Icons {
                 let count = others.iter().take_while(|n| n.starts_with("mime:")).count();
                 all = names_joined(name, &others[..count]);
                 rest = &others[count..];
-            } else if name.starts_with("sf:") {
+            } else if byo_symbols::is_symbol(name) {
                 // Themes of others only know those.
                 all = names_joined(name, others);
             }
@@ -651,7 +659,7 @@ fn picture(props: &[Prop], tint: Option<Tint>) -> Answer {
     let mut names = all
         .iter()
         .enumerate()
-        .map(|(i, n)| match n.starts_with("sf:") {
+        .map(|(i, n)| match byo_symbols::is_symbol(n) {
             true => names_joined(n, &all[i + 1..]),
             false => n.clone(),
         });

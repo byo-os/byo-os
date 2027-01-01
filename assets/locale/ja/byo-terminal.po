@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "選択部分を共有…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "シェル"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "キー入力を保護"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "大きく"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "小さく"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "デフォルトのサイズ"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "前のタブを表示"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "次のタブを表示"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "すべてのタブを表示"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "入力を保護中"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "ターミナル"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "新規ウィンドウの接続先"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "「{one}」の実行中に閉じますか？"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "閉じると、このプログラムは終了します。"
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "{count}個のプログラムの実行中に閉じますか？"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "閉じると、これらのプログラムは終了します：{programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "クラッシュしました：{reason}。閉じるには、いずれかのキーを押してください。"
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "コンソールを利用できません：{error}。閉じるには、いずれかのキーを押してください。"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "パスフレーズを待っています…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "「{name}」を待っています。ターミナルを開くには、「{name}」でアクセスを許可してください。"
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "「{name}」に接続中…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "再接続するには、Returnキーを押してください。"
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "sshを起動できません：{error}。"
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "{name}を起動できません：{error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "閉じるには、いずれかのキーを押してください"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "「{name}」との接続が切れました。"
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "プロセスがコード{code}で終了しました。閉じるには、いずれかのキーを押してください。"
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "プロセスが終了しました。閉じるには、いずれかのキーを押してください。"
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "ターミナルで"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "「{name}」に接続できませんでした。"
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1,000行"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5,000行"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10,000行"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "スクロールバック"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "さかのぼってスクロールできる出力"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "新規ウィンドウで開く場所"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "ホームフォルダー"
+
+#. The program that reads commands, such as bash
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "シェル"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "新規タブに適用されます"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "閉じる前に確認"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "プログラムがまだ実行中のとき"

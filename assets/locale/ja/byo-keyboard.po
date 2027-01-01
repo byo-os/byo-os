@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "キーボードを非表示"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "キーボードを表示"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "画面キーボード"
+
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Go"
+msgstr "実行"
+
+#. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Next"
+msgstr "次へ"
+
+#. The verb: has mistakes in a text corrected
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "校正"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "書き直す"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "簡潔にする"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "親しみやすくする"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "ビジネス向けにする"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr "ステッカー"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr "今後は候補に表示しない"
+
+#. The keyboard on the screen is as wide as the screen
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr "全幅"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr "左手用"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr "右手用"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr "分割"
+
+#. The on-screen keyboard floats above everything else
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "フローティング"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "実行"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "次へ"
+
+#~ msgid "Go"
+#~ msgstr "実行"

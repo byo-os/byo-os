@@ -6,6 +6,7 @@
 
 use byo_kit::consent::Question;
 use byo_kit::page::{Page, cut};
+use byo_kit::{tr, trc, trn};
 
 use super::APP;
 
@@ -53,14 +54,17 @@ pub struct Consent {
     pub shows_more: bool,
 }
 
-/// Who runs those that are used if nobody has set something else
-fn who(host: &str) -> &'static str {
+/// The server, and who runs those that are used if nobody has set something else
+fn server(host: &str) -> String {
     match host {
-        "nominatim.openstreetmap.org" => ", a server run by the OpenStreetMap Foundation",
-        "routing.openstreetmap.de" => {
-            ", a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+        "nominatim.openstreetmap.org" => {
+            tr!("{host}, a server run by the OpenStreetMap Foundation", host)
         }
-        _ => "",
+        "routing.openstreetmap.de" => tr!(
+            "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests",
+            host
+        ),
+        _ => host.to_owned(),
     }
 }
 
@@ -74,45 +78,66 @@ impl Consent {
 
     fn title(&self) -> &'static str {
         match self.service() {
-            Service::Search => "Search online?",
-            Service::Routes => "Get directions online?",
+            Service::Search => tr!("Search online?"),
+            Service::Routes => tr!("Get directions online?"),
         }
     }
 
     fn text(&self) -> String {
-        let what = match &self.about {
-            About::Text(text, false) => format!("“{}” is", cut(text, 60)),
-            About::Text(text, true) => {
-                let text = cut(text, 60);
-                format!("“{text}” and roughly which part of the map you’re viewing are")
-            }
-            About::Point => "This exact location is".to_owned(),
-            About::Route(2) => "The exact start and destination are".to_owned(),
-            About::Route(count) => format!("The exact locations of all {count} places are"),
-        };
-        let (host, who) = (&self.host, who(&self.host));
-        format!("{what} sent to {host}{who}. Nothing is sent until you agree.")
+        let server = server(&self.host);
+        // Translators: {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be
+        // followed by another one.
+        match &self.about {
+            About::Text(text, false) => tr!(
+                "“{text}” is sent to {server}. Nothing is sent until you agree.",
+                text = cut(text, 60),
+                server
+            ),
+            About::Text(text, true) => tr!(
+                "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree.",
+                text = cut(text, 60),
+                server
+            ),
+            About::Point => tr!(
+                "This exact location is sent to {server}. Nothing is sent until you agree.",
+                server
+            ),
+            About::Route(2) => tr!(
+                "The exact start and destination are sent to {server}. Nothing is sent until you agree.",
+                server
+            ),
+            About::Route(count) => trn!(
+                "The exact location of {count} place is sent to {server}. Nothing is sent until you agree.",
+                "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree.",
+                *count,
+                server
+            ),
+        }
     }
 
     fn more(&self) -> &'static str {
         match self.service() {
             Service::Search => {
-                "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. \
+                tr!(
+                    "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. \
                  Each request includes your languages, the part of the map in whole degrees, the name of this \
                  app and the IP address of your computer. Nothing is sent while you type."
+                )
             }
             Service::Routes => {
-                "If you agree, the places of later directions are also sent to this server. Each request includes how you \
+                tr!(
+                    "If you agree, the places of later directions are also sent to this server. Each request includes how you \
                  travel, the name of this app and the IP address of your computer. The names of \
                  the places aren’t sent."
+                )
             }
         }
     }
 
     fn yes(&self) -> &'static str {
         match self.service() {
-            Service::Search => "Search",
-            Service::Routes => "Get Directions",
+            Service::Search => trc!("button", "Search"),
+            Service::Routes => tr!("Get Directions"),
         }
     }
 

@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "New Note"
+msgstr "नया नोट"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "Markdown के रूप में एक्सपोर्ट करें…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "टेक्स्ट के रूप में एक्सपोर्ट करें…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "डिलीट करना पूर्ववत करें"
+
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr "मुख्य शीर्षक"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "शीर्षक"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "उपशीर्षक"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "मुख्य टेक्स्ट"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "उद्धरण"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "कोड ब्लॉक"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "बुलेट वाली सूची"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "नंबर वाली सूची"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "बोल्ड"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "इटैलिक"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "अंडरलाइन"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "स्ट्राइकथ्रू"
+
+#: apps/notes/src/draw.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "कोड"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "लिंक जोड़ें…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "नोट"
+
+#. A menu item with a check mark: whether the note stays at the top
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "पिन किए गए"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "यहाँ ले जाएँ"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "वापस रखें"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "संपादन की तारीख़ से क्रमबद्ध करें"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "शीर्षक से क्रमबद्ध करें"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "हमेशा के लिए डिलीट करें"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
+msgid "Notes"
+msgstr "नोट्स"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "फ़ोल्डर"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "शैली"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "टेक्स्ट शैली"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "सूचियाँ"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "लिंक जोड़ें"
+
+#. The list of deleted notes
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "हाल में डिलीट किए गए"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "नतीजे"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "सभी नोट"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "सभी डिलीट करें"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "दिखाया नहीं जा सकता"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "कोई और टेक्स्ट नहीं"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "कोई नोट नहीं चुना गया"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "यह फ़ाइल टेक्स्ट नहीं है या खोलने के लिए बहुत बड़ी है"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "यहाँ लाए जाने के 30 दिन बाद यह नोट हमेशा के लिए डिलीट हो जाएगा।"
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "लिखना शुरू करें"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "लिंक का पता"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "लिंक हटाएँ"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "नोट नहीं खोला जा सका"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "नोट सेव नहीं किया जा सका"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "यह नोट कहीं और भी बदला गया"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "दोनों संस्करण अलग-अलग नोट के रूप में रखे गए।"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "नोट नहीं बनाया जा सका"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "कार्रवाई पूरी नहीं की जा सकी"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "यह नोट हमेशा के लिए डिलीट करें?"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "कुछ नोट डिलीट नहीं किए जा सके"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "एक नोट वापस नहीं रखा जा सका"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "फ़ोल्डर नहीं बनाया जा सका"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "फ़ोल्डर का नाम नहीं बदला जा सका"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "फ़ोल्डर डिलीट नहीं किया जा सका"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” को नहीं खोला जा सका"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "यह टेक्स्ट फ़ाइल नहीं है।"
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "नोट एक्सपोर्ट करें"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "एक्सपोर्ट करें"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "नोट एक्सपोर्ट नहीं किया जा सका"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "नोट इंपोर्ट करें"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "“हाल में डिलीट किए गए” के सभी नोट हमेशा के लिए डिलीट करें?"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "संपादन की तारीख़"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "इससे क्रमबद्ध करें"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "नए नोट"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "डिफ़ॉल्ट फ़ोल्डर"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "अगर कोई फ़ोल्डर नहीं चुना गया है"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "इससे शुरू करें"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "यह नोट नहीं है।"
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "सिर्फ़ डिलीट किए गए नोट हमेशा के लिए डिलीट किए जा सकते हैं।"
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "यह फ़ोल्डर डिलीट नहीं किया जा सकता।"
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "कोई नोट नहीं"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr "सबसे नया नोट"
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "नोट"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "कोई नोट नहीं"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} नोट"
+msgstr[1] "{count} नोट"
+
+#~ msgid "Code"
+#~ msgstr "कोड"

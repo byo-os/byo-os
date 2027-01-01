@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "أيضًا: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "الاسم المستعار"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "الشركة"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "القسم"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "الوظيفة"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "عيد الميلاد: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "يجب أن يكون عيد الميلاد بالشكل 1985-04-12 أو --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "هذه الصورة كبيرة جدًا."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "هذا الملف ليس صورة مدعومة."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "جهات الاتصال"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "جهة الاتصال غير موجودة."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "ليس لجهة الاتصال هذه صورة."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "تعذرت قراءة الصورة."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "لا يوجد دفتر عناوين يمكن تغييره."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "حدد جهتي اتصال على الأقل لدمجهما."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "المجموعة غير موجودة."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "الملف غير موجود."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "دفتر العناوين غير موجود."

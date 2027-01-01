@@ -7,11 +7,13 @@
 use std::time::Instant;
 
 use byo::Prop;
+use byo_kit::mirror;
 use byo_kit::order;
 use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::scrolls::{Scroll, Wheel};
+use byo_kit::tr;
 
 use super::draw::{self, Drawn};
 use super::grid::{Aim, Grid};
@@ -292,7 +294,7 @@ impl Launcher {
             return None;
         }
         let is_pinned = self.pinned().iter().flatten().any(|t| t.has(app));
-        let label = if is_pinned { "Unpin" } else { "Pin" };
+        let label = if is_pinned { tr!("Unpin") } else { tr!("Pin") };
         Some((Some(Does::Pin(!is_pinned)), label.to_owned(), false))
     }
 
@@ -345,6 +347,8 @@ impl Launcher {
         if self.home.is_on || !is_there {
             return None;
         }
+        // Places are measured from where lines begin.
+        let props = &*mirror::event(props);
         let of = |name| number(props, name);
         match (kind, part) {
             ("press", "back") => self.close_pins_folder(at),
@@ -472,7 +476,11 @@ impl Launcher {
         let Some(tile) = press.tile.clone() else {
             return;
         };
-        let inside = press.inside;
+        let mut inside = press.inside;
+        if mirror::is_rtl(props) {
+            // Others want to know it from the left.
+            inside.0 = self.grid_of(at).icon - inside.0;
+        }
         if self.menu.take().is_some() {
             self.out.batch(|em| em.destroy("popup", "menu"));
         }
@@ -654,7 +662,10 @@ impl Launcher {
     fn icon_from(&self, at: At, place: usize, props: &[Prop]) -> Option<String> {
         let of = |name| number(props, name);
         let [x, y, width, height] = self.grid_of(at).icon_area(place);
-        let left = of("client-x")? - of("x")? + x;
+        let left = match mirror::is_rtl(props) {
+            true => of("client-x")? - mirror::from_left(props)? + of("width")? - x - width,
+            false => of("client-x")? - of("x")? + x,
+        };
         let top = of("client-y")? - of("y")? + y;
         Some(format!("{left:.1} {top:.1} {width:.1} {height:.1}"))
     }
@@ -680,7 +691,7 @@ impl Launcher {
             val(n, get(props, &name).unwrap_or("0"))
         });
         let files = Does::Set(super::ON_DESKTOP, "false");
-        let all = [(Some(files), "Show Files on Desktop".to_owned(), false)];
+        let all = [(Some(files), tr!("Show Files on Desktop").to_owned(), false)];
         self.show_menu("", &all, &place, get(props, "seat"));
     }
 
@@ -703,10 +714,10 @@ impl Launcher {
         }
         let item = |does, label: &str| (Some(Does::Folder(does)), label.to_owned(), false);
         let all = [
-            item(FolderDoes::Open, "Open"),
-            item(FolderDoes::Rename, "Rename"),
+            item(FolderDoes::Open, tr!("Open")),
+            item(FolderDoes::Rename, tr!("Rename")),
             (None, String::new(), false),
-            item(FolderDoes::Ungroup, "Ungroup"),
+            item(FolderDoes::Ungroup, tr!("Ungroup")),
         ];
         self.show_menu(&key, &all, &place, seat);
     }

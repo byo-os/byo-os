@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::places;
 use crate::sync::Which;
+use byo_kit::tr;
 use byo_transfer::door::{Peer, is_id, lock, new_id};
 use byo_transfer::names::{clean, is_possible};
 
@@ -267,7 +268,7 @@ impl Folders {
         let mut all = lock(&self.all);
         let mut new = all.clone();
         f(&mut new);
-        let failed = |e: String| format!("The list of folders can’t be saved: {e}.");
+        let failed = |e: String| tr!("The list of folders can’t be saved: {error}.", error = e);
         let text = toml::to_string(&new).map_err(|e| failed(e.to_string()))?;
         byo_kit::files::store(&self.path, text).map_err(|e| failed(e.to_string()))?;
         *all = new;
@@ -286,7 +287,10 @@ impl Folders {
         for other in folders.chain(copies).chain(hosted) {
             if path != *other && (path.starts_with(other) || other.starts_with(&path)) {
                 let name = other.file_name().unwrap_or_default().to_string_lossy();
-                return Err(format!("This folder overlaps with “{}”.", clean(&name)));
+                return Err(tr!(
+                    "This folder overlaps with “{folder}”.",
+                    folder = clean(&name)
+                ));
             }
         }
         places::check_not_synchronized(&path)?;
@@ -294,7 +298,7 @@ impl Folders {
         let is_known = all.folders.iter().any(|f| f.path == path);
         let is_known = is_known || all.kept.iter().any(|k| k.path == path);
         if !is_known && path.join(".stfolder").exists() {
-            return Err("Another service already synchronizes this folder.".into());
+            return Err(tr!("Another service already synchronizes this folder.").into());
         }
         Ok(path)
     }
@@ -302,11 +306,13 @@ impl Folders {
     /// Share a folder, or change with whom it is shared. Returns its ID.
     pub fn share(&self, path: &Path, name: Option<&str>, with: With) -> Result<String, String> {
         if !is_whom(&with.to) {
-            return Err("Nobody is known by that name.".into());
+            return Err(tr!("Nobody is known by that name.").into());
         }
         let path = self.check_new(path)?;
         if self.all().kept.iter().any(|k| k.path == path) {
-            return Err("This is a copy of a folder of another device. Share the original.".into());
+            return Err(
+                tr!("This is a copy of a folder of another device. Share the original.").into(),
+            );
         }
         let known = self.all().folders.into_iter().find(|f| f.path == path);
         let id = known.as_ref().map_or_else(new_id, |f| f.id.clone());

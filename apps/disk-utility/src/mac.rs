@@ -10,9 +10,12 @@ use std::path::Path;
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
 use std::sync::Mutex;
 
-use crate::model::{Abilities, Disk, Format, Health, Lock, Place, Scheme, Volume, format_of};
+use crate::model::{
+    Abilities, Disk, Format, Health, Lock, Place, Scheme, Taken, Volume, format_of,
+};
 use crate::plist::Plist;
 use crate::work::{Secret, Sink, System, Trouble};
+use byo_kit::{tr, trc};
 
 const DISKUTIL: &str = "/usr/sbin/diskutil";
 const HDIUTIL: &str = "/usr/bin/hdiutil";
@@ -47,14 +50,14 @@ fn format_named(info: &Plist) -> String {
 /// What some kinds of partitions are for, and whether nobody chooses them
 fn purpose(content: &str) -> Option<(&'static str, bool)> {
     Some(match content {
-        "EFI" | "C12A7328-F81F-11D2-BA4B-00A0C93EC93B" => ("EFI System Partition", true),
-        "Apple_APFS" => ("APFS Container", false),
-        "Apple_APFS_ISC" => ("iBoot System Container", true),
-        "Apple_APFS_Recovery" => ("Recovery Container", true),
-        "Apple_Boot" | "Apple_KFS" => ("Boot Partition", true),
-        "Apple_partition_map" => ("Partition Map", true),
-        "Microsoft Reserved" => ("Microsoft Reserved Partition", true),
-        "Linux Swap" => ("Swap", false),
+        "EFI" | "C12A7328-F81F-11D2-BA4B-00A0C93EC93B" => (tr!("EFI System Partition"), true),
+        "Apple_APFS" => (tr!("APFS Container"), false),
+        "Apple_APFS_ISC" => (tr!("iBoot System Container"), true),
+        "Apple_APFS_Recovery" => (tr!("Recovery Container"), true),
+        "Apple_Boot" | "Apple_KFS" => (tr!("Boot Partition"), true),
+        "Apple_partition_map" => (tr!("Partition Map"), true),
+        "Microsoft Reserved" => (tr!("Microsoft Reserved Partition"), true),
+        "Linux Swap" => (tr!("Swap"), false),
         _ => return None,
     })
 }
@@ -221,7 +224,7 @@ impl Answers {
             store.used = used;
             store.name.clear();
             "apfs".clone_into(&mut store.format);
-            "APFS Container".clone_into(&mut store.kind);
+            tr!("APFS Container").clone_into(&mut store.kind);
             store.can_mount = false;
             store.can_rename = false;
             (store.can_shrink, store.can_grow) = (true, true);
@@ -273,13 +276,13 @@ impl Answers {
             kind: match purpose {
                 Some((name, _)) => name.to_owned(),
                 None if has_files => String::new(),
-                None => "Unknown".to_owned(),
+                None => tr!("Unknown").to_owned(),
             },
             uuid: info.text("DiskUUID"),
             content_uuid: info.text("VolumeUUID"),
             used: free.and_then(|free| size.checked_sub(free)),
             lock: Lock::None,
-            taken: String::new(),
+            taken: Taken::No,
             is_system: false,
             is_partition,
             is_minor: purpose.is_some_and(|(_, is_minor)| is_minor),
@@ -317,7 +320,7 @@ fn run<S: AsRef<OsStr>>(
     input: Option<&str>,
 ) -> Result<Ran, String> {
     let name = program.rsplit('/').next().unwrap_or(program);
-    let cant = |e: io::Error| format!("“{name}” couldn’t be started: {e}");
+    let cant = |e: io::Error| tr!("“{name}” couldn’t be started: {error}", name, error = e);
     let mut child = Command::new(program)
         .args(arguments)
         // Messages are recognized by their words.
@@ -338,7 +341,7 @@ fn run<S: AsRef<OsStr>>(
     let error = (!output.status.success()).then(|| {
         last_line(&output.stderr)
             .or_else(|| last_line(&output.stdout))
-            .unwrap_or_else(|| format!("“{name}” quit unexpectedly."))
+            .unwrap_or_else(|| tr!("“{name}” quit unexpectedly.", name))
     });
     Ok(Ran {
         out: output.stdout,
@@ -363,7 +366,7 @@ fn plist(program: &str, arguments: &[&str]) -> Result<Plist, String> {
     let name = program.rsplit('/').next().unwrap_or(program);
     list.ok_or_else(|| {
         let why = ran.error;
-        why.unwrap_or_else(|| format!("The answer of “{name}” couldn’t be read."))
+        why.unwrap_or_else(|| tr!("The answer of “{name}” couldn’t be read.", name))
     })
 }
 
@@ -380,7 +383,8 @@ fn format_name(format: &Format) -> &'static str {
 fn volume_name(name: &str, format: &Format) -> String {
     match (name, format.name) {
         ("", "vfat") => "UNTITLED".to_owned(),
-        ("", _) => "Untitled".to_owned(),
+        // Translators: The name of a volume without one
+        ("", _) => trc!("disk", "Untitled").to_owned(),
         (name, _) => name.to_owned(),
     }
 }
@@ -567,7 +571,10 @@ impl System for Mac {
             return Ok(Box::new(file));
         }
         let mut child = authopen(&[device.as_str()], Stdio::null(), Stdio::piped())?;
-        let out = child.stdout.take().ok_or("“authopen” has no output.")?;
+        let out = child
+            .stdout
+            .take()
+            .ok_or(tr!("“authopen” has no output."))?;
         Ok(Box::new(Reading(Ending(child), out)))
     }
 
@@ -578,7 +585,7 @@ impl System for Mac {
         }
         let arguments = ["-w", device.as_str()];
         let mut child = authopen(&arguments, Stdio::piped(), Stdio::null())?;
-        let input = child.stdin.take().ok_or("“authopen” has no input.")?;
+        let input = child.stdin.take().ok_or(tr!("“authopen” has no input."))?;
         Ok(Box::new(Writing(Ending(child), Some(input))))
     }
 
@@ -589,14 +596,17 @@ impl System for Mac {
         if let Some(error) = ran.error {
             return Err(error);
         }
-        let all = Plist::parse(&ran.out).ok_or("The answer of “hdiutil” couldn’t be read.")?;
+        let all = Plist::parse(&ran.out).ok_or(tr!(
+            "The answer of “{name}” couldn’t be read.",
+            name = "hdiutil"
+        ))?;
         // The first one is all of it, and the shortest.
         let entities = all.list("system-entities").iter();
         let devices = entities.map(|e| e.text("dev-entry"));
         devices
             .filter(|d| !d.is_empty())
             .min_by_key(String::len)
-            .ok_or_else(|| "There is nothing in this image that can be opened.".to_owned())
+            .ok_or_else(|| tr!("There is nothing in this image that can be opened.").to_owned())
     }
 }
 
@@ -617,7 +627,13 @@ fn authopen(arguments: &[&str], input: Stdio, output: Stdio) -> Result<Child, St
     let mut command = Command::new(AUTHOPEN);
     command.args(arguments).stdin(input).stdout(output);
     let child = command.stderr(Stdio::inherit()).spawn();
-    child.map_err(|e| format!("“authopen” couldn’t be started: {e}"))
+    child.map_err(|e| {
+        tr!(
+            "“{name}” couldn’t be started: {error}",
+            name = "authopen",
+            error = e
+        )
+    })
 }
 
 /// It doesn't go on without us.
@@ -653,7 +669,7 @@ impl Write for Direct {
 impl Sink for Direct {
     fn finish(self: Box<Self>) -> Result<(), String> {
         let end = self.0.sync_all();
-        end.map_err(|e| format!("Writing failed: {e}"))
+        end.map_err(|e| tr!("Writing failed: {error}", error = e))
     }
 }
 
@@ -678,7 +694,7 @@ impl Sink for Writing {
         self.1 = None;
         match (self.0).0.wait() {
             Ok(status) if status.success() => Ok(()),
-            _ => Err("macOS didn’t write everything to the disk.".to_owned()),
+            _ => Err(tr!("macOS didn’t write everything to the disk.").to_owned()),
         }
     }
 }

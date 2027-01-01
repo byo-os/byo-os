@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Stands in for the name of a screen that is shown on another computer
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "リモート"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "画面{number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "別のデバイス"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "別のコンピューター"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "この画面上のすべてが相手のコンピューターに表示されます。操作を許可すると、すべてのアプリとファイルも使えるようになります。メニューバーでいつでも共有を停止できます。"
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "「{name}」にこの画面の操作を許可しますか？"
+
+#. A button that lets someone see the screen, but not control it
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "表示のみ"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "リモートデスクトップ"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "管理者アクセスが開始されました"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "画面共有が開始されました"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "「{name}」に管理者アクセスがあります"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "「{name}」がこの画面を表示し、操作できます"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "「{name}」がこの画面を表示できます"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "「{name}」の接続を解除"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "画面を表示中"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "「{name}」に接続中…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "「{name}」での承認を待っています…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "「{name}」にこのコンピューターの画面が表示されています"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "「{name}」を待っています…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "「{name}」への表示を停止"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "共有を停止"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "画面を{count}台のデバイスと共有中です"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "画面共有"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "画面を表示できません"

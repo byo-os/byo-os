@@ -13,6 +13,7 @@ use byo_kit::props::get;
 use byo_kit::share;
 use byo_kit::spelling::Spelling;
 use byo_kit::text_tools::{self, Can, Item, TextTools};
+use byo_kit::tr;
 
 use crate::record;
 use crate::wire::Value;
@@ -253,11 +254,11 @@ impl Words {
             let all = guesses.iter().enumerate();
             first.extend(all.map(|(i, guess)| Item::new(format!("fix{i}"), guess.as_str())));
             if guesses.is_empty() {
-                first.push(Item::off("none", "No Guesses Found"));
+                first.push(Item::off("none", tr!("No Guesses Found")));
             }
             first.push(Item::Line("spelling-line"));
-            first.push(Item::new("learn", "Learn Spelling"));
-            first.push(Item::new("ignore", "Ignore Spelling"));
+            first.push(Item::new("learn", tr!("Learn Spelling")));
+            first.push(Item::new("ignore", tr!("Ignore Spelling")));
             first.push(Item::Line("spelling-line2"));
         }
         if let Some(look_up) = self.tools.look_up(&word) {
@@ -456,8 +457,8 @@ impl Words {
                 return self.ask(here.t, Asked::Write { name, seat, is_all }, true);
             }
             Asked::Write { is_all: false, .. } if is_empty => {
-                let text = "Select the text that you want to use Writing Tools for.";
-                self.warn(here, ("No text is selected", text), None);
+                let text = tr!("Select the text that you want to use Writing Tools for.");
+                self.warn(here, (tr!("No text is selected"), text), None);
             }
             Asked::Write { name, seat, .. } => return self.write(here, &name, &seat, text),
             Asked::Share(seat) if !is_empty => self.share(here, &seat, &text),
@@ -474,7 +475,7 @@ impl Words {
             }
             Asked::Replace { old, new } => {
                 if text != old || !here.can_change {
-                    self.warn(here, text_tools::CHANGED, Some(new));
+                    self.warn(here, text_tools::changed(), Some(new));
                     return Vec::new();
                 }
                 // As if someone had typed it, so the page hears about it, and it can be undone.
@@ -531,7 +532,7 @@ impl Words {
         }
         let new = get(props, "text").unwrap_or_default().to_owned();
         if !here.can_change || here.is_secret() {
-            self.warn(here, text_tools::CHANGED, Some(new));
+            self.warn(here, text_tools::changed(), Some(new));
             return Vec::new();
         }
         let asked = Asked::Replace {
@@ -545,7 +546,7 @@ impl Words {
     fn warn(&mut self, here: &Here, (title, text): (&str, &str), left: Option<String>) {
         let mut alert = Alert::new(title).text(text);
         if left.is_some() {
-            alert = alert.button("copy", "Copy New Text").cancel();
+            alert = alert.button("copy", tr!("Copy New Text")).cancel();
         }
         if let Some(window) = &here.window {
             alert = alert.parent(window);

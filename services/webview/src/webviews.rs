@@ -18,6 +18,7 @@ use byo_kit::objects::local;
 use byo_kit::out::{Image, SharedOut, clean, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 
 use crate::bridge::{Badge, News, What};
 use crate::downloads::{Downloads, Wish};
@@ -209,6 +210,7 @@ fn handled(is: bool) -> Vec<Prop> {
 impl WebViews {
     /// `client` is what we are called, and `data` where the folders of all apps are.
     pub fn new(out: SharedOut, client: String, data: PathBuf, start: Start) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.claim("web-view")?;
             em.observe_many(&[
@@ -435,7 +437,7 @@ impl WebViews {
         view.trouble = None;
         let (place, settings) = (view.place.clone(), &view.settings);
         let name = match settings.app.as_str() {
-            "" => "Website",
+            "" => tr!("Website"),
             name => name,
         };
         let app = (name.to_owned(), settings.app_id.clone());
@@ -595,7 +597,7 @@ impl WebViews {
             self.forget_page(n);
         }
         if has_crashed_often {
-            let text = "The browser engine crashed several times.";
+            let text = tr!("The browser engine crashed several times.");
             self.hubs[at].trouble = Some(Trouble::Failed(text.into()));
             self.show_trouble(at);
         } else {
@@ -857,7 +859,9 @@ impl WebViews {
         // Whatever is in a document of someone else, it has no address.
         if view.settings.is_untrusted || !is_allowed(url) {
             if !url.is_empty() {
-                view.trouble = Some(Trouble::Failed("This address can’t be opened here.".into()));
+                view.trouble = Some(Trouble::Failed(
+                    tr!("This address can’t be opened here.").into(),
+                ));
             }
             return;
         }
@@ -1716,50 +1720,50 @@ fn menu(view: &View, request: &Value) -> Vec<Vec<(&'static str, &'static str)>> 
     if has("link_navigation") {
         let mut link = Vec::new();
         if view.settings.wants("link") && !is_document {
-            link.push(("link-open", "Open Link in Browser"));
+            link.push(("link-open", tr!("Open Link in Browser")));
         }
-        link.push(("link-copy", "Copy Link"));
+        link.push(("link-copy", tr!("Copy Link")));
         if !is_document {
-            link.push(("link-save", "Save Link As…"));
+            link.push(("link-save", tr!("Save Link As…")));
         }
         groups.push(link);
     }
     if has("navigation") && request.get("kind").is("Image") {
         let mut image = Vec::new();
         if !is_document {
-            image.push(("thing-save", "Save Image As…"));
+            image.push(("thing-save", tr!("Save Image As…")));
         }
         if request.get("image_can_be_copied").flag() {
-            image.push(("image-copy", "Copy Image"));
+            image.push(("image-copy", tr!("Copy Image")));
         }
         groups.push(image);
     }
     let selected = request.get("selected_text").text();
     if request.get("is_editable").flag() {
-        groups.push(vec![("undo", "Undo"), ("redo", "Redo")]);
+        groups.push(vec![("undo", tr!("Undo")), ("redo", tr!("Redo"))]);
         groups.push(vec![
-            ("cut", "Cut"),
-            ("copy", "Copy"),
-            ("paste", "Paste"),
-            ("select-all", "Select All"),
+            ("cut", tr!("Cut")),
+            ("copy", tr!("Copy")),
+            ("paste", tr!("Paste")),
+            ("select-all", tr!("Select All")),
         ]);
     } else if !selected.trim().is_empty() {
-        groups.push(vec![("copy", "Copy")]);
+        groups.push(vec![("copy", tr!("Copy"))]);
     }
     groups.retain(|group: &Vec<_>| !group.is_empty());
     if groups.is_empty() {
         let mut steps = Vec::new();
         if view.can_back && !is_document {
-            steps.push(("back", "Back"));
+            steps.push(("back", tr!("Back")));
         }
         if view.can_forward && !is_document {
-            steps.push(("forward", "Forward"));
+            steps.push(("forward", tr!("Forward")));
         }
         if !is_document {
-            steps.push(("reload", "Reload"));
+            steps.push(("reload", tr!("Reload")));
             groups.push(steps);
         }
-        groups.push(vec![("select-all", "Select All")]);
+        groups.push(vec![("select-all", tr!("Select All"))]);
     }
     groups
 }

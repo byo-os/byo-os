@@ -6,6 +6,9 @@ use std::path::{Path, PathBuf};
 use byo_kit::widgets::Size;
 use serde::Deserialize;
 
+/// What they are called, and say about themselves, in other languages
+pub const TEXTS: byo_kit::localized::Domain = byo_kit::localized::Domain("widgets");
+
 /// A file with the widgets of one provider. Its name is that of the file.
 #[derive(Debug, Clone, Default, PartialEq, Deserialize)]
 #[serde(rename_all = "kebab-case", deny_unknown_fields)]

@@ -1,6 +1,7 @@
 //! What can be set, in the domain `containers`
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 pub const DOMAIN: &str = "containers";
 
@@ -8,12 +9,12 @@ pub const DOMAIN: &str = "containers";
 const TERMINAL: &str = "terminal";
 
 pub static CARDS: [Card; 1] = [Card {
-    title: "Logs",
+    title: tr_later!("Logs"),
     settings: &[
         setting(
             "log-lines",
             "1000",
-            "Lines to load",
+            tr_later!("Lines to load"),
             "",
             Control::Select(&[
                 ("200", "200"),
@@ -25,13 +26,21 @@ pub static CARDS: [Card; 1] = [Card {
         setting(
             "timestamps",
             "false",
-            "Show timestamps",
+            tr_later!("Show timestamps"),
             "",
             Control::Switch,
         ),
         // The one that was chosen last
-        setting("engine", "", "Engine", "", Control::Hidden),
-        setting("font-size", "14", "Font size", "", Control::Hidden).of(TERMINAL),
-        setting("font-family", "", "Font", "", Control::Hidden).of(TERMINAL),
+        // Translators: A program that runs containers, such as Docker
+        setting("engine", "", tr_later!("Engine"), "", Control::Hidden),
+        setting(
+            "font-size",
+            "14",
+            tr_later!("Font size"),
+            "",
+            Control::Hidden,
+        )
+        .of(TERMINAL),
+        setting("font-family", "", tr_later!("Font"), "", Control::Hidden).of(TERMINAL),
     ],
 }];

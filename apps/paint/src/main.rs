@@ -34,6 +34,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::{share, uri};
+use byo_kit::{tr, tr_later, trc_later};
 
 use board::Held;
 use draw::Common;
@@ -48,7 +49,13 @@ use window::{Ask, Edge, Sizing, Window};
 const APP: &str = "org.byo.Paint";
 const DOMAIN: &str = "paint";
 
-const FILTERS: &str = "Images:*.png *.jpg *.jpeg *.jpe *.jfif *.bmp *.dib *.webp *.gif *.tif *.tiff *.ico;All files:*";
+fn filters() -> String {
+    format!(
+        "{}:*.png *.jpg *.jpeg *.jpe *.jfif *.bmp *.dib *.webp *.gif *.tif *.tiff *.ico;{}:*",
+        tr!("Images"),
+        tr!("All files")
+    )
+}
 const FORMATS: &str = "PNG:*.png;JPEG:*.jpg *.jpeg *.jpe *.jfif;BMP:*.bmp *.dib;WebP:*.webp";
 
 /// How often it looks at the files
@@ -74,65 +81,69 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New", "Ctrl+N"),
-            ("new-clipboard", "New from Clipboard", "Ctrl+Shift+N"),
-            ("open", "Open…", "Ctrl+O"),
-            ("recent", "Open Recent", ""),
+            ("new", tr_later!("New"), "Ctrl+N"),
+            (
+                "new-clipboard",
+                tr_later!("New from Clipboard"),
+                "Ctrl+Shift+N",
+            ),
+            ("open", tr_later!("Open…"), "Ctrl+O"),
+            ("recent", tr_later!("Open Recent"), ""),
             LINE,
-            ("close", "Close", "Ctrl+W"),
-            ("save", "Save", "Ctrl+S"),
-            ("save-as", "Save As…", "Ctrl+Shift+S"),
-            ("revert", "Revert to Saved", "Ctrl+Alt+R"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
+            ("save", tr_later!("Save"), "Ctrl+S"),
+            ("save-as", tr_later!("Save As…"), "Ctrl+Shift+S"),
+            ("revert", tr_later!("Revert to Saved"), "Ctrl+Alt+R"),
             LINE,
-            ("share", "Share…", ""),
+            ("share", tr_later!("Share…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
-            ("cut", "Cut", "Ctrl+X"),
-            ("copy", "Copy", "Ctrl+C"),
-            ("paste", "Paste", "Ctrl+V"),
-            ("delete", "Delete", ""),
-            ("select-all", "Select All", "Ctrl+A"),
-            ("deselect", "Deselect", "Ctrl+Shift+A"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
+            ("cut", tr_later!("Cut"), "Ctrl+X"),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
+            ("paste", tr_later!("Paste"), "Ctrl+V"),
+            ("delete", tr_later!("Delete"), ""),
+            ("select-all", tr_later!("Select All"), "Ctrl+A"),
+            ("deselect", tr_later!("Deselect"), "Ctrl+Shift+A"),
         ],
     ),
     (
-        "Image",
+        trc_later!("menu", "Image"),
         &[
-            ("crop", "Crop to Selection", "Ctrl+K"),
-            ("resize", "Resize…", "Ctrl+Alt+I"),
-            ("canvas", "Canvas Size…", "Ctrl+Alt+C"),
+            ("crop", tr_later!("Crop to Selection"), "Ctrl+K"),
+            ("resize", tr_later!("Resize…"), "Ctrl+Alt+I"),
+            ("canvas", tr_later!("Canvas Size…"), "Ctrl+Alt+C"),
             LINE,
-            ("turn-left", "Rotate Left", "Ctrl+L"),
-            ("turn-right", "Rotate Right", "Ctrl+R"),
-            ("turn-around", "Rotate 180°", ""),
-            ("flip-across", "Flip Horizontal", ""),
-            ("flip-down", "Flip Vertical", ""),
+            ("turn-left", tr_later!("Rotate Left"), "Ctrl+L"),
+            ("turn-right", tr_later!("Rotate Right"), "Ctrl+R"),
+            ("turn-around", tr_later!("Rotate 180°"), ""),
+            ("flip-across", tr_later!("Flip Horizontal"), ""),
+            ("flip-down", tr_later!("Flip Vertical"), ""),
             LINE,
-            ("invert", "Invert Colors", "Ctrl+Shift+I"),
-            ("clear", "Transparent Background", ""),
+            ("invert", tr_later!("Invert Colors"), "Ctrl+Shift+I"),
+            ("clear", tr_later!("Transparent Background"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("zoom-in", "Zoom In", "Ctrl++"),
-            ("zoom-out", "Zoom Out", "Ctrl+-"),
-            ("actual", "Actual Size", "Ctrl+0"),
-            ("fit", "Zoom to Fit", "Ctrl+9"),
+            ("zoom-in", tr_later!("Zoom In"), "Ctrl++"),
+            ("zoom-out", tr_later!("Zoom Out"), "Ctrl+-"),
+            ("actual", tr_later!("Actual Size"), "Ctrl+0"),
+            ("fit", tr_later!("Zoom to Fit"), "Ctrl+9"),
             LINE,
-            ("grid", "Pixel Grid", "Ctrl+'"),
+            ("grid", tr_later!("Pixel Grid"), "Ctrl+'"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "F11"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Full Screen"), "F11"),
         ],
     ),
 ];
@@ -232,7 +243,7 @@ fn pasted(props: &[Prop]) -> Result<Vec<u8>, String> {
         (Some(text), ..) => Ok(text.as_bytes().to_vec()),
         (_, Some(data), _) => BASE64_STANDARD.decode(data).map_err(|e| format!("{e}.")),
         (.., Some(path)) => byo::memory::read(path, LARGEST_PASTE).map_err(|e| format!("{e}.")),
-        _ => Err("There is no image on the clipboard.".into()),
+        _ => Err(tr!("There is no image on the clipboard.").into()),
     }
 }
 
@@ -254,8 +265,15 @@ impl App {
             ];
             em.upsert("setting", "set-recent", &props)
         });
-        let settings = Settings::new(DOMAIN, APP, "Paint", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            DOMAIN,
+            APP,
+            byo_kit::tr_later!("Paint"),
+            &settings::CARDS,
+        );
         settings.start(&out);
+        byo_kit::formats::observe(&out);
         Self {
             out,
             sender,
@@ -421,8 +439,8 @@ impl App {
     fn unnamed(&mut self) -> String {
         self.count += 1;
         match self.count {
-            1 => "Untitled".to_owned(),
-            count => format!("Untitled {count}"),
+            1 => tr!("Untitled").to_owned(),
+            count => tr!("Untitled {count}", count),
         }
     }
 
@@ -451,7 +469,7 @@ impl App {
                 self.page(|page| page.message("activate", &format!("w{n}"), &[]));
                 continue;
             }
-            let title = format!("Opening “{}”", file::name_of(&path));
+            let title = tr!("Opening “{name}”", name = file::name_of(&path));
             self.work(title, move || {
                 let result = file::open(&path);
                 Done::Opened(path, result)
@@ -468,7 +486,7 @@ impl App {
                 }
             }
             Err(why) => {
-                let title = format!("“{}” couldn’t be opened", file::name_of(&path));
+                let title = tr!("“{name}” couldn’t be opened", name = file::name_of(&path));
                 self.fail(None, title, why);
             }
         }
@@ -593,7 +611,7 @@ impl App {
         let state = window.board.sheet.state();
         let image = window.board.sheet.image().clone();
         window.is_saving = true;
-        let title = format!("Saving “{}”", file::name_of(&path));
+        let title = tr!("Saving “{name}”", name = file::name_of(&path));
         self.work(title, move || {
             let data = file::encode(&image, format, quality, pixels::WHITE);
             let result = match data {
@@ -639,7 +657,7 @@ impl App {
             Err(Problem::Changed) => self.ask(n, Ask::Conflict),
             Err(Problem::Other(why)) => {
                 self.stay(n);
-                let title = format!("“{}” couldn’t be saved", file::name_of(&path));
+                let title = tr!("“{name}” couldn’t be saved", name = file::name_of(&path));
                 self.ask(n, Ask::Error(title, why));
             }
         }
@@ -661,8 +679,8 @@ impl App {
         let mut props = vec![
             val("parent", format!("w{n}")),
             val("mode", "save"),
-            val("title", "Save As"),
-            val("accept", "Save"),
+            val("title", tr!("Save As")),
+            val("accept", tr!("Save")),
             val("name", file::suggestion(&window.name, window.format)),
             val("filters", FORMATS),
             val("filter", window.format.unwrap_or(Format::Png).label()),
@@ -693,7 +711,7 @@ impl App {
         let Some(path) = path else {
             return;
         };
-        let title = format!("Opening “{}”", file::name_of(&path));
+        let title = tr!("Opening “{name}”", name = file::name_of(&path));
         self.work(title, move || Done::Reloaded(n, file::open(&path)));
     }
 
@@ -752,7 +770,7 @@ impl App {
         }
         let image = window.board.sheet.image().clone();
         let seat = seat.to_owned();
-        self.work("Preparing Image".into(), move || {
+        self.work(tr!("Preparing Image").into(), move || {
             Done::Shared(
                 n,
                 seat,
@@ -772,7 +790,7 @@ impl App {
             Ok(what) => self.page(|page| {
                 share::ask(&format!("share{n}"), &format!("w{n}"), what, seat, page);
             }),
-            Err(why) => self.fail(Some(n), "The image couldn’t be shared".into(), why),
+            Err(why) => self.fail(Some(n), tr!("The image couldn’t be shared").into(), why),
         }
     }
 
@@ -850,7 +868,7 @@ impl App {
         };
         let image = window.board.copy();
         let id = format!("copy{}", self.number());
-        let props = with_seat(vec![val("types", PNG), val("name", "Image")], seat);
+        let props = with_seat(vec![val("types", PNG), val("name", tr!("Image"))], seat);
         let copied = Copied {
             id: id.clone(),
             seat: seat.to_owned(),
@@ -868,7 +886,7 @@ impl App {
         });
         self.refuse(old);
         self.renew();
-        self.work("Copying Image".into(), move || {
+        self.work(tr!("Copying Image").into(), move || {
             let data = file::encode(&image, Format::Png, 100, pixels::WHITE);
             let file = data.and_then(|data| in_memory(&data).map_err(|e| format!("{e}.")));
             Done::Copied(id, file)
@@ -1006,7 +1024,7 @@ impl App {
             }
             Asked::Pasted(n) => (n, None),
         };
-        self.work("Pasting Image".into(), move || {
+        self.work(tr!("Pasting Image").into(), move || {
             let image = match paths.first() {
                 Some(path) => file::open(path).map(|opened| opened.image),
                 None => data.and_then(|data| file::decode(&data)),
@@ -1018,7 +1036,7 @@ impl App {
     fn insert(&mut self, n: Option<u64>, at: Option<(i32, i32)>, image: Result<Image, String>) {
         let image = match image {
             Ok(image) => image,
-            Err(why) => return self.fail(n, "The image couldn’t be pasted".into(), why),
+            Err(why) => return self.fail(n, tr!("The image couldn’t be pasted").into(), why),
         };
         let Some(n) = n else {
             let name = self.unnamed();
@@ -1110,7 +1128,7 @@ impl App {
                     val("parent", format!("w{n}")),
                     val("mode", "open"),
                     flag("multiple"),
-                    val("filters", FILTERS),
+                    val("filters", filters()),
                 ];
                 let folder = window.folder.as_ref();
                 props.extend(folder.map(|f| val("folder", f.to_string_lossy())));
@@ -1313,17 +1331,17 @@ impl App {
         };
         let is_selected = window.board.selection.is_some();
         let items: [context::Item; 11] = [
-            ("cut", "Cut", is_selected),
-            ("copy", "Copy", true),
-            ("paste", "Paste", self.can_paste()),
-            ("delete", "Delete", is_selected),
+            ("cut", tr!("Cut"), is_selected),
+            ("copy", tr!("Copy"), true),
+            ("paste", tr!("Paste"), self.can_paste()),
+            ("delete", tr!("Delete"), is_selected),
             ("-", "", true),
-            ("select-all", "Select All", true),
-            ("crop", "Crop to Selection", is_selected),
+            ("select-all", tr!("Select All"), true),
+            ("crop", tr!("Crop to Selection"), is_selected),
             ("-", "", true),
-            ("turn-right", "Rotate Right", true),
-            ("flip-across", "Flip Horizontal", true),
-            ("flip-down", "Flip Vertical", true),
+            ("turn-right", tr!("Rotate Right"), true),
+            ("flip-across", tr!("Flip Horizontal"), true),
+            ("flip-down", tr!("Flip Vertical"), true),
         ];
         self.popup = Some(n);
         self.page(|page| context::open("popup", props, &items, page));
@@ -1611,7 +1629,7 @@ impl App {
                 }
             }
             Done::Reloaded(n, Err(why)) => {
-                self.fail(Some(n), "The file couldn’t be opened".into(), why);
+                self.fail(Some(n), tr!("The file couldn’t be opened").into(), why);
             }
             Done::Saved(n, path, format, state, result) => {
                 self.written(n, path, format, state, result);

@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "New Moon"
+msgstr "ماه نو"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Crescent"
+msgstr "هلال فزاینده"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "First Quarter"
+msgstr "تربیع اول"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Gibbous"
+msgstr "کوژماه فزاینده"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full Moon"
+msgstr "ماه کامل"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Gibbous"
+msgstr "کوژماه کاهنده"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Last Quarter"
+msgstr "تربیع آخر"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Crescent"
+msgstr "هلال کاهنده"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "{share} illuminated"
+msgstr "{share} روشن"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full moon in {count} day"
+msgid_plural "Full moon in {count} days"
+msgstr[0] "ماه کامل تا {count} روز دیگر"
+msgstr[1] "ماه کامل تا {count} روز دیگر"
+
+#: services/widgets/tiny/src/photo.rs
+msgid "No Photos"
+msgstr "عکسی نیست"
+
+#. Counts down a time and then rings
+#: services/widgets/tiny/src/timer.rs
+msgid "Timer"
+msgstr "زمان‌سنج"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "The timer for {count} minute has ended."
+msgid_plural "The timer for {count} minutes has ended."
+msgstr[0] "زمان‌سنج {count} دقیقه‌ای پایان یافت."
+msgstr[1] "زمان‌سنج {count} دقیقه‌ای پایان یافت."
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Time’s Up"
+msgstr "زمان تمام شد"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Start Again"
+msgstr "شروع دوباره"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Button {number, number}"
+msgstr "دکمهٔ {number, number}"
+
+#: services/widgets/tiny/src/timer.rs
+msgctxt "minutes"
+msgid "min"
+msgstr "دقیقه"
+
+#: services/widgets/tiny/src/word.rs
+msgid "WORD OF THE DAY"
+msgstr "واژهٔ روز"
+
+#: services/widgets/tiny/src/word.rs
+msgid "Get a dictionary in the app Dictionary to see what it means."
+msgstr "برای دیدن معنی آن، واژه‌نامه‌ای در برنامهٔ واژه‌نامه دریافت کنید."

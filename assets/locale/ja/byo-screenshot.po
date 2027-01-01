@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/screenshot/src/main.rs
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+#: apps/screenshot/src/main.rs
+msgid "Screenshots aren’t available"
+msgstr "スクリーンショットを利用できません"
+
+#: apps/screenshot/src/main.rs
+msgid "byo-capture isn’t running."
+msgstr "byo-captureが動作していません。"

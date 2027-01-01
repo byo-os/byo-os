@@ -1,0 +1,224 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "서버가 변경되었습니다. 다시 시도하세요."
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "서버에 연결할 수 없습니다."
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "서버에서 잘못된 응답을 보냈습니다."
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "서버에서 요청을 거부했습니다."
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "서버가 사용 중입니다. 나중에 다시 시도하세요."
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "서버에서 오류를 보고했습니다."
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "장소가 없습니다."
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "장소가 존재하지 않습니다."
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "실행 취소할 항목이 없습니다."
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "좌표가 유효하지 않습니다."
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "이름이 없습니다."
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "검색할 텍스트가 없습니다."
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "날씨 데이터 제공: MET Norway"
+
+#: services/weather/src/symbols.rs
+msgctxt "sky"
+msgid "Clear"
+msgstr "맑음"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "대체로 맑음"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "구름 조금"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "흐림"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "안개"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "비"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "비와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "소나기"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "소나기와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "약한 비"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "약한 비와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "약한 소나기"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "약한 소나기와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "강한 비"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "강한 비와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "강한 소나기"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "강한 소나기와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "진눈깨비"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "진눈깨비와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "소낙성 진눈깨비"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "소낙성 진눈깨비와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "약한 진눈깨비"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "약한 진눈깨비와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "약한 소낙성 진눈깨비"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "약한 소낙성 진눈깨비와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "강한 진눈깨비"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "강한 진눈깨비와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "강한 소낙성 진눈깨비"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "강한 소낙성 진눈깨비와 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "눈"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "눈과 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "소낙눈"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "소낙눈과 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "약한 눈"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "약한 눈과 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "약한 소낙눈"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "약한 소낙눈과 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "강한 눈"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "강한 눈과 천둥"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "강한 소낙눈"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "강한 소낙눈과 천둥"

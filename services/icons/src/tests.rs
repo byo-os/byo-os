@@ -351,3 +351,17 @@ fn look_at_tiles() {
         }
     }
 }
+
+#[test]
+fn libraries_have_different_names_for_the_same() {
+    // They are fetched, so there may be none.
+    let Some(ours) = icons::file_of("sf:arrow.left", 32) else {
+        return;
+    };
+    for name in ["md:arrow_back", "fluent:Back"] {
+        let names = names_of(name).join(" ");
+        assert_eq!(icons::file_of(&names, 32).as_ref(), Some(&ours), "{names}");
+        assert!(icons::by_name(&names, 32).is_some(), "{names}");
+    }
+    assert_eq!(names_of("fd:go-next  sf:plus"), ["fd:go-next", "sf:plus"]);
+}

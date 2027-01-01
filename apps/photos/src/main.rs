@@ -41,7 +41,8 @@ use byo_kit::ranges;
 use byo_kit::routes;
 use byo_kit::settings::{Heard, OWN, Settings};
 use byo_kit::task::Task;
-use byo_kit::trash;
+use byo_kit::{tr, tr_later, tr_now, trn};
+use byo_kit::{trash, trc};
 use jiff::civil::Date;
 
 use draw::{Menu, Nothing, SIZES, Side};
@@ -238,11 +239,18 @@ impl App {
         library: Library,
         index: Option<PathBuf>,
     ) -> Self {
-        let settings = Settings::new(settings::DOMAIN, APP, "Photos", &settings::CARDS)
-            .with_own(draw::FOLDERS_HEIGHT);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Photos"),
+            &settings::CARDS,
+        )
+        .with_own(draw::FOLDERS_HEIGHT);
         settings.start(&out);
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
-            em.observe_many(&["opener", "appearance", byo_kit::formats::OBSERVED])?;
+            em.observe_many(&["opener", "appearance"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let tell = sender.clone();
@@ -368,7 +376,7 @@ impl App {
 
     fn tell(&self, summary: &str, body: &str) {
         let note = [
-            val("app", "Photos"),
+            val("app", tr!("Photos")),
             val("app-id", APP),
             val("summary", summary),
             val("body", body),
@@ -450,10 +458,7 @@ impl App {
             return None;
         }
         Some(match level {
-            Level::Days => photo
-                .taken
-                .strftime(&byo_kit::formats::shown("%-d %B"))
-                .to_string(),
+            Level::Days => byo_kit::formats::time(photo.taken, "%-d %B"),
             _ => words::month(photo.taken),
         })
     }
@@ -606,11 +611,11 @@ impl App {
         let place = Side::Place;
         let mut sides = vec![place(Place::All), place(Place::Favorites)];
         sides.extend([Place::Videos, Place::Places, Place::Edited].map(place));
-        sides.push(Side::Heading("Albums"));
+        sides.push(Side::Albums);
         let albums = library.albums.iter();
         sides.extend(albums.map(|a| place(Place::Album(a.id.clone()))));
         if !self.cards.is_empty() {
-            sides.push(Side::Heading("Devices"));
+            sides.push(Side::Devices);
             sides.extend(
                 self.cards
                     .iter()
@@ -632,11 +637,12 @@ impl App {
 
     fn name_of(&self, place: &Place) -> String {
         match place {
-            Place::All => "Library".to_owned(),
-            Place::Favorites => "Favorites".to_owned(),
-            Place::Videos => "Videos".to_owned(),
-            Place::Edited => "Edited".to_owned(),
-            Place::Places => "Places".to_owned(),
+            // Translators: All photos and videos that there are
+            Place::All => tr!("Library").to_owned(),
+            Place::Favorites => tr!("Favorites").to_owned(),
+            Place::Videos => tr!("Videos").to_owned(),
+            Place::Edited => trc!("photos", "Edited").to_owned(),
+            Place::Places => tr!("Places").to_owned(),
             Place::Album(id) => self
                 .library
                 .album(id)
@@ -677,17 +683,14 @@ impl App {
     }
 
     /// What something in a menu is called now
-    fn label(&self, name: &str, label: &str) -> String {
-        let undone = |step: Option<&Step>| match step {
-            Some(step) => format!("{label} {}", step.label()),
-            None => label.to_owned(),
-        };
+    fn label(&self, name: &str, label: &'static str) -> String {
+        let label = tr_now!(label);
         match name {
-            "favorite" if self.are_favorites() => "Remove from Favorites".to_owned(),
-            "info" if self.has_info => "Hide Info".to_owned(),
-            "full" if self.is_full => "Exit Full Screen".to_owned(),
-            "undo" => undone(self.undo.last()),
-            "redo" => undone(self.redo.last()),
+            "favorite" if self.are_favorites() => tr!("Remove from Favorites").to_owned(),
+            "info" if self.has_info => tr!("Hide Info").to_owned(),
+            "full" if self.is_full => tr!("Exit Full Screen").to_owned(),
+            "undo" => self.undo.last().map_or(label, Step::undo).to_owned(),
+            "redo" => self.redo.last().map_or(label, Step::redo).to_owned(),
             _ => label.to_owned(),
         }
     }
@@ -695,21 +698,32 @@ impl App {
     /// What goes on, in one line
     fn notice(&self) -> Option<String> {
         if self.exporting > 0 {
-            let count = words::count(self.exporting, "item");
-            return Some(format!("Exporting {count}…"));
+            let count = self.exporting;
+            return Some(trn!(
+                "Exporting {count} item…",
+                "Exporting {count} items…",
+                count
+            ));
         }
         if self.importing.is_some() {
-            return Some("Importing…".to_owned());
+            return Some(tr!("Importing…").to_owned());
         }
         if self.is_card() {
             return None;
         }
         if let Some((done, all)) = self.reading {
-            return Some(format!("Loading photos: {done} of {all}"));
+            return Some(tr!(
+                "Loading photos: {done, number} of {all, number}",
+                done,
+                all
+            ));
         }
         // Not everyone has the folder that is looked into without being asked.
         let folder = self.missing.first().filter(|f| **f != default_folder())?;
-        Some(format!("The folder “{}” isn’t available.", name_of(folder)))
+        Some(tr!(
+            "The folder “{folder}” isn’t available.",
+            folder = name_of(folder)
+        ))
     }
 
     fn nothing(&self) -> Nothing {
@@ -717,28 +731,37 @@ impl App {
             Place::Card(path) => {
                 let card = self.cards.iter().find(|c| c.path == *path);
                 match card.is_some_and(|c| c.is_read) {
-                    true => ("No Photos on This Device", ""),
-                    false => ("Loading Photos…", ""),
+                    true => (tr!("No Photos on This Device"), ""),
+                    false => (tr!("Loading Photos…"), ""),
                 }
             }
-            _ if self.library.photos.is_empty() && self.is_scanning => ("Loading Photos…", ""),
+            _ if self.library.photos.is_empty() && self.is_scanning => (tr!("Loading Photos…"), ""),
             _ if self.library.photos.is_empty() => {
-                let text = "Add a folder that contains photos, or import them from a camera.";
+                let text = tr!("Add a folder that contains photos, or import them from a camera.");
                 return Nothing {
-                    title: "No Photos",
+                    title: tr!("No Photos"),
                     text,
-                    buttons: &[("add-folder", "Add Folder…"), ("import", "Import…")],
+                    buttons: &[
+                        ("add-folder", tr_later!("Add Folder…")),
+                        ("import", tr_later!("Import…")),
+                    ],
                 };
             }
             Place::Favorites => (
-                "No Favorites",
-                "Select a photo and press the heart to add it here.",
+                tr!("No Favorites"),
+                tr!("Select a photo and press the heart to add it here."),
             ),
-            Place::Videos => ("No Videos", ""),
-            Place::Edited => ("No Edited Photos", ""),
-            Place::Places => ("No Places", "Photos that contain a location appear here."),
-            Place::Album(_) => ("No Photos", "Drag photos here to add them to this album."),
-            Place::All => ("No Photos", ""),
+            Place::Videos => (tr!("No Videos"), ""),
+            Place::Edited => (tr!("No Edited Photos"), ""),
+            Place::Places => (
+                tr!("No Places"),
+                tr!("Photos that contain a location appear here."),
+            ),
+            Place::Album(_) => (
+                tr!("No Photos"),
+                tr!("Drag photos here to add them to this album."),
+            ),
+            Place::All => (tr!("No Photos"), ""),
         };
         Nothing {
             title,
@@ -990,13 +1013,17 @@ impl App {
             return;
         }
         if let Err(e) = std::fs::create_dir_all(&to) {
-            return self.tell("The photos couldn’t be imported", &trash::describe(&e));
+            return self.tell(tr!("The photos couldn’t be imported"), &trash::describe(&e));
         }
         let stop = Arc::new(AtomicBool::new(false));
         let total: u64 = photos.iter().map(|p| p.size).sum();
-        let count = words::count(photos.len(), "item");
+        let title = trn!(
+            "Importing {count} item",
+            "Importing {count} items",
+            photos.len()
+        );
         let props = [
-            val("title", format!("Importing {count}")),
+            val("title", title),
             val("total", total.to_string()),
             val("unit", "bytes"),
             val("app-id", APP),
@@ -1029,7 +1056,7 @@ impl App {
                     self.page(|page| importing.task.end(page));
                 }
                 if let Some(trouble) = trouble {
-                    self.tell("Some items couldn’t be imported", &trouble);
+                    self.tell(tr!("Some items couldn’t be imported"), &trouble);
                 }
                 if count > 0 {
                     self.scan();
@@ -1214,12 +1241,16 @@ impl App {
                 Ok(place) => gone.push((place, file)),
                 Err(e) => {
                     let why = trash::describe(&e);
-                    trouble = Some(format!("“{}” is still there. {why}", name_of(&file)));
+                    trouble = Some(tr!(
+                        "“{name}” is still there. {why}",
+                        name = name_of(&file),
+                        why
+                    ));
                 }
             }
         }
         if let Some(trouble) = trouble {
-            self.tell("Some items couldn’t be moved to the Trash", &trouble);
+            self.tell(tr!("Some items couldn’t be moved to the Trash"), &trouble);
         }
         let names: HashSet<&File> = gone.iter().map(|(_, file)| file).collect();
         self.library.photos.retain(|p| !names.contains(&p.path));
@@ -1237,12 +1268,16 @@ impl App {
                 Ok(()) => back.push(to),
                 Err(e) => {
                     let why = trash::describe(&e);
-                    trouble = Some(format!("“{}” is still in the Trash. {why}", name_of(&to)));
+                    trouble = Some(tr!(
+                        "“{name}” is still in the Trash. {why}",
+                        name = name_of(&to),
+                        why
+                    ));
                 }
             }
         }
         if let Some(trouble) = trouble {
-            self.tell("Some items couldn’t be put back", &trouble);
+            self.tell(tr!("Some items couldn’t be put back"), &trouble);
         }
         // They are found again where they were.
         self.scan();
@@ -1280,7 +1315,7 @@ impl App {
                 Ok(()) => edit.is_ready = true,
                 Err(why) => {
                     let text = format!("“{}” can’t be changed. {why}", name_of(&file));
-                    self.tell("The photo couldn’t be edited", &text);
+                    self.tell(tr!("The photo couldn’t be edited"), &text);
                 }
             },
             // There is a newer one already.
@@ -1382,10 +1417,10 @@ impl App {
 
     fn ask_to_discard(&self) {
         self.page(|page| {
-            Alert::new("Save your changes to this photo?")
-                .text("The original photo isn’t changed.")
-                .danger("discard", "Don’t Save")
-                .button("save", "Save")
+            Alert::new(tr!("Save your changes to this photo?"))
+                .text(tr!("The original photo isn’t changed."))
+                .danger("discard", tr!("Don’t Save"))
+                .button("save", tr!("Save"))
                 .cancel()
                 .parent("w")
                 .put("discard", page);
@@ -1480,8 +1515,10 @@ impl App {
         let edit = |p: &&Photo| self.library.edits.get(&p.path);
         let is_waiting = self.chosen().iter().filter_map(edit).any(|e| !e.is_ready);
         if is_waiting {
-            let text = "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited.";
-            self.tell("Some edits aren’t finished yet", text);
+            let text = tr!(
+                "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+            );
+            self.tell(tr!("Some edits aren’t finished yet"), text);
         }
         is_waiting
     }
@@ -1507,9 +1544,9 @@ impl App {
 
     fn ask_files(&mut self, asked: Asked) {
         let (title, accept) = match asked {
-            Asked::Folder => ("Add a Folder to Photos", "Add"),
-            Asked::Source => ("Choose Where to Import From", "Choose"),
-            Asked::Export => ("Export To", "Export"),
+            Asked::Folder => (tr!("Add a Folder to Photos"), tr!("Add")),
+            Asked::Source => (tr!("Choose Where to Import From"), tr!("Choose")),
+            Asked::Export => (tr!("Export To"), tr!("Export")),
         };
         let parent = match self.settings.is_open() && matches!(asked, Asked::Folder) {
             true => "preferences",
@@ -1802,9 +1839,9 @@ impl App {
             return;
         };
         self.page(|page| {
-            Alert::new("Rename this place")
-                .field(&group.name, "Name")
-                .button("rename", "Rename")
+            Alert::new(tr!("Rename this place"))
+                .field(&group.name, tr!("Name"))
+                .button("rename", tr!("Rename"))
                 .cancel()
                 .parent("w")
                 .put("place-name", page);
@@ -2102,8 +2139,6 @@ impl App {
                 self.opener = Some(id.to_string());
             }
             Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
-            // Dates are written in another way.
-            Command::Upsert { kind, .. } if kind == byo_kit::formats::OBSERVED => self.draw(),
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 device::expect(device::says_phone(&props));
                 self.set_phone(device::is_phone("w"));
@@ -2164,7 +2199,14 @@ impl App {
 
     fn hear(&mut self, input: Input) {
         match input {
-            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Commands(commands) => {
+                // Dates are written in another way, or it is another language.
+                if byo_kit::formats::is_new(&commands) {
+                    self.page(|page| page.patch("app-window", "w", &[val("title", tr!("Photos"))]));
+                    self.draw();
+                }
+                commands.into_iter().for_each(|c| self.command(c));
+            }
             // The orchestrator is gone, and with it all that one could see.
             Input::Gone => {}
             Input::Scan(number, news) => {
@@ -2191,7 +2233,7 @@ impl App {
             Input::Exported(trouble) => {
                 self.exporting = 0;
                 if let Some(trouble) = trouble {
-                    self.tell("Some items couldn’t be exported", &trouble);
+                    self.tell(tr!("Some items couldn’t be exported"), &trouble);
                 }
                 self.draw();
             }

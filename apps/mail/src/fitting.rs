@@ -65,7 +65,7 @@ impl Mail {
         self.next += 1;
         let number = self.next;
         let props = [
-            val("class", "absolute left-0 top-0 flex-col gap-3 opacity-0"),
+            val("class", "absolute start-0 top-0 flex-col gap-3 opacity-0"),
             val("width", (f64::from(width) - 2.0 * PADDING).to_string()),
             val("pointer-events", "none"),
             val("events", "resize"),

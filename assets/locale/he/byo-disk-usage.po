@@ -1,0 +1,262 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "סריקה חדשה"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "סריקת תיקייה…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "סריקה חוזרת"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "עצירת הסריקה"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "סריקה חוזרת של התיקייה שנבחרה"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "העתקת הנתיב"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "רשימה ומפה"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "מפה בלבד"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "רשימה בלבד"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "בחירת התיקייה המכילה"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "הצגה או הסתרה של סרגל הצד"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "חלק יחסי"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "שימוש בדיסק"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "סוגים"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "מפת הקבצים"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "תצוגה"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "אמצעי אחסון"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "לא נמצאו אמצעי אחסון"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "תיקיות"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "תיקיית הבית"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "סריקה"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "תיקייה אחרת"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free} זמינים מתוך {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "סריקת ״{name}״"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "לא ניתן היה לקרוא את ״{name}״."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "לא ניתן היה לקרוא חלק מהתיקיות, ולכן הגדלים שלהן חסרים."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "הסריקה נעצרה, ולכן הגדלים אינם שלמים."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "לא ניתן לקריאה"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "אמצעי אחסון אחר"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "נספר במקום אחר"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "בענן"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "לא נסרק"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "קישור"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "קבצים קטנים ב-{path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "ביטול ההעברה לפח"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "ביצוע שוב של ההעברה לפח"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "לא ניתן היה לשחזר את ״{name}״"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "לא ניתן היה להעביר את ״{name}״ לפח"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "שמע"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "תמונות"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "ארכיונים ואימג׳ים של דיסקים"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "יישומים"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "קוד מקור"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "נתונים"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "לא ניתן לפתוח את ״{name}״"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "השם שלו מכיל תווים שאינם נתמכים."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "בחירת תיקייה"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "״{name}״ הועבר לפח. רוקנו את הפח כדי לפנות את המקום שהוא תופס."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "אין יישום לסוג הקובץ הזה."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "לא ניתן היה לפתוח את הפריט"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "גדלים"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "גודל בדיסק"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "גודל הקובץ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "הכללת אמצעי אחסון אחרים"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "חל על הסריקה הבאה"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "דיסק מקומי"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "קובץ אחד"
+msgstr[1] "שני קבצים"
+msgstr[2] "{count} קבצים"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#~ msgid "View"
+#~ msgstr "תצוגה"
+
+#~ msgid "Link"
+#~ msgstr "קישור"

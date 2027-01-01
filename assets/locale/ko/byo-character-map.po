@@ -1,0 +1,126 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "코드 포인트 복사"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "HTML용으로 복사"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "이름 복사"
+
+#. Adds this to the favorites, or removes it
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "즐겨찾기"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "블록에서 보기"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "코드 포인트"
+
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Block"
+msgstr "블록"
+
+#. A writing system, such as Latin or Arabic
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "문자 체계"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "범주"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "이모티콘 버전"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "이스케이프 시퀀스"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "문자표"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "정보"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "이모티콘"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "기호"
+
+#. Writing systems, such as Latin and Arabic
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "문자 체계"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "블록"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "문자 {count}개"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "범주"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "즐겨찾기에서 제거"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "즐겨찾기에 추가"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "이름, 코드 또는 문자"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "세부사항을 보려면 문자를 선택하세요"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "다른 이름"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "키워드"
+
+#. A heading above characters that are related to this one
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Related"
+msgstr "관련 문자"
+
+#~ msgid "Related"
+#~ msgstr "관련 문자"
+
+#~ msgid "Block"
+#~ msgstr "블록"

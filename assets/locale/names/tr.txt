@@ -1,0 +1,936 @@
+# From Unicode CLDR 49.1 (Unicode License v3), made by cldr.py
+l aa Afar
+l ab Abhazca
+l ace Açece
+l ach Acoli
+l ada Adangme
+l ady Adigece
+l ae Avestçe
+l aeb Tunus Arapçası
+l af Afrikaanca
+l afh Afrihili
+l agq Aghem
+l ain Aynuca
+l ak Akan
+l akk Akad Dili
+l akz Alabamaca
+l ale Aleut dili
+l aln Gheg Arnavutçası
+l alt Güney Altayca
+l am Amharca
+l an Aragonca
+l ang Eski İngilizce
+l ann Obolo dili
+l anp Angika
+l ar Arapça
+l arc Aramice
+l arn Mapuçe dili
+l aro Araona
+l arp Arapaho dili
+l arq Cezayir Arapçası
+l ars Necd Arapçası
+l arw Arawak Dili
+l ary Fas Arapçası
+l arz Mısır Arapçası
+l as Assamca
+l asa Asu
+l ase Amerikan İşaret Dili
+l ast Asturyasça
+l atj Atikamekçe
+l av Avar dili
+l avk Kotava
+l awa Awadhi
+l ay Aymara
+l az Azerbaycan dili
+l ba Başkırtça
+l bal Beluçça
+l ban Bali dili
+l bar Bavyera dili
+l bas Basa Dili
+l bax Bamun
+l bbc Batak Toba
+l bbj Ghomala
+l be Belarusça
+l bej Beja dili
+l bem Bemba
+l bew Betawi
+l bez Bena
+l bfd Bafut
+l bfq Badaga
+l bg Bulgarca
+l bgc Haryanvi dili
+l bgn Batı Balochi
+l bho Arayanice
+l bi Bislama
+l bik Bikol
+l bin Bini
+l bjn Banjar Dili
+l bkm Kom
+l bla Karaayak dili
+l blo Aniice
+l bm Bambara
+l bn Bengalce
+l bo Tibetçe
+l bpy Bishnupriya
+l bqi Bahtiyari
+l br Bretonca
+l bra Braj
+l brh Brohice
+l brx Bodo
+l bs Boşnakça
+l bss Akoose
+l bua Buryatça
+l bug Bugis
+l bum Bulu
+l byn Blin
+l byv Medumba
+l ca Katalanca
+l cad Kado dili
+l car Carib
+l cay Kayuga dili
+l cch Atsam
+l ccp Chakma
+l ce Çeçence
+l ceb Sebuano dili
+l cgg Kiga
+l ch Çamorro dili
+l chb Çibça dili
+l chg Çağatayca
+l chk Chuukese
+l chm Mari dili
+l chn Çinuk dili
+l cho Çoktav dili
+l chp Çipevya dili
+l chr Çerokice
+l chy Şayence
+l ckb Orta Kürtçe
+l clc Çilkotince
+l co Korsikaca
+l cop Kıptice
+l cps Capiznon
+l cr Krice
+l crg Michif dili
+l crh Kırım Tatarcası
+l crj Güney Doğu Kricesi
+l crk Ova Kricesi
+l crl Kuzey Doğu Kricesi
+l crm Moose Kricesi
+l crr Carolina Algonkin dili
+l crs Seselwa Kreole Fransızcası
+l cs Çekçe
+l csb Kashubian
+l csw Bataklık Kricesi
+l cu Kilise Slavcası
+l cv Çuvaşça
+l cy Galce
+l da Danca
+l dak Dakotaca
+l dar Dargince
+l dav Taita
+l de Almanca
+l del Delaware
+l den Slavey dili
+l dgr Dogrib
+l din Dinka dili
+l dje Zarma
+l doi Dogri
+l dsb Aşağı Sorbça
+l dtp Orta Kadazan
+l dua Duala
+l dum Ortaçağ Felemenkçesi
+l dv Divehi dili
+l dyo Jola-Fonyi
+l dyu Dyula
+l dz Dzongkha
+l dzg Dazaga
+l ebu Embu
+l ee Ewe
+l efi Efik
+l egl Emilia Dili
+l egy Eski Mısır Dili
+l eka Ekajuk
+l el Yunanca
+l elx Elam
+l en İngilizce
+l en-GB İngiliz İngilizcesi
+l en-US Amerikan İngilizcesi
+l enm Ortaçağ İngilizcesi
+l eo Esperanto
+l es İspanyolca
+l es-419 Latin Amerika İspanyolcası
+l es-ES Avrupa İspanyolcası
+l esu Merkezi Yupikçe
+l et Estonca
+l eu Baskça
+l ewo Ewondo
+l ext Ekstremadura Dili
+l fa Farsça
+l fan Fang
+l fat Fanti
+l ff Fula dili
+l fi Fince
+l fil Filipince
+l fit Tornedalin Fincesi
+l fj Fiji dili
+l fo Faroe dili
+l fon Fon
+l fr Fransızca
+l fr-CA Kanada Fransızcası
+l frc Cajun Fransızcası
+l frm Ortaçağ Fransızcası
+l fro Eski Fransızca
+l frp Arpitanca
+l frr Kuzey Frizce
+l frs Doğu Frizcesi
+l fur Friuli dili
+l fy Batı Frizcesi
+l ga İrlandaca
+l gaa Ga dili
+l gag Gagavuzca
+l gan Gan Çincesi
+l gay Gayo dili
+l gba Gbaya
+l gbz Zerdüşt Daricesi
+l gd İskoç Gaelcesi
+l gez Geez
+l gil Kiribatice
+l gl Galiçyaca
+l glk Gilanice
+l gmh Ortaçağ Yüksek Almancası
+l gn Guarani dili
+l goh Eski Yüksek Almanca
+l gon Gondi dili
+l gor Gorontalo dili
+l got Gotça
+l grb Grebo dili
+l grc Antik Yunanca
+l gsw İsviçre Almancası
+l gu Güceratça
+l guc Wayuu dili
+l gur Frafra
+l guz Gusii
+l gv Man dili
+l gwi Guçince
+l ha Hausa dili
+l hai Haydaca
+l hak Hakka Çincesi
+l haw Hawaii dili
+l hax Güney Haydaca
+l he İbranice
+l hi Hintçe
+l hif Fiji Hintçesi
+l hil Hiligaynon dili
+l hit Hititçe
+l hmn Hmong
+l ho Hiri Motu
+l hr Hırvatça
+l hsb Yukarı Sorbça
+l hsn Xiang Çincesi
+l ht Haiti Kreyolu
+l hu Macarca
+l hup Hupaca
+l hur Halkomelemce
+l hy Ermenice
+l hz Herero dili
+l ia İnterlingua
+l iba Iban
+l ibb İbibio dili
+l id Endonezce
+l ie Interlingue
+l ig İbo dili
+l ii Sichuan Yi
+l ik İnyupikçe
+l ikt Batı Kanada İnuktitut dili
+l ilo Iloko
+l inh İnguşça
+l io Ido
+l is İzlandaca
+l it İtalyanca
+l iu İnuktitut dili
+l izh İngriya Dili
+l ja Japonca
+l jam Jamaika Patois Dili
+l jbo Lojban
+l jgo Ngomba
+l jmc Machame
+l jpr Yahudi Farsçası
+l jrb Yahudi Arapçası
+l jut Yutland Dili
+l jv Cava dili
+l ka Gürcüce
+l kaa Karakalpakça
+l kab Kabiliyece
+l kac Kaçin dili
+l kaj Jju
+l kam Kamba
+l kaw Kawi
+l kbd Kabardeyce
+l kbl Kanembu
+l kcg Tyap
+l kde Makonde
+l kea Kabuverdianu
+l ken Kenyang
+l kfo Koro
+l kg Kongo dili
+l kgp Kaingang
+l kha Khasi dili
+l kho Hotanca
+l khq Koyra Chiini
+l khw Çitral Dili
+l ki Kikuyu
+l kiu Kırmançça
+l kj Kuanyama
+l kk Kazakça
+l kkj Kako
+l kl Grönland dili
+l kln Kalenjin
+l km Khmer dili
+l kmb Kimbundu
+l kn Kannada dili
+l ko Korece
+l koi Komi-Permyak
+l kok Konkani dili
+l kos Kosraean
+l kpe Kpelle dili
+l kr Kanuri dili
+l krc Karaçay-Balkarca
+l kri Krio
+l krj Kinaray-a
+l krl Karelyaca
+l kru Kurukh dili
+l ks Keşmir dili
+l ksb Şambala
+l ksf Bafia
+l ksh Köln lehçesi
+l ku Kürtçe
+l kum Kumukça
+l kut Kutenai dili
+l kv Komi
+l kw Kernevekçe
+l kwk Kwakʼwala dili
+l kxv Kuvi
+l ky Kırgızca
+l la Latince
+l lad Ladino
+l lag Langi
+l lah Lahnda
+l lam Lamba dili
+l lb Lüksemburgca
+l lez Lezgice
+l lfn Lingua Franca Nova
+l lg Ganda
+l li Limburgca
+l lij Ligurca
+l lil Lillooet dili
+l liv Livonca
+l lkt Lakotaca
+l lmo Lombardça
+l ln Lingala
+l lo Lao dili
+l lol Mongo
+l lou Louisiana Kreolcesi
+l loz Lozi
+l lrc Kuzey Luri
+l lsm Samia dili
+l lt Litvanca
+l ltg Latgalian
+l lu Luba-Katanga
+l lua Luba-Lulua
+l lui Luiseno
+l lun Lunda
+l luo Luo
+l lus Lushai
+l luy Luyia
+l lv Letonca
+l lzh Edebi Çince
+l lzz Lazca
+l mad Madura Dili
+l maf Mafa
+l mag Magahi
+l mai Maithili
+l mak Makasar
+l man Mandingo
+l mas Masai
+l mde Maba
+l mdf Mokşa dili
+l mdr Mandar
+l men Mende dili
+l mer Meru
+l mfe Morisyen
+l mg Malgaşça
+l mga Ortaçağ İrlandacası
+l mgh Makhuwa-Meetto
+l mgo Meta’
+l mh Marshall Adaları dili
+l mi Maori dili
+l mic Micmac
+l min Minangkabau
+l mk Makedonca
+l ml Malayalam dili
+l mn Moğolca
+l mnc Mançurya dili
+l mni Manipuri dili
+l moe Doğu İnnucası
+l moh Mohavk dili
+l mos Mossi
+l mr Marathi dili
+l mrj Ova Çirmişçesi
+l ms Malayca
+l mt Maltaca
+l mua Mundang
+l mus Krikçe
+l mwl Miranda dili
+l mwr Marvari
+l mwv Mentawai
+l my Birman dili
+l mye Myene
+l myv Erzya
+l mzn Mazenderanca
+l na Nauru dili
+l nan Min Nan Çincesi
+l nap Napolice
+l naq Nama
+l nb Norveççe Bokmål
+l nd Kuzey Ndebele
+l nds Aşağı Almanca
+l ne Nepalce
+l new Nevari
+l ng Ndonga
+l nia Nias
+l niu Niue dili
+l njo Ao Naga
+l nl Felemenkçe
+l nmg Kwasio
+l nn Norveççe Nynorsk
+l nnh Ngiemboon
+l no Norveççe
+l nog Nogayca
+l non Eski Nors dili
+l nov Novial
+l nqo N’Ko
+l nr Güney Ndebele
+l nso Kuzey Sotho dili
+l nus Nuer
+l nv Navaho dili
+l nwc Klasik Nevari
+l ny Nyanja
+l nym Nyamvezi
+l nyn Nyankole
+l nyo Nyoro
+l nzi Nzima dili
+l oc Oksitan dili
+l oj Ojibva dili
+l ojb Kuzeybatı Ojibwe dili
+l ojc Orta Ojibwe dili
+l ojs Anişininice
+l ojw Batı Ojibwe dili
+l oka Okanagan dili
+l om Oromo dili
+l or Oriya dili
+l os Osetçe
+l osa Osage
+l ota Osmanlı Türkçesi
+l pa Pencapça
+l pag Pangasinan dili
+l pal Pehlevi Dili
+l pam Pampanga
+l pap Papiamento
+l pau Palau dili
+l pcd Picard Dili
+l pcm Nijerya Pidgin dili
+l pdc Pensilvanya Almancası
+l pdt Plautdietsch
+l peo Eski Farsça
+l pfl Palatin Almancası
+l phn Fenike dili
+l pi Pali
+l pis Pijin dili
+l pl Lehçe
+l pms Piyemontece
+l pnt Kuzeybatı Kafkasya
+l pon Pohnpeian
+l pqm Malisetçe-Passamaquoddy
+l prg Prusyaca
+l pro Eski Provensal
+l ps Peştuca
+l pt Portekizce
+l pt-BR Brezilya Portekizcesi
+l pt-PT Avrupa Portekizcesi
+l qu Keçuva dili
+l quc Kiçece
+l qug Chimborazo Highland Quichua
+l raj Rajasthani
+l rap Rapanui dili
+l rar Rarotongan
+l rgn Romanyolca
+l rhg Rohingya dili
+l rif Rif Berbericesi
+l rm Romanşça
+l rn Kirundi
+l ro Rumence
+l rof Rombo
+l rom Romanca
+l rtm Rotuman
+l ru Rusça
+l rue Rusince
+l rug Roviana
+l rup Ulahça
+l rw Kinyarwanda
+l rwk Rwa
+l sa Sanskrit
+l sad Sandave
+l sah Yakutça
+l sam Samarit Aramcası
+l saq Samburu
+l sas Sasak
+l sat Santali
+l saz Saurashtra
+l sba Ngambay
+l sbp Sangu
+l sc Sardunya dili
+l scn Sicilyaca
+l sco İskoçça
+l sd Sindhi dili
+l sdc Sassari Sarduca
+l sdh Güney Kürtçesi
+l se Kuzey Laponcası
+l see Seneca dili
+l seh Sena
+l sei Seri
+l sel Selkup dili
+l ses Koyraboro Senni
+l sg Sango
+l sga Eski İrlandaca
+l sgs Samogitçe
+l sh Sırp-Hırvat Dili
+l shi Taşelit
+l shn Shan dili
+l shu Çad Arapçası
+l si Sinhali dili
+l sid Sidamo dili
+l sk Slovakça
+l sl Slovence
+l slh Güney Lushootseed
+l sli Aşağı Silezyaca
+l sly Selayar
+l sm Samoa dili
+l sma Güney Laponcası
+l smj Lule Laponcası
+l smn İnari Laponcası
+l sms Skolt Laponcası
+l sn Şona dili
+l snk Soninke
+l so Somalice
+l sog Sogdiana Dili
+l sq Arnavutça
+l sr Sırpça
+l srn Sranan Tongo
+l srr Serer dili
+l ss Sisvati
+l ssy Saho
+l st Güney Sotho dili
+l stq Saterland Frizcesi
+l str Boğazlar Saliş dili
+l su Sunda dili
+l suk Sukuma dili
+l sus Susu
+l sux Sümerce
+l sv İsveççe
+l sw Svahili dili
+l swb Komorca
+l syc Klasik Süryanice
+l syr Süryanice
+l szl Silezyaca
+l ta Tamilce
+l tce Güney Tuçoncası
+l tcy Tuluca
+l te Telugu dili
+l tem Timne
+l teo Teso
+l ter Tereno
+l tet Tetum
+l tg Tacikçe
+l tgx Tagişçe
+l th Tayca
+l tht Tahltanca
+l ti Tigrinya dili
+l tig Tigre
+l tiv Tiv
+l tk Türkmence
+l tkl Tokelau dili
+l tkr Sahurca
+l tl Tagalogca
+l tlh Klingonca
+l tli Tlingitçe
+l tly Talışça
+l tmh Tamaşek
+l tn Setsvana
+l to Tonga dili
+l tog Nyasa Tonga
+l tok Toki Pona
+l tpi Tok Pisin
+l tr Türkçe
+l tru Turoyo
+l trv Taroko
+l ts Tsonga
+l tsd Tsakonca
+l tsi Tsimshian
+l tt Tatarca
+l ttm Kuzey Tuçoncası
+l ttt Tatça
+l tum Tumbuka
+l tvl Tuvalyanca
+l tw Tvi
+l twq Tasawaq
+l ty Tahiti dili
+l tyv Tuvaca
+l tzm Orta Atlas Tamazigti
+l udm Udmurtça
+l ug Uygurca
+l uga Ugarit dili
+l uk Ukraynaca
+l umb Umbundu
+l ur Urduca
+l uz Özbekçe
+l vai Vai
+l ve Venda dili
+l vec Venedikçe
+l vep Veps dili
+l vi Vietnamca
+l vls Batı Flamanca
+l vmf Main Frankonya Dili
+l vmw Makuaca
+l vo Volapük
+l vot Votça
+l vro Võro
+l vun Vunjo
+l wa Valonca
+l wae Walser
+l wal Valamo
+l war Varay
+l was Vaşo
+l wbp Warlpiri
+l wo Volofça
+l wuu Wu Çincesi
+l xal Kalmıkça
+l xh Zosa dili
+l xmf Megrelce
+l xnr Kangrice
+l xog Soga
+l yao Yao
+l yap Yapça
+l yav Yangben
+l ybb Yemba
+l yi Yidiş
+l yo Yorubaca
+l yrl Nheengatu
+l yue Kantonca
+l za Zhuangca
+l zap Zapotek dili
+l zbl Blis Sembolleri
+l zea Zelandaca
+l zen Zenaga dili
+l zgh Standart Fas Tamazigti
+l zh Çince
+l zh-Hans Basitleştirilmiş Çince
+l zh-Hant Geleneksel Çince
+l zu Zuluca
+l zun Zunice
+l zza Zazaca
+c AC Ascension Adası
+c AD Andorra
+c AE Birleşik Arap Emirlikleri
+c AF Afganistan
+c AG Antigua ve Barbuda
+c AI Anguilla
+c AL Arnavutluk
+c AM Ermenistan
+c AO Angola
+c AQ Antarktika
+c AR Arjantin
+c AS Amerikan Samoası
+c AT Avusturya
+c AU Avustralya
+c AW Aruba
+c AX Åland Adaları
+c AZ Azerbaycan
+c BA Bosna-Hersek
+c BB Barbados
+c BD Bangladeş
+c BE Belçika
+c BF Burkina Faso
+c BG Bulgaristan
+c BH Bahreyn
+c BI Burundi
+c BJ Benin
+c BL Saint Barthelemy
+c BM Bermuda
+c BN Brunei
+c BO Bolivya
+c BQ Karayip Hollandası
+c BR Brezilya
+c BS Bahamalar
+c BT Butan
+c BV Bouvet Adası
+c BW Botsvana
+c BY Belarus
+c BZ Belize
+c CA Kanada
+c CC Cocos (Keeling) Adaları
+c CD Kongo - Kinşasa
+c CF Orta Afrika Cumhuriyeti
+c CG Kongo - Brazavil
+c CH İsviçre
+c CI Côte d’Ivoire
+c CK Cook Adaları
+c CL Şili
+c CM Kamerun
+c CN Çin
+c CO Kolombiya
+c CP Clipperton Adası
+c CQ Sark
+c CR Kosta Rika
+c CU Küba
+c CV Cabo Verde
+c CW Curaçao
+c CX Christmas Adası
+c CY Kıbrıs
+c CZ Çekya
+c DE Almanya
+c DG Diego Garcia
+c DJ Cibuti
+c DK Danimarka
+c DM Dominika
+c DO Dominik Cumhuriyeti
+c DZ Cezayir
+c EA Ceuta ve Melilla
+c EC Ekvador
+c EE Estonya
+c EG Mısır
+c EH Batı Sahra
+c ER Eritre
+c ES İspanya
+c ET Etiyopya
+c FI Finlandiya
+c FJ Fiji
+c FK Falkland Adaları
+c FM Mikronezya
+c FO Faroe Adaları
+c FR Fransa
+c GA Gabon
+c GB Birleşik Krallık
+c GD Grenada
+c GE Gürcistan
+c GF Fransız Guyanası
+c GG Guernsey
+c GH Gana
+c GI Cebelitarık
+c GL Grönland
+c GM Gambiya
+c GN Gine
+c GP Guadeloupe
+c GQ Ekvator Ginesi
+c GR Yunanistan
+c GS Güney Georgia ve Güney Sandwich Adaları
+c GT Guatemala
+c GU Guam
+c GW Gine-Bissau
+c GY Guyana
+c HK Hong Kong
+c HM Heard Adası ve McDonald Adaları
+c HN Honduras
+c HR Hırvatistan
+c HT Haiti
+c HU Macaristan
+c IC Kanarya Adaları
+c ID Endonezya
+c IE İrlanda
+c IL İsrail
+c IM Man Adası
+c IN Hindistan
+c IO Britanya Hint Okyanusu Toprakları
+c IQ Irak
+c IR İran
+c IS İzlanda
+c IT İtalya
+c JE Jersey
+c JM Jamaika
+c JO Ürdün
+c JP Japonya
+c KE Kenya
+c KG Kırgızistan
+c KH Kamboçya
+c KI Kiribati
+c KM Komorlar
+c KN Saint Kitts ve Nevis
+c KP Kuzey Kore
+c KR Güney Kore
+c KW Kuveyt
+c KY Cayman Adaları
+c KZ Kazakistan
+c LA Laos
+c LB Lübnan
+c LC Saint Lucia
+c LI Liechtenstein
+c LK Sri Lanka
+c LR Liberya
+c LS Lesotho
+c LT Litvanya
+c LU Lüksemburg
+c LV Letonya
+c LY Libya
+c MA Fas
+c MC Monako
+c MD Moldova
+c ME Karadağ
+c MF Saint Martin
+c MG Madagaskar
+c MH Marshall Adaları
+c MK Kuzey Makedonya
+c ML Mali
+c MM Myanmar (Burma)
+c MN Moğolistan
+c MO Makao
+c MP Kuzey Mariana Adaları
+c MQ Martinik
+c MR Moritanya
+c MS Montserrat
+c MT Malta
+c MU Mauritius
+c MV Maldivler
+c MW Malavi
+c MX Meksika
+c MY Malezya
+c MZ Mozambik
+c NA Namibya
+c NC Yeni Kaledonya
+c NE Nijer
+c NF Norfolk Adası
+c NG Nijerya
+c NI Nikaragua
+c NL Hollanda
+c NO Norveç
+c NP Nepal
+c NR Nauru
+c NU Niue
+c NZ Yeni Zelanda
+c OM Umman
+c PA Panama
+c PE Peru
+c PF Fransız Polinezyası
+c PG Papua Yeni Gine
+c PH Filipinler
+c PK Pakistan
+c PL Polonya
+c PM Saint Pierre ve Miquelon
+c PN Pitcairn Adaları
+c PR Porto Riko
+c PS Filistin
+c PT Portekiz
+c PW Palau
+c PY Paraguay
+c QA Katar
+c RE Reunion
+c RO Romanya
+c RS Sırbistan
+c RU Rusya
+c RW Ruanda
+c SA Suudi Arabistan
+c SB Solomon Adaları
+c SC Seyşeller
+c SD Sudan
+c SE İsveç
+c SG Singapur
+c SH Saint Helena
+c SI Slovenya
+c SJ Svalbard ve Jan Mayen
+c SK Slovakya
+c SL Sierra Leone
+c SM San Marino
+c SN Senegal
+c SO Somali
+c SR Surinam
+c SS Güney Sudan
+c ST Sao Tome ve Principe
+c SV El Salvador
+c SX Sint Maarten
+c SY Suriye
+c SZ Esvatini
+c TA Tristan da Cunha
+c TC Turks ve Caicos Adaları
+c TD Çad
+c TF Fransız Güney Toprakları
+c TG Togo
+c TH Tayland
+c TJ Tacikistan
+c TK Tokelau
+c TL Timor-Leste
+c TM Türkmenistan
+c TN Tunus
+c TO Tonga
+c TR Türkiye
+c TT Trinidad ve Tobago
+c TV Tuvalu
+c TW Tayvan
+c TZ Tanzanya
+c UA Ukrayna
+c UG Uganda
+c UM ABD Küçük Harici Adaları
+c US Amerika Birleşik Devletleri
+c UY Uruguay
+c UZ Özbekistan
+c VA Vatikan
+c VC Saint Vincent ve Grenadinler
+c VE Venezuela
+c VG Britanya Virjin Adaları
+c VI ABD Virjin Adaları
+c VN Vietnam
+c VU Vanuatu
+c WF Wallis ve Futuna
+c WS Samoa
+c XK Kosova
+c YE Yemen
+c YT Mayotte
+c ZA Güney Afrika
+c ZM Zambiya
+c ZW Zimbabve
+m AED Birleşik Arap Emirlikleri dirhemi
+m ARS Arjantin pesosu
+m AUD Avustralya doları
+m BRL Brezilya reali
+m CAD Kanada doları
+m CHF İsviçre frangı
+m CLP Şili pesosu
+m CNY Çin yuanı
+m COP Kolombiya pesosu
+m CZK Çek korunası
+m DKK Danimarka kronu
+m EGP Mısır lirası
+m EUR Euro
+m GBP İngiliz sterlini
+m HKD Hong Kong doları
+m HUF Macar forinti
+m IDR Endonezya rupisi
+m ILS Yeni İsrail şekeli
+m INR Hindistan rupisi
+m IRR İran riyali
+m JPY Japon yeni
+m KRW Güney Kore wonu
+m MNT Moğolistan tugriki
+m MXN Meksika pesosu
+m MYR Malezya ringgiti
+m NOK Norveç kronu
+m NZD Yeni Zelanda doları
+m PHP Filipinler pesosu
+m PLN Polonya zlotisi
+m RUB Rus rublesi
+m SAR Suudi Arabistan riyali
+m SEK İsveç kronu
+m SGD Singapur doları
+m THB Tayland bahtı
+m TRY Türk lirası
+m TWD Yeni Tayvan doları
+m UAH Ukrayna grivnası
+m USD ABD doları
+m VND Vietnam dongu
+m ZAR Güney Afrika randı

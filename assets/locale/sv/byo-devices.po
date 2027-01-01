@@ -1,0 +1,1060 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can’t be checked on this computer"
+msgstr "lösenord kan inte kontrolleras på den här datorn"
+
+#: services/devices/src/main.rs
+msgid "there can’t be any connections: {error}"
+msgstr "det går inte att ansluta: {error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "kör detta med sudo som personen som kontot tillhör"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "tjänsten för anslutna enheter svarar inte: {error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "tjänsten för anslutna enheter har avslutats"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "Det finns ingen enhet med det ID:t eller namnet som väntar på detta, eller så finns det flera. Använd enhetens ID."
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "Detta är inte tillåtet. Använd en terminal vid själva datorn, inte via nätverket, och kontrollera lösenordet."
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "Något gick fel."
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "ingen enhet angavs"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "{count} enhet misslyckades"
+msgstr[1] "{count} enheter misslyckades"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "Den låter dig inte göra detta, eller så finns det ingen enhet med det ID:t eller namnet, eller flera."
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "Det finns ingen sådan uppgift, eller så behövs en apps ID."
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "Den är inte ansluten."
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "Välj först en lösenfras för fjärråtkomst i Inställningar."
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "Den är upptagen med något annat."
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "Ingen har angett lösenfrasen."
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "Anslutningen bröts."
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "Den har anmälts som förlorad."
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "Det tar för lång tid."
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "Det fungerade inte."
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "byo-devices körs inte för den här personen."
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "Lösenordet kan bara skrivas in i en terminal."
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "En annan av dina enheter har gjort det. Den kan läggas till igen."
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "Den här enheten loggades ut"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "Det tillhörde den gamla återställningsnyckeln. Välj ett nytt lösenord."
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "Återställning med lösenord är av"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "Någon med en av kontots enheter har nekat det."
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "Du kan inte komma in på kontot igen"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "Dina andra enheter måste anslutas på nytt en och en. Någon måste godkänna det på var och en av dem."
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "Du är inne på ditt konto igen"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "”{name}” behöver hjälp med att komma in igen"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "Ring personen. Om det verkligen är rätt person anger du siffrorna som du får."
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "”{name}” behöver inte hjälp"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "Någon vid en av personens enheter har nekat det, så den nya enheten fick inget."
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "”{device}” försöker komma in på ditt konto igen"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "Neka det om det inte är du."
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "Logga ut på den och lägg till den igen som en ny enhet."
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "Enheten kan inte ansluta till ditt konto på nytt"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "Enheten har anslutit till ditt konto på nytt"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "Den får inget från den här enheten. Välj ett nytt lösenord för ditt konto, om det hade ett, och kontrollera dina enheter."
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "Den andra enheten nekades"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "Om du förlorar alla dina enheter och återställer kontot kan den nya enheten läsa dina säkerhetskopior här direkt."
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "Om du förlorar alla dina enheter och återställer kontot kan den nya enheten läsa dina säkerhetskopior här efter {count} dag."
+msgstr[1] "Om du förlorar alla dina enheter och återställer kontot kan den nya enheten läsa dina säkerhetskopior här efter {count} dagar."
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "Någon måste bekräfta ett återställt konto här innan det kan läsa dina säkerhetskopior."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "”{name}” ändrade vad som är möjligt efter återställning av kontot"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "Den har återställt ditt konto."
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "Den har återställt ditt konto. Den kan läsa dina säkerhetskopior här om {count} dag om ingen av dina enheter nekar."
+msgstr[1] "Den har återställt ditt konto. Den kan läsa dina säkerhetskopior här om {count} dagar om ingen av dina enheter nekar."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "”{name}” vill läsa dina säkerhetskopior"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "Det återställda kontot kan inte läsa dina säkerhetskopior"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "Någon har nekat det på ”{name}”."
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "Den här enheten ställdes inte in för ett barn"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "Familjen svarade inte. Försök igen."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "Du är inte längre barn i familjen"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "Kontot är nu bara ditt."
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "Någon"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "”{by}” vill ändra din roll i ”{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "”{by}” har bjudit in dig till ”{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "Acceptera eller avböj."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "Du är inte längre med i ”{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "Ett barn"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "”{child}” vill ansluta till ”{about}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "”{child}” vill gå med i ”{about}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "”{child}” vill lämna ”{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "”{child}” har bett om något"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "Tillåt eller neka det."
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "En vuxen har tillåtit det du bad om: ”{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "En vuxen har inte tillåtit det du bad om: ”{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "Försök igen nu."
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "Vill du ändra gränserna för ”{child}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "De gäller i alla familjer där ni båda är med."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "Ändra"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "Vill du gå med i ”{group}” som barn?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "Vuxna i den bestämmer sedan vilka du får ansluta till och vilka grupper du får gå med i eller lämna. De kan också hjälpa dig att komma in på ditt konto igen."
+
+#. The button to become a member of a group
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "Gå med"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "Vill du ta bort ”{person}” från ”{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "Personen förlorar det som gruppen kan använda på medlemmarnas enheter."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "Vill du göra ”{person}” till organisatör i ”{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "Organisatörer kan bjuda in och ta bort alla och ändra deras roller."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "Vill du göra ”{person}” till administratör i ”{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "Administratörer kan få åtkomst till att hantera enheterna för medlemmar som tillåter det."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "Vill du göra ”{person}” till vuxen i ”{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "Vuxna bestämmer vad barn får göra."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "Vill du göra ”{person}” till barn i ”{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "Vuxna bestämmer vilka barn får ansluta till. De måste godkänna det först."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "Vill du göra ”{person}” till medlem i ”{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "Personen kan inte ändra gruppen."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "Namnlös enhet"
+
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr "Okänd"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "”{name}” kan inte hjälpa till nu"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "Du kan be någon annan."
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "”{name}” vill ansluta till dig"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "Acceptera eller avböj begäran."
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "Du är nu ansluten till ”{name}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "Fick administratörsåtkomst"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "Nekades administratörsåtkomst"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "Visade status"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "Visade loggarna"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "Installerade uppdateringar"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "Installerade ”{about}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "Låste skärmen"
+
+#. What a person has done: restarted the device
+#: services/devices/src/service/manage.rs
+msgctxt "done"
+msgid "Restarted"
+msgstr "Startade om"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "Körde ”{text}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "Tryckte på ”{text}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "Dina andra enheter"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "Administratörer för ”{team}”"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {Vill du hindra dina andra enheter från att hantera den här enheten?} team {Vill du hindra administratörerna för ”{name}” från att hantera den här enheten?} other {Vill du hindra ”{name}” från att hantera den här enheten?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "Vill du hindra någon du inte längre känner från att hantera den här enheten?"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "De kan inte längre göra något här som kräver en administratör."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "Även när ingen är här kan de styra den, installera appar, läsa dess loggar och starta om den. Skript kan när som helst visa dess status och installera uppdateringar."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "Även när ingen är här kan de styra den, installera appar och uppdateringar, läsa dess loggar och starta om den."
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {Vill du låta dina andra enheter hantera den här enheten?} team {Vill du låta administratörerna för ”{name}” hantera den här enheten?} other {Vill du låta ”{name}” hantera den här enheten?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "Den här enheten hanteras"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "Av ”{name}”. Du kan avsluta detta i Inställningar > Hjälp och hantering."
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "För någon som hanterar den här enheten"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "Vill du hantera ”{device}”?"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "Vill du hantera {count} enhet?"
+msgstr[1] "Vill du hantera {count} enheter?"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "Lösenfrasen är fel eller har angetts fel för många gånger."
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "Loggen för ”{name}” har ändrats"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "Den visar vem som har hanterat enheten. Någon där kan ha tagit bort något."
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "Loggen över vem som har hanterat den här enheten har ändrats"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "Någon kan ha tagit bort något. En ny logg har startats och den gamla har behållits."
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "Vill du tillåta att ”{name}” använder ditt urklipp?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "Vill du tillåta att ”{name}” skickar något till dig?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "Vill du tillåta att ”{name}” fortsätter med det du gör?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "Vill du tillåta att ”{name}” ser dina notiser?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "Vill du tillåta att ”{name}” använder samma inställningar?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "Vill du tillåta att ”{name}” skriver ut här?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "Vill du tillåta att ”{name}” använder dina delade mappar?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "Vill du tillåta att ”{name}” synkroniserar en mapp med den här enheten?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "Vill du tillåta att ”{name}” styr det som spelas upp?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "Vill du tillåta att ”{name}” spelar upp något här?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "Vill du tillåta att ”{name}” ser din skärm?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "Vill du tillåta att ”{name}” styr den här enheten?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "Vill du tillåta att ”{name}” använder en app tillsammans med dig?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "Vill du tillåta att ”{name}” använder dina filer, appar och din terminal?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "Vill du tillåta att ”{name}” använder dina agenter?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "Vill du tillåta att ”{name}” söker bland dina filer?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "Vill du tillåta att ”{name}” lagrar säkerhetskopior här?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "Vill du tillåta att ”{name}” skickar meddelanden till dig?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "Vill du tillåta att ”{name}” ser när du är online?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "Vill du tillåta att ”{name}” använder den här enheten?"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "Skärmdelningen stoppades för den här frågan."
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "Detta är en av dina enheter."
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "Från enheten ”{device}”."
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "Nätverket kan medföra datakostnader."
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "Personen har angett din kod. Tillåt bara detta om du känner personen."
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "Tillåt bara detta om båda enheterna visar samma nummer."
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "Ange din lösenfras för fjärråtkomst. Den skickas inte till den andra enheten. Du kan också tillåta detta på den."
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "Vill du använda ”{name}” härifrån?"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "Lösenfras"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "Fråga på den andra enheten"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "Den efterfrågas när en av dina enheter vill styra en annan på avstånd. Använd inte lösenordet till ditt konto."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "Välj en lösenfras för fjärråtkomst"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "Ange lösenfrasen igen"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "Ange lösenfras"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "Vill du ställa in ”{device}” för ”{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "Ställ in"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "Vill du ställa in den här enheten för ett barn i ”{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "Vill du ansluta till ”{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "Vill du lägga till ”{device}” bland dina enheter?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "Lägg till enhet"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "Båda enheterna måste visa samma nummer."
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "Den måste visa samma nummer. Om du inte håller på att lägga till en enhet kan någon annan känna till ditt lösenord."
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "Numren stämmer"
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "Numren stämmer inte"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "Ange din lösenfras för fjärråtkomst. Det du gör skrivs till en logg där."
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "Du kan se skärmen på personens enhet tills en av er avslutar detta. Om du också behöver styra den tillfrågas personen först."
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "Vill du hjälpa ”{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "Vill du tillåta att ”{name}” gör administratörsändringar?"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "Personen kan då trycka på allt som vanligtvis är förbehållet den som sitter vid enheten, utom det som gäller vem som kan komma in på den."
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text} Ange den här datorns lösenord för att fortsätta."
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "Bara den här gången"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "Under den här sessionen"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "Vill du låta ”{name}” hantera den här enheten?"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "Även när ingen är här kan dess administratörer installera appar och uppdateringar, läsa loggarna och starta om enheten."
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "Även när ingen är här kan de styra den, installera appar och uppdateringar, läsa dess loggar och starta om den. Detta rekommenderas för ett barns enhet."
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "Är ”{device}” din?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "Den kan då använda allt här som dina egna enheter får använda."
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "Bekräfta"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "Vill du skapa ett återställningskit?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "Den som har det kan komma in på ditt konto."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "Vill du ansluta till ditt konto på nytt?"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "Den här enheten och den som kontot återställdes med kan använda varandra igen."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "Gå med igen"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "Kontot för {name} återställdes på ”{device}”"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "Tills den här enheten ansluter på nytt får den andra inget från den. Om du inte gjorde detta kan någon annan ha kommit in på ditt konto."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "Gå med igen …"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "Det var inte jag"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "Vill du låta ”{name}” ansluta till ditt konto på nytt?"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "Den fanns i kontot innan du återställde det. Tillåt inte detta om du har förlorat enheten."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "Ditt konto återställdes på ”{name}”. Den kan läsa dina säkerhetskopior nu, men inte ändra dem. Tillåt det inte om det inte var du."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "Ditt konto återställdes på ”{name}”. Den kan läsa dina säkerhetskopior om {count} dag, men inte ändra dem. Tillåt det inte om det inte var du."
+msgstr[1] "Ditt konto återställdes på ”{name}”. Den kan läsa dina säkerhetskopior om {count} dagar, men inte ändra dem. Tillåt det inte om det inte var du."
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "”{name}” vill läsa dina säkerhetskopior på ”{there}”"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "Vill du låsa ”{device}” som förlorad enhet?"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "Den låses så snart den är online, och dina andra enheter ger den inget förrän du uppger att du har hittat den."
+
+#. The verb, such as on a button
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "Lås"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "Har du hittat ”{device}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "Den kan använda dina andra enheter igen."
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "Markera som hittad"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "Vill du radera ditt konto?"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "Alla dina enheter loggas ut, och det som synkroniseras till dem från dina andra enheter raderas där. Detta kan inte ångras."
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "Radera konto"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "Vill du ta bort ”{device}” från ditt konto?"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "Den får inget mer från dina andra enheter, och det som har synkroniserats dit raderas."
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "Vill du låta ”{name}” hjälpa dig att komma in igen?"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "Tillsammans med din server eller en annan person som du litar på kan personen komma in på ditt konto."
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "Vill du ange ett lösenord för att komma in igen?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "Den som kan det och kan läsa din mejl kan komma in på ditt konto om ingen av dina enheter nekar."
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "Ange lösenord"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "Vill du tillåta läsning av säkerhetskopior efter återställning av kontot?"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "Om du förlorar alla dina enheter kan någon som kommer in på ditt konto läsa de här säkerhetskopiorna när tiden har gått ut och ingen av dina enheter har nekat."
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "Vill du ändra hur lång tid det tar att återställa kontot?"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "Fram till dess kan dina enheter neka. En kortare tid gäller först efter den nuvarande, och dina andra enheter meddelas."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "Vill du välja en lösenfras för fjärråtkomst?"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "Med den kan dina andra enheter styra den här på avstånd."
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "Lösenfraserna var inte likadana."
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "Lösenordet är fel."
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "Någon letar efter den här enheten"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "Från ”{from}”"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "Det här är enheten som du letar efter. {from} ringer."
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "Den här enheten har anmälts som förlorad"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "Fel lösenfraser för ”{device}”"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "De kom från ”{device}”. Ta bort enheten om det inte var du."
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "”{name}” lades till i ditt konto"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "Ta bort den om det inte var du."
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "Någon uppger att ditt konto inte har återställts av dig"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "En annan av dina enheter vill inte ansluta på nytt. Kontrollera dina enheter innan du gör det."
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "”{device}” har använt en gammal återställningsnyckel"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "Nyckeln hade ersatts, så någon annan kan ha den. Enheten får inget från den här."
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "Kontot för {name} har återställts"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "Kontrollera med {name} att det var rätt person och jämför numren igen."
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} dag"
+msgstr[1] "{count} dagar"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "Det ändras från {old} till {new} om {left}."
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "Det är {count} dag nu."
+msgstr[1] "Det är {count} dagar nu."
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what} Om det inte var du ändrar du tillbaka det i Inställningar och kontrollerar dina enheter."
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "En annan enhet"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "”{name}” ändrade hur lång tid det tar att återställa ditt konto"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "Installerar uppdateringar"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "Installerar ”{app}”"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "Det finns ingen logg."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "Det finns inget program för uppdateringar."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "Det finns inget program för appar."
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "Skärmen kan inte låsas."
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program} fungerar inte: {error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "På i {duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "{free} av {total} tillgängligt"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} timme"
+msgstr[1] "{count} timmar"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} minut"
+msgstr[1] "{count} minuter"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "mindre än en minut"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "Systemet tillåter det inte: {error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "Systemet svarar inte."
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "Den här datorn kan inte startas om från en annan plats."
+
+#~ msgid "Restarted"
+#~ msgstr "Omstartad"
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "lösenord kan inte kontrolleras på den här datorn"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "det kan inte finnas några anslutningar: {error}"

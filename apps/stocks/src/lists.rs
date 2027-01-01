@@ -6,6 +6,7 @@ use std::{fs, io};
 use serde::{Deserialize, Serialize};
 
 use crate::item::{Id, Item};
+use byo_kit::{tr_later, tr_now};
 
 /// How many changes can be undone
 const MOST: usize = 50;
@@ -14,6 +15,19 @@ const MOST: usize = 50;
 pub struct List {
     pub name: String,
     pub items: Vec<Item>,
+}
+
+/// The name of the list that is there from the start, which is translated where it is shown
+// Translators: Shares and funds that someone follows
+const FIRST: &str = tr_later!("Watchlist");
+
+impl List {
+    pub fn title(&self) -> &str {
+        match &*self.name {
+            FIRST => tr_now!(FIRST),
+            name => name,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -25,7 +39,7 @@ struct All {
 impl Default for All {
     fn default() -> Self {
         let first = List {
-            name: "Watchlist".into(),
+            name: FIRST.into(),
             items: Vec::new(),
         };
         Self {
@@ -96,7 +110,7 @@ impl Lists {
     }
 
     pub fn names(&self) -> impl Iterator<Item = &str> {
-        self.all.lists.iter().map(|l| l.name.as_str())
+        self.all.lists.iter().map(List::title)
     }
 
     pub fn count(&self) -> usize {

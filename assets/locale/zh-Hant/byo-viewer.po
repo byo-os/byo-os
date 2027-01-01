@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "要儲存對「{name}」的更動嗎？"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "如果不儲存，你的註解將會遺失。"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "要取代「{name}」嗎？"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "裁切範圍以外的所有內容將會刪除。此動作無法復原。"
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "儲存副本…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "導覽"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "第 {number, number} 頁，共 {count, number} 頁"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number} / {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "縮放比例"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "縮放"
+
+#. Drawing and writing on a picture or PDF
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "標示"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "側邊欄"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "裁切…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "全螢幕"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "影像和文件"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "所有檔案"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "刪除註解"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "透明度格線"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "填滿的形狀"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "新增簽名…"
+
+#. Goes to the first page
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "第一頁"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "最後一頁"
+
+#. The name of the app for pictures and PDFs, not a person
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "檢視器"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "打開圖片或文件即可檢視"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "儲存副本"
+
+#. The name of a copy of a file
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} 副本"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "副本的檔案類型必須與「{name}」相同。"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "無法儲存副本"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "標示服務未執行。"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "無法儲存檔案"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "裁切"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "無法儲存影像"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "縮放至適當大小"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "實際大小"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "預設縮放"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "在側邊欄顯示文件頁面"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "在透明影像後方顯示格線"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "選取"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "筆"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "螢光筆"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "橡皮擦"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "直線"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "箭頭"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "矩形"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "橢圓形"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "文字"
+
+#: apps/viewer/src/tools.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "附註"
+
+#: apps/viewer/src/tools.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "編號"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "簽名"
+
+#. A tool that makes a part of a page unreadable
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "模糊"
+
+#. A tool that hides a part of a picture under large squares
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "像素化"
+
+#. The verb: a tool that covers a part of a page with black
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "塗黑"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "極細"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "細"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "中"
+
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "粗"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "很粗"
+
+#. The activity, not a picture: a group of tools
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "繪圖"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "形狀"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "遮蔽"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "線條寬度"
+
+#~ msgid "Note"
+#~ msgstr "附註"
+
+#~ msgid "Number"
+#~ msgstr "數字"

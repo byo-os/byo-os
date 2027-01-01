@@ -1,0 +1,725 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "File"
+msgstr "Файл"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Edit"
+msgstr "Правка"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "View"
+msgstr "Вид"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Insert"
+msgstr "Вставка"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Format"
+msgstr "Формат"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Go"
+msgstr "Переход"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Window"
+msgstr "Окно"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Help"
+msgstr "Справка"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Tools"
+msgstr "Инструменты"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Cancel"
+msgstr "Отменить"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Save As…"
+msgstr "Сохранить как…"
+
+msgid "Save…"
+msgstr "Сохранить…"
+
+msgid "Don’t Save"
+msgstr "Не сохранять"
+
+msgid "Don't Save"
+msgstr "Не сохранять"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Delete…"
+msgstr "Удалить…"
+
+msgid "Remove"
+msgstr "Убрать"
+
+msgid "Remove…"
+msgstr "Убрать…"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Add…"
+msgstr "Добавить…"
+
+msgid "Create"
+msgstr "Создать"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Skip"
+msgstr "Пропустить"
+
+msgid "Try Again"
+msgstr "Повторить попытку"
+
+msgid "Allow"
+msgstr "Разрешить"
+
+msgid "Don’t Allow"
+msgstr "Не разрешать"
+
+msgid "Don't Allow"
+msgstr "Не разрешать"
+
+msgid "Allow Once"
+msgstr "Разрешить однократно"
+
+msgid "More Info"
+msgstr "Подробнее"
+
+msgid "Restore Defaults"
+msgstr "Восстановить настройки по умолчанию"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Settings…"
+msgstr "Настройки…"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Print"
+msgstr "Напечатать"
+
+msgid "Print…"
+msgstr "Напечатать…"
+
+msgid "Share"
+msgstr "Поделиться"
+
+msgid "Share…"
+msgstr "Поделиться…"
+
+msgid "Undo"
+msgstr "Отменить"
+
+msgid "Redo"
+msgstr "Повторить"
+
+msgid "Cut"
+msgstr "Вырезать"
+
+msgid "Copy"
+msgstr "Скопировать"
+
+msgid "Paste"
+msgstr "Вставить"
+
+msgid "Select All"
+msgstr "Выбрать все"
+
+msgid "Quit"
+msgstr "Завершить"
+
+msgid "Find"
+msgstr "Найти"
+
+msgid "Find…"
+msgstr "Найти…"
+
+msgid "Find Next"
+msgstr "Найти далее"
+
+msgid "Find Previous"
+msgstr "Найти ранее"
+
+msgid "Replace"
+msgstr "Заменить"
+
+msgid "Replace…"
+msgstr "Заменить…"
+
+msgid "Replace All"
+msgstr "Заменить все"
+
+#. The verb: a window or so
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Close Window"
+msgstr "Закрыть окно"
+
+#. The verb, such as on a button
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Open…"
+msgstr "Открыть…"
+
+msgid "Open With"
+msgstr "Открыть в приложении"
+
+msgid "Open With…"
+msgstr "Открыть в приложении…"
+
+#. To the page before
+msgid "Back"
+msgstr "Назад"
+
+msgid "Forward"
+msgstr "Вперед"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Previous"
+msgstr "Назад"
+
+#. The verb, not the menu
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Edit…"
+msgstr "Изменить…"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Rename…"
+msgstr "Переименовать…"
+
+msgid "Duplicate"
+msgstr "Дублировать"
+
+#. The verb: make a new one
+msgid "New"
+msgstr "Создать"
+
+msgid "New Window"
+msgstr "Новое окно"
+
+msgid "New Tab"
+msgstr "Новая вкладка"
+
+msgid "New Folder"
+msgstr "Новая папка"
+
+msgid "Close Tab"
+msgstr "Закрыть вкладку"
+
+msgid "Choose…"
+msgstr "Выбрать…"
+
+msgid "Change…"
+msgstr "Изменить…"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+#. The verb: what was entered or a list
+msgid "Clear"
+msgstr "Очистить"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Reload"
+msgstr "Обновить"
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "Install…"
+msgstr "Установить…"
+
+msgid "Uninstall"
+msgstr "Удалить"
+
+msgid "Download"
+msgstr "Загрузить"
+
+msgid "Export…"
+msgstr "Экспортировать…"
+
+msgid "Import…"
+msgstr "Импортировать…"
+
+#. The verb
+msgid "Show"
+msgstr "Показать"
+
+msgid "Hide"
+msgstr "Скрыть"
+
+msgid "Show in Files"
+msgstr "Показать в «Файлах»"
+
+msgid "Show Info"
+msgstr "Показать сведения"
+
+msgid "Move to Trash"
+msgstr "Переместить в Корзину"
+
+msgid "Zoom In"
+msgstr "Увеличить"
+
+msgid "Zoom Out"
+msgstr "Уменьшить"
+
+msgid "Actual Size"
+msgstr "Фактический размер"
+
+msgid "Zoom to Fit"
+msgstr "По размеру окна"
+
+msgid "Enter Full Screen"
+msgstr "Перейти в полноэкранный режим"
+
+msgid "Exit Full Screen"
+msgstr "Выйти из полноэкранного режима"
+
+msgid "Customize Toolbar…"
+msgstr "Настроить панель инструментов…"
+
+msgid "Hide Sidebar"
+msgstr "Скрыть боковую панель"
+
+msgid "Show Sidebar"
+msgstr "Показать боковую панель"
+
+msgid "Play"
+msgstr "Воспроизвести"
+
+msgid "Pause"
+msgstr "Приостановить"
+
+msgid "Resume"
+msgstr "Возобновить"
+
+msgid "Stop"
+msgstr "Остановить"
+
+msgid "Mute"
+msgstr "Выключить звук"
+
+msgid "Connect"
+msgstr "Подключить"
+
+msgid "Connect…"
+msgstr "Подключить…"
+
+msgid "Disconnect"
+msgstr "Отключить"
+
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Not connected"
+msgstr "Не подключено"
+
+msgid "Loading…"
+msgstr "Загрузка…"
+
+msgid "Waiting…"
+msgstr "Ожидание…"
+
+msgid "Searching…"
+msgstr "Поиск…"
+
+msgid "Paused"
+msgstr "Приостановлено"
+
+msgid "No Results"
+msgstr "Ничего не найдено"
+
+msgid "No results"
+msgstr "Ничего не найдено"
+
+msgid "Untitled"
+msgstr "Без названия"
+
+#. No item is chosen
+msgid "None"
+msgstr "Нет"
+
+#. Everything of a list
+msgid "All"
+msgstr "Все"
+
+#. The rest of a list of kinds
+msgid "Other"
+msgstr "Другое"
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgid "Default"
+msgstr "По умолчанию"
+
+#. Something that people have chosen themselves
+msgid "Custom"
+msgstr "Свой вариант"
+
+msgid "Custom…"
+msgstr "Свой вариант…"
+
+#. A state
+msgid "On"
+msgstr "Вкл."
+
+#. A state
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "No"
+msgstr "Нет"
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "Always"
+msgstr "Всегда"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Yesterday"
+msgstr "Вчера"
+
+msgid "Tomorrow"
+msgstr "Завтра"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Title"
+msgstr "Название"
+
+msgid "Size"
+msgstr "Размер"
+
+#. What kind of file something is
+msgid "Kind"
+msgstr "Тип"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Time"
+msgstr "Время"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "Version"
+msgstr "Версия"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "Email"
+msgstr "Эл. почта"
+
+#. Such as of a server or a person
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Folder"
+msgstr "Папка"
+
+#. A file, not the menu
+msgid "File"
+msgstr "Файл"
+
+msgid "Files"
+msgstr "Файлы"
+
+msgid "Device"
+msgstr "Устройство"
+
+msgid "Devices"
+msgstr "Устройства"
+
+msgid "Computer"
+msgstr "Компьютер"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Color"
+msgstr "Цвет"
+
+msgid "Font"
+msgstr "Шрифт"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Region"
+msgstr "Регион"
+
+msgid "General"
+msgstr "Основные"
+
+msgid "Appearance"
+msgstr "Оформление"
+
+msgid "Advanced"
+msgstr "Дополнительно"
+
+msgid "Privacy"
+msgstr "Конфиденциальность"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+#. The hardware
+msgid "Display"
+msgstr "Монитор"
+
+msgid "Sound"
+msgstr "Звук"
+
+msgid "Network"
+msgstr "Сеть"
+
+msgid "Battery"
+msgstr "Аккумулятор"
+
+msgid "Storage"
+msgstr "Хранилище"
+
+#. RAM
+msgid "Memory"
+msgstr "Память"
+
+msgid "Help"
+msgstr "Справка"
+
+msgid "Learn More"
+msgstr "Узнать больше"
+
+msgid "Get Started"
+msgstr "Начать"
+
+msgid "Sign In"
+msgstr "Войти"
+
+msgid "Sign In…"
+msgstr "Войти…"
+
+msgid "Sign Out"
+msgstr "Выйти"
+
+msgid "Turn On"
+msgstr "Включить"
+
+msgid "Turn Off"
+msgstr "Выключить"
+
+#. The side
+msgid "Left"
+msgstr "Слева"
+
+#. The side
+msgid "Right"
+msgstr "Справа"
+
+msgid "Center"
+msgstr "По центру"
+
+#. The edge
+msgid "Top"
+msgstr "Сверху"
+
+msgid "Bottom"
+msgstr "Снизу"
+
+msgid "Small"
+msgstr "Маленький"
+
+msgid "Medium"
+msgstr "Средний"
+
+msgid "Large"
+msgstr "Большой"
+
+#. The appearance, as opposed to dark
+msgid "Light"
+msgstr "Светлое"
+
+msgid "Dark"
+msgstr "Темное"
+
+msgid "Desktop"
+msgstr "Рабочий стол"
+
+msgid "Downloads"
+msgstr "Загрузки"
+
+msgid "Documents"
+msgstr "Документы"
+
+msgid "Pictures"
+msgstr "Изображения"
+
+msgid "Music"
+msgstr "Музыка"
+
+msgid "Videos"
+msgstr "Видео"
+
+#. The place
+msgid "Trash"
+msgstr "Корзина"
+
+msgid "Quick Look"
+msgstr "Быстрый просмотр"
+
+#. The verb
+msgid "Send"
+msgstr "Отправить"
+
+msgid "Send…"
+msgstr "Отправить…"
+
+msgid "Receive"
+msgstr "Получить"
+
+#. Such as files that were opened lately
+msgid "Recent"
+msgstr "Недавние"
+
+msgid "Favorites"
+msgstr "Избранное"
+
+msgid "Sort By"
+msgstr "Сортировка"
+
+msgid "View As"
+msgstr "Показывать как"
+
+#. A way to show items
+msgid "List"
+msgstr "Список"
+
+msgid "Grid"
+msgstr "Сетка"
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Warning"
+msgstr "Предупреждение"
+
+#. Shown for a moment after copying something
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Move Up"
+msgstr "Переместить вверх"
+
+msgid "Move Down"
+msgstr "Переместить вниз"
+
+msgid "Rotate Left"
+msgstr "Повернуть влево"
+
+msgid "Rotate Right"
+msgstr "Повернуть вправо"
+
+msgid "Previous Tab"
+msgstr "Предыдущая вкладка"
+
+msgid "Next Tab"
+msgstr "Следующая вкладка"
+
+#. The verb: keep at the top
+msgid "Pin"
+msgstr "Закрепить"
+
+msgid "Unpin"
+msgstr "Открепить"
+
+msgid "Preview"
+msgstr "Просмотр"
+
+msgid "Options"
+msgstr "Параметры"
+
+msgid "Not Now"
+msgstr "Не сейчас"

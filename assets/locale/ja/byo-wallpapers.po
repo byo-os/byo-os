@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr "BYO/OSコレクション"
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr "おなじみの場所"
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr "カリフォルニア"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr "サンプルピクチャ"
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr "砂漠"
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr "宇宙"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr "空と天気"
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr "静かな風景"
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr "個性派の動物たち"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "作者不明"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "今日の画像"
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "風景"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "水"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "空と宇宙"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "哺乳類"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "鳥"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "都市"
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr "建築"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "夜"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "{who}に接続できません"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who}が混み合っています。後でもう一度試してください。"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who}がリクエストを拒否しました。明日もう一度試してください。"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who}から正しくない応答がありました"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who}には、この画面に合う画像がほかにありません"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "オンラインの提供元が選択されていません"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "画像はもう壁紙ではありません"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "画像を保存できませんでした：{error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr "提供元が不明です"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr "画像がもうありません"
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr "別の画像が選択されました"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "画像"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title}、{artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "パブリックドメイン"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "作者不明"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "花"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "動物"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "印象派"
+
+#~ msgid "Space"
+#~ msgstr "宇宙"
+
+#~ msgid "Architecture"
+#~ msgstr "建築"

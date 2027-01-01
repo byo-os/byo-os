@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "Mở trong tab mới"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "Nén"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "Nén thành tar.gz"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "Xóa ngay lập tức"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "Đóng tất cả cửa sổ"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "Mở lại tab đã đóng"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "Sao chép dưới dạng đường dẫn"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "Di chuyển mục vào đây"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "Biểu tượng"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "Cây"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "Cột"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Tăng kích cỡ biểu tượng"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Giảm kích cỡ biểu tượng"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "Xếp chồng"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Hiển thị tệp ẩn"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "Lên"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "Thư mục chính"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "Đi tới thư mục…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "Ngày mở gần nhất"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "Ngày thêm"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "Ngày sửa đổi"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "Ngày tạo"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "Nhãn"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "Ứng dụng"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "Đây là tệp, không phải thư mục."
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "Bạn không có quyền mở mục này."
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "Không có thư mục nào ở đường dẫn này."
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "Đi tới thư mục"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "Không có ứng dụng nào mở được tệp này"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "Không thể mở tệp"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} hoặc {other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "Đi"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "Không thể mở tệp vì byo-apps không chạy"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "Giải nén"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "Hiển thị nội dung"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "Cửa sổ mới mở trong"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "Thư mục chính"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "Khi mở tệp nén"

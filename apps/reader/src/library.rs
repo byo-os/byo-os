@@ -12,6 +12,7 @@ use std::time::UNIX_EPOCH;
 
 use byo_kit::files;
 use byo_kit::out::clean;
+use byo_kit::tr_later;
 use serde::{Deserialize, Serialize};
 
 use crate::epub::{About, Book, Trouble};
@@ -227,10 +228,10 @@ pub struct Highlight {
 
 /// Names, labels and classes
 pub const COLORS: [(&str, &str, &str); 4] = [
-    ("yellow", "Yellow", "bg-yellow-400/40"),
-    ("green", "Green", "bg-green-400/35"),
-    ("blue", "Blue", "bg-sky-400/35"),
-    ("pink", "Pink", "bg-pink-400/35"),
+    ("yellow", tr_later!("Yellow"), "bg-yellow-400/40"),
+    ("green", tr_later!("Green"), "bg-green-400/35"),
+    ("blue", tr_later!("Blue"), "bg-sky-400/35"),
+    ("pink", tr_later!("Pink"), "bg-pink-400/35"),
 ];
 
 pub fn class_of(color: &str) -> &'static str {

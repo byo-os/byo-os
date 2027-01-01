@@ -1,0 +1,752 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for podcasts online?"
+msgstr "要在線上搜尋 Podcast 嗎？"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for free audiobooks online?"
+msgstr "要在線上搜尋免費有聲書嗎？"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to api.podcastindex.org, a server of Podcast Index LLC, a free directory of podcasts. Nothing is sent until you agree."
+msgstr "你的搜尋文字「{text}」和 IP 位址會傳送到 api.podcastindex.org，這是 Podcast Index LLC 的伺服器，提供免費的 Podcast 目錄。在你同意之前，不會傳送任何內容。"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to librivox.org, where volunteers read books that are in the public domain in the USA. Nothing is sent until you agree."
+msgstr "你的搜尋文字「{text}」和 IP 位址會傳送到 librivox.org，這裡有志工朗讀在美國屬於公眾領域的書籍。在你同意之前，不會傳送任何內容。"
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. Which podcasts you follow and what you listen to isn’t sent."
+msgstr "如果你同意，此伺服器也會收到你之後的搜尋。要求中包含此 App 的名稱。輸入時不會傳送任何內容。不會傳送你追蹤的 Podcast 和收聽的內容。"
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
+msgstr "如果你同意，此伺服器也會收到你之後的搜尋。要求中包含此 App 的名稱。輸入時不會傳送任何內容。下載書籍時，檔案來自 Internet Archive（archive.org）的伺服器，這些伺服器也會收到你的 IP 位址。"
+
+#: apps/podcasts/src/consent.rs
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Search"
+msgstr "搜尋"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server couldn’t be reached."
+msgstr "無法連接伺服器。"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file isn’t on the server any more."
+msgstr "檔案已不在伺服器上。"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file couldn’t be saved. There may not be enough space."
+msgstr "無法儲存檔案。可能是空間不足。"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server took too long."
+msgstr "伺服器回應時間過長。"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file is too large."
+msgstr "檔案太大。"
+
+#: apps/podcasts/src/downloads.rs
+#: apps/podcasts/src/play.rs
+msgid "The connection was interrupted."
+msgstr "連線中斷。"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/feeds.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/play.rs
+#: apps/podcasts/src/settings.rs
+msgid "Podcasts"
+msgstr "Podcast"
+
+#. The newest episodes
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Latest"
+msgstr "最新"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Up Next"
+msgstr "待播列表"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks"
+msgstr "有聲書"
+
+#. Heading of the list of podcasts that someone follows
+#: apps/podcasts/src/draw.rs
+msgid "Following"
+msgstr "追蹤中"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Audiobook…"
+msgstr "打開有聲書…"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Follow a Podcast"
+msgstr "追蹤 Podcast"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Forward 30 Seconds"
+msgstr "快轉 30 秒"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Back 15 Seconds"
+msgstr "倒轉 15 秒"
+
+#. A button for the timer that stops playing after some time
+#: apps/podcasts/src/draw.rs
+msgctxt "timer"
+msgid "Sleep"
+msgstr "睡眠計時"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: {minutes} min"
+msgstr "睡眠：{minutes} 分鐘"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: at End"
+msgstr "睡眠：結束時"
+
+#: apps/podcasts/src/draw.rs
+msgctxt "time"
+msgid "Position"
+msgstr "播放位置"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show {title}"
+msgstr "顯示 {title}"
+
+#: apps/podcasts/src/draw.rs
+msgid "Now Playing"
+msgstr "播放中"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show Details"
+msgstr "顯示詳細資訊"
+
+#: apps/podcasts/src/feeds.rs
+msgid "No results for “{text}”"
+msgstr "沒有「{text}」的結果"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Nothing was sent."
+msgstr "未傳送任何內容。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This feed has no episodes."
+msgstr "此訂閱來源沒有單集。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This website has several feeds."
+msgstr "此網站有數個訂閱來源。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Getting “{title}”…"
+msgstr "正在取得「{title}」…"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This book has no files."
+msgstr "此書籍沒有檔案。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloading “{title}”"
+msgstr "正在下載「{title}」"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be imported"
+msgstr "無法匯入 Podcast"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This file has no list of podcasts."
+msgstr "此檔案沒有 Podcast 列表。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Imported {count} podcast"
+msgid_plural "Imported {count} podcasts"
+msgstr[0] "已匯入 {count} 個 Podcast"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be exported"
+msgstr "無法匯出 Podcast"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The file couldn’t be saved."
+msgstr "無法儲存檔案。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloads can use up to {limit} GB. You can change this in Settings."
+msgstr "下載項目最多可使用 {limit} GB。你可以在「設定」中更改。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "There isn’t enough space for this download"
+msgstr "空間不足，無法下載此項目"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The audiobook couldn’t be saved"
+msgstr "無法儲存有聲書"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Its folder couldn’t be renamed."
+msgstr "無法重新命名其資料夾。"
+
+#: apps/podcasts/src/main.rs
+msgid "Allowed"
+msgstr "已允許"
+
+#: apps/podcasts/src/main.rs
+msgid "Your changes couldn’t be saved"
+msgstr "無法儲存你的更動"
+
+#: apps/podcasts/src/main.rs
+msgid "There may not be enough space on the disk."
+msgstr "磁碟空間可能不足。"
+
+#: apps/podcasts/src/main.rs
+msgid "Import Podcasts"
+msgstr "匯入 Podcast"
+
+#: apps/podcasts/src/main.rs
+msgid "Export Podcasts"
+msgstr "匯出 Podcast"
+
+#: apps/podcasts/src/main.rs
+msgid "Open Audiobook"
+msgstr "打開有聲書"
+
+#: apps/podcasts/src/main.rs
+msgid "All files"
+msgstr "所有檔案"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow “{podcast}”?"
+msgstr "要取消追蹤「{podcast}」嗎？"
+
+#: apps/podcasts/src/main.rs
+msgid "Its downloads and your place in its episodes are removed."
+msgstr "其下載項目和單集的播放位置都會移除。"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow"
+msgstr "取消追蹤"
+
+#: apps/podcasts/src/menus.rs
+msgid "Follow a Podcast…"
+msgstr "追蹤 Podcast…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Find Free Audiobooks…"
+msgstr "尋找免費有聲書…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Import Podcasts…"
+msgstr "匯入 Podcast…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Export Podcasts…"
+msgstr "匯出 Podcast…"
+
+#: apps/podcasts/src/menus.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "播放"
+
+#: apps/podcasts/src/menus.rs
+msgid "Previous Chapter"
+msgstr "上一章"
+
+#: apps/podcasts/src/menus.rs
+msgid "Next Chapter or Episode"
+msgstr "下一章或下一集"
+
+#: apps/podcasts/src/menus.rs
+msgid "Slower"
+msgstr "減慢"
+
+#: apps/podcasts/src/menus.rs
+msgid "Faster"
+msgstr "加快"
+
+#: apps/podcasts/src/menus.rs
+msgid "Speed"
+msgstr "速度"
+
+#: apps/podcasts/src/menus.rs
+msgid "Sleep Timer"
+msgstr "睡眠計時器"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Add Bookmark"
+msgstr "加入書籤"
+
+#: apps/podcasts/src/menus.rs
+msgid "Go to Current Item"
+msgstr "前往目前項目"
+
+#: apps/podcasts/src/menus.rs
+msgid "Hide Played Episodes"
+msgstr "隱藏已播放的單集"
+
+#: apps/podcasts/src/menus.rs
+msgid "{count} Minute"
+msgid_plural "{count} Minutes"
+msgstr[0] "{count} 分鐘"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Chapter"
+msgstr "章節結束時"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Book"
+msgstr "書籍結束時"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Episode"
+msgstr "單集結束時"
+
+#: apps/podcasts/src/menus.rs
+msgid "Play Next"
+msgstr "接著播放"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove from Up Next"
+msgstr "從待播列表移除"
+
+#: apps/podcasts/src/menus.rs
+msgid "Add to Up Next"
+msgstr "加入待播列表"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove Download"
+msgstr "移除下載項目"
+
+#: apps/podcasts/src/menus.rs
+msgid "Cancel Download"
+msgstr "取消下載"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Unplayed"
+msgstr "標示為未播放"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Played"
+msgstr "標示為已播放"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Go to Podcast"
+msgstr "前往 Podcast"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Website"
+msgstr "打開網站"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark All as Played"
+msgstr "全部標示為已播放"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Unfollow…"
+msgstr "取消追蹤…"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Unfinished"
+msgstr "標示為未完成"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Finished"
+msgstr "標示為已完成"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Remove from Audiobooks"
+msgstr "從有聲書移除"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} 收到過多要求。請稍後再試一次。"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t search (error {number})."
+msgstr "{name} 無法搜尋（錯誤 {number}）。"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} took too long to answer."
+msgstr "{name} 回應時間過長。"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t be reached."
+msgstr "無法連接 {name}。"
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of Podcast Index couldn’t be read."
+msgstr "無法讀取 Podcast Index 的回應。"
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of LibriVox couldn’t be read."
+msgstr "無法讀取 LibriVox 的回應。"
+
+#: apps/podcasts/src/pages.rs
+msgid "Podcast"
+msgstr "Podcast"
+
+#: apps/podcasts/src/pages.rs
+msgid "Episode"
+msgstr "單集"
+
+#: apps/podcasts/src/pages.rs
+msgid "Audiobook"
+msgstr "有聲書"
+
+#: apps/podcasts/src/pages.rs
+msgid "Free Audiobooks"
+msgstr "免費有聲書"
+
+#: apps/podcasts/src/pages.rs
+msgid "{duration} left"
+msgstr "剩下 {duration}"
+
+#. The state of an episode
+#: apps/podcasts/src/pages.rs
+msgid "Played"
+msgstr "已播放"
+
+#: apps/podcasts/src/pages.rs
+msgid "{number} of {count} file"
+msgid_plural "{number} of {count} files"
+msgstr[0] "{number} / {count} 個檔案"
+
+#. The state of a download that hasn’t begun yet
+#: apps/podcasts/src/pages.rs
+msgid "Waiting"
+msgstr "等待中"
+
+#: apps/podcasts/src/pages.rs
+msgid "Paused · {progress}"
+msgstr "已暫停 · {progress}"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Up Next"
+msgstr "加入待播列表"
+
+#. Marks an episode as played
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Played"
+msgstr "標示為已播放"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} new"
+msgid_plural "{count} new"
+msgstr[0] "{count} 個新單集"
+
+#. Someone has listened to all of it
+#: apps/podcasts/src/pages.rs
+msgid "Finished"
+msgstr "已完成"
+
+#: apps/podcasts/src/pages.rs
+msgid "Downloaded"
+msgstr "已下載"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Episodes"
+msgstr "沒有單集"
+
+#: apps/podcasts/src/pages.rs
+msgid "Put audiobooks into the folder “{folder}”, or open them from elsewhere."
+msgstr "將有聲書放入「{folder}」資料夾，或從其他位置打開。"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Audiobooks"
+msgstr "沒有有聲書"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Downloads"
+msgstr "沒有下載項目"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Podcasts"
+msgstr "沒有 Podcast"
+
+#: apps/podcasts/src/pages.rs
+msgid "New episodes of the podcasts you follow appear here."
+msgstr "你追蹤的 Podcast 的新單集會顯示在這裡。"
+
+#: apps/podcasts/src/pages.rs
+msgid "Find Free Audiobooks"
+msgstr "尋找免費有聲書"
+
+#: apps/podcasts/src/pages.rs
+msgid "Add episodes from their menu. They play one after the other."
+msgstr "從單集的選單加入。單集會依序播放。"
+
+#: apps/podcasts/src/pages.rs
+msgid "Nothing Up Next"
+msgstr "沒有待播項目"
+
+#: apps/podcasts/src/pages.rs
+msgid "This episode is no longer available"
+msgstr "此單集已無法使用"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "簡介"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "章節"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "逐字稿"
+
+#. A label for what is shown about an episode, such as its chapters
+#: apps/podcasts/src/pages.rs
+msgctxt "label"
+msgid "Show"
+msgstr "顯示"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Chapters"
+msgstr "沒有章節"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Notes"
+msgstr "沒有附註"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapter {number}"
+msgstr "第 {number} 章"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Transcript"
+msgstr "沒有逐字稿"
+
+#: apps/podcasts/src/pages.rs
+msgid "This audiobook is no longer available"
+msgstr "此有聲書已無法使用"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmarks"
+msgstr "書籤"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmark {number}"
+msgstr "書籤 {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Remove Bookmark"
+msgstr "移除書籤"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} 個檔案"
+
+#: apps/podcasts/src/pages.rs
+msgid "Title or author"
+msgstr "書名或作者"
+
+#: apps/podcasts/src/pages.rs
+msgid "Search LibriVox"
+msgstr "搜尋 LibriVox"
+
+#: apps/podcasts/src/pages.rs
+msgid "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name."
+msgstr "LibriVox 提供由志工朗讀的免費有聲書。書名依開頭文字搜尋，作者依姓氏搜尋。"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name"
+msgstr "位址或名稱"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name of a podcast"
+msgstr "Podcast 的位址或名稱"
+
+#: apps/podcasts/src/pages.rs
+msgid "Enter the address of a podcast or its website, or a name to search Podcast Index."
+msgstr "輸入 Podcast 或其網站的位址，或輸入名稱來搜尋 Podcast Index。"
+
+#: apps/podcasts/src/pages.rs
+msgid "Results"
+msgstr "結果"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "state"
+msgid "Following"
+msgstr "追蹤中"
+
+#. The verb, on a button: follow a podcast
+#: apps/podcasts/src/pages.rs
+msgid "Follow"
+msgstr "追蹤"
+
+#: apps/podcasts/src/pages.rs
+msgid "Recordings are from LibriVox and the Internet Archive."
+msgstr "錄音來自 LibriVox 和 Internet Archive。"
+
+#: apps/podcasts/src/play.rs
+msgid "This can’t be played."
+msgstr "無法播放此內容。"
+
+#: apps/podcasts/src/settings.rs
+msgid "Ask first"
+msgstr "先詢問"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "每 30 分鐘"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every hour"
+msgstr "每小時"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 6 hours"
+msgstr "每 6 小時"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every day"
+msgstr "每天"
+
+#: apps/podcasts/src/settings.rs
+msgid "Manually"
+msgstr "手動"
+
+#: apps/podcasts/src/settings.rs
+msgid "Latest episode of each podcast"
+msgstr "每個 Podcast 最新的單集"
+
+#: apps/podcasts/src/settings.rs
+msgid "3 latest episodes of each podcast"
+msgstr "每個 Podcast 最新的 3 集"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 latest episodes of each podcast"
+msgstr "每個 Podcast 最新的 5 集"
+
+#: apps/podcasts/src/settings.rs
+msgid "1 GB"
+msgstr "1 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "2 GB"
+msgstr "2 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 GB"
+msgstr "5 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "10 GB"
+msgstr "10 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "20 GB"
+msgstr "20 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "No limit"
+msgstr "無限制"
+
+#: apps/podcasts/src/settings.rs
+msgid "Check for new episodes"
+msgstr "檢查新單集"
+
+#: apps/podcasts/src/settings.rs
+msgid "Continue with Up Next"
+msgstr "接著播放待播列表"
+
+#: apps/podcasts/src/settings.rs
+msgid "Download automatically"
+msgstr "自動下載"
+
+#: apps/podcasts/src/settings.rs
+msgid "Remove played downloads"
+msgstr "移除已播放的下載項目"
+
+#: apps/podcasts/src/settings.rs
+msgid "Storage limit"
+msgstr "儲存空間上限"
+
+#: apps/podcasts/src/settings.rs
+msgid "Played episodes are removed first"
+msgstr "優先移除已播放的單集"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks folder"
+msgstr "有聲書資料夾"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks in your home folder"
+msgstr "個人資料夾中的 Audiobooks"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for podcasts online"
+msgstr "在線上搜尋 Podcast"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to Podcast Index"
+msgstr "將你的搜尋文字傳送到 Podcast Index"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for free audiobooks online"
+msgstr "在線上搜尋免費有聲書"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to LibriVox"
+msgstr "將你的搜尋文字傳送到 LibriVox"
+
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr "沒有新的單集"
+
+#: apps/podcasts/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} 分鐘"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr"
+msgstr "{hours} 小時"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} 小時 {minutes} 分鐘"
+
+#~ msgid "Sleep"
+#~ msgstr "睡眠"
+
+#~ msgid "Position"
+#~ msgstr "位置"

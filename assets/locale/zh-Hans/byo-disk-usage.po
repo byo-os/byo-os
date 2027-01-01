@@ -1,0 +1,260 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "新建扫描"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "扫描文件夹…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "重新扫描"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "停止扫描"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "重新扫描所选文件夹"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "复制路径"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "列表和图"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "仅图"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "仅列表"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "选择上层文件夹"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "显示或隐藏边栏"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "占比"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "磁盘用量"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "种类"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "文件图"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "显示方式"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "卷"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "未找到卷"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "文件夹"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "个人文件夹"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "扫描"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "其他文件夹"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free} 可用，共 {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "正在扫描“{name}”"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "无法读取“{name}”。"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "部分文件夹无法读取，因此缺少其大小。"
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "扫描已停止，因此大小不完整。"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "无法读取"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "其他卷"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "已在别处计算"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "在云端"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "未扫描"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "链接"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "{path} 中的小文件"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "撤销移到回收站"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "重做移到回收站"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "无法恢复“{name}”"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "无法将“{name}”移到回收站"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "音频"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "图像"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "压缩文件和磁盘镜像"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "应用程序"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "源代码"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "数据"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "无法打开“{name}”"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "其名称包含不支持的字符。"
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "选取文件夹"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "已将“{name}”移到回收站。清空回收站可释放其占用的空间。"
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "没有适用于此类文件的应用。"
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "无法打开该项目"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "大小"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "磁盘占用大小"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "文件大小"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "包含其他卷"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "下次扫描时生效"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "本地磁盘"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} 个文件"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#~ msgid "View"
+#~ msgstr "显示"
+
+#~ msgid "Link"
+#~ msgstr "链接"

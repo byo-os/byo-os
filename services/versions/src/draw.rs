@@ -13,6 +13,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if, shorten};
 use byo_kit::plain;
 use byo_kit::split::{self, Panes, Route};
+use byo_kit::{tr, trn};
 use jiff::Zoned;
 
 use crate::look::{Item, Loaded, MOST, Preview};
@@ -40,7 +41,7 @@ pub fn title(path: &Path) -> String {
 
 pub fn author(version: &Version) -> String {
     match version.author.trim() {
-        "" => "an unknown author".to_owned(),
+        "" => tr!("an unknown author").to_owned(),
         name => cut(&plain::line(name, 200), 40),
     }
 }
@@ -52,7 +53,7 @@ fn time_alone(seconds: i64, now: &Zoned) -> String {
 
 pub fn window_props(path: &Path, title: &str) -> Vec<Prop> {
     vec![
-        val("title", format!("{title} – Versions")),
+        val("title", tr!("{name} – Versions", name = title)),
         val("path", path.to_string_lossy()),
     ]
 }
@@ -72,7 +73,7 @@ pub fn window(path: &Path, title: &str, page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", "Versions");
+                split::phone_bar(page, "w", tr!("Versions"));
                 page.view("side-top", "w-full desktop:h-safe-top shrink-0", |_| ());
                 let list = [
                     val("count", "0"),
@@ -123,7 +124,7 @@ fn bar(window: &Window, can_go_back: bool) -> Vec<Part> {
         all.push(icon(
             "back",
             "sf:chevron.left fd:go-previous",
-            "Back",
+            tr!("Back"),
             false,
         ));
     }
@@ -132,7 +133,7 @@ fn bar(window: &Window, can_go_back: bool) -> Vec<Part> {
     let note = repository.map(|name| val("note", cut(&plain::line(&name, 200), 60)));
     all.push(Part::new("toolbar-item", "title", |id, page| {
         let props = [
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "90"),
             flag("flexible"),
             flag("always"),
@@ -148,20 +149,20 @@ fn bar(window: &Window, can_go_back: bool) -> Vec<Part> {
             Some(Item::Change(c)) => !matches!(c.state, State::Added | State::Untracked),
             _ => false,
         };
-        all.push(icon("versions", ICON, "Browse Versions", !can));
+        all.push(icon("versions", ICON, tr!("Browse Versions"), !can));
         return all;
     }
     let can = window.can_restore();
     all.push(icon(
         "copy",
         "sf:doc.badge.plus fd:document-save-as",
-        "Restore a Copy",
+        tr!("Restore a Copy"),
         !can,
     ));
     all.push(icon(
         "restore",
         "sf:arrow.uturn.backward fd:document-revert fd:edit-undo",
-        "Restore",
+        tr!("Restore"),
         !can,
     ));
     all
@@ -184,7 +185,11 @@ fn list(window: &mut Window, page: &mut Page) {
     let mut end = Vec::new();
     if loaded.is_some_and(|l| l.has_more) {
         end.push(Part::new("text", "more", |id, page| {
-            let text = format!("Only the last {MOST} versions are shown.");
+            let text = trn!(
+                "Only the last {count} version is shown.",
+                "Only the last {count} versions are shown.",
+                MOST
+            );
             page.text(id, &text, "w-full text-xs text-fg-muted px-4 py-2");
         }));
     }
@@ -193,7 +198,10 @@ fn list(window: &mut Window, page: &mut Page) {
 
 fn item(index: usize, item: &Item, is_chosen: bool, now: &Zoned) -> Part {
     let (title, note) = match item {
-        Item::Current => ("Current Version".to_owned(), "Not committed".to_owned()),
+        Item::Current => (
+            tr!("Current Version").to_owned(),
+            tr!("Not committed").to_owned(),
+        ),
         Item::Version(version) => {
             let author = cut(&plain::line(&version.author, 200), 40);
             let time = time_alone(version.time, now);
@@ -221,7 +229,7 @@ fn item(index: usize, item: &Item, is_chosen: bool, now: &Zoned) -> Part {
 
 fn message(version: &Version) -> String {
     match version.title.trim() {
-        "" => "No Description".to_owned(),
+        "" => tr!("No Description").to_owned(),
         text => plain::line(text, 200),
     }
 }
@@ -233,14 +241,17 @@ fn describe(change: &Change) -> String {
         .path
         .parent()
         .map(|p| p.to_string_lossy().into_owned());
-    let place = match &change.from {
-        Some(old) => Some(format!("from “{}”", shorten(&title(old), 30))),
-        None => parent.filter(|p| !p.is_empty()).map(|p| shorten(&p, 40)),
-    };
-    match (place, change.from.is_some()) {
-        (None, _) => what.to_owned(),
-        (Some(place), true) => format!("{what} {place}"),
-        (Some(place), false) => format!("{what} · {place}"),
+    if let Some(old) = &change.from {
+        let name = shorten(&title(old), 30);
+        return match change.state {
+            State::Renamed => tr!("Renamed from “{name}”", name),
+            // Translators: {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+            _ => tr!("{state} from “{name}”", state = what, name),
+        };
+    }
+    match parent.filter(|p| !p.is_empty()) {
+        None => what.to_owned(),
+        Some(place) => format!("{what} · {}", shorten(&place, 40)),
     }
 }
 
@@ -248,7 +259,7 @@ fn describe(change: &Change) -> String {
 
 fn stage(window: &Window) -> Vec<Part> {
     let loaded = match &window.stage {
-        Stage::Loading => return vec![empty("loading", "", "Loading…")],
+        Stage::Loading => return vec![empty("loading", "", tr!("Loading…"))],
         Stage::Trouble(trouble) => return vec![problem(window, trouble)],
         Stage::Ready(loaded) => loaded,
     };
@@ -258,18 +269,18 @@ fn stage(window: &Window) -> Vec<Part> {
     let mut all = vec![head(window, item)];
     all.extend(window.note.as_ref().map(note));
     let Some(look) = &window.look else {
-        all.push(empty("loading", "", "Loading…"));
+        all.push(empty("loading", "", tr!("Loading…")));
         return all;
     };
     all.push(match (window.is_diff(), &look.diff, &look.preview) {
         (true, Some(diff), _) if diff.hunks.is_empty() => {
-            empty("same", "", "No changes to the content")
+            empty("same", "", tr!("No changes to the content"))
         }
         (true, Some(diff), _) => changes(diff),
-        (true, None, _) => empty("same", "", "The changes in this file can’t be shown."),
+        (true, None, _) => empty("same", "", tr!("The changes in this file can’t be shown.")),
         (_, _, Preview::File(path, time)) => preview(path, time),
-        (_, _, Preview::Gone) => empty("gone", "", "The file was deleted in this version."),
-        (_, _, Preview::Folder) => empty("folder", "", "All items in this folder are new."),
+        (_, _, Preview::Gone) => empty("gone", "", tr!("The file was deleted in this version.")),
+        (_, _, Preview::Folder) => empty("folder", "", tr!("All items in this folder are new.")),
         (_, _, Preview::Trouble(trouble)) => empty("trouble", "", &trouble.text()),
     });
     all
@@ -278,8 +289,8 @@ fn stage(window: &Window) -> Vec<Part> {
 fn head(window: &Window, item: &Item) -> Part {
     let (title, detail) = match item {
         Item::Current => (
-            "Current Version".to_owned(),
-            "Changes since the last commit".to_owned(),
+            tr!("Current Version").to_owned(),
+            tr!("Changes since the last commit").to_owned(),
         ),
         Item::Version(version) => {
             let time = time_alone(version.time, &window.now);
@@ -308,8 +319,10 @@ fn head(window: &Window, item: &Item) -> Part {
                 let class = "w-full text-xs text-fg-muted truncate";
                 page.text("head-detail", &detail, class);
             });
+            // Translators: A noun: what was changed in a file
+            let options = format!("preview={}\nchanges={}", tr!("Preview"), tr!("Changes"));
             let props = [
-                val("options", "preview=Preview\nchanges=Changes"),
+                val("options", options),
                 val("value", mode),
                 val("class", "shrink-0"),
             ];
@@ -380,7 +393,7 @@ fn draw_hunks(diff: &Diff, page: &mut Page) {
     let mut left_out = 0;
     for (h, hunk) in diff.hunks.iter().enumerate() {
         if h > 0 && lines > 0 {
-            let at = format!("Line {}", hunk.at.1);
+            let at = tr!("Line {number}", number = hunk.at.1);
             page.text(&format!("at-{h}"), &at, "text-xs text-fg-faint px-5 py-1");
         }
         for (r, run) in hunk.runs.iter().enumerate() {
@@ -412,10 +425,11 @@ fn draw_hunks(diff: &Diff, page: &mut Page) {
         }
     }
     if left_out > 0 {
-        let text = match left_out {
-            1 => "1 more line isn’t shown".to_owned(),
-            more => format!("{more} more lines aren’t shown"),
-        };
+        let text = trn!(
+            "{count} more line isn’t shown",
+            "{count} more lines aren’t shown",
+            left_out
+        );
         page.text("left-out", &text, "text-xs text-fg-muted px-5 py-2");
     }
 }
@@ -430,16 +444,16 @@ fn empty(id: &str, title: &str, note: &str) -> Part {
 fn nothing(loaded: &Loaded) -> Part {
     let name = shorten(&title(&loaded.path), 40);
     match (loaded.is_folder, loaded.items.is_empty()) {
-        (_, false) => empty("none", "No Selection", ""),
+        (_, false) => empty("none", tr!("No Selection"), ""),
         (true, _) => empty(
             "none",
-            "No Changes",
-            &format!("All changes in “{name}” are committed."),
+            tr!("No Changes"),
+            &tr!("All changes in “{name}” are committed.", name),
         ),
         (false, _) => empty(
             "none",
-            "No Versions",
-            &format!("“{name}” hasn’t been committed yet."),
+            tr!("No Versions"),
+            &tr!("“{name}” hasn’t been committed yet.", name),
         ),
     }
 }
@@ -447,7 +461,7 @@ fn nothing(loaded: &Loaded) -> Part {
 fn problem(window: &Window, trouble: &Trouble) -> Part {
     let shown = window.installer.as_ref().map(|(_, i)| i.shown());
     let Some(shown) = shown.filter(|_| matches!(trouble, Trouble::Missing(_))) else {
-        return empty("trouble", "Versions Aren’t Available", &trouble.text());
+        return empty("trouble", tr!("Versions Aren’t Available"), &trouble.text());
     };
     Part::new("view", "install", |id, page| {
         let class = "w-full flex-1 min-h-0 flex-col items-center justify-center gap-3 p-6";

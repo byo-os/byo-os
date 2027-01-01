@@ -1,0 +1,688 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "Çık…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "Çıkmaya Zorla…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "Süreçler"
+
+#. A page with charts of how busy the computer is
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "Başarım"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "Enerji"
+
+#. What takes the computer a while, such as copying files
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "Görevler"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "Liste Olarak"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "Ağaç Olarak"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "Her Çekirdek için Grafik"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "Son Görevleri Temizle"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "Kullanıcı"
+
+#. Electrical power, such as in watts
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "Güç"
+
+#. Column with the average energy use of a program
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "Ortalama"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "Uyandırma/sn"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "Enerji etkisi"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "Görev Yöneticisi"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "Sayfalar"
+
+#: apps/task-manager/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Görünüş"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "%{number}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "Yanıt vermiyor"
+
+#. Processes
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} seçili"
+msgstr[1] "{count} seçili"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count} süreç"
+msgstr[1] "{count} süreç"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "CPU {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "Bellek {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "“{name}” çıkmaya zorlansın mı?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "“{name}” kapatılsın mı?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "{count} süreç çıkmaya zorlansın mı?"
+msgstr[1] "{count} süreç çıkmaya zorlansın mı?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "{count} süreç kapatılsın mı?"
+msgstr[1] "{count} süreç kapatılsın mı?"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "Önce değişikliklerinizi kaydetmeniz istenebilir."
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "Kaydedilmemiş değişiklikler kaybolacak."
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "Bu, BYO/OS’nin bir parçası. Parçaların çoğu otomatik olarak yeniden başlar ama ekran birleştirici gibi bazılarını kapatmak tüm uygulamaları kapatır. Kaydedilmemiş değişiklikler kaybolacak."
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "Çıkmaya Zorla"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "Süreç kimliği"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "Üst süreç"
+
+#. A label for when the process was started
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "Başlatılma"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "Çalışma süresi"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "Diskten okunan"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "Diske yazılan"
+
+#. A noun: the file of the program
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "Çalıştırılabilir"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "Komut"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "Çalışma klasörü"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#. Places for processors on the board of the computer, not network connections
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "Yuvalar"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "Çekirdekler"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "Mantıksal işlemciler"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "L{level} önbelleği"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "Başarım çekirdekleri"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "Verimlilik çekirdekleri"
+
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "{name} çekirdekleri"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "Çekirdek başına L1 önbelleği"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "L2 önbelleği"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "L3 önbelleği"
+
+#. An amount of memory
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "Önbelleğe alınan"
+
+#. An amount of memory
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "Ayrılan"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "Sanal disk"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "Sabit disk"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "“{name}” kapatılamadı"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "Bu süreci kapatma izniniz yok."
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "Süreci bulunamadı."
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} GHz"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "Disk"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "GPU"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "Kullanım"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "Hız"
+
+#. Parts of processes that run at the same time
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "İş parçacıkları"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "Çalışma süresi"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "Kullanım (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "Çekirdek başına kullanım (%)"
+
+#. How much memory is used
+#: apps/task-manager/src/perf.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "Kullanılan"
+
+#. Space on a disk that is used when memory is full
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "Takas"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "Okuma (düz), yazma (kesikli)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "Etkin süre (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "Etkin süre"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Read"
+msgstr "Okunan"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Written"
+msgstr "Yazılan"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "Kapasite"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "Başlangıçtan beri okunan"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "Başlangıçtan beri yazılan"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "Alınan (düz), gönderilen (kesikli)"
+
+#. A network interface, such as eth0
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "Arabirim"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "Adresler"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "MAC adresi"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "Toplam alınan"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "Toplam gönderilen"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "Alınan"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "Gönderilen"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "Şarj (%)"
+
+#. A noun: how full the battery is
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "Şarj"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "Şarj gücü"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "Güç"
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "Genel"
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "Her çekirdek"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}: {power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}, {state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "Uykuyu engelliyor"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "Sistem gücü"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "İşlemci gücü"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "Bellek (CPU ile paylaşılan)"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number} °C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "Sıcaklık"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "macOS tarafından, yalnızca kendi süreçleriniz için ölçülür."
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "İşlemci ve grafik kullanımından ve uyandırmalardan tahmin edilir. 100, tam yükteki bir çekirdeğe eşittir."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "Toplam güç kullanılamıyor. Bu bilgisayarda yalnızca yöneticiler okuyabilir."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "Toplam güç kullanılamıyor. Bu bilgisayar şu anda bildirmiyor."
+
+#. The model of a computer or a part, such as a product name
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "Model"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "Gerilim"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} V"
+
+#. How worn a battery is
+#: apps/task-manager/src/power.rs
+msgctxt "battery"
+msgid "Health"
+msgstr "Sağlık Durumu"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "Döngü sayısı"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "Pille çalışıyor"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "Takılı, şarj olmuyor"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "Şarj oluyor"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "Dolu"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} mW"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} W"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}, dolmasına {time} var"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} kaldı"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "Kullanılabilir"
+
+#. How much memory nothing uses
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "Boş"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "Her saniye"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "2 saniyede bir"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "5 saniyede bir"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "10 saniyede bir"
+
+#. Which page is shown when the app starts
+#: apps/task-manager/src/settings.rs
+msgctxt "page"
+msgid "Open with"
+msgstr "Açılış sayfası"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "Süreçleri güncelle"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "Uygulamalardan ve süreçlerden çıkmadan önce sor"
+
+#: apps/task-manager/src/table.rs
+msgctxt "processes"
+msgid "Background"
+msgstr "Arka planda"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/sn"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done}/{total}"
+
+#. The state of a task
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "Bekliyor"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "Başarısız"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Tamamlandı"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "Vazgeçildi"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "Sona erdi"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "Görev Yok"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "İndirme, kopyalama ve diğer uzun görevler çalışırken burada görünür."
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr "Son Görevler"
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{state}, {time}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/sn"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} sn"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} dk"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} sa {minutes} dk"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days} g {hours} sa"
+
+#~ msgid "Health"
+#~ msgstr "Sağlık Durumu"
+
+#~ msgid "View"
+#~ msgstr "Görünüş"
+
+#~ msgid "In use"
+#~ msgstr "Kullanılan"
+
+#~ msgid "Open with"
+#~ msgstr "Birlikte aç"
+
+#~ msgid "Background"
+#~ msgstr "Arka plan"
+
+#~ msgid "Read"
+#~ msgstr "Okundu"
+
+#~ msgid "Written"
+#~ msgstr "Yazılan"
+
+#~ msgid "Received"
+#~ msgstr "Alınan"
+
+#~ msgid "Sent"
+#~ msgstr "Gönderildi"

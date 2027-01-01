@@ -19,6 +19,7 @@ use byo_kit::find::rank;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 use byo_kit::{context, routes, share};
 use fonts::{Details, Family, Glyph, Style, table_of};
 use texts::Reading;
@@ -153,6 +154,7 @@ fn now() -> u64 {
 
 impl Book {
     fn new(out: SharedOut) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["font-library", "opener"])?;
             for (id, key, default) in SETTINGS {
@@ -232,6 +234,15 @@ impl Book {
         let mut page = Page::new(());
         draw::all(self, &mut page);
         page.send(&self.out);
+    }
+
+    /// Everything in another language
+    fn translate(&mut self) {
+        if self.is_open {
+            let title = [val("title", tr!("Font Book"))];
+            self.page(|page| page.patch("app-window", "w", &title));
+            self.draw();
+        }
     }
 
     fn ask(&mut self, kind: &str, props: &[Prop], asked: Asked) {
@@ -803,10 +814,10 @@ impl Book {
                 let family = all.find(|f| self.family() == Some(&f.name));
                 let is_mine = family.is_some_and(|f| f.is_mine);
                 let items = [
-                    ("show", "Show in Files", self.opener.is_some()),
+                    ("show", tr!("Show in Files"), self.opener.is_some()),
                     ("share", share::LABEL, true),
                     ("-", "", true),
-                    ("remove", "Move to Trash", is_mine),
+                    ("remove", tr!("Move to Trash"), is_mine),
                 ];
                 self.page(|page| context::open("popup", props, &items, page));
             }
@@ -1052,6 +1063,9 @@ pub fn run(io: Io, args: Vec<String>) -> i32 {
     book.draw();
     book.open_files(&files.join("\n"));
     for commands in inputs {
+        if byo_kit::formats::is_new(&commands) {
+            book.translate();
+        }
         if !commands.into_iter().all(|c| book.command(c)) {
             break;
         }

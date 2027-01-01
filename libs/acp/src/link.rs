@@ -16,6 +16,7 @@ use crate::rpc::{self, Connection, Event, Failure, Launch};
 use crate::session::{Setting, Tool};
 use crate::store::Known;
 use crate::words;
+use byo_kit::{tr, trc};
 
 /// The version of the protocol. Agents answer with the one that they speak.
 const VERSION: u64 = 1;
@@ -212,6 +213,7 @@ fn trouble(e: &std::io::Error) -> Failure {
     Failure::new(code, e.to_string())
 }
 
+/// For the agent, as well
 fn wrong(what: &str) -> Failure {
     Failure::new(rpc::WRONG, what)
 }
@@ -226,15 +228,18 @@ impl Engine {
         }
         let agent = self
             .agent(id)
-            .ok_or("This agent is no longer in the list.")?;
+            .ok_or(tr!("This agent is no longer in the list."))?;
         let home = byo_kit::folders::home();
         let Some((launch, _)) = agent.launch(Some(home)) else {
             let Agent { name, website, .. } = agent;
-            let more = match website.is_empty() {
-                true => String::new(),
-                false => format!(" To get it, visit {website}"),
-            };
-            return Err(format!("{name} isn’t installed.{more}"));
+            return Err(match website.is_empty() {
+                true => tr!("{name} isn’t installed.", name),
+                false => tr!(
+                    "{name} isn’t installed. To get it, visit {website}",
+                    name,
+                    website
+                ),
+            });
         };
         let link = self.number();
         let tell = self.tell.clone();
@@ -278,7 +283,7 @@ impl Engine {
         }
         if !chat.folder.is_dir() {
             let folder = paths::show(&chat.folder);
-            chat.state = State::Broken(format!("The folder “{folder}” doesn’t exist."));
+            chat.state = State::Broken(tr!("The folder “{folder}” doesn’t exist.", folder));
             return;
         }
         chat.enter(State::Starting);
@@ -320,7 +325,8 @@ impl Engine {
         // If all of it is here, it only has to go on.
         if can.resumes && (!chat.talk.items.is_empty() || !can.loads) {
             if chat.talk.items.is_empty() {
-                chat.talk.note("Earlier messages can’t be shown", false);
+                chat.talk
+                    .note(tr!("Earlier messages can’t be shown"), false);
             }
             self.request(number, "session/resume", params, Wanted::Resume(key));
         } else if can.loads {
@@ -328,7 +334,7 @@ impl Engine {
             chat.talk.is_loading = true;
             self.request(number, "session/load", params, Wanted::Load(key));
         } else {
-            let why = "This agent can’t continue earlier sessions.";
+            let why = tr!("This agent can’t continue earlier sessions.");
             chat.state = State::Broken(why.to_owned());
         }
     }
@@ -353,7 +359,8 @@ impl Engine {
         let pictures = self.links.get(&link).is_some_and(|l| l.can.pictures);
         let blocks = message.blocks(&chat.folder, pictures);
         if blocks.is_empty() {
-            chat.talk.note("This agent doesn’t support images.", true);
+            chat.talk
+                .note(tr!("This agent doesn’t support images."), true);
             return;
         }
         if chat.title.is_empty() {
@@ -482,7 +489,7 @@ impl Engine {
             .take_if(|(a, _)| *a == old.agent)
             .is_some()
         {
-            self.say("Earlier sessions can’t be listed", why);
+            self.say(tr!("Earlier sessions can’t be listed"), why);
         }
         self.asks.retain(|a| a.connection != link);
         self.terminals
@@ -500,7 +507,12 @@ impl Engine {
             }
         }
         for key in failed {
-            self.announce("done", key, "stopped working", &words::line(&why, 200));
+            self.announce(
+                "done",
+                key,
+                |agent| tr!("{agent} stopped working", agent),
+                &words::line(&why, 200),
+            );
         }
         if self.login.as_ref().is_some_and(|l| l.link == link) {
             self.login_failed(why);
@@ -582,7 +594,10 @@ impl Engine {
         match (wanted, result) {
             (Wanted::Begin, Ok(result)) => self.introduced(link, &result),
             (Wanted::Begin, Err(e)) => {
-                self.ended(link, &format!("The agent can’t be started: {}", e.message));
+                self.ended(
+                    link,
+                    &tr!("The agent can’t be started: {error}", error = e.message),
+                );
             }
             (Wanted::New(key) | Wanted::Load(key) | Wanted::Resume(key), Ok(result)) => {
                 self.begun(link, key, &result);
@@ -622,15 +637,15 @@ impl Engine {
                 self.earlier(link, folder, count, &result);
             }
             (Wanted::Earlier(..), Err(e)) => {
-                self.say("Earlier sessions can’t be listed", &e.message);
+                self.say(tr!("Earlier sessions can’t be listed"), &e.message);
                 self.tidy_links();
             }
             (Wanted::SignIn, Ok(_)) => self.signed_in(),
             (Wanted::SignIn, Err(e)) => {
                 self.login_failed(words::reveal(&e.message));
             }
-            (Wanted::SignOut, Ok(_)) => self.say("Signed out", ""),
-            (Wanted::SignOut, Err(e)) => self.say("Couldn’t sign out", &e.message),
+            (Wanted::SignOut, Ok(_)) => self.say(tr!("Signed out"), ""),
+            (Wanted::SignOut, Err(e)) => self.say(tr!("Couldn’t sign out"), &e.message),
         }
     }
 
@@ -654,18 +669,29 @@ impl Engine {
         if self.is_shown(*key) && self.login.is_none() {
             self.sign_in(link);
         }
-        self.announce("done", *key, "needs you to sign in", "");
+        self.announce(
+            "done",
+            *key,
+            |agent| tr!("{agent} needs you to sign in", agent),
+            "",
+        );
         true
     }
 
     fn introduced(&mut self, link: u64, result: &Value) {
         let version = result["protocolVersion"].as_u64();
         if version != Some(VERSION) {
-            let version =
-                version.map_or("an unknown version".to_owned(), |v| format!("version {v}"));
-            let why = format!(
-                "The agent uses {version} of the protocol, but this app only supports version {VERSION}."
-            );
+            let why = match version {
+                Some(version) => tr!(
+                    "The agent uses version {version} of the protocol, but this app only supports version {supported}.",
+                    version,
+                    supported = VERSION
+                ),
+                None => tr!(
+                    "The agent uses an unknown version of the protocol, but this app only supports version {supported}.",
+                    supported = VERSION
+                ),
+            };
             return self.ended(link, &why);
         }
         if let Some(link) = self.links.get_mut(&link) {
@@ -707,17 +733,19 @@ impl Engine {
         match result {
             Ok(result) => {
                 let note = match result["stopReason"].as_str().unwrap_or_default() {
-                    "max_tokens" => "The agent reached its output limit",
-                    "max_turn_requests" => "The agent reached its request limit",
-                    "refusal" => "The agent declined to continue",
-                    "cancelled" => "Stopped",
+                    "max_tokens" => tr!("The agent reached its output limit"),
+                    "max_turn_requests" => tr!("The agent reached its request limit"),
+                    "refusal" => tr!("The agent declined to continue"),
+                    // Translators: Someone has stopped the agent
+                    "cancelled" => trc!("canceled", "Stopped"),
                     _ => "",
                 };
                 if !note.is_empty() {
                     chat.talk.note(note, false);
                 }
             }
-            Err(_) if chat.is_stopping => chat.talk.note("Stopped", false),
+            // Translators: Someone has stopped the agent
+            Err(_) if chat.is_stopping => chat.talk.note(trc!("canceled", "Stopped"), false),
             Err(e) => chat.talk.note(words::reveal(&e.message), true),
         }
         chat.is_stopping = false;
@@ -726,8 +754,15 @@ impl Engine {
         let is_over = chat.queue.is_empty();
         self.pump(key);
         match error {
-            Some(why) => self.announce("done", key, "couldn’t finish", &why),
-            None if is_over && !was_stopped => self.announce("done", key, "is done", &answer),
+            Some(why) => self.announce(
+                "done",
+                key,
+                |agent| tr!("{agent} couldn’t finish", agent),
+                &why,
+            ),
+            None if is_over && !was_stopped => {
+                self.announce("done", key, |agent| tr!("{agent} is done", agent), &answer)
+            }
             None => {}
         }
     }
@@ -737,7 +772,7 @@ impl Engine {
     pub fn list_earlier(&mut self, agent: &str, folder: PathBuf) {
         let link = match self.connect(agent) {
             Ok(link) => link,
-            Err(e) => return self.say("Earlier sessions can’t be listed", &e),
+            Err(e) => return self.say(tr!("Earlier sessions can’t be listed"), &e),
         };
         let Some(found) = self.links.get(&link) else {
             return;
@@ -748,8 +783,8 @@ impl Engine {
         }
         if !found.can.lists {
             self.say(
-                "Earlier sessions can’t be listed",
-                "This agent doesn’t support it.",
+                tr!("Earlier sessions can’t be listed"),
+                tr!("This agent doesn’t support it."),
             );
             return self.tidy_links();
         }
@@ -787,7 +822,7 @@ impl Engine {
             }
             _ => {
                 if count == 0 {
-                    self.say("No earlier sessions", "");
+                    self.say(tr!("No earlier sessions"), "");
                 }
                 self.tidy_links();
             }
@@ -918,7 +953,7 @@ impl Engine {
                     chat.link = None;
                     if chat.state == State::Working {
                         chat.talk.end();
-                        chat.talk.note("The agent was restarted", false);
+                        chat.talk.note(tr!("The agent was restarted"), false);
                     }
                     if chat.state != State::SignedOut {
                         chat.state = State::Asleep;
@@ -928,7 +963,9 @@ impl Engine {
                 self.asks.retain(|a| a.connection != number);
                 self.signed_in();
             }
-            Output::Ended(_) => self.login_failed("Signing in failed or was canceled".to_owned()),
+            Output::Ended(_) => {
+                self.login_failed(tr!("Signing in failed or was canceled").to_owned())
+            }
         }
     }
 
@@ -1027,7 +1064,12 @@ impl Engine {
         let summary = ask.summary();
         self.asks.push(ask);
         match session {
-            Some(key) => self.announce("asks", key, "is waiting for your answer", &summary),
+            Some(key) => self.announce(
+                "asks",
+                key,
+                |agent| tr!("{agent} is waiting for your answer", agent),
+                &summary,
+            ),
             None if self.login.is_none() => self.sign_in(connection),
             None => {}
         }

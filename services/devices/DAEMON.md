@@ -116,7 +116,7 @@ already), `asked` (adults were asked, so try again once one has allowed it), `no
 - **Whether a device may use something here** is a question like those about apps, which `byo-permissions` shows. That is for streams, and for someone who has entered a code to help:
 
   ```
-  +permission-question question7 device=<id> kind=laptop name="Laptop" question="use your files, apps and terminal" note="This is one of your devices."
+  +permission-question question7 device=<id> kind=laptop name="Laptop" question="Allow “Laptop” to use your files, apps and terminal?" note="This is one of your devices."
   ?decide 0 devices:question7 answer=allow
   ```
 

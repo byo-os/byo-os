@@ -7,6 +7,7 @@ use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{device, formats};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use super::{APP, App, Mode};
 
@@ -16,60 +17,64 @@ pub const MODE_SIZE: f64 = 80.0;
 /// What is chosen, on black
 const CHOSEN: &str = "text-[#ffd60a]";
 
-const TIMERS: [(&str, &str); 3] = [("0", "None"), ("3", "3 Seconds"), ("10", "10 Seconds")];
+const TIMERS: [(&str, &str); 3] = [
+    ("0", tr_later!("None")),
+    ("3", tr_later!("3 Seconds")),
+    ("10", tr_later!("10 Seconds")),
+];
 
 /// The menu bar: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub static MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("last", "Open Last Picture", "Ctrl+O"),
-            ("show", "Show in Files", "Ctrl+Shift+R"),
+            ("last", tr_later!("Open Last Picture"), "Ctrl+O"),
+            ("show", tr_later!("Show in Files"), "Ctrl+Shift+R"),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Camera",
+        trc_later!("menu", "Camera"),
         &[
-            ("shutter", "Take Photo", "Space"),
+            ("shutter", tr_later!("Take Photo"), "Space"),
             LINE,
-            ("mode-photo", "Photo", "Ctrl+1"),
-            ("mode-video", "Video", "Ctrl+2"),
+            ("mode-photo", tr_later!("Photo"), "Ctrl+1"),
+            ("mode-video", tr_later!("Video"), "Ctrl+2"),
             LINE,
-            ("flip", "Next Camera", "Ctrl+Shift+C"),
+            ("flip", tr_later!("Next Camera"), "Ctrl+Shift+C"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("zoom-in", "Zoom In", "Ctrl++"),
-            ("zoom-out", "Zoom Out", "Ctrl+-"),
-            ("zoom-1", "Actual Size", "Ctrl+0"),
+            ("zoom-in", tr_later!("Zoom In"), "Ctrl++"),
+            ("zoom-out", tr_later!("Zoom Out"), "Ctrl+-"),
+            ("zoom-1", tr_later!("Actual Size"), "Ctrl+0"),
             LINE,
-            ("mirror", "Mirror Preview", "Ctrl+Shift+M"),
-            ("grid", "Show Grid", "Ctrl+G"),
+            ("mirror", tr_later!("Mirror Preview"), "Ctrl+Shift+M"),
+            ("grid", tr_later!("Show Grid"), "Ctrl+G"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
     (
-        "Timer",
+        trc_later!("menu", "Timer"),
         &[
-            ("timer-0", "None", ""),
-            ("timer-3", "3 Seconds", ""),
-            ("timer-10", "10 Seconds", ""),
+            ("timer-0", tr_later!("None"), ""),
+            ("timer-3", tr_later!("3 Seconds"), ""),
+            ("timer-10", tr_later!("10 Seconds"), ""),
         ],
     ),
 ];
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Camera"),
+        val("title", tr!("Camera")),
         val("app-id", APP),
         val("width", "900"),
         val("height", "680"),
@@ -143,9 +148,9 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_phone = device::is_phone("w");
     let (is_sideways, is_black) = (app.is_sideways(), app.is_black());
     let color = if is_black {
-        "bg-black"
+        "bg-black dir-auto"
     } else {
-        "skin-window-content"
+        "skin-window-content dir-auto"
     };
     let class = format!(
         "relative w-full h-full flex-col {color} rounded-concentric overflow-clip focus:outline-none"
@@ -223,7 +228,8 @@ fn all_tools(app: &App) -> Vec<Tool> {
             } else {
                 "sf:bolt.slash.fill fd:flashlight-off"
             },
-            label: "Flash",
+            // Translators: The light of a camera
+            label: tr!("Flash"),
             is_on,
             is_disabled: false,
             opens_menu: false,
@@ -232,7 +238,8 @@ fn all_tools(app: &App) -> Vec<Tool> {
     all.push(Tool {
         name: "timer-menu",
         icon: "sf:timer fd:chronometer",
-        label: "Timer",
+        // Translators: Waits some seconds before the photo is taken
+        label: trc!("camera", "Timer"),
         is_on: app.settings.number("timer") > 0.0,
         is_disabled: !is_free,
         opens_menu: true,
@@ -240,7 +247,7 @@ fn all_tools(app: &App) -> Vec<Tool> {
     all.push(Tool {
         name: "grid",
         icon: "sf:grid fd:view-grid",
-        label: "Grid",
+        label: trc!("lines", "Grid"),
         is_on: app.settings.is("grid"),
         is_disabled: false,
         opens_menu: false,
@@ -248,7 +255,7 @@ fn all_tools(app: &App) -> Vec<Tool> {
     all.push(Tool {
         name: "effect-menu",
         icon: "sf:camera.filters fd:desktop-effects",
-        label: "Effect",
+        label: tr!("Effect"),
         is_on: !matches!(app.settings.get("effect"), "" | "none"),
         is_disabled: false,
         opens_menu: true,
@@ -276,7 +283,7 @@ impl Tool {
 fn bar(app: &App) -> Vec<Part> {
     let mut all = vec![Part::new("toolbar-item", "title", |id, page| {
         let props = [
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "90"),
             flag("flexible"),
             flag("always"),
@@ -284,7 +291,7 @@ fn bar(app: &App) -> Vec<Part> {
         page.put_with("toolbar-item", id, &props, |page| {
             page.text(
                 "heading",
-                "Camera",
+                tr!("Camera"),
                 "text-sm font-semibold text-fg truncate",
             );
         });
@@ -310,7 +317,7 @@ fn bar(app: &App) -> Vec<Part> {
         ];
         flag_if(&mut props, "disabled", !app.is_free());
         all.push(Part::new("toolbar-item", "cameras", |id, page| {
-            page.put_with("toolbar-item", id, &[val("label", "Camera")], |page| {
+            page.put_with("toolbar-item", id, &[val("label", tr!("Camera"))], |page| {
                 page.put("select", "camera", &props);
             });
         }));
@@ -336,10 +343,17 @@ fn tools(app: &App) -> Vec<Part> {
 /// The menu of a button
 pub fn popup(app: &App, name: &str, seat: &str) {
     let (key, all): (_, Vec<_>) = match name {
-        "timer-menu" => ("timer", TIMERS.to_vec()),
+        "timer-menu" => (
+            "timer",
+            TIMERS
+                .map(|(value, label)| (value, tr_now!(label)))
+                .to_vec(),
+        ),
         _ => (
             "effect",
-            effects::ALL.map(|(_, name, label)| (name, label)).to_vec(),
+            effects::ALL
+                .map(|(effect, name, _)| (name, effect.label()))
+                .to_vec(),
         ),
     };
     let mut props = vec![val("at", format!("do-{name}")), val("window", "w")];
@@ -434,8 +448,8 @@ fn stage(app: &App) -> Vec<Part> {
     }
     all.extend(app.live.as_ref().map(|live| {
         let text = match live.started {
-            _ if live.is_done => "Saving…".to_owned(),
-            None => "Starting…".to_owned(),
+            _ if live.is_done => tr!("Saving…").to_owned(),
+            None => tr!("Starting…").to_owned(),
             Some(since) => formats::clock(app.now.saturating_duration_since(since).as_secs()),
         };
         let color = match live.started.is_some() && !live.is_done {
@@ -553,7 +567,7 @@ fn problem(app: &App) -> Option<Part> {
                     page.put("icon", "problem-icon", &icon);
                     let class = "flex-1 min-w-0 text-sm text-fg";
                     page.text("problem-text", &app.problem, class);
-                    let hide = [val("label", "OK"), val("size", "sm")];
+                    let hide = [val("label", tr!("OK")), val("size", "sm")];
                     page.put("button", "do-hide-problem", &hide);
                 });
             });
@@ -568,16 +582,16 @@ fn empty(app: &App) -> Part {
         // It only takes a moment.
         ("", "", false)
     } else if let Some(why) = &app.ended {
-        ("Camera Unavailable", &**why, true)
+        (tr!("Camera Unavailable"), &**why, true)
     } else if let Some(why) = &app.trouble {
-        ("Camera Unavailable", &**why, true)
+        (tr!("Camera Unavailable"), &**why, true)
     } else {
         let note = match device::is_phone("w") {
-            true => "BYO/OS can’t use the camera of this device yet.",
-            false => "Connect a camera to take photos and videos.",
+            true => tr!("BYO/OS can’t use the camera of this device yet."),
+            false => tr!("Connect a camera to take photos and videos."),
         };
         // Elsewhere, we hear about new ones.
-        ("No Camera Found", note, is_mac)
+        (tr!("No Camera Found"), note, is_mac)
     };
     let shown = (app.needs_ffmpeg() && is_mac).then(|| app.installer.shown());
     let problem = problem(app);
@@ -592,7 +606,7 @@ fn empty(app: &App) -> Part {
                     .icon("sf:camera fd:camera-photo")
                     .note(note);
                 if has_button {
-                    empty = empty.button("do-again", "Try Again", "primary");
+                    empty = empty.button("do-again", tr!("Try Again"), "primary");
                 }
                 empty.draw_inside("empty", page);
             }
@@ -609,10 +623,11 @@ fn shutter(app: &App, page: &mut Page) {
     let is_live = app.live.as_ref().is_some_and(|l| !l.is_done);
     let is_done = app.live.as_ref().is_some_and(|l| l.is_done);
     let label = match app.mode {
-        _ if app.countdown.is_some() => "Cancel",
-        _ if is_live => "Stop",
-        Mode::Photo => "Take Photo",
-        Mode::Video => "Record",
+        _ if app.countdown.is_some() => tr!("Cancel"),
+        _ if is_live => tr!("Stop"),
+        Mode::Photo => tr!("Take Photo"),
+        // Translators: A button that starts recording a video
+        Mode::Video => tr!("Record"),
     };
     let is_phone = device::is_phone("w");
     let faint = match is_done || app.needs_ffmpeg() {
@@ -661,7 +676,7 @@ fn last(app: &App, page: &mut Page) {
     let props = [
         val("class", format!("{class} bg-control/40")),
         val("events", "click"),
-        val("title", "Open Last Picture"),
+        val("title", tr!("Open Last Picture")),
     ];
     page.put_with("view", "do-last", &props, |page| {
         let props = [val("path", &*path), val("size", "48"), flag("fill")];
@@ -672,7 +687,7 @@ fn last(app: &App, page: &mut Page) {
 fn desk_controls(app: &App) -> Vec<Part> {
     let options: Vec<_> = Mode::ALL
         .iter()
-        .map(|(_, name, label)| format!("{name}={label}"))
+        .map(|(_, name, label)| format!("{name}={}", tr_now!(label)))
         .collect();
     let mut modes = vec![
         val("options", options.join("\n")),
@@ -743,7 +758,7 @@ fn phone_controls(app: &App) -> Vec<Part> {
                             false => "text-white/70",
                         };
                         let class = format!("text-sm font-semibold {color} pointer-events-none");
-                        page.text(&format!("mode-text-{name}"), label, &class);
+                        page.text(&format!("mode-text-{name}"), tr_now!(label), &class);
                     });
                 }
             });
@@ -766,7 +781,7 @@ fn phone_controls(app: &App) -> Vec<Part> {
                             "sf:arrow.triangle.2.circlepath fd:camera-switch fd:view-refresh";
                         let props = [
                             val("icon", icon),
-                            val("label", "Next Camera"),
+                            val("label", tr!("Next Camera")),
                             val("variant", "bubble"),
                             flag("solid"),
                         ];
@@ -793,9 +808,10 @@ fn menus(app: &App) -> Vec<Part> {
         _ => true,
     };
     let label = |name: &str, label: &'static str| match name {
-        "shutter" if app.countdown.is_some() => "Cancel Timer",
-        "shutter" if app.live.is_some() => "Stop Recording",
-        "shutter" if app.mode == Mode::Video => "Record Video",
+        "shutter" if app.countdown.is_some() => tr!("Cancel Timer"),
+        "shutter" if app.live.is_some() => tr!("Stop Recording"),
+        // Translators: A button that starts recording a video
+        "shutter" if app.mode == Mode::Video => tr!("Record Video"),
         _ => label,
     };
     // What kind of item it is, and whether it has a check mark
@@ -805,7 +821,7 @@ fn menus(app: &App) -> Vec<Part> {
         _ if matches!(name, "mirror" | "grid") => Some(("checkbox", app.settings.is(name))),
         _ => None,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = label(name, item.label);
         if let Some((kind, is_on)) = mark(name) {

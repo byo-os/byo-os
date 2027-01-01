@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "Общие папки"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "Не удалось сохранить список папок: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "Эта папка пересекается с «{folder}»."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "Эту папку уже синхронизирует другая служба."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "Человек с таким именем неизвестен."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "Это копия папки другого устройства. Откройте доступ к оригиналу."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing не установлен."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "Для папок, общих с другими людьми, нужен Syncthing 2.2 или новее."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Не удалось запустить Syncthing."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "Не удалось прочитать пароль зашифрованной копии: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "Там не согласны хранить зашифрованную копию."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "Там недостаточно места для зашифрованной копии."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "Зашифрованная копия там не разрешена."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing не запущен"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "Папки нет на месте. Подключен ли ее диск?"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "Место для этой зашифрованной копии закончилось."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "Ожидание «{device}»"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "«{device}» больше не предоставляет доступ к этой папке. Файлы здесь останутся."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "Устройство больше не предоставляет доступ к этой папке. Файлы здесь останутся."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "Ожидание устройства"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "Ожидание «{device}», не в сети"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "Ожидание устройства, не в сети"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "Эта папка не существует."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "Это не папка."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "В домашней папке есть личные файлы приложений. Выберите папку внутри нее."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "В этой папке есть личные файлы приложений."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "Эта папка принадлежит системе."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "Путь к этой папке содержит неподдерживаемые символы."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "Файлы восстановлены"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} файл возвращен в «{folder}»."
+msgstr[1] "{count} файла возвращено в «{folder}»."
+msgstr[2] "{count} файлов возвращено в «{folder}»."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "Не удалось восстановить файлы"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "Они по-прежнему в папке «.stversions» в «{folder}»: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "Такой папки нет."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "Зашифрованная копия для «{name}»"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "Обновление «{name}»"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "Такое право доступа людям дать нельзя."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "Этой папки нет на этом компьютере."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "К этой папке больше нет общего доступа."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Это устройство больше не связано."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "Ваши собственные устройства могут хранить саму папку."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "На этом устройстве еще нет зашифрованной копии."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "С этой папкой это невозможно."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "Эту папку можно открыть только удалённо."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "Эта папка уже есть на этом устройстве."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "Не удалось создать папку: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "В этой папке уже что-то есть. Выберите пустую."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} открывает вам доступ к «{folder}»"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "Вы можете открывать и изменять ее."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "Вы можете открывать ее и добавлять файлы."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "Вы можете открывать ее."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "Хранить на этом устройстве"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} открывает вам доступ к {count} папке"
+msgstr[1] "{name} открывает вам доступ к {count} папкам"
+msgstr[2] "{name} открывает вам доступ к {count} папкам"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "Из «{folder}» удален {count} файл"
+msgstr[1] "Из «{folder}» удалено {count} файла"
+msgstr[2] "Из «{folder}» удалено {count} файлов"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "Их удалили на другом устройстве. Восстановить их можно в течение 30 дней."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "Восстановить"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "Общие папки"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "Не удалось приостановить обновление папки"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "Папку нельзя хранить здесь"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"Лист восстановления для «{folder}»\n"
+"\n"
+"Зашифрованная копия этой папки находится на «{device}». Если вы потеряете все свои устройства, прочитать ее можно будет только с помощью этого листа. Храните его там, где его никто не найдет, и не на том же устройстве.\n"
+"\n"
+"ID папки:   {id}\n"
+"Пароль:     {password}\n"
+"\n"
+"Чтобы вернуть файлы, скопируйте зашифрованную папку на компьютер с Syncthing и выполните в терминале эту команду. Больше ничего не потребуется. Пароль вводите без пробелов, а вместо <new folder> укажите новую папку:\n"
+"\n"
+"FOLDER_PASSWORD=<пароль> syncthing decrypt --folder-id={id} --to=<new folder> <зашифрованная папка>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "Хранить зашифрованную копию для «{name}»?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "Сейчас для нее нужно {size}, но не больше {largest}. Вы не сможете ее прочитать, а «{name}» не увидит ничего вашего."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "Это не та папка, которая была здесь раньше. Подключен ли ее диск?"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "На этом диске недостаточно места."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "У вас нет разрешения изменять эту папку."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing не может продолжить: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "Приостановлено в мобильной сети"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "Запуск…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "Поиск изменений"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "Не удалось обновить {count} объект"
+msgstr[1] "Не удалось обновить {count} объекта"
+msgstr[2] "Не удалось обновить {count} объектов"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "Еще нет на других устройствах"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "«{name}»"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} не в сети"
+msgstr[1] "{names} не в сети"
+msgstr[2] "{names} не в сети"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "Обновлено {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "Загрузка: {count} объект"
+msgstr[1] "Загрузка: {count} объекта"
+msgstr[2] "Загрузка: {count} объектов"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "У {count} файла две версии"
+msgstr[1] "У {count} файлов две версии"
+msgstr[2] "У {count} файлов две версии"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "Обновлено"

@@ -1,0 +1,349 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "پوشه‌های هم‌رسانده"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "نمی‌توان فهرست پوشه‌ها را ذخیره کرد: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "این پوشه با «{folder}» هم‌پوشانی دارد."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "خدمت دیگری از قبل این پوشه را همگام‌سازی می‌کند."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "کسی با این نام شناخته‌شده نیست."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "این رونوشتی از پوشهٔ دستگاهی دیگر است. پوشهٔ اصلی را هم‌رسانی کنید."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing نصب نیست."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "پوشه‌های مشترک با دیگران به Syncthing نسخهٔ 2.2 یا جدیدتر نیاز دارند."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "نمی‌توان Syncthing را شروع کرد."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "نمی‌توان گذرواژهٔ رونوشت رمزنگاری‌شده را خواند: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "رونوشت رمزنگاری‌شده در آنجا پذیرفته نشد."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "در آنجا فضای کافی برای رونوشت رمزنگاری‌شده نیست."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "رونوشت رمزنگاری‌شده در آنجا مجاز نیست."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing در حال اجرا نیست"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "پوشه آنجا نیست. آیا دیسک آن وصل است؟"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "فضای این رونوشت رمزنگاری‌شده پر شده است."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "در انتظار «{device}»"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "«{device}» دیگر این پوشه را هم‌رسانی نمی‌کند. پرونده‌های اینجا می‌مانند."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "آن دستگاه دیگر این پوشه را هم‌رسانی نمی‌کند. پرونده‌های اینجا می‌مانند."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "در انتظار دستگاه"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "در انتظار «{device}» که آفلاین است"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "در انتظار دستگاه که آفلاین است"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "این پوشه وجود ندارد."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "این پوشه نیست."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "پوشهٔ خانهٔ شما پرونده‌های خصوصی برنامه‌ها را در خود دارد. پوشه‌ای درون آن انتخاب کنید."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "این پوشه پرونده‌های خصوصی برنامه‌ها را در خود دارد."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "این پوشه به سامانه تعلق دارد."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "مسیر این پوشه نویسه‌هایی دارد که پشتیبانی نمی‌شوند."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "پرونده‌ها بازیابی شدند"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} پرونده به «{folder}» بازگشت."
+msgstr[1] "{count} پرونده به «{folder}» بازگشتند."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "پرونده‌ها بازیابی نشدند"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "هنوز در پوشهٔ «.stversions» در «{folder}» هستند: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "چنین پوشه‌ای وجود ندارد."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "رونوشت رمزنگاری‌شده برای {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "در حال به‌روزرسانی «{name}»"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "این کار برای افراد مجاز نیست."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "این پوشه روی این رایانه نیست."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "این پوشه دیگر هم‌رسانی نمی‌شود."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "این دستگاه دیگر پیوندداده‌شده نیست."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "دستگاه‌های خودتان می‌توانند خود پوشه را نگه دارند."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "هنوز رونوشت رمزنگاری‌شده‌ای روی این دستگاه نیست."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "این کار با این پوشه ممکن نیست."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "این پوشه را فقط از راه دور می‌توان باز کرد."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "این پوشه از قبل روی این دستگاه است."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "نمی‌توان پوشه را ساخت: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "این پوشه خالی نیست. پوشهٔ خالی انتخاب کنید."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} پوشهٔ «{folder}» را با شما هم‌رسانی کرد"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "می‌توانید آن را باز کنید و تغییر دهید."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "می‌توانید آن را باز کنید و پرونده اضافه کنید."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "می‌توانید آن را باز کنید."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "نگه داشتن روی این دستگاه"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} {count} پوشه با شما هم‌رسانی کرد"
+msgstr[1] "{name} {count} پوشه با شما هم‌رسانی کرد"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "{count} پرونده از «{folder}» حذف شد"
+msgstr[1] "{count} پرونده از «{folder}» حذف شدند"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "شخصی آن‌ها را روی دستگاه دیگری حذف کرده است. تا ۳۰ روز می‌توان آن‌ها را بازیابی کرد."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "بازیابی"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "پوشه‌های هم‌رسانده"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "پوشه مکث نشد"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "نمی‌توان پوشه را در اینجا نگه داشت"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"برگهٔ بازیابی «{folder}»\n"
+"\n"
+"رونوشت رمزنگاری‌شده‌ای از این پوشه روی «{device}» است. اگر همهٔ دستگاه‌هایتان را گم کنید، این برگه تنها راه خواندن آن است. آن را جایی نگه دارید که شخص دیگری پیدایش نکند، و نه روی همان دستگاه.\n"
+"\n"
+"شناسهٔ پوشه:  {id}\n"
+"گذرواژه:   {password}\n"
+"\n"
+"برای بازگرداندن پرونده‌هایتان، پوشهٔ رمزنگاری‌شده را روی رایانه‌ای که Syncthing دارد رونوشت کنید و این فرمان را در پایانه اجرا کنید. چیز دیگری نمی‌پرسد. گذرواژه را بدون فاصله بنویسید:\n"
+"\n"
+"FOLDER_PASSWORD=<گذرواژه> syncthing decrypt --folder-id={id} --to=<new folder> <پوشهٔ رمزنگاری‌شده>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "رونوشت رمزنگاری‌شده‌ای برای {name} نگه داشته شود؟"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "اکنون به {size} نیاز دارد و حداکثر {largest} می‌گیرد. شما نمی‌توانید آن را بخوانید و {name} نمی‌تواند چیزی از شما ببیند."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "این همان پوشهٔ قبلی نیست. آیا دیسک آن وصل است؟"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "فضای کافی روی این دیسک نیست."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "اجازهٔ تغییر این پوشه را ندارید."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing نمی‌تواند ادامه دهد: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "مکث‌شده در دادهٔ همراه"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "در حال شروع…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "در حال جستجوی تغییرات"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "{count} مورد به‌روزرسانی نشد"
+msgstr[1] "{count} مورد به‌روزرسانی نشدند"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "هنوز روی دستگاه‌های دیگر نیست"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "«{name}»"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} آفلاین است"
+msgstr[1] "{names} آفلاین هستند"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "آخرین به‌روزرسانی {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "در حال بارگیری {count} مورد"
+msgstr[1] "در حال بارگیری {count} مورد"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} پرونده دو نسخه دارد"
+msgstr[1] "{count} پرونده دو نسخه دارند"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "به‌روز"

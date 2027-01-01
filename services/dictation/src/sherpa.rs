@@ -12,6 +12,7 @@ use std::path::Path;
 use libloading::Library;
 
 use crate::listen::RATE;
+use byo_kit::tr_later;
 
 type Text = *const c_char;
 
@@ -154,7 +155,7 @@ impl Recognizer {
         // SAFETY: It copies what it needs. The texts live until the end of this function.
         let object = unsafe { (functions.create)(&raw const config) };
         if object.is_null() {
-            return Err("The speech model can’t be opened.".to_owned());
+            return Err(tr_later!("The speech model can’t be opened.").to_owned());
         }
         Ok(Self {
             functions,

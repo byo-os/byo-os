@@ -4,6 +4,7 @@ use byo::tree::ObjectTree;
 use byo_kit::objects::text;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
+use byo_kit::tr;
 use byo_kit::widgets::{Answers, Ask, Draw, Press, Provider, Question, Size, Timeline};
 use jiff::civil::{Date, DateTime, Weekday};
 
@@ -56,7 +57,7 @@ fn events(answers: &Answers, tree: &ObjectTree) -> Vec<Event> {
             let (start, is_whole_day) = time(&start)?;
             Some(Event {
                 title: if title.is_empty() {
-                    "New Event".into()
+                    tr!("New Event").into()
                 } else {
                     title
                 },
@@ -86,15 +87,15 @@ fn when(event: &Event) -> String {
         zoned.map(|t| look::format(&t, "%H:%M")).unwrap_or_default()
     };
     match event.is_whole_day {
-        true => "All day".to_owned(),
+        true => tr!("All day").to_owned(),
         false => format!("{} – {}", show(event.start), show(event.end)),
     }
 }
 
 fn day_name(day: Date, today: Date) -> String {
     match today.until(day).map_or(0, |s| s.get_days()) {
-        0 => "Today".to_owned(),
-        1 => "Tomorrow".to_owned(),
+        0 => tr!("Today").to_owned(),
+        1 => tr!("Tomorrow").to_owned(),
         _ => {
             let day = day.to_zoned(jiff::tz::TimeZone::system());
             day.map(|d| look::format(&d, "%A, %-d %B"))
@@ -270,7 +271,7 @@ impl Calendar {
                             Some(event) => event_row(page, "event", event),
                             None => page.text(
                                 "nothing",
-                                "No Upcoming Events",
+                                tr!("No Upcoming Events"),
                                 "my-auto text-xs text-fg-muted",
                             ),
                         };
@@ -305,7 +306,11 @@ impl Calendar {
                     }
                     if left.is_empty() {
                         look::space(page, "gap");
-                        page.text("nothing", "No Upcoming Events", "text-xs text-fg-muted");
+                        page.text(
+                            "nothing",
+                            tr!("No Upcoming Events"),
+                            "text-xs text-fg-muted",
+                        );
                     }
                 });
             });
@@ -329,7 +334,7 @@ impl Calendar {
                 |page| {
                     page.text(
                         "title",
-                        "Reminders",
+                        tr!("Reminders"),
                         "flex-1 truncate text-xs font-bold text-accent",
                     );
                     page.text(
@@ -361,9 +366,10 @@ impl Calendar {
                         );
                         let is_late = !due.is_empty() && due[..10.min(due.len())] < *today;
                         let words = match due.split_once('T') {
-                            _ if is_late => "Overdue".to_owned(),
+                            // Translators: The state of one reminder
+                            _ if is_late => tr!("Overdue").to_owned(),
                             Some((day, time)) if *day == today => time.to_owned(),
-                            _ if *due == today => "Today".to_owned(),
+                            _ if *due == today => tr!("Today").to_owned(),
                             _ => String::new(),
                         };
                         if !words.is_empty() {
@@ -385,7 +391,7 @@ impl Calendar {
                 look::space(page, "gap");
                 page.text(
                     "nothing",
-                    "All Done",
+                    tr!("All Done"),
                     "w-full text-center text-sm text-fg-muted",
                 );
                 look::space(page, "gap2");
@@ -458,11 +464,16 @@ impl Provider for Calendar {
 
     fn settings(&mut self, ask: &Ask, _: &ObjectTree, page: &mut Page) {
         byo_kit::form::card("card", "", page, |page| {
-            byo_kit::form::row("first-row", "Week starts on", "", page, |page| {
-                let all = "=Automatic\nmonday=Monday\nsunday=Sunday\nsaturday=Saturday";
+            byo_kit::form::row("first-row", tr!("Week starts on"), "", page, |page| {
+                let all = byo_kit::out::options(&[
+                    ("", tr!("Automatic")),
+                    ("monday", tr!("Monday")),
+                    ("sunday", tr!("Sunday")),
+                    ("saturday", tr!("Saturday")),
+                ]);
                 byo_kit::form::select_as_wide(
                     "first",
-                    all,
+                    &all,
                     ask.config.or("first", ""),
                     "w-40",
                     page,

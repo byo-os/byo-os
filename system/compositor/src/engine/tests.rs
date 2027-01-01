@@ -447,6 +447,27 @@ fn something_in_a_widget_makes_it_no_smaller() {
     assert_eq!(host.find("a:one").rect, [0.0, 0.0, 40.0, 24.0]);
 }
 
+#[test]
+fn platforms_get_names_of_icons_that_they_know() {
+    let mut host = Host::new();
+    host.window(
+        "+native a:one widget=button icon='md:arrow_back' { } \
+         +native a:two widget=select icons='fluent:Add\n\nsf:star'",
+    );
+    let said = |id: &str, name: &str| match &host.find(id).look {
+        Look::Widget(widget) => widget.props[name].clone(),
+        other => panic!("{other:?}"),
+    };
+    assert_eq!(
+        said("a:one", "icon"),
+        "md:arrow_back sf:arrow.left fd:go-previous"
+    );
+    let icons = said("a:two", "icons");
+    let lines: Vec<&str> = icons.split('\n').collect();
+    assert!(lines[0].starts_with("fluent:Add sf:plus"), "{icons}");
+    assert_eq!(lines[1..], ["", "sf:star"]);
+}
+
 /// The daemon draws it in another way from now on, and what is in it comes along.
 #[test]
 fn something_becomes_a_widget() {

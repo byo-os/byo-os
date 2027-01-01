@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — Da {device}"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — Dal telefono"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "Tutte le app"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "Internet"
+
+#. A category of apps, such as for documents and spreadsheets
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "Ufficio"
+
+#: apps/launcher/src/draw.rs
+msgctxt "apps"
+msgid "Graphics"
+msgstr "Grafica"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "Audio e video"
+
+#. Apps for software development
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "Sviluppo"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "Giochi"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "Istruzione"
+
+#. A group of apps, such as a calculator and a terminal
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "Utility"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgctxt "apps"
+msgid "Pinned"
+msgstr "Fissate"
+
+#. The folder with all files of a person
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "Inizio"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "Apri in File"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "Finestra aperta di {app}"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "Separa gruppo"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Rimuovi dal dock"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Aggiungi al dock"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "Mostra tutte le finestre"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "Mostra console"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Mantieni nel dock o nella barra delle applicazioni"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Mantieni nel dock"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "Mantieni nella barra delle applicazioni"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "Mostra scrivania"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "Posiziona a sinistra"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "Posiziona in basso"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "Posiziona a destra"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "Posiziona in alto"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "Nascondi automaticamente"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "Mostra sfondo"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "Riduci a icona nell’icona dell’app"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "Rimuovi dalla barra delle applicazioni"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "Mostra file sulla scrivania"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "Icone"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "Cartelle"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "Nessuna app fissata"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "Riduci a icona"
+
+#~ msgid "Graphics"
+#~ msgstr "Grafica"
+
+#~ msgid "Pinned"
+#~ msgstr "Fissate"

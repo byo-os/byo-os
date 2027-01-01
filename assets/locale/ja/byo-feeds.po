@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "サーバーに接続できませんでした。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "サーバーの応答に時間がかかりすぎました。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "フィードが大きすぎます。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "接続が暗号化されません。"
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "キャンセルされました。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "サーバーの応答を読み取れませんでした。"
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "このフィードはもうありません。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "サーバーが混み合っています。後でもう一度試してください。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "サーバーがアクセスを許可していません。"
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "このアドレスには何もありません。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "サーバーで問題が発生しました。"
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "このアドレスにはフィードがありません。"
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "ウェブサイトのアドレスではありません。"

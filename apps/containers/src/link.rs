@@ -7,6 +7,7 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use byo_kit::folders::{self, Temporary};
+use byo_kit::tr;
 
 use crate::backend::{Error, Result};
 use crate::http::Address;
@@ -101,15 +102,19 @@ impl Tunnel {
 
     fn open(to: &Remote) -> Result<Self> {
         let folder = folders::temporary("byo-containers");
-        let folder = folder
-            .map_err(|e| Error::new(format!("Couldn’t create a folder for the connection: {e}")))?;
+        let folder = folder.map_err(|e| {
+            Error::new(tr!(
+                "Couldn’t create a folder for the connection: {error}",
+                error = e
+            ))
+        })?;
         let child = Command::new("ssh")
             .args(to.arguments(&folder.join("s")))
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::piped())
             .spawn();
-        let child = child.map_err(|e| Error::new(format!("Couldn’t start ssh: {e}")))?;
+        let child = child.map_err(|e| Error::new(tr!("Couldn’t start ssh: {error}", error = e)))?;
         // From here on, all of it is removed if something is wrong.
         let mut tunnel = Self { child, folder };
         let start = Instant::now();
@@ -121,14 +126,18 @@ impl Tunnel {
                     let _ = errors.take(64 * 1024).read_to_string(&mut why);
                 }
                 let last = why.lines().map(str::trim).rfind(|l| !l.is_empty());
-                let last = last.unwrap_or("The connection was closed.");
-                return Err(Error::new(format!(
-                    "Couldn’t connect to “{}”: {last}",
-                    to.host
+                let last = last.unwrap_or(tr!("The connection was closed."));
+                return Err(Error::new(tr!(
+                    "Couldn’t connect to “{host}”: {error}",
+                    host = to.host,
+                    error = last
                 )));
             }
             if start.elapsed() > PATIENCE {
-                return Err(Error::new(format!("“{}” isn’t responding.", to.host)));
+                return Err(Error::new(tr!(
+                    "“{host}” isn’t responding.",
+                    host = to.host
+                )));
             }
             std::thread::sleep(Duration::from_millis(50));
         }

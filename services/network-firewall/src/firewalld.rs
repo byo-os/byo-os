@@ -11,6 +11,7 @@ use zbus::message::Type;
 use zbus::{Connection, MatchRule, Message, MessageStream, OwnedObjectPath, OwnedVariant, Variant};
 
 use crate::incoming::Change;
+use byo_kit::tr;
 
 const NAME: &str = "org.fedoraproject.FirewallD1";
 const PATH: &str = "/org/fedoraproject/FirewallD1";
@@ -34,16 +35,16 @@ pub struct Firewalld {
 /// An error, as something for people
 fn explain(error: &zbus::Error) -> String {
     let zbus::Error::MethodError(name, text, _) = error else {
-        return "firewalld isn’t responding.".to_owned();
+        return tr!("firewalld isn’t responding.").to_owned();
     };
     let text = text.as_deref().unwrap_or_default().trim();
     if name.as_str().contains("NotAuthorized") || text.contains("NotAuthorized") {
-        return "An administrator password is required.".to_owned();
+        return tr!("An administrator password is required.").to_owned();
     }
     // Such as `INVALID_SERVICE: 'x' not among existing services`
     match text.split_once(": ") {
-        Some(("INVALID_SERVICE", _)) => "firewalld doesn’t know this service.".to_owned(),
-        Some(("INVALID_PORT", _)) => "This port isn’t valid.".to_owned(),
+        Some(("INVALID_SERVICE", _)) => tr!("firewalld doesn’t know this service.").to_owned(),
+        Some(("INVALID_PORT", _)) => tr!("This port isn’t valid.").to_owned(),
         Some((code, rest)) if code.chars().all(|c| c.is_ascii_uppercase() || c == '_') => {
             rest.to_owned()
         }
@@ -263,7 +264,7 @@ impl Firewalld {
             }
             Change::Allow { zone, what } => self.set(zone, what, true),
             Change::Remove { zone, what } => self.set(zone, what, false),
-            _ => Err("firewalld can’t do this.".to_owned()),
+            _ => Err(tr!("firewalld can’t do this.").to_owned()),
         }
     }
 

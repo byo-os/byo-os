@@ -1,0 +1,368 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "สัญลักษณ์"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "ธีมไอคอน"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "ประเภทไฟล์"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "แอป"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "ลูกศร"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "การสื่อสาร"
+
+#. A group of symbols, such as a pencil and scissors
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "การแก้ไข"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "ไฟล์และโฟลเดอร์"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
+msgid "Health"
+msgstr "สุขภาพ"
+
+#. A category of symbols: houses, furniture and so on
+#: apps/icon-browser/src/catalog.rs
+msgctxt "house"
+msgid "Home"
+msgstr "บ้าน"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "สื่อ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "เงินและการซื้อของ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "ธรรมชาติ"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
+msgid "People"
+msgstr "คน"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "ข้อความ"
+
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr "เวลา"
+
+#. A category of icons, such as cars and trains
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "การคมนาคม"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "สภาพอากาศ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "ตัวอักษรและตัวเลข"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "รูปทรง"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "สีเดียว"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "องค์ประกอบอินเทอร์เฟซ"
+
+#. Icons of faces, such as smileys
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "ใบหน้า"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "รูปภาพ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "ฟอนต์"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "โมเดล 3 มิติ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "เอกสารของแอป"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "โฟลเดอร์และอุปกรณ์"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "โฟลเดอร์พิเศษ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "ดิสก์และการ์ด"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "ไอคอนทั้งหมด"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "ไม่มีใน {theme}"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "เปิดโฟลเดอร์…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "เปิดรูปภาพ…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "บันทึกรูปภาพ…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "คัดลอกชื่อ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "คัดลอกเป็นคำสั่ง"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "คัดลอกรูปภาพ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "ไอคอนใหญ่ขึ้น"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "ไอคอนเล็กลง"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "ไอคอน"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} ไอคอน"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "เปิดโฟลเดอร์"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "แสดง {count} ไอคอน"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "บริการไอคอน (byo-icons) ไม่พร้อมใช้งาน"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "ไม่มีไอคอน"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "ไม่ได้เลือกไอคอน"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "ขนาดที่ใช้บ่อย"
+
+#. A heading above the names with which programs use this icon
+#: apps/icon-browser/src/draw.rs
+msgctxt "icon"
+msgid "Usage"
+msgstr "การใช้งาน"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "แหล่งที่มา"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "ไอคอนที่เทียบเท่ากัน"
+
+#: apps/icon-browser/src/draw.rs
+msgctxt "noun"
+msgid "Export"
+msgstr "การส่งออก"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "ไฟล์รูปภาพ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "ไม่มีใน “{theme}” จึงแสดงจาก “{other}”"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "ไม่มีใน “{theme}” จึงแสดงจากธีมอื่น"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "สีเน้นบนพื้นหลังสีเน้น"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "สีเน้น"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "เส้นทาง"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "คำสั่ง"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "ทุกขนาด"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "มาจากแอป"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "ไม่มีในธีมใด วาดโดยระบบ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "ไอคอน"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "ขนาดเป็นพิกเซล"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "มีอยู่ใน"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "ไม่มีใน"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "ชื่ออื่น"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "ไม่พร้อมใช้งาน"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} พิกเซล"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "ตัวเรียกดูไอคอน"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "บันทึกรูปภาพ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "เปิดรูปภาพ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "เปิดโฟลเดอร์ไม่ได้"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "ไม่พบรูปภาพ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "โฟลเดอร์นี้มีขนาดใหญ่มาก"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "แสดงเพียง {count} รูป"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "แสดงไฟล์ไม่ได้"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "ไม่มีแอปที่เปิดโฟลเดอร์ได้"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "บันทึกรูปภาพไม่ได้"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "แชร์รูปภาพไม่ได้"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "สร้างรูปภาพไม่ได้"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "บริการไอคอนไม่ได้ให้รูปภาพมา"
+
+#~ msgid "People"
+#~ msgstr "คน"
+
+#~ msgid "Usage"
+#~ msgstr "การใช้งาน"
+
+#~ msgid "Export"
+#~ msgstr "ส่งออก"
+
+#~ msgid "Health"
+#~ msgstr "สุขภาพ"
+
+#~ msgid "Home"
+#~ msgstr "บ้าน"

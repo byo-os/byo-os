@@ -75,8 +75,10 @@ impl Task {
         for prop in props {
             let old = self.props.iter().position(|p| p.key() == prop.key());
             match (old, prop) {
-                (Some(old), Prop::Remove { .. }) => drop(self.props.remove(old)),
-                (None, Prop::Remove { .. }) => {}
+                (Some(old), Prop::Remove { .. } | Prop::Refer { .. }) => {
+                    drop(self.props.remove(old))
+                }
+                (None, Prop::Remove { .. } | Prop::Refer { .. }) => {}
                 (Some(old), new) => self.props[old] = new.clone(),
                 (None, new) => self.props.push(new.clone()),
             }

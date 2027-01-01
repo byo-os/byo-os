@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
+use byo_kit::tr;
 
 use super::Terminal;
 
@@ -26,17 +27,21 @@ pub fn draw(n: u64, is_phone: bool, page: &mut Page) {
         page.put_with("toolbar", &format!("top{n}"), &bar, |page| {
             let title = [
                 val("name", "title"),
-                val("label", "Title"),
+                val("label", tr!("Title")),
                 flag("flexible"),
                 flag("always"),
             ];
             page.put_with("toolbar-item", &format!("name{n}"), &title, |page| {
                 let class = "text-base font-semibold text-fg truncate";
-                page.text(&format!("title{n}"), "Terminal", class);
+                page.text(&format!("title{n}"), tr!("Terminal"), class);
             });
             for (name, icon, label) in [
-                ("tab", "sf:plus fd:tab-new", "New Tab"),
-                ("tabs", "sf:square.on.square fd:view-grid", "Show All Tabs"),
+                ("tab", "sf:plus fd:tab-new", tr!("New Tab")),
+                (
+                    "tabs",
+                    "sf:square.on.square fd:view-grid",
+                    tr!("Show All Tabs"),
+                ),
             ] {
                 let props = [val("name", name), val("icon", icon), val("label", label)];
                 page.put("button", &format!("top{n}-{name}"), &props);

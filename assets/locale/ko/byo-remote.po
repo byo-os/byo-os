@@ -1,0 +1,397 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "원격 앱"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "‘{name}’ 기기에서 이 컴퓨터에 로그인되어 있습니다"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "터미널과 모든 파일을 사용할 수 있습니다. 설정에서 변경할 수 있습니다."
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "연결이 끊어졌습니다."
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "다른 컴퓨터가 응답하지 않습니다."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "다른 컴퓨터의 시스템 종류를 확인할 수 없습니다."
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "여기에서는 ‘{system}’용 도우미를 빌드할 수 없습니다."
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why} 다른 컴퓨터에도 Rust가 설치되어 있지 않아 그곳에서도 빌드할 수 없습니다."
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "다른 컴퓨터에서 도우미를 빌드했지만 그곳에서 실행되지 않습니다."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "도우미를 읽을 수 없습니다: {error}."
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "{system}용 도우미가 다른 컴퓨터에서 실행되지 않습니다."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "도우미를 복사할 수 없습니다. 다른 컴퓨터에 공간이 충분한지 확인하세요."
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "도우미를 ~/.local/bin에 복사했지만 그곳에서 실행되지 않습니다."
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "소스를 다른 컴퓨터로 복사할 수 없습니다."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "다른 컴퓨터에서 도우미를 빌드할 수 없습니다."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "다른 컴퓨터에서 ~/.local/bin에 파일을 저장하는 것을 허용하지 않습니다."
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "유효하지 않은 키를 보냈습니다"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "macOS용 도우미는 Mac에서만 빌드할 수 있습니다."
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "{system}용 도우미를 빌드하는 데 필요한 Rust가 이 컴퓨터에 설치되어 있지 않습니다."
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "소스를 쓸 수 없습니다: {error}."
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "{target} 타깃이 설치되어 있지 않아 이 컴퓨터의 Rust로 {system}용 빌드를 할 수 없습니다."
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "Rust 타깃 {target} 항목을 다운로드할 수 없습니다."
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "이 컴퓨터에서 {system}용 도우미를 빌드할 수 없습니다."
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "도우미를 저장할 수 없습니다: {error}."
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "연결이 즉시 종료됩니다"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "그곳에 있는 도우미의 버전이 다릅니다."
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "그곳에 도우미가 설치되어 있지 않습니다."
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "연결과 함께 종료되었습니다"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "두 컴퓨터가 주고받은 내용이 일치하지 않습니다"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "‘{name}’ 항목을 열 수 없습니다"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "앱이 제시간에 이 컴퓨터에 추가되지 않았습니다."
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "응답 대기 중…"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "다시 로그인하려면 다시 연결하세요."
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "‘{name}’ 기기가 온라인 상태가 되기를 기다리는 중"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "‘{name}’ 컴퓨터에 연결할 수 없습니다"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "‘{computer}’에 이 파일을 열 수 있고 BYO/OS와 호환되는 앱이 없습니다."
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "‘{name}’ 컴퓨터에 도우미 설치 중"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "‘{name}’ 컴퓨터용 도우미를 이 컴퓨터에서 빌드할 수 있습니다. 이를 위해 rustup이 Rust 프로젝트에서 Rust 타깃 {target} 항목을 다운로드합니다."
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "{system}용 빌드에 필요한 Rust 항목을 다운로드하겠습니까?"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why} ‘{name}’ 컴퓨터에 Rust가 설치되어 있으므로 그곳에서 빌드할 수 있습니다. 소스 코드가 해당 컴퓨터로 복사되고 빌드 후 제거됩니다."
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "‘{name}’ 컴퓨터에서 도우미를 빌드하겠습니까?"
+
+#. The verb, on a button: build a program from its source code
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "빌드"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "‘{name}’ 컴퓨터에 도우미를 설치할 수 없습니다"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "컴퓨터 목록을 저장할 수 없습니다: {error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "도우미를 이미 설치하고 있습니다."
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "~/.ssh/config를 변경할 수 없습니다: {error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "office.example.com 또는 ana@office.example.com과 같은 주소를 입력하세요."
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "포트는 1~65535 범위의 숫자여야 합니다."
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "해당 컴퓨터가 원격 앱에서 제거되었습니다."
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "‘{computer}’에서 ‘{app}’ 앱을 열 수 없습니다"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "도우미 설치"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "도우미 업데이트"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"이 컴퓨터에 처음 연결합니다. {kind} 키의 지문이 ‘{name}’ 컴퓨터의 지문과 같은지 확인하세요. 다르면 누군가가 연결을 가로채고 있을 수 있습니다.\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "‘{name}’ 컴퓨터를 신뢰하겠습니까?"
+
+#. A button that says that the other computer is the right one
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "신뢰"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "‘{name}’의 암호를 입력하세요"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "컴퓨터에 있는 이 키는 ‘{name}’에 로그인하는 데 사용됩니다."
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "‘{file}’ 파일의 암호 구문을 입력하세요"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "‘{name}’에서 추가 정보를 요구합니다"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "‘{name}’에 이 작업을 허용하겠습니까?"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "‘{computer}’의 ‘{app}’ 앱에서 보낸 링크를 열겠습니까?"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"컴퓨터의 앱에서 열립니다:\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "보고된 내용"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "확인 대기 중…"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "다른 컴퓨터에서 예기치 않은 응답을 보냈습니다"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "원격 컴퓨터"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "‘{name}’에 연결되어 있지 않습니다"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "이 컴퓨터에 OpenSSH가 설치되어 있지 않습니다"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "‘{address}’ 주소의 컴퓨터를 찾을 수 없습니다"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "‘{name}’에서 연결을 거부했습니다. SSH 서버가 실행 중인지 확인하세요."
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "‘{name}’에서 응답하지 않습니다"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "이 네트워크에서는 ‘{name}’에 연결할 수 없습니다"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "‘{name}’의 호스트 키가 변경되었습니다. 누군가가 연결을 가로채고 있거나 컴퓨터가 다시 설정되었을 수 있습니다. 예상한 변경이면 ~/.ssh/known_hosts에서 이전 키를 제거하세요."
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "‘{name}’의 신원이 확인되지 않았습니다"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "‘{name}’에서 사용자 이름, 암호 또는 키를 거부했습니다"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "‘{name}’ 기기가 오프라인이거나 잠자기 상태입니다"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "‘{name}’에서 허용하지 않습니다. 해당 기기의 설정에서 ‘터미널, 앱 및 파일’로 변경할 수 있습니다."
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "‘{name}’에서 아무도 응답하지 않았습니다"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "‘{name}’ 보관함이 잠겨 있습니다"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "‘{name}’에서 원격 앱을 사용할 수 없습니다"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "‘{name}’에 SSH 서버가 없습니다. 해당 기기의 설정 > 구성요소에서 OpenSSH Server를 설치하세요."
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "‘{name}’의 SSH 서버를 시작할 수 없습니다"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "현재 이 컴퓨터에서 기기를 사용할 수 없습니다"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "x86-64의 Linux"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "64비트 ARM의 Linux"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "32비트 ARM의 Linux"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "Intel의 macOS"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "Apple silicon의 macOS"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "준비 중…"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "복사 중…"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "{system}용 Rust 타깃 다운로드 중…"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "{system}용 빌드 중…"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "다른 컴퓨터에서 빌드 중…"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "‘{name}’ 프로그램을 시작할 수 없습니다: {error}."

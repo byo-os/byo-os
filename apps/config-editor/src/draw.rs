@@ -8,11 +8,12 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use super::{APP, App, NAME, known};
 use crate::domain::{Domain, Origin};
 use crate::tree::{Node, Place};
-use crate::value::{Look, count, short, toml_type};
+use crate::value::{Look, short, toml_type};
 
 /// Narrower windows have either the tree or what is in a folder.
 pub const NARROW: f64 = 680.0;
@@ -23,79 +24,85 @@ const LINE: Item = ("-", "", "");
 
 /// The submenu of `new`
 pub const NEW: [Item; 6] = [
-    ("new-text", "Text…", "Ctrl+N"),
-    ("new-number", "Number…", ""),
-    ("new-switch", "Boolean…", ""),
-    ("new-date", "Date…", ""),
-    ("new-list", "List…", ""),
-    ("new-table", "Table…", ""),
+    // Translators: Adds a value that is text
+    ("new-text", tr_later!("Text…"), "Ctrl+N"),
+    ("new-number", tr_later!("Number…"), ""),
+    ("new-switch", tr_later!("Boolean…"), ""),
+    ("new-date", tr_later!("Date…"), ""),
+    ("new-list", tr_later!("List…"), ""),
+    // Translators: Adds a kind of value: names with values
+    ("new-table", tr_later!("Table…"), ""),
 ];
 
 /// The menu bar
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("domain", "New Domain…", "Ctrl+Shift+N"),
+            ("domain", tr_later!("New Domain…"), "Ctrl+Shift+N"),
             LINE,
-            ("import", "Import…", "Ctrl+O"),
-            ("export", "Export…", "Ctrl+Shift+S"),
+            ("import", tr_later!("Import…"), "Ctrl+O"),
+            ("export", tr_later!("Export…"), "Ctrl+Shift+S"),
             LINE,
-            ("file", "Open in Text Editor", "Ctrl+E"),
-            ("show", "Show in Files", "Ctrl+R"),
+            ("file", tr_later!("Open in Text Editor"), "Ctrl+E"),
+            ("show", tr_later!("Show in Files"), "Ctrl+R"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("new", "New", ""),
-            ("change", "Edit Value…", "F4"),
-            ("rename", "Rename…", "F2"),
-            ("reset", "Remove or Reset", "Ctrl+Backspace"),
+            ("new", tr_later!("New"), ""),
+            ("change", tr_later!("Edit Value…"), "F4"),
+            ("rename", tr_later!("Rename…"), "F2"),
+            ("reset", tr_later!("Remove or Reset"), "Ctrl+Backspace"),
             LINE,
-            ("copy-value", "Copy Value", "Ctrl+C"),
-            ("copy-path", "Copy Path", "Ctrl+Alt+C"),
-            ("copy-command", "Copy as Command", "Ctrl+Shift+C"),
+            ("copy-value", tr_later!("Copy Value"), "Ctrl+C"),
+            ("copy-path", tr_later!("Copy Path"), "Ctrl+Alt+C"),
+            ("copy-command", tr_later!("Copy as Command"), "Ctrl+Shift+C"),
             LINE,
-            ("clear", "Restore Defaults for Domain", ""),
+            ("clear", tr_later!("Restore Defaults for Domain"), ""),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
-            ("find-next", "Find Next", "F3"),
-            ("find-previous", "Find Previous", "Shift+F3"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
+            ("find-next", tr_later!("Find Next"), "F3"),
+            ("find-previous", tr_later!("Find Previous"), "Shift+F3"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("up", "Up", "Alt+Up"),
-            ("address", "Go to Address…", "Ctrl+L"),
+            ("up", tr_later!("Up"), "Alt+Up"),
+            ("address", tr_later!("Go to Address…"), "Ctrl+L"),
             LINE,
-            ("only-own", "Show Only Changed Settings", "Ctrl+Shift+H"),
+            (
+                "only-own",
+                tr_later!("Show Only Changed Settings"),
+                "Ctrl+Shift+H",
+            ),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
 ];
 
 /// Those for the right button
 const POPUP: [Item; 12] = [
-    ("change", "Edit Value…", "F4"),
-    ("new", "New", ""),
+    ("change", tr_later!("Edit Value…"), "F4"),
+    ("new", tr_later!("New"), ""),
     LINE,
-    ("copy-value", "Copy Value", "Ctrl+C"),
-    ("copy-path", "Copy Path", "Ctrl+Alt+C"),
-    ("copy-command", "Copy as Command", "Ctrl+Shift+C"),
+    ("copy-value", tr_later!("Copy Value"), "Ctrl+C"),
+    ("copy-path", tr_later!("Copy Path"), "Ctrl+Alt+C"),
+    ("copy-command", tr_later!("Copy as Command"), "Ctrl+Shift+C"),
     LINE,
-    ("rename", "Rename…", "F2"),
-    ("reset", "Remove or Reset", "Ctrl+Backspace"),
+    ("rename", tr_later!("Rename…"), "F2"),
+    ("reset", tr_later!("Remove or Reset"), "Ctrl+Backspace"),
     LINE,
-    ("find", "Find…", "Ctrl+F"),
-    ("find-next", "Find Next", "F3"),
+    ("find", tr_later!("Find…"), "Ctrl+F"),
+    ("find-next", tr_later!("Find Next"), "F3"),
 ];
 
 const SMALL: &str = "text-xs text-fg-muted";
@@ -121,7 +128,7 @@ pub fn has_file(domain: &Domain) -> bool {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", NAME),
+        val("title", tr_now!(NAME)),
         val("app-id", APP),
         val("width", "980"),
         val("height", "660"),
@@ -139,7 +146,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", NAME);
+                split::phone_bar(page, "w", tr_now!(NAME));
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 page.put_with("view", "tree-box", &with_menu, |page| {
                     let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
@@ -206,14 +213,19 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if app.is_narrow() {
-        all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(button(
+            "back",
+            "sf:chevron.left fd:go-previous",
+            tr!("Back"),
+        ));
     }
-    all.push(button("up", "sf:arrow.up fd:go-up", "Up"));
+    // Translators: A button that goes to the folder above
+    all.push(button("up", "sf:arrow.up fd:go-up", tr!("Up")));
     let address = app.address();
     all.push(Part::new("toolbar-item", "place", |id, page| {
         let props = [
             val("name", "address"),
-            val("label", "Address"),
+            val("label", tr!("Address")),
             val("min-width", "160"),
             flag("flexible"),
             flag("always"),
@@ -222,7 +234,7 @@ fn bar(app: &App) -> Vec<Part> {
         page.put_with("toolbar-item", id, &props, |page| {
             let props = [
                 val("value", &*address),
-                val("placeholder", "Example: appearance.accent"),
+                val("placeholder", tr!("Example: appearance.accent")),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("variant", "bubble"),
@@ -233,13 +245,24 @@ fn bar(app: &App) -> Vec<Part> {
         });
     }));
     all.push(Part::new("button-group", "steps", |id, page| {
-        let props = [val("label", "Undo and Redo"), flag("separators")];
+        let props = [val("label", tr!("Undo and Redo")), flag("separators")];
         page.put_with("button-group", id, &props, |page| {
-            icon(page, "undo", "sf:arrow.uturn.backward fd:edit-undo", "Undo");
-            icon(page, "redo", "sf:arrow.uturn.forward fd:edit-redo", "Redo");
+            icon(
+                page,
+                "undo",
+                "sf:arrow.uturn.backward fd:edit-undo",
+                tr!("Undo"),
+            );
+            icon(
+                page,
+                "redo",
+                "sf:arrow.uturn.forward fd:edit-redo",
+                tr!("Redo"),
+            );
         });
     }));
-    all.push(button("new", "sf:plus fd:list-add", "New Key"));
+    // Translators: A key is the name of a setting in a file
+    all.push(button("new", "sf:plus fd:list-add", tr!("New Key")));
     all
 }
 
@@ -255,7 +278,7 @@ fn do_button(name: &str, label: &str, variant: &str, page: &mut Page) {
 fn side(app: &App) -> Vec<Part> {
     let field = Part::new("text-field", format!("find-{}", app.find), |id, page| {
         let props = [
-            val("placeholder", "Search"),
+            val("placeholder", tr!("Search")),
             val("purpose", "search"),
             val("spelling", "off"),
             val("events", "input,change"),
@@ -266,7 +289,11 @@ fn side(app: &App) -> Vec<Part> {
     });
     let mut all = vec![split::search_row(field)];
     if app.is_narrow() && app.is_searching() {
-        let label = format!("Show {}", count(app.hits.len(), "Result"));
+        let label = trn!(
+            "Show {count} Result",
+            "Show {count} Results",
+            app.hits.len()
+        );
         all.push(Part::new("button", "do-results", |_, page| {
             do_button("results", &label, "default", page);
         }));
@@ -401,11 +428,11 @@ fn notice(app: &App) -> Vec<Part> {
         let class = "mx-4 mb-3 flex-row items-center gap-3 px-4 py-3 rounded-xl bg-warning/15";
         page.view(id, class, |page| {
             page.view("wrong-box", "flex-1 min-w-0 flex-col gap-0.5", |page| {
-                let text = "This file contains an error. The previous settings are used until it’s corrected.";
+                let text = tr!("This file contains an error. The previous settings are used until it’s corrected.");
                 page.text("wrong-text", text, "text-sm text-fg");
                 page.text("wrong-what", &what, SMALL);
             });
-            do_button("file", "Open File", "default", page);
+            do_button("file", tr!("Open File"), "default", page);
         });
     }));
     all
@@ -423,12 +450,12 @@ fn middle(app: &mut App, page: &mut Page) {
     let list = app.list_id();
     if is_empty(app) {
         let empty = match (app.service.is_some(), app.is_searching(), app.only_own) {
-            (false, ..) => {
-                Empty::line("Settings aren’t available because byo-settings isn’t running.")
-            }
-            (_, true, _) => Empty::new("No results"),
-            (_, _, true) => Empty::new("No changed settings"),
-            _ => Empty::new("No keys"),
+            (false, ..) => Empty::line(tr!(
+                "Settings aren’t available because byo-settings isn’t running."
+            )),
+            (_, true, _) => Empty::new(tr!("No results")),
+            (_, _, true) => Empty::new(tr!("No changed settings")),
+            _ => Empty::new(tr!("No keys")),
         };
         app.parts.items.clear();
         app.range = (0, 0);
@@ -438,12 +465,23 @@ fn middle(app: &mut App, page: &mut Page) {
             .update("middle", vec![empty.part("empty")], page);
     }
     let is_searching = app.is_searching();
-    let columns = match (is_searching, app.is_narrow()) {
-        (true, false) => "name=Name 230\nplace=Folder 170\ndata=Data",
-        (true, true) => "name=Name 150\nplace=Folder 110\ndata=Data",
-        (false, false) => "name=Name 240\nkind=Type 100\ndata=Data",
-        (false, true) => "name=Name 170\nkind=Type 76\ndata=Data",
+    let (name, second) = match (is_searching, app.is_narrow()) {
+        (true, false) => (230, 170),
+        (true, true) => (150, 110),
+        (false, false) => (240, 100),
+        (false, true) => (170, 76),
     };
+    let (id, label) = match is_searching {
+        true => ("place", tr!("Folder")),
+        // Translators: The kind of value, such as a number or text; not the verb
+        false => ("kind", tr!("Type")),
+    };
+    let columns = format!(
+        "name={} {name}\n{id}={label} {second}\ndata={}",
+        tr!("Name"),
+        // Translators: Column with the values of settings
+        tr!("Data")
+    );
     let table = Part::new("list-view", list.clone(), |id, page| {
         let props = [
             val("columns", columns),
@@ -520,8 +558,8 @@ fn row(app: &App, i: usize) -> Part {
             name_cell(page, id, &line.look, &line.name, line.is_own);
             cell(page, "kind", id, line.kind, "text-fg-muted");
             let text = match line.look {
-                Look::Switch if line.text == "true" => "Yes",
-                Look::Switch => "No",
+                Look::Switch if line.text == "true" => tr!("Yes"),
+                Look::Switch => tr!("No"),
                 _ => line.text.as_str(),
             };
             cell(page, "data", id, text, color(line.is_own));
@@ -534,15 +572,16 @@ fn details(app: &App) -> Option<Part> {
     let part = match app.value() {
         Some((domain, path, value)) => {
             let known = known::find(&domain.name, &path[0]);
+            // Not translated, as these are the names in TOML
             let facts = format!("TOML {} · {}", toml_type(value), default(domain, path));
             let reset = domain.is_own(path).then(|| match domain.default(path) {
-                Some(_) => "Restore Default",
-                None => "Remove",
+                Some(_) => tr!("Restore Default"),
+                None => tr!("Remove"),
             });
             Part::new("view", "details", |id, page| {
                 let name = path.last().map_or("", String::as_str);
-                describe(id, name, known.map(|k| k.about), &facts, page, |page| {
-                    do_button("change", "Edit…", "default", page);
+                describe(id, name, known.map(|k| k.about()), &facts, page, |page| {
+                    do_button("change", tr!("Edit…"), "default", page);
                     if let Some(label) = reset {
                         do_button("reset", label, "default", page);
                     }
@@ -552,10 +591,10 @@ fn details(app: &App) -> Option<Part> {
         None => {
             let name = app.current_name()?;
             let domain = app.domains.get(name)?;
-            let about = known::about(name).unwrap_or("Settings of another app");
+            let about = known::about(name).unwrap_or(tr!("Settings of another app"));
             let facts = match has_file(domain) {
                 true => domain.file.as_str(),
-                false => "No changes",
+                false => tr!("No changes"),
             };
             Part::new("view", "details", |id, page| {
                 describe(id, name, Some(about), facts, page, |_| ());
@@ -590,29 +629,29 @@ fn describe(
 /// What the value would be otherwise
 fn default(domain: &Domain, path: &[String]) -> String {
     let Some((value, origin)) = domain.default(path) else {
-        return "No default".to_owned();
+        return tr!("No default").to_owned();
     };
     let text = match short(value) {
-        text if text.is_empty() => "empty".to_owned(),
+        // Translators: A default value, as in “Default: empty”
+        text if text.is_empty() => trc!("value", "empty").to_owned(),
         text => text,
     };
-    let from = match origin {
-        Origin::Global => ", from “global”",
-        _ => "",
-    };
-    match domain.is_own(path) {
-        true => format!("Default: {text}{from}"),
-        false => format!("Default value{from}"),
+    match (domain.is_own(path), origin) {
+        // Translators: “global” is the name of a domain and stays as it is
+        (true, Origin::Global) => tr!("Default: {value}, from “global”", value = text),
+        (true, _) => tr!("Default: {value}", value = text),
+        // Translators: “global” is the name of a domain and stays as it is
+        (false, Origin::Global) => tr!("Default value, from “global”").to_owned(),
+        (false, _) => tr!("Default value").to_owned(),
     }
 }
 
 /// How much there is
 fn status(app: &App) -> Part {
     let text = if app.is_searching() {
-        count(app.hits.len(), "result")
+        trn!("{count} result", "{count} results", app.hits.len())
     } else {
         let is_in_domain = app.place.domain().is_some();
-        let what = if is_in_domain { "key" } else { "folder" };
         // A domain can have others in it, which aren't its keys.
         let is_key = |p: &Place| matches!(p, Place::Key(..));
         let lines = app.lines.iter();
@@ -622,12 +661,27 @@ fn status(app: &App) -> Part {
             all += 1;
             changed += usize::from(line.is_own);
         }
-        format!("{}, {changed} changed", count(all, what))
+        match is_in_domain {
+            true => trn!(
+                "{count} key, {changed, number} changed",
+                "{count} keys, {changed, number} changed",
+                all,
+                changed
+            ),
+            false => trn!(
+                "{count} folder, {changed, number} changed",
+                "{count} folders, {changed, number} changed",
+                all,
+                changed
+            ),
+        }
     };
-    let filter = app.only_own.then_some("Only changed settings are shown");
+    let filter = app
+        .only_own
+        .then_some(tr!("Only changed settings are shown"));
     Part::new("view", "status", |id, page| {
         let class = "w-full flex-row items-center justify-between gap-3 px-4 pt-1.5 pb-safe-or-2 \
-                     border-t border-line-faint bg-raised rounded-br-concentric";
+                     border-t border-line-faint bg-raised rounded-ee-concentric";
         page.view(id, class, |page| {
             page.text("status-count", &text, SMALL);
             if let Some(filter) = filter {
@@ -640,16 +694,21 @@ fn status(app: &App) -> Part {
 fn menus(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                draw_items(app, "menu", title, items, page);
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    draw_items(app, "menu", title, items, page);
+                },
+            );
         })
     });
     menus.collect()
 }
 
 fn draw_items(app: &App, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         if item.name == "copy-value" {
             item.standard = "copy";
         }
@@ -659,7 +718,7 @@ fn draw_items(app: &App, start: &str, title: &str, items: &[Item], page: &mut Pa
         }
         if item.name == "new" {
             let all = NEW.iter().map(|(name, label, _)| {
-                let mut props = vec![val("label", *label)];
+                let mut props = vec![val("label", tr_now!(label))];
                 flag_if(&mut props, "disabled", !app.can(name));
                 (format!("{start}-{name}"), props)
             });

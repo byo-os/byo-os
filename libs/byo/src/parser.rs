@@ -754,8 +754,21 @@ impl<'a, 'tok> Parser<'a, 'tok> {
                         })
                     ) {
                         self.advance(); // consume =
+                        let is_quoted = matches!(
+                            self.peek(),
+                            Some(Spanned {
+                                token: Token::Str(_),
+                                ..
+                            })
+                        );
                         let value = self.expect_value()?;
-                        props.push(Prop::val(name, value));
+                        // In quotes, and in props for something else, it is only text.
+                        let text = crate::vars::text_id(&value)
+                            .filter(|_| !is_quoted && crate::vars::may_be_text(&name));
+                        props.push(match text {
+                            Some(id) => Prop::refer(name, id),
+                            None => Prop::val(name, value),
+                        });
                     } else {
                         props.push(Prop::flag(name));
                     }
@@ -2199,6 +2212,29 @@ mod tests {
             }
             _ => panic!("expected Upsert"),
         }
+    }
+
+    /// Without quotes, it is a reference. In quotes, someone may have typed it.
+    #[test]
+    fn references_to_texts() {
+        let source = "+button b label=$t(a) title=\"$t(a)\" class=$t(a) text=$t(a)x note='$t(a)'";
+        let commands = parse(source).unwrap();
+        let Command::Upsert { props, .. } = &commands[0] else {
+            panic!("{commands:?}");
+        };
+        let expected = [
+            Prop::refer("label", "a"),
+            Prop::val("title", "$t(a)"),
+            Prop::val("class", "$t(a)"),
+            Prop::val("text", "$t(a)x"),
+            Prop::val("note", "$t(a)"),
+        ];
+        assert_eq!(*props, expected);
+
+        let mut out = Vec::new();
+        crate::emitter::write_props(&mut out, props).unwrap();
+        let again = format!("+button b{}", String::from_utf8(out).unwrap());
+        assert_eq!(parse(&again).unwrap(), commands, "{again}");
     }
 
     #[test]

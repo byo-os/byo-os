@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "می‌خواهید تغییرات «{name}» را ذخیره کنید؟"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "اگر حاشیه‌نویسی‌هایتان را ذخیره نکنید، از دست می‌روند."
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "«{name}» جایگزین شود؟"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "همه‌چیز بیرون از کادر برش حذف می‌شود. این کار قابل واگرد نیست."
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "ذخیرهٔ یک رونوشت…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "پیمایش"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "صفحهٔ {number, number} از {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number} از {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "میزان بزرگ‌نمایی"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "بزرگ‌نمایی"
+
+#. Drawing and writing on a picture or PDF
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "حاشیه‌نویسی"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "نوار کناری"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "برش تصویر…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "تصویرها و سندها"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "همهٔ پرونده‌ها"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "حذف حاشیه‌نویسی"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "شبکهٔ شفافیت"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "شکل‌های توپر"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "امضای جدید…"
+
+#. Goes to the first page
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "نخستین"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "آخرین"
+
+#. The name of the app for pictures and PDFs, not a person
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "مشاهده‌گر"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "برای دیدن، تصویر یا سندی را باز کنید"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "ذخیرهٔ یک رونوشت"
+
+#. The name of a copy of a file
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "رونوشت {name}"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "رونوشت باید از همان نوع پروندهٔ «{name}» باشد."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "رونوشت ذخیره نشد"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "خدمت حاشیه‌نویسی در حال اجرا نیست."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "پرونده ذخیره نشد"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "برش تصویر"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "تصویر ذخیره نشد"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "هم‌اندازه با پنجره"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "اندازهٔ واقعی"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "بزرگ‌نمایی پیش‌فرض"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "نمایش صفحه‌های سند در نوار کناری"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "نمایش شبکه پشت تصویرهای شفاف"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "انتخاب"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "خودکار"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "ماژیک هایلایت"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "پاک‌کن"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "خط"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "پیکان"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "مستطیل"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "بیضی"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "متن"
+
+#: apps/viewer/src/tools.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "یادداشت"
+
+#: apps/viewer/src/tools.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "شماره"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "امضا"
+
+#. A tool that makes a part of a page unreadable
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "محو کردن"
+
+#. A tool that hides a part of a picture under large squares
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "شطرنجی کردن"
+
+#. The verb: a tool that covers a part of a page with black
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "سیاه کردن"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "مویی"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "نازک"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "متوسط"
+
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "ضخیم"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "بسیار ضخیم"
+
+#. The activity, not a picture: a group of tools
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "ترسیم"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "شکل‌ها"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "پوشاندن اطلاعات"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "ضخامت خط"
+
+#~ msgid "Note"
+#~ msgstr "یادداشت"
+
+#~ msgid "Number"
+#~ msgstr "عدد"

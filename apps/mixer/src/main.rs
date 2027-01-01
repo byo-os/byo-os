@@ -21,6 +21,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::tr;
 
 use board::{Board, Point};
 use cables::{Line, Pool, Size};
@@ -65,8 +66,8 @@ impl Mode {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Mixer => "Mixer",
-            Self::Switchboard => "Switchboard",
+            Self::Mixer => tr!("Mixer"),
+            Self::Switchboard => tr!("Switchboard"),
         }
     }
 
@@ -150,8 +151,15 @@ impl App {
             em.observe_many(&KINDS)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Audio Mixer", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Audio Mixer"),
+            &settings::CARDS,
+        );
         settings.start(&out);
+        byo_kit::formats::observe(&out);
         Self {
             out,
             tree: ObjectTree::new(),
@@ -563,7 +571,7 @@ impl App {
         let id = |socket: usize| self.board.sockets[socket].id.clone();
         self.picked = Some((id(cable.from), id(cable.to)));
         if button == "2" {
-            let items = [("delete", "Disconnect", true)];
+            let items = [("delete", tr!("Disconnect"), true)];
             self.page(|page| context::open("popup", props, &items, page));
         }
         false
@@ -731,6 +739,10 @@ impl App {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
+        if byo_kit::formats::is_new(&commands) {
+            self.page(|page| page.patch("app-window", "w", &[val("title", tr!("Audio Mixer"))]));
+            self.is_dirty = true;
+        }
         commands.into_iter().all(|c| self.command(c))
     }
 }

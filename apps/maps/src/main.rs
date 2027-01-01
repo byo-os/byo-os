@@ -47,6 +47,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::{tr, tr_later, tr_now};
 
 use byo_kit::consent as question;
 use canvas::Canvas;
@@ -76,6 +77,7 @@ const SETTINGS: [(&str, &str); 7] = [
     ("vector-tiles", "https://tiles.openfreemap.org/planet"),
     (
         "vector-tiles-credit",
+        // Not translated, as this is how they want to be named
         "OpenFreeMap © OpenMapTiles © OpenStreetMap contributors",
     ),
     ("tiles", "https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
@@ -92,7 +94,7 @@ const SETTINGS: [(&str, &str); 7] = [
 const SOURCES: [&str; 3] = ["style", "vector-tiles", "tiles"];
 /// What we draw ourselves can be looked at closer than pictures.
 const CLOSEST: f64 = 20.0;
-const INSTEAD: &str = "The standard map isn’t available, so the classic map is shown";
+const INSTEAD: &str = tr_later!("The standard map isn’t available, so the classic map is shown");
 /// How close to look at a place that has no size
 const CLOSE: f64 = 16.0;
 /// How far the pointer may move for a click, in pixels
@@ -109,7 +111,7 @@ const TILT: f64 = 10.0;
 const LEAN: f64 = 50.0;
 /// The color of a route until we know the one that people have chosen
 const ACCENT: [u8; 3] = [0x3b, 0x82, 0xf6];
-const HERE: &str = "Current Location";
+const HERE: &str = tr_later!("Current Location");
 /// How many places a route can have
 const STOPS: usize = 8;
 /// Further from the route than this, in meters, something is wrong.
@@ -310,6 +312,7 @@ impl Maps {
                 .map(|(_, value)| (*value).to_owned())
                 .unwrap_or_default()
         };
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["appearance", "opener", "theme"])?;
             for (key, value) in SETTINGS {
@@ -322,7 +325,13 @@ impl Maps {
             }
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(DOMAIN, APP, "Maps", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            DOMAIN,
+            APP,
+            byo_kit::tr_later!("Maps"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         let services = [Service::Search, Service::Routes].map(Service::key);
         let waits_for = SETTINGS.iter().map(|(key, _)| *key).chain(services);
@@ -491,7 +500,11 @@ impl Maps {
             title: step.text.clone(),
             detail: match step.length < 1.0 {
                 true => String::new(),
-                false => format!("Then {}", geo::distance(step.length, self.is_imperial)),
+                false => {
+                    // Translators: How far to go until the next step of the directions
+                    let distance = geo::distance(step.length, self.is_imperial);
+                    tr!("Then {distance}", distance)
+                }
             },
         });
         spots.chain(steps).collect()
@@ -711,7 +724,7 @@ impl Maps {
             "close" => self.is_over = true,
             "here" if !self.is_locating => {
                 self.is_locating = true;
-                self.note = "Finding your location…".into();
+                self.note = tr!("Finding your location…").into();
                 (self.locate)(locate::Wanted::Once);
                 self.draw();
             }
@@ -1023,7 +1036,7 @@ impl Maps {
         };
         self.choose(Spot {
             name: hit.text,
-            detail: hit.what.to_owned(),
+            detail: tr_now!(hit.what).to_owned(),
             ..Spot::at(hit.at.place())
         });
     }
@@ -1316,7 +1329,7 @@ fn read_color(text: &str) -> Option<[u8; 3]> {
 
 fn from_here(place: Place) -> Spot {
     Spot {
-        name: HERE.into(),
+        name: tr_now!(HERE).into(),
         ..Spot::at(place)
     }
 }
@@ -1410,6 +1423,11 @@ fn main() {
         };
         match input {
             Input::Commands(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    maps.language = web::language();
+                    maps.page(|page| page.patch("app-window", "w", &[val("title", tr!("Maps"))]));
+                    maps.draw();
+                }
                 if !commands.into_iter().all(|c| maps.update(c)) {
                     break;
                 }

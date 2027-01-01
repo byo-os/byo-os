@@ -16,6 +16,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::ranges;
+use byo_kit::tr;
 
 use crate::banner::Banner;
 use crate::desk::Desk;
@@ -233,9 +234,10 @@ fn own_items(lines: &str) -> Vec<(String, String)> {
 /// Folders that aren't called what their path says
 fn special_name(path: &Path) -> Option<&'static str> {
     match path {
-        path if path == home() => Some("Home"),
-        path if Some(path) == crate::ops::trash_files().as_deref() => Some("Trash"),
-        path if path.parent().is_none() && crate::system::root().is_some() => Some("Computer"),
+        // Translators: The folder with all files of a person
+        path if path == home() => Some(tr!("Home")),
+        path if Some(path) == crate::ops::trash_files().as_deref() => Some(tr!("Trash")),
+        path if path.parent().is_none() && crate::system::root().is_some() => Some(tr!("Computer")),
         _ => None,
     }
 }
@@ -637,10 +639,10 @@ impl View {
         } else if pane.note.is_none() && pane.rows.is_empty() {
             let is_filtered = !self.settings.filter.is_empty() || self.settings.only_folders;
             let note = match (search_of(&pane.folder), is_filtered) {
-                (Some((text, _)), _) if text.trim().is_empty() => "Type to search",
-                (Some(_), _) => "No results",
-                (_, true) => "No matching items",
-                (_, false) => "This folder is empty",
+                (Some((text, _)), _) if text.trim().is_empty() => tr!("Type to search"),
+                (Some(_), _) => tr!("No results"),
+                (_, true) => tr!("No matching items"),
+                (_, false) => tr!("This folder is empty"),
             };
             pane.note = Some(note.into());
         }

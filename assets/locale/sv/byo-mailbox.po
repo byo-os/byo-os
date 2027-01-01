@@ -1,0 +1,823 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "Det gick inte att öppna utkastet"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "Meddelandet har redan skickats"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "Mejl försöker igen att lägga till det i mappen Skickat."
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "Det gick inte att spara utkastet"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "Mejltjänsten körs inte. Ändringarna sparas när den är tillgänglig."
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "Det gick inte att spara ändringarna. {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "Ange minst en mottagare."
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "Skickar …"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "Skickar ”{subject}” …"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "Mejl"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "Ångra skicka"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "Det gick inte att skicka meddelandet"
+
+#. The verb, on a button: attach files to a message
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "Bifoga"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "Nytt meddelande"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "Hämta nya mejl"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "Spara bilagor …"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "Lägg till konto …"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "Konton"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "Töm mapp"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "Sök på servern"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "Meddelande"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "Redigera utkast"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "Svara"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "Svara alla"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Vidarebefordra"
+
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "Läst"
+
+#: apps/mail/src/draw.rs
+msgctxt "message"
+msgid "Flagged"
+msgstr "Flaggad"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "Sammanfatta"
+
+#. The verb: moves messages to the archive
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "Arkivera"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Junk"
+msgstr "Skräppost"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "Inte skräppost"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "Flytta till"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "Ordna efter konversation"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "Endast olästa"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "Läs in bilder"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "Visa som oformaterad text"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "Visa alla mottagare"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "Läs in meddelandet igen"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "Mappar"
+
+#. The verb: mark a message with a flag
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "Flagga"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "Svara och vidarebefordra"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "Arkivera och radera"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "Alla inkorgar"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "Inkorg"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "Flaggade"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "Utkast"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "Utkorg"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "offline"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "inloggning krävs"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "Lösenord …"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "inte säkert"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "Granska …"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "låst"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "Lås upp"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "Resultat på servern"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "Resultat"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "Visa alla"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "Mejltjänsten körs inte, eller så har Mejl inte tillåtelse att använda den."
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "Inga konton"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "Inga olästa meddelanden"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "Inga meddelanden"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "Inga mottagare"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "Till: {people}"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr "Läst"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Unread"
+msgstr "Oläst"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "Inget ämne"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "Väntar på att skickas"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "Inget meddelande har markerats"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} meddelande"
+msgstr[1] "{count} meddelanden"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "Markera som oläst"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "Markera som läst"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "Meddelandet kunde inte skickas. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "Väntar på att skickas. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "Avbryt och redigera"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "Kopia: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "Visa mindre"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "Avsändarens namn ser ut som en mejladress, men meddelandet skickades från {address}."
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "Adressen {address} innehåller tecken som liknar andra. Avsändaren kanske inte är den du tror."
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "Svar skickas till en annan domän än avsändarens."
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "Meddelandet är krypterat och kan inte visas."
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "{count} fjärrbild lästes inte in. Om den läses in kan avsändaren se att du har läst meddelandet."
+msgstr[1] "{count} fjärrbilder lästes inte in. Om de läses in kan avsändaren se att du har läst meddelandet."
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "Spara alla …"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}, kan köras som ett program"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "Detta raderar mejl från den här datorn och från servern. Du kan inte ångra den här åtgärden."
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "Vill du öppna länken?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "Adressen innehåller ovanliga tecken. Den kan efterlikna en webbplats som du känner till."
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "Webbplatsen är inte krypterad. Andra på nätverket kan läsa det du anger."
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "Spara utkast"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "Bifoga filer …"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "Radera utkast"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "Formaterad text"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "Fet"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "Kursiv"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "Understruken"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "Punktlista"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "Numrerad lista"
+
+#. A paragraph style for text that someone else has written
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "Citat"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "Lägg till länk …"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "Ta bort länk"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "Visa Kopia och Hemlig kopia"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "Bifoga filer"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "Lägg till länk"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "Textstil"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "Listor"
+
+#. The name of a group of buttons that put something into an email
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "Infoga"
+
+#. The people who get an email
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "Till"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "Kopia"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "Hemlig kopia"
+
+#. The subject line of an email
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "Ämne"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "Kopia, Hemlig kopia"
+
+#. Who sends an email, in front of the address
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "Från"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "Bifogar …"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "Länkadress"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "Raderade {count} meddelande"
+msgstr[1] "Raderade {count} meddelanden"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "Arkiverade {count} meddelande"
+msgstr[1] "Arkiverade {count} meddelanden"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "Flyttade {count} meddelande"
+msgstr[1] "Flyttade {count} meddelanden"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "Flyttade {count} meddelande till Skräppost"
+msgstr[1] "Flyttade {count} meddelanden till Skräppost"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "Flyttade {count} meddelande till Inkorg"
+msgstr[1] "Flyttade {count} meddelanden till Inkorg"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "Meddelandet har inte kommit än"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "Mejl på den här enheten kanske inte har tagit emot det eller saknar kontot."
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "Det gick inte att söka på servern"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "Ingen app kan öppna objektet, eller så har Mejl inte tillåtelse att öppna andra appar."
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Det gick inte att öppna objektet"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "Det är för långt."
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "Skrivverktyg är avstängda i Inställningar."
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "Tjänsten för skrivverktyg körs inte, eller så har Mejl inte tillåtelse att använda den."
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "Det gick inte att sammanfatta meddelandet"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "Det gick inte att öppna bilagan"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "Det gick inte att spara bilagan"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "Det gick inte att bifoga filen"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Åtgärden kunde inte slutföras"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "Vill du radera det här meddelandet?"
+msgstr[1] "Vill du radera de här {count} meddelandena?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "Länken kan inte öppnas"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "Den leder inte till en webbplats."
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "Tjänsten som öppnar filer och länkar körs inte."
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "Spara här"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "Det går inte att ansluta till servern"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "Vill du radera meddelandet i den här mappen?"
+msgstr[1] "Vill du radera alla {count} meddelanden i den här mappen?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "Varje minut"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "Var 5:e minut"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "Var 15:e minut"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "Var 30:e minut"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "Varje timme"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 sekunder"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 sekunder"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 sekunder"
+
+#. An option in the settings: ask each time
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "Fråga"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "Sök efter nya mejl"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "För servrar som inte meddelar nya mejl"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "Notiser för nya mejl"
+
+#. A heading above settings for reading mail
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "Läsning"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "Ordna efter konversation"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "Läs in fjärrbilder"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "Avsändare kan se när du läser deras meddelanden"
+
+#. Settings for writing messages
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "Skrivande"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "Tid för att ångra skicka"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "Ingen (endast på den här datorn)"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "Konto"
+
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "Oförändrat"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "Kryptering"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "Lägg till konto"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "Kontrollera servrarna"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "Serverns identitet kan inte verifieras"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "Vill du ta bort kontot?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "Ange lösenordet för {address}. Det sparas i Lösenord."
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "Tar bort …"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "Lita på ändå"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "Mejl söker efter servrarna med den del av adressen som följer efter ”@”. Du kan kontrollera dem innan lösenordet skickas."
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "Visas för mottagare"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "Mejladress"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "Det här är leverantörens kända servrar."
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "Leverantören anger de här servrarna."
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "Domänen anger de här servrarna."
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "Inga servrar har angetts för adressen. De här är en gissning, så kontrollera dem noga."
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "Fråga leverantören vilka servrar du ska ange."
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} Lösenordet skickas till de här servrarna."
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "Öppna {website}"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "Inkommande mejl"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "Utgående mejl"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "Användarnamn"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "Utan kryptering kan vem som helst på nätverket läsa din mejl och ditt lösenord. Detta är bara tillåtet för en server på den här datorn."
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "Certifikatet för {server} är inte betrott av den här datorn. Någon kan avlyssna anslutningen och skulle då få ditt lösenord. Fortsätt bara om det är din egen server och detta är dess fingeravtryck (SHA-256):"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "Du har litat på ett annat certifikat tidigare. Fortsätt inte om du inte vet att det har bytts ut."
+
+#. The text at the end of each email
+#: apps/mail/src/setup.rs
+msgctxt "mail"
+msgid "Signature"
+msgstr "Signatur"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "Kontonamn"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "Mejl från {address} raderas från den här datorn, inklusive ändringar som inte har nått servern än. Mejl på servern behålls."
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "Radera också det sparade lösenordet"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Flaggad"
+
+#~ msgid "Junk"
+#~ msgstr "Skräppost"
+
+#~ msgid "Unread"
+#~ msgstr "Oläst"
+
+#~ msgid "Signature"
+#~ msgstr "Signatur"

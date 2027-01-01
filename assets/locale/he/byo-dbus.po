@@ -1,0 +1,96 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "ההתקנה בוטלה."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "החבילה לא הותקנה כי החתימה שלה אינה מהימנה עבור המערכת שלכם."
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "לחבילה הזו נדרשת הסכמה לרישיון. התקינו אותה במסוף במקום זאת."
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit דיווח על שגיאה לא ידועה."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "החבילה לא הותקנה כי היא הייתה מסירה את ״{name}״."
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "קריאת מקורות החבילות"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "הורדה"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "התקנה"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "איתור חבילות נדרשות"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "בדיקת החתימות"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "המתנה לסיום התקנה אחרת"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "המתנה לסיסמה שלכם"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "חבילה אחת"
+msgstr[1] "שתי חבילות"
+msgstr[2] "{count} חבילות"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "חבילה אחת, {size}"
+msgstr[1] "שתי חבילות, {size}"
+msgstr[2] "{count} חבילות, {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit לא מגיב: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit נסגר באופן לא צפוי."
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr "החבילה ״{name}״ לא נמצאה במקורות החבילות של המערכת."
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "לא ניתן להתחבר ל-D-Bus של המערכת: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "יישום"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "סיסמאות"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "״{name}״ לא נמצא במקורות החבילות של המערכת. רעננו את המקורות ונסו שוב."

@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "再生"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "再生/一時停止"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10秒進む"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10秒戻る"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "速く"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "遅く"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "標準速度"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "繰り返し"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "プレイリスト"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "ビデオや音楽を開くと再生できます"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "オーディオ"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "字幕"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "音量を上げる"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "音量を下げる"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "プレーヤー"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "ビデオと音楽"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "次のファイルを自動的に再生"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "ウィンドウをビデオのサイズに合わせる"

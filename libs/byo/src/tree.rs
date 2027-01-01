@@ -68,6 +68,8 @@ impl From<String> for ObjectKind {
 pub enum PropValue {
     Str(String),
     Flag,
+    /// The text of a `t`, see [`Prop::Refer`]
+    Refer(String),
 }
 
 /// A single object in the tree.
@@ -582,6 +584,9 @@ pub fn props_to_map(props: &[Prop]) -> IndexMap<String, PropValue> {
             Prop::Boolean { key } => {
                 map.insert((**key).to_owned(), PropValue::Flag);
             }
+            Prop::Refer { key, id } => {
+                map.insert((**key).to_owned(), PropValue::Refer((**id).to_owned()));
+            }
             Prop::Remove { .. } => {} // Remove is a no-op in upsert context.
         }
     }
@@ -594,6 +599,7 @@ pub fn map_to_props(map: &IndexMap<String, PropValue>) -> Vec<Prop> {
         .map(|(key, value)| match value {
             PropValue::Str(s) => Prop::val(key.as_str(), s.as_str()),
             PropValue::Flag => Prop::flag(key.as_str()),
+            PropValue::Refer(id) => Prop::refer(key.as_str(), id.as_str()),
         })
         .collect()
 }
@@ -613,6 +619,9 @@ pub fn props_to_patch(props: &[Prop]) -> (IndexMap<String, PropValue>, Vec<Strin
             }
             Prop::Boolean { key } => {
                 set.insert((**key).to_owned(), PropValue::Flag);
+            }
+            Prop::Refer { key, id } => {
+                set.insert((**key).to_owned(), PropValue::Refer((**id).to_owned()));
             }
             Prop::Remove { key } => {
                 remove.push((**key).to_owned());

@@ -4,7 +4,7 @@ use std::time::{Duration, Instant};
 
 use byo_kit::out::{Image, Out, SharedOut, val};
 use byo_kit::page::{Page, Part, Parts, Sent};
-use byo_kit::{icons, live, wallpaper};
+use byo_kit::{icons, live, tr, tr_later, tr_now, wallpaper};
 
 /// How wide the side is, and how high at least, which depends on the window
 const SIDE: (u32, u32) = (224, 620);
@@ -28,8 +28,10 @@ struct Feature {
 /// Only what is there after the installation, without setting up anything else
 const FEATURES: [Feature; 7] = [
     Feature {
-        title: "Make It Yours",
-        text: "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar.",
+        title: tr_later!("Make It Yours"),
+        text: tr_later!(
+            "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+        ),
         icons: [
             "app:byo-preferences",
             "app:byo-font-book",
@@ -38,8 +40,10 @@ const FEATURES: [Feature; 7] = [
         ],
     },
     Feature {
-        title: "Apps for Every Day",
-        text: "Mail, calendars, photos, maps, notes, and many more are already installed.",
+        title: tr_later!("Apps for Every Day"),
+        text: tr_later!(
+            "Mail, calendars, photos, maps, notes, and many more are already installed."
+        ),
         icons: [
             "app:byo-mailbox",
             "app:byo-agenda",
@@ -48,8 +52,10 @@ const FEATURES: [Feature; 7] = [
         ],
     },
     Feature {
-        title: "Your Devices Work Together",
-        text: "Copy on one device and paste on another, send files, and share folders with family and friends.",
+        title: tr_later!("Your Devices Work Together"),
+        text: tr_later!(
+            "Copy on one device and paste on another, send files, and share folders with family and friends."
+        ),
         icons: [
             "app:byo-remote-desktop",
             "app:byo-clipboard-history",
@@ -58,8 +64,10 @@ const FEATURES: [Feature; 7] = [
         ],
     },
     Feature {
-        title: "Private From the Start",
-        text: "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen.",
+        title: tr_later!("Private From the Start"),
+        text: tr_later!(
+            "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+        ),
         icons: [
             "app:byo-keyring",
             "app:byo-rules",
@@ -68,8 +76,10 @@ const FEATURES: [Feature; 7] = [
         ],
     },
     Feature {
-        title: "Keep Your Files Safe",
-        text: "Backups copies your files to a disk, a folder, or another device, and shows them as they were before.",
+        title: tr_later!("Keep Your Files Safe"),
+        text: tr_later!(
+            "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+        ),
         icons: [
             "app:byo-backup-browser",
             "app:byo-explorer",
@@ -78,8 +88,10 @@ const FEATURES: [Feature; 7] = [
         ],
     },
     Feature {
-        title: "Other Apps Fit In",
-        text: "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop.",
+        title: tr_later!("Other Apps Fit In"),
+        text: tr_later!(
+            "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+        ),
         icons: [
             "app:byo-preferences",
             "app:byo-terminal",
@@ -88,8 +100,10 @@ const FEATURES: [Feature; 7] = [
         ],
     },
     Feature {
-        title: "Find Out More",
-        text: "The Help menu of each app explains what it can do. Help also has the manual pages of all commands.",
+        title: tr_later!("Find Out More"),
+        text: tr_later!(
+            "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+        ),
         icons: [
             "app:byo-help",
             "app:byo-lexicon",
@@ -179,6 +193,12 @@ impl Look {
         });
     }
 
+    /// All texts are in another language now.
+    pub fn draw_again(&mut self) {
+        (self.steps, self.slide) = (Parts::default(), Parts::default());
+        self.words = Sent::default();
+    }
+
     /// Show which steps are done. `at` is the one that someone is at, if it is one of them.
     pub fn show_steps(&mut self, names: &[&'static str], at: Option<usize>, page: &mut Page) {
         let parts = names.iter().enumerate().map(|(i, name)| {
@@ -251,13 +271,13 @@ impl Look {
                     ];
                     page.put("button", id, &props);
                 };
-                turn("earlier", "Previous", "sf:chevron.left fd:go-previous", page);
+                turn("earlier", tr!("Previous"), "sf:chevron.left fd:go-previous", page);
                 page.view("dots", "flex-row items-center gap-1.5", |page| {
                     for i in 0..FEATURES.len() {
                         page.view(&format!("dot-{i}"), "", |_| ());
                     }
                 });
-                turn("later", "Next", "sf:chevron.right fd:go-next", page);
+                turn("later", tr!("Next"), "sf:chevron.right fd:go-next", page);
             });
         });
     }
@@ -271,10 +291,15 @@ impl Look {
         words.patch(
             "text",
             "words-title",
-            &[val("content", feature.title)],
+            &[val("content", tr_now!(feature.title))],
             page,
         );
-        words.patch("text", "words-text", &[val("content", feature.text)], page);
+        words.patch(
+            "text",
+            "words-text",
+            &[val("content", tr_now!(feature.text))],
+            page,
+        );
         for i in 0..FEATURES.len() {
             let color = if i == self.at { "bg-fg" } else { "bg-fg/25" };
             let class = format!("w-1.5 h-1.5 rounded-full {color}");
@@ -330,18 +355,22 @@ pub fn hints(page: &mut Page) {
     let hints = [
         (
             "sf:play.circle fd:media-playback-start",
-            "Try it first".to_owned(),
-            "Everything works from the disc or USB drive. Changes that you make are lost when you restart.",
+            tr!("Try it first").to_owned(),
+            tr!(
+                "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+            ),
         ),
         (
             "sf:internaldrive fd:drive-harddisk",
-            format!("Install {system} on a disk"),
-            "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end.",
+            tr!("Install {system} on a disk", system),
+            tr!(
+                "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+            ),
         ),
         (
             "sf:clock fd:preferences-system-time",
-            "Keep working meanwhile".to_owned(),
-            "A few questions, and then the system is copied while you use other apps.",
+            tr!("Keep working meanwhile").to_owned(),
+            tr!("A few questions, and then the system is copied while you use other apps."),
         ),
     ];
     page.view("hints", "w-full flex-col gap-6 pt-4 pb-6", |page| {
@@ -374,7 +403,11 @@ pub fn mark(icon: &str, color: &str, page: &mut Page) {
 /// Something that only says how far one is, for narrow windows
 pub fn place(names: &[&'static str], at: Option<usize>, page: &mut Page) {
     let Some(at) = at else { return };
-    let text = format!("Step {} of {}", at + 1, names.len());
+    let text = tr!(
+        "Step {step, number} of {count, number}",
+        step = at + 1,
+        count = names.len()
+    );
     page.text(
         "place",
         &text,

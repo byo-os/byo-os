@@ -5,6 +5,7 @@ use byo::Prop;
 use byo_kit::bar;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::{tr, tr_now};
 
 use crate::App;
 use crate::colors::Answered;
@@ -96,15 +97,20 @@ impl App {
         let now = |id: &str| find(&others, id);
         let is_busy = self.themes.is_busy();
         let items = [
-            ("undo", "Undo", "Ctrl+Z", true),
-            ("redo", "Redo", "Ctrl+Shift+Z", false),
+            ("undo", tr!("Undo"), "Ctrl+Z", true),
+            ("redo", tr!("Redo"), "Ctrl+Shift+Z", false),
         ];
         let parts = items.map(|(name, label, keys, is_undo)| {
             let what = self.settings.next_step(is_undo, &now);
             let what = what.filter(|_| !is_busy);
             Part::new("menu-item", format!("do-{name}"), |id, page| {
                 let label = match what {
-                    Some(what) => format!("{label} Change of {what}"),
+                    // Translators: {setting} is what someone has changed, such as “Accent Color”.
+                    Some(what) if is_undo => {
+                        tr!("Undo Change of {setting}", setting = tr_now!(what))
+                    }
+                    // Translators: {setting} is what someone has changed, such as “Accent Color”.
+                    Some(what) => tr!("Redo Change of {setting}", setting = tr_now!(what)),
                     None => label.to_owned(),
                 };
                 let mut props = vec![val("label", label), val("shortcut", keys)];

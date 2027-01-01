@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "Không thể lưu tin nhắn trên thiết bị này."
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "Thiết bị này chưa được kết nối với tài khoản nào."
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "Chưa có ai khác trong nhóm này."
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "Bạn không còn ở trong nhóm này."
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "Bạn đã chặn {person}."
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} không có trong liên hệ của bạn."
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "Cuộc trò chuyện này không tồn tại."
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "Tin nhắn trống."
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "Một tin nhắn có thể có tối đa {count} tệp."
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "Chỉ có thể thay đổi tin nhắn của chính bạn."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "Tin nhắn này không còn tồn tại."
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "Không thể dùng nội dung này làm biểu cảm."
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "Cuộc trò chuyện cũ"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "Họ đã bị chặn."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "Họ không còn trong liên hệ của bạn."
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "“{device}” không chấp nhận."
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "Thiết bị kia không chấp nhận."
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "Không thể gửi trong vòng 30 ngày."
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "Tin nhắn quá dài. Hãy gửi dưới dạng tệp."
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "Tin nhắn đã bị xóa"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} tệp"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "Không thể thay đổi cuộc trò chuyện: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "Không thể tìm kiếm tin nhắn."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "“{device}” không còn cung cấp tệp này."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "Thiết bị kia không còn cung cấp tệp này."
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "{count} tin nhắn trước đó"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "Trò chuyện"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "Trả lời"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "Đánh dấu là đã đọc"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "Không thể đọc “{name}”."
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "“{name}” không phải là tệp. Hãy nén thư mục để gửi."
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "Thiết bị chưa đặt tên"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "Người chưa có tên"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "Nhóm chưa có tên"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "Thành viên cũ"

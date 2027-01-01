@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Відтворення"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "Відтворити або призупинити"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Вперед на 10 секунд"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Назад на 10 секунд"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "Швидше"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "Повільніше"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "Звичайна швидкість"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "Повторення"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "Список відтворення"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "Відкрийте відео або музику, щоб відтворити"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "Аудіо"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "Субтитри"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "Збільшити гучність"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "Зменшити гучність"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "Програвач"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "Відео та музика"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "Усі файли"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "Автоматично відтворювати наступний файл"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "Змінювати розмір вікна відповідно до відео"

@@ -8,6 +8,7 @@ use toml::{Table, Value};
 
 use super::{Component, Download, Manager, Package, added_program, program};
 use crate::{folders, formats};
+use crate::{tr, tr_later};
 
 macro_rules! files {
     ($($name:literal),* $(,)?) => {
@@ -102,11 +103,12 @@ const SCRIPTS: &[(&str, &str)] = &[
 
 /// Kinds, and what they are called together
 pub const KINDS: [(&str, &str); 5] = [
-    ("program", "Programs"),
-    ("dictionary", "Dictionaries"),
-    ("voice", "Voices"),
-    ("model", "Models"),
-    ("font", "Fonts"),
+    ("program", tr_later!("Programs")),
+    ("dictionary", tr_later!("Dictionaries")),
+    ("voice", tr_later!("Voices")),
+    // Translators: Language and speech models
+    ("model", tr_later!("Models")),
+    ("font", tr_later!("Fonts")),
 ];
 
 /// Something in the list, and what the service has to know about it
@@ -475,7 +477,10 @@ fn file_arguments(to: &'static str, files: &[Value]) -> Read<(&'static [&'static
         let bytes = bytes.and_then(|b| u64::try_from(b).ok());
         let is_sum = sha256.len() == 64 && sha256.bytes().all(|b| b.is_ascii_hexdigit());
         if !is_sum || !url.starts_with("https://") || !is_plain(name) {
-            return Err(format!("“{name}” needs an https URL, a SHA-256 and a name"));
+            return Err(tr!(
+                "“{name}” needs an https URL, a SHA-256 and a name",
+                name
+            ));
         }
         sum += bytes.ok_or_else(|| format!("“{name}” has no bytes"))?;
         all.extend([sha256, url, name]);

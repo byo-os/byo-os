@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "คุณต้องการบันทึกการเปลี่ยนแปลงใน “{name}” หรือไม่"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "คำอธิบายประกอบจะหายไปหากคุณไม่บันทึก"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "แทนที่ “{name}” หรือไม่"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "ทุกอย่างที่อยู่นอกส่วนที่ครอบตัดจะถูกลบ คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "บันทึกสำเนา…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "การนำทาง"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "หน้า {number, number} จาก {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number} จาก {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "ระดับการซูม"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "ซูม"
+
+#. Drawing and writing on a picture or PDF
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "เขียนกำกับ"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "แถบด้านข้าง"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "ครอบตัด…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "รูปภาพและเอกสาร"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "ลบคำอธิบายประกอบ"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "ตารางความโปร่งใส"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "รูปทรงเติมสี"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "ลายเซ็นใหม่…"
+
+#. Goes to the first page
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "แรก"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "สุดท้าย"
+
+#. The name of the app for pictures and PDFs, not a person
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "ตัวแสดงภาพ"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "เปิดรูปภาพหรือเอกสารเพื่อดู"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "บันทึกสำเนา"
+
+#. The name of a copy of a file
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} สำเนา"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "สำเนาต้องเป็นไฟล์ประเภทเดียวกับ “{name}”"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "บันทึกสำเนาไม่ได้"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "บริการเขียนกำกับไม่ได้ทำงานอยู่"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "บันทึกไฟล์ไม่ได้"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "ครอบตัด"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "บันทึกรูปภาพไม่ได้"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "ซูมให้พอดี"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "ขนาดจริง"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "การซูมเริ่มต้น"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "แสดงหน้าของเอกสารในแถบด้านข้าง"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "แสดงตารางด้านหลังรูปภาพโปร่งใส"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "เลือก"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "ปากกา"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "ปากกาเน้นข้อความ"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "ยางลบ"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "เส้นตรง"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "ลูกศร"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "สี่เหลี่ยมผืนผ้า"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "วงรี"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "ข้อความ"
+
+#: apps/viewer/src/tools.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "โน้ต"
+
+#: apps/viewer/src/tools.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "หมายเลข"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "ลายเซ็น"
+
+#. A tool that makes a part of a page unreadable
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "เบลอ"
+
+#. A tool that hides a part of a picture under large squares
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "ทำเป็นพิกเซล"
+
+#. The verb: a tool that covers a part of a page with black
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "ปิดทับด้วยสีดำ"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "บางมาก"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "บาง"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "ปานกลาง"
+
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "หนา"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "หนามาก"
+
+#. The activity, not a picture: a group of tools
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "การวาด"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "รูปทรง"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "การปิดทับข้อมูล"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "ความกว้างเส้น"
+
+#~ msgid "Note"
+#~ msgstr "โน้ต"
+
+#~ msgid "Number"
+#~ msgstr "ตัวเลข"

@@ -7,6 +7,7 @@ use byo::Prop;
 use byo_kit::formats;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::flag_if;
+use byo_kit::{tr, tr_now};
 
 use super::{APP, MAIN, MOMENT, Outside, QUIET, Running, Service, text};
 use crate::config::{Kind, Place};
@@ -52,7 +53,7 @@ impl Drawn {
         let props = [
             val("summary", title),
             val("body", body),
-            val("app", "Backups"),
+            val("app", tr!("Backups")),
             val("app-id", APP),
             flag("default"),
         ];
@@ -80,17 +81,21 @@ fn lines<T>(all: &[T], f: impl Fn(&T) -> String) -> String {
 /// What is going on, for people
 fn doing(running: &Running, name: &str) -> String {
     if running.stopped.is_some() {
-        return "Stopping…".to_owned();
+        return tr!("Stopping…").to_owned();
     }
     if running.waiting.is_some() {
-        return format!("Waiting for “{name}”…");
+        return tr!("Waiting for “{name}”…", name);
     }
     let step = match running.doing {
-        Doing::Preparing => "Preparing…".to_owned(),
-        Doing::Stage(at, count) => format!("Backing up (step {at} of {count})…"),
-        Doing::Copying => "Backing up…".to_owned(),
-        Doing::Cleaning => "Removing old backups…".to_owned(),
-        Doing::Checking => "Checking the backup…".to_owned(),
+        Doing::Preparing => tr!("Preparing…").to_owned(),
+        Doing::Stage(at, count) => tr!(
+            "Backing up (step {number} of {total})…",
+            number = at,
+            total = count
+        ),
+        Doing::Copying => tr!("Backing up…").to_owned(),
+        Doing::Cleaning => tr!("Removing old backups…").to_owned(),
+        Doing::Checking => tr!("Checking the backup…").to_owned(),
     };
     let left = running.progress.left.and_then(|l| formats::left(l as f64));
     match left {
@@ -105,18 +110,18 @@ impl<O: Outside> Service<O> {
         let memory = self.state.places.get(&place.id);
         let trouble = memory.map_or("", |m| &m.trouble);
         if self.tools.is_none() {
-            return "restic isn’t installed.".to_owned();
+            return tr!("restic isn’t installed.").to_owned();
         }
         let name = &place.name;
         match self.can_start(place) {
             Ok(_) => trouble.to_owned(),
-            Err(Why::Away) if place.kind == Kind::Device => format!("Waiting for “{name}”"),
-            Err(Why::Away) => format!("“{name}” isn’t connected."),
-            Err(Why::NoNetwork) => "Waiting for a network".to_owned(),
-            Err(Why::Metered) => "Waiting for a network that isn’t metered".to_owned(),
-            Err(Why::Battery) => "Waiting for the power adapter".to_owned(),
-            Err(Why::Off) if trouble.is_empty() => "Automatic backups are off.".to_owned(),
-            Err(Why::Paused(_)) if trouble.is_empty() => "Backups are paused.".to_owned(),
+            Err(Why::Away) if place.kind == Kind::Device => tr!("Waiting for “{name}”", name),
+            Err(Why::Away) => tr!("“{name}” isn’t connected.", name),
+            Err(Why::NoNetwork) => tr!("Waiting for a network").to_owned(),
+            Err(Why::Metered) => tr!("Waiting for a network that isn’t metered").to_owned(),
+            Err(Why::Battery) => tr!("Waiting for the power adapter").to_owned(),
+            Err(Why::Off) if trouble.is_empty() => tr!("Automatic backups are off.").to_owned(),
+            Err(Why::Paused(_)) if trouble.is_empty() => tr!("Backups are paused.").to_owned(),
             Err(Why::Paused(_) | Why::Off | Why::NotDue(_) | Why::Failed(_)) => trouble.to_owned(),
         }
     }
@@ -261,7 +266,13 @@ impl<O: Outside> Service<O> {
         let mut props = vec![
             val("offer", &*offer.id),
             val("to", &*offer.to),
-            val("name", &*offer.name),
+            val(
+                "name",
+                match offer.to == super::OWN {
+                    true => tr_now!(super::OWN_NAME),
+                    false => &offer.name,
+                },
+            ),
             number("quota", offer.bytes),
             val(
                 "folder",
@@ -316,7 +327,7 @@ impl<O: Outside> Service<O> {
             let size = size(rule.id);
             let mut props = vec![
                 val("rule", rule.id),
-                val("name", rule.name),
+                val("name", tr_now!(rule.name)),
                 number("bytes", size.bytes),
                 number("files", size.files),
             ];
@@ -335,7 +346,7 @@ impl<O: Outside> Service<O> {
             .collect();
         let props = vec![
             val("rule", "own"),
-            val("name", "Other Items"),
+            val("name", tr!("Other Items")),
             number("bytes", own.bytes),
             number("files", own.files),
             val("paths", paths(&choice.exclude)),
@@ -357,7 +368,7 @@ impl<O: Outside> Service<O> {
             if self.now >= running.since.saturating_add(patience) {
                 let name = name(&running.id);
                 let mut props = vec![
-                    val("title", format!("Backing up to “{name}”")),
+                    val("title", tr!("Backing up to “{name}”", name)),
                     val("status", doing(running, &name)),
                     val(
                         "state",

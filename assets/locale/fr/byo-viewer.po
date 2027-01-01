@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "Voulez-vous enregistrer les modifications de « {name} » ?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "Vos annotations seront perdues si vous ne les enregistrez pas."
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "Remplacer « {name} » ?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "Tout ce qui dépasse du cadrage sera supprimé. Cette action est irréversible."
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "Enregistrer une copie…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "Navigation"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "Page {number, number} sur {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number} sur {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "Niveau de zoom"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "Zoom"
+
+#. Drawing and writing on a picture or PDF
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "Annoter"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "Barre latérale"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "Rogner…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "Plein écran"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "Images et documents"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "Tous les fichiers"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "Supprimer l’annotation"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "Grille de transparence"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "Formes remplies"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "Nouvelle signature…"
+
+#. Goes to the first page
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "Première page"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "Dernière page"
+
+#. The name of the app for pictures and PDFs, not a person
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "Visionneuse"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "Ouvrez des images ou des documents pour les afficher"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "Enregistrer une copie"
+
+#. The name of a copy of a file
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} copie"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "La copie doit être du même type de fichier que « {name} »."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "Impossible d’enregistrer la copie"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "Le service d’annotation n’est pas en cours d’exécution."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "Impossible d’enregistrer le fichier"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "Rogner"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "Impossible d’enregistrer l’image"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "Ajuster à la fenêtre"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "Taille réelle"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "Zoom par défaut"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "Afficher les pages du document dans la barre latérale"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "Afficher une grille derrière les images transparentes"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "Sélectionner"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "Stylo"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "Surligneur"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "Gomme"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "Ligne"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "Flèche"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "Rectangle"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "Ovale"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "Texte"
+
+#: apps/viewer/src/tools.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "Note"
+
+#: apps/viewer/src/tools.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "Numéro"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "Signature"
+
+#. A tool that makes a part of a page unreadable
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "Flouter"
+
+#. A tool that hides a part of a picture under large squares
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "Pixelliser"
+
+#. The verb: a tool that covers a part of a page with black
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "Noircir"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "Très fin"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "Fin"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Moyen"
+
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "Épais"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "Très épais"
+
+#. The activity, not a picture: a group of tools
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "Dessin"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "Formes"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "Caviardage"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "Épaisseur de ligne"
+
+#~ msgid "Note"
+#~ msgstr "Note"
+
+#~ msgid "Number"
+#~ msgstr "Nombre"

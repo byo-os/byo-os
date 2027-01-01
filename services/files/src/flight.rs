@@ -59,7 +59,7 @@ impl Flights {
         let Some((delay, from)) = self.moves.get(&item) else {
             return Vec::new();
         };
-        let places = ["left", "top", "translate-x", "translate-y"];
+        let places = ["start", "top", "translate-start", "translate-y"];
         let mut props = vec![val("moves", groups::moving(&places, *delay))];
         props.extend(from.map(|row| val("from", row.to_string())));
         props

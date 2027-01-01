@@ -139,7 +139,7 @@ So a theme has to look right without them, too, such as with a dock instead of a
 | `titlebars` | `always`: also above windows whose content has our buttons in it otherwise. Their toolbars don't move them then. `auto` |
 | `toolbar-look` | `labels`: what is in [toolbars](../../services/controls/TOOLBARS.md) has its name below it, and they are 14 px higher than their sizes say. `icons` |
 | `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left. With `menu`, the one at the left opens the menu of the window, and closes it if it is pressed twice, and `menu-only` has no others. `split-minimize` has one that minimizes at the left and one that closes at the right, `split-zoom` one that closes at the left and one that makes the window as large as it can be at the right. A double click on the title does what has no button |
-| `symbol-theme` | the same for toolbars, buttons and sidebars: `Nudge`, `NudgeFlat` or `NudgeMonochrome`, which has the color of the text |
+| `symbol-theme` | the same for toolbars, buttons and sidebars: `Nudge`, `NudgeFlat`, or `NudgeMonochrome` and `Material`, which have the color of the text |
 | `app-accents` | whether [apps have accent colors of their own](../../services/apps/APPS.md#accent-colors) while people have chosen none: `multicolor`, or `off`, which is how it is without this |
 | `icon-theme` | the icons of apps, files and folders that fit to the theme, `Nudge` or `NudgeFlat`. If someone has chosen others that they have installed, these stay, and nobody is asked |
 | `app-icon-shape` | the shape of [tiles behind icons of apps](../../services/icons/ICONS.md#shapes): `none`, `rounded`, `squircle` or `circle` |
@@ -300,7 +300,7 @@ Apps and daemons only say what something is, such as `skin-button`. A skin is th
 in any `class`. It replaces ours completely, so say all that it needs.
 
 - States are more classes after the first one: `skin-button skin-button-hover`. They only have to say what is different.
-- Classes can begin with `light:`, `dark:`, `multicolor:`, `contrast-more:`, `motion-reduce:` and `motion-safe:`.
+- Classes can begin with `light:`, `dark:`, `multicolor:`, `contrast-more:`, `motion-reduce:`, `motion-safe:`, `ltr:` and `rtl:`. Use `ps-3`, `me-2` and `border-s` rather than `pl-3` and so on, as everything is turned around in Arabic and Hebrew.
 - `edge-raised`, `edge-sunken`, `edge-field`, `edge-pressed`, `edge-etched` and `edge-none` are hard edges. Others are
   `edge-[edge-light_edge-dark,#fff_#808080]`: rings from the outside in, each with a color for the top and left, and one for the
   bottom and right.

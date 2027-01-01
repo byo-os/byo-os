@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr "कोई कुंजी नहीं है"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr "“{name}” तालिका नहीं है"
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr "“{new}” पहले से मौजूद है"
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr "“{domain}” डोमेन के लिए मान्य नाम नहीं है"
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr "सेटिंग्ज़ के लिए कोई फ़ोल्डर नहीं है"
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr "फ़ाइल में ग़लती है: {mistake}"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{domain}” में कुंजी के लिए “{name}” मान्य नाम नहीं है"
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{domain}” में कुंजी के लिए “{key}” मान्य नाम नहीं है"

@@ -10,6 +10,7 @@ use std::time::Duration;
 
 use byo_kit::component::{self, Component, list};
 use byo_kit::programs;
+use byo_kit::{tr, tr_later};
 
 use crate::man;
 
@@ -44,29 +45,53 @@ impl Name {
 
 /// The parts of the manual: the first letter of the sections, what is in them, and an icon
 pub static PARTS: [(char, &str, &str); 11] = [
-    ('1', "Commands", "sf:terminal fd:utilities-terminal"),
+    (
+        '1',
+        tr_later!("Commands"),
+        "sf:terminal fd:utilities-terminal",
+    ),
     (
         '8',
-        "System Administration",
+        tr_later!("System Administration"),
         "sf:wrench.and.screwdriver fd:applications-system",
     ),
-    ('5', "File Formats", "sf:doc.text fd:text-x-generic"),
-    ('7', "Overviews and Conventions", "sf:book fd:help-contents"),
-    ('4', "Devices", "sf:cpu fd:cpu"),
-    ('6', "Games", "sf:gamecontroller fd:applications-games"),
+    (
+        '5',
+        tr_later!("File Formats"),
+        "sf:doc.text fd:text-x-generic",
+    ),
+    (
+        '7',
+        tr_later!("Overviews and Conventions"),
+        "sf:book fd:help-contents",
+    ),
+    ('4', tr_later!("Devices"), "sf:cpu fd:cpu"),
+    (
+        '6',
+        tr_later!("Games"),
+        "sf:gamecontroller fd:applications-games",
+    ),
     (
         '2',
-        "System Calls",
+        tr_later!("System Calls"),
         "sf:gearshape.2 fd:applications-development",
     ),
-    ('3', "Library Functions", "sf:curlybraces fd:text-x-csrc"),
+    (
+        '3',
+        tr_later!("Library Functions"),
+        "sf:curlybraces fd:text-x-csrc",
+    ),
     (
         '9',
-        "Kernel Functions",
+        tr_later!("Kernel Functions"),
         "sf:gearshape fd:applications-engineering",
     ),
-    ('n', "Tcl Commands", "sf:terminal fd:text-x-script"),
-    ('l', "Local Pages", "sf:folder fd:folder"),
+    (
+        'n',
+        tr_later!("Tcl Commands"),
+        "sf:terminal fd:text-x-script",
+    ),
+    ('l', tr_later!("Local Pages"), "sf:folder fd:folder"),
 ];
 
 /// All pages, and what each is about, if that is known
@@ -306,7 +331,7 @@ pub fn read(source: &Source) -> Result<String, String> {
     match source {
         Source::Page(page) => {
             if !is_name(&page.name) || !man::is_section(&page.section) {
-                return Err("There is no such page".to_owned());
+                return Err(tr!("There is no such page").to_owned());
             }
             command.arg(&page.section).arg(&page.name);
         }
@@ -314,11 +339,11 @@ pub fn read(source: &Source) -> Result<String, String> {
         Source::File(path) if path.is_absolute() => {
             command.arg(path);
         }
-        Source::File(_) => return Err("There is no such file".to_owned()),
+        Source::File(_) => return Err(tr!("There is no such file").to_owned()),
     }
     let text = run(&mut command, SOON)?;
     match text.trim().is_empty() {
-        true => Err("The page is missing or empty".to_owned()),
+        true => Err(tr!("The page is missing or empty").to_owned()),
         false => Ok(text),
     }
 }
@@ -326,7 +351,7 @@ pub fn read(source: &Source) -> Result<String, String> {
 /// Run something that only reads, and return what it writes.
 fn run(command: &mut Command, longest: Duration) -> Result<String, String> {
     let done = programs::run_up_to(command, longest, LARGEST).map_err(|e| match e.kind() {
-        ErrorKind::TimedOut => "It took too long".to_owned(),
+        ErrorKind::TimedOut => tr!("It took too long").to_owned(),
         _ => e.to_string(),
     })?;
     Ok(done.text())

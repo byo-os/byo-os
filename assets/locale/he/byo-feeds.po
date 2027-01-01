@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "לא ניתן היה ליצור קשר עם השרת."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "לשרת לקח יותר מדי זמן להשיב."
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "ההזנה גדולה מדי."
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "החיבור לא יהיה מוצפן."
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "הפעולה בוטלה."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "לא ניתן היה לקרוא את התשובה של השרת."
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "ההזנה הזו כבר לא קיימת."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "השרת עמוס. נסו שוב מאוחר יותר."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "השרת לא נותן גישה לפריט הזה."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "אין דבר בכתובת הזו."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "הייתה בעיה בשרת."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "אין הזנה בכתובת הזו."
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "זו אינה כתובת של אתר אינטרנט."

@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/media/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: services/media/src/draw.rs
+msgid "Playlist"
+msgstr "เพลย์ลิสต์"
+
+#: services/media/src/main.rs
+msgid "Media"
+msgstr "สื่อ"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv isn’t supported: {error}"
+msgstr "ไม่รองรับ libmpv เวอร์ชันนี้: {error}"
+
+#: services/media/src/mpv.rs
+msgid "Couldn’t start libmpv."
+msgstr "เริ่ม libmpv ไม่ได้"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv can’t draw into memory."
+msgstr "libmpv เวอร์ชันนี้วาดลงในหน่วยความจำไม่ได้"
+
+#: services/media/src/view.rs
+msgid "Track {id}"
+msgstr "แทร็ก {id}"
+
+#: services/media/src/view.rs
+msgid "This isn’t a file or a valid address."
+msgstr "นี่ไม่ใช่ไฟล์หรือที่อยู่ที่ถูกต้อง"
+
+#: services/media/src/view.rs
+msgid "This file can’t be played: {error}"
+msgstr "เล่นไฟล์นี้ไม่ได้: {error}"

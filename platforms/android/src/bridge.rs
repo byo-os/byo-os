@@ -76,7 +76,13 @@ fn tell<T>(run: impl FnOnce(&mut JNIEnv, &JClass) -> Result<T, Error>) -> Option
     let (vm, class) = KOTLIN.get()?;
     let done = vm.attach_current_thread_permanently().and_then(|mut env| {
         // What it makes is gone afterwards, also in threads that never go back to Kotlin.
-        env.with_local_frame(8, |env| run(env, <&JClass>::from(class.as_obj())))
+        let done = env.with_local_frame(8, |env| run(env, <&JClass>::from(class.as_obj())));
+        // Nothing else may be called while there is an exception. This writes it to the log.
+        if env.exception_check()? {
+            env.exception_describe()?;
+            env.exception_clear()?;
+        }
+        done
     });
     done.inspect_err(|e| eprintln!("byo-host-android: {e}"))
         .ok()

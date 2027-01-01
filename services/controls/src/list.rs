@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo::byo_write;
 use byo::emitter::Emitter;
+use byo_kit::mirror;
 use byo_kit::native::Native;
 use byo_kit::opening;
 
@@ -123,7 +124,7 @@ struct Column {
     name: String,
     label: String,
     width: f64,
-    /// What is in it is at the right, as numbers should be.
+    /// What is in it is at the end, as numbers should be.
     is_right: bool,
 }
 
@@ -182,17 +183,17 @@ impl Space {
             let Some(size) = size else {
                 continue;
             };
-            let has = |sides: [&str; 3]| sides.contains(&name);
-            if has(["p", "py", "pt"]) {
+            let has = |sides: &[&str]| sides.contains(&name);
+            if has(&["p", "py", "pt"]) {
                 space.top = size;
             }
-            if has(["p", "py", "pb"]) {
+            if has(&["p", "py", "pb"]) {
                 space.bottom = size;
             }
-            if has(["p", "px", "pl"]) {
+            if has(&["p", "px", "pl", "ps"]) {
                 space.left = size;
             }
-            if has(["p", "px", "pr"]) {
+            if has(&["p", "px", "pr", "pe"]) {
                 space.right = size;
             }
         }
@@ -203,7 +204,10 @@ impl Space {
     fn sides(classes: &str) -> String {
         let side = |class: &str| match class.strip_prefix("p-") {
             Some(size) => Some(format!("px-{size}")),
-            None if ["px-", "pl-", "pr-"].iter().any(|p| class.starts_with(p)) => {
+            None if ["px-", "pl-", "pr-", "ps-", "pe-"]
+                .iter()
+                .any(|p| class.starts_with(p)) =>
+            {
                 Some(class.to_owned())
             }
             None => None,
@@ -390,7 +394,7 @@ impl List {
             let class = match at {
                 0 => "h-3/5 shrink-0 flex-row items-center px-item pt-1 overflow-clip",
                 1 | 2 => {
-                    "h-2/5 min-w-0 flex-row items-center pl-item pb-1.5 overflow-clip opacity-70"
+                    "h-2/5 min-w-0 flex-row items-center ps-item pb-1.5 overflow-clip opacity-70"
                 }
                 _ => "hidden",
             };
@@ -450,7 +454,7 @@ impl List {
                         _ => "-rotate-135 translate-y-[1px]",
                     };
                     let class = format!(
-                        "w-[5px] h-[5px] ml-2 shrink-0 border-r-[1.5px] border-b-[1.5px] \
+                        "w-[5px] h-[5px] ms-2 shrink-0 border-r-[1.5px] border-b-[1.5px] \
                          border-fg-muted {turn}"
                     );
                     em.upsert("view", &part(format!("a{i}")), &[Prop::val("class", class)])
@@ -465,7 +469,7 @@ impl List {
                         "class",
                         "absolute top-0 h-full w-[9px] flex-row justify-center items-center",
                     ),
-                    px("left", self.space.left + end - 5.0),
+                    px("start", self.space.left + end - 5.0),
                     Prop::val("cursor", "col-resize"),
                     Prop::val("events", "pointerdown, pointermove, pointerup, dblclick"),
                 ];
@@ -642,10 +646,10 @@ impl List {
             // What is left over goes between them.
             let width = self.length("item-width", 112.0);
             let space = (self.size.0 / columns as f64).max(width);
-            props.push(px("left", column as f64 * space + (space - width) / 2.0));
+            props.push(px("start", column as f64 * space + (space - width) / 2.0));
             props.push(px("width", width));
         } else {
-            props.push(px("left", 0.0));
+            props.push(px("start", 0.0));
         }
         props.push(px("top", row as f64 * self.item_height()));
         props.push(px("height", self.item_height()));
@@ -668,7 +672,7 @@ impl List {
         let far = |from: usize, to: usize, size: f64| ((from as f64 - to as f64) * size).round();
         let x = far(from % columns, to % columns, width);
         let y = far(from / columns, to / columns, self.item_height());
-        format!("translate-x-[{x}px] translate-y-[{y}px] scale-[0.6] opacity-0")
+        format!("translate-start-[{x}px] translate-y-[{y}px] scale-[0.6] opacity-0")
     }
 
     /// The first and the last item that are at most `margin` away from what can be seen.
@@ -772,6 +776,12 @@ const FAR: f64 = 6.0;
 fn place(props: &[Prop]) -> (f64, f64) {
     let number = |name| text(props, name).parse().unwrap_or(0.0);
     (number("client-x"), number("client-y"))
+}
+
+/// The same, but to the side it is how far it is from where lines begin. Only the distance between two of them means
+/// something.
+fn along(props: &[Prop]) -> (f64, f64) {
+    (mirror::across(props).unwrap_or(0.0), place(props).1)
 }
 
 type Out<'a> = &'a mut dyn Write;
@@ -1257,7 +1267,7 @@ impl Lists {
         }
         let seat = Some(text(props, "seat")).filter(|s| !s.is_empty());
         let seat = seat.map(|s| Prop::val("seat", s.to_owned()));
-        let x = place(props).0;
+        let x = mirror::across(props).unwrap_or(0.0);
         match (kind, is_grip) {
             ("pointerdown", false) => {
                 let column = list.columns[at].name.clone();
@@ -1364,7 +1374,7 @@ impl Lists {
                 end += list.width_of(i);
                 if i >= at {
                     let part = format!("{}-g{i}", list.prefix);
-                    em.patch("view", &part, &[px("left", list.space.left + end - 5.0)])?;
+                    em.patch("view", &part, &[px("start", list.space.left + end - 5.0)])?;
                 }
             }
             for item in self.items.values().filter(|i| i.list == id) {
@@ -1644,7 +1654,7 @@ mod tests {
             left: 12.0,
         };
         assert_eq!(space, expected);
-        assert_eq!(Space::sides("p-list pt-4 pr-1 pb-2"), "px-list pr-1");
+        assert_eq!(Space::sides("p-list pt-4 pe-1 pb-2"), "px-list pe-1");
     }
 
     #[test]

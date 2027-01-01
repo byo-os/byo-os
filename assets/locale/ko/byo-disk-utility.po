@@ -1,0 +1,1030 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "디스크 이미지 열기…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "선택 항목에서 새 이미지 생성…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "디스크"
+
+#. The verb: makes what is on a disk available
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "마운트"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "잠금 해제…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "추출"
+
+#. Checks and repairs a disk, as in Disk Utility of macOS
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "응급 복구"
+
+#. The verb: divides a disk into partitions
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "파티션"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "지우기…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "이미지에서 복원…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "디스크 유틸리티"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "잠금 해제"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "마운트 해제"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "지우기"
+
+#. Writes a disk image to a disk, which replaces everything on it
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "복원"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "이 디스크에 오류가 발생하고 있습니다. 파일을 다른 디스크로 복사한 다음 이 디스크를 교체하세요."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "디스크를 읽을 수 없습니다"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "디스크 없음"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "디스크: {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "시스템에서 사용 중입니다. 지울 수 없습니다."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "{by, select, swap {시스템의 스왑 공간으로} pool {ZFS 풀에서} group {볼륨 그룹에서} raid {RAID에서} btrfs {여러 디스크에 걸친 Btrfs 파일 시스템에서} other {다른 기기에서}} 사용 중입니다."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "암호화됨"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, 암호화됨"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "이 디스크에는 파티션을 만들 공간이 없습니다."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "이 디스크는 비어 있거나 알 수 없는 포맷입니다. 사용하려면 디스크를 지우세요."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "여유 공간"
+
+#. Space on a disk that isn’t free
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "사용됨"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "사용 가능"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "SSD"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "하드 디스크 드라이브"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "사용할 수 없음"
+
+#. The disk says that it is in good health
+#: apps/disk-utility/src/draw.rs
+msgctxt "disk"
+msgid "Verified"
+msgstr "확인됨"
+
+#. The state of a disk that will soon stop working
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "고장 임박"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "용량"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "파티션 맵"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "파티션"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "연결"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "SMART 상태"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "일련번호"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "마운트되지 않음"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "마운트 지점"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "포맷"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "디스크"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "변경하려면 파티션 또는 여유 공간을 선택하세요."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "적용을 선택할 때까지 아무것도 변경되지 않습니다."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "예정된 변경 사항"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "마지막 변경 실행 취소"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "파티션 추가…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "크기 조절…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "디스크 지우기"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "볼륨 지우기"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "파티션 추가"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "‘{name}’ 지우기"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr "이름 없음"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "최대 {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "‘{name}’ 잠금 해제"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "이 볼륨의 암호를 입력하세요."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "‘{name}’ 이름 변경"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "{least}~{most} 범위의 크기를 입력하세요."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "‘{name}’ 크기 조절"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "크기 조절"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "그사이에 디스크의 연결이 해제되었거나 디스크가 변경되었습니다. 아무것도 변경되지 않았습니다. 디스크를 확인한 다음 다시 시도하세요."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "컴퓨터가 이 디스크에서 실행되고 있습니다."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "시스템에 필요한 볼륨입니다."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "이 디스크는 읽기 전용입니다."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "먼저 볼륨을 선택하세요."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "이 볼륨에서는 지원되지 않습니다."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "이 디스크는 추출할 수 없습니다."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "이 디스크에는 파티션 맵이 없습니다. 파티션 맵을 생성하려면 디스크를 지우세요."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "먼저 이 볼륨의 잠금을 해제하세요."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "이 볼륨에는 마운트할 수 있는 파일 시스템이 없습니다."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "이 볼륨은 이미 마운트되어 있습니다."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "이 볼륨은 마운트되어 있지 않습니다."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "이 볼륨은 잠겨 있지 않습니다."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "먼저 디스크 또는 파티션을 선택하세요."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "디스크 이미지를 ‘{disk}’ 디스크 자체에 저장할 수 없습니다. 다른 디스크에 있는 파일을 선택하세요."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "‘{name}’ 항목이 더 이상 존재하지 않습니다."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "‘{name}’ 항목을 열 권한이 없습니다."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "‘{name}’ 항목을 읽을 수 없습니다: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "‘{name}’ 항목은 파일이 아닙니다."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "‘{name}’ 파일은 비어 있습니다."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "‘{name}’ 파일은 압축되어 있습니다. 먼저 압축을 푼 다음 이미지를 복원하세요."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "‘{name}’ 파일은 {program}의 가상 디스크입니다. .iso 및 .img 파일과 같은 원시 이미지만 복원할 수 있습니다."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "‘{name}’ 파일은 Apple 디스크 이미지입니다. .iso 및 .img 파일과 같은 원시 이미지만 복원할 수 있습니다."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "{total} 중 {done}에서 읽기가 종료되었습니다."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "{done}에서 읽기에 실패했습니다: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "디스크 이미지를 저장할 여유 공간이 부족합니다."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "쓰기에 실패했습니다: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "EFI 시스템 파티션"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "BIOS 부팅 파티션"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Microsoft 예약 파티션"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Windows 복구 파티션"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "부트 로더 파티션"
+
+#. Space on a disk that is used when memory is full
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "스왑"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "SD 카드"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "디스크 이미지"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "암호화된 볼륨"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "LVM 볼륨"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "RAID 볼륨"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "불량 섹터"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "온도"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count}시간"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "전원 켜짐 시간"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "디스크 서비스가 실행 중이 아닙니다."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "암호가 입력되지 않았습니다."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "이 작업을 수행할 권한이 없습니다."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "사용 중입니다. 이곳에 있는 파일을 연 앱을 종료한 다음 다시 시도하세요."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "이미 마운트되어 있습니다."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "마운트되어 있지 않습니다."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "디스크가 응답하지 않습니다."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "디스크 서비스에서 디스크를 열지 못했습니다: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "디스크의 연결이 해제되었습니다."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "암호가 올바르지 않을 수 있습니다."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "이 디스크에는 파티션 맵이 없습니다."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "파일 시스템에 복구할 수 없는 오류가 있습니다. 크기가 조절되지 않았습니다."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "파일을 읽을 수 없습니다: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "APFS 컨테이너"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "iBoot 시스템 컨테이너"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "복구 컨테이너"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "부팅 파티션"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "파티션 맵"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "‘{name}’ 프로그램을 시작할 수 없습니다: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "‘{name}’ 프로그램이 예기치 않게 종료되었습니다."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "‘{name}’의 응답을 읽을 수 없습니다."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "‘authopen’에 출력이 없습니다."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "‘authopen’에 입력이 없습니다."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "이 이미지에는 열 수 있는 항목이 없습니다."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS에서 모든 내용을 디스크에 쓰지 못했습니다."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "취소하는 중…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "먼저 예정된 변경 사항을 적용하거나 취소하세요."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "디스크가 변경되어 예정된 변경 사항이 취소되었습니다."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "응급 복구가 ‘{name}’에서 오류를 발견했습니다."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "디스크 이미지를 열 수 없습니다. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "이 디스크의 현재 작업이 완료될 때까지 기다리세요."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "‘{name}’ 여는 중"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "파일 시스템을 생성하는 프로그램이 설치되어 있지 않습니다."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "크기를 입력하세요(예: 20 GB)."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "유효한 크기가 아닙니다."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "사용할 수 없는 크기입니다."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "디스크 이미지"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "모든 파일"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "디스크 이미지 열기"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "이미지에서 복원"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "디스크 이미지 생성"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "새 이미지…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "GUID 파티션 맵"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "마스터 부트 레코드"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "{format} 포맷의 이름은 최대 {count}자까지 사용할 수 있습니다."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "{format} 포맷의 이름에는 ‘{character}’ 문자를 사용할 수 없습니다."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "이름은 ‘-’ 또는 ‘%’로 시작할 수 없습니다."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "‘{name}’ 파티션을 {by, select, swap {시스템의 스왑 공간으로} pool {ZFS 풀에서} group {볼륨 그룹에서} raid {RAID에서} btrfs {여러 디스크에 걸친 Btrfs 파일 시스템에서} other {다른 기기에서}} 사용 중입니다."
+
+#. A heading above disks in the computer
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "내장"
+
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "External"
+msgstr "외장"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "디스크 이미지"
+
+#. A heading above disks that are made of others, such as with RAID
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "가상"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "이 파티션은 더 이상 존재하지 않습니다."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "이 새 파티션을 삭제한 다음 다른 크기로 파티션을 추가하세요."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "파일 시스템이 있는 파티션의 크기만 조절할 수 있습니다."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "이 컴퓨터에서는 {format} 파티션의 크기를 조절할 수 없습니다."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "얼마나 작게 줄일 수 있는지 확인하려면 먼저 이 볼륨을 마운트하세요."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "이 파티션의 크기를 조절할 여유 공간이 없습니다."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "파티션만 삭제할 수 있습니다."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "크기는 {least}~{most} 범위여야 합니다."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "마스터 부트 레코드를 사용하는 디스크에는 파티션을 최대 4개까지 만들 수 있습니다."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "이 파티션을 만들 여유 공간이 부족합니다."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "이 디스크에는 아직 지원되지 않는 확장 파티션이 있습니다."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} 포맷에는 GUID 파티션 맵이 필요합니다."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} 포맷에는 {size} 이상이 필요합니다."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} 포맷은 최대 {size}까지 사용할 수 있습니다."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "‘{name}’ 볼륨은 시스템에 필요합니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "일련번호 {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "암호화됨"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "{part} 사용됨"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "외 볼륨 {count}개"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "이 동작은 실행 취소할 수 없습니다."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "위치: {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "먼저 마운트된 볼륨의 마운트가 해제됩니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "디스크에 있는 모든 내용이 삭제됩니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "다음 항목이 그 안의 모든 파일과 함께 삭제됩니다:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "‘{title}’의 모든 내용을 지우겠습니까?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "‘{title}’의 모든 내용을 ‘{image}’ 이미지로 대치하겠습니까?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "삭제된 파티션의 모든 파일이 손실됩니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "먼저 파일을 백업하세요. 완료될 때까지 디스크의 연결을 해제하거나 컴퓨터를 끄지 마세요."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "‘{title}’에 변경 사항을 적용하겠습니까?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "응급 복구는 파일 시스템에 오류가 있는지 확인합니다. 완료될 때까지 볼륨을 사용하지 못할 수 있습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "응급 복구는 파일 시스템에 오류가 있는지 확인합니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "‘{title}’에서 응급 복구를 실행하겠습니까?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "실행"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "응급 복구가 파일 시스템에서 오류를 발견했습니다. 복구하면 손상된 파일이 삭제될 수 있습니다. 이 볼륨에 필요한 파일이 있으면 먼저 다른 디스크로 복사하세요."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "‘{title}’ 항목을 복구하겠습니까?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "복구"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "‘{name}’ 삭제({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "파티션 추가({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "‘{name}’ 추가({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "‘{name}’ 크기 조절: {old} → {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "‘{name}’ 삭제 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "파티션 추가 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "‘{name}’ 추가 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "‘{name}’ 크기 조절 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "‘{title}’ 마운트 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "‘{title}’ 마운트 해제 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "‘{title}’ 잠금 해제 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "‘{title}’ 추출 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "‘{title}’ 확인 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "‘{title}’ 복구 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "‘{title}’ 이름 변경 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "‘{title}’ 지우는 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "‘{title}’ 파티션 나누는 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "‘{title}’의 이미지 생성 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "‘{title}’ 복원 중"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "‘{title}’ 복원이 취소되었습니다. 디스크를 사용하려면 먼저 지워야 합니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "‘{title}’ 항목이 복구되었습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "‘{title}’에 문제가 없는 것으로 보입니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "‘{title}’ 항목을 복구할 수 없습니다. 파일을 다른 디스크로 복사한 다음 볼륨을 지우세요."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "‘{title}’의 이미지가 생성되었습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "‘{title}’ 항목이 복원되었습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "‘{title}’ 항목을 마운트할 수 없습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "‘{title}’ 항목을 마운트 해제할 수 없습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "‘{title}’의 잠금을 해제할 수 없습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "‘{title}’ 항목을 추출할 수 없습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "‘{title}’ 항목을 확인할 수 없습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "‘{title}’ 항목을 복구할 수 없습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "‘{title}’의 이름을 변경할 수 없습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "‘{title}’ 항목을 지울 수 없습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "‘{title}’의 파티션을 나눌 수 없습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "‘{title}’의 이미지를 생성할 수 없습니다."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "‘{title}’ 항목을 복원할 수 없습니다."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "디스크를 관리하는 서비스가 설치되어 있지 않습니다."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "‘{name}’ 마운트 해제 중"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "‘{name}’ 볼륨이 아직 사용 중입니다. 이 볼륨을 사용하는 앱을 종료한 다음 다시 시도하세요."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "파일 시스템 확인 중"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "파일 시스템 복구 중"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "지우는 중"
+
+#. What is being done: the disk is being read
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Reading"
+msgstr "읽는 중"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "이미지가 {size}이므로 ‘{name}’({space})보다 큽니다."
+
+#. What is being done: the disk is being written
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Writing"
+msgstr "쓰는 중"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "마무리하는 중"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "변경 사항 {count}개 중 {done}개만 적용되었습니다."
+
+#. A step that is being done: a disk image is opened
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "여는 중"
+
+#~ msgid "Verified"
+#~ msgstr "본인 확인됨"
+
+#~ msgid "External"
+#~ msgstr "외장"
+
+#~ msgid "Reading"
+#~ msgstr "읽는 중"
+
+#~ msgid "Writing"
+#~ msgstr "쓰는 중"
+
+#~ msgid "Format"
+#~ msgstr "형식"

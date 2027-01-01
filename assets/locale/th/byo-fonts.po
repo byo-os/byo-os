@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "เส้นทางต้องเป็นแบบสัมบูรณ์"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "No font was specified"
+msgstr "ไม่ได้ระบุฟอนต์"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "This font isn’t installed"
+msgstr "ไม่ได้ติดตั้งฟอนต์นี้"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "ไม่มีเชิง"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "มีเชิง"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "ความกว้างคงที่"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "ลายมือ"
+
+#: services/fonts/src/choice.rs
+msgctxt "font"
+msgid "Display"
+msgstr "ตัวพาดหัว"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "สัญลักษณ์"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "อีโมจิ"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "ฟอนต์ระบบ"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "ฟอนต์ระบบความกว้างคงที่"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "ฟอนต์ทั้งหมด"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "ใช้ล่าสุด"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} ตัวเอียง"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "ตัวปกติ"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "ตัวเอียง"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "ตัวหนา"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "ตัวหนาเอียง"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "ไม่มีฟอนต์"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "ไฟล์ไม่สมบูรณ์"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "ไฟล์นี้ไม่ใช่ฟอนต์"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "ไฟล์ไม่มีฟอนต์ หรือมีมากเกินไป"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "ติดตั้งเว็บฟอนต์ (WOFF) ไม่ได้ ให้ใช้ฟอนต์นี้ในเวอร์ชัน TTF หรือ OTF"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "ไฟล์มีขนาดใหญ่เกินไป"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "ฟอนต์เสียหายหรือไม่รองรับ"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "ฟอนต์ไม่มีอักขระ"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "ฟอนต์ไม่มีอักขระที่พิมพ์ได้"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "ฟอนต์ไม่มีชื่อ"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "มีฟอนต์ในไฟล์นี้ที่เสียหาย"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "ไฟล์ไม่มีฟอนต์นี้"
+
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "ยังโหลดฟอนต์ไม่เสร็จ"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "มีคำขอพร้อมกันมากเกินไป ลองอีกครั้งในอีกสักครู่"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "ไม่ได้ระบุไฟล์"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "เส้นทางต้องเป็นแบบสัมบูรณ์"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "ติดตั้งพร้อมกันได้เพียง {count} ไฟล์"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "กำลังติดตั้งฟอนต์"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "ชื่อไฟล์มีอักขระที่ไม่รองรับ"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "มี “{name}” อยู่แล้ว"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "“{name}” ไม่ได้อยู่ในถังขยะแล้ว"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "ไฟล์ไม่มีชื่อ"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "ติดตั้งไฟล์ที่ชื่อขึ้นต้นด้วยจุดไม่ได้"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "“{font}” เป็นฟอนต์ระบบและเปลี่ยนแปลงไม่ได้"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "ไม่ได้ย้าย “{name}” ไปที่ถังขยะ"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "“{file}” เป็นลิงก์สัญลักษณ์และย้ายไม่ได้"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "ฟอนต์"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "เลือก"

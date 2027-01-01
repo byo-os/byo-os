@@ -15,7 +15,8 @@ the bar, and a picture just fills everything.
 | `safe-corners` | How wide what covers the corners is: top left, top right, bottom right and bottom left. It is as high as the edge that it is at |
 
 These are for what is inside of the view, not for itself. A value can be `inherit`, to change only
-the others.
+the others. With `start` before the values, such as `start 88 0 0 0`, those for the left are about the side where lines begin,
+which is the right one in Arabic and Hebrew.
 
 If that changes, it does so at once, or with a transition of its own, such as `transition="safe-area 200ms ease-out"`. All that is inside
 moves together then, as above a keyboard that comes or leaves. `all` isn't about it.

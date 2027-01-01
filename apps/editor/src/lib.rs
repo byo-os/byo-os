@@ -30,6 +30,7 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings as Preferences};
 use byo_kit::uri;
+use byo_kit::{tr, tr_later, trc_later};
 use doc::{Document, Kind, Problem, Stamp};
 use styles::{BLOCKS, Block, Content, STYLES};
 use text::{Counts, Encoding, Format};
@@ -40,8 +41,15 @@ const APP: &str = "org.byo.Editor";
 /// The domain of its settings
 const DOMAIN: &str = "editor";
 
-const FILTERS: &str = "Text:*.txt *.md *.rtf *.log *.csv *.json *.toml *.yaml *.yml *.xml *.ini *.conf;\
-                       Rich text:*.rtf;All:*";
+/// The kinds of files in the dialog for opening
+fn filters() -> String {
+    format!(
+        "{}:*.txt *.md *.rtf *.log *.csv *.json *.toml *.yaml *.yml *.xml *.ini *.conf;{}:*.rtf;{}:*",
+        tr!("Text"),
+        tr!("Rich text"),
+        tr!("All")
+    )
+}
 
 /// How often it looks at the files and writes drafts
 const TICK: Duration = Duration::from_secs(1);
@@ -64,76 +72,80 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 const MENUS: [(&str, &[Item]); 5] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New Text Document", "Ctrl+N"),
-            ("rich", "New Rich Text Document", "Ctrl+Shift+N"),
-            ("tab", "New Tab", "Ctrl+T"),
-            ("open", "Open…", "Ctrl+O"),
-            ("recent", "Open Recent", ""),
+            ("new", tr_later!("New Text Document"), "Ctrl+N"),
+            ("rich", tr_later!("New Rich Text Document"), "Ctrl+Shift+N"),
+            ("tab", tr_later!("New Tab"), "Ctrl+T"),
+            ("open", tr_later!("Open…"), "Ctrl+O"),
+            ("recent", tr_later!("Open Recent"), ""),
             LINE,
-            ("close", "Close", "Ctrl+W"),
-            ("close-window", "Close Window", "Ctrl+Shift+W"),
-            ("save", "Save", "Ctrl+S"),
-            ("save-as", "Save As…", "Ctrl+Shift+S"),
-            ("duplicate", "Duplicate", "Ctrl+Shift+D"),
-            ("revert", "Revert to Saved", "Ctrl+Alt+R"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
+            ("close-window", tr_later!("Close Window"), "Ctrl+Shift+W"),
+            ("save", tr_later!("Save"), "Ctrl+S"),
+            ("save-as", tr_later!("Save As…"), "Ctrl+Shift+S"),
+            ("duplicate", tr_later!("Duplicate"), "Ctrl+Shift+D"),
+            ("revert", tr_later!("Revert to Saved"), "Ctrl+Alt+R"),
             LINE,
-            ("share", "Share…", ""),
+            ("share", tr_later!("Share…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
             // What can be done with the text is what the field says, see `DESKTOP.md`.
-            ("find", "Find…", "Ctrl+F"),
-            ("replace", "Find and Replace…", "Ctrl+Alt+F"),
-            ("find-next", "Find Next", "Ctrl+G"),
-            ("find-previous", "Find Previous", "Ctrl+Shift+G"),
-            ("line", "Go to Line…", "Ctrl+L"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
+            ("replace", tr_later!("Find and Replace…"), "Ctrl+Alt+F"),
+            ("find-next", tr_later!("Find Next"), "Ctrl+G"),
+            ("find-previous", tr_later!("Find Previous"), "Ctrl+Shift+G"),
+            ("line", tr_later!("Go to Line…"), "Ctrl+L"),
         ],
     ),
     (
-        "Format",
+        trc_later!("menu", "Format"),
         &[
-            ("bold", "Bold", "Ctrl+B"),
-            ("italic", "Italic", "Ctrl+I"),
-            ("underline", "Underline", "Ctrl+U"),
-            ("strike", "Strikethrough", "Ctrl+Shift+X"),
-            ("code", "Code", "Ctrl+E"),
-            ("link", "Add Link…", "Ctrl+K"),
+            ("bold", tr_later!("Bold"), "Ctrl+B"),
+            ("italic", tr_later!("Italic"), "Ctrl+I"),
+            ("underline", tr_later!("Underline"), "Ctrl+U"),
+            ("strike", tr_later!("Strikethrough"), "Ctrl+Shift+X"),
+            ("code", tr_later!("programming", "Code"), "Ctrl+E"),
+            ("link", tr_later!("Add Link…"), "Ctrl+K"),
             LINE,
-            ("plain", "Body", "Ctrl+Alt+0"),
-            ("heading-1", "Heading 1", "Ctrl+Alt+1"),
-            ("heading-2", "Heading 2", "Ctrl+Alt+2"),
-            ("heading-3", "Heading 3", "Ctrl+Alt+3"),
-            ("bullet", "Bulleted List", "Ctrl+Shift+8"),
-            ("number", "Numbered List", "Ctrl+Shift+7"),
+            // Translators: The style of ordinary text, as opposed to headings
+            ("plain", tr_later!("Body"), "Ctrl+Alt+0"),
+            ("heading-1", tr_later!("Heading 1"), "Ctrl+Alt+1"),
+            ("heading-2", tr_later!("Heading 2"), "Ctrl+Alt+2"),
+            ("heading-3", tr_later!("Heading 3"), "Ctrl+Alt+3"),
+            ("bullet", tr_later!("Bulleted List"), "Ctrl+Shift+8"),
+            ("number", tr_later!("Numbered List"), "Ctrl+Shift+7"),
             ("quote", "Quote", "Ctrl+Shift+9"),
-            ("code-block", "Code Block", ""),
+            ("code-block", tr_later!("Code Block"), ""),
             LINE,
-            ("fonts", "Font…", ""),
-            ("convert", "Make Rich Text", "Ctrl+Shift+T"),
+            ("fonts", tr_later!("Font…"), ""),
+            ("convert", tr_later!("Make Rich Text"), "Ctrl+Shift+T"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("wrap", "Wrap Lines", "Ctrl+Alt+W"),
-            ("mono", "Monospaced Font", "Ctrl+Alt+M"),
+            ("wrap", tr_later!("Wrap Lines"), "Ctrl+Alt+W"),
+            ("mono", tr_later!("Monospaced Font"), "Ctrl+Alt+M"),
             LINE,
-            ("larger", "Larger", "Ctrl++"),
-            ("smaller", "Smaller", "Ctrl+-"),
-            ("usual", "Default Size", "Ctrl+0"),
+            ("larger", tr_later!("Larger"), "Ctrl++"),
+            ("smaller", tr_later!("Smaller"), "Ctrl+-"),
+            ("usual", tr_later!("Default Size"), "Ctrl+0"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "F11"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Full Screen"), "F11"),
         ],
     ),
     // The tabs themselves are there anyway.
-    ("Window", &[("in-tabs", "Open Files in Tabs", "")]),
+    (
+        trc_later!("menu", "Window"),
+        &[("in-tabs", tr_later!("Open Files in Tabs"), "")],
+    ),
 ];
 
 /// How plain text looks, and where files are opened
@@ -391,6 +403,7 @@ impl Editor {
             size: SIZE,
             in_tabs: false,
         };
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.upsert("app", "main", &[val("app-id", APP)])?;
             let props = [
@@ -400,7 +413,13 @@ impl Editor {
             ];
             em.upsert("setting", "set-recent", &props)
         });
-        let preferences = Preferences::new(DOMAIN, APP, "Text Editor", &settings::CARDS);
+        let preferences = Preferences::new(
+            byo_kit::here!(),
+            DOMAIN,
+            APP,
+            byo_kit::tr_later!("Text Editor"),
+            &settings::CARDS,
+        );
         preferences.start(&out);
         Self {
             out,
@@ -479,8 +498,8 @@ impl Editor {
     fn unnamed(&mut self, is_rich: bool) -> Document {
         self.count += 1;
         let name = match self.count {
-            1 => "Untitled".to_owned(),
-            count => format!("Untitled {count}"),
+            1 => tr!("Untitled").to_owned(),
+            count => tr!("Untitled {count}", count),
         };
         Document::new(name, is_rich)
     }
@@ -555,7 +574,7 @@ impl Editor {
                 self.page(|page| page.message("activate", &id, &[]));
                 continue;
             }
-            let title = format!("Opening “{}”", doc::name_of(&path));
+            let title = tr!("Opening “{name}”", name = doc::name_of(&path));
             self.work(title, move || {
                 let document = Document::open(&path);
                 Done::Opened(path, document)
@@ -591,7 +610,7 @@ impl Editor {
             return !of("paths").is_empty();
         }
         let name = match of("title").trim() {
-            "" => "Shared Text".to_owned(),
+            "" => tr!("Shared Text").to_owned(),
             title => byo_kit::page::cut(&title.replace(['/', '\n'], " "), 80),
         };
         match Document::of_text(name, &parts.join("\n")) {
@@ -631,7 +650,7 @@ impl Editor {
                 self.put(document);
             }
             Err(why) => {
-                let title = format!("“{}” couldn’t be opened", doc::name_of(&path));
+                let title = tr!("“{name}” couldn’t be opened", name = doc::name_of(&path));
                 let n = match self.tabs.contains_key(&self.front) {
                     true => self.front,
                     false => self.create(false),
@@ -773,7 +792,7 @@ impl Editor {
         let content = document.content.clone();
         tab.is_saving = true;
         tab.has_new_font = false;
-        let title = format!("Saving “{}”", doc::name_of(&path));
+        let title = tr!("Saving “{name}”", name = doc::name_of(&path));
         self.work(title, move || {
             let result = doc::save(&path, &bytes, expected);
             Done::Saved(n, path, content, result)
@@ -807,7 +826,7 @@ impl Editor {
             Err(Problem::Changed) => self.ask(n, Ask::Conflict),
             Err(Problem::Other(why)) => {
                 self.stay(n);
-                let title = format!("“{}” couldn’t be saved", doc::name_of(&path));
+                let title = tr!("“{name}” couldn’t be saved", name = doc::name_of(&path));
                 self.ask(n, Ask::Error(title, why));
             }
         }
@@ -830,8 +849,8 @@ impl Editor {
         let mut props = vec![
             val("parent", format!("w{}", tab.window)),
             val("mode", "save"),
-            val("title", "Save As"),
-            val("accept", "Save"),
+            val("title", tr!("Save As")),
+            val("accept", tr!("Save")),
             val("name", document.suggestion()),
         ];
         let folder = document.folder.as_ref();
@@ -847,7 +866,7 @@ impl Editor {
             return;
         };
         let before = document.content.clone();
-        let title = format!("Opening “{}”", doc::name_of(&path));
+        let title = tr!("Opening “{name}”", name = doc::name_of(&path));
         self.work(title, move || {
             Done::Reloaded(n, before, Document::open(&path))
         });
@@ -1182,7 +1201,7 @@ impl Editor {
                     val("parent", format!("w{}", tab.window)),
                     val("mode", "open"),
                     flag("multiple"),
-                    val("filters", FILTERS),
+                    val("filters", filters()),
                 ];
                 let folder = tab.document.folder.as_ref();
                 props.extend(folder.map(|f| val("folder", f.to_string_lossy())));
@@ -1321,8 +1340,12 @@ impl Editor {
         match input {
             Input::End => return false,
             Input::Commands(commands) => {
+                let is_new = byo_kit::formats::is_new(&commands);
                 for command in commands {
                     self.command(command);
+                }
+                if is_new {
+                    self.draw_all();
                 }
             }
             Input::Done(id, done) => {
@@ -1348,7 +1371,7 @@ impl Editor {
                         if let Some(tab) = self.tabs.get_mut(&n) {
                             tab.is_following = false;
                         }
-                        let title = "The file couldn’t be opened".to_owned();
+                        let title = tr!("The file couldn’t be opened").to_owned();
                         self.ask(n, Ask::Error(title, why));
                     }
                     Done::Saved(n, path, content, result) => {
@@ -1660,8 +1683,11 @@ fn whole_address(typed: &str) -> String {
 /// `notes copy.txt`
 fn copy_name(name: &str) -> String {
     match name.rsplit_once('.') {
-        Some((stem, end)) if !stem.is_empty() => format!("{stem} copy.{end}"),
-        _ => format!("{name} copy"),
+        // Translators: The name of a file that was duplicated, without its ending
+        Some((stem, end)) if !stem.is_empty() => {
+            format!("{}.{end}", tr!("{name} copy", name = stem))
+        }
+        _ => tr!("{name} copy", name),
     }
 }
 

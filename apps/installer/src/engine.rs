@@ -3,6 +3,7 @@
 //! All that is done goes through [`System`], so tests see it without a disk. Nothing is a shell command, so no name or password can
 //! be taken for one.
 
+use byo_kit::tr;
 use std::path::{Path, PathBuf};
 
 use crate::disks::{BIOS_BOOT, ESP, GIB, MIB};
@@ -163,28 +164,28 @@ impl<'a> Engine<'a> {
     }
 
     fn do_all(&mut self) -> Done {
-        self.step("Preparing the disk", 0);
+        self.step(tr!("Preparing the disk"), 0);
         let parts = self.partition()?;
         self.format_and_mount(&parts)?;
         let swap = self.make_swap()?;
         let mut variables = self.variables(&parts);
         variables.push(("SWAP", swap.clone().unwrap_or_default()));
         if let Some(install) = self.flavor.install.clone() {
-            self.step("Installing the system", 5);
+            self.step(tr!("Installing the system"), 5);
             let login = format!("{}:{}\n", self.plan.user, self.plan.password);
             let install = install.to_string_lossy().into_owned();
             self.system.run_with(&variables, &install, &[], &login)?;
             return self.take_along();
         }
-        self.step("Copying the system", 5);
+        self.step(tr!("Copying the system"), 5);
         let (image, target) = (self.flavor.image.clone(), self.target.clone());
         let say = &mut *self.say;
         let tell = &mut |percent: u8| say(Say::Percent(5 + (u32::from(percent) * 75 / 100) as u8));
         self.system.unpack(&image, &target, tell)?;
-        self.step("Setting up your account", 80);
+        self.step(tr!("Setting up your account"), 80);
         self.configure(&parts, swap.as_deref())?;
         self.add_user()?;
-        self.step("Making the disk start up", 88);
+        self.step(tr!("Making the disk start up"), 88);
         self.finish(&variables)?;
         self.take_along()
     }

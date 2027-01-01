@@ -1,0 +1,252 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "디스크"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic이 설치되어 있지 않습니다."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "설치된 restic 버전이 너무 오래되었습니다. 버전 0.17 이상이 필요합니다."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "이 위치에 백업이 없습니다."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "다른 프로그램에서 백업을 사용 중입니다."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "암호가 이 백업과 일치하지 않습니다."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "공간이 부족합니다."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "중단되었습니다."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "백업에 없습니다."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic 실행에 실패했습니다."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic 실행에 실패했습니다: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "암호를 읽을 수 없습니다"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "백업"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "중단하는 중…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "‘{name}’ 대기 중…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "준비 중…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "백업 중({total}단계 중 {number}단계)…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "백업 중…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "이전 백업 제거 중…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "백업 확인 중…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "‘{name}’ 대기 중"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "‘{name}’에 연결되어 있지 않습니다."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "네트워크 대기 중"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "데이터 통신 연결이 아닌 네트워크 대기 중"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "전원 어댑터 대기 중"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "자동 백업이 꺼져 있습니다."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "백업이 일시 정지되었습니다."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "기타 항목"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "‘{name}’에 백업 중"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "내 기기"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "백업의 암호를 읽을 수 없습니다."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "{count}일 동안 ‘{name}’에 백업되지 않았습니다"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "‘{name}’에 백업할 수 없습니다"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "‘{name}’에 있던 이전 백업 {count}개가 사라졌습니다"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "백업이 저장된 기기에서 삭제되었습니다. 30일 동안은 해당 기기에서 복원할 수 있습니다."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "백업 앱이 아닌 다른 프로그램에서 삭제했습니다."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "기기가 더 이상 존재하지 않습니다."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "암호는 첫 번째 백업을 설정하기 전에만 선택할 수 있습니다."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "암호를 저장할 수 없습니다: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "폴더가 존재하지 않습니다."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "이미 ‘{name}’에 백업하고 있습니다."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "항목이 백업에 없습니다."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "파일 복원 중"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "내 파일 복원 중"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "‘{name}’ 복원 중"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "이 사람과 연결되어 있지 않습니다."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "‘{name}’을(를) 위한 저장 공간이 이미 있습니다."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "저장 공간은 1 GB 이상이어야 합니다."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "백업"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "캐시"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "빌드 파일 및 패키지"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "다운로드한 구성요소"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Steam 게임"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "컨테이너"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "가상 머신"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "‘{name}’에서 이 기기에 저장 공간을 제공하지 않습니다."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "‘{name}’에 예상과 다른 백업이 있습니다."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "‘{name}’에 있는 백업이 손상되었습니다."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "암호는 {least}자 이상이어야 합니다."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "저장소에서 {status} 응답을 보냈습니다"

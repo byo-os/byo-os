@@ -1,0 +1,200 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "Tidak dapat memperbarui aplikasi"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "Data aplikasi tidak dapat dihapus: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "Tidak dapat membuka ini di aplikasi"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "Terlalu banyak teks di dalamnya."
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "Buka di Browser"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "Hapus Aplikasi…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgctxt "page"
+msgid "Home"
+msgstr "Beranda"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "Muat Ulang Halaman"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "Tampilkan Tombol Navigasi"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "Sembunyikan Bar Judul"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "Buka Situs Web Lain di Sini"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "Mundur dan Maju"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "Cari di halaman"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "Tidak ditemukan"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} dari {total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site} bukan bagian dari {name}, jadi dibuka di browser."
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} berlanjut di {site}, mungkin untuk masuk."
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "Buka di Sini"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "{site} mendapat salinan dari apa yang Anda buka dengan aplikasi ini."
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Jangan tanya lagi"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "Ganti nama “{name}” menjadi “{new}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "Ubah ikon “{name}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host} ingin mengubah nama dan ikon aplikasi ini."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host} ingin mengubah nama aplikasi ini."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host} memiliki ikon baru untuk aplikasi ini."
+
+#. The verb, on a button
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "Ubah"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "Jangan Ubah"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "Situs web tidak terpengaruh, dan Anda dapat menginstal aplikasi lagi dari browser. Datanya mencakup, misalnya, status masuk Anda."
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Hapus “{name}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "Hapus juga data aplikasi"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "Sambungan ke situs web tidak dienkripsi."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "Situs web tidak dapat dijangkau."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "Situs web terlalu lama merespons."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "Situs web tidak mengirim data yang diminta."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "Situs web mengirim respons yang tidak valid."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "Hanya situs web yang dapat diinstal sebagai aplikasi."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "Hanya situs web terenkripsi (https) yang dapat diinstal sebagai aplikasi."
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "Buka “{file}” di “{app}”?"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "Buka {count} item di “{app}”?"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "Tidak dapat membuka “{file}”"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "Tidak dapat membuka {count} item"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "Anda dapat membuka hingga {count} file sekaligus."
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "“{name}” tidak dapat dibaca: {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "Aplikasi web dapat membuka hingga {most} MB sekaligus."
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "Dari {site}"
+
+#~ msgid "Home"
+#~ msgstr "Rumah"

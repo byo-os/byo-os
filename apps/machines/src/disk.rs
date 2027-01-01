@@ -10,6 +10,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use byo_kit::programs;
+use byo_kit::tr;
 use serde_json::Value;
 
 /// Formats of others that a disk can be made from
@@ -86,20 +87,24 @@ pub fn check(path: &Path) -> Result<(), String> {
     let name = path.file_name().unwrap_or_default().to_string_lossy();
     let file = File::open(path);
     let mut file = file.map_err(|e| match e.kind() {
-        io::ErrorKind::NotFound => format!("The disk “{name}” is missing."),
-        _ => format!("Couldn’t open the disk “{name}”: {e}"),
+        io::ErrorKind::NotFound => tr!("The disk “{name}” is missing.", name),
+        _ => tr!("Couldn’t open the disk “{name}”: {error}", name, error = e),
     })?;
     let is_read = file.read_exact(&mut start).is_ok();
     if !is_read || !start.starts_with(b"QFI\xfb") {
-        return Err(format!("“{name}” isn’t a disk image in the QCOW2 format."));
+        return Err(tr!(
+            "“{name}” isn’t a disk image in the QCOW2 format.",
+            name
+        ));
     }
     let has_other = start[8..16] != [0; 8];
     // Older versions have something else there.
     let is_new = start[7] >= 3;
     let has_data_file = is_new && start[79] & 4 != 0;
     if has_other || has_data_file {
-        return Err(format!(
-            "The disk “{name}” depends on another file, which isn’t supported."
+        return Err(tr!(
+            "The disk “{name}” depends on another file, which isn’t supported.",
+            name
         ));
     }
     Ok(())
@@ -141,7 +146,7 @@ impl Tool {
             return Err(reason(&done.errors));
         }
         let text = done.text();
-        Info::parse(&text).ok_or_else(|| "Unknown disk format".to_owned())
+        Info::parse(&text).ok_or_else(|| tr!("Unknown disk format").to_owned())
     }
 
     pub fn create(&self, path: &Path, gigabytes: u32) -> Result<(), String> {
@@ -170,10 +175,10 @@ impl Tool {
         // It would take the first one.
         let info = self.info(path, Some("qcow2"))?;
         if info.snapshots.iter().filter(|s| s.name == name).count() > 1 {
-            return Err(
+            return Err(tr!(
                 "Several snapshots have this name. Start the machine to delete one of them."
-                    .to_owned(),
-            );
+            )
+            .to_owned());
         }
         self.snapshot("-d", name, path)
     }
@@ -191,7 +196,8 @@ impl Tool {
         while let Some((path, info)) = rest.pop() {
             count += 1;
             if !info.is_safe(&path) || count > MOST_FILES {
-                let why = "This image depends on files in other folders, which isn’t supported.";
+                let why =
+                    tr!("This image depends on files in other folders, which isn’t supported.");
                 return Err(why.to_owned());
             }
             for other in &info.others {
@@ -215,9 +221,9 @@ impl Tool {
     ) -> Result<(), String> {
         let info = self.whole(from)?;
         if !FORMATS.contains(&&*info.format) {
-            return Err(format!(
-                "Images in the format “{}” aren’t supported.",
-                info.format
+            return Err(tr!(
+                "Images in the format “{format}” aren’t supported.",
+                format = info.format
             ));
         }
         let words = [
@@ -274,7 +280,7 @@ fn percent(line: &str) -> Option<f64> {
 /// The last thing that a program has said, without its name
 pub fn reason(text: &str) -> String {
     let line = text.lines().rfind(|l| !l.trim().is_empty());
-    let line = line.unwrap_or("No reason was given.").trim();
+    let line = line.unwrap_or(tr!("No reason was given.")).trim();
     let line = match line.split_once(": ") {
         Some((program, rest)) if program.starts_with("qemu-") || program.contains("/qemu-") => rest,
         _ => line,
