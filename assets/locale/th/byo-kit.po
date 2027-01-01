@@ -397,11 +397,11 @@ msgstr "“{name}” ไม่อนุญาตการเข้าถึง�
 
 #: libs/kit/src/live.rs
 msgid "Version {version}, based on {base}"
-msgstr ""
+msgstr "เวอร์ชัน {version} พัฒนาจาก {base}"
 
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
-msgstr ""
+msgstr "พัฒนาจาก {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

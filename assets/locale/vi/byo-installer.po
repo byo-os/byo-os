@@ -77,7 +77,7 @@ msgstr "Nhập mật khẩu"
 
 #: apps/installer/src/plan.rs
 msgid "This can’t be taken to the new system"
-msgstr ""
+msgstr "Không thể mang mục này sang hệ thống mới"
 
 #: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
@@ -98,20 +98,20 @@ msgstr "Không còn đủ dung lượng trống trên đĩa"
 #: apps/installer/src/window/devices.rs
 msgctxt "state"
 msgid "Set up"
-msgstr ""
+msgstr "Đã thiết lập"
 
 #: apps/installer/src/window/devices.rs
 msgctxt "people"
 msgid "None"
-msgstr ""
+msgstr "Không có ai"
 
 #: apps/installer/src/window/devices.rs
 msgid "Local account"
-msgstr ""
+msgstr "Tài khoản cục bộ"
 
 #: apps/installer/src/window/devices.rs
 msgid "Other devices"
-msgstr ""
+msgstr "Thiết bị khác"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Device…"
@@ -123,11 +123,11 @@ msgstr "Gia đình"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Family Member…"
-msgstr ""
+msgstr "Thêm thành viên gia đình…"
 
 #: apps/installer/src/window/devices.rs
 msgid "This account is taken along to the installed system. You can change it in Settings at any time."
-msgstr ""
+msgstr "Tài khoản này được mang sang hệ thống đã cài đặt. Bạn có thể thay đổi trong Cài đặt bất cứ lúc nào."
 
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
@@ -274,12 +274,12 @@ msgstr "Nhập lại mật khẩu"
 
 #: apps/installer/src/window/draw.rs
 msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
-msgstr ""
+msgstr "btrfs phát hiện tệp bị hỏng và hỗ trợ ảnh chụp nhanh. ext4 đơn giản hơn và đã có từ lâu hơn."
 
 #: apps/installer/src/window/draw.rs
 #: apps/installer/src/window.rs
 msgid "File system"
-msgstr ""
+msgstr "Hệ thống tệp"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -320,87 +320,87 @@ msgstr "Đang khởi động"
 
 #: apps/installer/src/window/look.rs
 msgid "Make It Yours"
-msgstr ""
+msgstr "Theo phong cách của bạn"
 
 #: apps/installer/src/window/look.rs
 msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
-msgstr ""
+msgstr "Chọn chủ đề, màu sắc, biểu tượng và hình nền trong Cài đặt. Cửa sổ có thể thu vào Dock hoặc thanh tác vụ."
 
 #: apps/installer/src/window/look.rs
 msgid "Apps for Every Day"
-msgstr ""
+msgstr "Ứng dụng cho mỗi ngày"
 
 #: apps/installer/src/window/look.rs
 msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
-msgstr ""
+msgstr "Mail, lịch, ảnh, bản đồ, ghi chú và nhiều ứng dụng khác đã được cài đặt sẵn."
 
 #: apps/installer/src/window/look.rs
 msgid "Your Devices Work Together"
-msgstr ""
+msgstr "Các thiết bị của bạn phối hợp với nhau"
 
 #: apps/installer/src/window/look.rs
 msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
-msgstr ""
+msgstr "Sao chép trên thiết bị này rồi dán trên thiết bị khác, gửi tệp và chia sẻ thư mục với gia đình và bạn bè."
 
 #: apps/installer/src/window/look.rs
 msgid "Private From the Start"
-msgstr ""
+msgstr "Riêng tư ngay từ đầu"
 
 #: apps/installer/src/window/look.rs
 msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
-msgstr ""
+msgstr "Không có gì được gửi đến dịch vụ trực tuyến trước khi bạn đồng ý. Các ứng dụng khác sẽ hỏi trước khi sử dụng lịch, danh bạ hoặc màn hình của bạn."
 
 #: apps/installer/src/window/look.rs
 msgid "Keep Your Files Safe"
-msgstr ""
+msgstr "Giữ an toàn cho tệp của bạn"
 
 #: apps/installer/src/window/look.rs
 msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
-msgstr ""
+msgstr "Bản sao lưu sao chép tệp của bạn sang ổ đĩa, thư mục hoặc thiết bị khác và hiển thị chúng như trước đây."
 
 #: apps/installer/src/window/look.rs
 msgid "Other Apps Fit In"
-msgstr ""
+msgstr "Ứng dụng khác cũng hòa hợp"
 
 #: apps/installer/src/window/look.rs
 msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
-msgstr ""
+msgstr "Ứng dụng dành cho GNOME và KDE có cùng màu sắc và điều khiển như phần còn lại của màn hình nền."
 
 #: apps/installer/src/window/look.rs
 msgid "Find Out More"
-msgstr ""
+msgstr "Tìm hiểu thêm"
 
 #: apps/installer/src/window/look.rs
 msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
-msgstr ""
+msgstr "Menu Trợ giúp của mỗi ứng dụng giải thích ứng dụng đó làm được gì. Trợ giúp cũng có trang hướng dẫn của mọi lệnh."
 
 #: apps/installer/src/window/look.rs
 msgid "Try it first"
-msgstr ""
+msgstr "Dùng thử trước"
 
 #: apps/installer/src/window/look.rs
 msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
-msgstr ""
+msgstr "Mọi thứ chạy từ đĩa quang hoặc ổ USB. Các thay đổi của bạn sẽ mất khi khởi động lại."
 
 #: apps/installer/src/window/look.rs
 msgid "Install {system} on a disk"
-msgstr ""
+msgstr "Cài đặt {system} vào ổ đĩa"
 
 #: apps/installer/src/window/look.rs
 msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
-msgstr ""
+msgstr "Dùng toàn bộ ổ đĩa, hoặc chỉ phần dung lượng trống bên cạnh một hệ thống khác. Không có gì thay đổi trước khi bạn đồng ý ở bước cuối."
 
 #: apps/installer/src/window/look.rs
 msgid "Keep working meanwhile"
-msgstr ""
+msgstr "Tiếp tục làm việc trong lúc đó"
 
 #: apps/installer/src/window/look.rs
 msgid "A few questions, and then the system is copied while you use other apps."
-msgstr ""
+msgstr "Chỉ vài câu hỏi, sau đó hệ thống được sao chép trong khi bạn dùng các ứng dụng khác."
 
 #: apps/installer/src/window/look.rs
 msgid "Step {step, number} of {count, number}"
-msgstr ""
+msgstr "Bước {step, number}/{count, number}"
 
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
@@ -416,7 +416,7 @@ msgstr "Chào mừng"
 
 #: apps/installer/src/window.rs
 msgid "Summary"
-msgstr ""
+msgstr "Tóm tắt"
 
 #: apps/installer/src/window.rs
 msgid "The passwords don’t match"
@@ -424,11 +424,11 @@ msgstr "Mật khẩu không khớp"
 
 #: apps/installer/src/window.rs
 msgid "Installation"
-msgstr ""
+msgstr "Cài đặt"
 
 #: apps/installer/src/window.rs
 msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
-msgstr ""
+msgstr "Chưa có gì được cài đặt vì không thể chuẩn bị tài khoản thiết bị của bạn cho việc này."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -484,7 +484,7 @@ msgstr "Tài khoản"
 
 #: apps/installer/src/window.rs
 msgid "Not set up"
-msgstr ""
+msgstr "Chưa thiết lập"
 
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."

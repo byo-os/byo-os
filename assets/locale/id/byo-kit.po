@@ -397,11 +397,11 @@ msgstr "“{name}” tidak mengizinkan akses jarak jauh."
 
 #: libs/kit/src/live.rs
 msgid "Version {version}, based on {base}"
-msgstr ""
+msgstr "Versi {version}, berbasis {base}"
 
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
-msgstr ""
+msgstr "Berbasis {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

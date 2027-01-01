@@ -397,11 +397,11 @@ msgstr "‘{name}’에서 원격 접근을 허용하지 않습니다."
 
 #: libs/kit/src/live.rs
 msgid "Version {version}, based on {base}"
-msgstr ""
+msgstr "버전 {version}, {base} 기반"
 
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
-msgstr ""
+msgstr "{base} 기반"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

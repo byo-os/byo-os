@@ -77,7 +77,7 @@ msgstr "पासवर्ड डालें"
 
 #: apps/installer/src/plan.rs
 msgid "This can’t be taken to the new system"
-msgstr ""
+msgstr "इसे नए सिस्टम में नहीं ले जाया जा सकता"
 
 #: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
@@ -98,20 +98,20 @@ msgstr "डिस्क पर अब पर्याप्त ख़ाली �
 #: apps/installer/src/window/devices.rs
 msgctxt "state"
 msgid "Set up"
-msgstr ""
+msgstr "सेट अप किया गया"
 
 #: apps/installer/src/window/devices.rs
 msgctxt "people"
 msgid "None"
-msgstr ""
+msgstr "कोई नहीं"
 
 #: apps/installer/src/window/devices.rs
 msgid "Local account"
-msgstr ""
+msgstr "स्थानीय खाता"
 
 #: apps/installer/src/window/devices.rs
 msgid "Other devices"
-msgstr ""
+msgstr "अन्य डिवाइस"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Device…"
@@ -123,11 +123,11 @@ msgstr "परिवार"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Family Member…"
-msgstr ""
+msgstr "परिवार का सदस्य जोड़ें…"
 
 #: apps/installer/src/window/devices.rs
 msgid "This account is taken along to the installed system. You can change it in Settings at any time."
-msgstr ""
+msgstr "यह खाता इंस्टॉल किए गए सिस्टम में साथ ले जाया जाता है। आप इसे कभी भी सेटिंग्ज़ में बदल सकते हैं।"
 
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
@@ -274,12 +274,12 @@ msgstr "पासवर्ड दोहराएँ"
 
 #: apps/installer/src/window/draw.rs
 msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
-msgstr ""
+msgstr "btrfs क्षतिग्रस्त फ़ाइलों का पता लगाता है और इसमें स्नैपशॉट हो सकते हैं। ext4 ज़्यादा सरल है और लंबे समय से इस्तेमाल में है।"
 
 #: apps/installer/src/window/draw.rs
 #: apps/installer/src/window.rs
 msgid "File system"
-msgstr ""
+msgstr "फ़ाइल सिस्टम"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -320,87 +320,87 @@ msgstr "शुरू हो रहा है"
 
 #: apps/installer/src/window/look.rs
 msgid "Make It Yours"
-msgstr ""
+msgstr "इसे अपना बनाएँ"
 
 #: apps/installer/src/window/look.rs
 msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
-msgstr ""
+msgstr "सेटिंग्ज़ में थीम, रंग, आइकॉन और वॉलपेपर चुनें। विंडो Dock या टास्कबार में जा सकती हैं।"
 
 #: apps/installer/src/window/look.rs
 msgid "Apps for Every Day"
-msgstr ""
+msgstr "रोज़मर्रा के ऐप"
 
 #: apps/installer/src/window/look.rs
 msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
-msgstr ""
+msgstr "मेल, कैलेंडर, तस्वीरें, मानचित्र, नोट्स और कई अन्य ऐप पहले से इंस्टॉल हैं।"
 
 #: apps/installer/src/window/look.rs
 msgid "Your Devices Work Together"
-msgstr ""
+msgstr "आपके डिवाइस मिलकर काम करते हैं"
 
 #: apps/installer/src/window/look.rs
 msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
-msgstr ""
+msgstr "एक डिवाइस पर कॉपी करें और दूसरे पर पेस्ट करें, फ़ाइलें भेजें और परिवार व दोस्तों के साथ फ़ोल्डर शेयर करें।"
 
 #: apps/installer/src/window/look.rs
 msgid "Private From the Start"
-msgstr ""
+msgstr "शुरू से ही निजी"
 
 #: apps/installer/src/window/look.rs
 msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
-msgstr ""
+msgstr "आपकी सहमति से पहले किसी ऑनलाइन सेवा को कुछ नहीं भेजा जाता। अन्य ऐप आपके कैलेंडर, संपर्क या स्क्रीन का उपयोग करने से पहले पूछते हैं।"
 
 #: apps/installer/src/window/look.rs
 msgid "Keep Your Files Safe"
-msgstr ""
+msgstr "अपनी फ़ाइलें सुरक्षित रखें"
 
 #: apps/installer/src/window/look.rs
 msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
-msgstr ""
+msgstr "बैकअप आपकी फ़ाइलों को किसी डिस्क, फ़ोल्डर या दूसरे डिवाइस पर कॉपी करता है और उन्हें वैसे ही दिखाता है जैसी वे पहले थीं।"
 
 #: apps/installer/src/window/look.rs
 msgid "Other Apps Fit In"
-msgstr ""
+msgstr "दूसरे ऐप भी मेल खाते हैं"
 
 #: apps/installer/src/window/look.rs
 msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
-msgstr ""
+msgstr "GNOME और KDE के लिए बने ऐप को बाकी डेस्कटॉप जैसे ही रंग और कंट्रोल मिलते हैं।"
 
 #: apps/installer/src/window/look.rs
 msgid "Find Out More"
-msgstr ""
+msgstr "और जानें"
 
 #: apps/installer/src/window/look.rs
 msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
-msgstr ""
+msgstr "हर ऐप का सहायता मेनू बताता है कि वह क्या कर सकता है। सहायता में सभी कमांड के मैनुअल पेज भी हैं।"
 
 #: apps/installer/src/window/look.rs
 msgid "Try it first"
-msgstr ""
+msgstr "पहले आज़माएँ"
 
 #: apps/installer/src/window/look.rs
 msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
-msgstr ""
+msgstr "सब कुछ डिस्क या USB ड्राइव से चलता है। आपके किए बदलाव रीस्टार्ट करने पर मिट जाते हैं।"
 
 #: apps/installer/src/window/look.rs
 msgid "Install {system} on a disk"
-msgstr ""
+msgstr "डिस्क पर {system} इंस्टॉल करें"
 
 #: apps/installer/src/window/look.rs
 msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
-msgstr ""
+msgstr "पूरी डिस्क का उपयोग करें, या किसी दूसरे सिस्टम के साथ केवल उसकी ख़ाली जगह का। अंत में आपकी सहमति से पहले कुछ नहीं बदला जाता।"
 
 #: apps/installer/src/window/look.rs
 msgid "Keep working meanwhile"
-msgstr ""
+msgstr "इस बीच काम करते रहें"
 
 #: apps/installer/src/window/look.rs
 msgid "A few questions, and then the system is copied while you use other apps."
-msgstr ""
+msgstr "कुछ सवाल, और फिर आपके दूसरे ऐप इस्तेमाल करते समय सिस्टम कॉपी हो जाता है।"
 
 #: apps/installer/src/window/look.rs
 msgid "Step {step, number} of {count, number}"
-msgstr ""
+msgstr "{count, number} में से चरण {step, number}"
 
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
@@ -416,7 +416,7 @@ msgstr "स्वागत है"
 
 #: apps/installer/src/window.rs
 msgid "Summary"
-msgstr ""
+msgstr "सारांश"
 
 #: apps/installer/src/window.rs
 msgid "The passwords don’t match"
@@ -424,11 +424,11 @@ msgstr "पासवर्ड मेल नहीं खाते"
 
 #: apps/installer/src/window.rs
 msgid "Installation"
-msgstr ""
+msgstr "इंस्टॉलेशन"
 
 #: apps/installer/src/window.rs
 msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
-msgstr ""
+msgstr "कुछ भी इंस्टॉल नहीं किया गया, क्योंकि आपके डिवाइस खाते को इसके लिए तैयार नहीं किया जा सका।"
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -484,7 +484,7 @@ msgstr "खाता"
 
 #: apps/installer/src/window.rs
 msgid "Not set up"
-msgstr ""
+msgstr "सेट अप नहीं किया गया"
 
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."

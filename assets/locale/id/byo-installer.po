@@ -77,7 +77,7 @@ msgstr "Masukkan kata sandi"
 
 #: apps/installer/src/plan.rs
 msgid "This can’t be taken to the new system"
-msgstr ""
+msgstr "Ini tidak dapat dibawa ke sistem baru"
 
 #: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
@@ -98,20 +98,20 @@ msgstr "Ruang kosong di disk tidak lagi cukup"
 #: apps/installer/src/window/devices.rs
 msgctxt "state"
 msgid "Set up"
-msgstr ""
+msgstr "Sudah disiapkan"
 
 #: apps/installer/src/window/devices.rs
 msgctxt "people"
 msgid "None"
-msgstr ""
+msgstr "Tidak ada"
 
 #: apps/installer/src/window/devices.rs
 msgid "Local account"
-msgstr ""
+msgstr "Akun lokal"
 
 #: apps/installer/src/window/devices.rs
 msgid "Other devices"
-msgstr ""
+msgstr "Perangkat lain"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Device…"
@@ -123,11 +123,11 @@ msgstr "Keluarga"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Family Member…"
-msgstr ""
+msgstr "Tambah Anggota Keluarga…"
 
 #: apps/installer/src/window/devices.rs
 msgid "This account is taken along to the installed system. You can change it in Settings at any time."
-msgstr ""
+msgstr "Akun ini dibawa ke sistem yang diinstal. Anda dapat mengubahnya di Pengaturan kapan saja."
 
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
@@ -274,12 +274,12 @@ msgstr "Ulangi kata sandi"
 
 #: apps/installer/src/window/draw.rs
 msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
-msgstr ""
+msgstr "btrfs mendeteksi file yang rusak dan dapat memiliki snapshot. ext4 lebih sederhana dan sudah ada lebih lama."
 
 #: apps/installer/src/window/draw.rs
 #: apps/installer/src/window.rs
 msgid "File system"
-msgstr ""
+msgstr "Sistem file"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -320,87 +320,87 @@ msgstr "Memulai"
 
 #: apps/installer/src/window/look.rs
 msgid "Make It Yours"
-msgstr ""
+msgstr "Sesuai Selera Anda"
 
 #: apps/installer/src/window/look.rs
 msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
-msgstr ""
+msgstr "Pilih tema, warna, ikon, dan gambar desktop di Pengaturan. Jendela dapat masuk ke Dock atau bilah tugas."
 
 #: apps/installer/src/window/look.rs
 msgid "Apps for Every Day"
-msgstr ""
+msgstr "App untuk Setiap Hari"
 
 #: apps/installer/src/window/look.rs
 msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
-msgstr ""
+msgstr "Email, kalender, foto, peta, catatan, dan banyak lagi sudah terinstal."
 
 #: apps/installer/src/window/look.rs
 msgid "Your Devices Work Together"
-msgstr ""
+msgstr "Perangkat Anda Bekerja Bersama"
 
 #: apps/installer/src/window/look.rs
 msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
-msgstr ""
+msgstr "Salin di satu perangkat dan tempel di perangkat lain, kirim file, serta bagikan folder dengan keluarga dan teman."
 
 #: apps/installer/src/window/look.rs
 msgid "Private From the Start"
-msgstr ""
+msgstr "Privat Sejak Awal"
 
 #: apps/installer/src/window/look.rs
 msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
-msgstr ""
+msgstr "Tidak ada yang dikirim ke layanan online sebelum Anda setuju. App lain bertanya sebelum menggunakan kalender, kontak, atau layar Anda."
 
 #: apps/installer/src/window/look.rs
 msgid "Keep Your Files Safe"
-msgstr ""
+msgstr "Jaga Keamanan File Anda"
 
 #: apps/installer/src/window/look.rs
 msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
-msgstr ""
+msgstr "Cadangan menyalin file Anda ke disk, folder, atau perangkat lain, dan menampilkannya seperti keadaan sebelumnya."
 
 #: apps/installer/src/window/look.rs
 msgid "Other Apps Fit In"
-msgstr ""
+msgstr "App Lain Ikut Serasi"
 
 #: apps/installer/src/window/look.rs
 msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
-msgstr ""
+msgstr "App yang dibuat untuk GNOME dan KDE mendapatkan warna dan kontrol yang sama dengan bagian desktop lainnya."
 
 #: apps/installer/src/window/look.rs
 msgid "Find Out More"
-msgstr ""
+msgstr "Cari Tahu Lebih Lanjut"
 
 #: apps/installer/src/window/look.rs
 msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
-msgstr ""
+msgstr "Menu Bantuan di setiap app menjelaskan apa yang dapat dilakukannya. Bantuan juga memuat halaman panduan semua perintah."
 
 #: apps/installer/src/window/look.rs
 msgid "Try it first"
-msgstr ""
+msgstr "Coba dulu"
 
 #: apps/installer/src/window/look.rs
 msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
-msgstr ""
+msgstr "Semuanya berjalan dari disk atau drive USB. Perubahan yang Anda buat akan hilang saat komputer dimulai ulang."
 
 #: apps/installer/src/window/look.rs
 msgid "Install {system} on a disk"
-msgstr ""
+msgstr "Instal {system} di disk"
 
 #: apps/installer/src/window/look.rs
 msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
-msgstr ""
+msgstr "Gunakan seluruh disk, atau hanya ruang kosongnya di samping sistem lain. Tidak ada yang diubah sebelum Anda setuju di akhir."
 
 #: apps/installer/src/window/look.rs
 msgid "Keep working meanwhile"
-msgstr ""
+msgstr "Tetap bekerja sementara itu"
 
 #: apps/installer/src/window/look.rs
 msgid "A few questions, and then the system is copied while you use other apps."
-msgstr ""
+msgstr "Beberapa pertanyaan, lalu sistem disalin sementara Anda menggunakan app lain."
 
 #: apps/installer/src/window/look.rs
 msgid "Step {step, number} of {count, number}"
-msgstr ""
+msgstr "Langkah {step, number} dari {count, number}"
 
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
@@ -416,7 +416,7 @@ msgstr "Selamat Datang"
 
 #: apps/installer/src/window.rs
 msgid "Summary"
-msgstr ""
+msgstr "Ringkasan"
 
 #: apps/installer/src/window.rs
 msgid "The passwords don’t match"
@@ -424,11 +424,11 @@ msgstr "Kata sandi tidak cocok"
 
 #: apps/installer/src/window.rs
 msgid "Installation"
-msgstr ""
+msgstr "Penginstalan"
 
 #: apps/installer/src/window.rs
 msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
-msgstr ""
+msgstr "Tidak ada yang diinstal, karena akun perangkat Anda tidak dapat disiapkan untuk itu."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -484,7 +484,7 @@ msgstr "Akun"
 
 #: apps/installer/src/window.rs
 msgid "Not set up"
-msgstr ""
+msgstr "Belum disiapkan"
 
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."

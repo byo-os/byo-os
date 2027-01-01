@@ -77,7 +77,7 @@ msgstr "گذرواژه‌ای وارد کنید"
 
 #: apps/installer/src/plan.rs
 msgid "This can’t be taken to the new system"
-msgstr ""
+msgstr "این را نمی‌توان به سامانهٔ جدید برد"
 
 #: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
@@ -98,20 +98,20 @@ msgstr "دیگر فضای آزاد کافی روی دیسک نیست"
 #: apps/installer/src/window/devices.rs
 msgctxt "state"
 msgid "Set up"
-msgstr ""
+msgstr "تنظیم شده"
 
 #: apps/installer/src/window/devices.rs
 msgctxt "people"
 msgid "None"
-msgstr ""
+msgstr "هیچ‌کس"
 
 #: apps/installer/src/window/devices.rs
 msgid "Local account"
-msgstr ""
+msgstr "حساب محلی"
 
 #: apps/installer/src/window/devices.rs
 msgid "Other devices"
-msgstr ""
+msgstr "دستگاه‌های دیگر"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Device…"
@@ -123,11 +123,11 @@ msgstr "خانواده"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Family Member…"
-msgstr ""
+msgstr "افزودن عضو خانواده…"
 
 #: apps/installer/src/window/devices.rs
 msgid "This account is taken along to the installed system. You can change it in Settings at any time."
-msgstr ""
+msgstr "این حساب به سامانهٔ نصب‌شده برده می‌شود. هر زمان بخواهید می‌توانید آن را در تنظیمات تغییر دهید."
 
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
@@ -274,12 +274,12 @@ msgstr "تکرار گذرواژه"
 
 #: apps/installer/src/window/draw.rs
 msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
-msgstr ""
+msgstr "btrfs پرونده‌های آسیب‌دیده را تشخیص می‌دهد و از تصویرهای لحظه‌ای پشتیبانی می‌کند. ext4 ساده‌تر و قدیمی‌تر است."
 
 #: apps/installer/src/window/draw.rs
 #: apps/installer/src/window.rs
 msgid "File system"
-msgstr ""
+msgstr "سامانهٔ پرونده"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -320,87 +320,87 @@ msgstr "در حال شروع"
 
 #: apps/installer/src/window/look.rs
 msgid "Make It Yours"
-msgstr ""
+msgstr "به سلیقهٔ خودتان"
 
 #: apps/installer/src/window/look.rs
 msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
-msgstr ""
+msgstr "در تنظیمات، زمینه، رنگ‌ها، نمادها و کاغذدیواری را انتخاب کنید. پنجره‌ها می‌توانند به داک یا نوار وظیفه بروند."
 
 #: apps/installer/src/window/look.rs
 msgid "Apps for Every Day"
-msgstr ""
+msgstr "برنامه‌هایی برای هر روز"
 
 #: apps/installer/src/window/look.rs
 msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
-msgstr ""
+msgstr "ایمیل، تقویم، عکس‌ها، نقشه، یادداشت‌ها و بسیاری دیگر از پیش نصب شده‌اند."
 
 #: apps/installer/src/window/look.rs
 msgid "Your Devices Work Together"
-msgstr ""
+msgstr "دستگاه‌های شما با هم کار می‌کنند"
 
 #: apps/installer/src/window/look.rs
 msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
-msgstr ""
+msgstr "روی یک دستگاه رونوشت بردارید و روی دستگاه دیگر جای‌گذاری کنید، پرونده بفرستید و پوشه‌ها را با خانواده و دوستان هم‌رسانی کنید."
 
 #: apps/installer/src/window/look.rs
 msgid "Private From the Start"
-msgstr ""
+msgstr "خصوصی از همان ابتدا"
 
 #: apps/installer/src/window/look.rs
 msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
-msgstr ""
+msgstr "پیش از موافقت شما چیزی به هیچ سرویس برخطی فرستاده نمی‌شود. برنامه‌های دیگر پیش از استفاده از تقویم‌ها، مخاطبان یا صفحهٔ شما اجازه می‌گیرند."
 
 #: apps/installer/src/window/look.rs
 msgid "Keep Your Files Safe"
-msgstr ""
+msgstr "پرونده‌هایتان را امن نگه دارید"
 
 #: apps/installer/src/window/look.rs
 msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
-msgstr ""
+msgstr "پشتیبان‌ها پرونده‌های شما را در یک دیسک، پوشه یا دستگاه دیگر رونوشت می‌کند و آن‌ها را همان‌طور که پیش‌تر بودند نشان می‌دهد."
 
 #: apps/installer/src/window/look.rs
 msgid "Other Apps Fit In"
-msgstr ""
+msgstr "برنامه‌های دیگر هم هماهنگ‌اند"
 
 #: apps/installer/src/window/look.rs
 msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
-msgstr ""
+msgstr "برنامه‌های ساخته‌شده برای GNOME و KDE همان رنگ‌ها و کنترل‌های بقیهٔ میزکار را دارند."
 
 #: apps/installer/src/window/look.rs
 msgid "Find Out More"
-msgstr ""
+msgstr "بیشتر بدانید"
 
 #: apps/installer/src/window/look.rs
 msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
-msgstr ""
+msgstr "منوی راهنما در هر برنامه توضیح می‌دهد که آن برنامه چه کارهایی می‌کند. راهنما صفحه‌های راهنمای man همهٔ فرمان‌ها را هم دارد."
 
 #: apps/installer/src/window/look.rs
 msgid "Try it first"
-msgstr ""
+msgstr "اول امتحانش کنید"
 
 #: apps/installer/src/window/look.rs
 msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
-msgstr ""
+msgstr "همه‌چیز از روی دیسک نوری یا درایو USB کار می‌کند. تغییرهایی که می‌دهید با راه‌اندازی دوباره از بین می‌روند."
 
 #: apps/installer/src/window/look.rs
 msgid "Install {system} on a disk"
-msgstr ""
+msgstr "نصب {system} روی دیسک"
 
 #: apps/installer/src/window/look.rs
 msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
-msgstr ""
+msgstr "از همهٔ دیسک یا فقط از فضای آزاد آن در کنار سامانه‌ای دیگر استفاده کنید. پیش از موافقت شما در پایان، چیزی تغییر نمی‌کند."
 
 #: apps/installer/src/window/look.rs
 msgid "Keep working meanwhile"
-msgstr ""
+msgstr "در این میان به کارتان برسید"
 
 #: apps/installer/src/window/look.rs
 msgid "A few questions, and then the system is copied while you use other apps."
-msgstr ""
+msgstr "چند پرسش، و سپس در حالی که از برنامه‌های دیگر استفاده می‌کنید سامانه رونوشت می‌شود."
 
 #: apps/installer/src/window/look.rs
 msgid "Step {step, number} of {count, number}"
-msgstr ""
+msgstr "مرحلهٔ {step, number} از {count, number}"
 
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
@@ -416,7 +416,7 @@ msgstr "خوش آمدید"
 
 #: apps/installer/src/window.rs
 msgid "Summary"
-msgstr ""
+msgstr "خلاصه"
 
 #: apps/installer/src/window.rs
 msgid "The passwords don’t match"
@@ -424,11 +424,11 @@ msgstr "گذرواژه‌ها یکسان نیستند"
 
 #: apps/installer/src/window.rs
 msgid "Installation"
-msgstr ""
+msgstr "نصب"
 
 #: apps/installer/src/window.rs
 msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
-msgstr ""
+msgstr "چیزی نصب نشد، چون حساب دستگاه‌های شما برای آن آماده نشد."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -484,7 +484,7 @@ msgstr "حساب کاربری"
 
 #: apps/installer/src/window.rs
 msgid "Not set up"
-msgstr ""
+msgstr "تنظیم نشده"
 
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."

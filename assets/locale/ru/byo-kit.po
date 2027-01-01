@@ -421,11 +421,11 @@ msgstr "Устройство «{name}» не разрешает удалённы
 
 #: libs/kit/src/live.rs
 msgid "Version {version}, based on {base}"
-msgstr ""
+msgstr "Версия {version}, на основе {base}"
 
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
-msgstr ""
+msgstr "На основе {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

@@ -409,11 +409,11 @@ msgstr "‘{name}’ staat geen toegang op afstand toe."
 
 #: libs/kit/src/live.rs
 msgid "Version {version}, based on {base}"
-msgstr ""
+msgstr "Versie {version}, gebaseerd op {base}"
 
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
-msgstr ""
+msgstr "Gebaseerd op {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

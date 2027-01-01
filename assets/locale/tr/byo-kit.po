@@ -409,11 +409,11 @@ msgstr "“{name}” uzaktan erişime izin vermiyor."
 
 #: libs/kit/src/live.rs
 msgid "Version {version}, based on {base}"
-msgstr ""
+msgstr "Sürüm {version}, {base} tabanlı"
 
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
-msgstr ""
+msgstr "{base} tabanlı"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

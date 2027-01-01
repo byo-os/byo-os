@@ -409,11 +409,11 @@ msgstr "“{name}” रिमोट ऐक्सेस की अनुमत�
 
 #: libs/kit/src/live.rs
 msgid "Version {version}, based on {base}"
-msgstr ""
+msgstr "संस्करण {version}, {base} पर आधारित"
 
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
-msgstr ""
+msgstr "{base} पर आधारित"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

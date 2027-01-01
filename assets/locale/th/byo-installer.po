@@ -77,7 +77,7 @@ msgstr "ป้อนรหัสผ่าน"
 
 #: apps/installer/src/plan.rs
 msgid "This can’t be taken to the new system"
-msgstr ""
+msgstr "ไม่สามารถนำสิ่งนี้ไปยังระบบใหม่ได้"
 
 #: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
@@ -98,20 +98,20 @@ msgstr "ดิสก์มีพื้นที่ว่างไม่พอแ
 #: apps/installer/src/window/devices.rs
 msgctxt "state"
 msgid "Set up"
-msgstr ""
+msgstr "ตั้งค่าแล้ว"
 
 #: apps/installer/src/window/devices.rs
 msgctxt "people"
 msgid "None"
-msgstr ""
+msgstr "ไม่มี"
 
 #: apps/installer/src/window/devices.rs
 msgid "Local account"
-msgstr ""
+msgstr "บัญชีในเครื่อง"
 
 #: apps/installer/src/window/devices.rs
 msgid "Other devices"
-msgstr ""
+msgstr "อุปกรณ์อื่นๆ"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Device…"
@@ -123,11 +123,11 @@ msgstr "ครอบครัว"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Family Member…"
-msgstr ""
+msgstr "เพิ่มสมาชิกครอบครัว…"
 
 #: apps/installer/src/window/devices.rs
 msgid "This account is taken along to the installed system. You can change it in Settings at any time."
-msgstr ""
+msgstr "บัญชีนี้จะถูกนำไปยังระบบที่ติดตั้งด้วย คุณเปลี่ยนได้ในการตั้งค่าทุกเมื่อ"
 
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
@@ -274,12 +274,12 @@ msgstr "ป้อนรหัสผ่านอีกครั้ง"
 
 #: apps/installer/src/window/draw.rs
 msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
-msgstr ""
+msgstr "btrfs ตรวจพบไฟล์ที่เสียหายและมีสแนปช็อตได้ ส่วน ext4 เรียบง่ายกว่าและใช้กันมานานกว่า"
 
 #: apps/installer/src/window/draw.rs
 #: apps/installer/src/window.rs
 msgid "File system"
-msgstr ""
+msgstr "ระบบไฟล์"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -320,87 +320,87 @@ msgstr "กำลังเริ่ม"
 
 #: apps/installer/src/window/look.rs
 msgid "Make It Yours"
-msgstr ""
+msgstr "ปรับให้เป็นสไตล์ของคุณ"
 
 #: apps/installer/src/window/look.rs
 msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
-msgstr ""
+msgstr "เลือกธีม สี ไอคอน และภาพพื้นหลังในการตั้งค่า หน้าต่างจะไปอยู่ใน Dock หรือแถบงานก็ได้"
 
 #: apps/installer/src/window/look.rs
 msgid "Apps for Every Day"
-msgstr ""
+msgstr "แอปสำหรับทุกวัน"
 
 #: apps/installer/src/window/look.rs
 msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
-msgstr ""
+msgstr "เมล ปฏิทิน รูปภาพ แผนที่ โน้ต และอื่นๆ อีกมากมายติดตั้งไว้ให้แล้ว"
 
 #: apps/installer/src/window/look.rs
 msgid "Your Devices Work Together"
-msgstr ""
+msgstr "อุปกรณ์ของคุณทำงานร่วมกัน"
 
 #: apps/installer/src/window/look.rs
 msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
-msgstr ""
+msgstr "คัดลอกบนอุปกรณ์หนึ่งแล้ววางบนอีกอุปกรณ์ ส่งไฟล์ และแชร์โฟลเดอร์กับครอบครัวและเพื่อน"
 
 #: apps/installer/src/window/look.rs
 msgid "Private From the Start"
-msgstr ""
+msgstr "เป็นส่วนตัวตั้งแต่เริ่มต้น"
 
 #: apps/installer/src/window/look.rs
 msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
-msgstr ""
+msgstr "จะไม่มีการส่งสิ่งใดไปยังบริการออนไลน์ก่อนที่คุณจะยินยอม แอปอื่นจะถามก่อนใช้ปฏิทิน รายชื่อ หรือหน้าจอของคุณ"
 
 #: apps/installer/src/window/look.rs
 msgid "Keep Your Files Safe"
-msgstr ""
+msgstr "ดูแลไฟล์ของคุณให้ปลอดภัย"
 
 #: apps/installer/src/window/look.rs
 msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
-msgstr ""
+msgstr "แอปข้อมูลสำรองจะคัดลอกไฟล์ของคุณไปยังดิสก์ โฟลเดอร์ หรืออุปกรณ์อื่น และแสดงไฟล์ตามที่เคยเป็นก่อนหน้านี้"
 
 #: apps/installer/src/window/look.rs
 msgid "Other Apps Fit In"
-msgstr ""
+msgstr "แอปอื่นก็เข้ากันได้ดี"
 
 #: apps/installer/src/window/look.rs
 msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
-msgstr ""
+msgstr "แอปที่สร้างมาสำหรับ GNOME และ KDE จะใช้สีและตัวควบคุมเดียวกับส่วนอื่นๆ ของเดสก์ท็อป"
 
 #: apps/installer/src/window/look.rs
 msgid "Find Out More"
-msgstr ""
+msgstr "ดูข้อมูลเพิ่มเติม"
 
 #: apps/installer/src/window/look.rs
 msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
-msgstr ""
+msgstr "เมนูช่วยเหลือของแต่ละแอปอธิบายว่าแอปทำอะไรได้บ้าง ช่วยเหลือยังมีหน้าคู่มือของคำสั่งทั้งหมดด้วย"
 
 #: apps/installer/src/window/look.rs
 msgid "Try it first"
-msgstr ""
+msgstr "ลองใช้ก่อน"
 
 #: apps/installer/src/window/look.rs
 msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
-msgstr ""
+msgstr "ทุกอย่างทำงานจากแผ่นดิสก์หรือไดรฟ์ USB การเปลี่ยนแปลงของคุณจะหายไปเมื่อเริ่มระบบใหม่"
 
 #: apps/installer/src/window/look.rs
 msgid "Install {system} on a disk"
-msgstr ""
+msgstr "ติดตั้ง {system} ลงในดิสก์"
 
 #: apps/installer/src/window/look.rs
 msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
-msgstr ""
+msgstr "ใช้ทั้งดิสก์ หรือเฉพาะพื้นที่ว่างข้างระบบอื่น จะไม่มีการเปลี่ยนแปลงใดๆ ก่อนที่คุณจะยินยอมในตอนท้าย"
 
 #: apps/installer/src/window/look.rs
 msgid "Keep working meanwhile"
-msgstr ""
+msgstr "ทำงานต่อได้ในระหว่างนั้น"
 
 #: apps/installer/src/window/look.rs
 msgid "A few questions, and then the system is copied while you use other apps."
-msgstr ""
+msgstr "ตอบคำถามไม่กี่ข้อ แล้วระบบจะถูกคัดลอกขณะที่คุณใช้แอปอื่น"
 
 #: apps/installer/src/window/look.rs
 msgid "Step {step, number} of {count, number}"
-msgstr ""
+msgstr "ขั้นตอนที่ {step, number} จาก {count, number}"
 
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
@@ -416,7 +416,7 @@ msgstr "ยินดีต้อนรับ"
 
 #: apps/installer/src/window.rs
 msgid "Summary"
-msgstr ""
+msgstr "สรุป"
 
 #: apps/installer/src/window.rs
 msgid "The passwords don’t match"
@@ -424,11 +424,11 @@ msgstr "รหัสผ่านไม่ตรงกัน"
 
 #: apps/installer/src/window.rs
 msgid "Installation"
-msgstr ""
+msgstr "การติดตั้ง"
 
 #: apps/installer/src/window.rs
 msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
-msgstr ""
+msgstr "ไม่มีการติดตั้งใดๆ เนื่องจากไม่สามารถเตรียมบัญชีอุปกรณ์ของคุณสำหรับการติดตั้งได้"
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -484,7 +484,7 @@ msgstr "บัญชี"
 
 #: apps/installer/src/window.rs
 msgid "Not set up"
-msgstr ""
+msgstr "ยังไม่ได้ตั้งค่า"
 
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."

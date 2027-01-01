@@ -77,7 +77,7 @@ msgstr "암호를 입력하세요"
 
 #: apps/installer/src/plan.rs
 msgid "This can’t be taken to the new system"
-msgstr ""
+msgstr "이 항목은 새 시스템으로 가져갈 수 없음"
 
 #: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
@@ -98,20 +98,20 @@ msgstr "디스크에 여유 공간이 더 이상 충분하지 않습니다"
 #: apps/installer/src/window/devices.rs
 msgctxt "state"
 msgid "Set up"
-msgstr ""
+msgstr "설정됨"
 
 #: apps/installer/src/window/devices.rs
 msgctxt "people"
 msgid "None"
-msgstr ""
+msgstr "없음"
 
 #: apps/installer/src/window/devices.rs
 msgid "Local account"
-msgstr ""
+msgstr "로컬 계정"
 
 #: apps/installer/src/window/devices.rs
 msgid "Other devices"
-msgstr ""
+msgstr "다른 기기"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Device…"
@@ -123,11 +123,11 @@ msgstr "가족"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Family Member…"
-msgstr ""
+msgstr "가족 구성원 추가…"
 
 #: apps/installer/src/window/devices.rs
 msgid "This account is taken along to the installed system. You can change it in Settings at any time."
-msgstr ""
+msgstr "이 계정은 설치된 시스템으로 함께 옮겨집니다. 설정에서 언제든지 변경할 수 있습니다."
 
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
@@ -274,12 +274,12 @@ msgstr "암호 재입력"
 
 #: apps/installer/src/window/draw.rs
 msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
-msgstr ""
+msgstr "btrfs는 손상된 파일을 감지하고 스냅샷을 지원합니다. ext4는 더 단순하고 더 오래 사용되어 왔습니다."
 
 #: apps/installer/src/window/draw.rs
 #: apps/installer/src/window.rs
 msgid "File system"
-msgstr ""
+msgstr "파일 시스템"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -320,87 +320,87 @@ msgstr "시작 중"
 
 #: apps/installer/src/window/look.rs
 msgid "Make It Yours"
-msgstr ""
+msgstr "나만의 스타일로"
 
 #: apps/installer/src/window/look.rs
 msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
-msgstr ""
+msgstr "설정에서 테마, 색상, 아이콘, 배경화면을 선택하세요. 윈도우는 Dock이나 작업 표시줄로 보낼 수 있습니다."
 
 #: apps/installer/src/window/look.rs
 msgid "Apps for Every Day"
-msgstr ""
+msgstr "매일 쓰는 앱"
 
 #: apps/installer/src/window/look.rs
 msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
-msgstr ""
+msgstr "메일, 캘린더, 사진, 지도, 메모 등 많은 앱이 이미 설치되어 있습니다."
 
 #: apps/installer/src/window/look.rs
 msgid "Your Devices Work Together"
-msgstr ""
+msgstr "함께 작동하는 기기"
 
 #: apps/installer/src/window/look.rs
 msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
-msgstr ""
+msgstr "한 기기에서 복사해 다른 기기에 붙여넣고, 파일을 보내고, 가족이나 친구와 폴더를 공유하세요."
 
 #: apps/installer/src/window/look.rs
 msgid "Private From the Start"
-msgstr ""
+msgstr "처음부터 안전한 개인정보"
 
 #: apps/installer/src/window/look.rs
 msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
-msgstr ""
+msgstr "동의하기 전에는 온라인 서비스로 아무것도 전송되지 않습니다. 다른 앱은 캘린더, 연락처 또는 화면을 사용하기 전에 먼저 묻습니다."
 
 #: apps/installer/src/window/look.rs
 msgid "Keep Your Files Safe"
-msgstr ""
+msgstr "파일을 안전하게 보관"
 
 #: apps/installer/src/window/look.rs
 msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
-msgstr ""
+msgstr "백업은 파일을 디스크, 폴더 또는 다른 기기에 복사하고 이전 상태 그대로 보여 줍니다."
 
 #: apps/installer/src/window/look.rs
 msgid "Other Apps Fit In"
-msgstr ""
+msgstr "다른 앱도 자연스럽게"
 
 #: apps/installer/src/window/look.rs
 msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
-msgstr ""
+msgstr "GNOME 및 KDE용 앱에도 데스크탑의 다른 부분과 같은 색상과 컨트롤이 적용됩니다."
 
 #: apps/installer/src/window/look.rs
 msgid "Find Out More"
-msgstr ""
+msgstr "더 알아보기"
 
 #: apps/installer/src/window/look.rs
 msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
-msgstr ""
+msgstr "각 앱의 도움말 메뉴에서 앱으로 할 수 있는 일을 설명합니다. 도움말에는 모든 명령어의 매뉴얼 페이지도 있습니다."
 
 #: apps/installer/src/window/look.rs
 msgid "Try it first"
-msgstr ""
+msgstr "먼저 사용해 보기"
 
 #: apps/installer/src/window/look.rs
 msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
-msgstr ""
+msgstr "모든 것이 광학 디스크 또는 USB 드라이브에서 작동합니다. 변경한 내용은 다시 시작하면 사라집니다."
 
 #: apps/installer/src/window/look.rs
 msgid "Install {system} on a disk"
-msgstr ""
+msgstr "디스크에 {system} 설치"
 
 #: apps/installer/src/window/look.rs
 msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
-msgstr ""
+msgstr "디스크 전체를 사용하거나, 다른 시스템 옆의 여유 공간만 사용하세요. 마지막에 동의하기 전에는 아무것도 변경되지 않습니다."
 
 #: apps/installer/src/window/look.rs
 msgid "Keep working meanwhile"
-msgstr ""
+msgstr "그동안 계속 작업하기"
 
 #: apps/installer/src/window/look.rs
 msgid "A few questions, and then the system is copied while you use other apps."
-msgstr ""
+msgstr "몇 가지 질문에 답하면, 다른 앱을 사용하는 동안 시스템이 복사됩니다."
 
 #: apps/installer/src/window/look.rs
 msgid "Step {step, number} of {count, number}"
-msgstr ""
+msgstr "{count, number}단계 중 {step, number}단계"
 
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
@@ -416,7 +416,7 @@ msgstr "시작"
 
 #: apps/installer/src/window.rs
 msgid "Summary"
-msgstr ""
+msgstr "요약"
 
 #: apps/installer/src/window.rs
 msgid "The passwords don’t match"
@@ -424,11 +424,11 @@ msgstr "암호가 일치하지 않습니다"
 
 #: apps/installer/src/window.rs
 msgid "Installation"
-msgstr ""
+msgstr "설치"
 
 #: apps/installer/src/window.rs
 msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
-msgstr ""
+msgstr "기기 계정을 준비할 수 없어 아무것도 설치하지 않았습니다."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -484,7 +484,7 @@ msgstr "계정"
 
 #: apps/installer/src/window.rs
 msgid "Not set up"
-msgstr ""
+msgstr "설정되지 않음"
 
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."

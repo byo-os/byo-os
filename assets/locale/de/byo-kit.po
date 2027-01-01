@@ -409,11 +409,11 @@ msgstr "„{name}“ erlaubt keinen Fernzugriff."
 
 #: libs/kit/src/live.rs
 msgid "Version {version}, based on {base}"
-msgstr ""
+msgstr "Version {version}, basiert auf {base}"
 
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
-msgstr ""
+msgstr "Basiert auf {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

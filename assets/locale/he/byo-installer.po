@@ -77,7 +77,7 @@ msgstr "הזינו סיסמה"
 
 #: apps/installer/src/plan.rs
 msgid "This can’t be taken to the new system"
-msgstr ""
+msgstr "לא ניתן להעביר את זה למערכת החדשה"
 
 #: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
@@ -98,20 +98,20 @@ msgstr "אין יותר מספיק שטח פנוי בדיסק"
 #: apps/installer/src/window/devices.rs
 msgctxt "state"
 msgid "Set up"
-msgstr ""
+msgstr "מוגדר"
 
 #: apps/installer/src/window/devices.rs
 msgctxt "people"
 msgid "None"
-msgstr ""
+msgstr "אף אחד"
 
 #: apps/installer/src/window/devices.rs
 msgid "Local account"
-msgstr ""
+msgstr "חשבון מקומי"
 
 #: apps/installer/src/window/devices.rs
 msgid "Other devices"
-msgstr ""
+msgstr "מכשירים אחרים"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Device…"
@@ -123,11 +123,11 @@ msgstr "משפחה"
 
 #: apps/installer/src/window/devices.rs
 msgid "Add Family Member…"
-msgstr ""
+msgstr "הוספת בן או בת משפחה…"
 
 #: apps/installer/src/window/devices.rs
 msgid "This account is taken along to the installed system. You can change it in Settings at any time."
-msgstr ""
+msgstr "החשבון הזה עובר איתכם למערכת המותקנת. אפשר לשנות אותו בהגדרות בכל עת."
 
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
@@ -274,12 +274,12 @@ msgstr "הסיסמה שוב"
 
 #: apps/installer/src/window/draw.rs
 msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
-msgstr ""
+msgstr "btrfs מזהה קבצים פגומים ותומכת בתמונות מצב. ext4 פשוטה יותר וקיימת זמן רב יותר."
 
 #: apps/installer/src/window/draw.rs
 #: apps/installer/src/window.rs
 msgid "File system"
-msgstr ""
+msgstr "מערכת קבצים"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -320,87 +320,87 @@ msgstr "בהפעלה"
 
 #: apps/installer/src/window/look.rs
 msgid "Make It Yours"
-msgstr ""
+msgstr "בסגנון שלכם"
 
 #: apps/installer/src/window/look.rs
 msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
-msgstr ""
+msgstr "בחרו ערכת נושא, צבעים, סמלים ותמונת רקע בהגדרות. חלונות יכולים לעבור ל-Dock או לשורת המשימות."
 
 #: apps/installer/src/window/look.rs
 msgid "Apps for Every Day"
-msgstr ""
+msgstr "יישומים לכל יום"
 
 #: apps/installer/src/window/look.rs
 msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
-msgstr ""
+msgstr "דואר, לוחות שנה, תמונות, מפות, פתקים ועוד רבים אחרים כבר מותקנים."
 
 #: apps/installer/src/window/look.rs
 msgid "Your Devices Work Together"
-msgstr ""
+msgstr "המכשירים שלכם עובדים יחד"
 
 #: apps/installer/src/window/look.rs
 msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
-msgstr ""
+msgstr "העתיקו במכשיר אחד והדביקו באחר, שלחו קבצים ושתפו תיקיות עם משפחה וחברים."
 
 #: apps/installer/src/window/look.rs
 msgid "Private From the Start"
-msgstr ""
+msgstr "פרטי מההתחלה"
 
 #: apps/installer/src/window/look.rs
 msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
-msgstr ""
+msgstr "שום דבר לא נשלח לשירות מקוון לפני שתסכימו. יישומים אחרים שואלים לפני שהם משתמשים בלוחות השנה, באנשי הקשר או במסך שלכם."
 
 #: apps/installer/src/window/look.rs
 msgid "Keep Your Files Safe"
-msgstr ""
+msgstr "שמרו על הקבצים שלכם"
 
 #: apps/installer/src/window/look.rs
 msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
-msgstr ""
+msgstr "גיבויים מעתיק את הקבצים שלכם לדיסק, לתיקייה או למכשיר אחר, ומציג אותם כפי שהיו קודם."
 
 #: apps/installer/src/window/look.rs
 msgid "Other Apps Fit In"
-msgstr ""
+msgstr "גם יישומים אחרים משתלבים"
 
 #: apps/installer/src/window/look.rs
 msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
-msgstr ""
+msgstr "יישומים שנוצרו עבור GNOME ו-KDE מקבלים את אותם צבעים ופקדים כמו שאר שולחן העבודה."
 
 #: apps/installer/src/window/look.rs
 msgid "Find Out More"
-msgstr ""
+msgstr "לגלות עוד"
 
 #: apps/installer/src/window/look.rs
 msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
-msgstr ""
+msgstr "תפריט העזרה של כל יישום מסביר מה הוא יודע לעשות. בעזרה יש גם את דפי המדריך של כל הפקודות."
 
 #: apps/installer/src/window/look.rs
 msgid "Try it first"
-msgstr ""
+msgstr "קודם מנסים"
 
 #: apps/installer/src/window/look.rs
 msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
-msgstr ""
+msgstr "הכול עובד מהדיסק או מכונן ה-USB. השינויים שתבצעו יאבדו בהפעלה מחדש."
 
 #: apps/installer/src/window/look.rs
 msgid "Install {system} on a disk"
-msgstr ""
+msgstr "התקנת {system} על דיסק"
 
 #: apps/installer/src/window/look.rs
 msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
-msgstr ""
+msgstr "השתמשו בדיסק שלם, או רק במקום הפנוי בו לצד מערכת אחרת. שום דבר לא משתנה לפני שתסכימו בסוף."
 
 #: apps/installer/src/window/look.rs
 msgid "Keep working meanwhile"
-msgstr ""
+msgstr "ממשיכים לעבוד בינתיים"
 
 #: apps/installer/src/window/look.rs
 msgid "A few questions, and then the system is copied while you use other apps."
-msgstr ""
+msgstr "כמה שאלות, ואז המערכת מועתקת בזמן שאתם משתמשים ביישומים אחרים."
 
 #: apps/installer/src/window/look.rs
 msgid "Step {step, number} of {count, number}"
-msgstr ""
+msgstr "שלב {step, number} מתוך {count, number}"
 
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
@@ -416,7 +416,7 @@ msgstr "ברוכים הבאים"
 
 #: apps/installer/src/window.rs
 msgid "Summary"
-msgstr ""
+msgstr "סיכום"
 
 #: apps/installer/src/window.rs
 msgid "The passwords don’t match"
@@ -424,11 +424,11 @@ msgstr "הסיסמאות לא תואמות"
 
 #: apps/installer/src/window.rs
 msgid "Installation"
-msgstr ""
+msgstr "התקנה"
 
 #: apps/installer/src/window.rs
 msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
-msgstr ""
+msgstr "לא הותקן דבר, כי לא ניתן היה להכין לכך את חשבון המכשירים שלכם."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -484,7 +484,7 @@ msgstr "חשבון"
 
 #: apps/installer/src/window.rs
 msgid "Not set up"
-msgstr ""
+msgstr "לא מוגדר"
 
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."

@@ -421,11 +421,11 @@ msgstr "המכשיר ״{name}״ אינו מאפשר גישה מרחוק."
 
 #: libs/kit/src/live.rs
 msgid "Version {version}, based on {base}"
-msgstr ""
+msgstr "גרסה {version}, מבוססת על {base}"
 
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
-msgstr ""
+msgstr "מבוסס על {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"
