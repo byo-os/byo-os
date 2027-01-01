@@ -846,7 +846,7 @@ If the `key-bindings` object has `style=mac`, which it does by default (see
 | ⌘M                    | Minimize                              |
 | ⌘H                    | Minimize all windows of the app       |
 | ⌘Q                    | [Quit](../apps/APPS.md#one-app-however-many-processes) the app |
-| ⌃⌘F                   | Full screen, and back                 |
+| ⌃⌘F                   | Full screen, and back. Also F11 in apps on their own on Windows, GNOME and KDE |
 | ⌃⌥ and arrows         | Maximize, restore, left and right half. Two after each other are for a quarter |
 | ⌃⌥ and U, I, J, K     | Quarters                              |
 | ⌃⌥ and D, F, G        | Thirds                                |

@@ -1742,7 +1742,9 @@ impl Daemon {
             self.act("show-desktop", seat)?;
             return Ok(true);
         }
-        if ctrl && meta && !alt && key == "f" {
+        let is_pc = self.alone.is_some() && self.keys != KeyStyle::Mac;
+        let is_f11 = is_pc && key == "F11" && !(ctrl || meta || alt || flag(props, "mod-shift"));
+        if is_f11 || (ctrl && meta && !alt && key == "f") {
             match self.windows.get(id).map(|w| w.mode) {
                 Some(Mode::Fullscreen) => self.leave_full_screen(id)?,
                 _ => self.set_mode(id, Mode::Fullscreen)?,
@@ -1779,7 +1781,7 @@ impl Daemon {
         if self.alone.is_some() {
             // All windows are ours here, so nobody else has this for something. `byo-menus` shows it.
             let is_quit = ctrl && !alt && !meta && !flag(props, "mod-shift") && key == "q";
-            if is_quit && self.keys != KeyStyle::Mac {
+            if is_quit && is_pc {
                 self.quit(id)?;
                 return Ok(true);
             }

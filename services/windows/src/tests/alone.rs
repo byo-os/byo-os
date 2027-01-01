@@ -389,3 +389,16 @@ fn control_q_ends_the_app() {
     t.send("+key-bindings s:keys style=mac");
     has_no(&t.send(keys), "!close");
 }
+
+#[test]
+fn f11_fills_the_screen_and_goes_back() {
+    let mut t = plain();
+    t.open("a", "width=400 height=300");
+    let keys = "!keydown 0 app_-a-root key=F11 code=F11 seat=c:s";
+    t.send("+key-bindings s:keys style=mac");
+    has_no(&t.send(keys), ".fullscreen");
+    t.send("+key-bindings s:keys style=pc");
+    has(&t.send(keys), ".fullscreen app_-a-native");
+    resize(&mut t, "a", 1000, 800, "fullscreen");
+    has(&t.send(keys), ".restore app_-a-native");
+}
