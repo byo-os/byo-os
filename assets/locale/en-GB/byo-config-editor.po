@@ -1,0 +1,191 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/config-editor/src/known.rs
+msgid "Colors, sizes and icons"
+msgstr "Colours, sizes and icons"
+
+#: apps/config-editor/src/known.rs
+msgid "Color Meter"
+msgstr "Colour Meter"
+
+#: apps/config-editor/src/known.rs
+msgid "Customized toolbars"
+msgstr "Customised toolbars"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of selections and important controls, as #rrggbb. With “multicolor”, it’s blue, and apps and icons keep their own colors."
+msgstr "The colour of selections and important controls, as #rrggbb. With “multicolor”, it’s blue, and apps and icons keep their own colours."
+
+#: apps/config-editor/src/known.rs
+msgid "Let apps have their own accent colors. With “multicolor”, they do until you choose an accent color, and with “auto”, the theme decides about that."
+msgstr "Let apps have their own accent colours. With “multicolor”, they do until you choose an accent colour, and with “auto”, the theme decides about that."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether icons in toolbars have their own colors or the accent color. With “auto”, they have the accent color if you choose one."
+msgstr "Whether icons in toolbars have their own colours or the accent colour. With “auto”, they have the accent colour if you choose one."
+
+#: apps/config-editor/src/known.rs
+msgid "The color of these tiles, as #rrggbb. With “auto”, it fits the icon."
+msgstr "The colour of these tiles, as #rrggbb. With “auto”, it fits the icon."
+
+#: apps/config-editor/src/known.rs
+msgid "The icons in toolbars, buttons and sidebars. With “NudgeMonochrome”, they have the color of the text."
+msgstr "The icons in toolbars, buttons and sidebars. With “NudgeMonochrome”, they have the colour of the text."
+
+#: apps/config-editor/src/known.rs
+msgid "The color of the pointer, as #rrggbb. If empty, it’s black."
+msgstr "The colour of the pointer, as #rrggbb. If empty, it’s black."
+
+#: apps/config-editor/src/known.rs
+msgid "The accent color of the theme, such as “lake”. If empty, its first one."
+msgstr "The accent colour of the theme, such as “lake”. If empty, its first one."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redmond Classic, or its own colors, such as “face=#d5ccbb title=#008080”. If empty, its first one."
+msgstr "The colour scheme of the theme Redmond Classic, or its own colours, such as “face=#d5ccbb title=#008080”. If empty, its first one."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Cupertino Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "The colour scheme of the theme Cupertino Classic, or its own colours, such as “face=#e4dccc”. If empty, its first one."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redmond Vintage, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "The colour scheme of the theme Redmond Vintage, or its own colours, such as “face=#e4dccc”. If empty, its first one."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Cupertino Vintage, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "The colour scheme of the theme Cupertino Vintage, or its own colours, such as “face=#e4dccc”. If empty, its first one."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Mountain View Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "The colour scheme of the theme Mountain View Classic, or its own colours, such as “face=#e4dccc”. If empty, its first one."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Mountain View Studio, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "The colour scheme of the theme Mountain View Studio, or its own colours, such as “face=#e4dccc”. If empty, its first one."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Workstation Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "The colour scheme of the theme Workstation Classic, or its own colours, such as “face=#e4dccc”. If empty, its first one."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redwood Classic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "The colour scheme of the theme Redwood Classic, or its own colours, such as “face=#c8c8c8”. If empty, its first one."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Menlo Classic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "The colour scheme of the theme Menlo Classic, or its own colours, such as “face=#c8c8c8”. If empty, its first one."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Ceramic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "The colour scheme of the theme Ceramic, or its own colours, such as “face=#c8c8c8”. If empty, its first one."
+
+#: apps/config-editor/src/known.rs
+msgid "The position of app menus: at the top of the screen, in each window, or in a floating panel. If empty, the theme decides."
+msgstr "The position of app menus: at the top of the screen, in each window or in a floating panel. If empty, the theme decides."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the panel is as wide as the screen, only in its corners, or in the taskbar. If empty, the theme decides."
+msgstr "Whether the panel is as wide as the screen, only in its corners or in the taskbar. If empty, the theme decides."
+
+#: apps/config-editor/src/known.rs
+msgid "How dialogs of a window appear: as sheets below its toolbar, as separate windows in front of it, or as boxes in the middle of the screen. If empty, the theme decides."
+msgstr "How dialogues of a window appear: as sheets below its toolbar, as separate windows in front of it, or as boxes in the middle of the screen. If empty, the theme decides."
+
+#: apps/config-editor/src/known.rs
+msgid "How windows open, close and are minimized. With “outlines”, outlines fly between icons and windows, and with “title”, a title bar flies between windows and the taskbar. If empty, the theme decides."
+msgstr "How windows open, close and are minimised. With “outlines”, outlines fly between icons and windows, and with “title”, a title bar flies between windows and the taskbar. If empty, the theme decides."
+
+#: apps/config-editor/src/known.rs
+msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
+msgstr "What the button for the size of a window does: full screen, maximise or fit the window to its content. If empty, the theme decides."
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the frame around dialogs without a title bar, from 1 to 8 pixels. If empty, the theme decides."
+msgstr "The width of the frame around dialogues without a title bar, from 1 to 8 pixels. If empty, the theme decides."
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when you scroll past the end: content bounces (“on”), stretches, glows at the edge, or stops (“off”). If empty, the theme decides."
+msgstr "What happens when you scroll past the end: content bounces (“on”), stretches, glows at the edge or stops (“off”). If empty, the theme decides."
+
+#: apps/config-editor/src/known.rs
+msgid "Arrows on scroll bars: one at each end, both at the same end, or both on the thumb. If empty, the theme decides."
+msgstr "Arrows on scroll bars: one at each end, both at the same end or both on the thumb. If empty, the theme decides."
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, menus have space for check marks even if there are none. If empty, the theme decides."
+msgstr "With “always”, menus have space for tick marks even if there are none. If empty, the theme decides."
+
+#: apps/config-editor/src/known.rs
+msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
+msgstr "The style of tabs in windows and dialogues. If empty, the theme decides."
+
+#: apps/config-editor/src/known.rs
+msgid "What new windows open with: a new tab, the tabs from the last time, or the start page."
+msgstr "What new windows open with: a new tab, the tabs from the last time or the start page."
+
+#: apps/config-editor/src/known.rs
+msgid "The size of the sampled area, in pixels. The color is its average."
+msgstr "The size of the sampled area, in pixels. The colour is its average."
+
+#: apps/config-editor/src/known.rs
+msgid "The format of color values."
+msgstr "The format of colour values."
+
+#: apps/config-editor/src/known.rs
+msgid "The background color around the wallpaper, as #rrggbb."
+msgstr "The background colour around the wallpaper, as #rrggbb."
+
+#: apps/config-editor/src/known.rs
+msgid "A dock, a taskbar with a button for each window, or minimized windows as icons on the desktop. With “auto”, the theme decides."
+msgstr "A dock, a taskbar with a button for each window, or minimised windows as icons on the desktop. With “auto”, the theme decides."
+
+#: apps/config-editor/src/known.rs
+msgid "Minimize windows into the icon of their app."
+msgstr "Minimise windows into the icon of their app."
+
+#: apps/config-editor/src/known.rs
+msgid "Show distances in kilometers or miles."
+msgstr "Show distances in kilometres or miles."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the game in color."
+msgstr "Show the game in colour."
+
+#: apps/config-editor/src/known.rs
+msgid "With “color”, the logo in the menu bar is shown in color."
+msgstr "With “color”, the logo in the menu bar is shown in colour."
+
+#: apps/config-editor/src/known.rs
+msgid "The colors of articles and books."
+msgstr "The colours of articles and books."
+
+#: apps/config-editor/src/known.rs
+msgid "The color of rising prices. Falling prices have the other color."
+msgstr "The colour of rising prices. Falling prices have the other colour."
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
+msgstr "The hot corner at the top left: show all windows, the windows of the app or the desktop."
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
+msgstr "The hot corner at the top right: show all windows, the windows of the app or the desktop."
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
+msgstr "The hot corner at the bottom left: show all windows, the windows of the app or the desktop."
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
+msgstr "The hot corner at the bottom right: show all windows, the windows of the app or the desktop."
+
+#: apps/config-editor/src/known.rs
+msgid "What rewrites and translates text: “off”, “server”, or an engine or agent such as “engine:ollama” or “agent:claude”."
+msgstr "What rewrites and translates text: “off”, “server” or an engine or agent such as “engine:ollama” or “agent:claude”."

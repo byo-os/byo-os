@@ -5,3 +5,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en_GB\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "The change wasn’t authorised."
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "The installation can’t be stopped any more."
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "Names can’t end with a full stop or a space"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "Summarise"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "this volume can’t be moved to the Bin"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "this volume has no Bin"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "you don’t have permission to use the Bin of this volume"
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "The Bin is on another volume."

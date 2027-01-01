@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The license
+#: services/components/list/input-dictionaries.toml
+msgid "Several free licenses, including CC BY-SA 3.0"
+msgstr "Several free licences, including CC BY-SA 3.0"
+
+#. The license
+#: services/components/list/lexicon.toml
+msgid "Synlex license"
+msgstr "Synlex licence"
+
+#. More about a program or a dictionary
+#: services/components/list/syncthing.toml
+msgid "It runs in the background while a folder is synchronized. Folders with other people need version 2.2 or later."
+msgstr "It runs in the background while a folder is synchronised. Folders with other people need version 2.2 or later."

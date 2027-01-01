@@ -5,3 +5,93 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en_GB\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. What an app is for
+#: apps/contacts/app.toml
+msgid "Addresses, phone numbers, and birthdays"
+msgstr "Addresses, phone numbers and birthdays"
+
+#. What an app is for
+#: apps/agenda/app.toml
+msgid "Events, birthdays, and schedules"
+msgstr "Events, birthdays and schedules"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/calculator/app.toml
+msgid "math;arithmetic;scientific;hexadecimal;binary;octal;sum"
+msgstr "math;maths;arithmetic;scientific;hexadecimal;binary;octal;sum"
+
+#. The name of an app
+#: apps/color-meter/app.toml
+msgid "Color Meter"
+msgstr "Colour Meter"
+
+#. What kind of app it is
+#: apps/color-meter/app.toml
+msgid "Screen Color Picker"
+msgstr "Screen Colour Picker"
+
+#. What an app is for
+#: apps/color-meter/app.toml
+msgid "View and copy the color of anything on the screen"
+msgstr "View and copy the colour of anything on the screen"
+
+#. What an app is for
+#: apps/gallery/app.toml
+msgid "See and try all controls, lists and dialogs"
+msgstr "See and try all controls, lists and dialogues"
+
+#. What kind of app it is
+#: apps/disk-usage/app.toml
+msgid "Disk Space Analyzer"
+msgstr "Disk Space Analyser"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/disk-usage/app.toml
+msgid "disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective"
+msgstr "disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;analyser;windirstat;baobab;grandperspective"
+
+#. What an app is for
+#: apps/explorer/app.toml
+msgid "Browse and organize your files"
+msgstr "Browse and organise your files"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/explorer/app.toml
+msgid "folder;explorer;finder;directory;browse;copy;move;delete;trash"
+msgstr "folder;explorer;finder;directory;browse;copy;move;delete;trash;bin"
+
+#. The name of an app
+#: apps/licenses/app.toml
+msgid "Licenses"
+msgstr "Licences"
+
+#. What an app is for
+#: apps/licenses/app.toml
+msgid "See who made the software and fonts on this computer, and their licenses"
+msgstr "See who made the software and fonts on this computer, and their licences"
+
+#. What an app is for
+#: apps/notes/app.toml
+msgid "Write and organize notes"
+msgstr "Write and organise notes"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/paint/app.toml
+msgid "draw;paint;picture;image;bitmap;brush;pencil;color;crop;resize;canvas;pixel;png;jpeg;bmp;webp"
+msgstr "draw;paint;picture;image;bitmap;brush;pencil;color;colour;crop;resize;canvas;pixel;png;jpeg;bmp;webp"
+
+#. What an app is for
+#: apps/panel/app.toml
+msgid "The clock, notifications, and what the computer is doing"
+msgstr "The clock, notifications and what the computer is doing"
+
+#. What an app is for
+#: apps/preferences/app.toml
+msgid "Customize your system"
+msgstr "Customise your system"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translations/app.toml
+msgid "translation;translate;localization;gettext;po;pot;catalog;language;strings"
+msgstr "translation;translate;localization;localisation;gettext;po;pot;catalog;catalogue;language;strings"

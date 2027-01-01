@@ -1,0 +1,412 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_419\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "Navegador"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "No hay contraseñas guardadas para {site}"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "Selecciona primero el campo de nombre de usuario o contraseña"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "Abrir sitio web"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "Buscar con {engine}"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "El motor del navegador se cerró inesperadamente varias veces."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "Páginas web e imágenes"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "Todos los archivos"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "“{name}” ya está instalado como app"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "Para quitarlo, ábrelo y elige Archivo > Quitar app…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "No se puede instalar la app: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "El servicio de contraseñas no está disponible"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "Nueva ventana privada"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "Abrir ubicación…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "Abrir archivo…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "Volver a abrir pestaña cerrada"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "Instalar como app…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "Pegar con el mismo estilo"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "Completar contraseña…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "Recargar página"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "Forzar recarga"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "Detener carga"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "Pantalla completa"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "Mostrar pestañas en la barra lateral"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "Silenciar pestaña"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "Mostrar código fuente de la página"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Historial"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "Mostrar todo el historial"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "Volver a abrir las pestañas de la última vez"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "Borrar historial"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "Marcadores"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "Agregar página a marcadores"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "Mostrar pestaña anterior"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "Mostrar pestaña siguiente"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "Mostrar todas las pestañas"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "Fijar pestaña"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "Atrás y adelante"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "Quitar marcador"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "Marcador"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "Privado: busca o ingresa una dirección"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "Busca o ingresa una dirección"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "Buscar en la página"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "No se encontró"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} de {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "No se pueden mostrar páginas"
+
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "Navegación privada"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "No se guardan el historial ni las cookies. Los sitios web, tu empresa y tu proveedor de internet pueden seguir viendo lo que visitas."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "Aquí aparecen tus marcadores y los sitios web que visitas con frecuencia"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "Marcadores"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "Visitados con frecuencia"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "Volver a abrir la pestaña de la última vez"
+msgstr[1] "Volver a abrir {count} pestañas de la última vez"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "Historial"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "No hay historial"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "Instalar como app"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "Verificando {site}…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "Esta app ya está instalada. Se actualizarán su nombre, su ícono y otros detalles."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "La app tendrá su propia ventana y su propio ícono."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "Este sitio web no está diseñado como app, pero puede tener igualmente su propia ventana y su propio ícono."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "Puede que tengas que volver a iniciar sesión, porque las apps no comparten datos con el navegador."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "Abrir enlace en una pestaña nueva"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "Abrir enlace en una ventana nueva"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "Abrir enlace en una ventana privada"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "Copiar enlace"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "Guardar enlace como…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "Abrir imagen en una pestaña nueva"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "Guardar imagen como…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Copiar imagen"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "Activar sonido"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "Dejar de repetir"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "Repetir"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "Ocultar controles"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "Mostrar controles"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "Abrir en una pestaña nueva"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "Buscar “{words}” en la web"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "Consultar selección"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "Empezar a leer en voz alta"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Dejar de leer en voz alta"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "Iniciar dictado"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "Pestaña nueva"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "Las pestañas de la última vez"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "Página de inicio"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "Igual que en el escritorio"
+
+#: apps/browser/src/settings.rs
+msgid "Standard"
+msgstr "Estándar"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "Mover la página"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "Mostrar una flecha"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "Al iniciar, abrir"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "Mostrar las pestañas en la barra lateral"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "Deslizar para ir atrás o adelante"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "Guardar descargas en"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "Carpeta de descargas"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "Motor de búsqueda"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "Mostrar sugerencias de búsqueda"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "Envía lo que escribes al motor de búsqueda"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "Sitios web"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "Bloquear ventanas emergentes"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "Habilitar JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "Muchos sitios web no funcionan sin él"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "Botones y campos de texto"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "Permite que los sitios web detecten tu tema, salvo en ventanas privadas"

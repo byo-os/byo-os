@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t allow these things without asking. Clear the checkboxes, then try again."
+msgstr "Can’t allow these things without asking. Clear the tickboxes, then try again."
+
+#: services/devices/pages/src/begin.rs
+msgid "Only letters from a to z, digits, dots, and dashes"
+msgstr "Only letters from a to z, digits, dots and dashes"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share files, the clipboard, and notifications between them."
+msgstr "Share files, the clipboard and notifications between them."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "This is your only device. If you lose it, you can’t recover your account without a trusted person, a password, or a Recovery Kit."
+msgstr "This is your only device. If you lose it, you can’t recover your account without a trusted person, a password or a Recovery Kit."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You always see in Settings what they have decided. Nobody can secretly see your screen, files, or messages."
+msgstr "You always see in Settings what they have decided. Nobody can secretly see your screen, files or messages."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "To leave, make someone else an organizer first."
+msgstr "To leave, make someone else an organiser first."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults can also help you recover your account. They can’t see your screen, files, or messages without this device showing it while it happens."
+msgstr "Adults can also help you recover your account. They can’t see your screen, files or messages without this device showing it while it happens."
+
+#: services/devices/pages/src/draw/help.rs
+msgid "They can change settings, install apps, and restart this device, also when nobody is here."
+msgstr "They can change settings, install apps and restart this device, also when nobody is here."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept only if you know who this is. They can then see when you’re online, write to you, and ask to send you files."
+msgstr "Accept only if you know who this is. They can then see when you’re online, write to you and ask to send you files."
+
+#: services/devices/pages/src/family.rs
+msgid "Organizer"
+msgstr "Organiser"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an organizer} team {{name} invites you to the team “{group}” as an organizer} other {{name} invites you to the group “{group}” as an organizer}}"
+msgstr "{kind, select, family {{name} invites you to the family “{group}” as an organiser} team {{name} invites you to the team “{group}” as an organiser} other {{name} invites you to the group “{group}” as an organiser}}"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an organizer"
+msgstr "An organiser wants you to be an organiser"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an adult"
+msgstr "An organiser wants you to be an adult"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a child"
+msgstr "An organiser wants you to be a child"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an administrator"
+msgstr "An organiser wants you to be an administrator"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a member"
+msgstr "An organiser wants you to be a member"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me files, links, and text"
+msgstr "Send me files, links and text"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronize settings and themes"
+msgstr "Synchronise settings and themes"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronized settings"
+msgstr "Synchronised settings"
+
+#: services/devices/pages/src/features.rs
+msgid "Use the terminal, apps, and all files"
+msgstr "Use the terminal, apps and all files"
+
+#: services/devices/pages/src/features.rs
+msgid "Used the terminal, apps, or files"
+msgstr "Used the terminal, apps or files"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an organizer of the family?} team {Make “{name}” an organizer of the team?} other {Make “{name}” an organizer of the group?}}"
+msgstr "{kind, select, family {Make “{name}” an organiser of the family?} team {Make “{name}” an organiser of the team?} other {Make “{name}” an organiser of the group?}}"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An administrator of your team has this code. They can then change settings, install apps, and restart this device, also when nobody is here."
+msgstr "An administrator of your team has this code. They can then change settings, install apps and restart this device, also when nobody is here."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your devices also find each other elsewhere. The server sees their network addresses, which of them connect, when, and how much they send. It can’t read what they send, or add a device, unless whoever runs it guesses a password that you have set for your account."
+msgstr "Your devices also find each other elsewhere. The server sees their network addresses, which of them connect, when and how much they send. It can’t read what they send, or add a device, unless whoever runs it guesses a password that you have set for your account."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Tell this code only to someone you know. Nobody from a bank, a store, or a software company calls to ask for this."
+msgstr "Tell this code only to someone you know. Nobody from a bank, a shop or a software company calls to ask for this."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever you choose can change settings, install apps, and restart this device, also when nobody is here. You see what they did, and can end this at any time."
+msgstr "Whoever you choose can change settings, install apps and restart this device, also when nobody is here. You see what they did, and can end this at any time."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The guest opens Devices, chooses Add Device…, and scans this code, or enters it as text. Everyone who has it can use it."
+msgstr "The guest opens Devices, chooses Add Device… and scans this code, or enters it as text. Everyone who has it can use it."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the other device, open Settings, and choose Set Up Account, Sign In…, and Another Device. Never give this code to someone else."
+msgstr "On the other device, open Settings, and choose Set Up Account, Sign In… and Another Device. Never give this code to someone else."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The people, groups, and shared folders that you have here come along. The account that this device has now ends if no other device uses it."
+msgstr "The people, groups and shared folders that you have here come along. The account that this device has now ends if no other device uses it."
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can see when you’re online, write to you, and ask to send you files. Everything else is asked first, or isn’t allowed."
+msgstr "They can see when you’re online, write to you and ask to send you files. Everything else is asked first, or isn’t allowed."
+
+#: services/devices/pages/src/steps.rs
+msgid "It can’t connect to your devices any more, and loses everything that is synchronized. You can’t ring or lock this device afterwards."
+msgstr "It can’t connect to your devices any more, and loses everything that is synchronised. You can’t ring or lock this device afterwards."
+
+#: services/devices/pages/src/tasks.rs
+msgid "Apps may close, and the device may have to be restarted afterward."
+msgstr "Apps may close, and the device may have to be restarted afterwards."
+
+#: services/devices/pages/src/words.rs
+msgid "This was canceled on the other device."
+msgstr "This was cancelled on the other device."
+
+#: services/devices/pages/src/words.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "You’re the only organiser. Make someone else an organiser first."

@@ -6,109 +6,538 @@ msgstr ""
 "Language: es_419\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "Programas"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "Diccionarios"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "Voces"
+
+#: libs/kit/src/component/list.rs
+msgid "Speech Models"
+msgstr "Modelos de voz"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "Fuentes"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "“{name}” necesita una URL https, un SHA-256 y un nombre"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "Instala {name} para {to} ejecutando {command} en una terminal."
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "Instala {name} para {to}. Disponible en {website}."
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "Este comando requiere Homebrew, que no está instalado. Puedes obtenerlo en brew.sh."
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "El cambio no se autorizó."
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "El sistema no tiene forma de pedir una contraseña aquí."
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "Error desconocido"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "Es posible que el sistema pida antes una contraseña."
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "Deteniendo…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "La instalación ya no se puede detener."
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew ejecuta este comando:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "Instala el paquete “{name}” de Nixpkgs solo para tu cuenta. También puedes ejecutar este comando en una terminal y volver a intentarlo:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "Instala el paquete “{name}” y sus dependencias desde los orígenes de software del sistema."
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "También puedes ejecutar este comando en una terminal y volver a intentarlo:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "Ejecuta este comando en una terminal y vuelve a intentarlo."
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} no ofrece {name} para esta computadora."
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "Instala {name} con el administrador de paquetes del sistema y vuelve a intentarlo."
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "Descargando {name}…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "Instalando {name}…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "Instala {name} para {to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "Menos información"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "Ocultar instrucciones"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "Mostrar instrucciones"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "Administrar componentes…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "Descargando…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "Instalando…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "No se pudo descargar {name}: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "No se pudo instalar {name}: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "Solo se pregunta una vez. Puedes cambiarlo en Configuración."
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "Ocultar detalles"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "Mostrar detalles"
+
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} vez"
+msgstr[1] "{count} veces"
+
 #: libs/kit/src/dates.rs
 msgid "yesterday at {clock}"
-msgstr ""
+msgstr "ayer a las {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "today at {clock}"
-msgstr ""
+msgstr "hoy a las {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "tomorrow at {clock}"
-msgstr ""
+msgstr "mañana a las {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "Sinónimos"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "Antónimos"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "Similares"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "Más generales"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "Más específicos"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "Relacionados"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "Véase también"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "Quizás quisiste decir"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "no es un archivo"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "Los nombres no pueden contener < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "Los nombres no pueden terminar con un punto o un espacio"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "Este nombre está reservado por Windows"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "Los nombres no pueden contener “/”"
+
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "Público"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "Quitar {what}"
 
 #: libs/kit/src/formats.rs
 msgid "just now"
-msgstr ""
+msgstr "hace un momento"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute ago"
 msgid_plural "{count} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "hace {count} minuto"
+msgstr[1] "hace {count} minutos"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "hace {count} hora"
+msgstr[1] "hace {count} horas"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "hace {count} día"
+msgstr[1] "hace {count} días"
 
 #: libs/kit/src/formats.rs
 msgid "{count} month ago"
 msgid_plural "{count} months ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "hace {count} mes"
+msgstr[1] "hace {count} meses"
 
 #: libs/kit/src/formats.rs
 msgid "{count} year ago"
 msgid_plural "{count} years ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "hace {count} año"
+msgstr[1] "hace {count} años"
 
 #. After the names of people or things: “Ana, Ben and 3 more”
 #: libs/kit/src/formats.rs
 msgid "{count} more"
 msgid_plural "{count} more"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} más"
+msgstr[1] "{count} más"
 
 #. Two of a list with more than two things
 #: libs/kit/src/formats.rs
 msgid "{start}, {next}"
-msgstr ""
+msgstr "{start}, {next}"
 
 #. The end of a list of things
 #: libs/kit/src/formats.rs
 msgid "{start} and {last}"
-msgstr ""
+msgstr "{start} y {last}"
 
 #: libs/kit/src/formats.rs
 msgid "{count} byte"
 msgid_plural "{count} bytes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} byte"
+msgstr[1] "{count} bytes"
 
 #. How much is done or used: “3.1 of 16.0 GB”
 #: libs/kit/src/formats.rs
 msgid "{done} of {total}"
-msgstr ""
+msgstr "{done} de {total}"
 
 #: libs/kit/src/formats.rs
 msgid "a few seconds remaining"
-msgstr ""
+msgstr "quedan unos segundos"
 
 #: libs/kit/src/formats.rs
 msgid "{count} second remaining"
 msgid_plural "{count} seconds remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} segundo restante"
+msgstr[1] "{count} segundos restantes"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute remaining"
 msgid_plural "{count} minutes remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} minuto restante"
+msgstr[1] "{count} minutos restantes"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour remaining"
 msgid_plural "{count} hours remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} hora restante"
+msgstr[1] "{count} horas restantes"
 
 #. Both are short, as in “2 h 15 min”.
 #: libs/kit/src/formats.rs
 msgid "{hours} h {minutes} min remaining"
-msgstr ""
+msgstr "{hours} h {minutes} min restantes"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day remaining"
 msgid_plural "{count} days remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} día restante"
+msgstr[1] "{count} días restantes"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "Contactos"
+
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "Eventos"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "Recordatorios"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "Correo"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "Mensajes"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "Marcadores"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "Historial"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "Otros dispositivos"
+
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "En reposo"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "Sin conexión"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "Laptop"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "Computadora de escritorio"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "Tableta"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "Servidor"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "Dispositivo sin nombre"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "El servicio de conexiones remotas no se está ejecutando."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "“{name}” ya no está vinculado con este dispositivo."
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "No se pudo conectar con “{name}”."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "“{name}” no permite el acceso remoto."
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "Configuración de {app}"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "Elige una carpeta"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "Barra lateral"
+
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "Corregir"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "Reescribir"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "Hacer más conciso"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "Hacer más cercano"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "Hacer más profesional"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "El texto cambió"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "El texto original cambió entretanto, así que no se reemplazó."
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "El texto es demasiado largo"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "Selecciona una parte más corta."
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "Las herramientas de escritura no están disponibles"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "Revisa la configuración de las herramientas de escritura."
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "Consultar “{text}”"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "Describir el cambio…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "Resumir"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "Abrir en Traductor"
+
+#: libs/kit/src/text_tools.rs
+msgid "Translate"
+msgstr "Traductor"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "Herramientas de escritura"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "Dejar de leer en voz alta"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "Leer selección en voz alta"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "Leer texto en voz alta"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "Iniciar dictado"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "no se puede mover este volumen a la papelera"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "este volumen no tiene papelera"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "no tienes permiso para usar la papelera de este volumen"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "No tienes permiso."
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "El elemento ya no existe."
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "El volumen es de solo lectura."
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "Ya existe un elemento con este nombre."
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "El elemento está en uso."
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "La papelera está en otro volumen."
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "No hay nada que deshacer."
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "Otro programa hizo cambios después, así que no se puede deshacer."

@@ -1,0 +1,194 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_419\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "La ruta debe ser absoluta"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "No font was specified"
+msgstr "No se indicó ninguna fuente"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "This font isn’t installed"
+msgstr "Esta fuente no está instalada"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "Sin serifa"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "Con serifa"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "Monoespaciadas"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "Manuscritas"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "Símbolos"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Emojis"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "Fuente del sistema"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "Monoespaciada del sistema"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "Todas las fuentes"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "Usadas recientemente"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} cursiva"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "Normal"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "Cursiva"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "Negrita"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "Negrita cursiva"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "No hay fuentes"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "El archivo está incompleto"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "Este archivo no es una fuente"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "El archivo no tiene fuentes o tiene demasiadas"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "Las fuentes web (WOFF) no se pueden instalar. Usa la versión TTF u OTF de esta fuente"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "El archivo es demasiado grande"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "La fuente está dañada o no es compatible"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "La fuente no tiene caracteres"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "La fuente no tiene caracteres que se puedan escribir"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "La fuente no tiene nombre"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "Una de las fuentes de este archivo está dañada"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "El archivo no contiene esta fuente"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "El nombre del archivo tiene caracteres no compatibles"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "“{name}” ya existe"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "“{name}” ya no está en la papelera"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "El archivo no tiene nombre"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "No se pueden instalar archivos cuyo nombre empiece con un punto"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "“{font}” es una fuente del sistema y no se puede cambiar"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "No se movió “{name}” a la papelera"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "“{file}” es un enlace simbólico y no se puede mover"
+
+#: services/fonts/src/main.rs
+msgid "Fonts are still loading"
+msgstr "Las fuentes todavía se están cargando"
+
+#: services/fonts/src/main.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Demasiadas solicitudes a la vez. Vuelve a intentarlo dentro de un momento"
+
+#: services/fonts/src/main.rs
+msgid "No files were specified"
+msgstr "No se indicó ningún archivo"
+
+#: services/fonts/src/main.rs
+msgid "The paths have to be absolute"
+msgstr "Las rutas deben ser absolutas"
+
+#: services/fonts/src/main.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Solo se pueden instalar {count} archivos a la vez"
+
+#: services/fonts/src/main.rs
+msgid "Installing fonts"
+msgstr "Instalando fuentes"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "Fuentes"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "Elegir"

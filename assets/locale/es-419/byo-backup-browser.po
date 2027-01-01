@@ -1,0 +1,798 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_419\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "Agregar ubicación…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "Ofrecer almacenamiento…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "Guardar clave de los respaldos…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "Elegir contraseña…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "Respaldo"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "Respaldar ahora"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "Pausar durante un día"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "Quitar ubicación…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Historial"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "Mostrar archivos"
+
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "Anterior"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "Posterior"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "Restaurar"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "Restaurar en…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "Restaurar todos los archivos…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "Pantalla completa"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "Respaldos"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "Agregar ubicación"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "Archivos respaldados"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "Respaldos de otras personas"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "Quitar ubicación"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "Respaldando… {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "Respaldando…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "El respaldo falló"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "Aún no hay respaldos"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "El servicio de respaldos no se está ejecutando"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "Respaldar de todos modos"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "Respaldo"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "Mira tus archivos como estaban y restáuralos."
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "Versiones anteriores"
+
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "Aún no hay ninguna"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "Último respaldo"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "En pausa hasta {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "Solo cuando lo inicies"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "Lo antes posible"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "Próximo respaldo"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "Respaldo más antiguo"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "Tus archivos"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{free} de {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "Disponible"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "Tus dispositivos pueden abrir los respaldos. La clave también los abre."
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "Solo esta computadora puede abrir los respaldos. Si la pierdes, necesitarás la clave."
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "Clave de los respaldos"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "Otros usuarios o programas no permiten el acceso a ellos."
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "Archivos sin respaldo"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "Se eliminaron allí; no lo hizo esta computadora."
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "Respaldos que desaparecieron"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "Alguien tiene que confirmarlo"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "Permitir inmediatamente"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "Permitir después de 1 día"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "Permitir después de 3 días"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "Permitir después de 7 días"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "Permitir después de 14 días"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "Tras recuperar la cuenta"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "Si pierdes todos tus dispositivos, el nuevo dispositivo en el que recuperes tu cuenta podrá restaurar estos respaldos."
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "“{device}” quiere leer estos respaldos"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "Se recuperó tu cuenta en él."
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "Respalda esta computadora"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "Elige dónde guardar copias encriptadas de tus archivos. Después, todo es automático."
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "Configurando…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "Discos"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "{free} de {total} disponibles"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "Usar"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "Es más seguro un disco que no esté en esta computadora."
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "Otra carpeta"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "Sin conexión"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "No hay suficiente espacio libre"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "{size} disponibles"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "Verificando…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}, {state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "Instala la versión 0.17 o posterior."
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "Para respaldar en dispositivos se necesita una versión más reciente de restic"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "Restaurar desde otra computadora"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "Disco o carpeta"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "Computadora desconocida"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "En “{device}”, {size}, {time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "Puedes solicitar allí restaurar los respaldos."
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "Puedes solicitar allí restaurar los respaldos. Tarda {count} día."
+msgstr[1] "Puedes solicitar allí restaurar los respaldos. Tarda {count} días."
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "Disponible desde {time}"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "Uno de tus dispositivos lo rechazó."
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "Alguien tiene que confirmar allí antes esta computadora."
+
+#: apps/backup/src/draw.rs
+msgid "Ask"
+msgstr "Solicitar"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{size} en {count} archivo"
+msgstr[1] "{size} en {count} archivos"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "Calculando…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "Con respaldo"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "Carpeta de inicio"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "Por ejemplo, una de otro disco"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "Otras carpetas"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "Incluir también"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "Nunca se respaldan las cachés, la papelera ni lo que se puede volver a descargar o generar."
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "Sin respaldo"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "Excluir…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "Tus otros dispositivos, o personas de confianza, pueden guardar sus respaldos en esta computadora. Están encriptados, así que no puedes leerlos."
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "Almacenamiento para otros"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}” no está conectado."
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "{size} en uso"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "Cambiar tamaño…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "Dejar de ofrecer…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "Aún no hay respaldos"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "Dispositivo desconocido"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}, última conexión: {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "Restaurar eliminados…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "Buscando versiones anteriores…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "No hay otras versiones de esta carpeta"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} de {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "Respaldar en “{name}”"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "Respaldar"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "Elegida por ti"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "Se crea una segura para ti."
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "Esta contraseña abre tus respaldos si pierdes esta computadora. Guárdala en otro lugar y no se la muestres a nadie."
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "Código QR"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "Clave de los respaldos"
+
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "Para"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "Hasta"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "Esta computadora"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name} ({size} disponibles)"
+
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "Ofrecer"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "Ofrecer almacenamiento"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "Contraseña:"
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "solo en el código de abajo"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "Esta página abre los respaldos de tu computadora si la pierdes."
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "En una computadora nueva, abre Respaldos, elige “Agregar ubicación” y selecciona el disco o dispositivo que tiene el respaldo. Después ingresa esta contraseña o escanea el código."
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "Cualquiera que tenga esta página y tu respaldo puede leer tus archivos. Guárdala en un lugar seguro."
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "Mis dispositivos"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "El servicio de respaldos no responde."
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "La contraseña no es correcta"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "Este respaldo tiene una contraseña"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "Ingresa la contraseña de la clave de los respaldos de la otra computadora."
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "No se puede abrir el respaldo"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "No se pueden configurar los respaldos"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "No se pueden restaurar los archivos"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "No se puede mostrar la clave de los respaldos"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "Se usa para todos los respaldos que configures a partir de ahora. Sin ella, nadie puede abrirlos, así que guárdala en un lugar seguro."
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "Tu contraseña está definida"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "No se puede usar esta contraseña"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "El dispositivo no tiene conexión."
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "Solo puedes cambiarlo en el propio dispositivo."
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "El otro dispositivo tiene una versión anterior de BYO/OS."
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "El servicio de dispositivos conectados no se está ejecutando."
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "Se produjo un error. Vuelve a intentarlo."
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "No fue necesario restaurar {count} archivo."
+msgstr[1] "No fue necesario restaurar {count} archivos."
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "{count} archivo recibió otro nombre porque ya hay uno distinto con el mismo nombre."
+msgstr[1] "{count} archivos recibieron otro nombre porque ya hay uno distinto con el mismo nombre."
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "Para usar la configuración restaurada, cierra sesión y vuelve a iniciarla."
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "No se pudo restaurar {count} archivo."
+msgstr[1] "No se pudieron restaurar {count} archivos."
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "{count} archivo restaurado"
+msgstr[1] "{count} archivos restaurados"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "No se puede cambiar el tamaño"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "Ingresa un número entero de al menos 1 GB."
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "Elige una carpeta para los respaldos"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "Elige un disco o una carpeta con un respaldo"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "Excluir una carpeta"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "Excluir"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "Agregar una carpeta"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "Restaurar en"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "No se puede usar esta carpeta"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "Elige una carpeta de esta computadora."
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "No se puede cambiar lo que ocurre tras recuperar la cuenta"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "Guardar clave de los respaldos"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "No se puede imprimir la clave de los respaldos"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "No se puede guardar la clave de los respaldos"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "Hay {size} en uso. Ingresa el nuevo tamaño en GB."
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "Cambiar el tamaño para “{name}”"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "Tamaño en GB"
+
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "Cambiar"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "¿Dejar de guardar respaldos de tus dispositivos?"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "¿Dejar de ofrecer almacenamiento a “{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "Se eliminarán definitivamente todos sus respaldos de esta computadora."
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "Eliminar respaldos"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "¿Restaurar los respaldos eliminados de “{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "Se recuperará {count} elemento eliminado desde {time}. Ocupará más espacio, pero no causa ningún daño."
+msgstr[1] "Se recuperarán los {count} elementos eliminados desde {time}. Ocuparán más espacio, pero no causan ningún daño."
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "¿Eliminar los respaldos de “{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "Se eliminarán definitivamente. El dispositivo podrá volver a empezar con un respaldo nuevo."
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "Normalmente se crea una contraseña segura para ti. Si eliges la tuya y la olvidas, nadie podrá abrir tus respaldos. Necesita al menos 12 caracteres."
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "Elige una contraseña para tus respaldos"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "Elegir"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "¿Quitar “{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "No se elimina nada. Puedes volver a agregarlo más adelante."
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "No se harán más respaldos allí. Los que ya hay no se eliminan, pero necesitarás su contraseña para abrirlos."
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "¿Restaurar todos los archivos de “{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "El respaldo más reciente se copia en tu carpeta de inicio. Los archivos que ya hay se conservan, pero la configuración se reemplaza por la del respaldo."
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "No se pueden solicitar los respaldos"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "No se puede rechazar"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "No se puede abrir el archivo"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "Respaldar automáticamente"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "Respaldar con batería"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "Siempre que esté por encima del 50%"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "Usar redes que pueden tener un costo"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "Velocidad de subida"
+
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "Ilimitada"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/s"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/s"

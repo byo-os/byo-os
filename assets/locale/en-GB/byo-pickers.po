@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgid "Gray"
+msgstr "Grey"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "Add Colour to Palette"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "Colours"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "No Colours"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "Pick Colour from Screen"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "Previous Colour"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "Save Colour"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "My Colours"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "Choose Colour"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "Show Colours…"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "Aubergine"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "Harbour fog"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "Cancelled"
