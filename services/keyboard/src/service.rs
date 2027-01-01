@@ -484,7 +484,11 @@ impl Service {
     fn set(&mut self, key: &str, value: &str) {
         if self.options.set(key, value) {
             match key {
-                "show" => self.update_frame(),
+                "show" => {
+                    // Who changes that wants to see it.
+                    self.is_dismissed = false;
+                    self.update_frame();
+                }
                 "capitals" => self.update_shift(),
                 "function-keys" => self.desk.has_functions = value == "true",
                 _ => {}

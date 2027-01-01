@@ -46,6 +46,10 @@ pub struct Controls {
     /// Notifications are only in their list.
     pub is_quiet: bool,
     pub is_open: bool,
+    /// When the keyboard on the screen is there, as the setting says
+    pub keyboard: String,
+    /// What that was before someone wanted it always
+    usual_keyboard: String,
     /// What a key has changed, until when that is shown
     hint: Option<(Hint, Instant)>,
     /// What was asked for, by object
@@ -134,7 +138,32 @@ pub fn battery_text(battery: &Object) -> String {
     }
 }
 
+/// The setting for the keyboard on the screen if that is always there, also if nothing takes text
+const PINNED: &str = "pinned";
+
 impl Controls {
+    pub fn is_keyboard_pinned(&self) -> bool {
+        self.keyboard == PINNED
+    }
+
+    /// The setting says when it is there.
+    pub fn hear_keyboard(&mut self, value: &str) {
+        if value != PINNED {
+            self.usual_keyboard = value.to_owned();
+        }
+        self.keyboard = value.to_owned();
+    }
+
+    /// Have the keyboard there always, or as it was before. Returns the new value of the setting.
+    pub fn pin_keyboard(&mut self, is_pinned: bool) -> String {
+        self.keyboard = match is_pinned {
+            true => PINNED.to_owned(),
+            false if self.usual_keyboard.is_empty() => "auto".to_owned(),
+            false => self.usual_keyboard.clone(),
+        };
+        self.keyboard.clone()
+    }
+
     /// How loud or bright something is, or is about to be
     pub fn level(&self, object: &Object, name: &str) -> f64 {
         match self.wanted.get(&object.id) {
@@ -386,6 +415,10 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
     let icon = "sf:bell.slash.fill fd:notifications-disabled";
     let is_quiet = controls.is_quiet;
     radios += &switch("ctl-quiet", icon, "Do Not Disturb", "", is_quiet, look);
+    let icon = "sf:keyboard fd:input-keyboard-virtual";
+    let is_pinned = controls.is_keyboard_pinned();
+    let label = "Always Show Keyboard";
+    radios += &switch("ctl-keyboard", icon, label, "", is_pinned, look);
     groups.push(radios);
 
     let mut levels = String::new();

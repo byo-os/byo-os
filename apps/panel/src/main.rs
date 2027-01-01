@@ -211,6 +211,12 @@ impl<W: Write> Panel<W> {
                 Prop::val("default", "false"),
             ];
             em.upsert("setting", "quiet", &quiet)?;
+            let keyboard = [
+                Prop::val("domain", "keyboard"),
+                Prop::val("key", "show"),
+                Prop::val("default", "auto"),
+            ];
+            em.upsert("setting", "keyboard", &keyboard)?;
             let first = [
                 Prop::val("domain", "calendar"),
                 Prop::val("key", "week-starts-on"),
@@ -507,6 +513,10 @@ impl<W: Write> Panel<W> {
                 self.controls.is_quiet = prop(props, "value") == Some("true");
                 return;
             }
+            ("change", "keyboard") => {
+                let value = prop(props, "value").unwrap_or("auto");
+                return self.controls.hear_keyboard(value);
+            }
             ("change", "first-day") => {
                 let value = prop(props, "value").unwrap_or_default();
                 return self.calendar.set_first(value);
@@ -786,6 +796,11 @@ impl<W: Write> Panel<W> {
             self.controls.is_quiet = is_quiet;
             let value = [Prop::val("value", is_quiet.to_string())];
             self.batch(|em| em.message("set", "quiet", &value));
+            Vec::new()
+        } else if view == "ctl-keyboard" {
+            let is_pinned = prop(props, "checked") == Some("true");
+            let value = [Prop::val("value", self.controls.pin_keyboard(is_pinned))];
+            self.batch(|em| em.message("set", "keyboard", &value));
             Vec::new()
         } else if view.starts_with("ctl-") {
             self.controls.event(kind, view, props, &self.tree, now)

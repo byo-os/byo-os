@@ -961,6 +961,7 @@ impl<W: Write> Panel<W> {
             "phone-wifi" => Some(("ctl-wifi", radio("wifi"))),
             "phone-bluetooth" => Some(("ctl-bluetooth", radio("bluetooth"))),
             "phone-quiet" => Some(("ctl-quiet", self.controls.is_quiet)),
+            "phone-keyboard" => Some(("ctl-keyboard", self.controls.is_keyboard_pinned())),
             _ => None,
         };
         if let Some((control, is_on)) = switch {

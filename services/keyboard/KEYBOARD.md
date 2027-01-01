@@ -21,7 +21,7 @@ With `show` in the domain `keyboard`:
 |---|---|
 | `auto` | On a phone (`device=phone`), whenever something that takes text has the focus. Elsewhere, only if someone has touched the field |
 | `always` | Whenever something that takes text has the focus |
-| `pinned` | All the time on a phone, also if nothing takes text. Its keys then go to whatever has the focus, and its hide key goes back to `auto` |
+| `pinned` | All the time, also if nothing takes text, but not next to the panel for desktops. The controls of `byo-panel` have a switch for it. Its keys then go to whatever has the focus, and its hide key goes back to `auto` |
 | `never` | It isn't there at all, and nothing is between the keys and the apps |
 
 It leaves when the focus does, a short moment later, as the next field may get it. Its hide key hides it until something gets the focus

@@ -612,36 +612,50 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
         parts.push(row("phone-radios", &radios));
     }
 
-    let mut others = small(
+    let mut others = vec![small(
         "phone-dark",
         "sf:circle.lefthalf.filled fd:weather-clear-night",
         "Dark Mode",
         panel.is_dark(),
-    );
-    others += &small(
+    )];
+    others.push(small(
         "phone-quiet",
         "sf:bell.slash.fill fd:notifications-disabled",
         "Quiet",
         controls.is_quiet,
-    );
+    ));
+    others.push(small(
+        "phone-keyboard",
+        "sf:keyboard fd:input-keyboard-virtual",
+        "Keyboard",
+        controls.is_keyboard_pinned(),
+    ));
     if panel.own_settings().is_some() {
         let (icon, label) = match panel.has_sensor() {
             true => ("sf:rectangle.portrait.rotate fd:rotation-allowed", "Rotate"),
             false => ("sf:rectangle fd:video-display", "Landscape"),
         };
-        others += &small("phone-turn", icon, label, panel.is_rotation_on());
+        others.push(small("phone-turn", icon, label, panel.is_rotation_on()));
     }
     if !tree.objects_of_type("capture-tool").is_empty() {
         let camera = "sf:camera.fill fd:camera-photo";
-        others += &small("phone-picture", camera, "Screenshot", false);
+        others.push(small("phone-picture", camera, "Screenshot", false));
     }
     let record = "sf:record.circle fd:media-record";
     if panel.own_recording().is_some() {
-        others += &small("phone-stop", record, "Stop", true);
+        others.push(small("phone-stop", record, "Stop", true));
     } else if !tree.objects_of_type("capture-tool").is_empty() {
-        others += &small("phone-video", record, "Record", false);
+        others.push(small("phone-video", record, "Record", false));
     }
-    parts.push(row("phone-switches", &others));
+    // More than that are too narrow for what they are called.
+    let most = if others.len() > 5 {
+        others.len().div_ceil(2)
+    } else {
+        5
+    };
+    for (tiles, id) in others.chunks(most).zip(["phone-switches", "phone-more"]) {
+        parts.push(row(id, &tiles.concat()));
+    }
 
     if let Some(output) = device(tree, "output") {
         let volume = controls.level(output, "volume");

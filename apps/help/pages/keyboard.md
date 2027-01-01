@@ -106,6 +106,9 @@ field with a mouse. It disappears when you use a real keyboard.
 
 To change its layout, its size or when it appears, open [On-Screen Keyboard](byo-settings:screen-keys) in Settings.
 
+To keep it on the screen even when no text field is selected, pull down the controls from the top right of a phone and tap Keyboard. On a computer,
+turn on “Always Show Keyboard” in the controls of the menu bar.
+
 ### On a desktop
 
 There is also a keyboard for the mouse, with all keys of a computer keyboard. To show it, turn on “Show keyboard panel” in
