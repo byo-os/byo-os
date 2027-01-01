@@ -99,8 +99,12 @@ rules = [
   "deny  make    hold,drag-watcher",
   "deny  ask     hold?*",
   # What is behind everything, also behind the field for the password while the screen is locked
-  "deny  make    wallpaper,wallpapers",
+  "deny  make    wallpaper,wallpapers,wallpaper-choice",
+  # What someone looks at
+  "deny  observe wallpaper-choice",
   "deny  ask     wallpapers?*",
+  # The lock screen shows what one is.
+  "deny  make    screensaver,screensavers",
   "deny  observe weather,weather-place",
   # Which projects someone has, and what is in their files, also in older versions
   "deny  make    versions,repository,version-viewer",
@@ -318,7 +322,7 @@ rules = [
 
 # Has another picture from the web shown, see services/wallpapers/WALLPAPERS.md
 [profile.wallpapers]
-rules = ["allow ask wallpapers?*"]
+rules = ["allow ask wallpapers?*", "allow observe wallpaper-choice"]
 
 # Shows the weather, and changes for which places
 [profile.weather]

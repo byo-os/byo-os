@@ -12,6 +12,7 @@ mod dictionaries;
 mod display;
 mod dock;
 mod finding;
+mod gallery;
 mod hardware;
 mod home;
 mod keys;
@@ -26,6 +27,7 @@ mod parts;
 mod pointer;
 mod privacy;
 mod programs;
+mod saver;
 mod screens;
 mod settings;
 mod sheet;
@@ -45,6 +47,7 @@ mod writing;
 mod zones;
 
 use std::io;
+use std::path::PathBuf;
 use std::sync::mpsc::{self, RecvTimeoutError};
 
 use byo::{Command, Prop};
@@ -64,6 +67,7 @@ use defaults::Defaults;
 use devices::Devices;
 use dictionaries::Said;
 use finding::Index;
+use gallery::Gallery;
 use hardware::Hardware;
 use matching::Scene;
 use neighbors::Neighbors;
@@ -112,6 +116,8 @@ impl Domain {
 }
 
 enum Input {
+    /// Small pictures of wallpapers and so on
+    Pictures(gallery::Made),
     Commands(Vec<Command>),
     /// About a dictionary that is being downloaded
     Dictionary(Said),
@@ -158,6 +164,9 @@ struct App {
     components: Components,
     lists: tray::Lists,
     wallpapers: Wallpapers,
+    gallery: Gallery,
+    /// The wallpapers in folders of ours
+    files: Vec<PathBuf>,
     /// The page that someone wants, and whether that is all there is space for.
     /// It can be one that isn't there yet, as nobody has said what the computer has.
     place: Place,
@@ -248,6 +257,8 @@ impl App {
             components: Components::default(),
             lists: tray::Lists::default(),
             wallpapers: Wallpapers::default(),
+            gallery: Gallery::default(),
+            files: Vec::new(),
             place: Place::page(pages::FIRST),
             is_in_page: false,
             width: 0.0,
@@ -363,7 +374,11 @@ impl App {
     fn has(&self, page: &str) -> bool {
         match page {
             // Neither of them is there on a phone, nor the other way around.
-            pages::WORKSPACE | "dock" | "windows" | "pointer" if devices::on_phone() => false,
+            pages::WORKSPACE | saver::NAME | "dock" | "windows" | "pointer"
+                if devices::on_phone() =>
+            {
+                false
+            }
             home::NAME => devices::on_phone(),
             privacy::SANDBOXES => self.privacy.has_sandboxes(),
             writing::NAME => self.writing.is_there(),
@@ -372,6 +387,9 @@ impl App {
             pages::INPUT => self.typing.is_there(),
             components::NAME => self.components.is_there(),
             page if account::has(page) => self.account.has_page(page),
+            wallpapers::NAME => self.wallpapers.is_there(),
+            // When the display goes off is there, which doesn't depend on what the computer has.
+            "power" if self.look.id.is_some() && !devices::on_phone() => true,
             page => self.hardware.has(page),
         }
     }
@@ -441,6 +459,9 @@ impl App {
             self.is_marked = false;
             self.hardware.enter(place.page, &self.out);
             self.account.enter(&place);
+            if place.page == "desktop" {
+                self.files = desktop::in_folders();
+            }
             if root.name == programs::NAME {
                 self.defaults.enter();
                 self.defaults.refresh(&self.out);
@@ -454,6 +475,9 @@ impl App {
             if self.shows_components(&place) {
                 self.components.enter(&self.out);
             }
+        }
+        if is_new && place.page != wallpapers::NAME {
+            self.wallpapers.leave(&self.out);
         }
         let (side, chosen) = match self.query.trim() {
             "" => {
@@ -485,7 +509,10 @@ impl App {
         split::show_in(&mut page, "nav", panes);
         let side_class = split::side_class(panes);
         page.patch("view", "side-all", &[val("class", side_class)]);
+        // Searching draws pages that nobody sees.
+        self.gallery.begin();
         self.draw_steps(&place, &title, &mut page);
+        self.gallery.finish();
         // On a phone, the list is all that one sees then, and a tap opens the same page again.
         let is_only_list = device::is_phone(WINDOW) && !self.is_in_page && self.query.is_empty();
         let chosen = chosen.filter(|_| !is_only_list);
@@ -661,7 +688,15 @@ impl App {
                 }
             }
             "pointer" => pointer::draw(&self.look.props, page),
-            "desktop" => desktop::draw(&self.settings, &self.wallpapers, page),
+            "desktop" => {
+                let (web, gallery, files) = (&self.wallpapers, &self.gallery, &self.files);
+                let (theme, look) = (self.theme(), &self.look.props);
+                desktop::draw(&self.settings, web, gallery, files, theme, look, page);
+            }
+            wallpapers::NAME => self
+                .wallpapers
+                .draw_page(&self.settings, &self.gallery, page),
+            saver::NAME => saver::draw(&self.settings, &self.gallery, self.theme(), page),
             "display" => {
                 display::draw(&self.display.props, &self.screens, &self.settings, page);
                 self.neighbors.draw(&self.settings, page);
@@ -733,11 +768,20 @@ impl App {
             }
             name => {
                 self.hardware.draw(name, page);
+                if name == "power" && self.look.id.is_some() {
+                    saver::draw_sleep(&self.settings, self.hardware.has_battery(), page);
+                }
                 if name == "storage" {
                     self.components.draw_link(page);
                 }
             }
         }
+    }
+
+    /// The ID and the name of the theme that is on, if any
+    fn theme(&self) -> Option<(&str, &str)> {
+        let theme = self.themes.of(&self.look.props)?;
+        Some((get(theme, "theme")?, get(theme, "name")?))
     }
 
     /// Whether something can be seen, as many rows depend on others, or on what the computer has
@@ -972,7 +1016,7 @@ impl App {
             self.settings.set("text-spelling", &new, out);
             return true;
         }
-        if let Some(url) = self.wallpapers.event(kind, id, out) {
+        if let Some(url) = self.wallpapers.event(kind, id, props, &self.settings, out) {
             if let Some(url) = url {
                 self.defaults.open(&url, out);
             }
@@ -1002,7 +1046,9 @@ impl App {
             || self.neighbors.event(kind, id, props, out)
             || self.screens.event(kind, id, props, &mut self.settings, out)
             || home::event(kind, id, props, &mut self.settings, out)
-            || desktop::event(kind, id, props, &mut self.settings, out)
+            || self.gallery.event(kind, id)
+            || saver::event(kind, id, props, &mut self.settings, out)
+            || desktop::event(kind, id, props, &self.files, &mut self.settings, out)
             || dock::event(kind, id, props, &mut self.settings, out)
             || self.lists.event(kind, id, props, &mut self.settings, out)
             || self.settings.event(kind, id, props, out);
@@ -1237,6 +1283,8 @@ impl App {
         self.account.leave();
         self.colors.forget();
         self.hardware.leave(&self.out);
+        self.wallpapers.leave(&self.out);
+        self.gallery.forget(&self.out);
         self.out.batch(|em| {
             em.destroy("app-window", "settings")?;
             em.destroy("menu", "main-menu")
@@ -1395,6 +1443,7 @@ impl App {
                         // What was opened, and other wallpapers, are seen without this.
                         "open" | "next" | "arrange" => {}
                         "components" => self.components.answer(seq, &props),
+                        kind if self.wallpapers.answer(kind, seq, &props) => {}
                         _ => self.hardware.answer(seq, &props, &self.out),
                     }
                     has_changed = true;
@@ -1454,6 +1503,9 @@ fn main() {
     app.spelling
         .dictionaries
         .tell(move |what| drop(said.send(Input::Dictionary(what))));
+    let made = sender.clone();
+    app.gallery
+        .tell(move |all| drop(made.send(Input::Pictures(all))));
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         let _ = sender.send(Input::Gone);
@@ -1466,6 +1518,12 @@ fn main() {
         let goes_on = match input {
             Ok(Input::Commands(commands)) => app.update(commands),
             Ok(Input::Dictionary(said)) => app.heard(said),
+            Ok(Input::Pictures(made)) => {
+                if app.gallery.add(made, &app.out) {
+                    app.draw();
+                }
+                true
+            }
             Err(RecvTimeoutError::Timeout) => {
                 app.tick();
                 true

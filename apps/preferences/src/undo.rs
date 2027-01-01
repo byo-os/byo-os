@@ -188,7 +188,7 @@ pub const SEVERAL: &str = "Settings";
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 153] = [
+const LABELS: [(&str, &str); 160] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", "Accent Color"),
     ("appearance-accent", "Accent Color"),
@@ -307,6 +307,13 @@ const LABELS: [(&str, &str); 153] = [
     ("search-content", "Search"),
     ("search-devices", "Search Your Other Devices"),
     ("search-pause", "Pause Indexing"),
+    ("screensaver-saver", "Screen Saver"),
+    ("screensaver-after", "Screen Saver Time"),
+    ("screensaver-text", "Screen Saver Message"),
+    ("screensaver-folder", "Screen Saver Folder"),
+    ("screensaver-display-off", "Display Off Time"),
+    ("screensaver-sleep-power", "Sleep Time"),
+    ("screensaver-sleep-battery", "Sleep Time"),
     ("lock-after", "Lock Time"),
     ("lock-sleep", "Lock Before Sleep"),
     ("passwords-lock-after", "Password Lock Time"),

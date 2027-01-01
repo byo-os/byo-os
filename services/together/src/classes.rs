@@ -41,7 +41,7 @@ const fn domain(
 
 /// Everything that `apps/config-editor/src/known.rs` has. A key that isn't here is only for the device.
 #[rustfmt::skip]
-static DOMAINS: [Domain; 65] = [
+static DOMAINS: [Domain; 66] = [
     domain("agents", "thoughts notify", "", "agent folder"),
     domain("appearance",
         "color-scheme accent app-accents icon-colors contrast reduced-motion icon-theme app-icon-shape app-icon-background \
@@ -100,6 +100,7 @@ static DOMAINS: [Domain; 65] = [
     domain("region", "locale clock date temperature units", "", ""),
     domain("reminders", "start sort completed remind-at", "", "list"),
     domain("remote-desktop", "", "", "clipboard screens share"),
+    domain("screensaver", "saver text", "after display-off sleep-power sleep-battery", "folder"),
     domain("search", "content", "", "devices excluded pause sources-off"),
     domain("share", "recent-first", "", "order hidden shown"),
     domain("shelf", "", "show side shortcut", ""),

@@ -14,7 +14,7 @@ pub struct Known {
 }
 
 /// Domains, and what they are for
-pub static DOMAINS: [(&str, &str); 67] = [
+pub static DOMAINS: [(&str, &str); 68] = [
     ("agents", "Agents"),
     ("appearance", "Colors, sizes and icons"),
     ("audio-recorder", "Audio Recorder"),
@@ -61,6 +61,7 @@ pub static DOMAINS: [(&str, &str); 67] = [
     ("region", "Formats of dates, times and units"),
     ("reminders", "Reminders"),
     ("remote-desktop", "Remote Desktop"),
+    ("screensaver", "Screen saver and sleep"),
     ("search", "File search"),
     ("share", "Sharing"),
     ("shelf", "Shelf"),
@@ -101,7 +102,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 399] = [
+static KEYS: [Known; 406] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -694,6 +695,20 @@ static KEYS: [Known; 399] = [
         "Show the last screen of each computer in the list."),
     key("remote-desktop", "share", "'ask'", &["ask", "never"],
         "What happens when another computer requests this screen: people are asked, or the request is declined."),
+    key("screensaver", "saver", "'aurora'", &["random", "black", "clock", "message", "pictures", "logo", "starfield", "tangle", "curves", "flying-logos", "soap-bubbles", "flurry", "glyph-rain", "life", "attractor", "fireworks", "card-cascade", "pipes", "maze", "flower-box", "solid-logo", "bouncing-ball", "ribbons", "wings", "aurora", "drift", "hello", "aquarium", "lava-lamp", "city-night", "sunset-drive", "rainy-window", "slime-mold", "winged-breakfast", "counting-sheep", "crash-screens", "sand-clock", "black-hole", "melting"],
+        "What the screen saver shows. “random” is another one each time."),
+    key("screensaver", "after", "5", &[],
+        "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."),
+    key("screensaver", "text", "''", &[],
+        "What the screen saver “Message” shows."),
+    key("screensaver", "folder", "''", &[],
+        "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."),
+    key("screensaver", "display-off", "15", &[],
+        "Turn the display off after this many minutes of inactivity. With 0, it stays on."),
+    key("screensaver", "sleep-power", "0", &[],
+        "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."),
+    key("screensaver", "sleep-battery", "20", &[],
+        "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."),
     key("search", "content", "true", &[],
         "Search the contents of files, not only their names."),
     key("search", "devices", "false", &[],
@@ -844,8 +859,8 @@ static KEYS: [Known; 399] = [
         "The speed of the pointer."),
     key("trackpad", "keys", "true", &[],
         "Show keys below the trackpad."),
-    key("wallpapers", "source", "'off'", &["off", "commons", "artic", "met"],
-        "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."),
+    key("wallpapers", "source", "'off'", &["off", "collection", "commons", "artic", "met"],
+        "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."),
     key("wallpapers", "topic", "''", &[],
         "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."),
     key("wallpapers", "change", "'day'", &["hour", "day", "week", "manual"],
@@ -874,14 +889,14 @@ static KEYS: [Known; 399] = [
         "Whether each display has its own workspaces, or all of them switch workspaces together."),
     key("windows", "menu-bars", "''", &[],
         "Apps whose menus are next to each other or behind a button, if the theme leaves that open, such as byo-notes=bar byo-paint=button."),
-    key("windows", "corner-top-left", "'none'", &["none", "windows", "app-windows", "desktop"],
-        "The hot corner at the top left: show all windows, the windows of the app, or the desktop."),
-    key("windows", "corner-top-right", "'none'", &["none", "windows", "app-windows", "desktop"],
-        "The hot corner at the top right: show all windows, the windows of the app, or the desktop."),
-    key("windows", "corner-bottom-left", "'none'", &["none", "windows", "app-windows", "desktop"],
-        "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."),
-    key("windows", "corner-bottom-right", "'none'", &["none", "windows", "app-windows", "desktop"],
-        "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."),
+    key("windows", "corner-top-left", "'none'", &["none", "windows", "app-windows", "desktop", "screensaver", "display-off"],
+        "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."),
+    key("windows", "corner-top-right", "'none'", &["none", "windows", "app-windows", "desktop", "screensaver", "display-off"],
+        "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."),
+    key("windows", "corner-bottom-left", "'none'", &["none", "windows", "app-windows", "desktop", "screensaver", "display-off"],
+        "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."),
+    key("windows", "corner-bottom-right", "'none'", &["none", "windows", "app-windows", "desktop", "screensaver", "display-off"],
+        "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."),
     key("wine", "prefixes", "['~/.wine']", &[],
         "The folders with Windows programs that should match the look of the desktop."),
     key("wine", "icons", "true", &[],

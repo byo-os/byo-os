@@ -566,7 +566,7 @@ fn wallpapers_from_the_web() {
     has(&out, "+select opt-wallpapers-source");
     has(
         &out,
-        "off=Your Own Image\\ncommons=Wikimedia Commons\\nmet=The Met",
+        "off=Your Choice\\ncommons=Wikimedia Commons\\nmet=The Met",
     );
     has(&out, "can see your IP address");
     let out = t.send("!change 0 opt-wallpapers-source value=met");
@@ -588,6 +588,74 @@ fn wallpapers_from_the_web() {
 }
 
 #[test]
+fn looking_for_wallpapers() {
+    let mut t = Test::with_settings();
+    let about = "sources='collection=Ours\nmet=The Met'";
+    t.send(&format!("+wallpapers w:all state=off {about}"));
+    let out = t.send("!activate 3 to-desktop !press 0 link-online-wallpapers");
+    has(&out, "+view page-online-wallpapers");
+    // Nobody is asked before someone wants that.
+    has_not(&out, "?browse");
+    let out = t.send("!change 0 web-source value=met");
+    has(&out, "Images from The Met");
+    has_not(&out, "?browse");
+    has(
+        &t.send("!press 1 web-show"),
+        "?browse 1 w:all source=met topic=\"\"",
+    );
+    let shown = "browse-source=met browse-topics='a=Art\nb=Birds' browse-topic=a browse-more";
+    let out = t.send(&format!(
+        "+wallpapers w:all state=off {about} {shown} browse-state=ok
+         +wallpaper-choice w:met-7 n=0 path=/c/7.jpg title=Wheat by=Vincent date=1889 license=CC0 url='https://a.org/7'",
+    ));
+    has(&out, "content=Wheat");
+    has(&out, "content=\"Vincent · 1889 · CC0\"");
+    has(
+        &t.send("!change 1 web-topic value=b"),
+        "?browse 2 w:all source=met topic=b",
+    );
+    has(&t.send("!press 2 web-more"), "?browse 3 w:all more");
+    has(
+        &t.send("+opener a:opener !pointerdown 0 web-page-0"),
+        "https://a.org/7",
+    );
+    let out = t.send("!pointerdown 1 web-pick-0");
+    has(&out, "?choose 4 w:all picture=met-7");
+    has(&out, "content=Downloading…");
+    let out = t.send(".choose 4 error='The image is too large'");
+    has(&out, "The image is too large");
+    has(&t.send("!activate 4 to-looks"), "?browse 5 w:all\n");
+}
+
+#[test]
+fn drawn_wallpapers_and_screen_savers() {
+    let mut t = Test::with_settings();
+    let out = t.send("!activate 3 to-desktop");
+    has(&out, "+button gallery-all-abstract");
+    let out = t.send("!pointerdown 0 wall-pick-abstract-bloom");
+    has(&out, ".set set-desktop-wallpaper value=drawn:bloom");
+    has(&out, ".set set-wallpapers-source value=off");
+    has(&out, "content=Bloom");
+    // It has a size of its own, so nothing has to be scaled.
+    has_not(&out, "opt-desktop-fit");
+    let out = t.send("!pointerdown 1 wall-plain-4");
+    has(&out, ".set set-desktop-color value=\"#008080\"");
+    has(&out, ".set set-desktop-wallpaper value=\"\"");
+
+    let out = t.send("!activate 4 to-screensaver");
+    has(&out, "+screensaver-view saver-live saver=aurora");
+    let out = t.send("!pointerdown 2 saver-pick-classic-pipes !press 0 saver-start");
+    has(&out, ".set set-screensaver-saver value=pipes");
+    has(&out, ".start screensaver:all");
+    let out = t.send("!pointerdown 3 saver-pick-basic-message");
+    has(&out, "+text-field opt-screensaver-text");
+    // They are also there without a battery.
+    let out = t.send("!activate 5 to-power");
+    has(&out, "+select opt-screensaver-display-off");
+    has_not(&out, "opt-screensaver-sleep-battery");
+}
+
+#[test]
 fn desktop_dock_and_windows() {
     let mut t = Test::with_settings();
     let out = t.send("!activate 3 to-desktop");
@@ -605,7 +673,7 @@ fn desktop_dock_and_windows() {
     let out = t.send("!select 0 file-wallpaper paths=\"/a/b c.png\"");
     has(&out, "-file-dialog file-wallpaper");
     has(&out, ".set set-desktop-wallpaper value=\"/a/b c.png\"");
-    has(&out, "note=\"b c.png\"");
+    has(&out, "content=\"b c.png\"");
     has(&out, "+select opt-desktop-fit");
     has_not(&out, "wall-color");
     let out = t.send("!change 0 opt-desktop-fit value=contain !pointerdown 4 wall-color-1");
@@ -714,9 +782,9 @@ fn addresses() {
     has(&out, "+view page-dock");
     has(&out, ".activate settings seat=c:s");
     // It comes once the computer has it.
-    t.send("!open 1 main url=byo-settings:power !open 2 main url=byo-settings:nothing");
+    t.send("!open 1 main url=byo-settings:bluetooth !open 2 main url=byo-settings:nothing");
     assert_eq!(t.0.entered.name(), "looks");
-    has(&t.send(HARDWARE), "+view page-power");
+    has(&t.send(HARDWARE), "+view page-bluetooth");
     // The arrows go through what is in the sidebar.
     let out = t.send("!activate 0 to-lock !activate 1 do-previous");
     has(&out, "+view page-lock");

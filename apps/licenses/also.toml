@@ -291,7 +291,7 @@ name = "Pictures from Wikimedia Commons and museums"
 group = "data"
 in = ["byo-wallpapers"]
 homepage = "https://commons.wikimedia.org"
-summary = "Wallpapers from Wikimedia Commons, the Art Institute of Chicago and The Met, once someone has chosen one of them."
+summary = "Wallpapers from Wikimedia Commons, the Art Institute of Chicago and The Met, once someone has chosen one of them. Our own selection is from Wikimedia Commons, too."
 note = "They are not a part of BYO/OS. Each has a license of its own, which “About This Picture” in the menu of the desktop shows."
 
 [[entry]]

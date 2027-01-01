@@ -129,6 +129,7 @@ members = [
     "services/files",
     "services/hardware",
     "services/search",
+    "services/screensaver",
     "services/icons",
     "services/menus",
     "services/popups",
