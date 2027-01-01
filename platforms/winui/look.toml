@@ -1,0 +1,215 @@
+# What we draw ourselves in the look of Windows 11, in the same format as themes (assets/themes/THEMES.md). The colors are those of the
+# theme resources of WinUI. The host says which accent color and font there are now (src/surroundings.rs), so those here only count for
+# what it doesn't say. Skins only use colors by their names.
+
+name = "Windows 11"
+
+[appearance]
+symbol-theme = "System"
+toolbar-look = "icons"
+# What a dialog about one window is
+sheet-look = "box"
+button-order = "confirm-first"
+menu-look = "plain"
+group-look = "card"
+switch-look = "slide"
+tab-look = "pill"
+stepper-look = "sides"
+select-look = "menu"
+scroll-bars = "overlay"
+search-sign = "right"
+
+[palette]
+control-radius = 4
+check-radius = 4
+item-radius = 4
+menu-radius = 8
+card-radius = 8
+window-radius = 8
+control-size = 32
+control-sm-size = 24
+control-lg-size = 40
+control-xl-size = 48
+item-size = 32
+control-padding = 11
+field-padding = 10
+item-padding = 11
+menu-padding = 4
+toolbar-size = 48
+toolbar-md-size = 48
+toolbar-sm-size = 48
+toolbar-padding = 8
+tool-size = 32
+tool-wide-size = 40
+sidebar-padding = 4
+side-item-padding = 12
+dialog-padding = 24
+buttons-padding = 8
+font-size = 14
+
+[palette.light]
+surface = "#f3f3f3"
+raised = "#fbfbfb"
+field = "#fbfbfb"
+titlebar = "#f3f3f3"
+titlebar-inactive = "#f3f3f3"
+control = "#fbfbfb"
+control-hover = "#f6f6f6"
+control-pressed = "#f5f5f5"
+hover = "#eaeaea"
+line = "#e5e5e5"
+line-faint = "#ebebeb"
+line-strong = "#868686"
+fg = "#1b1b1b"
+fg-muted = "#5d5d5d"
+fg-faint = "#868686"
+danger = "#c42b1c"
+on-danger = "#ffffff"
+success = "#0f7b0f"
+warning = "#9d5d00"
+
+[palette.dark]
+surface = "#202020"
+raised = "#2c2c2c"
+field = "#1e1e1e"
+titlebar = "#202020"
+titlebar-inactive = "#202020"
+control = "#2d2d2d"
+control-hover = "#323232"
+control-pressed = "#272727"
+hover = "#2d2d2d"
+line = "#353535"
+line-faint = "#2d2d2d"
+line-strong = "#9a9a9a"
+fg = "#ffffff"
+fg-muted = "#cccccc"
+fg-faint = "#969696"
+danger = "#ff99a4"
+on-danger = "#000000"
+success = "#6ccb5f"
+warning = "#fce100"
+
+[skins]
+# Those in bars have nothing around them until the pointer is there.
+button = "rounded-control border border-fg/10 bg-control inside-fg-normal"
+button-hover = "bg-control-hover"
+button-pressed = "bg-control-pressed"
+button-disabled = "opacity-50"
+button-focus = "ring-2 ring-fg"
+button-primary = "bg-accent"
+button-primary-hover = "bg-accent-hover"
+button-primary-pressed = "bg-accent-pressed"
+button-danger = "bg-danger"
+button-danger-hover = "bg-danger-hover"
+button-danger-pressed = "bg-danger-pressed"
+button-ghost = "bg-transparent inside-fg-inherit"
+button-ghost-hover = "bg-fg/5"
+button-ghost-pressed = "bg-fg/3"
+button-label = "text-fg"
+button-primary-label = "text-on-accent"
+button-danger-label = "text-on-danger"
+card-button = "rounded-card border border-fg/7 light:bg-white/70 dark:bg-fg/5 inside-fg-normal"
+focus-ring = "ring-2 ring-fg"
+canvas = "bg-surface"
+
+toolbar = "bg-transparent"
+toolbar-shade = "bg-transparent"
+bubble = "rounded-control bg-transparent inside-fg-normal"
+bubble-solid = "border border-line bg-raised"
+bubble-disabled = "bg-transparent opacity-50"
+bubble-accent = "rounded-control bg-accent"
+bubble-danger = "rounded-control bg-danger"
+bubble-quiet = "bg-transparent"
+bubble-raised = "rounded-control border border-fg/10 bg-control"
+bubble-back = "rounded-control bg-fg/0"
+bubble-hover = "bg-fg/5"
+bubble-pressed = "bg-fg/3"
+bubble-selected = "bg-fg/5"
+bubble-toned-hover = "bg-fg/5"
+bubble-toned-pressed = "bg-fg/3"
+bubble-label = "text-fg"
+bubble-accent-label = "text-on-accent"
+bubble-danger-label = "text-on-danger"
+group = "rounded-control inside-fg-normal"
+group-lines = "bg-transparent"
+group-solid = "border border-line bg-raised"
+group-disabled = "bg-transparent"
+group-item = "rounded-control"
+group-line = "bg-transparent"
+group-back = "rounded-control bg-transparent"
+group-first = "rounded-control"
+group-last = "rounded-control"
+group-only = "rounded-control"
+group-selected = "rounded-control bg-fg/5"
+
+field = "rounded-control border border-line bg-field inside-fg-normal"
+field-focus = "border-accent"
+field-disabled = "opacity-50"
+field-inline = "rounded-control border border-accent bg-field inside-fg-normal"
+field-bubble = "rounded-control border border-line bg-field inside-fg-normal"
+field-bubble-focus = "border-accent"
+document = "bg-field inside-fg-normal"
+well = "rounded-control border border-line bg-field inside-fg-normal"
+select = "rounded-control border border-fg/10 bg-control inside-fg-normal"
+select-hover = "bg-control-hover"
+select-disabled = "opacity-50"
+select-label = "text-fg"
+select-bubble = "rounded-control border border-fg/10 bg-control"
+font-well = "rounded-control border border-fg/10 bg-control inside-fg-normal"
+
+segmented = "rounded-control bg-fg/5 inside-fg-normal"
+segmented-item = "rounded-control"
+segmented-hover = "bg-fg/5"
+segmented-selected = "border border-fg/10 bg-control"
+segmented-label = "text-fg"
+segmented-label-selected = "text-fg"
+tab-bar = "rounded-control bg-fg/5 inside-fg-normal"
+document-tab-bar = "bg-surface inside-fg-normal"
+document-tab = "rounded-control"
+document-tab-hover = "bg-fg/5"
+document-tab-selected = "border border-fg/7 light:bg-white/70 dark:bg-fg/5"
+
+# Rows in cards, as in the settings of Windows
+form-group = "rounded-card light:bg-white/70 dark:bg-fg/5 border border-fg/7 px-4"
+form-group-title = "font-bold text-fg"
+form-group-note = "text-fg-muted"
+form-row = "gap-3 py-2 min-h-[48px]"
+form-separator = "bg-fg/7"
+form-label = "text-fg"
+form-note = "text-fg-muted"
+card = "rounded-card light:bg-white/70 dark:bg-fg/5 border border-fg/7 inside-fg-normal"
+group-box = "rounded-card light:bg-white/70 dark:bg-fg/5 border border-fg/7"
+
+list-header = "border-b border-fg/7"
+list-item = "rounded-item"
+list-selected = "bg-fg/7"
+list-selected-inactive = "bg-fg/5"
+side-item = "rounded-item"
+side-item-selected = "bg-fg/5"
+status-bar = "bg-surface"
+separator = "bg-fg/10"
+sidebar = "bg-surface"
+sidebar-back = "bg-transparent"
+tooltip = "rounded-control border border-line bg-raised"
+alert = "light:bg-white dark:bg-raised"
+sheet = "light:bg-white dark:bg-raised"
+# The smoke behind a ContentDialog
+window-scrim = "bg-black/30"
+dialog = "light:bg-white dark:bg-raised"
+popover = "rounded-menu border border-fg/10 bg-raised shadow-md"
+
+menu = "p-menu rounded-menu border border-fg/10 bg-raised shadow-md inside-fg-normal"
+menu-plain = "bg-raised"
+menu-item = "rounded-item"
+menu-item-active = "bg-fg/5"
+menu-item-plain = "bg-fg/5"
+menu-item-label = "text-fg"
+menu-item-label-danger = "text-fg"
+menu-item-label-disabled = "text-fg/50"
+menu-item-keys = "text-fg-muted"
+menu-separator = "h-px my-menu bg-fg/7"
+menu-title-label = "font-bold text-fg-muted"
+menu-bar = "bg-surface inside-fg-normal"
+menu-bar-item = "rounded-control"
+menu-bar-item-active = "bg-fg/5"
+menu-bar-label = "text-fg"

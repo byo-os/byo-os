@@ -1,6 +1,6 @@
 //! Draws a window from the back to the front: boxes, text and pictures, with widgets among them
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 use std::mem::ManuallyDrop;
 use std::rc::Rc;
@@ -78,7 +78,8 @@ fn kept<K: Hash + Eq, T: Clone>(
 }
 
 impl Cache {
-    fn next_turn(&mut self) {
+    /// Once for all that is drawn together
+    pub fn next_turn(&mut self) {
         self.turn += 1;
         if self.turn.is_multiple_of(TURNS) {
             let least = self.turn - TURNS;
@@ -117,17 +118,17 @@ fn rect_f([x, y, w, h]: [f32; 4]) -> D2D_RECT_F {
 
 fn matrix(to: &Affine) -> Matrix3x2 {
     Matrix3x2 {
-        M11: to.m[0],
-        M12: to.m[1],
-        M21: to.m[2],
-        M22: to.m[3],
-        M31: to.x,
-        M32: to.y,
+        m11: to.m[0],
+        m12: to.m[1],
+        m21: to.m[2],
+        m22: to.m[3],
+        m31: to.x,
+        m32: to.y,
     }
 }
 
 fn point(x: f32, y: f32) -> Vector2 {
-    Vector2 { X: x, Y: y }
+    Vector2 { x, y }
 }
 
 /// Blue, green, red and alpha, which is multiplied in
@@ -155,8 +156,10 @@ pub struct Painter<'a> {
     pub gpu: &'a Gpu,
     pub scene: &'a Scene,
     pub fonts: &'a Fonts,
-    pub theme: &'a Theme,
-    pub widgets: &'a mut Widgets,
+    /// What draws widgets. Without it, they are left out, as something else shows them.
+    pub native: Option<Native<'a>>,
+    /// Boxes whose background is left out, so that one sees what the system has behind the window
+    pub clear: Option<&'a HashSet<NodeId>>,
     pub cache: &'a mut Cache,
     pub target: ID2D1RenderTarget,
     pub size: [u32; 2],
@@ -164,6 +167,23 @@ pub struct Painter<'a> {
     pub scale: f32,
     /// The color behind what is drawn now. `window` begins with that of the window.
     pub behind: Rgba,
+}
+
+/// What it takes to draw widgets as Windows does
+pub struct Native<'a> {
+    pub theme: &'a Theme,
+    pub widgets: &'a mut Widgets,
+}
+
+/// What of an element is drawn
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Portion {
+    /// All of it, with what is in it
+    Whole,
+    /// Its own look, without what goes above its children
+    Below,
+    /// Only what goes above them
+    Above,
 }
 
 pub const WHITE: Rgba = [1.0; 4];
@@ -175,8 +195,13 @@ impl Painter<'_> {
     /// Draw all of a window. `glass` stays free for what Windows draws itself, in pixels.
     pub fn window(&mut self, id: NodeId, glass: Option<[f32; 4]>) -> Result<()> {
         self.cache.next_turn();
-        self.widgets.begin(id);
-        let empty = self.theme.window_color();
+        let empty = match &mut self.native {
+            Some(native) => {
+                native.widgets.begin(id);
+                native.theme.window_color()
+            }
+            None => [0.0; 4],
+        };
         self.behind = self.scene.color_of(id).unwrap_or(empty);
         // SAFETY: from here on to `EndDraw`, all is drawn into this target.
         unsafe {
@@ -200,6 +225,40 @@ impl Painter<'_> {
         }
     }
 
+    /// Draw elements into a part of a picture, without `BeginDraw` and `EndDraw`. `area` is where in the picture, in its pixels, and
+    /// all that was there goes. Each place is in logical pixels from the corner of that area.
+    pub fn parts(&mut self, area: [i32; 4], all: &[(NodeId, Affine, Portion)]) {
+        let scene = self.scene;
+        let [x, y, w, h] = area.map(|v| v as f32 / self.scale);
+        let corner = Affine {
+            x,
+            y,
+            ..Affine::IDENTITY
+        };
+        // SAFETY: the clip is popped in the same target.
+        unsafe {
+            let target = self.target.clone();
+            target.SetDpi(DPI * self.scale, DPI * self.scale);
+            target.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
+            target.SetTransform(&Matrix3x2::identity());
+            target.PushAxisAlignedClip(&rect_f([x, y, w, h]), D2D1_ANTIALIAS_MODE_ALIASED);
+            target.Clear(Some(&D2D1_COLOR_F::default()));
+            for (id, place, portion) in all {
+                let Some(element) = scene.get(*id) else {
+                    continue;
+                };
+                let to = corner.then_inner(place);
+                match portion {
+                    Portion::Whole => self.element(element, &to),
+                    Portion::Below => self.below(element, &to),
+                    Portion::Above => self.above(element, &to),
+                }
+            }
+            target.SetTransform(&Matrix3x2::identity());
+            target.PopAxisAlignedClip();
+        }
+    }
+
     fn element(&mut self, element: &Element, to: &Affine) {
         if element.opacity <= 0.0 {
             return;
@@ -217,29 +276,47 @@ impl Painter<'_> {
     }
 
     fn content(&mut self, element: &Element, to: &Affine, [w, h]: [f32; 2]) {
-        self.transform(to);
         let behind = self.behind;
-        let own = Rounded::new([0.0, 0.0, w, h], element.radii);
-        let mut border = [0.0; 4];
-        match &element.look {
-            Look::Nothing => {}
-            Look::Box(look) => {
-                border = look.border;
-                self.boxed(look, &own, to);
-            }
-            Look::Text(text) => self.text(text),
-            Look::Widget(widget) if widget.name == "toolbar" => self.behind = self.bar([w, h]),
-            Look::Widget(_) => self.widget(element.id, to, [w, h]),
-        }
+        self.below(element, to);
         if let Some(color) = background(&element.look) {
             self.behind = color;
         }
         if !element.children.is_empty() {
+            let border = match &element.look {
+                Look::Box(look) => look.border,
+                _ => [0.0; 4],
+            };
+            let own = Rounded::new([0.0, 0.0, w, h], element.radii);
             self.children(element, to, &own.inset(border));
-            self.transform(to);
         }
         self.behind = behind;
-        if let Look::Box(look) = &element.look {
+        self.above(element, to);
+    }
+
+    /// What an element itself looks like, behind all that is in it
+    fn below(&mut self, element: &Element, to: &Affine) {
+        self.transform(to);
+        let [_, _, w, h] = element.rect;
+        match &element.look {
+            Look::Nothing => {}
+            Look::Box(look) => {
+                let own = Rounded::new([0.0, 0.0, w, h], element.radii);
+                let is_clear = self.clear.is_some_and(|all| all.contains(&element.id));
+                self.boxed(look, &own, to, is_clear);
+            }
+            Look::Text(text) => self.text(text),
+            Look::Widget(widget) if widget.name == "toolbar" => self.bar([w, h]),
+            Look::Widget(_) => self.widget(element.id, to, [w, h]),
+        }
+    }
+
+    fn above(&mut self, element: &Element, to: &Affine) {
+        if let Look::Box(look) = &element.look
+            && !look.outlines.is_empty()
+        {
+            self.transform(to);
+            let [_, _, w, h] = element.rect;
+            let own = Rounded::new([0.0, 0.0, w, h], element.radii);
             for line in &look.outlines {
                 let width = line.width;
                 let ring = match line.is_inside {
@@ -501,14 +578,16 @@ impl Painter<'_> {
         }
     }
 
-    fn boxed(&mut self, look: &BoxLook, own: &Rounded, to: &Affine) {
+    fn boxed(&mut self, look: &BoxLook, own: &Rounded, to: &Affine, is_clear: bool) {
         if own.is_empty() {
             return;
         }
         for shadow in look.shadows.iter().rev() {
-            self.shadow(shadow, own, look.background[3] < 1.0);
+            self.shadow(shadow, own, is_clear || look.background[3] < 1.0);
         }
-        self.fill_color(own, look.background);
+        if !is_clear {
+            self.fill_color(own, look.background);
+        }
         for gradient in &look.gradients {
             if let Some(brush) = self.gradient(gradient) {
                 self.fill(own, &brush);
@@ -906,14 +985,17 @@ impl Painter<'_> {
         self.marks(&text.above);
     }
 
-    /// The background of a toolbar, with a line below it. Returns its color.
-    fn bar(&mut self, [w, h]: [f32; 2]) -> Rgba {
-        let said = self.widgets.is_dark;
+    /// The background of a toolbar, with a line below it
+    fn bar(&mut self, [w, h]: [f32; 2]) {
+        let Some(native) = &self.native else {
+            return;
+        };
+        let said = native.widgets.is_dark;
         let (color, line) = Theme::bar(said.unwrap_or_else(|| is_dark(self.behind)));
         let width = self.scale.round().max(1.0) / self.scale;
         self.fill_color(&Rounded::new([0.0, 0.0, w, h], [0.0; 4]), color);
         self.fill_color(&Rounded::new([0.0, h - width, w, width], [0.0; 4]), line);
-        color
+        self.behind = color;
     }
 
     /// Where there is space in a widget for what it draws
@@ -937,35 +1019,37 @@ impl Painter<'_> {
 
     /// Widgets are drawn by Windows, in whole pixels.
     fn widget(&mut self, id: NodeId, to: &Affine, size: [f32; 2]) {
-        let Some(widget) = self.scene.widget(id) else {
+        let boxes = self.boxes(id);
+        let (Some(widget), Some(native)) = (self.scene.widget(id), &mut self.native) else {
             return;
         };
+        let theme = native.theme;
         let scale = self.scale;
         let mut at = *to;
         if to.is_plain() {
             at.x = (to.x * scale).round() / scale;
             at.y = (to.y * scale).round() / scale;
         }
-        self.transform(&at);
         let size = size.map(|v| (v * scale).round() as i32);
         let canvas = Canvas {
             size,
             scale,
             behind: self.behind,
-            theme: self.theme,
-            boxes: self.boxes(id),
+            theme,
+            boxes,
         };
-        let placed = self.widgets.draw(id, widget, &canvas);
+        let placed = native.widgets.draw(id, widget, &canvas);
+        self.transform(&at);
         for part in placed {
             let picture = match &part.fade {
                 // It is only like this for one frame.
                 Some((before, by)) => {
-                    let pixels = self.theme.pixels(&part.piece);
-                    let mixed = self.theme.pixels(before).mixed(&pixels, *by);
+                    let pixels = theme.pixels(&part.piece);
+                    let mixed = theme.pixels(before).mixed(&pixels, *by);
                     self.pixels(&mixed)
                 }
                 None => {
-                    let (target, theme) = (self.target.clone(), self.theme);
+                    let target = self.target.clone();
                     let turn = self.cache.turn;
                     kept(&mut self.cache.pieces, turn, part.piece.clone(), || {
                         let pixels: Rc<Pixels> = theme.pixels(&part.piece);

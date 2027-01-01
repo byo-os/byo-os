@@ -227,17 +227,32 @@ jobs:
       - uses: actions/checkout@v4
       - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
       - uses: Swatinem/rust-cache@v2
-      - run: cargo build -p byo-host-winui --target x86_64-pc-windows-gnu
+      # Icons and symbols. Without them, there would be simpler ones.
+      - run: assets/nudge/fetch.sh
+      - run: cargo run -p byo-native -- build winui $APPS
       - name: Get the Windows App Runtime
         run: curl -fsSL -o runtime.exe https://aka.ms/windowsappsdk/2.6/latest/windowsappruntimeinstall-x64.exe && ./runtime.exe --quiet
-      - name: Start it
+      - name: Start them
         run: |
           mkdir shots
-          ./target/x86_64-pc-windows-gnu/debug/byo-host-winui.exe > shots/log.txt 2>&1 &
-          sleep 15
-          powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\window.png')"
-          cat shots/log.txt
-          jobs -r
+          screen() {
+            powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$1.png')" || true
+          }
+          is_good=true
+          for shown in $SHOWN; do
+            name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
+            # With two slashes, the shell doesn't make a path of it.
+            (cd target/native/winui/$app && exec cmd //c $app.cmd ${page:+/$page}) > shots/$name.log 2>&1 &
+            for i in $(seq 40); do grep -q "is shown" shots/$name.log && break; sleep 1; done
+            # What the picture has to have comes after that.
+            sleep 6
+            screen $name
+            grep -q "is shown" shots/$name.log || is_good=false
+            taskkill //F //IM byo-orchestrator.exe || true
+            sleep 1
+            echo "== $name"; tail -n 40 shots/$name.log
+          done
+          $is_good
       - uses: actions/upload-artifact@v4
         if: always()
         with:

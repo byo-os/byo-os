@@ -112,7 +112,7 @@ unsafe extern "system" fn window_message(
         let id = host.window_at(window)?;
         Some((host, id))
     });
-    let answer = known.and_then(|(host, id)| answer(&host, id, window, message, w, l));
+    let answer = known.and_then(|(host, id)| answer(host, id, window, message, w, l));
     // SAFETY: these are the values that came.
     answer.unwrap_or_else(|| unsafe { DefWindowProcW(window, message, w, l) })
 }

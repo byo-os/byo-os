@@ -1,9 +1,9 @@
 //! Dialogs for choosing files and folders: `IFileDialog`
 
-use std::cell::{Cell, RefCell};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
-use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 
 use windows::Win32::Foundation::{E_FAIL, ERROR_CANCELLED, HWND, LPARAM, S_FALSE, WPARAM};
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance, CoTaskMemFree};
@@ -11,7 +11,7 @@ use windows::Win32::System::Ole::IOleWindow;
 use windows::Win32::UI::Shell::Common::COMDLG_FILTERSPEC;
 use windows::Win32::UI::Shell::*;
 use windows::Win32::UI::WindowsAndMessaging::*;
-use windows::core::{Error, HRESULT, Interface, PCWSTR, Ref, Result, implement};
+use windows::core::{Error, Interface, PCWSTR, Ref, Result, implement};
 
 use super::{Answer, Asked, Link, Shown, attach, label, look_again};
 use crate::theme::wide;
@@ -152,7 +152,7 @@ pub(super) fn show(files: &Files, owner: Option<HWND>, link: &Arc<Link>) -> Answ
     match choose(files, owner, link) {
         Ok(answer) => answer,
         Err(e) => {
-            if e.code() != HRESULT::from_win32(ERROR_CANCELLED.0) {
+            if e.code() != ERROR_CANCELLED.to_hresult() {
                 eprintln!("Windows can’t show a dialog for files: {e}");
             }
             Answer::Close
@@ -204,10 +204,10 @@ fn choose(files: &Files, owner: Option<HWND>, link: &Arc<Link>) -> Result<Answer
             files: files.clone(),
             link: link.clone(),
             // While a dialog is open, Windows keeps its owner from being used. So one that isn't modal gets its owner later.
-            owner: owner.filter(|_| files.is_modeless),
-            is_attached: Cell::new(false),
-            better: Rc::default(),
-            tried: RefCell::default(),
+            owner: owner.filter(|_| files.is_modeless).map(|o| o.0 as isize),
+            is_attached: AtomicBool::new(false),
+            better: Arc::default(),
+            tried: Mutex::default(),
         };
         let events: IFileDialogEvents = watch.into();
         let cookie = dialog.Advise(&events)?;
@@ -294,19 +294,19 @@ impl Files {
 struct Watch {
     files: Files,
     link: Arc<Link>,
-    /// What the dialog has to belong to
-    owner: Option<HWND>,
-    is_attached: Cell<bool>,
+    /// The window that the dialog has to belong to, as a number, which can be in any thread
+    owner: Option<isize>,
+    is_attached: AtomicBool,
     /// The name that the dialog has to go on with
-    better: Rc<RefCell<Option<String>>>,
+    better: Arc<Mutex<Option<String>>>,
     /// The last one of those
-    tried: RefCell<Option<String>>,
+    tried: Mutex<Option<String>>,
 }
 
 impl Watch {
     /// The dialog has its window now.
     fn opened(&self, dialog: Ref<IFileDialog>) {
-        if self.is_attached.get() {
+        if self.is_attached.load(Ordering::Relaxed) {
             return;
         }
         let Some(dialog) = dialog.as_ref() else {
@@ -318,9 +318,9 @@ impl Watch {
             let Some(window) = window.ok().filter(|window| !window.is_invalid()) else {
                 return;
             };
-            self.is_attached.set(true);
+            self.is_attached.store(true, Ordering::Relaxed);
             if let Some(owner) = self.owner {
-                SetWindowLongPtrW(window, GWLP_HWNDPARENT, owner.0 as isize);
+                SetWindowLongPtrW(window, GWLP_HWNDPARENT, owner);
             }
             let page = Page {
                 dialog: dialog.clone(),
@@ -337,11 +337,11 @@ impl IFileDialogEvents_Impl for Watch_Impl {
     fn OnFileOk(&self, dialog: Ref<IFileDialog>) -> Result<()> {
         let better = self.files.better_name(dialog.ok()?);
         // Whatever goes wrong, nobody is asked for the same one again.
-        if better.is_none() || *self.tried.borrow() == better {
+        if better.is_none() || *self.tried.lock().unwrap() == better {
             return Ok(());
         }
-        self.tried.borrow_mut().clone_from(&better);
-        *self.better.borrow_mut() = better;
+        self.tried.lock().unwrap().clone_from(&better);
+        *self.better.lock().unwrap() = better;
         // With the other name, Windows asks again if there is such a file.
         match look_again() {
             true => Err(Error::from_hresult(S_FALSE)),
@@ -390,7 +390,7 @@ impl IFileDialogEvents_Impl for Watch_Impl {
 struct Page {
     dialog: IFileDialog,
     window: HWND,
-    better: Rc<RefCell<Option<String>>>,
+    better: Arc<Mutex<Option<String>>>,
 }
 
 impl Shown for Page {
@@ -406,12 +406,12 @@ impl Shown for Page {
             {
                 let _ = PostMessageW(Some(above), WM_CLOSE, WPARAM(0), LPARAM(0));
             }
-            let _ = self.dialog.Close(HRESULT::from_win32(ERROR_CANCELLED.0));
+            let _ = self.dialog.Close(ERROR_CANCELLED.to_hresult());
         }
     }
 
     fn looks_again(&self) {
-        let Some(name) = self.better.take() else {
+        let Some(name) = self.better.lock().unwrap().take() else {
             return;
         };
         let name = wide(&name);

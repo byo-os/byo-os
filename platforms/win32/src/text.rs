@@ -147,8 +147,8 @@ impl Fonts {
             bidiLevel: 0,
         };
         let origin = Vector2 {
-            X: first.1,
-            Y: first.2,
+            x: first.1,
+            y: first.2,
         };
         // SAFETY: the lists live until the end, and the face is released once.
         unsafe {

@@ -1,0 +1,469 @@
+//! A window of WinUI, with the size and frame that the engine wants
+//!
+//! Windows calls us back in the middle of some calls here. What listens only puts that on a list, see [`crate::host`].
+
+use std::time::Instant;
+
+use byo_compositor::engine::{Input, NodeId, WindowState};
+use byo_host_win32::window::{self as win32, Frame, Shape, Told, free_area};
+use byo_winui_bindings::*;
+use windows::Win32::Foundation::{HWND, POINT, RECT};
+use windows::Win32::UI::WindowsAndMessaging::{
+    GWLP_HWNDPARENT, GetClientRect, GetWindowRect, IsIconic, IsZoomed, SWP_NOACTIVATE, SWP_NOMOVE,
+    SWP_NOZORDER, SetWindowLongPtrW, SetWindowPos,
+};
+use windows_core::{EventRevoker, IUnknown, Interface, Result, interface_decl};
+
+use crate::host::{Happened, host};
+use crate::plan::{self, Plan};
+use crate::view::View;
+use crate::xaml::{OrSay, Xaml};
+
+interface_decl! {
+    unsafe trait IWindowNative(IWindowNative_Vtbl, IWindowNative_Impl): IUnknown = 0xEECDBF0E_BAE9_4CB6_A68E_9598E1CB57BB {
+        unsafe fn window_handle(&self, handle: *mut HWND) -> Result<()>;
+    }
+}
+
+/// People can still make the window larger at this much of its upper edge, in logical pixels.
+const EDGE: f32 = 4.0;
+
+pub struct Window {
+    window: IWindow,
+    pub handle: HWND,
+    app_window: IAppWindow,
+    presenter: OverlappedPresenter,
+    pub view: View,
+    pub state: WindowState,
+    pub plan: Plan,
+    /// The size of the content, in pixels
+    pub size: [i32; 2],
+    pub scale: f32,
+    pub told: Told,
+    pub is_shown: bool,
+    pub made: Instant,
+    /// Height and width of the buttons on top of the content
+    pub covered: [f32; 2],
+    /// Where the pointer is for the content, although the title bar would be there
+    open: Option<RectInt32>,
+    /// Whether it is dark, and its color
+    pub look: Option<(bool, [u8; 3])>,
+    _events: Vec<EventRevoker>,
+}
+
+fn frame_of(state: &WindowState) -> Frame {
+    match state.decorations.as_deref() {
+        Some("none") => Frame::None,
+        Some("overlay") => Frame::Overlay,
+        _ => Frame::System,
+    }
+}
+
+/// How large a window is with all that is around its content, and the content itself
+fn sizes(handle: HWND) -> Option<[[i32; 2]; 2]> {
+    let (mut outer, mut inner) = (RECT::default(), RECT::default());
+    // SAFETY: both structures are ours.
+    unsafe {
+        GetWindowRect(handle, &mut outer).ok()?;
+        GetClientRect(handle, &mut inner).ok()?;
+    }
+    let outer = [outer.right - outer.left, outer.bottom - outer.top];
+    Some([outer, [inner.right, inner.bottom]])
+}
+
+/// Where to put a window so that it is in the middle of another one, and on its screen
+fn middle(owner: HWND, [width, height]: [i32; 2]) -> Option<POINT> {
+    let mut rect = RECT::default();
+    // SAFETY: the structure is ours.
+    unsafe {
+        // A minimized one is somewhere far away.
+        if IsIconic(owner).as_bool() {
+            return None;
+        }
+        GetWindowRect(owner, &mut rect).ok()?;
+    }
+    let mut x = (rect.left + rect.right - width) / 2;
+    let mut y = ((rect.top + rect.bottom - height) / 2).max(rect.top);
+    if let Some(free) = free_area(owner) {
+        x = x.min(free.right - width).max(free.left);
+        y = y.min(free.bottom - height).max(free.top);
+    }
+    Some(POINT { x, y })
+}
+
+impl Window {
+    /// Make one, which isn't shown yet.
+    pub fn new(state: WindowState, owner: Option<HWND>) -> Result<Self> {
+        let id = state.id;
+        let object = byo_winui_bindings::Window::new()?;
+        let window: IWindow = object.cast()?;
+        let mut handle = HWND::default();
+        // SAFETY: the pointer is to a value of ours.
+        unsafe { object.cast::<IWindowNative>()?.window_handle(&mut handle)? };
+        let more: IWindow2 = object.cast()?;
+        more.SetSystemBackdrop(&MicaBackdrop::new()?.cast::<SystemBackdrop>()?)
+            .or_say("have Mica behind a window");
+        let app_window: IAppWindow = more.AppWindow()?.cast()?;
+        let presenter: OverlappedPresenter = app_window.Presenter()?.cast()?;
+        let view = View::new()?;
+        window.SetContent(&view.root.element()?)?;
+        let mut events = vec![
+            window.Activated(move |_, args| {
+                let Some(args) = args.as_ref() else {
+                    return;
+                };
+                let state = args.cast::<IWindowActivatedEventArgs>();
+                let state = state.and_then(|args| args.WindowActivationState());
+                if let (Some(host), Some(state)) = (host(), state.or_say("see what is active")) {
+                    host.activated(id, state != WindowActivationState::Deactivated);
+                }
+            })?,
+            app_window.Closing(move |_, args| {
+                // The app decides about it.
+                if let Some(args) = args.as_ref() {
+                    let args = args.cast::<IAppWindowClosingEventArgs>();
+                    let kept = args.and_then(|args| args.SetCancel(true));
+                    kept.or_say("keep a window open");
+                }
+                if let Some(host) = host() {
+                    host.input(Input::Close { window: id });
+                }
+            })?,
+            app_window.Changed(move |_, _| {
+                if let Some(host) = host() {
+                    host.happened(Happened::Sized(id));
+                }
+            })?,
+            view.root.framework()?.SizeChanged(move |_, _| {
+                if let Some(host) = host() {
+                    host.happened(Happened::Sized(id));
+                }
+            })?,
+        ];
+        events.extend(crate::input::listen(&view.root, id)?);
+        events.extend(crate::keyboard::listen(&view.root, id)?);
+        let new = Self {
+            window,
+            handle,
+            app_window,
+            presenter,
+            view,
+            plan: Plan::default(),
+            size: [0; 2],
+            scale: win32::scale_of(handle),
+            told: Told::default(),
+            is_shown: false,
+            made: Instant::now(),
+            covered: [0.0; 2],
+            open: None,
+            look: None,
+            state,
+            _events: events,
+        };
+        new.set_title();
+        new.set_frame();
+        new.set_owner(owner);
+        new.set_size(owner);
+        new.set_limits();
+        Ok(new)
+    }
+
+    pub fn set_title(&self) {
+        self.window
+            .SetTitle(&self.state.title)
+            .or_say("give a window its title");
+    }
+
+    /// Nobody can minimize dialogs, as they go away with their owner.
+    fn presenter(&self) -> Result<IOverlappedPresenter> {
+        let presenter: IOverlappedPresenter = self.presenter.cast()?;
+        let is_dialog = self.state.parent.is_some();
+        presenter.SetIsResizable(self.state.is_resizable)?;
+        presenter.SetIsMaximizable(self.state.is_resizable && !is_dialog)?;
+        presenter.SetIsMinimizable(self.state.can_minimize && !is_dialog)?;
+        Ok(presenter)
+    }
+
+    /// Change what is around the content.
+    pub fn set_frame(&self) {
+        let frame = frame_of(&self.state);
+        let set = || {
+            let has_title = frame != Frame::None;
+            self.presenter()?.SetBorderAndTitleBar(true, has_title)?;
+            let bar = self.app_window.TitleBar()?.cast::<IAppWindowTitleBar>()?;
+            bar.SetExtendsContentIntoTitleBar(frame == Frame::Overlay)?;
+            if frame == Frame::Overlay {
+                bar.cast::<IAppWindowTitleBar2>()?
+                    .SetPreferredHeightOption(TitleBarHeightOption::Tall)?;
+                let none = Some(Color::default());
+                bar.SetButtonBackgroundColor(none)?;
+                bar.SetButtonInactiveBackgroundColor(none)?;
+            }
+            Ok::<(), windows_core::Error>(())
+        };
+        set().or_say("give a window its frame");
+    }
+
+    /// It is always above its owner, and goes away with it.
+    pub fn set_owner(&self, owner: Option<HWND>) {
+        let owner = owner.unwrap_or_default().0 as isize;
+        // SAFETY: only a call
+        unsafe { SetWindowLongPtrW(self.handle, GWLP_HWNDPARENT, owner) };
+    }
+
+    /// Give the content the size that the engine wants. New dialogs are in the middle of their owner.
+    pub fn set_size(&self, center_on: Option<HWND>) {
+        let scale = win32::scale_of(self.handle);
+        let wanted = self.state.size.map(|v| (v * scale).round().max(1.0) as i32);
+        // What is around the content can be different after the first time, as Windows asks for it then.
+        for _ in 0..2 {
+            let Some([outer, inner]) = sizes(self.handle) else {
+                return;
+            };
+            let size = [0, 1].map(|i| wanted[i] + (outer[i] - inner[i]).max(0));
+            let at = center_on.and_then(|owner| middle(owner, size));
+            if inner == wanted && at.is_none() {
+                return;
+            }
+            let mut flags = SWP_NOZORDER | SWP_NOACTIVATE;
+            if at.is_none() {
+                flags |= SWP_NOMOVE;
+            }
+            let POINT { x, y } = at.unwrap_or_default();
+            // SAFETY: only a call
+            let done = unsafe { SetWindowPos(self.handle, None, x, y, size[0], size[1], flags) };
+            if let Err(e) = done {
+                eprintln!("can’t resize a window: {e}");
+            }
+        }
+    }
+
+    /// The smallest and largest sizes that people can give it
+    pub fn set_limits(&self) {
+        let Some([outer, inner]) = sizes(self.handle) else {
+            return;
+        };
+        let scale = win32::scale_of(self.handle);
+        let px = |i: usize, v: f32| (v * scale).round() as i32 + (outer[i] - inner[i]).max(0);
+        let most = |i: usize| self.state.max[i].map(|v| px(i, v));
+        let set = || {
+            let sizes: IOverlappedPresenter3 = self.presenter.cast()?;
+            sizes.SetPreferredMinimumWidth(Some(px(0, self.state.min[0])))?;
+            sizes.SetPreferredMinimumHeight(Some(px(1, self.state.min[1])))?;
+            sizes.SetPreferredMaximumWidth(most(0))?;
+            sizes.SetPreferredMaximumHeight(most(1))
+        };
+        set().or_say("limit the size of a window");
+    }
+
+    /// Take in what the engine says now. Returns whether its size may be another one.
+    pub fn change(&mut self, now: WindowState, owner: Option<HWND>) {
+        let before = std::mem::replace(&mut self.state, now);
+        let now = &self.state;
+        if before.title != now.title {
+            self.set_title();
+        }
+        let has_other_frame = before.decorations != now.decorations;
+        if has_other_frame {
+            self.set_frame();
+            self.look = None;
+        } else if before.is_resizable != now.is_resizable
+            || before.can_minimize != now.can_minimize
+            || before.parent != now.parent
+        {
+            self.presenter().or_say("change what a window can do");
+        }
+        if before.parent != now.parent {
+            self.set_owner(owner);
+        }
+        if now.is_new_size && !self.told.is_fullscreen {
+            // Nobody has seen it yet, so it is still put in the middle.
+            self.set_size(owner.filter(|_| !self.is_shown));
+        }
+        if has_other_frame || before.min != now.min || before.max != now.max {
+            self.set_limits();
+        }
+    }
+
+    pub fn fill_screen(&self, is_on: bool) {
+        let done = match is_on {
+            true => self
+                .app_window
+                .SetPresenterByKind(AppWindowPresenterKind::FullScreen),
+            false => self
+                .presenter
+                .cast::<AppWindowPresenter>()
+                .and_then(|known| self.app_window.SetPresenter(&known)),
+        };
+        done.or_say("fill the screen with a window");
+    }
+
+    /// What Windows has done with it
+    pub fn now(&self) -> Told {
+        let kind = self
+            .app_window
+            .Presenter()
+            .and_then(|presenter| presenter.cast::<IAppWindowPresenter>()?.Kind());
+        // SAFETY: only calls
+        let (is_maximized, is_minimized) = unsafe {
+            (
+                IsZoomed(self.handle).as_bool(),
+                IsIconic(self.handle).as_bool(),
+            )
+        };
+        let is_fullscreen = kind.is_ok_and(|kind| kind == AppWindowPresenterKind::FullScreen);
+        Told {
+            is_fullscreen,
+            is_maximized: is_maximized && !is_fullscreen,
+            is_minimized,
+        }
+    }
+
+    /// What the engine has to hear about its size and state
+    pub fn sized(&mut self) -> Vec<Input> {
+        let id = self.state.id;
+        let mut inputs = Vec::new();
+        let told = self.now();
+        if told != self.told {
+            self.told = told;
+            inputs.push(Input::State {
+                window: id,
+                fullscreen: told.is_fullscreen,
+                maximized: told.is_maximized,
+                minimized: told.is_minimized,
+            });
+        }
+        let scale = win32::scale_of(self.handle);
+        let Some([_, size]) = sizes(self.handle).filter(|_| !told.is_minimized) else {
+            return inputs;
+        };
+        let size = size.map(|v| v.max(1));
+        if size != self.size || scale != self.scale {
+            let is_other_scale = scale != self.scale;
+            self.size = size;
+            self.scale = scale;
+            if is_other_scale {
+                self.set_limits();
+            }
+            let [width, height] = self.logical();
+            inputs.push(Input::Resize {
+                window: id,
+                width,
+                height,
+                scale,
+            });
+        }
+        inputs
+    }
+
+    /// The size of the content
+    pub fn logical(&self) -> [f32; 2] {
+        self.size.map(|v| v as f32 / self.scale)
+    }
+
+    pub fn show(&mut self) {
+        self.is_shown = true;
+        self.window.Activate().or_say("show a window");
+        let [width, height] = self.size;
+        eprintln!("a window of {width} × {height} pixels is shown");
+    }
+
+    /// Make it dark or light, as what is in it.
+    pub fn set_look(&self, is_dark: bool, [r, g, b]: [u8; 3]) {
+        let (theme, bar) = match is_dark {
+            true => (ElementTheme::Dark, TitleBarTheme::Dark),
+            false => (ElementTheme::Light, TitleBarTheme::Light),
+        };
+        let set = || {
+            self.view.root.framework()?.SetRequestedTheme(theme)?;
+            self.app_window
+                .TitleBar()?
+                .cast::<IAppWindowTitleBar3>()?
+                .SetPreferredTheme(bar)
+        };
+        set().or_say("make a window dark or light");
+        let shape = Shape {
+            handle: self.handle,
+            // Only the title bar of the system has a color of its own.
+            frame: Frame::System,
+            is_resizable: self.state.is_resizable,
+            is_fullscreen: self.told.is_fullscreen,
+            has_bar: false,
+        };
+        win32::set_look(shape, is_dark, u32::from_le_bytes([r, g, b, 0]));
+    }
+
+    /// Height and width of the buttons on top of the content
+    fn buttons(&self) -> Option<[f32; 2]> {
+        if frame_of(&self.state) != Frame::Overlay || self.told.is_fullscreen {
+            return None;
+        }
+        let read = || {
+            let bar = self.app_window.TitleBar()?.cast::<IAppWindowTitleBar>()?;
+            Ok::<_, windows_core::Error>([bar.Height()?, bar.RightInset()?])
+        };
+        let found = read().or_say("see where the buttons of a window are")?;
+        found
+            .iter()
+            .all(|v| *v > 0)
+            .then(|| found.map(|v| v as f32 / self.scale))
+    }
+
+    /// Look what covers the content. Returns what the engine has to hear about it.
+    pub fn cover(&mut self) -> Option<Input> {
+        let buttons = self.buttons();
+        self.open_title(buttons);
+        let covered = buttons.unwrap_or_default();
+        if covered == self.covered {
+            return None;
+        }
+        self.covered = covered;
+        Some(byo_host_win32::host::cover(self.state.id, covered))
+    }
+
+    /// The pointer is for the content where the title bar would be, apart from the buttons. What is there moves the window if it wants.
+    fn open_title(&mut self, buttons: Option<[f32; 2]>) {
+        let open = buttons.map(|[height, width]| {
+            let can_pull = self.state.is_resizable && !self.told.is_maximized;
+            let px = |v: f32| (v * self.scale).round() as i32;
+            let top = if can_pull { px(EDGE) } else { 0 };
+            RectInt32 {
+                x: 0,
+                y: top,
+                width: (self.size[0] - px(width)).max(0),
+                height: (px(height) - top).max(0),
+            }
+        });
+        if open == self.open {
+            return;
+        }
+        let set = || {
+            let id = self.app_window.Id()?;
+            let areas = InputNonClientPointerSource::GetForWindowId(id)?;
+            let areas: IInputNonClientPointerSource = areas.cast()?;
+            match open {
+                Some(open) => areas.SetRegionRects(NonClientRegionKind::Passthrough, &[open]),
+                None => areas.ClearRegionRects(NonClientRegionKind::Passthrough),
+            }
+        };
+        set().or_say("open the title bar for what is in it");
+        self.open = open;
+    }
+
+    /// Whether a point is on the buttons of Windows
+    pub fn is_on_buttons(&self, x: f32, y: f32) -> bool {
+        let [height, width] = self.covered;
+        y < height && x >= self.logical()[0] - width
+    }
+
+    pub fn split(&self, nodes: &std::collections::HashMap<NodeId, plan::Node>) -> Plan {
+        plan::plan(nodes, self.state.id, self.logical())
+    }
+
+    /// It is gone for the app.
+    pub fn close(self) {
+        // Nobody is asked about it.
+        drop(self._events);
+        self.window.Close().or_say("close a window");
+    }
+}

@@ -1842,7 +1842,7 @@ mod tests {
 
     #[test]
     fn looks_of_platforms() {
-        for name in ["gtk", "qt", "win32", "macos", "ios"] {
+        for name in ["gtk", "qt", "win32", "winui", "macos", "ios"] {
             let path = format!(
                 "{}/../../platforms/{name}/look.toml",
                 env!("CARGO_MANIFEST_DIR")
