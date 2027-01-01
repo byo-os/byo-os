@@ -23,6 +23,7 @@ something is installed, the objects change.
 | `web`          | A flag: it was made from a [website](../../apps/browser/BROWSER.md#websites-as-apps) |
 | `badge`        | What is [new in it](#badges): a number, or nothing if it doesn't say how many |
 | `counts`       | A flag: it has a badge at times, so people can turn it off               |
+| `background`   | After how many minutes it wants to do something [in the background](../background/BACKGROUND.md) again |
 | `starting`     | A flag: it was started, but has nothing to show yet                      |
 | `running`      | A flag: it runs, with or without windows                                 |
 | `console`      | A flag: what it writes [can be shown](#consoles)                         |
@@ -134,6 +135,8 @@ What changes while the app is closed has to come from somebody who knows it then
   ```
 - **A provider of widgets** is asked now and then, and can say ahead of time what comes later, without a service. Anyone can have one. See
   [`WIDGETS.md`](../widgets/WIDGETS.md#badges-of-apps).
+- **The app itself** can be woken now and then, without a window, and say it then. See [`BACKGROUND.md`](../background/BACKGROUND.md). Reader and
+  Podcasts do that.
 - **Programs that use D-Bus** have `count` and `count-visible` of `com.canonical.Unity.LauncherEntry`, while they run.
 
 What the app says while it runs counts first, then the largest of these, then what stayed.
@@ -252,6 +255,10 @@ doesn't run, it is started, and gets it as soon as it has its `app` object. Only
 
 With `X-BYO-Continue=org.notes.note`, it gets `!continue` in the same way, if someone goes on with an `activity` of that type from another device. Only
 [`byo-together`](../together/TOGETHER.md) may ask us for that, with `?continue`.
+
+With `X-BYO-Background=30`, it is started with `--background` about every 30 minutes while it is closed, to look for news. See
+[`BACKGROUND.md`](../background/BACKGROUND.md). Only `byo-background` may ask us for that, with `?wake apps:<id> seconds=120`, which is
+answered when the app has ended.
 
 `X-BYO-Web=true` says that it was made from a website. It is only used to open something if there is no other app for that, or someone has
 chosen it.

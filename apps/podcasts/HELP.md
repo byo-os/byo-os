@@ -13,6 +13,8 @@ Before Podcasts searches for a name online for the first time, it asks you.
 
 New episodes appear in *Latest*. To see all episodes of one podcast, select it in the sidebar.
 
+Podcasts also looks for new episodes while it is closed, but not when the battery is low or the network is metered. To turn that off, open [Apps](byo-settings:programs) in Settings.
+
 To bring podcasts from another app, export a list there as an OPML file. Then choose *File › Import Podcasts…*.
 
 ## Listen

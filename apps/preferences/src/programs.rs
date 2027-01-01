@@ -24,9 +24,6 @@ pub const OBSERVED: &str = "action";
 /// What apps call the action that shows their settings
 const ACTIONS: [&str; 2] = ["settings", "preferences"];
 
-/// The setting with those whose badges are off
-const WITHOUT: &str = "apps-without-badge";
-
 /// From how many apps on there is a field to search in
 const MANY: usize = 12;
 
@@ -63,61 +60,103 @@ pub fn draw_tabs(settings: &Settings, page: &mut Page) {
     });
 }
 
-/// The switch for the badge of one app was pressed. Returns whether it was one.
-pub fn badge_event(
+/// Something that people can turn off for all apps, or for single ones
+struct PerApp {
+    /// The flag that an `application` has if it does this
+    flag: &'static str,
+    /// What the switches are called, such as `badge` for `badge-of-byo-chat`
+    name: &'static str,
+    /// The setting for all, and the one with the apps that it is off for
+    all: &'static str,
+    without: &'static str,
+    title: &'static str,
+    label: &'static str,
+    note: &'static str,
+}
+
+const BADGES: PerApp = PerApp {
+    flag: "counts",
+    name: "badge",
+    all: "apps-badges",
+    without: "apps-without-badge",
+    title: "Badges",
+    label: "Show badges on app icons",
+    note: "Such as the number of unread messages, also when the app is closed",
+};
+
+const BACKGROUND: PerApp = PerApp {
+    flag: "background",
+    name: "background",
+    all: "background-enabled",
+    without: "background-without",
+    title: "Background Refresh",
+    label: "Refresh apps in the background",
+    note: "Apps check for new content while they’re closed, but not when the battery is low or the network is metered",
+};
+
+impl PerApp {
+    fn off(&self, settings: &Settings) -> Vec<String> {
+        let apps = settings.get(self.without).lines();
+        apps.filter(|l| !l.is_empty()).map(str::to_owned).collect()
+    }
+}
+
+/// The switch for one app was pressed. Returns whether it was one.
+pub fn switched(
     kind: &str,
     id: &str,
     props: &[Prop],
     settings: &mut Settings,
     out: &SharedOut,
 ) -> bool {
-    let Some(app) = id.strip_prefix("app-badge-").filter(|_| kind == "change") else {
+    let Some((name, app)) = id.split_once("-of-").filter(|_| kind == "change") else {
         return false;
     };
-    let mut without = without_badge(settings);
-    without.retain(|a| a != app);
+    let Some(what) = [BADGES, BACKGROUND].into_iter().find(|w| w.name == name) else {
+        return false;
+    };
+    let mut off = what.off(settings);
+    off.retain(|a| a != app);
     if get(props, "checked") == Some("false") {
-        without.push(app.to_owned());
+        off.push(app.to_owned());
     }
-    settings.set_list(WITHOUT, &without, out);
+    settings.set_list(what.without, &off, out);
     true
-}
-
-fn without_badge(settings: &Settings) -> Vec<String> {
-    let apps = settings.get(WITHOUT).lines().filter(|l| !l.is_empty());
-    apps.map(str::to_owned).collect()
 }
 
 impl Programs {
     /// Which apps may show how much is new in them. Only those that have done so at some time are there.
     pub fn draw_badges(&self, settings: &Settings, page: &mut Page) {
-        let note = "Such as the number of unread messages, also when the app is closed";
-        card("badges", "Badges", page, |page| {
-            let is_on = settings.is("apps-badges");
-            row("badges-r", "Show badges on app icons", note, page, |page| {
-                switch("opt-apps-badges", is_on, page);
+        self.draw_switches(&BADGES, settings, page);
+    }
+
+    /// Which apps may do something while they are closed, see `services/background`
+    pub fn draw_background(&self, settings: &Settings, page: &mut Page) {
+        self.draw_switches(&BACKGROUND, settings, page);
+    }
+
+    fn draw_switches(&self, what: &PerApp, settings: &Settings, page: &mut Page) {
+        let card_id = format!("{}-card", what.name);
+        card(&card_id, what.title, page, |page| {
+            let is_on = settings.is(what.all);
+            let id = format!("{}-r", what.name);
+            row(&id, what.label, what.note, page, |page| {
+                switch(&format!("opt-{}", what.all), is_on, page);
             });
             if !is_on {
                 return;
             }
-            let without = without_badge(settings);
+            let off = what.off(settings);
             let apps = self.tree.objects_of_type("application").into_iter();
-            let apps = apps.filter(|a| is(a, "counts") && !is(a, "hidden"));
+            let apps = apps.filter(|a| is(a, what.flag) && !is(a, "hidden"));
             let mut apps: Vec<(&str, &str)> = apps.map(|a| (local(a), text(a, "name"))).collect();
             apps.sort_by_cached_key(|(name, label)| (label.to_lowercase(), *name));
             for (name, label) in apps {
-                let id = format!("app-badge-{name}");
-                let icon = app_icon(name);
-                row_with_icon(
-                    &format!("{id}-r"),
-                    &icon,
-                    &cut(label, 60),
-                    "",
-                    page,
-                    |page| {
-                        switch(&id, !without.iter().any(|a| a == name), page);
-                    },
-                );
+                let id = format!("{}-of-{name}", what.name);
+                let (icon, label) = (app_icon(name), cut(label, 60));
+                row_with_icon(&format!("{id}-r"), &icon, &label, "", page, |page| {
+                    switch(&id, !off.iter().any(|a| a == name), page);
+                });
             }
         });
     }

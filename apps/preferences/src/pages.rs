@@ -299,7 +299,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 149] = [
+pub static SETTINGS: [Setting; 150] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -353,7 +353,8 @@ pub static SETTINGS: [Setting; 149] = [
     ("windows", "shelf-show-r", "Show the shelf", "drag and drop hold dragging staging edge shake"),
     ("windows", "shelf-side-r", "Shelf position", "drag and drop side left right edge of the screen"),
     ("notifications", "quiet-r", "Do Not Disturb", "notifications quiet silent focus"),
-    ("notifications", "badges-r", "Show badges on app icons", "badge count number unread dock taskbar red dot"),
+    ("programs", "background-r", "Refresh apps in the background", "background refresh update fetch news battery data closed"),
+    ("notifications", "badge-r", "Show badges on app icons", "badge count number unread dock taskbar red dot"),
     ("keys", "keys", "Keyboard shortcuts", "keys mac pc command control"),
     ("keys", "key-navigation-r", "Keyboard navigation", "tab focus buttons controls accessibility"),
     ("keys", "text-editing-r", "Text editing", "editing emacs vim keys"),

@@ -107,6 +107,10 @@ pub struct App {
     now_at: i64,
 
     is_open: bool,
+    /// It only looks for new episodes, and ends after that, see `services/background`.
+    in_background: bool,
+    /// It has begun with that.
+    has_asked: bool,
     /// What is at the icon
     badge: Option<usize>,
     is_over: bool,
@@ -191,6 +195,8 @@ impl App {
             zone,
             now_at,
             is_open: false,
+            in_background: false,
+            has_asked: false,
             badge: None,
             is_over: false,
             is_full: false,
@@ -271,13 +277,15 @@ impl App {
 
     fn draw(&mut self) {
         self.show_count();
-        if !self.is_open {
+        if !self.is_open && !self.in_background {
             return;
         }
         let mut page = Page::new(());
         // It is only away while someone looks at the rest.
         let mut drawn = std::mem::take(&mut self.drawn);
-        drawn.update(self, &mut page);
+        if self.is_open {
+            drawn.update(self, &mut page);
+        }
         let version = widgets::version(&self.library);
         if version != self.told {
             widgets::tell(&mut page, &version);
@@ -833,7 +841,7 @@ impl App {
             Heard::Window => return true,
             Heard::Changed { key, .. } => {
                 match key {
-                    "books" => self.scan(),
+                    "books" if !self.in_background => self.scan(),
                     "check" => self.refresh(false),
                     _ => {}
                 }
@@ -1268,11 +1276,20 @@ impl App {
 
     /// Whether to go on. Without a window, that is as long as there is something to hear, or on its way.
     fn goes_on(&self) -> bool {
+        if self.in_background {
+            let is_busy = !self.has_asked || !self.busy.is_empty();
+            return !self.is_over && (is_busy || self.downloads.is_running());
+        }
         !self.is_over && (self.is_open || self.now.is_some() || self.downloads.is_running())
     }
 
     /// Do what is due.
     fn tick(&mut self, now: Instant) {
+        // What people have chosen about it has to be known first.
+        if self.in_background && !self.has_asked && self.settings.is_known() {
+            self.has_asked = true;
+            self.refresh(false);
+        }
         self.sleep_now(now);
         if self.downloads.is_running() && now - self.measured >= MEASURE_EVERY {
             self.measured = now;
@@ -1338,12 +1355,16 @@ fn main() {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         drop(sender.send(Input::End));
     });
+    app.in_background = std::env::args().skip(1).any(|a| a == "--background");
     app.tidy();
-    app.check_covers();
-    app.show();
-    app.scan();
+    if !app.in_background {
+        app.check_covers();
+        app.show();
+        app.scan();
+    }
     for arg in std::env::args().skip(1) {
         match arg.as_str() {
+            "--background" => {}
             "--settings" => drop(app.act("settings", "")),
             address if address.contains("://") || address.starts_with("podcast:") => {
                 app.open(address)

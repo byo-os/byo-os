@@ -113,6 +113,8 @@ pub struct Program {
     pub folder: Option<String>,
     /// It doesn't use the protocol.
     pub is_foreign: bool,
+    /// Nobody waits for it, so it only gets what others leave.
+    pub is_background: bool,
     /// The name of the sandbox that it should have
     pub sandbox: Option<String>,
 }
@@ -214,6 +216,7 @@ fn program(props: &[Prop]) -> Result<Program, &'static str> {
         environment: environment.collect::<Result<_, _>>()?,
         folder: value(props, "folder").map(str::to_owned),
         is_foreign: is_set(props, "foreign"),
+        is_background: is_set(props, "background"),
         sandbox: value(props, "sandbox").map(str::to_owned),
         command,
     })
@@ -326,6 +329,7 @@ mod tests {
             environment: vec![("A".into(), "1 2".into()), ("B".into(), String::new())],
             folder: Some("/tmp".into()),
             is_foreign: true,
+            is_background: false,
             sandbox: None,
         };
         assert_eq!(ask, Ok(Ask::Start(program)));

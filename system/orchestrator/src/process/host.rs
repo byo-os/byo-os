@@ -33,6 +33,26 @@ fn hear_signals(command: &mut TokioCommand) {
     }
 }
 
+/// Have a program and all that it starts wait for everything else. It can't have more again later, so one that someone wants
+/// to use has to be started again.
+#[cfg(unix)]
+fn step_back(command: &mut TokioCommand) {
+    // SAFETY: They can be called between fork and exec. If one doesn't work, the program only isn't as modest.
+    unsafe {
+        command.pre_exec(|| {
+            libc::setpriority(libc::PRIO_PROCESS, 0, 15);
+            #[cfg(target_os = "linux")]
+            {
+                // This process, and the class for when a disk has nothing else to do
+                const WHO_PROCESS: libc::c_int = 1;
+                const IDLE: libc::c_int = 3 << 13;
+                libc::syscall(libc::SYS_ioprio_set, WHO_PROCESS, 0, IDLE);
+            }
+            Ok(())
+        });
+    }
+}
+
 /// Spawn a child process and start reader/writer tasks.
 ///
 /// Returns the `Process` handle (with the write channel), if it uses the protocol, and spawns:
@@ -79,6 +99,10 @@ pub fn spawn_process(
     command.process_group(0);
     #[cfg(unix)]
     hear_signals(&mut command);
+    #[cfg(unix)]
+    if config.is_background {
+        step_back(&mut command);
+    }
     command
         .args(inline_args)
         .args(&config.args)
@@ -226,5 +250,27 @@ async fn writer_task(
         if stdin.write_all(&frame).await.is_err() {
             break;
         }
+    }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn those_in_the_background_step_back() {
+        // Field 19 is how nice a process is, and the name before it has no spaces here.
+        let nice = async |is_background: bool| {
+            let mut command = TokioCommand::new("cat");
+            command.arg("/proc/self/stat");
+            if is_background {
+                step_back(&mut command);
+            }
+            let out = command.output().await.unwrap().stdout;
+            let fields = String::from_utf8(out).unwrap();
+            fields.split(' ').nth(18).unwrap().parse::<i32>().unwrap()
+        };
+        assert_eq!(nice(true).await, 15);
+        assert!(nice(false).await < 15);
     }
 }

@@ -7,6 +7,7 @@ mod defaults;
 mod desktop;
 mod exe;
 mod running;
+mod wake;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::{self, Read};
@@ -101,6 +102,7 @@ struct Apps {
     /// What `byo-dbus` is asked to do
     on_bus: HashMap<u64, Handover>,
     badges: Badges,
+    wakes: Vec<wake::Wake>,
 }
 
 /// An ID for an app. Theirs have dots in them.
@@ -156,6 +158,7 @@ fn props_of(id: &str, app: &App) -> Vec<Prop> {
     if app.is_web {
         props.push(flag("web"));
     }
+    props.extend(app.background.map(|m| val("background", m.to_string())));
     props
 }
 
@@ -204,6 +207,7 @@ impl Apps {
             events: HashMap::new(),
             on_bus: HashMap::new(),
             badges: Badges::default(),
+            wakes: Vec::new(),
         }
     }
 
@@ -320,7 +324,11 @@ impl Apps {
                 kind, seq, props, ..
             } => match kind.as_str() {
                 // From the orchestrator, when something runs
-                "start" => self.is_there(seq, &props, now),
+                "start" => {
+                    if !self.is_awake(seq, &props) {
+                        self.is_there(seq, &props, now);
+                    }
+                }
                 "tell-app" => self.told_bus(seq, get(&props, "error").is_some(), now),
                 _ => {}
             },
@@ -397,6 +405,10 @@ impl Apps {
                     return Err("invalid".into());
                 }
                 self.wish(wish, now)?;
+                Ok(None)
+            }
+            "wake" => {
+                self.wake(seq, target, props, now)?;
                 Ok(None)
             }
             "quit" => {
@@ -688,6 +700,7 @@ pub fn run(io: Io, _args: Vec<String>) -> i32 {
             "crash",
             "app",
             "app-bus",
+            "task",
         ])?;
         em.upsert("opener", "opener", &[])
     });

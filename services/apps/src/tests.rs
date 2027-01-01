@@ -273,7 +273,7 @@ impl Test {
             (
                 "org.a.Own",
                 format!(
-                    "Exec=own %F\nX-BYO-Protocol=true\nX-BYO-Share=image/*;text/plain\n{actions}"
+                    "Exec=own %F\nX-BYO-Protocol=true\nX-BYO-Background=5\nX-BYO-Share=image/*;text/plain\n{actions}"
                 ),
             ),
             ("org.a.Other", format!("Exec=other %F\n{actions}")),
@@ -940,4 +940,77 @@ fn accent_colors_of_our_apps() {
         }
     }
     assert!(count > 20, "{count}");
+}
+
+#[test]
+fn apps_do_something_in_the_background() {
+    let mut t = Test::new();
+    has(&t.send("?wake 0 org_a_Other"), ".wake 0 error=invalid");
+    let out = t.send("?wake 1 org_a_Own seconds=60");
+    has(
+        &out,
+        "name=org_a_Own command=\"own --background\" background",
+    );
+    has(&t.send("?wake 2 org_a_Own"), ".wake 2 error=running");
+    let start = seq(&out, "?start ");
+    let out = t.send(&format!(
+        "+process orchestrator:app-own .start {start} process=orchestrator:app-own"
+    ));
+    has_no(&out, " running");
+    // It says how much is new, but nobody uses it.
+    let out = t.send("+app app-own:main app-id=org.a.Own badge=3 badge-stays");
+    has(&out, "badge=3");
+    has_no(&out, " running");
+    has(
+        &t.send("-app app-own:main -process orchestrator:app-own"),
+        ".wake 1",
+    );
+
+    // Its time is over, unless there is something that people can see.
+    let out = t.send("?wake 3 org_a_Own seconds=60");
+    let start = seq(&out, "?start ");
+    t.send(&format!(
+        "+process orchestrator:app-own .start {start} process=orchestrator:app-own +task app-own:t title=x"
+    ));
+    has_no(&t.wait(61.0), "?end");
+    has(&t.send("-task app-own:t"), "process=orchestrator:app-own");
+    has(
+        &t.send("-process orchestrator:app-own"),
+        ".wake 3 error=timeout",
+    );
+}
+
+#[test]
+fn someone_opens_an_app_that_is_in_the_background() {
+    let mut t = Test::new();
+    let out = t.send("?wake 1 org_a_Own");
+    let start = seq(&out, "?start ");
+    t.send(&format!(
+        "+process orchestrator:app-own .start {start} process=orchestrator:app-own +app app-own:main app-id=org.a.Own"
+    ));
+    let out = t.send("?launch 5 org_a_Own");
+    has(&out, "?end ");
+    has_no(&out, "?start");
+    has_no(&out, "!activate");
+    let out = t.send("-app app-own:main -process orchestrator:app-own");
+    has(&out, ".wake 1 error=opened");
+    has(&out, "command=own");
+    has_no(&out, "--background");
+
+    // The same while it isn't there yet
+    let mut t = Test::new();
+    let out = t.send("?wake 1 org_a_Own");
+    let start = seq(&out, "?start ");
+    has_no(&t.send("?launch 5 org_a_Own"), "?start");
+    let out = t.send(&format!(
+        "+process orchestrator:app-own .start {start} process=orchestrator:app-own"
+    ));
+    has(&out, "?end ");
+    has(&t.send("-process orchestrator:app-own"), "?start ");
+}
+
+/// The number of a request in what was sent
+fn seq(out: &str, request: &str) -> String {
+    let (_, rest) = out.split_once(request).expect(request);
+    rest.split(' ').next().unwrap().to_owned()
 }

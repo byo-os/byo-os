@@ -53,6 +53,9 @@ use reading::Reading;
 use text::{Popup, Speaking};
 use work::{Done, Threads, Workers};
 
+/// Opens a feed that is there already, from a notification
+const FEED: &str = "byo-reader:feed/";
+
 const APP: &str = "org.byo.Reader";
 
 /// What others can go on with here: an article, by its address. Also in our `.desktop` file
@@ -126,6 +129,10 @@ struct App {
     is_dirty: bool,
 
     is_open: bool,
+    /// It only gets new articles, and ends after that, see `services/background`.
+    in_background: bool,
+    /// It has begun with that.
+    has_asked: bool,
     /// What is at the icon
     badge: Option<usize>,
     is_full: bool,
@@ -287,6 +294,8 @@ impl App {
             pictures: Pictures::default(),
             is_dirty: false,
             is_open: false,
+            in_background: false,
+            has_asked: false,
             badge: None,
             is_full: false,
             width: 0.0,
@@ -366,6 +375,9 @@ impl App {
 
     /// Whether there is something left to do
     fn goes_on(&self) -> bool {
+        if self.in_background {
+            return !self.has_asked || !self.busy.is_empty();
+        }
         self.is_open
             || !self.books.is_empty()
             || !self.opening.is_empty()
@@ -804,6 +816,16 @@ impl App {
                 shorten(title, 150)
             ),
         };
+        if self.in_background {
+            // This has ended before someone could choose it.
+            let note = [
+                val("summary", shorten(sub.name(), 100)),
+                val("body", body),
+                val("url", format!("{FEED}{id}")),
+            ];
+            return self
+                .page(|page| page.put("background-notification", &format!("news-{id}"), &note));
+        }
         let note = [
             val("app", "Reader"),
             val("app-id", APP),
@@ -932,11 +954,22 @@ impl App {
     // -- Files and addresses ----------------------------------------------------------------
 
     /// What another program wants to have opened
+    fn show_feed(&mut self, id: &str) {
+        self.show();
+        if self.store.sub(id).is_some() {
+            self.choose(Choice::Feed(id.to_owned()));
+            self.step = Step::List;
+        }
+    }
+
     fn open_wanted(&mut self, props: &[Prop]) {
         let paths = get(props, "paths")
             .or(get(props, "path"))
             .unwrap_or_default();
         let url = get(props, "url").unwrap_or_default();
+        if let Some(feed) = url.strip_prefix(FEED) {
+            return self.show_feed(feed);
+        }
         let mut has_feeds = !url.is_empty() || paths.is_empty();
         for path in paths.lines() {
             let path = Path::new(path);
@@ -1376,12 +1409,7 @@ impl App {
             (_, "activate" | "close") if id.starts_with("news-") => {
                 self.page(|page| page.remove("notification", id));
                 if kind == "activate" {
-                    self.show();
-                    let feed = id.trim_start_matches("news-").to_owned();
-                    if self.store.sub(&feed).is_some() {
-                        self.choose(Choice::Feed(feed));
-                        self.step = Step::List;
-                    }
+                    self.show_feed(id.trim_start_matches("news-"));
                 }
             }
             (_, "press" | "close") if id.starts_with("alert-") => self.alert_answer(id, props),
@@ -1443,7 +1471,7 @@ impl App {
         match key {
             "refresh" => self.fetch(false),
             "images" => self.read_article(),
-            "folder" => {
+            "folder" if !self.in_background => {
                 self.is_scanning = false;
                 self.scan();
             }
@@ -1584,6 +1612,11 @@ impl App {
 
     /// Show what is different after something has happened. Returns whether to go on.
     fn finish(&mut self) -> bool {
+        // What people have chosen about it has to be known first.
+        if self.in_background && !self.has_asked && self.settings.is_known() {
+            self.has_asked = true;
+            self.fetch(false);
+        }
         if self.is_dirty {
             self.draw();
         }
@@ -1632,6 +1665,7 @@ fn main() {
         drop(sender.send(Input::End));
     });
     let arguments: Vec<_> = std::env::args().skip(1).collect();
+    app.in_background = arguments.iter().any(|a| a == "--background");
     let (wanted, others): (Vec<_>, Vec<_>) =
         arguments.into_iter().partition(|a| !a.starts_with("--"));
     let (addresses, paths): (Vec<_>, Vec<_>) = wanted
@@ -1640,7 +1674,9 @@ fn main() {
     let mut props = Vec::new();
     props.extend((!paths.is_empty()).then(|| val("paths", paths.join("\n"))));
     props.extend(addresses.first().map(|url| val("url", &**url)));
-    app.open_wanted(&props);
+    if !app.in_background {
+        app.open_wanted(&props);
+    }
     if others.iter().any(|a| a == "--settings") {
         app.settings.show("", &app.out);
     }

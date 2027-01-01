@@ -317,6 +317,12 @@ rules = ["allow make app-badge"]
 name = "weather"
 command = "cargo run -p byo-weather"
 
+# Has apps get news now and then while nobody uses them
+[[process]]
+name = "background"
+command = "cargo run -p byo-background"
+rules = ["allow ask application?wake", "allow observe network,background-notification"]
+
 # Programs and data of others that our apps use, for Settings. It does nothing before someone wants that.
 [[process]]
 name = "components"

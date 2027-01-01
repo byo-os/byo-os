@@ -29,6 +29,8 @@ Many feeds only have the start of each article. Choose *Article › Show Full Te
 
 Images from other servers aren’t loaded, as these would see what you read. To see them, choose *Load Images* above the article.
 
+Reader also looks for new articles while it is closed, but not when the battery is low or the network is metered. To turn that off, open [Apps](byo-settings:programs) in Settings.
+
 The number at the icon of Reader is how many articles are unread. To turn that off, open [Notifications](byo-settings:notifications) in Settings.
 
 ## Bring your feeds with you

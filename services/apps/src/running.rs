@@ -239,11 +239,11 @@ impl Apps {
         let objects = self.tree.objects_of_type("app");
         let mut own = objects
             .iter()
-            .filter(|o| self.app_of(o).as_deref() == Some(app));
+            .filter(|o| self.app_of(o).as_deref() == Some(app) && !self.is_in_background(&o.id));
         own.next().map(|o| o.id.clone())
     }
 
-    fn runs(&self, process: &str) -> bool {
+    pub fn runs(&self, process: &str) -> bool {
         self.tree.get(&process.to_owned()).is_some()
     }
 
@@ -256,7 +256,7 @@ impl Apps {
     }
 
     /// Whether someone waits for a process of an app right now, which has no name yet
-    fn is_asked_for(&self, app: &str) -> bool {
+    pub fn is_asked_for(&self, app: &str) -> bool {
         self.waiting.values().any(|w| w.wish.app == app)
     }
 
@@ -302,6 +302,17 @@ impl Apps {
             let mut actions = app.actions.iter().map(|a| &a.id);
             let new = actions.find(|a| ["new-window", "NewWindow"].contains(&a.as_str()));
             wish.action = new.cloned();
+        }
+        if self.stop_waking(&wish.app) {
+            // It would start without what is shared, which it only gets as an event.
+            if !wish.share.is_empty() {
+                if !can_share {
+                    return Err("invalid".into());
+                }
+                self.queue.push(Wish::ours(wish.app.clone()));
+            }
+            self.queue.push(wish);
+            return Ok(());
         }
         let is_starting = self.is_asked_for(&wish.app) || self.is_starting(&wish.app, now);
         if !wish.share.is_empty() {
@@ -742,7 +753,7 @@ impl Apps {
         self.leaving.iter().any(|l| l.app == app)
     }
 
-    fn end(&mut self, process: &str, force: bool) {
+    pub fn end(&mut self, process: &str, force: bool) {
         let mut props = vec![val("process", process)];
         props.extend(force.then(|| flag("force")));
         let seq = self.next;
@@ -758,9 +769,12 @@ impl Apps {
         let mut started = std::mem::take(&mut self.started);
         started.retain(|s| self.runs(&s.process));
         self.started = started;
+        self.follow_wakes(now);
 
         for wish in std::mem::take(&mut self.queue) {
-            let is_starting = self.is_asked_for(&wish.app) || self.is_starting(&wish.app, now);
+            let is_starting = self.is_asked_for(&wish.app)
+                || self.is_starting(&wish.app, now)
+                || self.wakes.iter().any(|w| w.app() == wish.app);
             if let Some(object) = self.native(&wish.app) {
                 self.tell(&object, wish);
             } else if is_starting {
@@ -817,7 +831,7 @@ impl Apps {
         let objects = ["window-info", "app"].map(|kind| self.tree.objects_of_type(kind));
         let objects = objects.iter().flatten();
         let there: HashSet<String> = objects
-            .filter(|o| !o.props.contains_key("unlisted"))
+            .filter(|o| !o.props.contains_key("unlisted") && !self.is_in_background(&o.id))
             .filter_map(|o| self.app_of(o))
             .collect();
         // A window may say that it is another app than the one that has started it.
@@ -904,6 +918,7 @@ impl Apps {
         started
             .chain(handovers)
             .chain(leaving)
+            .chain(self.next_wake(now))
             .filter(|t| *t > now)
             .min()
     }

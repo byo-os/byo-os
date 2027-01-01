@@ -594,3 +594,28 @@ fn pages_have_an_address() {
     }
     assert_eq!(t.app.route(), "/follow");
 }
+
+#[test]
+fn looking_for_episodes_in_the_background() {
+    let mut t = Test::with_show();
+    let number = t.app.library.shows()[0].number;
+    t.app.library.show_mut(number).unwrap().checked = 0;
+    (t.app.is_open, t.app.in_background) = (false, true);
+    let now = Instant::now();
+    t.app.tick(now);
+    // It waits for what people have chosen.
+    assert!(t.asked().is_empty() && t.app.goes_on());
+    t.app.settings.start(&t.app.out);
+    let out = (t.take)();
+    let ids = out.split("+setting ").skip(1);
+    let ids: Vec<_> = ids.filter_map(|s| s.split(' ').next()).collect();
+    for id in ids {
+        // An hour, for the one that says how often
+        t.send(&format!("!change 0 {id} value=60"));
+    }
+    t.app.tick(now);
+    assert!(matches!(&t.asked()[..], [Job::Feed(..)]));
+    assert!(t.app.goes_on());
+    t.hear(News::Feed(number, Ok(FeedAnswer::Same)));
+    assert!(!t.app.goes_on());
+}

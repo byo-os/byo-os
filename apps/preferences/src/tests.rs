@@ -1096,21 +1096,36 @@ fn badges_of_apps() {
     );
     let out = t.send("!activate 0 to-notifications");
     has(&out, "+switch opt-apps-badges checked=true");
-    has(&out, "+switch app-badge-byo-chat checked=true");
-    has(&out, "+switch app-badge-byo-mailbox checked=true");
-    has_not(&out, "app-badge-byo-notes");
-    let out = t.send("!change 0 app-badge-byo-chat checked=false");
+    has(&out, "+switch badge-of-byo-chat checked=true");
+    has(&out, "+switch badge-of-byo-mailbox checked=true");
+    has_not(&out, "badge-of-byo-notes");
+    let out = t.send("!change 0 badge-of-byo-chat checked=false");
     has(&out, ".set set-apps-without-badge value=byo-chat type=list");
-    let out = t.send("!change 1 app-badge-byo-mailbox checked=false");
+    let out = t.send("!change 1 badge-of-byo-mailbox checked=false");
     has(&out, "value=\"byo-chat\\nbyo-mailbox\" type=list");
-    let out = t.send("!change 2 app-badge-byo-chat checked=true");
+    let out = t.send("!change 2 badge-of-byo-chat checked=true");
     has(
         &out,
         ".set set-apps-without-badge value=byo-mailbox type=list",
     );
     let out = t.send("!change 3 opt-apps-badges checked=false");
     has(&out, ".set set-apps-badges value=false");
-    has_not(&out, "+switch app-badge-byo-chat");
+    has_not(&out, "+switch badge-of-byo-chat");
+}
+
+#[test]
+fn apps_in_the_background() {
+    let mut t = Test::with_settings();
+    t.send("+application apps:byo-reader name=Reader background=30 +application apps:x name=X");
+    let out = t.send("!activate 0 to-programs");
+    has(&out, "+switch opt-background-enabled checked=true");
+    has(&out, "+switch background-of-byo-reader checked=true");
+    has_not(&out, "background-of-x");
+    let out = t.send("!change 0 background-of-byo-reader checked=false");
+    has(
+        &out,
+        ".set set-background-without value=byo-reader type=list",
+    );
 }
 
 #[test]

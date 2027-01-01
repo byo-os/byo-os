@@ -845,6 +845,12 @@ program for each) and `widgets.rs` of apps that have a mode `--widgets`. If what
 know when someone looks at a widget without a `widget-watcher`, which others have to ask for. A new widget that needs something of a daemon needs a profile in `firewall.toml`.
 See [`services/widgets/WIDGETS.md`](services/widgets/WIDGETS.md).
 
+### Apps in the background
+
+`byo-background` wakes apps while they are closed, so that they can get news and change their badge: those with `background = 30` (minutes) in their `app.toml`
+are started with `--background`, without a window, with what others leave of the processor, and for two minutes at most. They tell people something with a
+`background-notification`, and end by themselves. See [`services/background/BACKGROUND.md`](services/background/BACKGROUND.md).
+
 ### GTK, Qt and Wine
 
 `byo-toolkits` makes themes for them that look like our controls, with the colors, corners and
