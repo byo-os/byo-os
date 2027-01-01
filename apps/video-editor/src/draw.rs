@@ -258,7 +258,7 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "relative w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
+            "relative w-full h-full flex-col skin-window-content dir-auto rounded-concentric overflow-clip",
         ),
         val("events", "keydown, resize, dragover capture"),
         flag("focusable"),
@@ -290,7 +290,7 @@ fn bottom(page: &mut Page) {
     page.view("controls", class, |page| {
         page.view(
             "time",
-            "flex-1 min-w-0 flex-row gap-1.5 items-baseline",
+            "flex-1 min-w-0 dir-ltr flex-row gap-1.5 items-baseline",
             |page| {
                 let class = "text-sm font-medium text-fg tabular-nums";
                 page.text("time-now", "0:00.00", class);
@@ -302,7 +302,7 @@ fn bottom(page: &mut Page) {
     let timeline = [
         val(
             "class",
-            "relative w-full shrink-0 overflow-clip bg-raised border-t border-line-faint",
+            "relative dir-ltr w-full shrink-0 overflow-clip bg-raised border-t border-line-faint",
         ),
         val(
             "events",
@@ -1362,12 +1362,17 @@ fn controls(app: &App) -> Vec<Part> {
     };
     let group = |id: &'static str, all: Vec<(&str, &str, &str)>| {
         Part::new("button-group", id, |id, page| {
-            page.put_with("button-group", id, &[val("class", "shrink-0")], |page| {
-                for (name, icon, label) in all {
-                    let props = [val("icon", icon), val("label", label)];
-                    page.put("button", &format!("do-{name}"), &props);
-                }
-            });
+            page.put_with(
+                "button-group",
+                id,
+                &[val("class", "dir-ltr shrink-0")],
+                |page| {
+                    for (name, icon, label) in all {
+                        let props = [val("icon", icon), val("label", label)];
+                        page.put("button", &format!("do-{name}"), &props);
+                    }
+                },
+            );
         })
     };
     let playing = vec![

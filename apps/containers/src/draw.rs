@@ -80,7 +80,7 @@ pub static MENUS: [(&str, &[Item]); 5] = [
         trc_later!("menu", "View"),
         &[
             ("page-containers", tr_later!("Containers"), "Ctrl+1"),
-            ("page-images", tr_later!("Images"), "Ctrl+2"),
+            ("page-images", trc_later!("container", "Images"), "Ctrl+2"),
             ("page-volumes", tr_later!("Volumes"), "Ctrl+3"),
             ("page-networks", tr_later!("Networks"), "Ctrl+4"),
             LINE,
@@ -102,7 +102,7 @@ pub const PAGES: [(Which, &str, &str, &str); 4] = [
     (
         Which::Images,
         "images",
-        tr_later!("Images"),
+        trc_later!("container", "Images"),
         "sf:square.stack.3d.up fd:media-optical",
     ),
     (
@@ -592,7 +592,7 @@ fn stage(app: &App) -> Vec<Part> {
             "containers",
             format!(
                 "name={name} 230\nstate={state} 130\nimage={} 200\nports={} 120\ncpu={cpu} 60 right\nmemory={} 80 right",
-                tr!("Image"),
+                trc!("container", "Image"),
                 tr!("Ports"),
                 tr!("Memory")
             ),
@@ -1034,7 +1034,7 @@ fn info(app: &App, container: &Container) -> Part {
     };
     let general = [
         fact("error", tr!("Error"), details.error.clone()),
-        fact("image", tr!("Image"), container.image.clone()),
+        fact("image", trc!("container", "Image"), container.image.clone()),
         fact("id", tr!("ID"), short(&container.id).to_owned()),
         fact("command", tr!("Command"), details.command.clone()),
         fact("folder", tr!("Working directory"), details.folder.clone()),
@@ -1211,7 +1211,7 @@ fn engine_page(app: &App) -> Part {
         ),
         fact(
             "images",
-            tr!("Images"),
+            trc!("container", "Images"),
             format!("{}, {}", app.images.len(), formats::bytes(images)),
         ),
     ];

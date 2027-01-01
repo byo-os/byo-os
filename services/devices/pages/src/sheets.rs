@@ -9,7 +9,7 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::form;
 use byo_kit::out::{flag, options, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::begin::{self, Begin, Provider, Step};
 use crate::model::{Device, Invite, Person, State};
@@ -1371,7 +1371,8 @@ fn look_of_help(app: &Pages, help: &Helping) -> Look {
                         note,
                         page,
                         |page| {
-                            let mut props = vec![val("label", tr!("Ask")), val("size", "sm")];
+                            let mut props =
+                                vec![val("label", trc!("button", "Ask")), val("size", "sm")];
                             flag_if(&mut props, "disabled", help.is_busy);
                             page.put("button", &format!("dp-helper-{i}"), &props);
                         },

@@ -78,6 +78,15 @@ fn sided(class: &str, around: Around) -> Cow<'_, str> {
     }
     let plain = class.strip_prefix('-').unwrap_or(class);
     let sign = &class[..class.len() - plain.len()];
+    if let Some(rest) = plain.strip_prefix("translate-start-") {
+        // That is how far from the start, so it goes the other way if it is at the right.
+        let sign = if sign.is_empty() == around.is_rtl() {
+            "-"
+        } else {
+            ""
+        };
+        return format!("{sign}translate-x-{rest}").into();
+    }
     for (name, ltr, rtl) in SIDES {
         if let Some(rest) = plain.strip_prefix(name)
             && (rest.is_empty() || rest.starts_with('-'))
@@ -361,7 +370,7 @@ pub fn spacing_scale(s: &str) -> Option<Val> {
 }
 
 /// Negate a `Val`'s inner value by a sign multiplier.
-fn negate_val(val: Val, sign: f32) -> Val {
+pub(super) fn negate_val(val: Val, sign: f32) -> Val {
     if sign >= 0.0 {
         return val;
     }
@@ -1553,13 +1562,13 @@ fn apply_2d_transform_class(
     // scale-x-{n}, scale-y-{n}, scale-{n}
     if let Some(rest) = class.strip_prefix("scale-x-") {
         if let Some(v) = parse_scale_value(rest) {
-            *scale_x = Some(v);
+            *scale_x = Some(v * sign);
         }
         return;
     }
     if let Some(rest) = class.strip_prefix("scale-y-") {
         if let Some(v) = parse_scale_value(rest) {
-            *scale_y = Some(v);
+            *scale_y = Some(v * sign);
         }
         return;
     }
@@ -1901,13 +1910,13 @@ fn apply_transform_class(style: &mut TransformStyle, class: &str) {
     // ── Scale ────────────────────────────────────────────────────────
     if let Some(rest) = class.strip_prefix("scale-x-") {
         if let Some(v) = parse_scale_value(rest) {
-            style.scale_x = Some(v);
+            style.scale_x = Some(v * sign);
         }
         return;
     }
     if let Some(rest) = class.strip_prefix("scale-y-") {
         if let Some(v) = parse_scale_value(rest) {
-            style.scale_y = Some(v);
+            style.scale_y = Some(v * sign);
         }
         return;
     }
@@ -2283,9 +2292,9 @@ mod tests {
             applicable(classes, around, |class| all.push(class.to_owned()));
             all.join(" ")
         };
-        let classes = "ps-4 -ms-2 end-0 border-s rounded-e-lg rounded-ss-md text-start rtl:p-1 pl-2 rounded-sm border-slate-500 me-auto start";
-        let ltr = "pl-4 -ml-2 right-0 border-l rounded-r-lg rounded-tl-md text-left pl-2 rounded-sm border-slate-500 mr-auto left";
-        let rtl = "pr-4 -mr-2 left-0 border-r rounded-l-lg rounded-tr-md text-right p-1 pl-2 rounded-sm border-slate-500 ml-auto right";
+        let classes = "ps-4 -ms-2 end-0 border-s rounded-e-lg rounded-ss-md text-start rtl:p-1 pl-2 rounded-sm border-slate-500 me-auto start translate-start-4 -translate-start-full";
+        let ltr = "pl-4 -ml-2 right-0 border-l rounded-r-lg rounded-tl-md text-left pl-2 rounded-sm border-slate-500 mr-auto left translate-x-4 -translate-x-full";
+        let rtl = "pr-4 -mr-2 left-0 border-r rounded-l-lg rounded-tr-md text-right p-1 pl-2 rounded-sm border-slate-500 ml-auto right -translate-x-4 translate-x-full";
         assert_eq!(of(classes, Around::NOTHING), ltr);
         assert_eq!(of(classes, crate::style::breakpoint::RTL), rtl);
     }
@@ -3095,6 +3104,7 @@ mod tests {
 
     #[test]
     fn scale_x_75() {
+        assert_eq!(props_from("-scale-x-100").scale_x, Some(-1.0));
         let p = props_from("scale-x-75");
         assert_eq!(p.scale_x, Some(0.75));
     }

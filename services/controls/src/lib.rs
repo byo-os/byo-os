@@ -45,6 +45,7 @@ use byo::pipes::Io;
 use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind};
 use byo::scanner::{Handler, Scanner};
 use byo::{byo_read_props, byo_write};
+use byo_kit::mirror;
 use byo_kit::native::Native;
 use tracing::{debug, info};
 
@@ -224,7 +225,8 @@ impl StdinHandler {
                 id,
                 props,
             } => {
-                self.handle_event(&kind, seq, &id, &props)?;
+                // All controls count from where lines begin.
+                self.handle_event(&kind, seq, &id, &mirror::event(&props))?;
             }
             Command::Ack { kind, seq, .. } if kind.as_str() == "range" => {
                 self.lists.answered(&mut self.stdout, seq)?;

@@ -6,17 +6,21 @@ use std::path::Path;
 
 use byo_kit::paper::{Font, Kept, LEFT, Paper, keep};
 use byo_kit::qr;
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr_later, tr_now};
 
-/// Nothing in here has letters that a page can't show.
-const NOTES: [&str; 4] = [
+const NOTES: [&str; 3] = [
     tr_later!(
         "With this page, you can recover your BYO/OS account if you lose all of your devices."
     ),
-    tr_later!("On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."),
-    tr_later!("Anyone who has this page can use your account. Keep it in a safe place, never"),
-    tr_later!("enter what is on it on a website, and never tell it to anyone."),
+    tr_later!("On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."),
+    tr_later!(
+        "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never \
+         tell it to anyone."
+    ),
 ];
+const TITLE: &str = tr_later!("Recovery Kit");
+const WORDS: &str = tr_later!("The same as words:");
+const SERVER_OF: &str = tr_later!("Server of the account:");
 /// What the folder is called that has the page while it is printed
 pub const FOLDER: &str = "byo-recovery-kit";
 /// A line with this has the words again, so that the file can be opened.
@@ -65,11 +69,20 @@ pub fn open(path: &Path) -> Option<(Vec<String>, String)> {
 }
 
 pub fn pdf(kit: &Kit) -> Vec<u8> {
-    let mut paper = Paper::new(tr!("Recovery Kit"), &NOTES.map(|n| tr_now!(n)));
+    let all: Vec<&str> = (NOTES.into_iter().chain([TITLE, WORDS, SERVER_OF]))
+        .map(|t| tr_now!(t))
+        .collect();
+    byo_kit::paper::in_words(&all, || page(kit))
+}
+
+fn page(kit: &Kit) -> Vec<u8> {
+    let mut paper = Paper::new(tr_now!(TITLE), &NOTES.map(|n| tr_now!(n)));
     if let Some(code) = qr::code(&kit.text) {
-        paper.code(&code, (187.0, 640.0), 220.0);
+        let top = paper.free().min(640.0);
+        let side = (top - 400.0).min(220.0);
+        paper.code(&code, ((595.0 - side) / 2.0, top), side);
     }
-    paper.text(Font::Plain, 9, (LEFT, 370.0), tr!("The same as words:"));
+    paper.text(Font::Plain, 9, (LEFT, 370.0), tr_now!(WORDS));
     for (i, word) in kit.words.iter().enumerate() {
         let place = (LEFT + (i / 8 * 150) as f64, 350.0 - (i % 8 * 14) as f64);
         let line = format!("{:2}. {word}", i + 1);
@@ -77,7 +90,7 @@ pub fn pdf(kit: &Kit) -> Vec<u8> {
     }
     paper.comment(&format!("{MARK}{}", kit.words.join(" ")));
     if !kit.server.is_empty() {
-        paper.text(Font::Plain, 9, (LEFT, 222.0), tr!("Server of the account:"));
+        paper.text(Font::Plain, 9, (LEFT, 222.0), tr_now!(SERVER_OF));
         paper.text(Font::Fixed, 9, (LEFT + 150.0, 222.0), &kit.server);
         paper.comment(&format!("{SERVER}{}", kit.server));
     }

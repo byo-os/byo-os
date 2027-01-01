@@ -225,7 +225,7 @@ fn area_parts(tool: &Tool, area: &Rect, screen: &Rect) -> Vec<Part> {
 fn bar(tool: &Tool, settings: &Settings) -> Part {
     let is_missing = tool.mode.records() && !encoder::is_there();
     Part::new("view", "bar-place", |id, page| {
-        let class = "absolute left-0 bottom-24 w-full flex-col items-center gap-2 px-2 \
+        let class = "absolute dir-auto left-0 bottom-24 w-full flex-col items-center gap-2 px-2 \
                      pointer-events-none";
         page.view(id, class, |page| {
             if is_missing {
@@ -384,7 +384,7 @@ pub fn countdown(seconds: u64, page: &mut Page) {
     let around = [
         val(
             "class",
-            "absolute left-0 bottom-24 w-full flex-row justify-center pointer-events-none",
+            "absolute dir-auto left-0 bottom-24 w-full flex-row justify-center pointer-events-none",
         ),
         val("order", FRONT),
     ];
@@ -431,7 +431,7 @@ pub fn magnifier(at: Point, color: &str, image: &Image, screen: &Rect, page: &mu
     // With its padding, and the line below the picture
     let Point { x, y } = beside(at, (side + 14.0, side + 38.0), screen);
     let class = format!(
-        "absolute left-[{x:.0}px] top-[{y:.0}px] rounded-lg border border-line bg-raised \
+        "absolute left-[{x:.0}px] top-[{y:.0}px] dir-auto rounded-lg border border-line bg-raised \
          shadow-xl p-1.5 flex-col gap-1.5 pointer-events-none"
     );
     page.patch_with("view", "colors", |page| {

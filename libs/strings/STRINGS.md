@@ -32,6 +32,8 @@ tr!("Quit {app}", app)
   `join(", ")`.
 - **Draw again** if `formats::is_new(&commands)`, which is also so for another language. Call `formats::observe(&out)` once at the start.
 - Words that someone might search for, in lists that aren't shown, stay in English, and the translated label is searched, too.
+- Labels in the middle of another text, such as `archive=Archive` in the options of a menu, go through a macro, too: `format!("archive={}", tr!("Archive"))`. The check finds
+  those that don't.
 - What only developers see stays as it is: logs, and errors that nobody shows. If `byo-strings unmarked` finds such a text, put `// Not translated` at the end of its
   line or above it.
 

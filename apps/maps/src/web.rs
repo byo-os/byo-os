@@ -435,7 +435,7 @@ fn instruction(step: &Value, stop: Option<usize>, was_ferry: bool) -> (String, &
             (text, icon)
         }
         "merge" => (
-            towards(pick(tr!("Merge"), tr!("Merge onto {road}", road))),
+            towards(pick(trc!("road", "Merge"), tr!("Merge onto {road}", road))),
             "sf:arrow.merge fd:go-up",
         ),
         "on ramp" => {

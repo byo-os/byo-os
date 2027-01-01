@@ -80,8 +80,8 @@ impl Slide {
         look.moves = match is_still {
             true => [None, Some("opacity 150ms ease-out".to_owned()), None],
             false => [
-                Some(moves("translate-x", -BELOW)),
-                Some(moves("translate-x", -100.0)),
+                Some(moves("translate-start", -BELOW)),
+                Some(moves("translate-start", -100.0)),
                 Some(moves("opacity", 1.0)),
             ],
         };
@@ -108,8 +108,8 @@ impl Look {
         };
         let fades = if is_still { percent } else { 100.0 };
         Self {
-            below: format!("translate-x-[{below:.2}%]"),
-            above: format!("translate-x-[{above:.2}%] opacity-{fades}"),
+            below: format!("translate-start-[{below:.2}%]"),
+            above: format!("translate-start-[{above:.2}%] opacity-{fades}"),
             shade: format!("opacity-{shade}"),
             moves: [None, None, None],
         }
@@ -144,14 +144,14 @@ mod tests {
     #[test]
     fn looks() {
         let look = Look::of(1.0, false);
-        assert_eq!(look.below, "translate-x-[-33.00%]");
-        assert_eq!(look.above, "translate-x-[0.00%] opacity-100");
+        assert_eq!(look.below, "translate-start-[-33.00%]");
+        assert_eq!(look.above, "translate-start-[0.00%] opacity-100");
         assert_eq!(look.shade, "opacity-100");
         // Less motion
         let slide = Slide::new(1.0, 0.0, 0.0, Instant::now());
         let look = slide.look(true);
-        assert_eq!(look.above, "translate-x-[0.00%] opacity-0");
-        assert_eq!(look.below, "translate-x-[0.00%]");
+        assert_eq!(look.above, "translate-start-[0.00%] opacity-0");
+        assert_eq!(look.below, "translate-start-[0.00%]");
         assert!(look.moves[0].is_none() && look.moves[1].is_some());
         let look = slide.look(false);
         assert!(

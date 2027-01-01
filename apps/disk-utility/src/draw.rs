@@ -12,7 +12,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
-use byo_kit::{tr, tr_later, trc_later};
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use super::{APP, App, Ask, Kind, Row, Running, Sheet};
 use crate::guard::What;
@@ -564,7 +564,10 @@ fn about_volume(disk: &Disk, volume: &Volume) -> Vec<Fact<'static>> {
     let free = volume.used.map(|used| volume.size.saturating_sub(used));
     let mut all = vec![
         (tr!("Mount point"), mount),
-        (tr!("Format"), format_shown(volume).unwrap_or_default()),
+        (
+            trc!("file system", "Format"),
+            format_shown(volume).unwrap_or_default(),
+        ),
         (tr!("Type"), volume.kind.clone()),
         (tr!("Capacity"), formats::bytes(volume.size)),
         (tr!("Used"), size(volume.used)),
@@ -729,11 +732,17 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
             form::row("sheet-name", tr!("Name"), "", page, |page| {
                 field("sheet-name", &sheet.drawn_name, tr!("Untitled"), page);
             });
-            form::row("sheet-format", tr!("Format"), "", page, |page| {
-                let options = formats.iter().map(|f| format!("{}={}", f.name, f.label));
-                let options = options.collect::<Vec<_>>().join("\n");
-                form::select_as_wide("sheet-format", &options, sheet.format.name, "w-56", page);
-            });
+            form::row(
+                "sheet-format",
+                trc!("file system", "Format"),
+                "",
+                page,
+                |page| {
+                    let options = formats.iter().map(|f| format!("{}={}", f.name, f.label));
+                    let options = options.collect::<Vec<_>>().join("\n");
+                    form::select_as_wide("sheet-format", &options, sheet.format.name, "w-56", page);
+                },
+            );
             match &sheet.kind {
                 Kind::Erase { volume: None, .. } => {
                     form::row("sheet-scheme", tr!("Partition map"), "", page, |page| {

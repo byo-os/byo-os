@@ -45,7 +45,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
         trc_later!("menu", "View"),
         &[
             // Translators: The page that an app starts with
-            ("start", tr_later!("Home"), "Alt+Home"),
+            ("start", trc_later!("page", "Home"), "Alt+Home"),
             ("back", tr_later!("Back"), "Alt+Left"),
             ("forward", tr_later!("Forward"), "Alt+Right"),
             ("reload", tr_later!("Reload Page"), "Ctrl+R"),
@@ -112,8 +112,7 @@ pub fn window(n: u64, app: &WebApp, new: &Window, size: (f64, f64), page: &mut P
     ];
     // What belongs to the main one is above it.
     window.extend((n != MAIN).then(|| val("parent", format!("w-{MAIN}"))));
-    let class =
-        "relative w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
+    let class = "relative w-full h-full flex-col skin-window-content dir-auto rounded-concentric overflow-clip";
     let body = [val("class", class), val("events", "keydown")];
     page.put_with("app-window", &format!("w-{n}"), &window, |page| {
         page.put("view", &format!("body-{n}"), &body);

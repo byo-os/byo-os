@@ -12,7 +12,7 @@ use super::{
 use crate::item::{Item, Kind, Point, Quote, Range, Unit, When, since};
 use crate::store::Store;
 use crate::words;
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 const API: &str = "https://www.alphavantage.co/query";
 
@@ -196,9 +196,9 @@ impl Source for AlphaVantage {
         let before = bars.len().checked_sub(2).map(|at| bars[at].clone());
         let unit = Unit::money(&item.currency);
         let mut rows = vec![
-            (tr!("Open"), unit.show(last.open)),
-            (tr!("High"), unit.show(last.high)),
-            (tr!("Low"), unit.show(last.low)),
+            (trc!("price", "Open"), unit.show(last.open)),
+            (trc!("price", "High"), unit.show(last.high)),
+            (trc!("price", "Low"), unit.show(last.low)),
         ];
         rows.extend(
             before

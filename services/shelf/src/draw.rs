@@ -64,7 +64,7 @@ fn place_class(shelf: &Shelf) -> String {
 fn panel_class(shelf: &Shelf) -> String {
     let over = if shelf.is_over { "skin-shelf-over" } else { "" };
     format!(
-        "relative w-[{WIDTH}px] flex-col items-center gap-2 p-2 overflow-clip pointer-events-auto \
+        "relative dir-auto w-[{WIDTH}px] flex-col items-center gap-2 p-2 overflow-clip pointer-events-auto \
          transition-colors duration-200 skin-shelf {over}"
     )
 }

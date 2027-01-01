@@ -852,7 +852,7 @@ impl Desktop {
             let most = |i: usize| its.clone().map(|(r, _)| r[i]).fold(0.0, f64::max);
             let [top, right, bottom, left] = [0, 1, 2, 3].map(|i| most(i) + 4.0);
             let class = format!(
-                "absolute left-[{left}px] right-[{right}px] top-[{top}px] bottom-[{bottom}px]"
+                "absolute dir-auto left-[{left}px] right-[{right}px] top-[{top}px] bottom-[{bottom}px]"
             );
             let mut props = vec![
                 val("path", folder.to_string_lossy()),

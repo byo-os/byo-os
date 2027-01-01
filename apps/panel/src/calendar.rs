@@ -295,7 +295,7 @@ fn events(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> String {
 
 pub fn card(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> Part {
     let commands = format!(
-        "+view cal class=\"flex flex-col p-3 ml-10
+        "+view cal class=\"flex flex-col p-3 ms-10
                 pointer-events-auto {}\" {{
             {}
             +view cal-line class=\"w-full h-px my-1.5 skin-separator\"

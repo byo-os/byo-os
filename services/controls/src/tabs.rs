@@ -13,6 +13,7 @@ use std::io;
 
 use byo::protocol::Prop;
 use byo_kit::find::simplify;
+use byo_kit::mirror;
 use byo_kit::tr;
 
 use crate::bars::{Answer, Em, Out, frame, get};
@@ -580,7 +581,7 @@ impl View {
         let ((width, height), (wide, high)) = (self.size, self.picture());
         let (x, y) = self.place(name);
         [
-            px("translate-x", x + (wide - width) / 2.0),
+            px("translate-start", x + (wide - width) / 2.0),
             px("translate-y", y - by + (high - height) / 2.0),
             Prop::val("scale", format!("{:.4}", wide / width.max(1.0))),
         ]
@@ -1810,7 +1811,8 @@ impl Tabs {
                 }
                 let at = view.index(name);
                 let place = |x, y| (side(x).unwrap_or(0.0), side(y).unwrap_or(0.0));
-                let (from, grip) = (place("client-x", "client-y"), place("x", "y"));
+                let from = place("client-x", "client-y");
+                let grip = (mirror::from_left(props).unwrap_or(0.0), place("x", "y").1);
                 let card = Card {
                     grip,
                     size: place("width", "height"),

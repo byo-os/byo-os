@@ -6,6 +6,7 @@ use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo::screens::is_phone;
+use byo_kit::localized::is_mirrored;
 use byo_kit::motion;
 use byo_kit::out::val;
 use byo_kit::page::Page;
@@ -159,7 +160,7 @@ fn covered(anchor: Rect) -> Rect {
 
 /// Next to `anchor`, on the side with more space if it doesn't fit below
 pub fn spot(anchor: Rect, size: (f64, f64), screen: Rect) -> Point {
-    place::below(covered(anchor), size, screen)
+    crate::placed(place::below, covered(anchor), size, screen)
 }
 
 /// How high a menu can be next to `anchor`. The rest of it can be scrolled.
@@ -243,7 +244,7 @@ pub fn draw_titles(popups: &Popups, open: &Popup, bar: Pulled, page: &mut Page) 
         false => "none".to_owned(),
     };
     let class = format!(
-        "absolute pointer-events-auto left-[{:.0}px] top-[{:.0}px] w-[{:.0}px] flex-row items-center \
+        "absolute dir-auto pointer-events-auto left-[{:.0}px] top-[{:.0}px] w-[{:.0}px] flex-row items-center \
          overflow-x-scroll skin-menu {plain}",
         left + EDGE,
         bar.top,
@@ -413,8 +414,11 @@ impl Popups {
                     let (start, end) = (*row.edges.get(open)?, *row.edges.get(open + 1)?);
                     Some((EDGE + start - popup.row.at, end - start))
                 });
-                let (left, _) = self.sides(popup);
-                let slides = slides.map(|(x, w)| (left + x, w));
+                let (left, width) = self.sides(popup);
+                let slides = slides.map(|(x, w)| match is_mirrored() {
+                    true => (left + width - x - w, w),
+                    false => (left + x, w),
+                });
                 let (x, w) = slides.or(anchor.map(|a| (a.x, a.w)))?;
                 // Below the whole row, not only that title
                 Rect {
@@ -647,7 +651,11 @@ impl Popups {
             return None;
         }
         let row = self.titles_of(popup)?;
-        let x = x - self.sides(popup).0;
+        let (left, width) = self.sides(popup);
+        let x = match is_mirrored() {
+            true => left + width - x,
+            false => x - left,
+        };
         let goal = row.goal(x);
         let title = row.title_at(goal + x - EDGE);
         self.glide(number, goal, now);

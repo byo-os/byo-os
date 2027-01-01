@@ -391,7 +391,7 @@ fn large(colors: &[String], page: &mut Page) {
             },
         );
         let tip = [
-            val("class", "absolute right-3 top-3 px-1.5 py-0.5"),
+            val("class", "absolute end-3 top-3 px-1.5 py-0.5"),
             val("background-color", color("tooltip")),
             val("edges", "#000000"),
         ];
@@ -434,7 +434,7 @@ fn sheet(draft: &Draft, page: &mut Page) {
         flag("fit-height"),
     ];
     page.put_with("app-window", SHEET, &window, |page| {
-        let class = "w-full h-full flex flex-col gap-3 p-dialog skin-window-content \
+        let class = "w-full h-full flex flex-col gap-3 p-dialog skin-window-content dir-auto \
                      rounded-concentric overflow-clip";
         let body = [
             val("class", class),

@@ -108,7 +108,11 @@ impl Side {
     const ALL: [(Self, &str, &str); 4] = [
         (Self::Contents, "contents", tr_later!("Contents")),
         (Self::Bookmarks, "bookmarks", tr_later!("Bookmarks")),
-        (Self::Highlights, "highlights", tr_later!("Highlights")),
+        (
+            Self::Highlights,
+            "highlights",
+            trc_later!("marked text", "Highlights"),
+        ),
         (Self::Search, "search", tr_later!("Search")),
     ];
 }
@@ -444,9 +448,16 @@ impl App {
             "" => library::name_of(&path),
             title => byo_kit::out::clean(title, 300),
         };
+        let mut reading = Reading::new(&format!("b{number}"));
+        // Some have several, or a whole sentence.
+        let language = book.about.language.split([' ', ',', ';']).next();
+        let is_code = |l: &&str| {
+            (2..=20).contains(&l.len()) && l.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
+        };
+        reading.paper.language = language.filter(is_code).unwrap_or_default().to_owned();
         let mut window = BookWindow {
             number,
-            reading: Reading::new(&format!("b{number}")),
+            reading,
             path,
             key,
             title,

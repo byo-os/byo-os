@@ -132,7 +132,7 @@ impl Window {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let hidden = if self.hides_badge() { "hidden" } else { "" };
         let class = format!(
-            "absolute flex-row items-center justify-center rounded-full bg-accent overflow-hidden \
+            "absolute dir-auto flex-row items-center justify-center rounded-full bg-accent overflow-hidden \
              pointer-events-none {hidden}{}",
             self.push_buttons_class()
         );
@@ -140,7 +140,7 @@ impl Window {
             Prop::val("class", class),
             // It is above whatever the app has there.
             Prop::val("order", "1"),
-            length("right", right.max(GAP)),
+            length("end", right.max(GAP)),
             length("top", if height > 0.0 { top.max(0.0) } else { GAP }),
             length("width", remote.width()),
             length("height", HEIGHT),
@@ -170,7 +170,7 @@ impl Window {
         let props = [
             Prop::val(
                 "class",
-                "absolute left-0 right-0 bottom-0 flex-col items-center justify-center gap-2 p-4 bg-surface/90 \
+                "absolute left-0 right-0 bottom-0 dir-auto flex-col items-center justify-center gap-2 p-4 bg-surface/90 \
                  overflow-hidden",
             ),
             Prop::val("order", "1"),

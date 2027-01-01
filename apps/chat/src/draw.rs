@@ -760,8 +760,8 @@ fn content(key: &str, message: &Message, look: &Look, page: &mut Page) {
     // The last one points to who has written it.
     let corner = match (look.is_last, message.own) {
         (false, _) => "",
-        (_, true) => "rounded-br-md",
-        (_, false) => "rounded-bl-md",
+        (_, true) => "rounded-ee-md",
+        (_, false) => "rounded-es-md",
     };
     let goal = if look.is_goal {
         "border-2 border-warning"

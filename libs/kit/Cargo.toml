@@ -24,6 +24,7 @@ spellbook = "0.4.2"
 toml.workspace = true
 tracing.workspace = true
 ttf-parser = "0.25"
+unicode-normalization = "0.1"
 unicode-segmentation = "1.12"
 
 [target.'cfg(unix)'.dependencies]

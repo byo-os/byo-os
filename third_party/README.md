@@ -10,6 +10,7 @@ own licenses.
 - `bevy_ui` 0.20.1: a text with a minimum width or height was measured as if that were its size, so what scrolls
   seemed to be longer than it is. The change is in `src/measurement.rs`, and used in `src/widget/text.rs` and
   `src/layout/ui_surface.rs`, marked with `BYO/OS`.
+  What begins at the right (`direction`) also scrolled to the wrong side, which is repaired in `src/layout/mod.rs`.
 
 Each copy is the published crate with `<name>.patch`, made by `patch.sh`. After changing a copy, run `./patch.sh --save`,
 which writes its patch again. `./patch.sh --check` says whether both are the same, also in CI. For a new version of Bevy,

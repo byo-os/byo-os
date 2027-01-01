@@ -108,7 +108,9 @@ impl Programs {
             label: self.label(name, privacy),
         });
         let mut all: Vec<_> = all.collect();
-        all.sort_by_cached_key(|a| (a.label.to_lowercase(), a.name.clone()));
+        all.sort_by(|a, b| {
+            byo_kit::find::compare_names(&a.label, &b.label).then_with(|| a.name.cmp(&b.name))
+        });
         all
     }
 

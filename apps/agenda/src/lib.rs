@@ -17,6 +17,7 @@ use byo::pipes::Io;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::dates::{first_day, read_time};
+use byo_kit::mirror;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
@@ -776,6 +777,8 @@ impl Agenda {
 
     /// Returns whether it was handled.
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        // The first day is at the right in Arabic and Hebrew, and everything here is measured from there.
+        let props = &*mirror::event(props);
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
         match self.settings.event(kind, id, props, &self.out) {

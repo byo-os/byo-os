@@ -8,7 +8,7 @@ use byo_kit::form as rows;
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut};
-use byo_kit::{tr, tr_later, tr_now, trn};
+use byo_kit::{tr, tr_later, tr_now, trc, trn};
 
 use crate::backend::{Backend, Result};
 use crate::compose::Up;
@@ -420,7 +420,7 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
         let outside = "w-full flex-1 min-h-0";
         page.scroll_fit("run-form", outside, "flex-col", |page| {
             rows::card("run-what", "", page, |page| {
-                rows::row("run-image", tr!("Image"), "", page, |page| {
+                rows::row("run-image", trc!("container", "Image"), "", page, |page| {
                     one("image", &form.image, "nginx:latest", page);
                 });
                 rows::row("run-name", tr!("Name"), "", page, |page| {

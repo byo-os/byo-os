@@ -27,8 +27,18 @@ impl Zone {
     }
 }
 
-/// Codes and names of countries, by their names
-pub fn countries() -> &'static [(String, String)] {
+/// Codes and names of countries in the language of whoever reads them, in alphabetical order
+pub fn shown_countries() -> Vec<(&'static str, String)> {
+    let all = countries().iter();
+    let mut all: Vec<_> = all
+        .map(|(code, _)| (&**code, byo_kit::language::country(code)))
+        .collect();
+    all.sort_by(|(_, a), (_, b)| byo_kit::find::compare_names(a, b));
+    all
+}
+
+/// Codes and English names of countries, by their names
+fn countries() -> &'static [(String, String)] {
     static ALL: OnceLock<Vec<(String, String)>> = OnceLock::new();
     ALL.get_or_init(|| {
         let file = std::fs::read_to_string(format!("{FOLDER}/iso3166.tab"));

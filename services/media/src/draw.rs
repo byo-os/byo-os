@@ -326,7 +326,7 @@ fn controls<E: Engine>(view: &View<E>, is_small: bool) -> Part {
                 false => "flex-col gap-1 px-6 pt-4 pb-2.5",
             };
             let class = format!(
-                "w-full max-w-[640px] flex {inside} rounded-2xl bg-raised/85 \
+                "dir-ltr w-full max-w-[640px] flex {inside} rounded-2xl bg-raised/85 \
                  dark:bg-raised/90 contrast-more:bg-raised backdrop-blur-[8px] bubble \
                  dark:bubble-200 mirror-150 dark:mirror-200 film-60 dark:film-40 ripple \
                  shadow-xl pointer-events-auto"

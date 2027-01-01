@@ -11,7 +11,7 @@ use byo::screens::{Place, Screen, Screens, Wanted, settle};
 use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::display::{self, Real};
 use crate::parts::{button, card, card_with_note, plain_row, row, select, wide_row};
@@ -234,8 +234,10 @@ impl Displays {
                     tr!("Shared ones switch on all displays at once"),
                     page,
                     |page| {
-                        let options =
-                            &options(&[("separate", tr!("Separate")), ("together", tr!("Shared"))]);
+                        let options = &options(&[
+                            ("separate", tr!("Separate")),
+                            ("together", trc!("one for all displays", "Shared")),
+                        ]);
                         let value = match self.spaces.as_str() {
                             "together" => "together",
                             _ => "separate",

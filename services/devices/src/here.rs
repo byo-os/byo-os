@@ -42,7 +42,7 @@ pub fn check_password(program: &Path, password: &str) -> Result<bool, String> {
     match status.code() {
         Some(0) => Ok(true),
         Some(1) => Ok(false),
-        _ => Err(tr!("passwords can't be checked on this computer").into()),
+        _ => Err(tr!("passwords can’t be checked on this computer").into()),
     }
 }
 

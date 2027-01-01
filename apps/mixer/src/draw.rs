@@ -107,7 +107,7 @@ pub fn window(page: &mut Page) {
 /// Where the cables are. Nothing in it gets the pointer, so all places are those in the table.
 fn table(page: &mut Page) {
     let table = [
-        val("class", "relative w-full flex-1 shrink-0"),
+        val("class", "relative dir-ltr w-full flex-1 shrink-0"),
         val(
             "events",
             "resize,pointerdown,pointermove,pointerup,lostpointercapture",

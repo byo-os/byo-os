@@ -251,8 +251,9 @@ impl Modal {
                 true => "rounded-concentric",
                 false => "rounded-b-concentric",
             };
-            let class =
-                format!("w-full h-full flex-col skin-window-content overflow-clip {corners}");
+            let class = format!(
+                "w-full h-full flex-col skin-window-content dir-auto overflow-clip {corners}"
+            );
             let props = [
                 val("class", class),
                 val("events", "keydown"),

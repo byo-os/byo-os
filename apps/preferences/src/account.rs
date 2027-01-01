@@ -362,11 +362,14 @@ impl Account {
         if self.shared.id.is_none() || !is_joined && !self.has_others() {
             return;
         }
-        let mut options = vec!["only=Only for This Device".to_owned()];
+        let mut options = vec![format!("only={}", tr!("Only for This Device"))];
         if is_joined {
-            options.insert(0, "all=Same on All Devices".to_owned());
+            options.insert(0, format!("all={}", tr!("Same on All Devices")));
         } else {
-            let same = |d: &Device| format!("from:{}=Same as “{}”", d.id, d.name);
+            let same = |d: &Device| {
+                let label = tr!("Same as “{name}”", name = d.name);
+                format!("from:{}={label}", d.id)
+            };
             options.extend(self.others().map(same));
         }
         let said = get(props, "problem").or_else(|| get(props, "status"));

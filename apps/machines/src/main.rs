@@ -1648,7 +1648,7 @@ impl App {
                         Some(Kind::Disk) => draw::disks(),
                         _ => draw::discs(),
                     };
-                    self.ask_for_file("open-new", tr!("Choose Image"), &filters, "sheet");
+                    self.ask_for_file("open-new", tr!("Choose Disc Image"), &filters, "sheet");
                 }
                 _ => return false,
             },

@@ -355,6 +355,22 @@ impl Tray {
         }
     }
 
+    /// Where a pointer is on the screen. In a bar that begins at the right, it is how far from there: everything here is as if it
+    /// began at the left.
+    fn point(&self, props: &[Prop]) -> Option<(f64, f64)> {
+        let side = |name| byo_kit::props::number(props, name);
+        let (x, y) = (
+            side("client-x")? - self.corner.0,
+            side("client-y")? - self.corner.1,
+        );
+        let start = self.area.as_ref().map_or(0.0, |a| a.x);
+        let is_level = self.area.as_ref().is_none_or(|a| a.side.is_level());
+        Some(match is_level && byo_kit::mirror::is_rtl(props) {
+            true => (start + self.right() - x, y),
+            false => (x, y),
+        })
+    }
+
     /// Where the clock begins, or whatever is after the last icon and its gap
     fn end(&self) -> f64 {
         match &self.area {
@@ -431,22 +447,26 @@ impl Tray {
         let (left, right) = self.card(&slots[self.rest.len().min(slots.len())..]);
         let right = (self.right() - right).max(EDGE);
         let at = match &self.area {
-            None => format!("top-[{TOP}px] right-[{right:.0}px]"),
+            None => format!("top-[{TOP}px] end-[{right:.0}px]"),
             Some(area) => match area.side {
                 Side::Top => {
                     let top = self.card_rows().start;
-                    format!("top-[{top:.0}px] right-[{right:.0}px]")
+                    format!("top-[{top:.0}px] end-[{right:.0}px]")
                 }
                 Side::Bottom => {
                     let far = area.height + GAP;
-                    format!("bottom-[{far:.0}px] right-[{right:.0}px]")
+                    format!("bottom-[{far:.0}px] end-[{right:.0}px]")
                 }
                 Side::Left => format!("bottom-[{EDGE}px] left-[{left:.0}px]"),
                 Side::Right => format!("bottom-[{EDGE}px] right-[{right:.0}px]"),
             },
         };
+        let direction = match &self.area {
+            Some(area) if !area.side.is_level() => "dir-ltr",
+            _ => "dir-auto",
+        };
         format!(
-            "absolute {at} h-[{TALL}px] px-1 flex flex-row items-center \
+            "absolute {at} h-[{TALL}px] {direction} px-1 flex flex-row items-center \
              gap-1 pointer-events-auto {}",
             LOOK.card
         )
@@ -542,7 +562,7 @@ impl Tray {
             let shift = shifts.and_then(|s| s.get(id)).copied().unwrap_or(0.0);
             let _ = write!(
                 moves,
-                "translate-x={shift} transition=\"translate-x 150ms ease-out\""
+                "translate-start={shift} transition=\"translate-start 150ms ease-out\""
             );
         }
         let commands = format!(
@@ -969,11 +989,13 @@ impl<W: Write> Panel<W> {
             return;
         }
         let side = |name| byo_kit::props::number(props, name).unwrap_or(0.0);
-        let (left, top) = self.tray.corner;
+        let Some(from) = self.tray.point(props) else {
+            return;
+        };
         self.tray.carried = Some(Carried {
             slot: slot.to_owned(),
             seat: prop(props, "seat").map(str::to_owned),
-            from: (side("client-x") - left, side("client-y") - top),
+            from,
             inside: (side("x"), side("y")),
             is_moving: false,
             next_to: None,
@@ -982,17 +1004,11 @@ impl<W: Write> Panel<W> {
     }
 
     fn carry_icon(&mut self, props: &[Prop]) {
-        let corner = self.tray.corner;
+        let at = self.tray.point(props);
         let Some(carried) = &mut self.tray.carried else {
             return;
         };
-        let side = |name, start: f64, old| {
-            byo_kit::props::number(props, name).map_or(old, |at| at - start)
-        };
-        let (x, y) = (
-            side("client-x", corner.0, carried.from.0),
-            side("client-y", corner.1, carried.from.1),
-        );
+        let (x, y) = at.unwrap_or(carried.from);
         let far = (x - carried.from.0).hypot(y - carried.from.1);
         if !carried.is_moving && far < order::FAR {
             return;

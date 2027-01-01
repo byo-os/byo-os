@@ -735,7 +735,7 @@ fn stacks_on_the_desktop() {
     let out = t.send(&format!("!click 0 {press}"));
     // They come from where the stack is.
     let file = tile_of(&out, "content=n2.txt");
-    assert!(out.contains("enter=\"translate-x-["), "{out}");
+    assert!(out.contains("enter=\"translate-start-["), "{out}");
     assert!(out.contains("!select 1 app:f paths=\"\""), "{out}");
     // The second click of a double click means nothing.
     t.send(&format!("!pointerdown 1 {press}"));
@@ -756,7 +756,7 @@ fn stacks_on_the_desktop() {
     t.send(&format!("!pointerup 3 {press}"));
     let out = t.send(&format!("!click 3 {press}"));
     assert!(out.contains(&format!("+view {file} ")), "{out}");
-    assert!(!out.contains("enter=\"translate-x"), "{out}");
+    assert!(!out.contains("enter=\"translate-start"), "{out}");
     std::thread::sleep(Duration::from_millis(320));
     t.send(&format!("!pointerdown 4 {press}"));
     t.send(&format!("!pointerup 4 {press}"));
@@ -951,7 +951,7 @@ fn putting_files_somewhere() {
             let end = rest.find([' ', '\n']).unwrap();
             rest[..end].parse::<f64>().unwrap()
         };
-        (value("translate-x"), value("translate-y"))
+        (value("translate-start"), value("translate-y"))
     };
     let before = place(&out, &file);
     let press = format!("files:{file} button=0 client-x=300 client-y=50 seat=c:s");
@@ -1224,7 +1224,7 @@ fn sending_to_a_device() {
             .contains("+alert")
     );
     let out = t.send(&format!(
-        ".send {seq} error=files text=\"These are too many files.\""
+        ".send {seq} error=files text=\"There are too many files.\""
     ));
     assert!(
         out.contains("+alert unsent1") && out.contains("too many"),

@@ -551,7 +551,7 @@ impl<W: Work> Service<W> {
         if paths.len() > MOST_PATHS {
             return error(
                 "files",
-                tr!("These are too many files. Put them in a folder first."),
+                tr!("There are too many files. Put them in a folder first."),
             );
         }
         if paths.is_empty() && text.is_none() && url.is_none() {

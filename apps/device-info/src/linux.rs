@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 
 use byo_kit::find::compare_names;
 use byo_kit::formats;
-use byo_kit::{tr, tr_later, trc, trn};
+use byo_kit::{tr, tr_later, trc, trc_later, trn};
 
 use crate::edid::Edid;
 use crate::ids::{Ids, hex};
@@ -789,11 +789,11 @@ impl Linux {
                 .row(tr_later!("Speed"), speed)
                 .row(tr_later!("Signal"), signal)
                 .row(
-                    tr_later!("Received"),
+                    trc_later!("bytes", "Received"),
                     is_moving.then(|| formats::bytes(traffic.received)),
                 )
                 .row(
-                    tr_later!("Sent"),
+                    trc_later!("bytes", "Sent"),
                     is_moving.then(|| formats::bytes(traffic.sent)),
                 )
                 .row(tr_later!("Device"), title)

@@ -190,29 +190,33 @@ fn stage(app: &App) -> Part {
     let values = app.values.clone();
     let last = app.last.clone();
     let place = app.place;
-    Part::new("view", format!("page-{}", place.name()), move |id, page| {
-        if place == Place::Lists {
+    Part::new(
+        "view",
+        format!("page-{}", &place.route()[1..]),
+        move |id, page| {
+            if place == Place::Lists {
+                page.view(id, "w-full h-full flex-col", |page| {
+                    lists_page(&values, page)
+                });
+                return;
+            }
             page.view(id, "w-full h-full flex-col", |page| {
-                lists_page(&values, page)
+                let inside = "w-full flex-col p-5 pb-safe-or-5";
+                page.scroll("scroll", "w-full flex-1 min-h-0", inside, |page| {
+                    match place {
+                        Place::Controls => controls(&values, page),
+                        Place::Buttons => buttons(page),
+                        Place::Fields => fields(page),
+                        Place::Dialogs => dialogs(page),
+                        Place::Lists => {}
+                    }
+                    if !last.is_empty() && is_on(&values, "menu-last", true) {
+                        page.text("last", &last, "text-sm text-fg-muted px-1");
+                    }
+                });
             });
-            return;
-        }
-        page.view(id, "w-full h-full flex-col", |page| {
-            let inside = "w-full flex-col p-5 pb-safe-or-5";
-            page.scroll("scroll", "w-full flex-1 min-h-0", inside, |page| {
-                match place {
-                    Place::Controls => controls(&values, page),
-                    Place::Buttons => buttons(page),
-                    Place::Fields => fields(page),
-                    Place::Dialogs => dialogs(page),
-                    Place::Lists => {}
-                }
-                if !last.is_empty() && is_on(&values, "menu-last", true) {
-                    page.text("last", &last, "text-sm text-fg-muted px-1");
-                }
-            });
-        });
-    })
+        },
+    )
 }
 
 /// What someone has chosen, or `usual`

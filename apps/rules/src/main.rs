@@ -304,7 +304,9 @@ impl App {
             let all = self.programs.iter();
             let all = all.filter(|p| p.runs.is_running == is_running);
             let mut all: Vec<Place> = all.map(|p| Place::Program(p.key.clone())).collect();
-            all.sort_by_key(|p| draw::title(self, p).to_lowercase());
+            all.sort_by(|a, b| {
+                byo_kit::find::compare_names(&draw::title(self, a), &draw::title(self, b))
+            });
             all
         };
         let profiles = self.report.iter().flat_map(|r| &r.profile);

@@ -158,7 +158,7 @@ fn draw_level(
         _ => "",
     };
     let class = format!(
-        "absolute pointer-events-auto left-[{x:.0}px] top-[{y:.0}px] min-w-[{:.0}px] max-h-[{most:.0}px] \
+        "absolute dir-auto pointer-events-auto left-[{x:.0}px] top-[{y:.0}px] min-w-[{:.0}px] max-h-[{most:.0}px] \
          flex-col overflow-y-scroll skin-menu {plain} {look}",
         least.max(140.0)
     );

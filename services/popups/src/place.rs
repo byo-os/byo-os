@@ -11,6 +11,14 @@ pub struct Rect {
 pub type Point = (f64, f64);
 
 impl Rect {
+    /// Where something would be on a screen whose left and right are exchanged
+    pub fn turned(self, screen: Rect) -> Rect {
+        Rect {
+            x: 2.0 * screen.x + screen.w - self.x - self.w,
+            ..self
+        }
+    }
+
     pub fn has(&self, (x, y): Point) -> bool {
         (self.x..self.x + self.w).contains(&x) && (self.y..self.y + self.h).contains(&y)
     }
@@ -94,6 +102,19 @@ pub fn beside(item: Rect, size: (f64, f64), screen: Rect) -> (f64, f64) {
     )
 }
 
+/// Where [`below`] or [`beside`] puts something if people read from right to left: it ends where the other begins, and submenus open
+/// to the left.
+pub fn turned(
+    place: fn(Rect, (f64, f64), Rect) -> Point,
+    anchor: Rect,
+    size: (f64, f64),
+    screen: Rect,
+) -> Point {
+    let (x, y) = place(anchor.turned(screen), size, screen);
+    let (w, h) = size;
+    (Rect { x, y, w, h }.turned(screen).x, y)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -117,6 +138,22 @@ mod tests {
         let from = (600.0, 390.0);
         assert!(aims_at(from, (560.0, 350.0), menu));
         assert!(!aims_at(from, (620.0, 350.0), menu));
+    }
+
+    #[test]
+    fn menus_open_to_the_left() {
+        let rect = |x, y, w, h| Rect { x, y, w, h };
+        let screen = rect(1000.0, 0.0, 1000.0, 800.0);
+        let size = (200.0, 300.0);
+        let button = rect(1500.0, 50.0, 80.0, 30.0);
+        assert_eq!(turned(below, button, size, screen), (1380.0, 84.0));
+        let click = rect(1500.0, 50.0, 0.0, 0.0);
+        assert_eq!(turned(below, click, size, screen), (1300.0, 50.0));
+        let item = rect(1500.0, 100.0, 190.0, 28.0);
+        assert_eq!(turned(beside, item, size, screen), (1299.0, 94.0));
+        // There is only space at the right.
+        let item = rect(1100.0, 100.0, 190.0, 28.0);
+        assert_eq!(turned(beside, item, size, screen), (1291.0, 94.0));
     }
 
     #[test]

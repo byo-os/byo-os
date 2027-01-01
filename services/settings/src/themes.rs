@@ -1318,13 +1318,15 @@ impl Theme {
 // -- What skins can have -------------------------------------------------------------------------
 
 /// What a class can depend on
-const VARIANTS: [&str; 6] = [
+const VARIANTS: [&str; 8] = [
     "light",
     "dark",
     "multicolor",
     "contrast-more",
     "motion-reduce",
     "motion-safe",
+    "ltr",
+    "rtl",
 ];
 
 /// Only looks: whatever comes after them, nothing is hidden or somewhere else.
@@ -1531,6 +1533,10 @@ fn is_fine(skin: &str, class: &str) -> bool {
     if skin == "sidebar" && class == "pt-safe" {
         return true;
     }
+    // Arrows point to the other side then.
+    if class == "rtl:rotate-180" {
+        return SMALL.iter().any(|s| skin.starts_with(s));
+    }
     let mut class = class;
     // Values in brackets have no colon.
     while let Some((variant, rest)) = class.split_once(':') {
@@ -1599,7 +1605,7 @@ fn is_fine(skin: &str, class: &str) -> bool {
         .or_else(|| class.strip_prefix("ring-"))
     {
         let width = match value.split_once('-') {
-            Some(("t" | "r" | "b" | "l" | "x" | "y", width)) => width,
+            Some(("t" | "r" | "b" | "l" | "s" | "e" | "x" | "y", width)) => width,
             _ => value,
         };
         // Other values are colors, or `t` alone.
@@ -1626,8 +1632,8 @@ fn is_fine_size(skin: &str, class: &str) -> bool {
     let is_small = SMALL.iter().any(|s| skin.starts_with(s));
     let is_around = AROUND.iter().any(|s| skin.starts_with(s)) && !is_small;
     match root {
-        "p" | "px" | "py" | "pt" | "pr" | "pb" | "pl" | "gap" | "m" | "mx" | "my" | "mt" | "mr"
-        | "mb" | "ml" => match pixels(value) {
+        "p" | "px" | "py" | "pt" | "pr" | "pb" | "pl" | "ps" | "pe" | "gap" | "m" | "mx" | "my"
+        | "mt" | "mr" | "mb" | "ml" | "ms" | "me" => match pixels(value) {
             // There can be more next to a title, which takes less if there is no space.
             Some(pixels) if skin.starts_with("titlebar-bubble") => (0.0..=64.0).contains(&pixels),
             Some(pixels) => (0.0..=16.0).contains(&pixels),

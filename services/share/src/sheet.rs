@@ -400,11 +400,11 @@ impl Sheet {
                     // What is at the edge of the screen is below its content.
                     let class = match self.is_phone {
                         true => format!(
-                            "absolute left-0 bottom-0 w-full h-safe-bottom-offset-[{height}px] pb-safe \
+                            "absolute dir-auto left-0 bottom-0 w-full h-safe-bottom-offset-[{height}px] pb-safe \
                              rounded-t-window bg-surface shadow-xl overflow-clip pointer-events-auto"
                         ),
                         false => format!(
-                        "absolute left-[{x:.0}px] top-[{y:.0}px] w-[{width}px] h-[{height}px] rounded-window \
+                        "absolute dir-auto left-[{x:.0}px] top-[{y:.0}px] w-[{width}px] h-[{height}px] rounded-window \
                          border border-line bg-surface shadow-xl overflow-clip pointer-events-auto"
                     ),
                     };
@@ -425,8 +425,7 @@ impl Sheet {
             val("height", height.to_string()),
         ]);
         let body = Part::new("view", self.id("frame"), |id, page| {
-            let class =
-                "w-full h-full skin-window-content skin-dialog rounded-concentric overflow-clip";
+            let class = "w-full h-full skin-window-content dir-auto skin-dialog rounded-concentric overflow-clip";
             page.view(id, class, |page| self.body(page));
         });
         (props, vec![body])

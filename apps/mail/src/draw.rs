@@ -64,7 +64,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             LINE,
             ("reply", tr_later!("Reply"), "Ctrl+R"),
             ("reply-all", tr_later!("Reply to All"), "Ctrl+Shift+R"),
-            ("forward", tr_later!("Forward"), "Ctrl+Shift+J"),
+            ("forward", trc_later!("mail", "Forward"), "Ctrl+Shift+J"),
             LINE,
             ("read", tr_later!("Read"), "Ctrl+Shift+U"),
             ("flag", tr_later!("Flagged"), "Ctrl+Shift+L"),
@@ -97,7 +97,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
 pub const FOR_MAIL: [Item; 13] = [
     ("reply", tr_later!("Reply"), ""),
     ("reply-all", tr_later!("Reply to All"), ""),
-    ("forward", tr_later!("Forward"), ""),
+    ("forward", trc_later!("mail", "Forward"), ""),
     LINE,
     ("read", tr_later!("Read"), ""),
     ("flag", tr_later!("Flagged"), ""),
@@ -233,11 +233,11 @@ fn lists(mail: &Mail) -> [Prop; 5] {
 
 /// What a swipe does with the messages in the list. All of it is in their menu, too.
 fn swipe(mail: &Mail) -> Prop {
-    let delete = "delete=Delete,sf:trash fd:user-trash,danger";
+    let delete = format!("delete={},sf:trash fd:user-trash,danger", tr!("Delete"));
     let has_archive = !mail.has_drafts() && !matches!(mail.role(), "archive" | "trash" | "junk");
     let archive = match has_archive {
-        true => "\narchive=Archive,sf:archivebox fd:mail-archive",
-        false => "",
+        true => format!("\narchive={},sf:archivebox fd:mail-archive", tr!("Archive")),
+        false => String::new(),
     };
     val("swipe", format!("{delete}{archive}"))
 }

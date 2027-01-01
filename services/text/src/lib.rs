@@ -783,9 +783,9 @@ impl Daemon {
             }
             EventKind::PointerDown => {
                 field.pressed.remove(seat);
-                // A finger from the left edge of a phone may go back to the last page.
-                let from_left = device::from_left(props).filter(|_| field.is_on_phone());
-                let is_at_edge = from_left.is_some_and(|x| x < EDGE);
+                // A finger from the edge of a phone may go back to the last page.
+                let from_edge = device::from_edge(props).filter(|_| field.is_on_phone());
+                let is_at_edge = from_edge.is_some_and(|x| x < EDGE);
                 let waits = is_at_edge || field.waits_for_click() && !field.has(seat);
                 match prop(props, "button") {
                     Some("0") if waits => {

@@ -730,13 +730,19 @@ impl Menus {
                     minimize,
                 );
                 let zoom = tell("zoom");
-                making.item(page, "window-max", tr!("Zoom"), &on(is_max), zoom);
+                making.item(
+                    page,
+                    "window-max",
+                    trc!("window", "Zoom"),
+                    &on(is_max),
+                    zoom,
+                );
             }
             // Where windows can go is up to the platform if they are its own.
             if !is_phone && !is_alone {
                 let fill = tell("maximize").filter(|_| !is_max);
                 let shortcut = shows("Control+Alt+Enter");
-                making.item(page, "window-fill", tr!("Fill"), &shortcut, fill);
+                making.item(page, "window-fill", trc!("window", "Fill"), &shortcut, fill);
                 let center = tell("tile to=center");
                 let shortcut = shows("Control+Alt+C");
                 making.item(page, "window-center", tr!("Center"), &shortcut, center);

@@ -344,7 +344,7 @@ impl Panel {
             Prop::val(
                 "class",
                 format!(
-                    "relative w-full flex-row items-center {ends} shrink-0 skin-floating-panel-title"
+                    "relative dir-auto w-full flex-row items-center {ends} shrink-0 skin-floating-panel-title"
                 ),
             ),
             length("height", bar),

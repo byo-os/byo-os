@@ -59,7 +59,7 @@ impl Drawn {
 fn frame(page: &mut Page) {
     let props = [
         val("order", ORDER),
-        val("class", format!("{ALL} overflow-hidden")),
+        val("class", format!("{ALL} dir-auto overflow-hidden")),
         val("events", "resize, pointerdown, scroll"),
         val("touch-action", "none"),
     ];
@@ -78,7 +78,7 @@ fn frame(page: &mut Page) {
 fn at([x, y, width, height]: Area) -> [Prop; 4] {
     let side = |name, value: f64| val(name, format!("{value:.1}"));
     [
-        side("left", x),
+        side("start", x),
         side("top", y),
         side("width", width),
         side("height", height),
@@ -121,7 +121,7 @@ fn picture(launcher: &Launcher, id: &str, tile: &Tile, page: &mut Page) {
     page.view(&format!("{id}-icon"), &class, |page| {
         for (i, app) in apps.iter().take(9).enumerate() {
             let [left, top] = [i % 3, i / 3].map(|n| 7 + 16 * n);
-            let class = format!("absolute left-[{left}px] top-[{top}px] w-[14px] h-[14px]");
+            let class = format!("absolute start-[{left}px] top-[{top}px] w-[14px] h-[14px]");
             icon(&format!("{id}-icon-{i}"), app, &class, page);
         }
     });
@@ -205,8 +205,12 @@ impl Home {
     fn moves(&self, is_still: bool) -> String {
         match self.slide {
             _ if is_still || self.is_dragged() => "none".to_owned(),
-            Some(slide) => format!("translate-x {} velocity({:.3})", SOFT.name(), slide.speed),
-            None => format!("translate-x {}", FIRM.name()),
+            Some(slide) => format!(
+                "translate-start {} velocity({:.3})",
+                SOFT.name(),
+                slide.speed
+            ),
+            None => format!("translate-start {}", FIRM.name()),
         }
     }
 }
@@ -304,14 +308,14 @@ impl Launcher {
         // Not -0, which is written like that
         let x = if x.abs() < 0.05 { 0.0 } else { x };
         let row = vec![
-            val("translate-x", format!("{x:.1}")),
+            val("translate-start", format!("{x:.1}")),
             val("transition", home.moves(is_still)),
         ];
         drawn.patch("view", "home-pages", row, page);
 
         let (left, width) = match layout.pages {
             (0.0, _) => ("left-0".to_owned(), "w-full".to_owned()),
-            (left, width) => (format!("left-[{left}px]"), format!("w-[{width}px]")),
+            (left, width) => (format!("start-[{left}px]"), format!("w-[{width}px]")),
         };
         let class = format!(
             "absolute {left} top-[{}px] {width} h-[{DOTS}px] flex-row items-center justify-center \
@@ -479,7 +483,7 @@ impl Launcher {
                 (&carried.tile, area, "scale-[1.12] opacity-90", moves)
             }
             (_, _, Some(landing)) => {
-                let moves = ["left", "top", "scale", "opacity"];
+                let moves = ["start", "top", "scale", "opacity"];
                 let moves = moves.map(|name| format!("{name} {LANDS}ms ease-out"));
                 let look = match landing.is_hidden {
                     true => "scale-100 opacity-100",
@@ -528,7 +532,10 @@ impl Launcher {
         for id in apps {
             if let Some(area) = self.home_icon(local(&id)) {
                 let number = self.number(local(&id));
-                places.insert(format!("home-place-{number}"), place(area, val("app", id)));
+                places.insert(
+                    format!("home-place-{number}"),
+                    place(self.seen_at_home(area), val("app", id)),
+                );
             }
         }
         for item in items {
@@ -538,7 +545,10 @@ impl Launcher {
             for id in &item.windows {
                 if let Some(window) = self.tree.get(id).map(|w| text(w, "window").to_owned()) {
                     let number = self.number(id);
-                    places.insert(format!("spot-{number}"), place(area, val("window", window)));
+                    places.insert(
+                        format!("spot-{number}"),
+                        place(self.seen_at_home(area), val("window", window)),
+                    );
                 }
             }
         }
@@ -559,7 +569,7 @@ impl Launcher {
     pub fn home_search(&self, page: &mut Page) {
         let mut props = vec![
             val("order", SEARCH_ORDER),
-            val("class", ALL),
+            val("class", format!("{ALL} dir-auto")),
             val("events", "pointerdown, keydown"),
             flag("focus-over"),
             val("enter", "opacity-0"),

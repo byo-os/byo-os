@@ -220,7 +220,8 @@ impl Dialog {
         } else {
             ""
         };
-        let class = format!("w-full h-full flex-col skin-window-content overflow-clip {corners}");
+        let class =
+            format!("w-full h-full flex-col skin-window-content dir-auto overflow-clip {corners}");
         let props = [val("class", class), val("events", "keydown")];
         page.put("view", &self.id("outer"), &props);
     }

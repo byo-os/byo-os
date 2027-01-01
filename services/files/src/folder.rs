@@ -796,7 +796,7 @@ mod tests {
     fn names_in_order() {
         let mut names = ["b", "A10", "a2", "a02", "a", "Z", "ä"];
         names.sort_by(|a, b| compare_names(a, b));
-        assert_eq!(names, ["a", "a02", "a2", "A10", "b", "Z", "ä"]);
+        assert_eq!(names, ["a", "ä", "a02", "a2", "A10", "b", "Z"]);
     }
 
     #[test]

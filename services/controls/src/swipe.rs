@@ -11,7 +11,7 @@ use byo::Prop;
 use byo::emitter::Emitter;
 use byo_kit::motion::{FIRM, Point, STARTS, Track, lands};
 
-use super::{Lists, Out, local, place, px, text};
+use super::{Lists, Out, along, local, px, text};
 use crate::bars::Answer;
 use crate::phone;
 
@@ -195,7 +195,7 @@ impl Lists {
                 self.swipes.touch = Some(Touch {
                     pointer: pointer.to_owned(),
                     item,
-                    from: place(props),
+                    from: along(props),
                     is_other: !is_same,
                 });
                 if !is_same {
@@ -210,13 +210,13 @@ impl Lists {
                 self.swipes.touch = can.then(|| Touch {
                     pointer: pointer.to_owned(),
                     item,
-                    from: place(props),
+                    from: along(props),
                     is_other: false,
                 });
                 Ok(None)
             }
             "pointermove" => {
-                let to = place(props);
+                let to = along(props);
                 if let Some(swipe) = &mut self.swipes.swipe
                     && swipe.held_by.as_deref() == Some(pointer)
                     && let Some(touch) = self.swipes.touch.as_mut().filter(is_ours)
@@ -298,7 +298,7 @@ impl Lists {
             let Some(item) = items.find(|(_, i)| is_there(i)).map(|(id, _)| id.clone()) else {
                 return Ok(false);
             };
-            // To the right, it is for whatever is around the list, unless this has something there.
+            // Away from the start, it is for whatever is around the list, unless this has something there.
             let is_same = self.swipes.swipe.as_ref().is_some_and(|s| s.item == item);
             let name = if x < 0.0 { "swipe" } else { "swipe-start" };
             if (!is_same && self.actions(&item, name).is_empty())
@@ -483,7 +483,7 @@ impl Lists {
         let Some((prefix, kind)) = row else {
             return Ok(());
         };
-        let still = [Prop::remove("translate-x"), Prop::remove("transition")];
+        let still = [Prop::remove("translate-start"), Prop::remove("transition")];
         Emitter::new(out).frame(|em| {
             em.patch(kind, &format!("{prefix}-root"), &still)?;
             em.destroy("view", &format!("{prefix}-swipes"))
@@ -493,7 +493,7 @@ impl Lists {
     /// A row is drawn again. If it is another one of the app's things now, nothing about it is open.
     pub(super) fn swiped(&mut self, item: &str, index: usize) -> Option<Prop> {
         let swipe = self.swipes.swipe.as_ref().filter(|s| s.item == item)?;
-        (swipe.index == index).then(|| px("translate-x", swipe.at))
+        (swipe.index == index).then(|| px("translate-start", swipe.at))
     }
 
     /// Show where the row is, and its buttons next to it. With a speed, it goes there by itself.
@@ -523,8 +523,8 @@ impl Lists {
         let actions = swipe.shown(from);
         let is_long = swipe.is_long();
         let side = match is_at_end {
-            true => "right-0 flex-row-reverse",
-            false => "left-0 flex-row",
+            true => "end-0 flex-row-reverse",
+            false => "start-0 flex-row",
         };
         let mut props = vec![
             Prop::val(
@@ -537,7 +537,10 @@ impl Lists {
         ];
         let grows = if is_at_end { -1.0 } else { 1.0 };
         props.extend(speed.map(|_| transition("width", grows)));
-        let place = [px("translate-x", swipe.at), transition("translate-x", 1.0)];
+        let place = [
+            px("translate-start", swipe.at),
+            transition("translate-start", 1.0),
+        ];
         Emitter::new(out).frame(|em| {
             em.patch(list.row(), &part("root"), &place)?;
             let content = format!("{}-content", list.prefix);

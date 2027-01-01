@@ -2,7 +2,7 @@
 //! another one.
 
 use byo_kit::settings::{Card, Control, setting};
-use byo_kit::tr_later;
+use byo_kit::{tr_later, trc_later};
 
 use crate::consent::ASK;
 
@@ -31,7 +31,7 @@ const SIZES: Control = Control::Select(&[
 
 const STYLES: Control = Control::Select(&[
     ("standard", tr_later!("Standard")),
-    ("quiet", tr_later!("Quiet")),
+    ("quiet", trc_later!("map", "Quiet")),
     ("classic", tr_later!("Classic")),
 ]);
 
@@ -53,7 +53,7 @@ pub static CARDS: [Card; 3] = [
                 "standard",
                 tr_later!("Map style"),
                 tr_later!(
-                    "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+                    "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
                 ),
                 STYLES,
             ),

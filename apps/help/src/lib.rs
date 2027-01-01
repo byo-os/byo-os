@@ -21,7 +21,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::routes;
-use byo_kit::{formats, tr, tr_later, tr_now, trn};
+use byo_kit::{formats, tr, tr_later, tr_now, trc_later, trn};
 
 use content::{Found, Piece};
 use draw::Look;
@@ -338,9 +338,9 @@ impl App {
             .map(|(part, ..)| (*part, self.index.part(*part).count()));
         let parts: Vec<_> = parts.filter(|(_, count)| *count > 0).collect();
         if !self.has_man {
-            rows.extend([Side::Heading(tr_later!("Manual")), Side::NoManual]);
+            rows.extend([Side::Heading(trc_later!("book", "Manual")), Side::NoManual]);
         } else if !parts.is_empty() {
-            rows.push(Side::Heading(tr_later!("Manual")));
+            rows.push(Side::Heading(trc_later!("book", "Manual")));
             rows.extend(
                 parts
                     .into_iter()

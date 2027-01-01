@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 
 use byo_kit::formats;
-use byo_kit::{tr, tr_later};
+use byo_kit::{tr, tr_later, trc_later};
 
 use crate::model::{Group, celsius, duration, hertz, memory, of, percent};
 
@@ -132,7 +132,7 @@ impl Live {
                     Some(used as f64 / disk.total as f64),
                 )
                 .row(tr_later!("Available"), formats::bytes(disk.available))
-                .row(tr_later!("Format"), disk.format.clone())
+                .row(trc_later!("file system", "Format"), disk.format.clone())
                 .row(tr_later!("Device"), device)
                 .row(tr_later!("Mount point"), disk.mount.clone())
                 .row(tr_later!("Kind"), kind.to_owned())

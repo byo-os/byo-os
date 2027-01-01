@@ -7,7 +7,7 @@ use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::{share, split};
-use byo_kit::{tr, tr_later, tr_now, trc_later};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use super::{APP, App, Full, Step, Win};
 use crate::feeds::{Choice, Key};
@@ -177,7 +177,11 @@ fn inner(page: &mut Page) {
             ];
             page.put_with("view", "list-area", &around, |page| {
                 page.view("list-top", split::ABOVE_LIST, |_| ());
-                let swipe = "read=Read,sf:envelope.open fd:mail-mark-read\nsave=Save,sf:bookmark fd:bookmark-new";
+                let swipe = format!(
+                    "read={},sf:envelope.open fd:mail-mark-read\nsave={},sf:bookmark fd:bookmark-new",
+                    trc!("state", "Read"),
+                    tr!("Save")
+                );
                 let list = [
                     val("count", "0"),
                     val("item-height", ROW.to_string()),

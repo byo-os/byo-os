@@ -64,19 +64,23 @@ pub fn is_finger(window: &str, props: &[Prop]) -> bool {
     is_phone(window) || get(props, "pointer-type") == Some("touch")
 }
 
-/// Learn which screens there are, for those who have sent `#observe screen` to use [`from_left`]. Returns whether it was
+/// Learn which screens there are, for those who have sent `#observe screen` to use [`from_edge`]. Returns whether it was
 /// about one.
 pub fn learn_screen(command: &Command) -> bool {
     SCREENS.with_borrow_mut(|all| all.apply(command))
 }
 
-/// How far an event is from the left edge of the screen that it was on. Its `client-x` is on the plane of all screens, where
-/// that of a phone is somewhere else as soon as there is a monitor.
-pub fn from_left(props: &[Prop]) -> Option<f64> {
+/// How far an event is from the edge of the screen that it was on where one begins to read, and where fingers go back from:
+/// the left one, or the right one in Arabic and Hebrew. Its `client-x` is on the plane of all screens, where that of a phone
+/// is somewhere else as soon as there is a monitor. `None` as long as that edge isn't known.
+pub fn from_edge(props: &[Prop]) -> Option<f64> {
     let x = number(props, "client-x")?;
     let y = number(props, "client-y").unwrap_or(0.0);
-    let left = SCREENS.with_borrow(|all| all.at(x, y).map(|s| s.place.x));
-    Some(x - left.unwrap_or(0.0))
+    let place = SCREENS.with_borrow(|all| all.at(x, y).map(|s| s.place));
+    match crate::mirror::is_rtl(props) {
+        true => place.map(|p| p.x + p.width - x),
+        false => Some(x - place.map_or(0.0, |p| p.x)),
+    }
 }
 
 #[cfg(test)]
@@ -100,15 +104,17 @@ mod tests {
     #[test]
     fn edges_are_those_of_a_screen() {
         let at = |x: &'static str| [val("client-x", x), val("client-y", "300")];
-        assert_eq!(from_left(&at("10")), Some(10.0));
-        assert_eq!(from_left(&[]), None);
+        assert_eq!(from_edge(&at("10")), Some(10.0));
+        assert_eq!(from_edge(&[]), None);
         let screens = "+screen c:big x=0 y=0 width=1920 height=1080 main
             +screen c:phone x=5000 y=0 width=390 height=844 device=phone";
         for command in parse(screens).unwrap() {
             assert!(learn_screen(&command));
         }
-        assert_eq!(from_left(&at("10")), Some(10.0));
-        assert_eq!(from_left(&at("5012")), Some(12.0));
+        assert_eq!(from_edge(&at("10")), Some(10.0));
+        assert_eq!(from_edge(&at("5012")), Some(12.0));
+        let [x, y] = at("5385");
+        assert_eq!(from_edge(&[x, y, crate::out::flag("rtl")]), Some(5.0));
     }
 
     #[test]

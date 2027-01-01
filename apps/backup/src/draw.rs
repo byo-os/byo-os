@@ -10,7 +10,7 @@ use byo_kit::menus::{self, Items};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, Sent, Sheet, flag_if};
 use byo_kit::{form, split};
-use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 use jiff::{Timestamp, Zoned};
 
 use super::model::{Before, Device, Offer, Place, Recovery};
@@ -763,7 +763,7 @@ fn from_before(before: &Before, choose: &dyn Fn(&str, &str, bool, &mut Page), pa
     form::row_with_icon(&row, HISTORY, &before.name, &note, page, |page| {
         if before.reading == "possible" {
             let id = format!("read-{}", before.id);
-            choose(&id, tr!("Ask"), before.is_online, page);
+            choose(&id, trc!("button", "Ask"), before.is_online, page);
         }
     });
 }

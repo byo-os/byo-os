@@ -4,6 +4,7 @@
 pub mod activity;
 pub mod address;
 pub mod alert;
+pub mod alphabet;
 pub mod app_menu;
 pub mod apps;
 pub mod bar;
@@ -39,6 +40,7 @@ pub mod localized;
 pub mod mac_keys;
 pub mod markdown;
 pub mod menus;
+pub mod mirror;
 pub mod motion;
 pub mod native;
 pub mod objects;

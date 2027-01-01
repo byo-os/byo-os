@@ -3,7 +3,7 @@
 
 use byo::Prop;
 
-use crate::find::simplify;
+use crate::find::{composed, simplify};
 use crate::out::val;
 
 /// For all that don't begin with a letter
@@ -17,9 +17,14 @@ const KOREAN: [&str; 19] = [
 /// How many syllables begin with each of them
 const SYLLABLES: usize = 588;
 
-/// The letter that a name is below, without accents, or `#`
+/// The letter that a name is below, without accents unless the language counts it as another letter, or `#`
 pub fn letter(name: &str) -> String {
-    let first = simplify(name.trim()).chars().next();
+    let small = name.trim().chars().take(1).collect::<String>();
+    let own = composed(&small).into_iter().next();
+    let first = match own {
+        Some(letter) if crate::localized::alphabet().has(letter) => Some(letter),
+        _ => simplify(name.trim()).chars().next(),
+    };
     let Some(first) = first.filter(|c| c.is_alphabetic()) else {
         return OTHER.to_owned();
     };
@@ -115,6 +120,10 @@ mod tests {
         assert_eq!(letter("7zip"), "#");
         assert_eq!(letter(""), "#");
         assert_eq!(letter("юлия"), "Ю");
+        assert_eq!(letter("カメラ"), "か");
+        let in_language = |code: &str, name: &str| crate::localized::within(code, || letter(name));
+        assert_eq!(in_language("sv", "Örebro"), "Ö");
+        assert_eq!(in_language("de", "Österreich"), "O");
         assert_eq!(letter("김민준"), "ㄱ");
         assert_eq!(letter("쌍둥이"), "ㅅ");
         assert_eq!(letter("힣"), "ㅎ");

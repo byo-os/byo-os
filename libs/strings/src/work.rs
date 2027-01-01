@@ -49,7 +49,7 @@ fn short_id(key: &Key, has_plural: bool) -> String {
     hash ^= hash >> 32;
     let digit =
         |i: u32| b"0123456789abcdefghijklmnopqrstuvwxyz"[(hash / 36_u64.pow(i) % 36) as usize];
-    (0..5).map(|i| digit(i) as char).collect()
+    (0..6).map(|i| digit(i) as char).collect()
 }
 
 fn escaped(text: &str) -> String {
@@ -283,6 +283,6 @@ mod tests {
             short_id(&key(None), true),
             short_id(&key(Some("state")), false),
         ];
-        assert!(ids[0] != ids[1] && ids[1] != ids[2] && ids.iter().all(|i| i.len() == 5));
+        assert!(ids[0] != ids[1] && ids[1] != ids[2] && ids.iter().all(|i| i.len() == 6));
     }
 }

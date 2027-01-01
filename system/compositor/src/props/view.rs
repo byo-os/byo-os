@@ -44,6 +44,10 @@ pub struct ViewProps {
     pub default_scroll_y: Option<f32>,
     pub position: Option<ByoPositionType>,
     pub left: Option<ByoVal>,
+    /// `left`, or `right` where lines begin at the right
+    pub start: Option<ByoVal>,
+    /// The other one
+    pub end: Option<ByoVal>,
     pub right: Option<ByoVal>,
     pub top: Option<ByoVal>,
     pub bottom: Option<ByoVal>,
@@ -87,6 +91,8 @@ pub struct ViewProps {
     // 2D transforms
     pub translate_x: Option<ByoVal>,
     pub translate_y: Option<ByoVal>,
+    /// `translate-x` away from where lines begin, which is to the left if they begin at the right
+    pub translate_start: Option<ByoVal>,
     pub rotate: Option<ByoAngle>,
     pub scale: Option<f32>,
     pub scale_x: Option<f32>,

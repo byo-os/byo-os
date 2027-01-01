@@ -137,7 +137,7 @@ impl Privacy {
 
     fn permissions(&self) -> Vec<&Object> {
         let mut all = self.tree.objects_of_type(OBSERVED[0]);
-        all.sort_by_key(|p| text(p, "label").to_lowercase());
+        all.sort_by(|a, b| byo_kit::find::compare_names(text(a, "label"), text(b, "label")));
         all
     }
 

@@ -14,7 +14,7 @@ pub const HEIGHT: u32 = 32;
 /// The bar with its places. It is made again if it gets into the taskbar, or out of it.
 pub const BAR: &str = "
 +view bar order=550000 events=\"pointerdown, pointerenter, pointerleave, resize\"
-  class=\"absolute left-0 top-0 w-full h-[32px] flex flex-row items-center px-2\" {
+  class=\"absolute left-0 top-0 w-full h-[32px] dir-auto flex flex-row items-center px-2\" {
   +view back-place class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
   +view left class=\"flex flex-row items-center flex-1 basis-0 min-w-0 overflow-hidden\" {
     +view menus events=resize class=\"flex flex-row items-center flex-none\"
@@ -28,9 +28,9 @@ pub const BAR: &str = "
 pub const FRAME: &str = "
 +view under order=549000 class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 +view notes order=549500
-  class=\"absolute top-[40px] right-[8px] w-[360px] flex flex-col gap-2 pointer-events-none\"
+  class=\"absolute top-[40px] end-[8px] w-[360px] dir-auto flex flex-col gap-2 pointer-events-none\"
 +view rest order=549600 class=hidden
-+view hints order=560000 class=\"absolute left-0 bottom-[112px] w-full flex flex-row
++view hints order=560000 class=\"absolute left-0 bottom-[112px] w-full dir-auto flex flex-row
   justify-center pointer-events-none\"
 ";
 

@@ -87,7 +87,7 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip",
+            "relative w-full h-full flex-row skin-window-content dir-auto rounded-concentric overflow-clip",
         ),
         val("events", "keydown,resize"),
         flag("focusable"),
@@ -536,7 +536,7 @@ fn details(app: &App, recording: &Recording) -> Vec<Part> {
         let props = [
             val(
                 "class",
-                "relative w-full h-32 shrink-0 flex-row items-center gap-[1px] overflow-clip",
+                "relative dir-ltr w-full h-32 shrink-0 flex-row items-center gap-[1px] overflow-clip",
             ),
             val("events", "pointerdown, pointermove, pointerup, resize"),
             val("cursor", "text"),
@@ -551,7 +551,7 @@ fn details(app: &App, recording: &Recording) -> Vec<Part> {
         ),
     };
     rows.push(Part::new("view", "times", |id, page| {
-        page.view(id, "w-full flex-row justify-between", |page| {
+        page.view(id, "dir-ltr w-full flex-row justify-between", |page| {
             let class = "text-xs text-fg-muted tabular-nums";
             page.text("time-left", &left, class);
             page.text("time-right", &right, class);
@@ -574,7 +574,7 @@ fn player(app: &App) -> Part {
         false => ("sf:play.fill fd:media-playback-start", tr!("Play")),
     };
     Part::new("button-group", "player", |id, page| {
-        page.put_with("button-group", id, &[], |page| {
+        page.put_with("button-group", id, &[val("class", "dir-ltr")], |page| {
             for (name, icon, label) in [
                 (
                     "back",

@@ -10,6 +10,8 @@ pub mod pages;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo_kit::localized::is_mirrored;
+use byo_kit::mirror;
 use byo_kit::motion::{Point, SOFT, STARTS, Track, is_far, lands, rubber};
 use byo_kit::out::val;
 use byo_kit::page::Page;
@@ -175,14 +177,6 @@ pub struct Home {
     drawn: draw::Drawn,
 }
 
-fn point(props: &[Prop], corner: (f64, f64)) -> Point {
-    let side = |name, start: f64| number(props, name).unwrap_or(start) - start;
-    Point {
-        x: side("client-x", corner.0),
-        y: side("client-y", corner.1),
-    }
-}
-
 fn middle([x, y, width, height]: Area) -> Point {
     Point {
         x: x + width / 2.0,
@@ -299,11 +293,34 @@ impl Launcher {
         self.place.on.forget(page);
     }
 
+    /// Where a pointer is on the screen, from where lines begin: in Arabic and Hebrew, the first icon and the first page are at the
+    /// right, and everything here is measured from there.
+    fn point(&self, props: &[Prop]) -> Point {
+        let (left, top) = self.place.on.corner;
+        let side = |name, start: f64| number(props, name).unwrap_or(start) - start;
+        let (x, y) = (side("client-x", left), side("client-y", top));
+        let x = if is_mirrored() { self.width - x } else { x };
+        Point { x, y }
+    }
+
+    /// Where something of that is on the screen
+    fn seen_at_home(&self, [x, y, width, height]: Area) -> Area {
+        let x = if is_mirrored() {
+            self.width - x - width
+        } else {
+            x
+        };
+        [x, y, width, height]
+    }
+
     fn layout(&self) -> Layout {
         let reserved = self.reserved("top");
         let top = if reserved > 0.0 { reserved } else { STATUS };
         if self.width > self.height {
-            let sides = [self.reserved("left"), top, self.reserved("right")];
+            let mut sides = [self.reserved("left"), top, self.reserved("right")];
+            if is_mirrored() {
+                sides.swap(0, 2);
+            }
             return Layout::wide((self.width, self.height), sides);
         }
         Layout::new((self.width, self.height), top)
@@ -430,7 +447,8 @@ impl Launcher {
 
     /// The same for `from` of `?launch`, as an app that is opened comes out of its icon
     pub fn home_from(&self, app: &str) -> Option<String> {
-        let [x, y, width, height] = self.home_icon(app).filter(|_| self.home.is_on)?;
+        let area = self.home_icon(app).filter(|_| self.home.is_on)?;
+        let [x, y, width, height] = self.seen_at_home(area);
         let (left, top) = self.place.on.corner;
         Some(format!(
             "{:.1} {:.1} {width:.1} {height:.1}",
@@ -495,7 +513,7 @@ impl Launcher {
     }
 
     fn press_home(&mut self, props: &[Prop], now: Instant) -> bool {
-        let at = point(props, self.place.on.corner);
+        let at = self.point(props);
         let seat = get(props, "seat").map(str::to_owned);
         self.home.landing = None;
         if self.home.press.as_ref().is_some_and(|p| p.is_touchpad) {
@@ -553,10 +571,10 @@ impl Launcher {
         if self.home.press.as_ref().is_some_and(is_other) {
             return;
         }
-        match Scroll::of(props) {
+        match Scroll::of(&mirror::event(props)) {
             Scroll::Move(by) => {
                 if self.home.press.is_none() {
-                    self.put_touchpad(point(props, self.place.on.corner), seat, now);
+                    self.put_touchpad(self.point(props), seat, now);
                 }
                 let at = self.home.press.as_ref().map_or(by, |p| Point {
                     x: p.at.x + by.x,
@@ -613,7 +631,7 @@ impl Launcher {
     }
 
     fn move_press(&mut self, props: &[Prop], now: Instant) {
-        self.move_press_to(point(props, self.place.on.corner), now);
+        self.move_press_to(self.point(props), now);
     }
 
     fn move_press_to(&mut self, to: Point, now: Instant) {

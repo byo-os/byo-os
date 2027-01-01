@@ -391,7 +391,7 @@ impl View {
         let body = [
             val(
                 "class",
-                "w-full h-full flex-row gap-4 p-dialog skin-window-content skin-dialog rounded-concentric overflow-clip",
+                "w-full h-full flex-row gap-4 p-dialog skin-window-content dir-auto skin-dialog rounded-concentric overflow-clip",
             ),
             val("events", "keydown"),
         ];

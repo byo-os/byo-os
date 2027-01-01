@@ -228,6 +228,8 @@ pub struct SpineNode {
     pub width: f64,
     /// Computed height of this element (dispatch element / currentTarget).
     pub height: f64,
+    /// Whether its lines begin at the right
+    pub is_rtl: bool,
     /// Pre-built forward spine: when this node is dispatched and not handled,
     /// splice these nodes into the dispatch order for a nested capture/bubble cycle.
     pub forward_spine: Option<Vec<SpineNode>>,
@@ -246,6 +248,7 @@ impl SpineNode {
             local_y,
             width,
             height,
+            is_rtl: false,
             forward_spine: None,
         }
     }
@@ -936,7 +939,11 @@ impl Engine {
                     props.extend(event.pinch.iter().flat_map(Pinch::props));
                     props
                 }
-                Event::Key(event) => event.props.clone(),
+                Event::Key(event) => {
+                    let mut props = event.props.clone();
+                    props.extend(node.is_rtl.then(|| Prop::flag("rtl")));
+                    props
+                }
             };
             let (byo_id, passive) = (node.byo_id.clone(), node.passive);
             let key = (kind.clone(), self.emit(&kind, &byo_id, &props));
@@ -1321,6 +1328,7 @@ fn can_merge(old: &PointerEvent, new: &PointerEvent) -> bool {
 /// Standard mode (optimized for LLM one-shot app development):
 ///   x, y          — currentTarget-relative position
 ///   width, height — currentTarget's computed size
+///   rtl           — flag: its lines begin at the right
 ///   target        — hit element's BYO ID
 ///   target-width, target-height — hit element's computed size
 ///   client-x, client-y — viewport-relative position
@@ -1340,6 +1348,7 @@ fn build_event_props(pointer: &PointerData, node: &SpineNode, verbose: bool) -> 
     props.push(Prop::val("y", format!("{:.1}", node.local_y)));
     props.push(Prop::val("width", format!("{:.1}", node.width)));
     props.push(Prop::val("height", format!("{:.1}", node.height)));
+    props.extend(node.is_rtl.then(|| Prop::flag("rtl")));
 
     // Hit target info
     if !pointer.target.is_empty() {

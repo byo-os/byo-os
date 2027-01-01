@@ -195,7 +195,7 @@ pub fn add_object_systems(app: &mut App) {
             ApplyDeferred,
             (style::apply_overscroll_offset, scroll::draw_glows).chain(),
             style::free_root_nodes,
-            style::limit_node_sizes,
+            (style::limit_node_sizes, style::mark_from_right),
             (group::inherit_matte, group::update_groups).chain(),
             ApplyDeferred,
             transition::systems::redraw_transitions,

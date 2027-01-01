@@ -11,7 +11,7 @@ use byo_kit::page::{cut, shorten};
 use byo_kit::props::get;
 use byo_kit::types::{self, FOLDER, TEXT, UNKNOWN};
 use byo_kit::uri;
-use byo_kit::{tr, trn};
+use byo_kit::{tr, trc, trn};
 
 /// How a target says that it takes links
 pub const LINK: &str = "text/uri-list";
@@ -298,7 +298,7 @@ pub fn file_name(name: &str) -> String {
     let name = byo_kit::files::allowed(name.trim().trim_start_matches('.'));
     match name.is_empty() {
         // Translators: The name of a file with something that was shared and has no title
-        true => tr!("Shared").to_owned(),
+        true => trc!("done", "Shared").to_owned(),
         false => name,
     }
 }

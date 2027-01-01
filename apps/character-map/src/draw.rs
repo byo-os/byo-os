@@ -61,7 +61,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
 /// What is said about a character: the name of the prop, what it is, and whether one can copy it
 const ROWS: [(&str, &str, bool); 9] = [
     ("points", tr_later!("Code point"), true),
-    ("block", tr_later!("Block"), false),
+    ("block", trc_later!("characters", "Block"), false),
     ("script", tr_later!("Script"), false),
     ("category", tr_later!("Category"), false),
     ("version", tr_later!("Emoji version"), false),

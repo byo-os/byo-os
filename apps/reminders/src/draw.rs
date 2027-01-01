@@ -144,8 +144,8 @@ const COLORS: [(&str, &str); 8] = [
 /// Names of icons for lists, and what they are called here
 pub const ICONS: [(&str, &str); 18] = [
     ("sf:list.bullet fd:view-list-symbolic", tr_later!("List")),
-    // Translators: The icon of a house
-    ("sf:house fd:user-home", tr_later!("Home")),
+    // Translators: The icon of a house, for a list of what there is to do at home
+    ("sf:house fd:user-home", trc_later!("house", "Home")),
     ("sf:briefcase fd:folder-documents", tr_later!("Work")),
     (
         "sf:graduationcap fd:applications-education",
@@ -159,7 +159,7 @@ pub const ICONS: [(&str, &str); 18] = [
     ("sf:book fd:accessories-dictionary", tr_later!("Books")),
     ("sf:music.note fd:audio-x-generic", tr_later!("Music")),
     ("sf:figure.run", tr_later!("Sports")),
-    ("sf:pills", tr_later!("Health")),
+    ("sf:pills", trc_later!("medicine", "Health")),
     ("sf:pawprint", tr_later!("Pets")),
     ("sf:leaf", tr_later!("Garden")),
     (

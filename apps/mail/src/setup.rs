@@ -20,7 +20,10 @@ const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
 /// How wide the sheet is, whatever it shows
 const WIDTH: u32 = 500;
 
-const SECURITY: &str = "tls=TLS\nstarttls=STARTTLS\nnone=None (only on this computer)";
+fn security() -> String {
+    let none = tr!("None (only on this computer)");
+    format!("tls=TLS\nstarttls=STARTTLS\nnone={none}")
+}
 
 /// What is shown
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -611,7 +614,7 @@ fn server(setup: &Setup, name: &str, label: &str) -> [Part; 2] {
     });
     let security = row(&of("security"), tr!("Encryption"), |id, page| {
         let props = [
-            val("options", SECURITY),
+            val("options", security()),
             // It shows this, and not what someone has just chosen.
             val("value", setup.text(&of("security"))),
             val("class", "min-w-0"),

@@ -393,7 +393,8 @@ impl Explorer {
         let window = Window::new(n, tab);
         self.page(|page| {
             page.put_with("app-window", &format!("w{n}"), &props, |page| {
-                let class = "w-full h-full skin-window-content rounded-concentric overflow-clip";
+                let class =
+                    "w-full h-full skin-window-content dir-auto rounded-concentric overflow-clip";
                 let props = [val("class", class), val("events", "keydown, dragover")];
                 page.put_with("view", &format!("body{n}"), &props, |page| {
                     window.draw(page);

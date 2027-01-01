@@ -389,7 +389,7 @@ fn frame() -> Part {
         ];
         page.put_with("navigation-view", id, &props, |page| {
             page.slot("sidebar", |page| {
-                let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
+                let class = "w-full h-full flex-col skin-sidebar-back rounded-es-concentric";
                 page.view("side", class, |page| {
                     page.view("side-top", split::ABOVE_LIST, |_| ());
                     let list = [

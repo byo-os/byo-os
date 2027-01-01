@@ -422,7 +422,7 @@ pub fn bar(side: Side, thick: f64, below: f64, moved: &[Prop], page: &mut Page) 
     };
     let events = "dragover, pointerdown, pointerenter, pointerleave, scroll";
     let mut props = vec![
-        val("class", format!("absolute {at} skin-taskbar")),
+        val("class", format!("absolute dir-auto {at} skin-taskbar")),
         val("events", events),
     ];
     // This isn't a patch, so nothing has to be taken away.
@@ -437,10 +437,10 @@ pub fn bar(side: Side, thick: f64, below: f64, moved: &[Prop], page: &mut Page) 
 
 /// How everything gets to another place
 fn moves(is_dragged: bool) -> String {
-    let names = ["left", "top", "width", "height"];
+    let names = ["start", "left", "top", "width", "height"];
     let mut all = names.map(|n| format!("{n} 150ms ease-out")).to_vec();
     if is_dragged {
-        all.extend(["x", "y"].map(|n| format!("translate-{n} 150ms ease-out")));
+        all.extend(["start", "y"].map(|n| format!("translate-{n} 150ms ease-out")));
     }
     all.join(", ")
 }
@@ -463,7 +463,8 @@ impl Look {
     ) -> Part {
         Part::new("view", id, |id, page| {
             let mut props = vec![val("class", format!("absolute shrink-0 {class}"))];
-            let names = ["left", "top", "width", "height"];
+            let side = if self.shape.is_row { "start" } else { "left" };
+            let names = [side, "top", "width", "height"];
             let places = names.into_iter().zip(area);
             props.extend(places.map(|(name, value)| val(name, format!("{value}"))));
             if !events.is_empty() {
@@ -473,7 +474,7 @@ impl Look {
                 props.push(val("transition", moves(shift.is_some())));
             }
             if let Some(shift) = shift {
-                let axis = if self.shape.is_row { "x" } else { "y" };
+                let axis = if self.shape.is_row { "start" } else { "y" };
                 props.push(val(&format!("translate-{axis}"), format!("{shift}")));
             }
             page.put_with("view", id, &props, |page| f(id, page));
@@ -528,7 +529,7 @@ impl Launcher {
     /// Where all of it is on the screen
     pub fn taskbar_area(&self) -> Area {
         let shape = self.shape();
-        self.on_screen(shape.area(0.0, 0.0, shape.long, shape.thick))
+        self.seen(self.on_screen(shape.area(0.0, 0.0, shape.long, shape.thick)))
     }
 
     fn pin_count(&self, items: &[Item]) -> usize {
@@ -604,7 +605,7 @@ impl Launcher {
         self.taskbar.plan = plan;
     }
 
-    /// Where something in the taskbar is on the screen
+    /// Where something in the taskbar is on the screen, from where that begins
     fn on_screen(&self, [x, y, width, height]: Area) -> Area {
         let thick = self.shape().thick;
         let (left, top) = match self.place.side {
@@ -623,7 +624,7 @@ impl Launcher {
         let last = plan.shown.end.saturating_sub(1);
         let at = at.map(|at| at.min(last).max(plan.shown.start));
         let area = at.and_then(|at| plan.area(Spot::Task(at)));
-        self.on_screen(area.or(plan.area(Spot::Start)).unwrap_or_default())
+        self.seen(self.on_screen(area.or(plan.area(Spot::Start)).unwrap_or_default()))
     }
 
     fn middle(&self, area: Area) -> f64 {
@@ -1144,13 +1145,13 @@ impl Launcher {
         let (up, down) = (y + height / 2.0 - 14.0, self.shape().thick + 6.0);
         // Not over the end of the screen
         let along = match middle {
-            m if m < 130.0 => format!("left-[{PAD}px] justify-start"),
-            m if m > self.width - 130.0 => format!("right-[{PAD}px] justify-end"),
-            m => format!("left-[{}px] justify-center", (m - 130.0).round()),
+            m if m < 130.0 => format!("start-[{PAD}px] justify-start"),
+            m if m > self.width - 130.0 => format!("end-[{PAD}px] justify-end"),
+            m => format!("start-[{}px] justify-center", (m - 130.0).round()),
         };
         let at = match self.place.side {
-            Side::Bottom => format!("bottom-[{down}px] {along}"),
-            Side::Top => format!("top-[{down}px] {along}"),
+            Side::Bottom => format!("dir-auto bottom-[{down}px] {along}"),
+            Side::Top => format!("dir-auto top-[{down}px] {along}"),
             Side::Left => format!("left-[{down}px] top-[{up}px] justify-start"),
             Side::Right => format!("right-[{down}px] top-[{up}px] justify-end"),
         };

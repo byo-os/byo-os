@@ -3,7 +3,7 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
-use byo_kit::{tr, tr_later, tr_now, trc};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 /// As the pickers daemon calls them, with icons and labels, in groups
 static TOOLS: [&[(&str, &str, &str)]; 4] = [
@@ -38,7 +38,11 @@ static TOOLS: [&[(&str, &str, &str)]; 4] = [
     &[
         ("text", "sf:textformat fd:draw-text", tr_later!("Text")),
         ("note", "sf:note.text fd:note", tr_later!("Note")),
-        ("number", "sf:1.circle fd:draw-number", tr_later!("Number")),
+        (
+            "number",
+            "sf:1.circle fd:draw-number",
+            trc_later!("mark", "Number"),
+        ),
         (
             "signature",
             "sf:signature fd:document-sign",

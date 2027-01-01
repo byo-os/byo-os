@@ -102,11 +102,10 @@ pub fn arguments(message: &str) -> BTreeSet<String> {
         let end = rest.find(|c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '-');
         let (name, after) = rest.split_at(end.unwrap_or(rest.len()));
         let after = after.trim_start();
-        // What is in the braces of a choice is text, which could also be one word. Those come after a word.
-        let before = message[..i].trim_end();
-        let is_choice = before.ends_with(|c: char| c.is_ascii_alphanumeric())
-            && message[..i].contains(", ")
-            && (message[..i].contains("plural") || message[..i].contains("select"));
+        // What is in the braces of a choice is text, which could also be one word. Those are directly inside of others.
+        let opened = message[..i].matches('{').count();
+        let closed = message[..i].matches('}').count();
+        let is_choice = opened.saturating_sub(closed) % 2 == 1;
         if !name.is_empty() && after.starts_with(['}', ',']) && !is_choice {
             all.insert(name.to_owned());
         }
@@ -222,6 +221,9 @@ pub fn check(language: &str, forms: usize, entry: &Entry) -> Vec<Problem> {
             .split_whitespace()
             .filter(|w| w.starts_with("http") || w.starts_with("--"))
         {
+            // Not what is for people, as in `--to=<new folder>`, nor the end of a sentence
+            let part = part.split('<').next().unwrap_or(part);
+            let part = part.trim_end_matches(['.', ',', ';', ':', ')', '”', '"']);
             if !text.contains(part) {
                 add(Kind::Error, What::Missing(part.to_owned()));
             }
@@ -262,6 +264,8 @@ mod tests {
             ["b", "folder", "name"]
         );
         assert_eq!(of("{n, plural, one {file} other {# files}}"), ["n"]);
+        let two = "{a, plural, other {#}} and {b, plural, one {word} other {#}}, {c, select, x {}}";
+        assert_eq!(of(two), ["a", "b", "c"]);
         assert!(of("{}").is_empty());
     }
 

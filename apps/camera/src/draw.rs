@@ -148,9 +148,9 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_phone = device::is_phone("w");
     let (is_sideways, is_black) = (app.is_sideways(), app.is_black());
     let color = if is_black {
-        "bg-black"
+        "bg-black dir-auto"
     } else {
-        "skin-window-content"
+        "skin-window-content dir-auto"
     };
     let class = format!(
         "relative w-full h-full flex-col {color} rounded-concentric overflow-clip focus:outline-none"

@@ -10,7 +10,7 @@ use byo_kit::keys::is_shortcut;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
-use byo_kit::{tr, tr_later, tr_now, trc};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use crate::color::Color;
 use crate::cx::{Answer, Cx, Item, Pictures};
@@ -69,7 +69,11 @@ static TOOLS: [&[(&str, &str, &str)]; 4] = [
     &[
         ("text", "sf:textformat fd:draw-text", tr_later!("Text")),
         ("note", "sf:note.text fd:note", tr_later!("Note")),
-        ("number", "sf:1.circle fd:draw-number", tr_later!("Number")),
+        (
+            "number",
+            "sf:1.circle fd:draw-number",
+            trc_later!("mark", "Number"),
+        ),
         (
             "signature",
             "sf:signature fd:document-sign",

@@ -88,7 +88,7 @@ const WINDOW: &str = "settings";
 const MARKED: &str = "2000";
 
 const BODY: &str =
-    "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
+    "relative w-full h-full flex-row skin-window-content dir-auto rounded-concentric overflow-clip";
 const CONTENT: &str = "flex flex-col p-page pb-safe-offset-4";
 
 /// Narrower windows show either the list of pages or one of them.

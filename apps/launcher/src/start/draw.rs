@@ -241,7 +241,7 @@ fn search_and_power(launcher: &Launcher, page: &mut Page) {
 /// All of the screen, with what is behind it out of focus. `props` are those of what is around everything.
 pub fn full_screen(launcher: &Launcher, mut props: Vec<Prop>, page: &mut Page) {
     let fades = [
-        val("class", "absolute left-0 top-0 w-full h-full"),
+        val("class", "absolute dir-auto left-0 top-0 w-full h-full"),
         val("enter", "opacity-0"),
         val("exit", "opacity-0"),
         val("transition", "opacity 200ms ease-out"),
@@ -463,7 +463,8 @@ pub(super) fn picture(launcher: &Launcher, id: &str, tile: &Tile, size: f64, pag
         for (i, app) in apps.iter().take(columns * columns).enumerate() {
             let [left, top] =
                 [i % columns, i / columns].map(|n| start + n as f64 * (each + around));
-            let class = format!("absolute left-[{left}px] top-[{top}px] w-[{each}px] h-[{each}px]");
+            let class =
+                format!("absolute start-[{left}px] top-[{top}px] w-[{each}px] h-[{each}px]");
             draw::icon(&format!("{id}-{i}"), launcher.app(app), &class, page);
         }
     });
@@ -506,13 +507,13 @@ fn tile_part(launcher: &Launcher, id: String, tile: &Tile, area: [f64; 4], how: 
         };
         let moves = match how.is_still {
             true => "none".to_owned(),
-            false => format!("left {YIELDS}ms ease-out, top {YIELDS}ms ease-out"),
+            false => format!("start {YIELDS}ms ease-out, top {YIELDS}ms ease-out"),
         };
         let [x, y, width, height] = area;
         let side = |name, value: f64| val(name, format!("{value:.1}"));
         let props = [
             val("class", format!("absolute overflow-clip {inside} {look}")),
-            side("left", x),
+            side("start", x),
             side("top", y),
             side("width", width),
             side("height", height),
@@ -685,8 +686,11 @@ impl Launcher {
             false => vec![val("height", format!("{:.0}", grid.height(count)))],
             true => vec![
                 // Not -0, which is written like that
-                val("translate-x", format!("{:.1}", 0.0 - shown as f64 * width)),
-                val("transition", format!("translate-x {}", FIRM.name())),
+                val(
+                    "translate-start",
+                    format!("{:.1}", 0.0 - shown as f64 * width),
+                ),
+                val("transition", format!("translate-start {}", FIRM.name())),
             ],
         };
         if drawn.sent != sent {
@@ -879,7 +883,7 @@ impl Launcher {
         let [top, right, bottom, left] =
             [Side::Top, Side::Right, Side::Bottom, Side::Left].map(|side| self.taken(side) + 12.0);
         let class = format!(
-            "absolute left-[{left}px] right-[{right}px] top-[{top}px] bottom-[{bottom}px] flex-col \
+            "absolute dir-auto left-[{left}px] right-[{right}px] top-[{top}px] bottom-[{bottom}px] flex-col \
              items-center"
         );
         let mut props = vec![val("order", ORDER), val("class", class)];
@@ -913,7 +917,7 @@ impl Launcher {
 
 /// The panel that all but the full screen are in, with where it comes from. See `draw::screen`.
 pub fn panel_class(launcher: &Launcher) -> String {
-    format!("{} flex-col {PANEL}", size(launcher).1)
+    format!("{} dir-auto flex-col {PANEL}", size(launcher).1)
 }
 
 /// What had the focus has it again afterwards.

@@ -9,7 +9,7 @@ use byo_kit::page::{Page, Part, flag_if, shorten};
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
 use byo_kit::{context as popup, form};
-use byo_kit::{formats, tr, tr_later, trc_later, trn};
+use byo_kit::{formats, tr, tr_later, trc, trc_later, trn};
 
 use super::{APP, App, Ask, Draft, Entry, Kind, Phase, Sheet};
 use crate::disk::{Info, Snapshot};
@@ -806,7 +806,7 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
                 if draft.kind != Kind::Empty {
                     let file = draft.file.as_deref();
                     let note = file.map_or(tr!("None").to_owned(), file_name);
-                    form::row("new-file", tr!("Image"), &note, page, |page| {
+                    form::row("new-file", trc!("disc", "Image"), &note, page, |page| {
                         page.put("button", "sheet-file", &[val("label", tr!("Choose…"))]);
                     });
                 }

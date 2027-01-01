@@ -15,6 +15,7 @@ use byo::protocol::Command;
 use byo::tree::ObjectTree;
 use byo::{Prop, byo_write};
 use byo_kit::keys::KeyStyle;
+use byo_kit::localized::is_mirrored;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
@@ -168,6 +169,19 @@ struct Popups {
     last_point: Option<Point>,
     /// What the platform shows itself
     native: native::Menus,
+}
+
+/// Where a menu goes, in the direction in which people read
+fn placed(
+    place: fn(Rect, (f64, f64), Rect) -> Point,
+    anchor: Rect,
+    size: (f64, f64),
+    screen: Rect,
+) -> Point {
+    match is_mirrored() {
+        true => place::turned(place, anchor, size, screen),
+        false => place(anchor, size, screen),
+    }
 }
 
 impl Popups {
@@ -519,7 +533,7 @@ impl Popups {
         }
         let size = level.size?;
         if index > 0 {
-            let (x, y) = place::beside(anchor, size, screen);
+            let (x, y) = placed(place::beside, anchor, size, screen);
             let above = popup
                 .stays
                 .then(|| self.place_of(number, index - 1))
@@ -528,7 +542,7 @@ impl Popups {
             let y = above.map_or(y, |(_, y)| place::up_to_the_end(y, size.1, screen));
             return Some((x, y));
         }
-        let (x, y) = place::below(anchor, size, screen);
+        let (x, y) = placed(place::below, anchor, size, screen);
         let is_choice = self.tree.get(&popup.id).is_some_and(|p| is(p, "choice"));
         if !is_choice || !self.has_lists() {
             return Some((x, y));
@@ -642,7 +656,7 @@ impl Popups {
             // It isn't there yet, so nobody can go to it.
             return false;
         };
-        let (x, y) = place::beside(anchor, size, self.screen_of(anchor));
+        let (x, y) = placed(place::beside, anchor, size, self.screen_of(anchor));
         let (w, h) = size;
         match (popup.trail.front(), popup.trail.back()) {
             (Some((_, from)), Some((_, to))) => place::aims_at(*from, *to, Rect { x, y, w, h }),
@@ -939,6 +953,12 @@ impl Popups {
     }
 
     fn key(&mut self, number: u32, key: &str, now: Instant) {
+        // Submenus are to the left then.
+        let key = match key {
+            "ArrowLeft" if is_mirrored() => "ArrowRight",
+            "ArrowRight" if is_mirrored() => "ArrowLeft",
+            key => key,
+        };
         if self.title_key(number, key, now) {
             return;
         }

@@ -83,6 +83,8 @@ struct Stroke {
     moved: Vec2,
     /// It is on a phone, and may go back from there. What it is on only gets the focus if it doesn't move.
     is_at_edge: bool,
+    /// Lines begin at the right there, so it goes back from that edge.
+    is_rtl: bool,
     /// Where it has been a moment ago
     track: Vec<(f64, Vec2)>,
 }
@@ -208,6 +210,12 @@ impl Surroundings<'_, '_> {
         })
     }
 
+    /// Whether a page goes back to the right there. Something in it, such as a map, can have the other direction.
+    fn is_rtl(&self, entity: Entity) -> bool {
+        let mut around = std::iter::once(entity).chain(self.parents.iter_ancestors(entity));
+        around.any(|e| self.views.get(e).is_ok_and(|v| v.around.is_rtl()))
+    }
+
     /// What gets the events if `entity` is scrolled to the side, or up and down
     fn scrolled(&self, entity: Entity, is_sideways: bool, wish: Option<Wish>) -> Option<Entity> {
         let direction = if is_sideways { (1.0, 0.0) } else { (0.0, 1.0) };
@@ -222,7 +230,8 @@ impl Surroundings<'_, '_> {
         let view = self.scrolling.view_of(entity).unwrap_or(entity);
         self.positions.get(view).is_ok_and(|(position, node)| {
             let most = (node.content_size().x - node.size().x) * node.inverse_scale_factor;
-            match moved > 0.0 {
+            let is_rtl = self.views.get(view).is_ok_and(|v| v.around.is_rtl());
+            match (moved > 0.0) != is_rtl {
                 true => position.x > 0.5,
                 false => position.x < most - 0.5,
             }
@@ -249,7 +258,7 @@ impl Stroke {
         if !is_sideways {
             return along;
         }
-        let goes_back = self.is_at_edge && moved.x > 0.0;
+        let goes_back = self.is_at_edge && (moved.x < 0.0) == self.is_rtl;
         sideways.filter(|view| !goes_back && around.has_more_at(*view, moved.x))
     }
 
@@ -333,6 +342,7 @@ fn follow_fingers(
                     flicks.iter().any(|f| f.view == *view)
                         || physics.is_moving(around.scrolling.view_of(*view).unwrap_or(*view))
                 });
+                let is_rtl = around.is_rtl(entity);
                 let mut stroke = Stroke {
                     pointer,
                     entity,
@@ -344,7 +354,11 @@ fn follow_fingers(
                     scrolls,
                     wish,
                     moved: Vec2::ZERO,
-                    is_at_edge: phone.is_some_and(|s| at.x - (s.place.x as f32) < EDGE),
+                    is_at_edge: phone.is_some_and(|s| {
+                        let inside = at.x - s.place.x as f32;
+                        EDGE > if is_rtl { s.width() - inside } else { inside }
+                    }),
+                    is_rtl,
                     track: vec![(now, at)],
                 };
                 if let Some(view) = moving {

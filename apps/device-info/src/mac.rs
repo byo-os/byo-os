@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 
 use byo_kit::formats;
-use byo_kit::{tr, tr_later, tr_now, trc};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 use serde_json::{Map, Value};
 
 use crate::live::Live;
@@ -512,11 +512,11 @@ impl Mac {
                     on_air("spairport_security_mode").map(|s| s.replace("Wpa", "WPA")),
                 )
                 .row(
-                    tr_later!("Received"),
+                    trc_later!("bytes", "Received"),
                     is_moving.then(|| formats::bytes(traffic.received)),
                 )
                 .row(
-                    tr_later!("Sent"),
+                    trc_later!("bytes", "Sent"),
                     is_moving.then(|| formats::bytes(traffic.sent)),
                 )
                 .private(

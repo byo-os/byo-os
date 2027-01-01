@@ -5,7 +5,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
-use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 use jiff::civil::Date;
 
 use super::layout::{self, Event, HOUR, LINE, Shown, after, days_between, minutes, plus};
@@ -558,14 +558,15 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 );
             }
             if !event.at.is_empty() {
+                // Translators: what a change is for, if an event repeats. There isn’t much space.
                 let props = [
                     val(
                         "options",
                         format!(
                             "one={}\nfollowing={}\nall={}",
-                            tr!("Only this"),
-                            tr!("Future"),
-                            tr!("All")
+                            trc!("events", "Only this"),
+                            trc!("events", "This and later"),
+                            trc!("events", "All")
                         ),
                     ),
                     val("value", agenda.scope),
@@ -774,7 +775,7 @@ fn draw_event(
             "class",
             format!("absolute flex {flow} {round} overflow-clip pointer-events-none"),
         ),
-        val("left", format!("{:.1}", shown.x)),
+        val("start", format!("{:.1}", shown.x)),
         val("top", format!("{:.1}", shown.y + dy)),
         val("width", format!("{:.1}", shown.width.max(4.0))),
         val("height", format!("{:.1}", shown.height)),
@@ -876,10 +877,12 @@ fn day_names(from: Date, days: i32, page: &mut Page, look: impl Fn(Date) -> (Str
                 let name = if days == 1 { "%A" } else { "%a" };
                 let name = byo_kit::formats::time(day, name);
                 let class = "text-xs text-fg-muted";
-                if days <= 3 || number.is_empty() {
+                // Arabic has no short names of days.
+                let is_short = name.chars().count() <= 5;
+                if days <= 3 || number.is_empty() && is_short {
                     page.text(&format!("name-{i}-t"), &name, class);
                 } else {
-                    // There is hardly any space next to the number in small windows.
+                    // There is hardly any space in small windows.
                     page.view(&format!("name-{i}-long"), "hidden @3xl:flex", |page| {
                         page.text(&format!("name-{i}-t"), &name, class);
                     });
@@ -1048,7 +1051,7 @@ fn month(agenda: &Agenda) -> Vec<Part> {
             let props = [
                 val(
                     "class",
-                    format!("absolute left-0 pointer-events-none {line}"),
+                    format!("absolute start-0 pointer-events-none {line}"),
                 ),
                 val("top", format!("{:.1}", f64::from(row) * height)),
                 val("width", format!("{width:.1}")),
@@ -1075,7 +1078,7 @@ fn month(agenda: &Agenda) -> Vec<Part> {
                                 "absolute top-0 h-full flex flex-col items-end p-1 {line} {back}"
                             ),
                         ),
-                        val("left", format!("{:.1}", f64::from(i) * column)),
+                        val("start", format!("{:.1}", f64::from(i) * column)),
                         val("width", format!("{column:.1}")),
                     ];
                     let is_today = day == agenda.now.date();
@@ -1100,7 +1103,7 @@ fn month(agenda: &Agenda) -> Vec<Part> {
                     if more[i as usize] > 0 {
                         let props = [
                             val("class", "absolute px-1.5 flex items-center"),
-                            val("left", format!("{:.1}", f64::from(i) * column)),
+                            val("start", format!("{:.1}", f64::from(i) * column)),
                             val("top", format!("{:.1}", NUMBER + (rows - 1) as f64 * LINE)),
                             val("height", format!("{LINE}")),
                         ];
@@ -1135,8 +1138,8 @@ fn week_frame(agenda: &Agenda) -> Part {
         page.view(id, "absolute inset-0 flex flex-col", |page| {
             // Days end where those below do, if there is a scroll bar next to them.
             let bar = agenda.bar_width();
-            let end = if bar > 0.0 { format!("pr-[{bar:.1}px]") } else { String::new() };
-            let class = format!("w-full h-9 shrink-0 flex flex-row pl-[{GUTTER}px] {end}");
+            let end = if bar > 0.0 { format!("pe-[{bar:.1}px]") } else { String::new() };
+            let class = format!("w-full h-9 shrink-0 flex flex-row ps-[{GUTTER}px] {end}");
             page.view("names", &class, |page| {
                 day_names(from, days, page, |day| {
                     let look = match day == today {
@@ -1184,8 +1187,8 @@ fn week_frame(agenda: &Agenda) -> Part {
                         });
                     }
                     let props = [
-                        val("class", "absolute top-0 right-0 h-full"),
-                        val("left", format!("{GUTTER}")),
+                        val("class", "absolute top-0 end-0 h-full"),
+                        val("start", format!("{GUTTER}")),
                         val("events", POINTER),
                     ];
                     page.put("view", "grid", &props);
@@ -1228,7 +1231,7 @@ fn week(agenda: &Agenda) -> Vec<Part> {
                         "class",
                         format!("absolute top-0 h-full border-s border-line-faint {back}"),
                     ),
-                    val("left", format!("{:.1}", f64::from(i) * column)),
+                    val("start", format!("{:.1}", f64::from(i) * column)),
                     val("width", format!("{column:.1}")),
                 ];
                 page.put("view", &format!("column-{i}"), &props);
@@ -1250,7 +1253,7 @@ fn week(agenda: &Agenda) -> Vec<Part> {
                     "class",
                     "absolute h-2 flex flex-row items-center pointer-events-none",
                 ),
-                val("left", format!("{:.1}", f64::from(today) * column - 4.0)),
+                val("start", format!("{:.1}", f64::from(today) * column - 4.0)),
                 val("top", format!("{:.1}", y - 4.0)),
                 val("width", format!("{:.1}", column + 4.0)),
             ];

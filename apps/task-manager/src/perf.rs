@@ -7,7 +7,7 @@ use byo::Prop;
 use byo_kit::objects::Object;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts};
-use byo_kit::{formats, tr, tr_now};
+use byo_kit::{formats, tr, tr_now, trc};
 
 use crate::gpu::{self, Gpu};
 use crate::groups::local;
@@ -406,8 +406,8 @@ impl Performance {
             charts.insert(0, chart);
             figures.push(figure(tr!("Active time"), percent(share)));
         }
-        figures.push(figure(tr!("Read"), rate(read.last())));
-        figures.push(figure(tr!("Written"), rate(written.last())));
+        figures.push(figure(trc!("bytes", "Read"), rate(read.last())));
+        figures.push(figure(trc!("bytes", "Written"), rate(written.last())));
         let facts = [
             (tr!("Capacity"), describe_size(disk.size as f64)),
             (tr!("Kind"), disk.kind.clone()),
@@ -463,8 +463,8 @@ impl Performance {
             value: format!("↓ {}  ↑ {}", rate(received.last()), rate(sent.last())),
             charts: vec![chart],
             figures: vec![
-                figure(tr!("Received"), rate(received.last())),
-                figure(tr!("Sent"), rate(sent.last())),
+                figure(trc!("bytes", "Received"), rate(received.last())),
+                figure(trc!("bytes", "Sent"), rate(sent.last())),
             ],
             facts: filled(facts),
         })

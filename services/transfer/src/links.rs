@@ -594,7 +594,7 @@ impl Links {
         let text = serde_json::to_vec(&about).unwrap_or_default();
         if text.len() as u64 > PART {
             return Err(End::Failed(
-                tr!("These are too many files for a link.").into(),
+                tr!("There are too many files for a link.").into(),
             ));
         }
         let facts = items

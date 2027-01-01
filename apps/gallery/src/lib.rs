@@ -135,6 +135,10 @@ impl App {
         self.page(|page| {
             page.patch("app-window", "w", &[title]);
             page.patch("navigation-view", "nav", &[side]);
+            for (i, place) in Place::ALL.into_iter().enumerate() {
+                let label = [val("label", place.name())];
+                page.patch("source-item", &format!("place-{i}"), &label);
+            }
         });
         self.draw();
     }

@@ -368,7 +368,7 @@ impl App {
                 language = language::shown(&doc.language)
             ),
             trn!(
-                "{count} text in it is not done yet: those without a translation, and those marked as fuzzy.",
+                "{count} text in it is not done yet: it has no translation, or is marked as fuzzy.",
                 "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy.",
                 total - done
             ),

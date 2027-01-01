@@ -176,9 +176,9 @@ pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool
         window.extend([val("x", x.to_string()), val("y", y.to_string())]);
     }
     let color = if is_private {
-        "bg-raised"
+        "bg-raised dir-auto"
     } else {
-        "skin-window-content"
+        "skin-window-content dir-auto"
     };
     let class = format!("relative w-full h-full flex-col {color} rounded-concentric overflow-clip");
     let body = [val("class", class), val("events", "keydown")];

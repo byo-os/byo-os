@@ -30,6 +30,7 @@ The same name means different things in different sets, so there are prefixes:
 | `emoji:` | an emoji | `emoji:🦆` |
 | | without a prefix: `fd:`, and then `sf:` | `edit-copy` |
 
+- Symbols that mean a direction, such as `sf:chevron.left`, are mirrored in views from right to left. Put `dir-ltr` around one that is about a place.
 - Not every computer has all sets, so give an `fd:` name after an `sf:` one.
 - `mime:` names next to each other are one: they are looked for in the same theme before the next, because icons
   of files should look alike.

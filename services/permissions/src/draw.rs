@@ -75,7 +75,7 @@ pub fn overlay(root: &str, card: &str, page: &mut Page, inside: impl FnOnce(&mut
     let props = [
         val(
             "class",
-            "@container absolute left-0 top-0 w-full h-full flex items-center justify-center p-4 \
+            "@container dir-auto absolute left-0 top-0 w-full h-full flex items-center justify-center p-4 \
              bg-black/40 pointer-events-auto",
         ),
         val("order", ON_TOP),

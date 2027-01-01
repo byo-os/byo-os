@@ -15,7 +15,8 @@ the bar, and a picture just fills everything.
 | `safe-corners` | How wide what covers the corners is: top left, top right, bottom right and bottom left. It is as high as the edge that it is at |
 
 These are for what is inside of the view, not for itself. A value can be `inherit`, to change only
-the others.
+the others. With `start` before the values, such as `start 88 0 0 0`, those for the left are about the side where lines begin,
+which is the right one in Arabic and Hebrew.
 
 ## Making space
 

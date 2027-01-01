@@ -383,7 +383,7 @@ fn format_name(format: &Format) -> &'static str {
 fn volume_name(name: &str, format: &Format) -> String {
     match (name, format.name) {
         ("", "vfat") => "UNTITLED".to_owned(),
-        ("", _) => "Untitled".to_owned(),
+        ("", _) => tr!("Untitled").to_owned(),
         (name, _) => name.to_owned(),
     }
 }

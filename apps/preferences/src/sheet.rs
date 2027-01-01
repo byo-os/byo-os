@@ -11,7 +11,7 @@ use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, flag, options, val};
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 use jiff::civil;
 
 use crate::hardware::{Hardware, explain};
@@ -438,7 +438,7 @@ impl Hardware {
         let apply = match sheet.about {
             Some(About::Join(_)) => tr!("Join"),
             Some(About::Device(_)) => tr!("Save"),
-            Some(About::Time) => tr!("Set"),
+            Some(About::Time) => trc!("button", "Set"),
             Some(About::Network(_)) if sheet.old.is_some() => tr!("Apply"),
             _ => "",
         };
@@ -512,7 +512,7 @@ impl Hardware {
             height.map_or(flag("fit-height"), |height| val("height", height)),
         ];
         page.put_with("app-window", SHEET, &window, |page| {
-            let class = "w-full h-full flex flex-col gap-3 p-dialog skin-window-content \
+            let class = "w-full h-full flex flex-col gap-3 p-dialog skin-window-content dir-auto \
                          rounded-concentric overflow-clip";
             let body = [
                 val("class", class),

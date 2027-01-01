@@ -3,7 +3,7 @@
 use std::collections::{BTreeMap, HashMap};
 
 use byo_kit::{find, types};
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc_later};
 
 use crate::equivalents;
 
@@ -118,11 +118,12 @@ const TOPICS: &[(&str, &str)] = &[
          magazine",
     ),
     (
-        tr_later!("Health"),
+        trc_later!("medicine", "Health"),
         "heart cross pills staroflife stethoscope bandage lungs facemask bed syringe medical ivfluid",
     ),
     (
-        tr_later!("Home"),
+        // Translators: A category of symbols: houses, furniture and so on
+        trc_later!("house", "Home"),
         "house lightbulb lamp door window chair sofa sink shower bathtub toilet fan curtains blinds \
          washer dryer oven stove refrigerator spigot key lock",
     ),

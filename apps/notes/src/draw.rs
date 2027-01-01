@@ -730,7 +730,7 @@ fn link_card(link: &str) -> Part {
         let card = [
             val(
                 "class",
-                "absolute top-9 right-4 w-[320px] flex-col gap-3 p-3 rounded-xl bg-raised \
+                "absolute top-9 end-4 w-[320px] flex-col gap-3 p-3 rounded-xl bg-raised \
                  border border-line shadow-lg",
             ),
             // The text still knows what is selected then.

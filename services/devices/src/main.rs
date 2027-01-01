@@ -82,7 +82,7 @@ fn run() -> Result<(), String> {
     listen_for_sleep(&sender);
     let lock = program("byo-lock");
     let outside = Outside {
-        net: net.map_err(|e| tr!("there can't be any connections: {error}", error = e))?,
+        net: net.map_err(|e| tr!("there can’t be any connections: {error}", error = e))?,
         inputs: sender,
         info: system::info(),
         folder,

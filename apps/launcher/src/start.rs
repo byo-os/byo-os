@@ -7,6 +7,7 @@ mod grid;
 
 use byo::Prop;
 use byo_kit::letters;
+use byo_kit::mirror;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
@@ -485,12 +486,15 @@ impl Launcher {
             return;
         }
         let of = |name| number(props, name);
-        // At the right of the row, unless someone has used the keyboard
-        let right = of("client-x").zip(of("x")).zip(of("width"));
+        // At the right of the row (or the left in Arabic and Hebrew), unless someone has used the keyboard
+        let end = if mirror::is_rtl(props) { 0.0 } else { 1.0 };
+        let right = of("client-x")
+            .zip(mirror::from_left(props))
+            .zip(of("width"));
         let top = of("client-y").zip(of("y"));
         let mut place = match right.zip(top) {
             Some((((client_x, x), width), (client_y, y))) => vec![
-                val("x", format!("{:.0}", client_x - x + width)),
+                val("x", format!("{:.0}", client_x - x + width * end)),
                 val("y", format!("{:.0}", client_y - y)),
             ],
             None => vec![val("at", row)],
@@ -567,6 +571,7 @@ impl Launcher {
             return None;
         }
         let is_all = self.start.is_all;
+        let props = &*mirror::event(props);
         match get(props, "key").unwrap_or_default() {
             "Escape" if self.start.menu.folder.is_some() => {
                 self.close_pins_folder(At::Menu);

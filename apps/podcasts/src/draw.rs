@@ -524,7 +524,7 @@ fn slider(start: &str, now: &Now, page: &mut Page) {
     ];
     page.view(
         &format!("{start}-seek-box"),
-        "w-full flex flex-col",
+        "dir-ltr w-full flex flex-col",
         |page| {
             page.put("slider", &format!("{start}-seek"), &props);
         },
@@ -639,7 +639,7 @@ fn large(app: &App, now: &Now, page: &mut Page) {
             heading(app, now, "w-56 shrink-0", page);
             page.view(
                 "bar-buttons",
-                "shrink-0 flex-row items-center gap-1",
+                "dir-ltr shrink-0 flex-row items-center gap-1",
                 |page| {
                     skip_button("bar-back", false, 18, page);
                     play_button("bar-play", now, 22, page);
@@ -726,12 +726,16 @@ fn content_of_sheet(app: &App, now: &Now) -> Part {
                 });
                 page.view("now-line", "w-full flex-col gap-1", |page| {
                     slider("now", now, page);
-                    page.view("now-times", "w-full flex-row justify-between", |page| {
-                        page.text("now-at", &words::clock(now.position), TIME);
-                        page.text("now-left", &rest(now, now.position), TIME);
-                    });
+                    page.view(
+                        "now-times",
+                        "dir-ltr w-full flex-row justify-between",
+                        |page| {
+                            page.text("now-at", &words::clock(now.position), TIME);
+                            page.text("now-left", &rest(now, now.position), TIME);
+                        },
+                    );
                 });
-                let class = "w-full flex-row items-center justify-center gap-3";
+                let class = "dir-ltr w-full flex-row items-center justify-center gap-3";
                 page.view("now-buttons", class, |page| {
                     let previous = "sf:backward.end.fill fd:media-skip-backward";
                     icon_button("now-previous", previous, tr!("Previous"), 20, true, page);

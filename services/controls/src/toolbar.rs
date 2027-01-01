@@ -720,7 +720,8 @@ fn draw_inside<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Resu
     }
     em.upsert("view", &part(button, "back"), &[class(back_class(button))])?;
     if let Some(arrow) = arrow {
-        let look = "relative flex pointer-events-none skin-navigation-arrow".to_owned();
+        let look =
+            "relative flex pointer-events-none rtl:-scale-x-100 skin-navigation-arrow".to_owned();
         let color = match button.disabled {
             true => "skin-navigation-sign skin-navigation-sign-disabled",
             false => "skin-navigation-sign",

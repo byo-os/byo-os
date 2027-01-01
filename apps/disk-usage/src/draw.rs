@@ -7,7 +7,7 @@ use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
 use byo_kit::{device, split, titles, types};
-use byo_kit::{tr, tr_later, trc_later};
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use crate::kinds::Kind;
 use crate::layout::{Look, Rect};
@@ -86,7 +86,16 @@ pub const POPUP: [&str; 10] = [
 ];
 
 /// Wider than any window. The first column of a list gets what the others leave.
-const COLUMNS: &str = "name=Name 4000\nsize=Size 76 right\nshare=Share 116\nfiles=Files 64 right";
+fn columns() -> String {
+    format!(
+        "name={} 4000\nsize={} 76 right\nshare={} 116\nfiles={} 64 right",
+        tr!("Name"),
+        tr!("Size"),
+        // Translators: how much of a folder something takes, as a bar
+        trc!("part", "Share"),
+        tr!("Files")
+    )
+}
 
 // What can be there or not. The list and the map are next to each other, or below each other if it is narrow.
 const START: &str = "w-full flex-1 min-h-0";
@@ -180,14 +189,14 @@ fn results(page: &mut Page) {
                         val("count", "0"),
                         val("item-height", "26"),
                         val("selection", "single"),
-                        val("columns", COLUMNS),
+                        val("columns", columns()),
                         val("class", "w-full flex-1 min-h-0"),
                     ];
                     page.put("list-view", "list", &props);
                 });
                 page.view("map-around", &format!("{MAP} {MAP_NEXT}"), |page| {
                     let map = [
-                        val("class", "relative w-full h-full overflow-clip"),
+                        val("class", "relative dir-ltr w-full h-full overflow-clip"),
                         val(
                             "events",
                             "resize,pointermove,pointerleave,pointerdown,dblclick,keydown",
@@ -700,7 +709,7 @@ pub fn look(name: &str, path: &str, is_new: bool, page: &mut Page) {
             let body = [
                 val(
                     "class",
-                    "w-full h-full skin-window-content rounded-b-concentric overflow-clip",
+                    "w-full h-full skin-window-content dir-auto rounded-b-concentric overflow-clip",
                 ),
                 val("events", "keydown"),
                 flag("focusable"),

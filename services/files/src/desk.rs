@@ -363,18 +363,18 @@ impl View {
         };
         let is_leaving = look == LEAVING;
         let class =
-            format!("absolute left-0 top-0 flex-col items-center rounded-lg {space} {look}");
+            format!("absolute start-0 top-0 flex-col items-center rounded-lg {space} {look}");
         let mut props = vec![
             val("class", class),
             val("width", grid.tile.0.to_string()),
             val("height", grid.tile.1.to_string()),
-            val("translate-x", x.to_string()),
+            val("translate-start", x.to_string()),
             val("translate-y", y.to_string()),
             val("scale", if is_leaving { SMALL } else { "1" }),
             val("events", if is_stack { STACK_EVENTS } else { FILE_EVENTS }),
             val(
                 "transition",
-                groups::moving(&["translate-x", "translate-y"], delay),
+                groups::moving(&["translate-start", "translate-y"], delay),
             ),
         ];
         flag_if(&mut props, "draggable", self.settings.is_editable);
@@ -485,11 +485,11 @@ impl View {
                     if !before.is_empty() {
                         let from = match before.get(&thing.path) {
                             Some(((x, y), true)) => {
-                                let there = format!("translate-x-[{x}] translate-y-[{y}]");
+                                let there = format!("translate-start-[{x}] translate-y-[{y}]");
                                 format!("{there} scale-[{SMALL}] opacity-0")
                             }
                             Some(((x, y), false)) => {
-                                format!("translate-x-[{x}] translate-y-[{y}]")
+                                format!("translate-start-[{x}] translate-y-[{y}]")
                             }
                             None => format!("scale-[{SMALL}]"),
                         };

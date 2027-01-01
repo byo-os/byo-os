@@ -414,14 +414,14 @@ impl Form {
             self.ring()
         );
         let place = match self.is_on() {
-            true => "translate-x-4",
-            false => "translate-x-0",
+            true => "translate-start-4",
+            false => "translate-start-0",
         };
         let on = match self.is_on() {
             true => " skin-switch-knob-on",
             false => "",
         };
-        let knob = format!("absolute left-[2px] top-[2px] w-4 h-4 {place} skin-switch-knob{on}");
+        let knob = format!("absolute start-[2px] top-[2px] w-4 h-4 {place} skin-switch-knob{on}");
         (track, knob)
     }
 
@@ -940,8 +940,8 @@ impl Form {
     /// What isn't done yet, for themes that leave a gap before it. All of it is there if nobody knows how far it is.
     fn rest(&self) -> [Prop; 2] {
         let look = "absolute top-0 end-0 h-full transition-all duration-300 skin-progress-rest";
-        let left = format!("{:.1}%", self.done().unwrap_or_default() * 100.0);
-        [class(look), Prop::val("left", left)]
+        let start = format!("{:.1}%", self.done().unwrap_or_default() * 100.0);
+        [class(look), Prop::val("start", start)]
     }
 
     fn fill(&self) -> [Prop; 2] {
@@ -962,8 +962,8 @@ impl Form {
             None => {
                 // It is 40 % wide, so the other end is 1.5 times that away.
                 let place = match self.is_at_end {
-                    true => "motion-safe:left-[60%]",
-                    false => "motion-safe:left-[0%] motion-reduce:left-[30%]",
+                    true => "motion-safe:start-[60%]",
+                    false => "motion-safe:start-[0%] motion-reduce:start-[30%]",
                 };
                 let moves = "absolute motion-safe:transition-all duration-1000 ease-in-out";
                 [

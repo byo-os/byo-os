@@ -43,7 +43,7 @@ use crate::render::layer::{LayerRender, layer_material, layer_size, resize_layer
 use crate::render::mirror::Mirror;
 use crate::render::splash::{self, Splash};
 use crate::scale::Scale;
-use crate::text::{Cut, Dots, Marks};
+use crate::text::{Alone, Cut, Dots, Marks};
 use crate::transition::config::{AnimatableProp, TransitionConfig, build_transition_config};
 use crate::transition::state::{ActiveTransitions, AnimatableValue, Values};
 use crate::tree::ByoNode;
@@ -157,6 +157,19 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         tw_ring,
         tw_ring_color,
     );
+    let (start, end) = match props.around.is_rtl() {
+        true => (&mut r.right, &mut r.left),
+        false => (&mut r.left, &mut r.right),
+    };
+    for (side, place) in [(start, &props.start), (end, &props.end)] {
+        if place.is_some() {
+            side.clone_from(place);
+        }
+    }
+    if let Some(ByoVal(far)) = props.translate_start {
+        let sign = if props.around.is_rtl() { -1.0 } else { 1.0 };
+        r.translate_x = Some(ByoVal(tailwind::negate_val(far, sign)));
+    }
     if props.hidden {
         r.hidden = true;
     }
@@ -602,6 +615,7 @@ fn style_node(
         r.tw_transition_duration,
         r.tw_transition_easing,
         r.tw_transition_delay,
+        r.around.is_rtl(),
     );
     active.set_targets(&config, node_values(r), |prop, value, values| {
         visible_value(prop, value, values, computed)
@@ -1167,7 +1181,7 @@ pub fn reconcile_text(
             Option<&Children>,
             Option<&Marks>,
             Option<&Drawn>,
-            Has<Cut>,
+            (Has<Cut>, Has<Alone>),
         ),
         Changed<TextProps>,
     >,
@@ -1189,7 +1203,7 @@ pub fn reconcile_text(
         children,
         marks,
         drawn,
-        was_cut,
+        (was_cut, was_alone),
     ) in &mut query
     {
         let _within = theme::within(props.around);
@@ -1229,6 +1243,12 @@ pub fn reconcile_text(
         match (resolved.is_cut, was_cut) {
             (true, false) => drop(commands.entity(entity).insert(Cut)),
             (false, true) => drop(commands.entity(entity).remove::<(Cut, Dots)>()),
+            _ => {}
+        }
+        let is_nowrap = linebreak == LineBreak::NoWrap && !resolved.is_cut;
+        match (is_nowrap && props.around.is_rtl(), was_alone) {
+            (true, false) => drop(commands.entity(entity).insert(Alone)),
+            (false, true) => drop(commands.entity(entity).remove::<Alone>()),
             _ => {}
         }
 
@@ -1522,6 +1542,7 @@ fn transform_config(transition: &Option<String>, class: &TransformStyle) -> Tran
         class.tw_transition_duration,
         class.tw_transition_easing,
         class.tw_transition_delay,
+        false,
     )
 }
 
@@ -1955,6 +1976,24 @@ pub fn free_root_nodes(
         if (node.min_width, node.min_height) != (width, height) {
             node.min_width = width;
             node.min_height = height;
+        }
+    }
+}
+
+/// Lines begin at the right in it. Who hears of events asks this, as others change the [`Node`] at the same time.
+#[derive(Component)]
+pub struct FromRight;
+
+/// PostUpdate system: say so for those that begin there now.
+pub fn mark_from_right(
+    nodes: Query<(Entity, &Node, Has<FromRight>), Changed<Node>>,
+    mut commands: Commands,
+) {
+    for (entity, node, was_rtl) in &nodes {
+        match (node.direction == InlineDirection::Rtl, was_rtl) {
+            (true, false) => _ = commands.entity(entity).insert(FromRight),
+            (false, true) => _ = commands.entity(entity).remove::<FromRight>(),
+            _ => {}
         }
     }
 }

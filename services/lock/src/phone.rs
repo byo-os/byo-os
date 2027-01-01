@@ -308,7 +308,8 @@ pub fn all(screen: &Screen) -> Vec<Part> {
 /// What is on a phone while one logs in on another screen. Whoever swipes up goes on here.
 pub fn side(screen: &Screen, id: &str, page: &mut Page) {
     let ink = ink(screen);
-    let class = "absolute left-0 top-0 w-full h-full flex-col items-center pointer-events-none";
+    let class =
+        "absolute dir-auto left-0 top-0 w-full h-full flex-col items-center pointer-events-none";
     page.view(&format!("{id}-in"), class, |page| {
         time(
             screen,

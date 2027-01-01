@@ -26,7 +26,7 @@ pub fn root(n: u64, mode: &Mode, screen: &Screen, page: &mut Page) {
         page.put("view", &format!("wall-{n}"), &wall(screen));
         page.view(
             &format!("all-{n}"),
-            "absolute left-0 top-0 w-full h-full flex-col items-center",
+            "absolute dir-auto left-0 top-0 w-full h-full flex-col items-center",
             |_| (),
         );
     });

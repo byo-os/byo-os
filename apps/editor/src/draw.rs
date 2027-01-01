@@ -39,7 +39,7 @@ pub fn frame(w: u64, window: &Window, size: (f64, f64), at: Option<(f64, f64)>, 
         props.extend([val("x", x.to_string()), val("y", y.to_string())]);
     }
     page.put_with("app-window", &format!("w{w}"), &props, |page| {
-        let class = "w-full h-full flex-col skin-window-content rounded-b-concentric overflow-clip";
+        let class = "w-full h-full flex-col skin-window-content dir-auto rounded-b-concentric overflow-clip";
         let props = [val("class", class), val("events", "keydown")];
         page.put_with("view", &format!("frame{w}"), &props, |page| {
             page.put_with("tab-view", &format!("tabs{w}"), &window.props(w), |_| ());

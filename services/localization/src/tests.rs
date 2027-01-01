@@ -96,7 +96,8 @@ fn forms() {
 #[test]
 fn common_words() {
     let mut t = start();
-    t.language("fr ja");
+    // Nobody has translated anything into the first one yet.
+    t.language("cy ja");
     let cancel = "kind=t message=Cancel";
     has(
         &t.send(&format!("?expand 1 small:c {cancel}")),

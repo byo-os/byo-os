@@ -17,14 +17,14 @@ pub const FRAME: &str = "
 +view phone-over order=655000 events=resize
   class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 +view phone-bar order=656000 events=\"pointerdown, resize\" touch-action=none class=hidden {
-  +view phone-third class=\"absolute left-0 top-0 w-1/3 h-full pointer-events-none\"
+  +view phone-third class=\"absolute start-0 top-0 w-1/3 h-full pointer-events-none\"
   +view phone-left class=\"flex-1 basis-0 flex flex-row items-center pointer-events-none\"
   +view phone-gap class=\"shrink-0\"
   +view phone-right class=\"flex-1 basis-0 flex flex-row items-center justify-end pointer-events-none\"
 }
 @view notes order=654000 class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 @view hints order=657000
-  class=\"absolute left-0 top-[56px] w-full flex flex-row justify-center pointer-events-none\"
+  class=\"absolute left-0 top-[56px] w-full dir-auto flex flex-row justify-center pointer-events-none\"
 ";
 
 /// How many notifications there are at once
@@ -95,7 +95,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look, now: Instant) -> Pl
     let phone = &panel.phone;
     let (left, width) = place(phone.sheet_place(BANNER_WIDTH, false));
     let banners = format!(
-        "+view notes-in class=\"absolute {left} top-[{}px] {width} flex flex-col gap-2 px-2 pointer-events-none\"",
+        "+view notes-in class=\"absolute {left} top-[{}px] {width} dir-auto flex flex-col gap-2 px-2 pointer-events-none\"",
         phone.top + 4.0
     );
     // What is in each notification
@@ -170,7 +170,7 @@ fn sheet(phone: &Phone, now: Instant) -> Vec<Part> {
     let most = (phone.screen - 40.0).max(200.0);
     let (left, width) = place(phone.sheet_place(SHEET_WIDTH, phone.kind == Kind::Controls));
     let class = format!(
-        "absolute {left} top-0 {width} max-h-[{most}px] flex flex-col pt-[{top}px] rounded-b-3xl
+        "absolute {left} top-0 {width} max-h-[{most}px] dir-auto flex flex-col pt-[{top}px] rounded-b-3xl
             skin-pull-down {auto} {shown}"
     );
     let sheet = format!(
@@ -349,7 +349,7 @@ fn battery(battery: &Object, color: &str, has_level: bool) -> String {
                 class=\"w-[24px] h-[12px] p-px flex flex-row items-stretch rounded-[4px] rounded-always
                     border border-{color}/50\" {{
                 +view phone-battery-full class=\"w-[{width}px] h-full rounded-[2px] rounded-always bg-{full}\" }}
-            +view phone-battery-end class=\"w-[2px] h-[4px] ml-px rounded-r-[1px] bg-{color}/50\" }}"
+            +view phone-battery-end class=\"w-[2px] h-[4px] ms-px rounded-e-[1px] bg-{color}/50\" }}"
     )
 }
 

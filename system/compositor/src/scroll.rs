@@ -49,6 +49,9 @@ struct EntityScrollState {
     scroll_y_enabled: bool,
     /// A finger on the screen has done it, so it goes on for longer.
     is_flicked: bool,
+    /// It begins at the right, so `scroll_x` is how far it is from there. What comes in and goes out is as it moves on
+    /// the screen.
+    is_rtl: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -78,11 +81,16 @@ impl Default for EntityScrollState {
             scroll_x_enabled: true,
             scroll_y_enabled: true,
             is_flicked: false,
+            is_rtl: false,
         }
     }
 }
 
 impl EntityScrollState {
+    /// From how far something moves on the screen to what that is here, and back
+    fn turned(&self, x: f64) -> f64 {
+        if self.is_rtl { -x } else { x }
+    }
     /// Max scrollable offset per axis.
     fn max_x(&self) -> f64 {
         (self.content_width - self.viewport_width).max(0.0)
@@ -492,6 +500,14 @@ impl ScrollPhysics {
             .unwrap_or((0.0, 0.0))
     }
 
+    /// It begins at the right, so it is scrolled further if what is in it moves to the right. [`Self::on_raw_scroll`]
+    /// gets how far it is scrolled then, and not how far it moves.
+    pub fn set_rtl(&mut self, entity: Entity, is_rtl: bool) {
+        if let Some(state) = self.states.get_mut(&entity) {
+            state.is_rtl = is_rtl;
+        }
+    }
+
     /// Forget what an entity was doing, because it was put somewhere else.
     pub fn stop(&mut self, entity: Entity) {
         self.states.remove(&entity);
@@ -731,7 +747,7 @@ impl ScrollPhysics {
             if before != (state.scroll_x, state.scroll_y) {
                 events.push(SyntheticScroll {
                     entity,
-                    delta_x: momentum.0,
+                    delta_x: state.turned(momentum.0),
                     delta_y: momentum.1,
                     content_width: state.content_width,
                     content_height: state.content_height,
@@ -781,7 +797,7 @@ impl ScrollPhysics {
             .map(|(&entity, s)| OverscrollUpdate {
                 entity,
                 // Negate: overflow < 0 (past top) → translate content DOWN (positive)
-                offset_x: -rubber_band(s.overflow_x()),
+                offset_x: s.turned(-rubber_band(s.overflow_x())),
                 offset_y: -rubber_band(s.overflow_y()),
             })
             .collect()

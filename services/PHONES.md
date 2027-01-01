@@ -63,7 +63,7 @@ By default, everything that belongs to all apps changes by itself:
 
 ## Pages, and going back
 
-A finger that moves right from the left edge of the screen goes back, wherever the finger is on that edge. That is the edge of the phone's screen, which isn't at 0 if there is
+A finger that moves right from the left edge of the screen (or left from the right edge in Arabic and Hebrew) goes back, wherever the finger is on that edge. That is the edge of the phone's screen, which isn't at 0 if there is
 a monitor: `device::from_left(props)` knows it, for those who observe `screen`. That is the `!back` of the innermost
 [`navigation-view`](controls/CONTROLS.md#navigation) that can. If there is none, nothing happens: it never leaves the app.
 The browser does the same for websites, also from the right edge for the next page, see [Swiping](../apps/browser/BROWSER.md#swiping).

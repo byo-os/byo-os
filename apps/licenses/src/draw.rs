@@ -998,7 +998,7 @@ pub fn about_window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "w-full h-full flex-col items-center p-6 skin-window-content rounded-b-concentric",
+            "w-full h-full flex-col items-center p-6 skin-window-content dir-auto rounded-b-concentric",
         ),
         val("events", "keydown"),
         flag("focusable"),

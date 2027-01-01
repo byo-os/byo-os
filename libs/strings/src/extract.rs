@@ -190,7 +190,9 @@ impl Reader<'_> {
                 continue;
             };
             let Some(text) = text.strip_prefix("//") else {
-                if text.ends_with([';', '}']) || text.contains("tr!(") || text.contains("trn!(") {
+                if text.ends_with([';', '}'])
+                    || [" tr", "(tr", "!tr"].iter().any(|t| text.contains(t))
+                {
                     break;
                 }
                 continue;
@@ -215,12 +217,20 @@ impl Reader<'_> {
     }
 
     fn literal(&mut self, token: &TokenTree) {
-        let Some(text) = string(token).filter(|t| is_text(t)) else {
+        let Some(text) = string(token) else {
             return;
         };
         let line = token.span().start().line;
         let has = |n: usize| self.lines.get(n).is_some_and(|l| l.contains(NOT_TEXT));
-        if !has(line.wrapping_sub(1)) && !has(line.wrapping_sub(2)) {
+        if has(line.wrapping_sub(1)) || has(line.wrapping_sub(2)) {
+            return;
+        }
+        if has_label(&text) {
+            self.found.mistakes.push(format!(
+                "{}:{line}: the label in {text:?} can't be translated",
+                self.file
+            ));
+        } else if is_text(&text) {
             self.found.unmarked.push(Unmarked { line, text });
         }
     }
@@ -273,6 +283,24 @@ const KEYS: [&str; 23] = [
     "MMMM y",
     "Cyrl",
 ];
+
+/// Whether there is a label in it that people see, as in `archive=Archive`: the options of a menu, columns of a list and so on
+fn has_label(text: &str) -> bool {
+    let is_one = |line: &str| {
+        let Some((key, label)) = line.split_once('=') else {
+            return false;
+        };
+        let word: String = label.chars().take_while(|c| c.is_alphabetic()).collect();
+        let is_key = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
+        let mut letters = word.chars();
+        key.starts_with(|c: char| c.is_ascii_lowercase())
+            && key.chars().all(is_key)
+            && letters.next().is_some_and(char::is_uppercase)
+            && word.chars().count() > 1
+            && letters.all(char::is_lowercase)
+    };
+    text.lines().any(is_one)
+}
 
 /// Whether it looks like something for people: words that begin with a capital letter, and aren't names of types and so on
 fn is_text(text: &str) -> bool {
@@ -361,5 +389,21 @@ fn more() { tr!(name); }
         let found = extract("src/a.rs", SOURCE);
         let texts: Vec<_> = found.unmarked.iter().map(|u| (u.line, &*u.text)).collect();
         assert_eq!(texts, [(13, "Forgotten Text")]);
+    }
+
+    #[test]
+    fn labels_in_options() {
+        assert!(has_label("archive=Archive,sf:archivebox"));
+        assert!(has_label("name=Name 4000\nsize=Size 76 right"));
+        for text in [
+            "bios=BIOS",
+            "a=b",
+            "name={name} 320",
+            "--x=Yes",
+            "class=w-4",
+            "a = B",
+        ] {
+            assert!(!has_label(text), "{text}");
+        }
     }
 }

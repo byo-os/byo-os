@@ -123,7 +123,7 @@ Views with the class `dir-auto`, and all that is inside, go in the direction of 
 | `dir-auto` | From right to left if `appearance` says `direction=rtl` |
 | `dir-rtl`, `dir-ltr` | Always so. The latter is for what must not be turned around inside of something else: players, maps, code, a calculator |
 | `ps-4`, `pe-4`, `ms-4`, `me-4` | Padding and margins at the start and the end |
-| `start-0`, `end-0` | Places |
+| `start-0`, `end-0` | Places. As props, they are `start=12` and `end=12`, for those that someone computes |
 | `border-s`, `border-e`, `rounded-s`, `rounded-ss` and so on | Borders and corners |
 | `text-start`, `text-end` | Text |
 | `rtl:` and `ltr:` | Only in this direction, such as `rtl:hidden` |
@@ -131,11 +131,19 @@ Views with the class `dir-auto`, and all that is inside, go in the direction of 
 `flex-row` begins at the right there, `items-start` in a `flex-col` is at the right, and text is at the right unless it says something else, also if it is a time or an untranslated word. `pl-4`,
 `left-0` and `text-left` stay as they are, as these are often about places that someone has computed. That is what CSS does, too.
 
-What is missing:
+Our programs are turned around: `Page` and `Sheet` of the kit, and everything that daemons show at the top level, have `dir-auto`. Windows of Wayland and X11 apps and programs of others aren't, unless they
+say so themselves. The title bar and the buttons of a window are at the other side for all of them. What covers the content is still said in `safe-area` as left and right on the screen, so both fit together.
 
-1. Our controls, windows and apps have to move from `pl-4` to `ps-4` and so on, and get `dir-auto` after that. That is the larger part of the work, and can be done one by one.
-2. `byo-icons` should mirror symbols that mean a direction, such as `sf:chevron.left`, but not a clock or a logo.
-3. What daemons compute themselves: where menus open, which side swipes go back from, `list-view`, `slider`, `split`, views that scroll sideways, and arrows on the keyboard.
+What computes places should count from where lines begin:
+
+- `start=` and `end=` instead of `left=`, and `translate-start=` instead of `translate-x=`. The names are also those for `transition`.
+- `scroll-x` and `.scroll-to x=` count from where the view begins, which is the right.
+- Pointers say in `x` how far they are from the left, and keys are what is on them. If the view goes from right to left, they have the flag `rtl`. In Rust, `byo_kit::mirror::event` turns such an event around, so nothing else has to know about it.
+- `byo-icons` mirrors symbols that mean a direction, such as `sf:chevron.left` (the list is in `mirrored.rs`), only in views from right to left. What is about a place, such as directions on a map, needs `dir-ltr` around it.
+
+Time lines and buttons for playing, waveforms and the calculator stay from left to right.
+
+What is missing: a caret at the end of Hebrew or Arabic text that ends with Latin letters is drawn at the left edge. The menu that floats on the screen (`menu-bar=vertical`) is still at the left.
 
 Try it with Hebrew first: the script is simple, so only the direction can be wrong. Arabic also needs its letters joined, and lines that are higher.
 
@@ -181,19 +189,18 @@ its own forms, and gets those of Taiwan if there is no such font. The language a
 4. ✓ `tr!` for programs in Rust, and `byo-strings`, which finds texts in source code
 5. ✓ All of our apps and daemons
 6. Catalogs of remote apps
-7. Layout from right to left. ✓ The classes for it. Then controls, symbols and apps
+7. ✓ Layout from right to left
 8. Agreement with words
 
 ## What is there
 
-Steps 1 to 3, and the classes of step 7. `$t(…)` in `byo!`, the macro in Rust, isn’t there yet: use `Prop::refer`.
+Steps 1 to 5, and 7. All of our texts are translated into 24 other languages, and CI checks that nothing is missing. `$t(…)` in `byo!`, the macro in Rust, isn’t there yet: use `Prop::refer`.
 
 [The example](example/example.sh) was tried in all of these languages, which were changed while it ran. What that has shown:
 
 - Plurals, gender, numbers, and Latin names in Arabic and Hebrew sentences are right, and so is the layout with `dir-auto`, also of our buttons. Nothing of an older language stays.
-- The title bar isn't turned around, as `byo-windows` draws it. On a Mac, the buttons of windows are at the right in Hebrew.
 - Chinese characters look different in Japanese. Labels with only such characters, such as 削除, don't say which they are, so `appearance` has the `language`, too.
 - The text engine has no dictionary for where Japanese and Chinese words end (it says “No segmentation model” in the log), so lines break between any two characters. That is how it is mostly done in Japanese, but ⌥→ in a text field
   doesn't stop at words.
 - If the daemon ends, texts are in the language of the source until it is there again.
-- The translations in `common` and of the example should be looked at by people who speak these languages.
+- The translations were made by a language model with the words of the glossaries, so people who speak these languages should look at them. `byo-translations` is made for that.

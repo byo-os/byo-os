@@ -334,9 +334,14 @@ fn result(of: &Connection) -> (&'static str, &'static str) {
 fn connections(app: &mut App, page: &mut Page) {
     let list = format!("net-list-{}", app.page);
     let is_narrow = app.is_narrow();
+    let (program, server, result) = (tr!("App"), tr!("Server"), tr!("Result"));
     let columns = match is_narrow {
-        true => "program=App 100\nto=Server\nresult=Result 80",
-        false => "program=App 150\nto=Server\nresult=Result 90\ncount=Count 60 right\ntime=Time 80",
+        true => format!("program={program} 100\nto={server}\nresult={result} 80"),
+        false => format!(
+            "program={program} 150\nto={server}\nresult={result} 90\ncount={} 60 right\ntime={} 80",
+            tr!("Count"),
+            tr!("Time")
+        ),
     };
     let table = Part::new("list-view", list.clone(), |id, page| {
         let props = [
@@ -476,9 +481,8 @@ fn app_rules(app: &App) -> Vec<Part> {
                     ];
                     flag_if(&mut props, "disabled", app.is_changing());
                     page.put("switch", &format!("net-rule-{key}"), &props);
-                    // Translators: this becomes the {what} in “Remove {what}”
-                    let name = tr!("the rule for “{app}”", app = who);
-                    form::remove(&format!("net-delete-{key}"), &name, app.is_changing(), page);
+                    let name = tr!("Remove the rule for “{app}”", app = who);
+                    form::remove_as(&format!("net-delete-{key}"), &name, app.is_changing(), page);
                 });
             }
         });

@@ -18,7 +18,7 @@ use std::io::{self, BufRead, BufReader, BufWriter, Write};
 use std::path::{Path, PathBuf};
 
 use byo_kit::find::{compare_names, simplify};
-use byo_kit::{tr_later, tr_now};
+use byo_kit::{tr_later, tr_now, trc_later};
 use serde::{Deserialize, Serialize};
 
 use crate::imap::{Listed, Selected};
@@ -132,8 +132,8 @@ impl Role {
         match self {
             Self::Inbox => tr_later!("Inbox"),
             Self::Drafts => tr_later!("Drafts"),
-            Self::Sent => tr_later!("Sent"),
-            Self::Archive => tr_later!("Archive"),
+            Self::Sent => trc_later!("folder", "Sent"),
+            Self::Archive => trc_later!("folder", "Archive"),
             Self::Junk => tr_later!("Junk"),
             Self::Trash => tr_later!("Trash"),
             Self::All => tr_later!("All Mail"),

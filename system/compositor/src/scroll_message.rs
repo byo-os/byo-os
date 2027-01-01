@@ -9,7 +9,7 @@
 //! so daemons (e.g. controls) can update scrollbar visuals.
 
 use bevy::prelude::*;
-use bevy::ui::{OverflowAxis, ScrollPosition, UiGlobalTransform, UiSystems};
+use bevy::ui::{InlineDirection, OverflowAxis, ScrollPosition, UiGlobalTransform, UiSystems};
 use byo::protocol::{EventKind, Prop};
 
 use crate::events::config::EventSubscriptions;
@@ -187,14 +187,17 @@ fn reveal(
                 OverflowAxis::Scroll if end > view_end => (end - view_end).min(start - view_start),
                 _ => 0.0,
             };
+            let x = node.overflow.x;
             let delta = Vec2::new(
-                along(
-                    node.overflow.x,
-                    rect.min.x,
-                    rect.max.x,
-                    view.min.x,
-                    view.max.x,
-                ),
+                // If it is too big, one sees where it begins.
+                match node.direction {
+                    InlineDirection::Ltr => {
+                        along(x, rect.min.x, rect.max.x, view.min.x, view.max.x)
+                    }
+                    InlineDirection::Rtl => {
+                        -along(x, -rect.max.x, -rect.min.x, -view.max.x, -view.min.x)
+                    }
+                },
                 along(
                     node.overflow.y,
                     rect.min.y,
@@ -206,7 +209,7 @@ fn reveal(
             if delta != Vec2::ZERO {
                 pending.0.push(PendingScroll {
                     entity: ancestor,
-                    position: position.0 + delta / of_own,
+                    position: position.0 + from_start(node, delta / of_own),
                     notify: true,
                 });
                 rect = Rect::from_center_size(rect.center() - delta, rect.size());
@@ -217,6 +220,14 @@ fn reveal(
         // Where it gets to is only known in the next frame.
         this.left_at = (!has_moved).then(positions);
         waiting.push(this);
+    }
+}
+
+/// What a view is scrolled by if the part of it that one sees moves so far
+fn from_start(node: &Node, by: Vec2) -> Vec2 {
+    match node.direction {
+        InlineDirection::Ltr => by,
+        InlineDirection::Rtl => Vec2::new(-by.x, by.y),
     }
 }
 
@@ -237,7 +248,7 @@ fn process_scroll_messages(
     mut commands: Commands,
     mut messages: MessageReader<ScrollMessage>,
     id_map: Res<IdMap>,
-    mut scroll_query: Query<&mut ScrollPosition>,
+    mut scroll_query: Query<(&mut ScrollPosition, &Node)>,
     mut physics: ResMut<ScrollPhysics>,
     subs_query: Query<&EventSubscriptions>,
     mut pending: ResMut<PendingScrollEvents>,
@@ -259,7 +270,7 @@ fn process_scroll_messages(
                     continue;
                 };
                 let entity = resolve_scroll_entity(entity, target, &id_map, &subs_query);
-                let Ok(sp) = scroll_query.get(entity) else {
+                let Ok((sp, _)) = scroll_query.get(entity) else {
                     continue;
                 };
                 (
@@ -276,14 +287,14 @@ fn process_scroll_messages(
                     continue;
                 };
                 let entity = resolve_scroll_entity(entity, target, &id_map, &subs_query);
-                let Ok(sp) = scroll_query.get(entity) else {
+                let Ok((sp, _)) = scroll_query.get(entity) else {
                     continue;
                 };
                 (entity, sp.x + dx, sp.y + dy, false, None, None)
             }
         };
 
-        if let Ok(mut sp) = scroll_query.get_mut(entity) {
+        if let Ok((mut sp, node)) = scroll_query.get_mut(entity) {
             // The bounds aren't known before layout, because the content may
             // have grown in the same frame.
             sp.x = sx;
@@ -303,7 +314,7 @@ fn process_scroll_messages(
                     .map(|v| -rubber_band(v as f64) as f32)
                     .unwrap_or(0.0);
                 commands.entity(entity).insert(OverscrollState {
-                    offset_x: ox,
+                    offset_x: from_start(node, Vec2::new(ox, 0.0)).x,
                     offset_y: oy,
                     external: true,
                 });

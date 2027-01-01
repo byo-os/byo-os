@@ -743,11 +743,14 @@ pub fn row_height() -> &'static str {
 
 fn activity(app: &mut App, page: &mut Page) {
     let list = app.list_id();
+    let (program, action, outcome) = (tr!("Program"), tr!("Action"), tr!("Result"));
     let columns = match app.is_narrow() {
-        true => "program=Program 100\naction=Action\nresult=Result 80",
-        false => {
-            "program=Program 150\naction=Action\nresult=Result 90\ncount=Count 60 right\ntime=Time 80"
-        }
+        true => format!("program={program} 100\naction={action}\nresult={outcome} 80"),
+        false => format!(
+            "program={program} 150\naction={action}\nresult={outcome} 90\ncount={} 60 right\ntime={} 80",
+            tr!("Count"),
+            tr!("Time")
+        ),
     };
     let table = Part::new("list-view", list.clone(), |id, page| {
         let props = [

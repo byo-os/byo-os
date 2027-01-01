@@ -772,9 +772,12 @@ impl Run<'_> {
         };
         let all = self.reachable(Some(focused));
         let group = all.iter().find(|(e, _)| *e == focused).and_then(|f| f.1);
-        if group.is_none() {
+        let Some(around) = group else {
             return false;
-        }
+        };
+        // The next one is at the left there.
+        let is_rtl = self.view(around).is_some_and(|v| v.around.is_rtl());
+        let by = if is_rtl { -by } else { by };
         let members = all.iter().filter(|(_, g)| *g == group);
         let members: Vec<Entity> = members.map(|(e, _)| *e).collect();
         if members.len() < 2 {
@@ -820,6 +823,7 @@ impl Run<'_> {
                 Some(SpineNode {
                     phase: sub.phase,
                     passive: sub.passive,
+                    is_rtl: self.view(e).is_some_and(|v| v.around.is_rtl()),
                     ..SpineNode::direct(self.id(e)?.to_owned(), 0.0, 0.0, 0.0, 0.0)
                 })
             })

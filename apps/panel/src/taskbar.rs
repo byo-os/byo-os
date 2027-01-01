@@ -89,11 +89,11 @@ impl Area {
     pub fn places(&self) -> String {
         let (bar, clock) = match self.side.is_level() {
             true => (
-                format!("h-full flex flex-row items-center px-[{PAD}px]"),
+                format!("h-full dir-auto flex flex-row items-center px-[{PAD}px]"),
                 "hidden",
             ),
             false => (
-                format!("w-full flex flex-col items-stretch gap-1 p-[{PAD}px]"),
+                format!("w-full dir-ltr flex flex-col items-stretch gap-1 p-[{PAD}px]"),
                 "flex flex-row items-center justify-center flex-none",
             ),
         };
@@ -101,8 +101,8 @@ impl Area {
         let along = self.width + AWAY;
         // The newest is the closest to the taskbar.
         let notes = match self.side {
-            Side::Bottom => format!("bottom-[{up}px] right-[8px] flex-col-reverse"),
-            Side::Top => format!("top-[{}px] right-[8px] flex-col", self.y + up),
+            Side::Bottom => format!("bottom-[{up}px] end-[8px] flex-col-reverse"),
+            Side::Top => format!("top-[{}px] end-[8px] flex-col", self.y + up),
             Side::Left => format!("left-[{}px] bottom-[8px] flex-col-reverse", self.x + along),
             Side::Right => format!("right-[{along}px] bottom-[8px] flex-col-reverse"),
         };
@@ -112,7 +112,7 @@ impl Area {
              @view left class=hidden
              @view right class=\"flex flex-row items-center justify-end flex-none gap-1\"
              @view clock-place class=\"{clock}\"
-             @view notes class=\"absolute {notes} w-[360px] flex gap-2 pointer-events-none\"\n"
+             @view notes class=\"absolute {notes} w-[360px] dir-auto flex gap-2 pointer-events-none\"\n"
         )
     }
 }

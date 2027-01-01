@@ -185,7 +185,7 @@ impl<W: Work> Desk<W> {
         } else if paths.len() > MOST_PATHS {
             Err((
                 "files",
-                tr!("These are too many files. Put them in a folder first."),
+                tr!("There are too many files. Put them in a folder first."),
             ))
         } else if paths.is_empty() && text.is_none() {
             Err(("nothing", tr!("There is nothing to send.")))

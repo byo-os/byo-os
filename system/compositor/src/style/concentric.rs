@@ -12,7 +12,7 @@
 use bevy::ecs::change_detection::Tick;
 use bevy::ecs::entity::EntityHashMap;
 use bevy::prelude::*;
-use bevy::ui::{OverflowAxis, UiGlobalTransform};
+use bevy::ui::{InlineDirection, OverflowAxis, UiGlobalTransform};
 
 #[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Concentric {
@@ -102,8 +102,13 @@ fn find_radii(
         let scrolls = |axis| (axis == OverflowAxis::Scroll) as u8 as f32;
         let scrolls = Vec2::new(scrolls(style.overflow.x), scrolls(style.overflow.y));
         let hidden = (node.content_size - node.size + node.scrollbar_size).max(Vec2::ZERO);
-        before += node.scroll_position * scrolls;
-        after += (hidden - node.scroll_position).max(Vec2::ZERO) * scrolls;
+        let mut gone = node.scroll_position * scrolls;
+        let mut more = (hidden - node.scroll_position).max(Vec2::ZERO) * scrolls;
+        if style.direction == InlineDirection::Rtl {
+            std::mem::swap(&mut gone.x, &mut more.x);
+        }
+        before += gone;
+        after += more;
         let radii = node.border_radius;
         let radii = [
             radii.top_left,

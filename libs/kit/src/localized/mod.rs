@@ -29,6 +29,7 @@ use std::fmt::Display;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock, RwLock};
 
+use crate::alphabet::Alphabet;
 use crate::formats;
 use crate::language::{is_rtl, main_part};
 use message::{Filling, fill};
@@ -231,6 +232,23 @@ fn current() -> Arc<Language> {
 /// what they have chosen.
 pub fn code() -> String {
     current().code.clone()
+}
+
+/// The alphabetical order of the language
+pub fn alphabet() -> Arc<Alphabet> {
+    static LAST: RwLock<Option<(String, Arc<Alphabet>)>> = RwLock::new(None);
+    let current = current();
+    if let Ok(last) = LAST.read()
+        && let Some((code, alphabet)) = last.as_ref()
+        && *code == current.code
+    {
+        return Arc::clone(alphabet);
+    }
+    let alphabet = Arc::new(Alphabet::of(&current.code));
+    if let Ok(mut last) = LAST.write() {
+        *last = Some((current.code.clone(), Arc::clone(&alphabet)));
+    }
+    alphabet
 }
 
 /// Whether the language is written from right to left

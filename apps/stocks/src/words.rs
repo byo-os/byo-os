@@ -42,9 +42,31 @@ fn decimals(value: f64) -> usize {
     zeros + 4
 }
 
+/// What large numbers are counted in, as CLDR has it
+type Steps = [(f64, &'static str); 3];
+const OWN_STEPS: [(&str, Steps); 5] = [
+    ("zh-Hans", [(1e12, "万亿"), (1e8, "亿"), (1e4, "万")]),
+    ("zh", [(1e12, "兆"), (1e8, "億"), (1e4, "萬")]),
+    ("ja", [(1e12, "兆"), (1e8, "億"), (1e4, "万")]),
+    ("ko", [(1e12, "조"), (1e8, "억"), (1e4, "만")]),
+    ("hi", [(1e11, " ख॰"), (1e7, " क॰"), (1e5, " लाख")]),
+];
+
 /// Like “1.2 trillion”, with letters
 pub fn large(value: f64) -> String {
     let short = |size: f64| number(value / size, 2);
+    // Some languages count in other steps, such as ten thousands.
+    let code = byo_kit::localized::code();
+    let own = OWN_STEPS
+        .iter()
+        .find(|(language, _)| code.starts_with(language));
+    if let Some((_, steps)) = own {
+        let step = steps.iter().find(|(size, _)| value.abs() >= *size);
+        return step.map_or_else(
+            || number(value, 0),
+            |(size, unit)| format!("{}{unit}", short(*size)),
+        );
+    }
     match value.abs() {
         // Translators: Trillions (a million millions), as short as possible
         v if v >= 1e12 => tr!("{number}T", number = short(1e12)),

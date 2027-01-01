@@ -127,7 +127,7 @@ pub fn question(name: &str) -> Option<(&'static str, &'static str, &'static str)
 
 /// Escape goes back, Enter does it.
 const BODY: &str = "events=keydown focusable autofocus
-    class=\"w-full h-full flex flex-col p-5 gap-2 skin-window-content rounded-b-concentric\"";
+    class=\"w-full h-full flex flex-col p-5 gap-2 skin-window-content dir-auto rounded-b-concentric\"";
 
 impl<W: std::io::Write> Panel<W> {
     fn lock(&mut self) {

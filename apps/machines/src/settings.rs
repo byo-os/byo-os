@@ -16,7 +16,7 @@ pub static CARDS: [Card; 1] = [Card {
             "",
             tr_later!("Machines folder"),
             "",
-            Control::Folder(tr_later!("Usual folder")),
+            Control::Folder(tr_later!("Default folder for new machines")),
         ),
         setting(
             "when-closed",

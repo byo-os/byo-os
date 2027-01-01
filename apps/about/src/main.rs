@@ -120,7 +120,7 @@ impl App {
 
 /// The window about this computer
 fn draw(logo: Option<&Image>, facts: &Facts, page: &mut Page) {
-    let class = "w-full h-full flex flex-col items-center p-6 gap-1 skin-window-content rounded-b-concentric";
+    let class = "w-full h-full flex flex-col items-center p-6 gap-1 skin-window-content dir-auto rounded-b-concentric";
     let props = [
         val("class", class),
         val("events", "keydown"),

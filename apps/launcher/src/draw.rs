@@ -28,8 +28,8 @@ fn bar_class(side: Side, tiles: &Tiles) -> String {
 fn dock_class(side: Side, tiles: &Tiles) -> String {
     let (half, beside) = (tiles.gap / 2.0, tiles.beside());
     match side.is_level() {
-        true => format!("flex-row items-end -mx-[{half}px] px-[{beside}px]"),
-        false => format!("flex-col items-center -my-[{half}px] px-[{beside}px]"),
+        true => format!("dir-auto flex-row items-end -mx-[{half}px] px-[{beside}px]"),
+        false => format!("dir-auto flex-col items-center -my-[{half}px] px-[{beside}px]"),
     }
 }
 
@@ -90,7 +90,7 @@ fn slot(id: &str, slot: Slot, how: How, f: impl FnOnce(&str, &mut Page)) -> Part
             let moves = moves.map(|name| format!("{name} {GROWS}ms ease-out"));
             let mut moves = moves.join(", ");
             if let Some(shift) = how.shift {
-                let axis = if side.is_level() { "x" } else { "y" };
+                let axis = if side.is_level() { "start" } else { "y" };
                 props.push(val(&format!("translate-{axis}"), format!("{shift}")));
                 moves += &format!(", translate-{axis} 150ms ease-out");
             }
@@ -390,7 +390,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
                         page.put("view", &format!("{id}-done"), &props);
                     });
                 }
-                let place = format!("absolute top-[{}px] right-0.5", how.tiles.above() - 2.0);
+                let place = format!("absolute top-[{}px] end-0.5", how.tiles.above() - 2.0);
                 badge(&format!("{id}-badge"), app, &place, page);
                 tip(id, name, is_hovered, how, page);
             });
@@ -460,8 +460,13 @@ fn emerging(side: Side, space: f64, at: f64, middle: f64, far: f64) -> [Prop; 3]
         Side::Right => (across, along),
         Side::Top => (along, 0.0 - across),
     };
-    let away = format!("translate-x-[{x}px] translate-y-[{y}px] scale-[0.1] opacity-0");
-    let moves = ["translate-x", "translate-y", "scale", "opacity"];
+    // Along the dock, all is measured from where that begins.
+    let sideways = match side.is_level() {
+        true => "translate-start",
+        false => "translate-x",
+    };
+    let away = format!("{sideways}-[{x}px] translate-y-[{y}px] scale-[0.1] opacity-0");
+    let moves = [sideways, "translate-y", "scale", "opacity"];
     let moves = moves.map(|name| format!("{name} 200ms ease-out"));
     [
         val("enter", &*away),
@@ -526,16 +531,18 @@ pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
     };
     let place = match side {
         Side::Bottom if is_corner => {
-            format!("items-start justify-end pl-[{gap}px] pr-2 pt-10 pb-[{start}px]")
+            format!("dir-auto items-start justify-end ps-[{gap}px] pe-2 pt-10 pb-[{start}px]")
         }
-        Side::Top => format!("items-start justify-start pl-[{gap}px] pr-2 pb-10 pt-[{start}px]"),
+        Side::Top => {
+            format!("dir-auto items-start justify-start ps-[{gap}px] pe-2 pb-10 pt-[{start}px]")
+        }
         Side::Left if is_corner => {
             format!("items-start justify-start pt-[{top}px] pb-10 pl-[{start}px] pr-2")
         }
         Side::Right if is_corner => {
             format!("items-end justify-start pt-[{top}px] pb-10 pr-[{start}px] pl-2")
         }
-        Side::Bottom => format!("items-center justify-end px-2 pt-10 pb-[{start}px]"),
+        Side::Bottom => format!("dir-auto items-center justify-end px-2 pt-10 pb-[{start}px]"),
         Side::Left => format!("items-start justify-center py-10 pl-[{start}px] pr-2"),
         Side::Right => format!("items-end justify-center py-10 pr-[{start}px] pl-2"),
     };
@@ -821,14 +828,14 @@ pub fn open_stack(
     let deep = if side.is_level() { TALL } else { WIDTH };
     let emerging = emerging(side, space, at, start + own / 2.0, far + deep / 2.0);
     let place = match side {
-        Side::Bottom => format!("left-[{start:.0}px] bottom-[{far}px]"),
+        Side::Bottom => format!("start-[{start:.0}px] bottom-[{far}px]"),
         Side::Left => format!("left-[{far}px] top-[{start:.0}px]"),
         Side::Right => format!("right-[{far}px] top-[{start:.0}px]"),
-        Side::Top => format!("left-[{start:.0}px] top-[{far}px]"),
+        Side::Top => format!("start-[{start:.0}px] top-[{far}px]"),
     };
     let mut props = order;
     props.extend([
-        val("class", "absolute left-0 top-0 w-full h-full"),
+        val("class", "absolute dir-auto left-0 top-0 w-full h-full"),
         val("events", "pointerdown, keydown"),
         flag("focus-over"),
     ]);

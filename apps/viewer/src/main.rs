@@ -454,7 +454,7 @@ impl Viewer {
         self.page(|page| {
             page.put_with("app-window", &format!("w{n}"), &window, |page| {
                 let class =
-                    "relative w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
+                    "relative w-full h-full flex-col skin-window-content dir-auto rounded-concentric overflow-clip";
                 let props = [
                     val("class", class),
                     val("events", "keydown"),
@@ -557,7 +557,7 @@ impl Viewer {
         self.page(|page| {
             page.put_with("app-window", "start", &window, |page| {
                 let class = "w-full h-full flex-col items-center justify-center gap-4 p-6 pt-safe-offset-6 \
-                             pb-safe-offset-6 skin-window-content rounded-concentric overflow-clip";
+                             pb-safe-offset-6 skin-window-content dir-auto rounded-concentric overflow-clip";
                 page.view("start-body", class, |page| {
                     let icon = [val("name", "fd:image-x-generic sf:photo"), val("size", "72")];
                     page.put("icon", "start-icon", &icon);

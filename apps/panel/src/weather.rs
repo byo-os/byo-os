@@ -99,7 +99,7 @@ pub fn card(forecast: &Forecast, tree: &ObjectTree, look: &Look) -> Part {
     let service = tree.objects_of_type("weather").pop();
     let credit = service.map_or("", |w| text(w, "credit"));
     let commands = format!(
-        "+view wx class=\"flex flex-col p-3 ml-10 pointer-events-auto {}\" {{
+        "+view wx class=\"flex flex-col p-3 ms-10 pointer-events-auto {}\" {{
             {inside}
             +view wx-line class=\"w-full h-px my-1.5 skin-separator\"
             +view wx-foot class=\"w-full flex flex-col gap-1.5\" {{

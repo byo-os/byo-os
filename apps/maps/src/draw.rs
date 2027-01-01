@@ -91,7 +91,7 @@ fn choices(name: &str) -> &'static [(&'static str, &'static str)] {
     match name {
         "style" => &[
             ("standard", tr_later!("Standard")),
-            ("quiet", tr_later!("Quiet")),
+            ("quiet", trc_later!("map", "Quiet")),
             ("classic", tr_later!("Classic")),
         ],
         "points" => &[
@@ -515,7 +515,7 @@ fn stop(maps: &Maps, i: usize, page: &mut Page) {
     let hint = match i {
         // Translators: Where a route starts, above a field for the place
         0 => tr!("From"),
-        i if i + 1 == count => tr!("To"),
+        i if i + 1 == count => trc!("route", "To"),
         _ => trc!("route", "Stop"),
     };
     let name = maps.ends[i].as_ref().map_or("", |s| &*s.name);
@@ -715,7 +715,10 @@ fn follow(maps: &Maps) -> Vec<Part> {
                         val("size", "48"),
                         val("class", "shrink-0"),
                     ];
-                    page.put("icon", "follow-icon", &icon);
+                    // Left is left in every language.
+                    page.view("follow-way", "dir-ltr shrink-0", |page| {
+                        page.put("icon", "follow-icon", &icon);
+                    });
                     let class = "flex-1 min-w-0 truncate text-2xl font-semibold text-fg";
                     page.text("follow-when", &when, class);
                 },

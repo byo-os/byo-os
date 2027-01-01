@@ -9,7 +9,7 @@ use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{form, formats};
-use byo_kit::{tr, trn};
+use byo_kit::{tr, trc, trn};
 
 use crate::books::{self, Book};
 use crate::downloads::State;
@@ -248,10 +248,13 @@ fn put_list(app: &App, pane: &Pane, page: &mut Page) {
         // All of this is in the menu of an episode, too.
         if pane.view != View::Downloads {
             props.extend([
-                val("swipe", "add-queue=Up Next,sf:list.bullet fd:view-list"),
+                val(
+                    "swipe",
+                    format!("add-queue={},sf:list.bullet fd:view-list", tr!("Up Next")),
+                ),
                 val(
                     "swipe-start",
-                    "played=Played,sf:checkmark fd:emblem-default",
+                    format!("played={},sf:checkmark fd:emblem-default", tr!("Played")),
                 ),
             ]);
         }
@@ -716,9 +719,12 @@ fn episode(app: &App, p: &str, id: &str, page: &mut Page) {
     }
     let parts = parts(app, &what);
     let has_parts = !parts.is_empty() || app.waits_for_chapters(&id.to_owned());
-    let mut tabs = vec!["notes=Notes"];
-    tabs.extend(has_parts.then_some("chapters=Chapters"));
-    tabs.extend(item.transcript().map(|_| "transcript=Transcript"));
+    let mut tabs = vec![format!("notes={}", trc!("episode", "Notes"))];
+    tabs.extend(has_parts.then(|| format!("chapters={}", tr!("Chapters"))));
+    tabs.extend(
+        item.transcript()
+            .map(|_| format!("transcript={}", tr!("Transcript"))),
+    );
     if tabs.len() > 1 {
         let props = [
             val("options", tabs.join("\n")),

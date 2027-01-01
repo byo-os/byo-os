@@ -109,7 +109,7 @@ pub fn window(app: &App, page: &mut Page) {
     window.extend(limit_props(app.board.size, app.bar));
     let body = [
         class(
-            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip \
+            "w-full h-full flex-col skin-window-content dir-auto rounded-concentric overflow-clip \
              phone:pb-safe",
         ),
         val("events", "keydown"),
@@ -129,7 +129,7 @@ pub fn window(app: &App, page: &mut Page) {
             let head = [class(look), number("height", HEAD)];
             page.put("view", "head", &head);
             let stage = [
-                class("w-full flex-1 min-h-0 overflow-scroll"),
+                class("dir-ltr w-full flex-1 min-h-0 overflow-scroll"),
                 val("events", "resize"),
             ];
             page.put_with("view", "stage", &stage, |page| {
@@ -244,7 +244,7 @@ fn head(app: &mut App) -> Vec<Part> {
     vec![Part::new("view", "panel", |id, page| {
         page.put_with("view", id, &panel, |page| {
             let counter = |id: &str, digits: &[Vec<Prop>; 3], page: &mut Page| {
-                let look = "flex-row shrink-0 rounded-sm overflow-clip";
+                let look = "dir-ltr flex-row shrink-0 rounded-sm overflow-clip";
                 page.view(id, look, |page| {
                     for (i, props) in digits.iter().enumerate() {
                         page.put("view", &format!("{id}-{i}"), props);

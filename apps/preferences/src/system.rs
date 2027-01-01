@@ -193,7 +193,7 @@ impl Hardware {
         }
         card("region", tr!("Region"), page, |page| {
             let mut choices = options(&[("auto", tr!("Based on language"))]);
-            for (code, name) in zones::countries() {
+            for (code, name) in zones::shown_countries() {
                 choices += &format!("\n{ANY}{code}={name}");
             }
             let now = match settings.get("region-locale") {

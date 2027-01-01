@@ -38,6 +38,7 @@ use byo::pipes::Io;
 use byo::protocol::RequestKind;
 use byo::{Command, Prop};
 use byo_kit::formats;
+use byo_kit::mirror;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::shorten;
 use byo_kit::tr;
@@ -592,6 +593,8 @@ impl Files {
 
     /// Returns what to answer.
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> Vec<Prop> {
+        // Everything is measured from where lines begin.
+        let props = &*mirror::event(props);
         let local = id.split_once(':').map_or(id, |(_, local)| local);
         if local.starts_with("job") {
             self.task_event(kind, local);

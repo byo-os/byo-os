@@ -309,7 +309,7 @@ impl Settings {
         let body = [
             val(
                 "class",
-                "w-full h-full flex flex-col skin-window-content rounded-b-concentric overflow-clip",
+                "w-full h-full flex flex-col skin-window-content dir-auto rounded-b-concentric overflow-clip",
             ),
             val("events", "keydown"),
             flag("focusable"),

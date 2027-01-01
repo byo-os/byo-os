@@ -369,7 +369,10 @@ impl Form {
     pub fn draw_verdict(&self) -> Part {
         line("rule", "verdict", tr!("Rule type"), |id, page| {
             let props = [
-                val("options", "allow=Allow\ndeny=Deny"),
+                val(
+                    "options",
+                    format!("allow={}\ndeny={}", tr!("Allow"), tr!("Deny")),
+                ),
                 val("value", if self.allows { "allow" } else { "deny" }),
             ];
             page.put("segmented", id, &props);

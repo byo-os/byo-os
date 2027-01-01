@@ -440,8 +440,7 @@ pub fn screen(viewer: &Viewer, page: &mut Page) {
         val("min-width", "420"),
         val("min-height", "320"),
     ];
-    let class =
-        "relative w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
+    let class = "relative w-full h-full flex-col skin-window-content dir-auto rounded-concentric overflow-clip";
     let screen = [
         val(
             "class",
@@ -479,7 +478,8 @@ pub fn screen(viewer: &Viewer, page: &mut Page) {
 const TOP: &str = "w-full shrink-0";
 
 /// In the full screen, it is on top of the other one.
-const TOP_OVER: &str = "absolute left-0 right-0 top-0 skin-window-content border-b border-line";
+const TOP_OVER: &str =
+    "absolute left-0 right-0 top-0 skin-window-content dir-auto border-b border-line";
 
 pub fn viewer(viewer: &mut Viewer, page: &mut Page) {
     let n = viewer.n;
@@ -671,7 +671,7 @@ fn cover(viewer: &Viewer) -> Vec<Part> {
     };
     let is_busy = matches!(viewer.phase, Phase::Waiting(_) | Phase::Lost(_));
     let card = Part::new("view", format!("card{n}"), |id, page| {
-        let class = "w-[380px] max-w-full flex-col items-center gap-3 p-6 rounded-xl skin-window-content shadow-xl \
+        let class = "w-[380px] max-w-full flex-col items-center gap-3 p-6 rounded-xl skin-window-content dir-auto shadow-xl \
                      pointer-events-auto";
         page.view(id, class, |page| {
             let class = "text-sm font-semibold text-fg text-center w-full";
@@ -707,7 +707,7 @@ fn older(viewer: &Viewer) -> Part {
     let class = "absolute left-3 right-3 bottom-3 flex-row justify-center";
     Part::new("view", format!("older{n}"), |id, page| {
         page.view(id, class, |page| {
-            let class = "max-w-full flex-row items-center gap-3 p-3 rounded-xl skin-window-content shadow-xl pointer-events-auto";
+            let class = "max-w-full flex-row items-center gap-3 p-3 rounded-xl skin-window-content dir-auto shadow-xl pointer-events-auto";
             page.view(&format!("older-card{n}"), class, |page| {
                 let text = tr!(
                     "“{name}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and \

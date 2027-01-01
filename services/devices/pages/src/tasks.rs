@@ -39,8 +39,8 @@ pub static TASKS: [Task; 6] = [
     },
     Task {
         name: "install",
-        label: tr_later!("Install Pages…"),
-        title: tr_later!("Install Pages"),
+        label: tr_later!("Install App…"),
+        title: tr_later!("Install App"),
         warning: None,
     },
     Task {

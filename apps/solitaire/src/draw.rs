@@ -84,7 +84,9 @@ pub fn window(page: &mut Page) {
         number("min-height", LEAST.1),
     ];
     let body = [
-        class("w-full h-full flex-col skin-window-content rounded-concentric overflow-clip"),
+        class(
+            "w-full h-full flex-col skin-window-content dir-auto rounded-concentric overflow-clip",
+        ),
         val("events", "keydown"),
         flag("focusable"),
         flag("autofocus"),
@@ -99,7 +101,7 @@ pub fn window(page: &mut Page) {
             page.put("toolbar", "bar", &bar);
             let table = [
                 class(
-                    "w-full flex-1 min-h-0 overflow-clip bg-emerald-700 dark:bg-emerald-900 \
+                    "dir-ltr w-full flex-1 min-h-0 overflow-clip bg-emerald-700 dark:bg-emerald-900 \
                      rounded-b-concentric",
                 ),
                 val(

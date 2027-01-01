@@ -836,7 +836,7 @@ fn icons_get_another_place() {
     assert!(out.contains("+drag tray-drag types=application/x-byo-tray-icon"));
     assert!(out.contains("@view tray-held { +view tray-1 "), "{out}");
     assert!(
-        out.contains("translate-x=30 ") && out.contains("translate-x=-30 "),
+        out.contains("translate-start=30 ") && out.contains("translate-start=-30 "),
         "{out}"
     );
     assert!(!out.contains("-view"), "{out}");
@@ -853,7 +853,7 @@ fn icons_get_another_place() {
     // It is back in its place before what it was in goes.
     let (back, gone) = (out.find("+view tray-1 "), out.find("-drag tray-drag"));
     assert!(back.is_some() && back < gone, "{out}");
-    assert!(!out.contains("translate-x"), "{out}");
+    assert!(!out.contains("translate-start"), "{out}");
 
     // The escape key, and somewhere below
     drag(&mut panel, 2, 60, 0, now);
@@ -1004,7 +1004,7 @@ fn in_the_taskbar() {
     assert!(out.contains("+reserve space side=top"), "{out}");
     assert!(!out.contains("+view title-0"), "{out}");
     assert!(
-        out.contains("bottom-[38px] right-[8px] flex-col-reverse"),
+        out.contains("bottom-[38px] end-[8px] flex-col-reverse"),
         "{out}"
     );
 
@@ -1047,7 +1047,7 @@ fn in_the_taskbar() {
     );
     // Notifications are next to a dock on the same side.
     let out = feed("+reserve launcher:space right=72 dock");
-    assert!(out.contains("top-[40px] right-[80px]"), "{out}");
+    assert!(out.contains("top-[40px] end-[80px]"), "{out}");
 }
 
 #[test]
@@ -1075,7 +1075,7 @@ fn icons_at_the_end_of_a_taskbar() {
     // Only the least that there always is
     assert!(rest(&panel) > 0);
     let out = feed(&mut panel, "!click 0 more", now);
-    assert!(out.contains("absolute bottom-[34px] right-["), "{out}");
+    assert!(out.contains("absolute bottom-[34px] end-["), "{out}");
     let beside = "@status-area launcher:status side=left y=0 width=176 height=800";
     let out = feed(&mut panel, beside, now);
     assert!(out.contains("absolute bottom-[8px] left-[184px]"), "{out}");

@@ -316,14 +316,14 @@ fn slider_fill_class(state: &ControlState) -> &'static str {
 
 /// The line before the knob and after it, for themes that leave a gap next to the knob. The fill goes from another
 /// place than the start with `from`, so neither of them has its color then.
-const SLIDER_REST: &str = "absolute top-0 right-0 h-full pointer-events-none skin-slider-rest";
+const SLIDER_REST: &str = "absolute top-0 end-0 h-full pointer-events-none skin-slider-rest";
 
 fn slider_done_class(state: &ControlState) -> &'static str {
     match state.slider_filled() {
         Some(_) => {
-            "absolute top-0 left-0 h-full pointer-events-none skin-slider-done skin-slider-done-plain"
+            "absolute top-0 start-0 h-full pointer-events-none skin-slider-done skin-slider-done-plain"
         }
-        None => "absolute top-0 left-0 h-full pointer-events-none skin-slider-done",
+        None => "absolute top-0 start-0 h-full pointer-events-none skin-slider-done",
     }
 }
 
@@ -422,22 +422,22 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
                 }
             {
                 +view {format!("{id}-line")} class={slider_line_class(state)} {
-                    +view {format!("{id}-rest")} class={SLIDER_REST} left={format!("{pct:.1}%")}
+                    +view {format!("{id}-rest")} class={SLIDER_REST} start={format!("{pct:.1}%")}
                     +view {format!("{id}-done")}
                         class={slider_done_class(state)}
-                        right={format!("{:.1}%", 100.0 - pct)}
+                        end={format!("{:.1}%", 100.0 - pct)}
                     +view {format!("{id}-fill")}
                         class={slider_fill_class(state)}
                         width={format!("{length:.1}%")}
-                        if let Some((from, _)) = filled { left={format!("{from:.1}%")} }
+                        if let Some((from, _)) = filled { start={format!("{from:.1}%")} }
                     if let Some(mark) = mark {
                         +view {format!("{id}-mark")}
                             class="absolute pointer-events-none skin-slider-mark"
-                            left={format!("{mark:.1}%")}
+                            start={format!("{mark:.1}%")}
                     }
                     +view {format!("{id}-knob")}
                         class={knob}
-                        left={format!("{pct:.1}%")}
+                        start={format!("{pct:.1}%")}
                     {
                         +view {format!("{id}-face")} class={face} {
                             +view {format!("{id}-grip")} class={grip}
@@ -521,13 +521,13 @@ pub fn patch_slider_state<W: io::Write>(
         @view {format!("{id}-fill")}
             class={slider_fill_class(state)}
             width={format!("{length:.1}%")}
-            if let Some((from, _)) = filled { left={format!("{from:.1}%")} }
+            if let Some((from, _)) = filled { start={format!("{from:.1}%")} }
         @view {format!("{id}-line")} class={slider_line_class(state)}
-        @view {format!("{id}-rest")} left={format!("{pct:.1}%")}
+        @view {format!("{id}-rest")} start={format!("{pct:.1}%")}
         @view {format!("{id}-done")}
             class={slider_done_class(state)}
-            right={format!("{:.1}%", 100.0 - pct)}
-        @view {format!("{id}-knob")} left={format!("{pct:.1}%")}
+            end={format!("{:.1}%", 100.0 - pct)}
+        @view {format!("{id}-knob")} start={format!("{pct:.1}%")}
     )
 }
 
@@ -768,7 +768,7 @@ pub fn expand_scrollbar<W: io::Write>(em: &mut Emitter<W>, state: &ControlState)
                         top={format!("{offset_pct:.2}%")}
                         height={format!("{thumb_pct:.2}%")}
                     } else {
-                        left={format!("{offset_pct:.2}%")}
+                        start={format!("{offset_pct:.2}%")}
                         width={format!("{thumb_pct:.2}%")}
                     }
                 {
@@ -809,30 +809,30 @@ fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
     let has_corner = is_classic && state.props.contains_key(CORNER);
     let is_covered = state.props.contains_key(COVERED);
     let place = match (is_vertical, has_corner, is_covered) {
-        (true, false, false) => "absolute right-0 top-0 bottom-0",
-        (true, true, false) => "absolute right-0 top-0 bottom-4",
-        (true, false, true) => "absolute right-safe top-safe bottom-safe",
-        (true, true, true) => "absolute right-safe top-safe bottom-safe-offset-4",
-        (false, false, false) => "absolute bottom-0 left-0 right-0",
-        (false, true, false) => "absolute bottom-0 left-0 right-4",
-        (false, false, true) => "absolute bottom-safe left-safe right-safe",
-        (false, true, true) => "absolute bottom-safe left-safe right-safe-offset-4",
+        (true, false, false) => "absolute end-0 top-0 bottom-0",
+        (true, true, false) => "absolute end-0 top-0 bottom-4",
+        (true, false, true) => "absolute end-safe top-safe bottom-safe",
+        (true, true, true) => "absolute end-safe top-safe bottom-safe-offset-4",
+        (false, false, false) => "absolute bottom-0 start-0 end-0",
+        (false, true, false) => "absolute bottom-0 start-0 end-4",
+        (false, false, true) => "absolute bottom-safe start-safe end-safe",
+        (false, true, true) => "absolute bottom-safe start-safe end-safe-offset-4",
     };
     let is_left = state.props.contains_key(AT_LEFT);
     let place = match (is_left, is_vertical, has_corner) {
-        (true, true, _) => place.replace("right-", "left-"),
+        (true, true, _) => place.replace("end-", "start-"),
         // The corner is at the other side, too.
         (true, false, true) => match is_covered {
-            true => "absolute bottom-safe left-safe-offset-4 right-safe".to_owned(),
-            false => "absolute bottom-0 left-4 right-0".to_owned(),
+            true => "absolute bottom-safe start-safe-offset-4 end-safe".to_owned(),
+            false => "absolute bottom-0 start-4 end-0".to_owned(),
         },
         _ => place.to_owned(),
     };
     // Those on top of the content keep away from the edge, and from round corners of windows.
     let (track_place, thumb_size) = match is_vertical {
-        true if is_left => ("absolute left-0.5 top-1.5 bottom-1.5", "w-full"),
-        true => ("absolute right-0.5 top-1.5 bottom-1.5", "w-full"),
-        false => ("absolute bottom-0.5 left-1.5 right-1.5", "h-full"),
+        true if is_left => ("absolute start-0.5 top-1.5 bottom-1.5", "w-full"),
+        true => ("absolute end-0.5 top-1.5 bottom-1.5", "w-full"),
+        false => ("absolute bottom-0.5 start-1.5 end-1.5", "h-full"),
     };
     let (thin, full) = match is_vertical {
         true => ("w-2", "w-4"),
@@ -951,7 +951,7 @@ fn knob_props(state: &ControlState) -> [Prop; 3] {
     };
     let (shown, size) = match (knob_way(state), is_vertical) {
         (None, _) => ("hidden", ""),
-        (_, true) => ("flex flex-col items-center", "left-0 w-full"),
+        (_, true) => ("flex flex-col items-center", "start-0 w-full"),
         (_, false) => ("flex flex-row items-center", "top-0 h-full"),
     };
     let length = if is_vertical { "h" } else { "w" };
@@ -961,8 +961,8 @@ fn knob_props(state: &ControlState) -> [Prop; 3] {
     };
     let class = format!("absolute {shown} {size} {length}-[{KNOB}px] skin-scroll-knob{pressed}");
     let (place, other) = match is_vertical {
-        true => ("top", "left"),
-        false => ("left", "top"),
+        true => ("top", "start"),
+        false => ("start", "top"),
     };
     [
         Prop::val("class", class),
@@ -977,7 +977,7 @@ fn scrollbar_knob<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io
     let id = &state.id_prefix;
     let way = match state.is_vertical() {
         true => format!("absolute left-0 right-0 top-0 bottom-[{KNOB}px] pointer-events-none"),
-        false => format!("absolute top-0 bottom-0 left-0 right-[{KNOB}px] pointer-events-none"),
+        false => format!("absolute top-0 bottom-0 start-0 end-[{KNOB}px] pointer-events-none"),
     };
     em.upsert_with(
         "view",
@@ -1013,8 +1013,8 @@ fn scrollbar_anchor<W: io::Write>(
     let size = match (state.is_vertical(), name) {
         (true, "start") => "w-full h-[6px] mb-[2px]",
         (true, _) => "w-full h-[6px] mt-[2px]",
-        (false, "start") => "h-full w-[6px] mr-[2px]",
-        (false, _) => "h-full w-[6px] ml-[2px]",
+        (false, "start") => "h-full w-[6px] me-[2px]",
+        (false, _) => "h-full w-[6px] ms-[2px]",
     };
     let props = [
         Prop::val("class", format!("shrink-0 {size} skin-scroll-anchor")),
@@ -1055,8 +1055,8 @@ fn scrollbar_sign_class(state: &ControlState, name: &str) -> String {
     let (turn, direction) = match (state.is_vertical(), name) {
         (true, "less") => ("-rotate-135 translate-y-px", "up"),
         (true, _) => ("rotate-45 -translate-y-px", "down"),
-        (false, "less") => ("rotate-135 translate-x-px", "left"),
-        (false, _) => ("-rotate-45 -translate-x-px", "right"),
+        (false, "less") => ("rotate-135 rtl:-rotate-45 translate-start-px", "left"),
+        (false, _) => ("-rotate-45 rtl:rotate-135 -translate-start-px", "right"),
     };
     let disabled = match has_nothing_to_scroll(state) {
         true => " skin-scroll-sign-disabled",
@@ -1126,7 +1126,7 @@ pub fn patch_scrollbar_state<W: io::Write>(
                 top={format!("{offset_pct:.2}%")}
                 height={format!("{thumb_pct:.2}%")}
             } else {
-                left={format!("{offset_pct:.2}%")}
+                start={format!("{offset_pct:.2}%")}
                 width={format!("{thumb_pct:.2}%")}
             }
     )
@@ -1145,8 +1145,9 @@ const PLACING: [&str; 6] = [
     "flex-row-reverse",
     "flex-col-reverse",
 ];
-const PLACING_STARTS: [&str; 11] = [
-    "p-", "px-", "py-", "pt-", "pr-", "pb-", "pl-", "gap-", "items-", "justify-", "content-",
+const PLACING_STARTS: [&str; 13] = [
+    "p-", "px-", "py-", "pt-", "pr-", "pb-", "pl-", "ps-", "pe-", "gap-", "items-", "justify-",
+    "content-",
 ];
 
 /// The classes of a scroll-view, for what is around it, and for what is scrolled in it. So it can have the
@@ -1278,7 +1279,7 @@ pub fn expand_scroll_view<W: io::Write>(
                 ::_ {}
                 // Fingers can only pull at what can be scrolled.
                 if has_more {
-                    +view {format!("{id}-more")} class="absolute left-0 w-px h-px pointer-events-none"
+                    +view {format!("{id}-more")} class="absolute start-0 w-px h-px pointer-events-none"
                         top="100%"
                 }
             }
@@ -1311,7 +1312,7 @@ pub fn expand_scroll_view<W: io::Write>(
     )
 }
 
-/// Which bars there are that take space: the one at the right, and the one at the bottom
+/// Which bars there are that take space: the one at the end, and the one at the bottom
 fn scroll_bars(state: &ControlState) -> (bool, bool) {
     let is_classic = bar_style(&state.props, "scrollbar") == "classic";
     let (axes, needed) = (state.scroll_axes(), state.needed_bars());
@@ -1325,8 +1326,8 @@ fn scroll_bars(state: &ControlState) -> (bool, bool) {
 fn scroll_corner_class(state: &ControlState) -> Option<&'static str> {
     let is_wanted = state.props.contains_key(ALWAYS) && scroll_bars(state) == (true, true);
     let class = match state.props.contains_key(AT_LEFT) {
-        true => "absolute left-0 bottom-0 w-4 h-4 pointer-events-none skin-scroll-corner",
-        false => "absolute right-0 bottom-0 w-4 h-4 pointer-events-none skin-scroll-corner",
+        true => "absolute start-0 bottom-0 w-4 h-4 pointer-events-none skin-scroll-corner",
+        false => "absolute end-0 bottom-0 w-4 h-4 pointer-events-none skin-scroll-corner",
     };
     is_wanted.then_some(class)
 }
@@ -1340,10 +1341,10 @@ pub fn scroll_viewport_class(state: &ControlState) -> String {
     let (_, inside) = split_classes(classes);
     let is_left = state.props.contains_key(AT_LEFT);
     let space = match scroll_bars(state) {
-        (true, true) if is_left => "ml-4 mb-4",
-        (true, false) if is_left => "ml-4",
-        (true, true) => "mr-4 mb-4",
-        (true, false) => "mr-4",
+        (true, true) if is_left => "ms-4 mb-4",
+        (true, false) if is_left => "ms-4",
+        (true, true) => "me-4 mb-4",
+        (true, false) => "me-4",
         (false, true) => "mb-4",
         (false, false) => "",
     };
@@ -1533,9 +1534,9 @@ mod tests {
             let line = out.lines().find(|l| l.contains("-fill ")).unwrap();
             line.split_once(" width=").unwrap().1.to_owned()
         };
-        assert_eq!(fill("0"), "0.0% left=50.0%");
-        assert_eq!(fill("50"), "25.0% left=50.0%");
-        assert_eq!(fill("-100"), "50.0% left=0.0%");
+        assert_eq!(fill("0"), "0.0% start=50.0%");
+        assert_eq!(fill("50"), "25.0% start=50.0%");
+        assert_eq!(fill("-100"), "50.0% start=0.0%");
     }
 
     #[test]
@@ -1554,7 +1555,7 @@ mod tests {
         let out = expand_to_string(|em| expand_slider(em, &state));
         let mark = out.lines().find(|l| l.contains("app_-s-mark")).unwrap();
         assert!(
-            mark.contains("skin-slider-mark") && mark.contains("left=75.0%"),
+            mark.contains("skin-slider-mark") && mark.contains("start=75.0%"),
             "{mark}"
         );
         let state = ControlState::new(ControlKind::Slider, "app:s", &make_props(&all[..2]));
@@ -1666,7 +1667,7 @@ mod tests {
         assert!(out.contains("+view controls_-sb-root"));
         assert!(out.contains("+view controls_-sb-track"));
         assert!(out.contains("+view controls_-sb-thumb"));
-        assert!(out.contains("right-0 top-0 bottom-0"));
+        assert!(out.contains("end-0 top-0 bottom-0"));
         assert!(out.contains("w-2")); // modern default: thin track
         assert!(out.contains("height=50.00%"));
         assert!(out.contains("top=0.00%"));
@@ -1682,8 +1683,8 @@ mod tests {
         let props = make_props(&[("covered", ""), ("content-size", "1000")]);
         let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
         let out = expand_to_string(|em| expand_scrollbar(em, &state));
-        assert!(out.contains("right-safe top-safe bottom-safe w-4"), "{out}");
-        assert!(out.contains("right-0.5 top-1.5 bottom-1.5 w-2"), "{out}");
+        assert!(out.contains("end-safe top-safe bottom-safe w-4"), "{out}");
+        assert!(out.contains("end-0.5 top-1.5 bottom-1.5 w-2"), "{out}");
     }
 
     #[test]
@@ -1711,10 +1712,10 @@ mod tests {
         ]);
         let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
         let out = expand_to_string(|em| expand_scrollbar(em, &state));
-        assert!(out.contains("bottom-0 left-0 right-0"));
+        assert!(out.contains("bottom-0 start-0 end-0"));
         assert!(out.contains("h-2")); // modern default: thin track
         assert!(out.contains("width=25.00%"));
-        assert!(out.contains("left=0.00%"));
+        assert!(out.contains("start=0.00%"));
     }
 
     #[test]

@@ -257,6 +257,8 @@ pub struct Paper {
     /// Another one for each text, so that nothing of the last one is taken for the new one
     pub number: u64,
     pub blocks: Vec<Block>,
+    /// The language of the text, such as `ja`, or empty. Chinese characters look different in each.
+    pub language: String,
     heights: Vec<Option<f64>>,
     /// Something is higher or lower than before.
     is_moved: bool,
@@ -271,6 +273,7 @@ impl Paper {
             id: id.into(),
             number: 0,
             blocks: Vec::new(),
+            language: String::new(),
             heights: Vec::new(),
             is_moved: false,
             layout: None,
@@ -521,7 +524,7 @@ impl Paper {
         let (size, leading) = size_of(&block.kind, style);
         let align = match (block.align, style.is_justified) {
             (Align::Center, _) => " text-center",
-            (Align::End, _) => " text-right",
+            (Align::End, _) => " text-end",
             (Align::Start, true)
                 if matches!(block.kind, Kind::Text | Kind::Item(_) | Kind::Quote) =>
             {
@@ -548,6 +551,8 @@ impl Paper {
             props.extend((!marks.is_empty()).then(|| val("marks", marks)));
             let is_own = !style.family.is_empty() && block.kind != Kind::Pre;
             props.extend(is_own.then(|| val("font-family", &*style.family)));
+            let is_known = !self.language.is_empty();
+            props.extend(is_known.then(|| val("lang", &*self.language)));
             page.put("text", id, &props);
         };
         // What is measured

@@ -271,8 +271,9 @@ impl Object {
             None => "rounded-b-concentric",
         };
         let body = Part::new("view", self.id("body"), |id, page| {
-            let class =
-                format!("w-full h-full flex-col skin-window-content overflow-clip {corners}");
+            let class = format!(
+                "w-full h-full flex-col skin-window-content dir-auto overflow-clip {corners}"
+            );
             let props = [
                 val("class", class),
                 val("events", "keydown"),
@@ -330,8 +331,7 @@ impl Panel {
         let kinds = self.chooser.categories(known);
         let parts = self.chooser.draw(known, "h-[218px] shrink-0");
         let body = Part::new("view", self.id("body"), |id, page| {
-            let class =
-                "w-full h-full flex-col rounded-concentric overflow-clip skin-window-content";
+            let class = "w-full h-full flex-col rounded-concentric overflow-clip skin-window-content dir-auto";
             let props = [
                 val("class", class),
                 val("events", "keydown"),

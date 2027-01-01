@@ -565,9 +565,9 @@ pub fn note(copied: &[Copied]) -> String {
             wanted
         ),
         (count, _) => trn!(
-            "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier \
+            "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier \
              {earlier} other {later}}, at {there} instead of {wanted}.",
-            "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier \
+            "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier \
              {earlier} other {later}}, at {there} instead of {wanted}.",
             count,
             much,
