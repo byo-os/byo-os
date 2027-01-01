@@ -127,8 +127,9 @@ internal class Host(private val context: Context) {
         this.activity = activity
         val (session, screen) = (session ?: return) to (screen ?: return)
         measuring?.end()
-        measuring = Measuring(activity, session.symbols)
         activity.show(session, screen)
+        // The first view of Compose in a window is the one that the activity uses for its content, so this can't be it.
+        measuring = Measuring(activity, session.symbols)
         screen.isActive = activity.isInFront
         changeStyle()
         // Nothing can be measured before its view is in the window.

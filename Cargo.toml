@@ -99,6 +99,7 @@ members = [
     "libs/rfb",
     "libs/remote-frames",
     "libs/scenes",
+    "libs/symbols",
     "libs/remote-objects",
     "system/compositor",
     "platforms/android",
@@ -173,6 +174,7 @@ byo-faces = { path = "libs/faces" }
 byo-kit = { path = "libs/kit" }
 byo-widgets = { path = "services/widgets" }
 byo-scenes = { path = "libs/scenes" }
+byo-symbols = { path = "libs/symbols" }
 byo-words = { path = "libs/words" }
 byo-feeds = { path = "libs/feeds" }
 byo-buffer-feeds = { path = "services/feeds" }

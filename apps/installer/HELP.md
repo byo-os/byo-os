@@ -18,7 +18,13 @@ Nothing on the computer changes while you try the system. All that you do is los
 
 ## Keep another system
 
-If a disk has at least 26 GB that no partition uses, you can install into that space. Everything else on the disk stays. To make space, shrink a partition in the other system first. On Windows, this is in *Disk Management*.
+If a disk has at least 26 GB that no partition uses, you can install into that space. Everything else on the disk stays. To make space:
+
+1. Choose *Open Disk Utility* where you choose a disk.
+2. Make a partition smaller there, and apply the changes.
+3. Go back to the installer, and choose the free space.
+
+If a partition of Windows can’t be made smaller, shut Windows down completely first, or shrink it there, in *Disk Management*.
 
 ## Encrypt the disk
 

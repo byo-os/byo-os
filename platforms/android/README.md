@@ -78,7 +78,7 @@ Nobody draws windows there, but Compose does a part of its layout only then, so 
 
 ## What is missing
 
-- **What others open or share with an app**: Android starts the app, but nobody passes on what it is.
+- **Changing files of other apps**. What they open with ours is copied into its own folder (`system/Given.kt`), and only that copy changes. What they share is only there until the app ends.
 - **`navigation-view`, `dialog`, and the pickers** for dates, colors and files are drawn by us.
 - **Swiping a sheet down** to close it. A tap next to it and going back do that.
 - **Corrections and suggestions** of keyboards, see above.

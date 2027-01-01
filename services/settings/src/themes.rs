@@ -35,7 +35,13 @@ const STRUCTURE: [(&str, &[&str]); 41] = [
     // The last one is for the looks of platforms: what there is on macOS, iOS and Windows
     (
         "symbol-theme",
-        &["Nudge", "NudgeFlat", "NudgeMonochrome", "System"],
+        &[
+            "Nudge",
+            "NudgeFlat",
+            "NudgeMonochrome",
+            "Material",
+            "System",
+        ],
     ),
     // The first one is without tiles behind them.
     ("app-icon-shape", &["none", "rounded", "squircle", "circle"]),
@@ -1844,11 +1850,13 @@ mod tests {
 
     #[test]
     fn looks_of_platforms() {
-        for name in ["gtk", "qt", "win32", "winui", "macos", "ios"] {
-            let path = format!(
-                "{}/../../platforms/{name}/look.toml",
-                env!("CARGO_MANIFEST_DIR")
-            );
+        let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../platforms");
+        let all = std::fs::read_dir(folder).unwrap().flatten();
+        let all = all.filter(|e| e.path().join("look.toml").is_file());
+        let names: Vec<String> = all.map(|e| e.file_name().into_string().unwrap()).collect();
+        assert!(names.len() >= 7, "{names:?}");
+        for name in names {
+            let path = format!("{folder}/{name}/look.toml");
             let (_, theme) = read_theme(Path::new(&path), None).unwrap();
             assert!(theme.mistakes.is_empty(), "{name}: {:?}", theme.mistakes);
             let themes = Themes {

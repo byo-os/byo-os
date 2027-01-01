@@ -139,7 +139,7 @@ So a theme has to look right without them, too, such as with a dock instead of a
 | `titlebars` | `always`: also above windows whose content has our buttons in it otherwise. Their toolbars don't move them then. `auto` |
 | `toolbar-look` | `labels`: what is in [toolbars](../../services/controls/TOOLBARS.md) has its name below it, and they are 14 px higher than their sizes say. `icons` |
 | `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left. With `menu`, the one at the left opens the menu of the window, and closes it if it is pressed twice, and `menu-only` has no others. `split-minimize` has one that minimizes at the left and one that closes at the right, `split-zoom` one that closes at the left and one that makes the window as large as it can be at the right. A double click on the title does what has no button |
-| `symbol-theme` | the same for toolbars, buttons and sidebars: `Nudge`, `NudgeFlat` or `NudgeMonochrome`, which has the color of the text |
+| `symbol-theme` | the same for toolbars, buttons and sidebars: `Nudge`, `NudgeFlat`, or `NudgeMonochrome` and `Material`, which have the color of the text |
 | `app-accents` | whether [apps have accent colors of their own](../../services/apps/APPS.md#accent-colors) while people have chosen none: `multicolor`, or `off`, which is how it is without this |
 | `icon-theme` | the icons of apps, files and folders that fit to the theme, `Nudge` or `NudgeFlat`. If someone has chosen others that they have installed, these stay, and nobody is asked |
 | `app-icon-shape` | the shape of [tiles behind icons of apps](../../services/icons/ICONS.md#shapes): `none`, `rounded`, `squircle` or `circle` |

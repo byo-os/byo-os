@@ -63,10 +63,13 @@ usual = ["{sdk}/ndk/30.0.16248370/toolchains/llvm/prebuilt/*/bin"]
 [env]
 ANDROID_HOME = "{sdk}"
 CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER = "{llvm}/aarch64-linux-android31-clang"
+# What is missing is found right away, and not only by the phone that loads it.
+CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS = "-Clink-arg=-Wl,--no-undefined"
 CC_aarch64_linux_android = "{llvm}/aarch64-linux-android31-clang"
 CXX_aarch64_linux_android = "{llvm}/aarch64-linux-android31-clang++"
 AR_aarch64_linux_android = "{llvm}/llvm-ar"
 CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER = "{llvm}/x86_64-linux-android31-clang"
+CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS = "-Clink-arg=-Wl,--no-undefined"
 CC_x86_64_linux_android = "{llvm}/x86_64-linux-android31-clang"
 CXX_x86_64_linux_android = "{llvm}/x86_64-linux-android31-clang++"
 AR_x86_64_linux_android = "{llvm}/llvm-ar"

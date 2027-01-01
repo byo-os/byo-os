@@ -61,7 +61,7 @@ pub fn collect(
                 id: entity.to_bits(),
                 window: window.map(|w| w.object.to_bits()),
                 kind: said("kind").unwrap_or("alert").to_owned(),
-                props: props.0.clone(),
+                props: told(&props.0),
                 items: items(&nodes, node, 1),
             };
             dialogs.insert(dialog.id, dialog);
@@ -85,7 +85,7 @@ pub fn collect(
             window: window.object.to_bits(),
             is_bar: props.has("bar"),
             at: [side("x"), side("y"), side("width"), side("height")],
-            props: props.0.clone(),
+            props: told(&props.0),
             items: items(&nodes, node, DEPTH),
         };
         found.insert(menu.id, menu);
@@ -95,6 +95,18 @@ pub fn collect(
     keep(&mut known.menus, found, menus, gone);
     let (new, gone) = (&mut known.frame.dialogs, &mut known.frame.dialogs_gone);
     keep(&mut known.dialogs, dialogs, new, gone);
+}
+
+/// The props of something that the platform draws. Platforms only know some of the names that an icon can have.
+pub fn told(props: &BTreeMap<String, String>) -> BTreeMap<String, String> {
+    let mut props = props.clone();
+    for name in ["icon", "icons"] {
+        if let Some(icons) = props.get_mut(name) {
+            let lines = icons.split('\n').map(byo_symbols::spelled_out);
+            *icons = lines.collect::<Vec<_>>().join("\n");
+        }
+    }
+    props
 }
 
 fn items(nodes: &Nodes, of: &ByoNode, depth: u32) -> Vec<MenuItem> {
@@ -107,7 +119,7 @@ fn items(nodes: &Nodes, of: &ByoNode, depth: u32) -> Vec<MenuItem> {
         .filter(|(_, (node, _))| node.kind == "native-item")
         .map(|(entity, (node, props))| MenuItem {
             id: entity.to_bits(),
-            props: props.0.clone(),
+            props: told(&props.0),
             items: items(nodes, node, depth - 1),
         })
         .collect()

@@ -23,7 +23,7 @@ system can't be erased with it. Passwords are never arguments, and never in the 
 
 Everything is unmounted afterwards, also after an error.
 
-Free space only counts in a disk with GPT, and if it has at least 24 GiB in one piece. Partitions aren't made smaller. Nothing on a disk that is in use can
+Free space only counts in a disk with GPT, and if it has at least 24 GiB in one piece. Partitions aren't made smaller here, but “Open Disk Utility” opens the app that can. The disks are looked for again when the window is active again. Nothing on a disk that is in use can
 be chosen, such as that of the live system.
 
 ## Distributions
