@@ -228,7 +228,7 @@ jobs:
       - uses: actions/checkout@v4
       # Icons and symbols. Without them, there would be simpler ones.
       - run: assets/nudge/fetch.sh
-      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 pkg-config libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libfontconfig1-dev
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 lld pkg-config libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libfontconfig1-dev
       - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
       - uses: Swatinem/rust-cache@v2
       - run: cargo run -p byo-native -- build winui $APPS
@@ -265,14 +265,6 @@ jobs:
             powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$1.png')" || true
           }
           is_good=true
-          cd target/native/winui/gallery
-          for one in byo-orchestrator byo-attach byo-host-winui byo-text; do
-            printf '%s\n' "set width 200" run bt "info registers" "x/12i \$pc-24" "info sharedlibrary" "info files" > $one.gdb
-            timeout -k 5 40 gdb -q -batch -x $one.gdb bin/$one.exe > $GITHUB_WORKSPACE/shots/$one-gdb.log 2>&1 < /dev/null || true
-            taskkill //F //IM $one.exe || true
-          done
-          cd -
-          exit 1
           for shown in $SHOWN; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
             # With two slashes, the shell doesn't make a path of it.

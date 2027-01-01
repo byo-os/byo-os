@@ -7,6 +7,11 @@ programs = "processes"
 looks = ["native", "byo"]
 provides = ["own-files", "system-files", "web"]
 
+# Some versions of the linker of MinGW, such as that of Ubuntu 24.04, make programs that crash as soon as they start on real Windows, as they
+# also move the offsets of variables of threads with the program. Wine loads all at the address that they ask for, and doesn't notice.
+[env]
+CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS = "-C link-arg=-fuse-ld=lld"
+
 [lacks]
 network = "What needs it uses sockets that are only on Linux and macOS so far."
 other-programs = "What needs it only knows the programs of Linux and macOS so far."
@@ -31,3 +36,8 @@ get = { any = "rustup target add x86_64-pc-windows-gnu" }
 name = "MinGW"
 program = "x86_64-w64-mingw32-gcc"
 get = { apt = "gcc-mingw-w64-x86-64", dnf = "mingw64-gcc", pacman = "mingw-w64-gcc", brew = "mingw-w64", any = "get MSYS2 from https://www.msys2.org, and install mingw-w64-x86_64-gcc with it" }
+
+[[requires]]
+name = "The linker of LLVM"
+program = "ld.lld"
+get = { apt = "lld", dnf = "lld", pacman = "lld", brew = "lld", any = "get LLVM from https://releases.llvm.org" }
