@@ -280,6 +280,9 @@ jobs:
           }
           # Use them, too. Nobody checks what comes out of that but those who look at the pictures.
           hands() { powershell -ExecutionPolicy Bypass -File "$GITHUB_WORKSPACE\\hands.ps1" "$@" || true; }
+          # Windows keeps what was in memory when one of them crashes.
+          reg add 'HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps' //v DumpFolder //t REG_EXPAND_SZ //d "$(cygpath -w "$PWD/dumps")" //f
+          reg add 'HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps' //v DumpType //t REG_DWORD //d 2 //f
           is_good=true
           for shown in $SHOWN; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
@@ -312,7 +315,17 @@ jobs:
           screen dark
           hands 'press 25 52' 'picture dark-1' 'keys {ESC}' 'press 60 212' 'wait 500' 'picture dark-2' 'press 840 609' 'picture dark-3' 'keys {ESC}' 'wait 500' 'press 60 278' 'wait 500' 'press 823 238' 'picture dark-4' 'keys {ESC}' 'wait 500' 'press 823 439' 'picture dark-5'
           taskkill //F //IM byo-orchestrator.exe || true
+          # They are started again right away, so nobody would notice.
+          if grep "has crashed" shots/*.log; then is_good=false; fi
           $is_good
+      - name: Say why one has crashed
+        if: failure()
+        run: |
+          cdb='/c/Program Files (x86)/Windows Kits/10/Debuggers/x64/cdb.exe'
+          export _NT_SYMBOL_PATH='srv*C:\symbols*https://msdl.microsoft.com/download/symbols'
+          for dump in $(ls dumps/*.dmp | head -n 2); do
+            timeout 400 "$cdb" -z "$(cygpath -w "$dump")" -c '.exr -1; !analyze -v; k 60; q' > "shots/$(basename "$dump").txt" 2>&1 < /dev/null || true
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
