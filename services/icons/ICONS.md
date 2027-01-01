@@ -25,6 +25,8 @@ The same name means different things in different sets, so there are prefixes:
 | Prefix | What | Example |
 |---|---|---|
 | `sf:` | names of SF Symbols | `sf:list.bullet.indent` |
+| `md:` | names of Material Symbols, those of Android | `md:arrow_back` |
+| `fluent:` | names of Segoe Fluent Icons, those of Windows and WinUI | `fluent:ChevronDown` |
 | `fd:` | names of freedesktop.org, in the icon theme that people have chosen, or in others | `fd:go-previous` |
 | `mime:` | a kind of files. There always is one | `mime:image/png`, `mime:inode/directory;role=music` |
 | `app:` | an app: the ID of its `application` object | `app:org_gnome_Calculator` |
@@ -32,6 +34,11 @@ The same name means different things in different sets, so there are prefixes:
 | | without a prefix: `fd:`, and then `sf:` | `edit-copy` |
 
 - Not every computer has all sets, so give an `fd:` name after an `sf:` one.
+- It doesn't matter which of `sf:`, `md:` and `fluent:` a program uses: all work with every theme and on every platform. `libs/symbols` (`byo-symbols`) knows
+  which mean the same, from `assets/symbols/material.txt` and `fluent.txt`, and `spelled_out` adds these: `md:arrow_back` becomes
+  `md:arrow_back sf:arrow.left fd:go-previous`. The engine for other platforms does so, too, so that their widgets find one. Both sets can have `.fill` at the
+  end if there is an area instead of lines, such as `md:star.fill`. All names that there are, are in `assets/symbols/names`.
+- Symbols that only one library has are in a folder inside that of each size: `material/<name>` and `fluent/<name>`.
 - `mime:` names next to each other are one: they are looked for in the same theme before the next, because icons
   of files should look alike.
 - If there is nothing for any of the names, what is inside is shown, such as
@@ -93,12 +100,12 @@ People choose icons for two things in the settings, which are in the [`appearanc
 | | For | Names | Ours |
 |---|---|---|---|
 | `icon-theme` | apps, files and folders | `app:`, `mime:`, and `fd:` for those | `Nudge`, `NudgeFlat` |
-| `symbol-theme` | what is in toolbars, buttons and sidebars | `sf:`, and `fd:` for actions, such as `fd:edit-copy` | `Nudge`, `NudgeFlat`, `NudgeMonochrome`, `Material` |
+| `symbol-theme` | what is in toolbars, buttons and sidebars | `sf:`, `md:`, `fluent:`, and `fd:` for actions, such as `fd:edit-copy` | `Nudge`, `NudgeFlat`, `NudgeMonochrome`, `Material` |
 
 - An icon theme can be any that is installed. Whatever it doesn't have is looked for in those that it `Inherits` in its `index.theme`, one icon at
   a time, and then in the usual ones. The theme Nudge has its own order.
 - A symbol theme can be any that is installed, too, such as Adwaita or Breeze. All symbols have one color then. These themes don't know `sf:` names,
-  so the `fd:` names that come after one count first, and then those that mean the same (`same_icons`), each as `<name>-symbolic` or an action.
+  so the `fd:` names that come after one count first, and then those that mean the same (`byo-symbols`), each as `<name>-symbolic` or an action.
   Apps in GTK and Qt take the theme of the system for both, unless someone has chosen another one.
 - On macOS and iOS, `symbol-theme=System` has the SF Symbols of the system, which that draws for us (`sf_symbols` in `libs/kit`). Apps there use it in the look
   of the platform. None of them are in our files, as Apple only allows them on its own systems. On Windows, it has those of the font `Segoe Fluent Icons`
@@ -107,7 +114,7 @@ People choose icons for two things in the settings, which are in the [`appearanc
   `make.py` there makes the files.
 - Symbols that a theme doesn't have are those of Nudge, in one color if the theme isn't ours.
 - If the icon theme isn't ours, and has the action that an `fd:` name means, that is shown. Otherwise it is the symbol that means the same
-  (`same_icons` in `libs/kit`).
+  (`byo-symbols`).
 - `assets/nudge/fetch.sh` gets the flat ones to `assets/nudge/flat`. Our theme Paper recommends `NudgeFlat` and `NudgeMonochrome`, with apps on flat circles.
 
 ### Symbols in one color

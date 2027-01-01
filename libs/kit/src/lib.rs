@@ -61,7 +61,6 @@ pub mod random;
 pub mod ranges;
 mod recycle;
 pub mod routes;
-pub mod same_icons;
 pub mod scrolls;
 pub mod settings;
 #[cfg(target_vendor = "apple")]

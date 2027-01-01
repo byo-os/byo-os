@@ -2508,6 +2508,7 @@ dependencies = [
  "byo-orchestrator",
  "byo-pointers",
  "byo-raster",
+ "byo-symbols",
  "bytes",
  "drm",
  "drm-ffi",
@@ -3012,6 +3013,7 @@ dependencies = [
  "base64 0.22.1",
  "byo",
  "byo-kit",
+ "byo-symbols",
  "tracing",
  "tracing-subscriber",
 ]
@@ -3022,6 +3024,7 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "byo-kit",
+ "byo-symbols",
  "tracing",
  "tracing-subscriber",
  "ttf-parser",
@@ -3095,6 +3098,7 @@ dependencies = [
  "base64 0.22.1",
  "byo",
  "byo-scenes",
+ "byo-symbols",
  "encoding_rs",
  "getrandom 0.4.1",
  "image",
@@ -3864,6 +3868,10 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
 ]
+
+[[package]]
+name = "byo-symbols"
+version = "0.1.0"
 
 [[package]]
 name = "byo-task-manager"

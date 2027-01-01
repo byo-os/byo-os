@@ -21,7 +21,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
-use byo_kit::same_icons as equivalents;
+use byo_symbols as equivalents;
 use byo_kit::{routes, share};
 use catalog::{ASKED, Catalog, Choice, Icon, Set};
 
