@@ -14,7 +14,7 @@ use byo_kit::alert::{Alert, Answer};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts, Sent};
 use byo_kit::props::get;
-use byo_kit::{device, lists, live};
+use byo_kit::{device, lists, live, opening, plain};
 
 use crate::disks::{self, Disk};
 use crate::flavor;
@@ -121,6 +121,8 @@ struct App {
     doing: String,
     percent: u8,
     error: String,
+    /// The number of the next request, which are all for opening Disk Utility
+    asked: u64,
 }
 
 /// What can be chosen: whole disks and free space on them
@@ -138,6 +140,21 @@ fn targets_of(disks: &[Disk]) -> Vec<Target> {
         targets.collect::<Vec<_>>()
     };
     usable.flat_map(of_disk).collect()
+}
+
+/// Where a choice is in a new list. If the disk has changed, it is still meant, but never another one instead: that could be
+/// erased then.
+fn find_again(before: Option<&Target>, now: &[Target]) -> usize {
+    let Some(before) = before else { return 0 };
+    let is_same = |t: &Target| {
+        let (a, b) = (&t.disk, &before.disk);
+        (&a.path, &a.model, &a.serial, a.size) == (&b.path, &b.model, &b.serial, b.size)
+    };
+    let is_whole = |t: &Target| t.place == Place::Whole;
+    let kind = |t: &&Target| is_same(t) && is_whole(t) == is_whole(before);
+    let found = now.iter().find(kind);
+    let at = found.and_then(|found| now.iter().position(|t| t == found));
+    at.unwrap_or(usize::MAX)
 }
 
 impl Choices {
@@ -220,6 +237,7 @@ impl App {
             doing: String::new(),
             percent: 0,
             error: String::new(),
+            asked: 0,
         };
         app.page(draw::window);
         app.show();
@@ -284,8 +302,24 @@ impl App {
                 self.problem = why;
             }
         }
-        let same = self.targets.iter().position(|t| Some(t) == before.as_ref());
-        self.choices.target = same.unwrap_or(0);
+        self.choices.target = find_again(before.as_ref(), &self.targets);
+    }
+
+    /// Something else could have changed the disks, such as Disk Utility. What someone types stays if nothing has.
+    fn look_again(&mut self) {
+        let before = (self.targets.clone(), self.problem.clone());
+        self.look_for_disks();
+        if before != (self.targets.clone(), self.problem.clone()) {
+            self.show();
+        }
+    }
+
+    /// Open the app that can make space on a disk, or show what is on it.
+    fn open_disk_utility(&mut self, event: &[Prop]) {
+        let (seq, props) = (self.asked, opening::asked_by(event));
+        self.asked += 1;
+        self.out
+            .batch(|em| em.request("launch", seq, "apps:byo-disk-utility", &props));
     }
 
     /// The names of what is in the list of this page
@@ -348,6 +382,14 @@ impl App {
 
     /// Returns whether it goes on.
     fn command(&mut self, command: Command) -> bool {
+        if let Command::Response { props, .. } = &command {
+            if let Some(why) = get(props, "error") {
+                let alert =
+                    Alert::new("Disk Utility couldn’t be opened.").text(&plain::line(why, 200));
+                self.alert(alert, "said");
+            }
+            return true;
+        }
         let Command::Event {
             kind,
             seq,
@@ -378,6 +420,9 @@ impl App {
         match (id, kind) {
             ("main", "quit") | ("w", "close") => return true,
             ("w", "activate") => {
+                if self.step == Step::Disk {
+                    self.look_again();
+                }
                 self.focus();
                 return true;
             }
@@ -460,6 +505,7 @@ impl App {
             ("said", "press") => self.page(|page| page.remove("alert", "said")),
             (_, "input") => self.typed(id, value),
             (_, "submit") if self.problem().is_none() => self.next(),
+            ("utility", "press") => self.open_disk_utility(props),
             (_, "press") => self.press(id),
             _ => return false,
         }
@@ -676,6 +722,30 @@ mod tests {
         let all = targets_of(&[empty, half, small]);
         let whole: Vec<bool> = all.iter().map(|t| t.place == Place::Whole).collect();
         assert_eq!(whole, [true, false, true]);
+    }
+
+    #[test]
+    fn another_disk_is_never_chosen() {
+        let disk = |path: &str| Disk {
+            path: path.into(),
+            size: 100 * GIB,
+            ..Disk::default()
+        };
+        let (a, b) = (disk("/dev/a"), disk("/dev/b"));
+        let whole = |disk: &Disk| Target {
+            disk: disk.clone(),
+            place: Place::Whole,
+        };
+        let changed = Disk {
+            table: "gpt".into(),
+            parts: vec![Part::default()],
+            ..b.clone()
+        };
+        let now = [whole(&a), whole(&changed)];
+        assert_eq!(find_again(None, &now), 0);
+        assert_eq!(find_again(Some(&whole(&b)), &now), 1);
+        // It was taken out, so nothing is chosen.
+        assert_eq!(now.get(find_again(Some(&whole(&b)), &now[..1])), None);
     }
 
     #[test]
