@@ -24,13 +24,28 @@ struct Dialog<'a> {
     props: &'a HashMap<String, String>,
     /// The slot and the label of each button. `None` if the app doesn't say them.
     actions: Option<Vec<(&'a str, &'a str)>>,
+    look: Look,
+}
+
+/// Where the theme wants the buttons
+#[derive(Clone, Copy, Default)]
+pub struct Look {
+    /// `confirm` is before `cancel`, as on Windows.
+    pub confirms_first: bool,
+    /// They are at the top on a computer, too, as in GNOME.
+    pub has_bar: bool,
 }
 
 pub fn is_ours(kind: &str) -> bool {
     kind == "dialog"
 }
 
-pub fn expand(out: Out, seq: u64, source: &str, props: &HashMap<String, String>) -> io::Result<()> {
+pub fn expand(
+    out: Out,
+    (seq, source): (u64, &str),
+    props: &HashMap<String, String>,
+    look: Look,
+) -> io::Result<()> {
     let actions = props.get("actions").map(|all| {
         let lines = all.lines().filter(|l| !l.is_empty());
         lines
@@ -41,6 +56,7 @@ pub fn expand(out: Out, seq: u64, source: &str, props: &HashMap<String, String>)
         prefix: expansion_prefix(source),
         props,
         actions,
+        look,
     };
     let mut page = Page::new(());
     match dialog.has_bar() {
@@ -89,7 +105,7 @@ impl Dialog<'_> {
     fn has_bar(&self) -> bool {
         let count = |slot| self.labels(slot).len();
         let (cancel, confirm) = (count(CANCEL), count(CONFIRM));
-        phone::is_on(self.props)
+        (phone::is_on(self.props) || self.look.has_bar)
             && !self.is("question")
             && cancel <= 1
             && confirm <= 1
@@ -139,6 +155,7 @@ impl Dialog<'_> {
         let has_left = self.may_have(&[DANGER, EXTRA, NOTE]) || is_apart;
         let (left, right): (&[&str], &[&str]) = match is_apart {
             true => (&[CANCEL, DANGER, EXTRA], &[ALSO, CONFIRM]),
+            false if self.look.confirms_first => (&[DANGER, EXTRA], &[ALSO, CONFIRM, CANCEL]),
             false => (&[DANGER, EXTRA], &[ALSO, CANCEL, CONFIRM]),
         };
         let wraps = if has_left || phone::is_on(self.props) {

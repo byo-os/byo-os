@@ -8,6 +8,7 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 use byo_kit::native::Native;
 
+use crate::dialogs;
 use crate::state::{Daemon, expansion_prefix, number};
 
 /// How narrow and wide it can be
@@ -69,6 +70,7 @@ struct Alert {
     gap: f64,
     /// The platform shows it. That is only possible with nothing of the app in it, which is known once it was tried.
     is_native: bool,
+    confirms_first: bool,
 }
 
 #[derive(Default)]
@@ -83,6 +85,8 @@ pub struct Alerts {
     is_native: bool,
     has_check: bool,
     gap: Option<f64>,
+    /// That of all dialogs
+    pub look: dialogs::Look,
 }
 
 fn class(class: impl Into<String>) -> Prop {
@@ -202,6 +206,8 @@ impl Alert {
             true if b.is_danger => 2,
             true => usize::from(b.name != main),
             false if b.is_danger => 0,
+            false if self.confirms_first && b.name == main => 1,
+            false if self.confirms_first => 2 + usize::from(b.name == cancel),
             false if b.name == main => 3,
             false => 1 + usize::from(b.name == cancel),
         };
@@ -699,6 +705,7 @@ impl Alerts {
         let is_new = !self.alerts.contains_key(id);
         let around = self.around.unwrap_or(AROUND);
         let gap = self.gap.unwrap_or(GAP);
+        let confirms_first = self.look.confirms_first;
         let alert = self.alerts.entry(id.to_owned()).or_insert_with(|| Alert {
             // Apps have objects such as `ask` and `ask-body`, which mustn't be taken for a part of this.
             prefix: format!("{}-al", expansion_prefix(id)),
@@ -717,7 +724,9 @@ impl Alerts {
             around,
             gap,
             is_native: false,
+            confirms_first,
         });
+
         if !is_new && alert.props == props {
             return alert.draw_expansion(out, seq);
         }

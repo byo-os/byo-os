@@ -48,7 +48,7 @@ In Rust, that is `Alert::put_with`, or `number` for exactly this. An alert has t
 
 The app doesn't say, and the order in `buttons` only counts among those that are neither of these:
 
-- The default one is at the far right, and “Cancel” left of it. The others are left of that.
+- The default one is at the far right, and “Cancel” left of it. The others are left of that. With `button-order=confirm-first` of the theme, the default one comes before the others, and “Cancel” is the last.
 - A dangerous one is alone at the far left, with space between, so that nobody hits it instead of “Cancel”.
 - If they don't fit next to each other, they are below each other, as wide as the alert: the default one first,
   then the others, dangerous ones, and “Cancel” last.

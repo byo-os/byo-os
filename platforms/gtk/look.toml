@@ -8,6 +8,7 @@ symbol-theme = "NudgeMonochrome"
 toolbar-look = "icons"
 # What a dialog about one window is
 sheet-look = "box"
+dialog-buttons = "bar"
 menu-look = "plain"
 # Menus are behind one button in GNOME.
 menu-bar = "window"

@@ -29,6 +29,8 @@ What the dialog consists of is directly in the view around it, which says the ga
 | `::extra`   | Something about the dialog itself, such as “Restore Defaults”  | At the left, after `danger`       | Below the content          |
 | `::note`    | A few words, such as the size of a file                        | Between those at both sides       | Below the content          |
 
+A theme with `button-order=confirm-first` has `cancel` after `confirm` in a row, as in Windows. With `dialog-buttons=bar`, all is as on a phone, as in GNOME.
+
 They are ordinary buttons of the app, which gets `!press` from them. They stay the same objects if the window goes from a computer to a phone.
 
 ## Props

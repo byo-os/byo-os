@@ -290,6 +290,8 @@ impl StdinHandler {
                     "stepper-look",
                     "navigation-look",
                     "dialog-padding",
+                    "button-order",
+                    "dialog-buttons",
                     "buttons-padding",
                     "progress-block",
                     "item-size",
@@ -379,7 +381,8 @@ impl StdinHandler {
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);
         }
         if prop_map.get("kind").is_some_and(|k| dialogs::is_ours(k)) {
-            return dialogs::expand(&mut self.stdout, seq, &source_qid, &prop_map);
+            let look = self.alerts.look;
+            return dialogs::expand(&mut self.stdout, (seq, &source_qid), &prop_map, look);
         }
         if prop_map.get("kind").is_some_and(|k| Tabs::is_ours(k)) {
             return self.tabs.expand(
@@ -890,6 +893,9 @@ impl StdinHandler {
                         })?;
                     }
                 }
+                // Dialogs that are there already stay as they are.
+                "button-order" => self.alerts.look.confirms_first = is("confirm-first"),
+                "dialog-buttons" => self.alerts.look.has_bar = is("bar"),
                 "dialog-padding" => self.alerts.set_around(match prop {
                     Prop::Value { value, .. } => value.parse().ok(),
                     _ => None,

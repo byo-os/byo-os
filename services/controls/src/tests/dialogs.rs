@@ -161,3 +161,38 @@ fn it_says_when_it_moves() {
         assert_eq!(out.matches("::_ {").count(), 1, "{out}");
     }
 }
+
+#[test]
+fn what_people_want_can_be_first() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look button-order=confirm-first");
+    let props = r#"kind=dialog actions="cancel=Cancel\nconfirm=OK""#;
+    let out = t.send(&format!("?expand 0 app:d {props}"));
+    assert!(
+        out.find("::confirm").unwrap() < out.find("::cancel").unwrap(),
+        "{out}"
+    );
+    t.send("+appearance settings:look");
+    let out = t.send(&format!("?expand 1 app:d {props}"));
+    assert!(
+        out.find("::cancel").unwrap() < out.find("::confirm").unwrap(),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_theme_can_have_the_buttons_at_the_top() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look dialog-buttons=bar");
+    let props = r#"kind=dialog title=Edit actions="cancel=Cancel\nconfirm=OK""#;
+    let out = t.send(&format!("?expand 0 app:d {props}"));
+    assert!(
+        out.find("::confirm").unwrap() < out.find("::_").unwrap(),
+        "{out}"
+    );
+    let out = t.send(&format!("?expand 1 app:d {props} question"));
+    assert!(
+        out.find("::_").unwrap() < out.find("::confirm").unwrap(),
+        "{out}"
+    );
+}
