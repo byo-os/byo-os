@@ -175,6 +175,7 @@ msgid "Color scheme"
 msgstr "配色"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "カスタマイズ…"
@@ -307,6 +308,244 @@ msgstr "すべてを表示"
 msgid "{count} available"
 msgid_plural "{count} available"
 msgstr[0] "{count}個利用可能"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "左スティック"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "右スティック"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "方向パッド"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "左スティックを反転"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "右スティックを反転"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "コントローラー"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "下のボタン"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "右のボタン"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "左のボタン"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "上のボタン"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "左バンパー"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "右バンパー"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "左トリガー"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "右トリガー"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "左スティックボタン"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "右スティックボタン"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "方向パッドの上"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "方向パッドの下"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "方向パッドの左"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "方向パッドの右"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "ケーブルまたはBluetooth設定で接続できます"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "コントローラーなし"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "プレイヤー{player} · {charge}、充電中"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "プレイヤー{player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "プレイヤー{player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "使用"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "方向パッドまたは左スティックでコントロール間を移動し、右スティックでスクロールします"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "コントローラーで操作"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "通常は戻る操作に使うボタンで決定します"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "決定と戻るを入れ替え"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "スクロール速度"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "振動"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "スティックをどれだけ倒すと反応するか"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "スティックのデッドゾーン"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "コントローラーと同じ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "汎用"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "ボタンの表記"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "スマートフォンとタッチスクリーン向け"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "画面コントローラー"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "コントローラー対応ゲームで、コントローラーが接続されていない場合"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "ゲーム以外でも表示"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "ゲームに従う"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "画面端に固定"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "分割"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "ゲームの上に重ねる"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "再生位置"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "不透明度"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "ほかのアプリ"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "画面コントローラーに対応していないLinuxおよびWindowsのゲーム用"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "キーボードとマウス"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "何もしない"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "動作モード"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "スティック"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "ボタン"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "ボタンを押すと、どのボタンかを確認して動作を選択できます。終わったらStartを長押しします。"
 
 #: apps/preferences/src/defaults.rs
 msgid "Web browser"
@@ -736,12 +975,6 @@ msgstr "タスクバー"
 #: apps/preferences/src/matching.rs
 msgid "Icons on desktop"
 msgstr "デスクトップのアイコン"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/windows.rs
-msgid "Position"
-msgstr "再生位置"
 
 #: apps/preferences/src/dock.rs
 msgid "Automatically hide the taskbar"
@@ -2265,6 +2498,15 @@ msgid "cursor cursors"
 msgstr "カーソル"
 
 #: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "コントローラー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "ゲームパッド ジョイスティック ゲームコントローラー パッド gamepad joystick xbox playstation nintendo プレステ 任天堂"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "print printing queue jobs scanner"
 msgstr "印刷 プリント キュー ジョブ スキャナー"
@@ -3055,6 +3297,66 @@ msgstr "ファンクションキー"
 msgctxt "search"
 msgid "f1 f12 escape on-screen keyboard panel"
 msgstr "f1 f12 escape 画面キーボード パネル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "ゲームパッド 方向パッド 十字キー スティック ゲーム機 gamepad d-pad"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "コントローラー ボタン a b バツ 丸 マル 決定 戻る"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "コントローラーの振動"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "振動 バイブ 触覚 ハプティクス rumble"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "コントローラー ドリフト スティック 勝手に動く drift"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "コントローラーのボタンの表記"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo プレステ 任天堂"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "画面コントローラー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "仮想 バーチャル ゲームパッド ジョイスティック タッチ ゲーム gamepad"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "画面コントローラーの位置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "固定 画面端 分割 重ねる オーバーレイ"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "ほかのアプリでのコントローラー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine キーボード マウス"
 
 #: apps/preferences/src/pages.rs
 msgid "Input languages"
@@ -4103,11 +4405,6 @@ msgid "Dictation key"
 msgstr "音声入力キー"
 
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/undo.rs
-msgid "Vibration"
-msgstr "振動"
-
-#: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
 msgstr "振動機能のあるデバイスで"
 
@@ -4122,11 +4419,6 @@ msgstr "左手"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "右手"
-
-#. The on-screen keyboard in two halves, one for each hand
-#: apps/preferences/src/screen_keys.rs
-msgid "Split"
-msgstr "分割"
 
 #. The on-screen keyboard floats above everything else
 #: apps/preferences/src/screen_keys.rs
@@ -4209,10 +4501,6 @@ msgstr "9キーでの入力方法"
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
 msgstr "キーボードを切り替えるには、地球儀キーを押します。"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "For phones and touchscreens"
-msgstr "スマートフォンとタッチスクリーン向け"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4347,10 +4635,6 @@ msgstr "マウスやタッチスクリーンで使うコンピューターのキ
 msgctxt "computer"
 msgid "Desktop"
 msgstr "デスクトップパソコン"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "Docked"
-msgstr "画面端に固定"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -5542,6 +5826,50 @@ msgstr "週の最初の曜日"
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "タブ"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "コントローラーの位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "コントローラーのサイズ"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "コントローラーの不透明度"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "ボタンの表記"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "スティックのデッドゾーン"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "決定ボタン"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "コントローラーでの操作"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "コントローラーの振動"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "スクロール速度"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "ほかのアプリでのコントローラー"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "コントローラーのボタン"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Layouts"

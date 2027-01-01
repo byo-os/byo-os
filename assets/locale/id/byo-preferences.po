@@ -175,6 +175,7 @@ msgid "Color scheme"
 msgstr "Skema warna"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "Sesuaikan…"
@@ -307,6 +308,244 @@ msgstr "Tampilkan Semua"
 msgid "{count} available"
 msgid_plural "{count} available"
 msgstr[0] "{count} tersedia"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "Stik kiri"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "Stik kanan"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "D-pad"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "Balikkan stik kiri"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "Balikkan stik kanan"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "Pengontrol"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "Tombol bawah"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "Tombol sebelah kanan"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "Tombol sebelah kiri"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "Tombol atas"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "Bumper kiri"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "Bumper kanan"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "Trigger kiri"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "Trigger kanan"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "Tombol stik kiri"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "Tombol stik kanan"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "D-pad atas"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "D-pad bawah"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "D-pad kiri"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "D-pad kanan"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "Hubungkan dengan kabel, atau di pengaturan Bluetooth"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "Tidak ada pengontrol"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "Pemain {player} · {charge}, mengisi daya"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "Pemain {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "Pemain {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "Penggunaan"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "Berpindah antarkontrol dengan D-pad atau stik kiri, dan gulir dengan stik kanan"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "Navigasi dengan pengontrol"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "Konfirmasi dengan tombol yang biasanya untuk kembali"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "Tukar konfirmasi dan kembali"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "Kecepatan pengguliran"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Getaran"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "Seberapa jauh stik harus digerakkan sebelum merespons"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "Zona mati stik"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "Sama dengan Pengontrol"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "Generik"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "Label tombol"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "Untuk telepon dan layar sentuh"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "Pengontrol di Layar"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "Dalam game yang mendukung pengontrol, jika tidak ada yang terhubung"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "Juga di luar game"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "Dipilih oleh Game"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Menempel di Tepi"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Terpisah"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "Di Atas Game"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Posisi"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "Opasitas"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "Aplikasi Lain"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "Untuk game Linux dan Windows yang tidak mengenali pengontrol di layar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "Papan Ketik dan Mouse"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "Tidak Ada"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "Berfungsi sebagai"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "Stik"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "Tombol"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "Tekan tombol untuk melihat tombol mana itu, lalu pilih fungsinya. Tahan Start jika sudah selesai."
 
 #: apps/preferences/src/defaults.rs
 msgid "Web browser"
@@ -736,12 +975,6 @@ msgstr "Bilah Tugas"
 #: apps/preferences/src/matching.rs
 msgid "Icons on desktop"
 msgstr "Ikon di desktop"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/windows.rs
-msgid "Position"
-msgstr "Posisi"
 
 #: apps/preferences/src/dock.rs
 msgid "Automatically hide the taskbar"
@@ -2265,6 +2498,15 @@ msgid "cursor cursors"
 msgstr "kursor cursor"
 
 #: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "Pengontrol"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "pengontrol controller gamepad joystick game pad stik stick xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "print printing queue jobs scanner"
 msgstr "cetak mencetak antrean tugas pemindai scanner"
@@ -3055,6 +3297,66 @@ msgstr "Tombol fungsi"
 msgctxt "search"
 msgid "f1 f12 escape on-screen keyboard panel"
 msgstr "f1 f12 escape panel papan ketik di layar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "pengontrol controller gamepad d-pad stik stick analog konsol"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "tombol pengontrol controller stik a b silang lingkaran bulat"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "Getaran pengontrol"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "getar getaran haptik rumble"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "drift pengontrol controller stik analog bergerak sendiri"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "Label tombol pengontrol"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "Pengontrol di layar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "pengontrol virtual controller gamepad joystick stik sentuh game permainan"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "Posisi pengontrol di layar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "menempel di tepi terpisah overlay di atas"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "Pengontrol di aplikasi lain"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine papan ketik keyboard mouse"
 
 #: apps/preferences/src/pages.rs
 msgid "Input languages"
@@ -4103,11 +4405,6 @@ msgid "Dictation key"
 msgstr "Tombol dikte"
 
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/undo.rs
-msgid "Vibration"
-msgstr "Getaran"
-
-#: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
 msgstr "Di perangkat yang dapat bergetar"
 
@@ -4122,11 +4419,6 @@ msgstr "Tangan Kiri"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "Tangan Kanan"
-
-#. The on-screen keyboard in two halves, one for each hand
-#: apps/preferences/src/screen_keys.rs
-msgid "Split"
-msgstr "Terpisah"
 
 #. The on-screen keyboard floats above everything else
 #: apps/preferences/src/screen_keys.rs
@@ -4209,10 +4501,6 @@ msgstr "Mengetik dengan 9 tombol"
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
 msgstr "Untuk beralih papan ketik, tekan tombol bola dunia."
-
-#: apps/preferences/src/screen_keys.rs
-msgid "For phones and touchscreens"
-msgstr "Untuk telepon dan layar sentuh"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4347,10 +4635,6 @@ msgstr "Papan ketik komputer untuk mouse atau layar sentuh"
 msgctxt "computer"
 msgid "Desktop"
 msgstr "Komputer Desktop"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "Docked"
-msgstr "Menempel di Tepi"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -5542,6 +5826,50 @@ msgstr "Hari Pertama dalam Seminggu"
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "Tab"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "Posisi Pengontrol"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "Ukuran Pengontrol"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "Opasitas Pengontrol"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "Label Tombol"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "Zona Mati Stik"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "Tombol Konfirmasi"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "Navigasi dengan Pengontrol"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "Getaran Pengontrol"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "Kecepatan Pengguliran"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "Pengontrol di Aplikasi Lain"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "Tombol Pengontrol"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Layouts"

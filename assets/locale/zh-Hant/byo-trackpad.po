@@ -7,6 +7,15 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "觸控板"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "遊戲控制器"
+
+#: apps/trackpad/src/draw.rs
 msgid "Text Field"
 msgstr "文字欄位"
 
@@ -26,11 +35,6 @@ msgstr "一般指標"
 #: apps/trackpad/src/draw.rs
 msgid "Fast Pointer"
 msgstr "快速指標"
-
-#: apps/trackpad/src/draw.rs
-#: apps/trackpad/src/main.rs
-msgid "Trackpad"
-msgstr "觸控板"
 
 #: apps/trackpad/src/draw.rs
 msgid "Choose Device"

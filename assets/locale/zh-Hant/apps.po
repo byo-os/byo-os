@@ -1227,8 +1227,8 @@ msgstr "控制其他裝置的指標和鍵盤"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "觸控板;滑鼠;指標;鍵盤;遙控;遠端;控制;簡報;音量"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "觸控板;滑鼠;指標;鍵盤;遙控;遠端;控制;簡報;音量;遊戲控制器;手把;遊戲手把;搖桿;gamepad"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "網頁 App"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "執行安裝為 App 的網站"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "觸控板;滑鼠;指標;鍵盤;遙控;遠端;控制;簡報;音量"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "設定;偏好設定;帳號;家人;人員;群組;同步;佈景主題;主題;深色;淺色;強調色;對比;動態效果;鍵盤;快速鍵;背景圖片;桌布;dock;指標;滑鼠;網路;藍牙;聲音;電池;截圖"

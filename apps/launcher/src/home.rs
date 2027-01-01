@@ -502,7 +502,52 @@ impl Launcher {
             // These don't say whose they are. After a release, there is nothing left.
             ("lostpointercapture" | "pointercancel", VIEW) => self.cancel_press(now),
             (_, VIEW) => {}
+            ("click" | "focus" | "keydown", view) => return self.tile_event(kind, view, props),
             _ => return None,
+        }
+        Some(true)
+    }
+
+    /// Someone with a controller or keys is at an icon.
+    fn tile_event(&mut self, kind: &str, view: &str, props: &[Prop]) -> Option<bool> {
+        let (row, number) = (view.strip_prefix("home-")?.strip_suffix("-seen")?).split_once('-')?;
+        let row = match row {
+            "app" | "folder" => Row::Page,
+            "dock" => Row::Dock,
+            "in" => Row::Folder,
+            _ => return None,
+        };
+        let key = self.numbers.get(number.parse::<usize>().ok()?)?.clone();
+        let (pages, _) = self.arranged();
+        let page = pages.iter().position(|p| p.iter().any(|t| t.key() == key));
+        let seat = get(props, "seat");
+        let tile = match row {
+            Row::Page => {
+                let mut all = pages.iter().flatten();
+                all.find(|t| t.key() == key)?.clone()
+            }
+            _ => Tile::App(key.clone()),
+        };
+        match (kind, get(props, "key").unwrap_or_default()) {
+            ("focus", _) => {
+                // The pages follow whoever goes through the icons.
+                if let Some(page) = page.filter(|p| row == Row::Page && *p != self.home.page) {
+                    self.turn_to(page);
+                }
+            }
+            ("click", _) => match tile {
+                Tile::App(app) => {
+                    self.use_app(&app, seat);
+                    self.home.folder = None;
+                }
+                Tile::Folder { .. } => self.home.folder = Some(key),
+            },
+            (_, "Escape") if self.home.folder.is_some() => self.home.folder = None,
+            (_, "ContextMenu") => {
+                let icon = self.home_icon(&key).unwrap_or_default();
+                self.open_home_menu(&Spot { tile, row, icon }, seat);
+            }
+            _ => return Some(false),
         }
         Some(true)
     }

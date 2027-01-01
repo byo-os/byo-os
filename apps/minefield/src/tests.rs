@@ -76,6 +76,10 @@ impl Test {
         self.send(&events)
     }
 
+    fn hold(&mut self, values: &str) -> String {
+        self.send(&format!("!game-input 0 pad player=1 values=\"{values}\""))
+    }
+
     fn show(&self) -> String {
         show(&self.app.board)
     }
@@ -427,4 +431,19 @@ fn the_next_time() {
     // The clock goes on.
     assert!(app.due().is_some());
     std::fs::remove_dir_all(folder).unwrap();
+}
+
+#[test]
+fn with_a_controller() {
+    let mut test = Test::new();
+    test.hold("go=1,0");
+    let start = test.app.cursor.unwrap();
+    test.hold("go=0,0");
+    test.hold("go=1,0");
+    assert_eq!(test.app.cursor, Some(start + 1));
+    test.wait(450);
+    assert_eq!(test.app.cursor, Some(start + 3));
+    test.hold("go=0,0 flag=1");
+    assert!(test.app.board.cells[start + 3].mark != board::Mark::None);
+    test.hold("flag=0 uncover=0");
 }

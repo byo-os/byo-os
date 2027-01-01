@@ -1480,6 +1480,32 @@ fn focus_in_groups_of_buttons() {
 }
 
 #[test]
+fn a_controller_has_a_ring_of_its_own() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:c kind=checkbox label=C");
+    has_not(
+        &t.send("!focus 0 app_-c-root directional"),
+        "skin-focus-ring",
+    );
+    t.send("!blur 0 app_-c-root");
+    has(&t.send("!focus 1 app_-c-root"), "skin-focus-ring");
+
+    // In a sidebar, it is around the row where one is.
+    t.send("?expand 1 app:l kind=source-list count=2 selected=1");
+    let row = |i| {
+        format!(
+            "?expand {} app:i{i} kind=source-item in=app:l index={i} label=R",
+            i + 2
+        )
+    };
+    has_not(&t.send(&row(0)), "focus-mark");
+    has(&t.send(&row(1)), "focus-mark");
+    let out = t.send("!keydown 0 app_-l-root key=ArrowUp");
+    has(&out, "focus-mark");
+    has(&out, "~focus-mark");
+}
+
+#[test]
 fn keys_on_checkboxes_and_sliders() {
     let mut t = Test::new();
     t.send("?expand 0 app:c kind=checkbox label=C");

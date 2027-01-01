@@ -245,6 +245,10 @@ msgid "Containers"
 msgstr "Container"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "Tay cầm chơi game"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "Hình nền và tệp trên màn hình nền"
 
@@ -1026,6 +1030,54 @@ msgstr "Kích cỡ của vùng lấy mẫu, tính bằng điểm ảnh. Màu là
 #: apps/config-editor/src/known.rs
 msgid "The format of color values."
 msgstr "Định dạng của giá trị màu."
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "Khi nào tay cầm trên màn hình xuất hiện. “auto” là trong trò chơi cần tay cầm, nếu chưa kết nối tay cầm nào."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "Vị trí của tay cầm trên màn hình. “auto” là theo ý của trò chơi."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "Kích cỡ của tay cầm trên màn hình, từ 0.6 đến 1.6."
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "Độ mờ đục của tay cầm trên màn hình, từ 0.2 đến 1."
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "Ký hiệu ghi trên các nút. “auto” là như trên tay cầm của bạn."
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "Phải đẩy cần bao xa thì cần mới phản hồi, từ 0 đến 0.5."
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "Hoán đổi nút xác nhận và nút quay lại."
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "Dùng tay cầm bên ngoài trò chơi."
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "Mức độ rung của tay cầm, từ 0 đến 1."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "Tốc độ cuộn của cần phải."
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "Tay cầm đóng vai trò gì với ứng dụng không được tạo cho BYO/OS. “keys” là bàn phím và chuột."
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "Chức năng thay thế của các nút, mỗi tay cầm một dòng, chẳng hạn “045e-028e app=org.example.Game south=east”."
 
 #: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
@@ -2130,6 +2182,10 @@ msgstr "Tốc độ của con trỏ."
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "Hiển thị các phím bên dưới bàn di chuột."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "Thiết bị này là bàn di chuột hay tay cầm chơi game."
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

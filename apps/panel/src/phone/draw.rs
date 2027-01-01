@@ -638,6 +638,13 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
         tr!("Keyboard"),
         controls.is_keyboard_pinned(),
     ));
+    others.push(small(
+        "phone-controller",
+        "sf:gamecontroller.fill fd:input-gaming",
+        // Translators: A switch: a game controller is on the screen while it is on
+        tr!("Controller"),
+        controls.is_controller_shown(),
+    ));
     if panel.own_settings().is_some() {
         let (icon, label) = match panel.has_sensor() {
             true => (

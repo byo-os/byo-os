@@ -1227,8 +1227,8 @@ msgstr "다른 기기의 포인터와 키보드 제어"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "터치패드;트랙패드;마우스;포인터;키보드;원격;제어;리모컨;프레젠테이션;음량"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "터치패드;트랙패드;마우스;포인터;키보드;원격;제어;리모컨;프레젠테이션;음량;게임 컨트롤러;게임패드;패드;조이스틱;gamepad"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "웹 앱"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "앱으로 설치된 웹 사이트 실행"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "터치패드;트랙패드;마우스;포인터;키보드;원격;제어;리모컨;프레젠테이션;음량"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "환경설정;설정;계정;가족;사람;그룹;동기화;테마;다크;라이트;강조 색상;대비;동작;키보드;단축키;배경화면;dock;포인터;네트워크;와이파이;블루투스;사운드;배터리;스크린샷"

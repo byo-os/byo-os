@@ -175,6 +175,7 @@ msgid "Color scheme"
 msgstr "طرح رنگ"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "سفارشی کردن…"
@@ -309,6 +310,244 @@ msgid "{count} available"
 msgid_plural "{count} available"
 msgstr[0] "{count} موجود"
 msgstr[1] "{count} موجود"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "آنالوگ چپ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "آنالوگ راست"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "دکمه‌های جهت‌دار"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "وارونه کردن آنالوگ چپ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "وارونه کردن آنالوگ راست"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "دستهٔ بازی"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "دکمهٔ پایین"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "دکمهٔ راست"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "دکمهٔ چپ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "دکمهٔ بالا"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "دکمهٔ شانهٔ چپ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "دکمهٔ شانهٔ راست"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "ماشهٔ چپ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "ماشهٔ راست"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "دکمهٔ آنالوگ چپ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "دکمهٔ آنالوگ راست"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "جهت بالا"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "جهت پایین"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "جهت چپ"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "جهت راست"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "یکی را با کابل یا در تنظیمات بلوتوث متصل کنید"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "دسته‌ای نیست"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "بازیکن {player} · {charge}، در حال شارژ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "بازیکن {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "بازیکن {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "استفاده"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "با دکمه‌های جهت‌دار یا آنالوگ چپ میان کنترل‌ها جابه‌جا شوید و با آنالوگ راست پیمایش کنید"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "ناوبری با دسته"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "تأیید با دکمه‌ای که معمولاً برای بازگشت است"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "جابه‌جایی تأیید و بازگشت"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "سرعت پیمایش"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "لرزش"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "میزان حرکت لازم آنالوگ پیش از واکنش آن"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "منطقهٔ مردهٔ آنالوگ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "مانند دسته"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "عمومی"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "برچسب دکمه‌ها"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "برای تلفن‌ها و صفحه‌نمایش‌های لمسی"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "دستهٔ روی صفحه"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "در بازی‌هایی که از دسته پشتیبانی می‌کنند، اگر دسته‌ای متصل نباشد"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "بیرون از بازی‌ها هم"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "به انتخاب بازی‌ها"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "چسبیده به لبه"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "دوبخشی"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "روی بازی"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "موقعیت"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "ماتی"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "برنامه‌های دیگر"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "برای بازی‌های Linux و Windows که دستهٔ روی صفحه را نمی‌شناسند"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "صفحه‌کلید و موشی"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "هیچ کاری"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "عمل به‌عنوان"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "آنالوگ‌ها"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "دکمه‌ها"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "دکمه‌ای را فشار دهید تا ببینید کدام است، و کار آن را انتخاب کنید. در پایان، Start را نگه دارید."
 
 #: apps/preferences/src/defaults.rs
 msgid "Web browser"
@@ -738,12 +977,6 @@ msgstr "نوار وظیفه"
 #: apps/preferences/src/matching.rs
 msgid "Icons on desktop"
 msgstr "نمادها روی میزکار"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/windows.rs
-msgid "Position"
-msgstr "موقعیت"
 
 #: apps/preferences/src/dock.rs
 msgid "Automatically hide the taskbar"
@@ -2272,6 +2505,15 @@ msgid "cursor cursors"
 msgstr "نشانگر ماوس موس"
 
 #: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "دسته‌های بازی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "دستهٔ بازی گیم‌پد جوی‌استیک کنترلر gamepad joystick controller xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "print printing queue jobs scanner"
 msgstr "چاپ پرینت پرینتر صف کارها پویشگر اسکنر"
@@ -3062,6 +3304,66 @@ msgstr "کلیدهای عملیاتی"
 msgctxt "search"
 msgid "f1 f12 escape on-screen keyboard panel"
 msgstr "f1 f12 escape صفحه‌کلید روی صفحه پنل"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "دسته گیم‌پد دکمه‌های جهت‌دار آنالوگ کنسول gamepad d-pad stick console"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "دسته دکمه تأیید بازگشت ضربدر دایره a b cross circle"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "لرزش دسته"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "لرزش ویبره بازخورد لمسی rumble haptics"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "دسته آنالوگ دریفت انحراف drift"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "برچسب دکمه‌های دسته"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "ایکس‌باکس پلی‌استیشن نینتندو xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "دستهٔ روی صفحه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "دستهٔ مجازی گیم‌پد جوی‌استیک لمسی بازی virtual gamepad joystick touch"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "جای دستهٔ روی صفحه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "چسبیده دوتکه جداشده روی بازی docked split overlay"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "دسته در برنامه‌های دیگر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "صفحه‌کلید کیبورد موشی ماوس wayland x11 wine keyboard mouse"
 
 #: apps/preferences/src/pages.rs
 msgid "Input languages"
@@ -4115,11 +4417,6 @@ msgid "Dictation key"
 msgstr "کلید دیکته"
 
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/undo.rs
-msgid "Vibration"
-msgstr "لرزش"
-
-#: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
 msgstr "در دستگاه‌هایی که می‌توانند بلرزند"
 
@@ -4134,11 +4431,6 @@ msgstr "دست چپ"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "دست راست"
-
-#. The on-screen keyboard in two halves, one for each hand
-#: apps/preferences/src/screen_keys.rs
-msgid "Split"
-msgstr "دوبخشی"
 
 #. The on-screen keyboard floats above everything else
 #: apps/preferences/src/screen_keys.rs
@@ -4221,10 +4513,6 @@ msgstr "تایپ با ۹ کلید"
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
 msgstr "برای جابه‌جایی بین صفحه‌کلیدها، کلید کرهٔ زمین را بزنید."
-
-#: apps/preferences/src/screen_keys.rs
-msgid "For phones and touchscreens"
-msgstr "برای تلفن‌ها و صفحه‌نمایش‌های لمسی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4359,10 +4647,6 @@ msgstr "صفحه‌کلید رایانه برای موشی یا صفحه‌نم�
 msgctxt "computer"
 msgid "Desktop"
 msgstr "رایانهٔ رومیزی"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "Docked"
-msgstr "چسبیده به لبه"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -5555,6 +5839,50 @@ msgstr "نخستین روز هفته"
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "زبانه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "جای دسته"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "اندازهٔ دسته"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "ماتی دسته"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "برچسب دکمه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "منطقهٔ مردهٔ آنالوگ"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "دکمهٔ تأیید"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "ناوبری با دسته"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "لرزش دسته"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "سرعت پیمایش"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "دسته در برنامه‌های دیگر"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "دکمه‌های دسته"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Layouts"

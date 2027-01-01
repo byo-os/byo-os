@@ -7,9 +7,11 @@ use byo_kit::page::Page;
 use crate::hands::Hands;
 use crate::messages::{About, Entry, Say, Why, encode};
 use crate::outside::With;
+use crate::pad::Pads;
 use crate::peers::{Link, Who};
 use crate::receiver::{Act, Receiver};
 use crate::side::Track;
+use crate::wire::PadState;
 
 /// Whoever hasn't done anything for so long, in milliseconds, has to make way for others.
 const RESTING: u64 = 5000;
@@ -35,6 +37,9 @@ struct Guest {
 pub struct Guests {
     visitors: BTreeMap<u64, Visitor>,
     guest: Option<Guest>,
+    pads: Pads,
+    /// What the game wants, as controllers know it
+    game: String,
 }
 
 impl Visitor {
@@ -64,7 +69,58 @@ impl Guests {
         self.visitors.insert(stream, visitor);
     }
 
+    /// Those who are controllers of a game here
+    pub fn players(&self) -> impl Iterator<Item = &str> {
+        self.pads.names()
+    }
+
+    /// Nobody else should hold a controller here now.
+    pub fn stop_pads(&mut self, page: &mut Page) {
+        for stream in self.pads.streams() {
+            let session = self.pads.stop(stream, page);
+            if let (Some(session), Some(visitor)) = (session, self.visitors.get(&stream)) {
+                let why = Why::Stopped;
+                visitor.say(&Say::Ended { session, why });
+            }
+        }
+    }
+
+    /// Another game is played, or it wants something else.
+    pub fn set_game(&mut self, wants: String) {
+        if wants != self.game {
+            self.game = wants;
+            for stream in self.pads.streams() {
+                self.tell_game(stream);
+            }
+        }
+    }
+
+    fn tell_game(&self, stream: u64) {
+        if let Some(visitor) = self.visitors.get(&stream) {
+            let wants = self.game.clone();
+            visitor.say(&Say::Game { wants });
+        }
+    }
+
+    fn pad(&mut self, stream: u64, state: PadState, with: &mut With) {
+        let Some(visitor) = self.visitors.get(&stream) else {
+            return;
+        };
+        if with.world.is_locked() {
+            return;
+        }
+        let name = &visitor.who.name;
+        let heard = (self.pads).hear(stream, name, state, with.now, with.page);
+        if let Some(echo) = heard.echo {
+            visitor.link.send_datagram(echo.encode());
+        }
+        if heard.is_new {
+            self.tell_game(stream);
+        }
+    }
+
     pub fn gone(&mut self, stream: u64, page: &mut Page) {
+        self.pads.gone(stream, page);
         self.end_if(stream, None, page);
         self.visitors.remove(&stream);
     }
@@ -93,6 +149,9 @@ impl Guests {
             visitor.say(&Say::About(about.clone()));
         }
         if about.locked {
+            for stream in self.pads.streams() {
+                self.pads.leave(stream, with.page);
+            }
             return self.end(Some(Why::Locked), with.page);
         }
         if let Some(guest) = &mut self.guest {
@@ -116,6 +175,7 @@ impl Guests {
             }
             Say::Start { session, entry } => self.start(stream, session, entry, is_away, with),
             Say::Leave { session } => {
+                self.pads.leave(stream, with.page);
                 if let Some(guest) = &self.guest
                     && guest.receiver.session() == session
                 {
@@ -183,6 +243,9 @@ impl Guests {
     }
 
     pub fn datagram(&mut self, stream: u64, data: &[u8], with: &mut With) {
+        if let Some(state) = PadState::decode(data) {
+            return self.pad(stream, state, with);
+        }
         let Some(guest) = self.guest.as_mut().filter(|g| g.stream == stream) else {
             return;
         };
@@ -234,12 +297,14 @@ impl Guests {
     }
 
     pub fn next(&self) -> Option<u64> {
-        let guest = self.guest.as_ref()?;
-        let next = [guest.receiver.next(), Self::gone_at(guest)];
-        next.into_iter().flatten().min()
+        let guest = self.guest.as_ref();
+        let next = guest.map(|g| [g.receiver.next(), Self::gone_at(g)]);
+        let next = next.into_iter().flatten().flatten();
+        next.chain(self.pads.next()).min()
     }
 
     pub fn tick(&mut self, with: &mut With) {
+        self.pads.tick(with.now, with.page);
         let Some(guest) = &mut self.guest else {
             return;
         };

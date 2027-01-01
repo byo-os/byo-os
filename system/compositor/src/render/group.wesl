@@ -38,6 +38,8 @@ struct GroupParams {
     clip_corners: f32,
     emerge_flat: f32,
     has_content: f32,
+    // How wide the arms are if it is a cross, as a part of all of it
+    cross: f32,
     // How strong its light and its lines are, and how far its shadow goes
     glass: vec4<f32>,
     glass_tint: vec4<f32>,
@@ -104,9 +106,23 @@ fn edge(alpha: vec2<f32>) -> f32 {
 
 // Distance to the edge of the node, negative inside.
 fn distance_to_edge(at: vec2<f32>) -> f32 {
+    let half = params.half_size;
+    if params.cross <= 0.0 {
+        return distance_to_box(at, half);
+    }
+    // The same as in `relief.wgsl`
+    let arm = half * params.cross;
+    let inner = arm - abs(at);
+    if inner.x > 0.0 && inner.y > 0.0 {
+        return -length(inner);
+    }
+    return min(distance_to_box(at, vec2<f32>(half.x, arm.y)), distance_to_box(at, vec2<f32>(arm.x, half.y)));
+}
+
+fn distance_to_box(at: vec2<f32>, half: vec2<f32>) -> f32 {
     let right = select(params.radius.xw, params.radius.yz, at.x > 0.0);
-    let radius = min(select(right.x, right.y, at.y > 0.0), min(params.half_size.x, params.half_size.y));
-    let corner = abs(at) - params.half_size + radius;
+    let radius = min(select(right.x, right.y, at.y > 0.0), min(half.x, half.y));
+    let corner = abs(at) - half + radius;
     return min(max(corner.x, corner.y), 0.0) + length(max(corner, vec2<f32>(0.0))) - radius;
 }
 

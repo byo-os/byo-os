@@ -10,6 +10,8 @@ use crate::codes;
 const VERSION: u8 = 1;
 const HANDS: u8 = 1;
 const ECHO: u8 = 2;
+const PAD: u8 = 3;
+const PAD_ECHO: u8 = 4;
 
 /// All are one of these sizes, so that their length doesn't say what is typed.
 const SMALL: usize = 256;
@@ -146,6 +148,75 @@ pub struct Echo {
     pub held: u16,
     /// The number of the last event that was done
     pub done: u32,
+}
+
+/// How the controller of a game is held, as `State::text` of `byo-pads` says it
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PadState {
+    pub session: u32,
+    /// Of this datagram, from 1
+    pub seq: u32,
+    pub state: String,
+}
+
+/// The answer to some of those
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PadEcho {
+    pub session: u32,
+    pub seq: u32,
+}
+
+/// The length of what a controller says
+const LONGEST_STATE: usize = 240;
+
+impl PadState {
+    pub fn encode(&self) -> Vec<u8> {
+        let mut all = vec![VERSION, PAD];
+        all.extend(self.session.to_be_bytes());
+        all.extend(self.seq.to_be_bytes());
+        // A part of it would say something else.
+        let is_short = self.state.len() <= LONGEST_STATE;
+        put_text(
+            &mut all,
+            if is_short { &self.state } else { "" },
+            LONGEST_STATE,
+        );
+        all
+    }
+
+    pub fn decode(data: &[u8]) -> Option<Self> {
+        let mut from = Reader(data);
+        if (from.u8()?, from.u8()?) != (VERSION, PAD) {
+            return None;
+        }
+        let (session, seq) = (from.u32()?, from.u32()?);
+        let state = from.text(LONGEST_STATE)?;
+        let is_known = |c: char| c.is_ascii_alphanumeric() || " =,.-".contains(c);
+        let is_sane = seq != 0 && state.chars().all(is_known);
+        is_sane.then_some(Self {
+            session,
+            seq,
+            state,
+        })
+    }
+}
+
+impl PadEcho {
+    pub fn encode(&self) -> Vec<u8> {
+        let mut all = vec![VERSION, PAD_ECHO];
+        all.extend(self.session.to_be_bytes());
+        all.extend(self.seq.to_be_bytes());
+        all
+    }
+
+    pub fn decode(data: &[u8]) -> Option<Self> {
+        let mut from = Reader(data);
+        if (from.u8()?, from.u8()?) != (VERSION, PAD_ECHO) {
+            return None;
+        }
+        let (session, seq) = (from.u32()?, from.u32()?);
+        Some(Self { session, seq })
+    }
 }
 
 struct Reader<'a>(&'a [u8]);

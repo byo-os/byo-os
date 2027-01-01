@@ -33,6 +33,7 @@ services/controls     controls daemon (button, slider, checkbox)
 services/text         text daemon (text-field)
 services/windows      window daemon (app-window)
 services/keyboard     on-screen keyboard, for phones
+services/controllers  gamepads and joysticks, real ones and on the screen
 services/wayland      Wayland and X11 apps
 system/boot           starts it as the whole screen, for a custom distribution
 distro                discs and packages for Ubuntu and others, with our desktop

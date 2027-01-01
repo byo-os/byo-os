@@ -175,6 +175,7 @@ msgid "Color scheme"
 msgstr "Färgschema"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "Anpassa …"
@@ -309,6 +310,244 @@ msgid "{count} available"
 msgid_plural "{count} available"
 msgstr[0] "{count} tillgänglig"
 msgstr[1] "{count} tillgängliga"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "Vänster spak"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "Höger spak"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "Styrkors"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "Invertera vänster spak"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "Invertera höger spak"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "Spelkontroll"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "Nedre knapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "Höger knapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "Vänster knapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "Övre knapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "Vänster axelknapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "Höger axelknapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "Vänster avtryckare"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "Höger avtryckare"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "Vänster spakknapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "Höger spakknapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "Styrkors upp"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "Styrkors ned"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "Styrkors vänster"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "Styrkors höger"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "Anslut en med kabel eller i Bluetooth-inställningarna"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "Inga spelkontroller"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "Spelare {player} · {charge}, laddar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "Spelare {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "Spelare {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "Användning"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "Flytta mellan reglage med styrkorset eller vänster spak och rulla med höger spak"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "Navigera med spelkontroller"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "Bekräfta med knappen som vanligtvis går tillbaka"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "Byt plats på bekräfta och tillbaka"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "Rullningshastighet"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Vibration"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "Hur långt du måste föra en spak innan den reagerar"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "Spakarnas dödzon"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "Samma som på spelkontrollen"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "Allmän"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "Knappetiketter"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "För telefoner och pekskärmar"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "Spelkontroll på skärmen"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "I spel som stöder spelkontroller, om ingen är ansluten"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "Även utanför spel"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "Väljs av spel"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Dockad"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Delat"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "Ovanpå spelet"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Position"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "Opacitet"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "Andra appar"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "För Linux- och Windows-spel som inte känner till spelkontrollen på skärmen"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "Tangentbord och mus"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "Inget"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "Använd som"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "Spakar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "Knappar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "Tryck på en knapp för att se vilken det är och välj vad den gör. Håll ned Start när du är klar."
 
 #: apps/preferences/src/defaults.rs
 msgid "Web browser"
@@ -738,12 +977,6 @@ msgstr "Aktivitetsfält"
 #: apps/preferences/src/matching.rs
 msgid "Icons on desktop"
 msgstr "Symboler på skrivbordet"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/windows.rs
-msgid "Position"
-msgstr "Position"
 
 #: apps/preferences/src/dock.rs
 msgid "Automatically hide the taskbar"
@@ -2272,6 +2505,15 @@ msgid "cursor cursors"
 msgstr "pekare markör markörer"
 
 #: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "Spelkontroller"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "gamepad joystick game pad handkontroll spelkontroll xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "print printing queue jobs scanner"
 msgstr "skriva ut utskrift kö jobb skanner"
@@ -3062,6 +3304,66 @@ msgstr "Funktionstangenter"
 msgctxt "search"
 msgid "f1 f12 escape on-screen keyboard panel"
 msgstr "f1 f12 escape skärmtangentbord panel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "gamepad handkontroll styrkors d-pad spak stick konsol"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "spelkontroll handkontroll controller knappar a b kryss cirkel"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "Spelkontrollers vibration"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "rumble vibrera skaka haptik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "spelkontroll handkontroll controller drift spak driver dödzon deadzone"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "Spelkontrollers knappetiketter"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "Spelkontroll på skärmen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "virtuell gamepad joystick handkontroll touch pekskärm spel"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "Placering av spelkontrollen på skärmen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "dockad delad överlägg overlay"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "Spelkontroller i andra appar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine tangentbord mus"
 
 #: apps/preferences/src/pages.rs
 msgid "Input languages"
@@ -4115,11 +4417,6 @@ msgid "Dictation key"
 msgstr "Dikteringstangent"
 
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/undo.rs
-msgid "Vibration"
-msgstr "Vibration"
-
-#: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
 msgstr "På enheter som kan vibrera"
 
@@ -4134,11 +4431,6 @@ msgstr "Vänster hand"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "Höger hand"
-
-#. The on-screen keyboard in two halves, one for each hand
-#: apps/preferences/src/screen_keys.rs
-msgid "Split"
-msgstr "Delat"
 
 #. The on-screen keyboard floats above everything else
 #: apps/preferences/src/screen_keys.rs
@@ -4221,10 +4513,6 @@ msgstr "Skriva med 9 tangenter"
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
 msgstr "Tryck på jordglobstangenten för att växla mellan tangentbord."
-
-#: apps/preferences/src/screen_keys.rs
-msgid "For phones and touchscreens"
-msgstr "För telefoner och pekskärmar"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4359,10 +4647,6 @@ msgstr "Ett datortangentbord för musen eller en pekskärm"
 msgctxt "computer"
 msgid "Desktop"
 msgstr "Stationär dator"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "Docked"
-msgstr "Dockad"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -5555,6 +5839,50 @@ msgstr "Veckans första dag"
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "Flikar"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "Spelkontrollens placering"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "Spelkontrollens storlek"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "Spelkontrollens opacitet"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "Knappetiketter"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "Spakarnas dödzon"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "Bekräftelseknapp"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "Navigering med spelkontroller"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "Spelkontrollers vibration"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "Rullningshastighet"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "Spelkontroller i andra appar"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "Spelkontrollers knappar"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Layouts"

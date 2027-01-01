@@ -605,6 +605,8 @@ pub enum Focusable {
     /// A button or something like it: not by pressing it, and with Tab only if someone uses the keyboard
     /// for controls, too
     Controls,
+    /// It can be clicked, but so can something else that does the same, such as what it is the label of.
+    Never,
 }
 
 impl ReadProp for Focusable {
@@ -612,6 +614,7 @@ impl ReadProp for Focusable {
         *self = match prop {
             Prop::Value { value, .. } if value == "controls" => Self::Controls,
             Prop::Value { value, .. } if value == "tab" => Self::Tab,
+            Prop::Value { value, .. } if value == "never" => Self::Never,
             prop => {
                 let mut is_focusable = false;
                 if !byo::ReadProp::apply(&mut is_focusable, prop) {
@@ -634,6 +637,7 @@ impl WriteProp for Focusable {
             Self::Yes => out.push(Prop::flag(key)),
             Self::Tab => out.push(Prop::val(key, "tab")),
             Self::Controls => out.push(Prop::val(key, "controls")),
+            Self::Never => out.push(Prop::val(key, "never")),
         }
     }
 }
