@@ -28,22 +28,33 @@ import SwiftUI
     "mark", "from", "ticks", "default", "selected",
   ]
 
-  func measure(_ widget: Widget) -> Measured {
-    // What is in them says how large they are, or the platform does.
-    if widget.isContainer { return Measured(size: .zero) }
+  /// As it was measured the last time, if it was
+  func natural(_ widget: Widget) -> CGSize? { known[key(widget)]?.size }
+
+  private static func isBar(_ widget: Widget) -> Bool {
+    widget.name == "slider" || widget.name == "progress-bar"
+  }
+
+  private func key(_ widget: Widget) -> Asked {
     var props: [String: String] = widget.props
     for name in Measures.others { props[name] = nil }
-    let isBar: Bool = widget.name == "slider" || widget.name == "progress-bar"
-    if isBar {
+    if Measures.isBar(widget) {
       // Only how high they are matters.
       for name in ["label", "text", "detail"] where props[name] != nil { props[name] = "0" }
       if props["value"] != nil { props["value"] = "0" }
     } else if widget.name != "select" {
       props["value"] = nil
     }
-    let asked = Asked(name: widget.name, props: props)
+    return Asked(name: widget.name, props: props)
+  }
+
+  func measure(_ widget: Widget) -> Measured {
+    // What is in them says how large they are, or the platform does. The frame of a field is as large as that.
+    if widget.isContainer || widget.name == "text-frame" { return Measured(size: .zero) }
+    let asked: Asked = key(widget)
     if let measured = known[asked] { return measured }
-    let measured: Measured = ask(Widget(name: widget.name, props: props), isBar: isBar)
+    let measured: Measured = ask(
+      Widget(name: asked.name, props: asked.props), isBar: Measures.isBar(widget))
     if known.count > 1000 { known.removeAll() }
     known[asked] = measured
     return measured

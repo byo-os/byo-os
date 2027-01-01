@@ -7,6 +7,10 @@ name = "iOS"
 [appearance]
 symbol-theme = "NudgeMonochrome"
 
+[palette]
+# How far the text of a UITextField is from its edge
+field-padding = 7
+
 [palette.light]
 surface = "#f2f2f7"
 raised = "#ffffff"

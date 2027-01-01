@@ -125,6 +125,19 @@ import Foundation
     send(Input.surroundings(around))
   }
 
+  /// How large a widget wants to be, if it has been measured
+  func natural(_ widget: Widget) -> CGSize? { measures.natural(widget) }
+
+  /// Without a symbol for an icon, the daemon puts one of ours there. It is only asked once for each.
+  private func tellMissing(_ widget: Widget, of item: Item) {
+    let icon: String? = widget.missingIcon
+    guard icon != item.missingIcon else { return }
+    item.missingIcon = icon
+    guard let icon = icon else { return }
+    let size: String = String(Double(widget.iconSize))
+    send(Input.widget(item.id, "no-icon", [["icon", icon], ["size", size]]))
+  }
+
   private func apply(_ frame: Frame) {
     frames += 1
     for new in frame.fonts {
@@ -137,6 +150,7 @@ import Foundation
       changed.take(element)
       let isContainer: Bool = element.look.widget?.isContainer ?? false
       containers[element.id] = isContainer ? changed : nil
+      if let widget = element.look.widget { tellMissing(widget, of: changed) }
     }
     for id in frame.removed {
       items[id] = nil

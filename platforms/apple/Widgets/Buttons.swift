@@ -29,6 +29,24 @@ struct ButtonWidget: View {
   }
 
   @ViewBuilder private var ordinary: some View {
+    #if os(macOS)
+      if let height = height {
+        let isPrimary: Bool = widget.text("variant") == "primary" || widget.has("default")
+        button.buttonStyle(
+          TallButtonStyle(
+            height: height, isPrimary: isPrimary, isDanger: widget.text("variant") == "danger"))
+      } else {
+        usual
+      }
+    #else
+      usual
+    #endif
+  }
+
+  /// Only if it is higher than those of the system
+  private var height: CGFloat? { widget.tallness(act.item) }
+
+  @ViewBuilder private var usual: some View {
     switch widget.text("variant") {
     case "primary": button.buttonStyle(.borderedProminent)
     case "plain": button.buttonStyle(.borderless)
@@ -39,13 +57,29 @@ struct ButtonWidget: View {
   private var button: some View {
     let role: ButtonRole? = widget.text("variant") == "danger" ? .destructive : nil
     return Button(role: role, action: { act.press() }) {
-      caption.lineLimit(1).frame(maxWidth: .infinity)
+      caption
+        .lineLimit(1)
+        .modifier(TallLabel(height: height))
+        .frame(maxWidth: .infinity, maxHeight: fillsHeight ? CGFloat.infinity : nil)
+        .contentShape(Rectangle())
     }
+  }
+
+  /// On iOS, all buttons are as high as what is in them. On a Mac, those of the system have their own height.
+  private var fillsHeight: Bool {
+    guard act.item != nil else { return false }
+    #if os(macOS)
+      return height != nil
+    #else
+      return true
+    #endif
   }
 
   @ViewBuilder private var caption: some View {
     let label: String = widget.text("label")
-    if let name = symbol(widget.text("icon")) {
+    if widget.hasDrawnIcon {
+      IconSpace(widget: widget)
+    } else if let name = symbol(widget.text("icon")) {
       if label.isEmpty {
         Image(systemName: name)
       } else {
@@ -54,6 +88,58 @@ struct ButtonWidget: View {
       }
     } else {
       Text(verbatim: widget.props["label"] ?? widget.spoken)
+    }
+  }
+}
+
+extension Widget {
+  /// How high a button is, if our layout has made it clearly higher than those of the system, such as the keys of a calculator
+  @MainActor func tallness(_ item: Item?) -> CGFloat? {
+    guard let item = item, name == "button", !has("toolbar"),
+      !["bubble", "plain"].contains(text("variant"))
+    else { return nil }
+    let natural: CGFloat = item.session?.natural(self)?.height ?? usualHeight
+    let height: CGFloat = item.rect.height
+    return height > natural + 3 ? height : nil
+  }
+
+  private var usualHeight: CGFloat {
+    #if os(macOS)
+      switch text("size") {
+      case "sm": return 20
+      case "lg": return 30
+      case "xl": return 36
+      default: return 24
+      }
+    #else
+      switch text("size") {
+      case "sm": return 28
+      case "lg", "xl": return 50
+      default: return 35
+      }
+    #endif
+  }
+}
+
+/// Larger letters in a high button
+private struct TallLabel: ViewModifier {
+  let height: CGFloat?
+
+  #if os(macOS)
+    private static let least: CGFloat = 13
+    private static let most: CGFloat = 24
+  #else
+    private static let least: CGFloat = 17
+    private static let most: CGFloat = 28
+  #endif
+
+  func body(content: Content) -> some View {
+    let size: CGFloat = min((height ?? 0) * 0.36, TallLabel.most)
+    // The usual one follows the text size that people have chosen.
+    if size > TallLabel.least {
+      content.font(.system(size: size)).minimumScaleFactor(0.5)
+    } else {
+      content
     }
   }
 }

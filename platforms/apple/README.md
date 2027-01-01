@@ -38,7 +38,7 @@ A widget gets the left button of the mouse, or a finger, if it is what is in fro
 to the engine, except on a slider. A `button` with `opens-menu` is pressed as soon as the button of the mouse is down on a Mac, and when the finger is lifted on iOS, as there.
 
 All keys go to the engine on a Mac, except ⌘Q, ⌘H, ⌥⌘H, ⌘M and ⌘\`, which are about the system and also work if the app doesn't answer. Those that nobody has used come back in `keys`: a pop-up button with the
-focus opens with Space and arrows, and the menu bar gets all others with ⌘ or ⌃, such as ⌘W. Quit asks each window without a parent to close, so an app can still ask whether to save.
+focus opens with Space and arrows, and the menu bar gets all others with ⌘ or ⌃, such as ⌘W. Quit in the Dock asks each window without a parent to close, so an app can still ask whether to save.
 
 Nothing sends `take-focus` when it is pressed, as only text fields get the focus from that on these systems. VoiceOver does, before it changes a slider that we draw.
 
@@ -70,6 +70,22 @@ All in the first table of WIDGETS.md are announced. Where iOS has nothing of tha
 | `radio-group` | radio buttons | rows with a checkmark, or a segmented control if `inline` |
 | `select` | a pop-up button | a button with a menu |
 | `progress-bar` without `value` | a bar that moves | a spinner |
+| `text-frame` | `NSTextField`, `NSSearchField` or `NSScrollView` without anything in it | `UITextField` with `.roundedRect`, or a fill if one searches in it |
+
+Buttons of AppKit only have a few heights. If our layout has made one clearly higher, such as the keys of a calculator, it is `TallButtonStyle` instead, in the colors of the system.
+
+If there is no symbol for an icon that is needed, the engine hears `no-icon` once (`Widgets/DrawnIcon.swift`), and the daemon puts one of ours into the widget.
+
+## Menus
+
+On a Mac, `Mac/LiveMenu.swift` makes an `NSMenu` of what the engine says, and changes it in place, as it can be open. What AppKit has put into one itself stays there.
+
+- **The menu bar** (`Mac/Menus.swift`) is that of the window with the keyboard, or the last one that had it. Until there is one, it has File, Edit and Window with what every app has. What a Mac does itself is always an item of
+  the system: Services and hiding, and in Window all with the `role` `minimize`, `zoom`, `fullscreen`, `close`, `front`, `window`, `fill`, `center`, `tile`, `screen` or `space`. In Edit, Emoji & Symbols and Dictation of
+  the system are hidden if the app has an item with the `role` `characters` or `dictate`.
+- **Keys** are only shown at items. They go to the engine first, and `Menus.use` does what those about the system mean, so nothing is done twice. Only ⌘Q chooses an item of ours, as the engine never gets that key. While a
+  menu is open, it has all keys, and the engine hears of none.
+- **Other menus** (`Mac/ContextMenus.swift`) open in the next turn of the run loop, as `popUp` only comes back once they are closed, and the engine has to go on until then.
 
 ## Toolbars, sidebars and tabs
 
@@ -101,7 +117,8 @@ If its text size, colors or contrast are others, all widgets are measured again 
 
 ## What is missing
 
-- **Menus of the app.** The menu bar only has the application menu, File with Close, Edit and Window. The engine would have to give the tree of `menu` objects, and take what was chosen.
+- **Menus of UIKit.** On iOS, menus are still drawn by us.
+- **Pictures in menus** that aren't names of symbols, such as `$img(3)`. They are left out. Before macOS 26, menus have no icons at all.
 - **Whether the system is dark**, and its accent color. `is_dark` only goes the other way.
 - **Opening a `select` with keys on iOS**, as SwiftUI can't open a menu. That only matters with a real keyboard.
 - **Repeating keys of a real keyboard on iOS** that aren't text, such as arrows: UIKit doesn't repeat them.

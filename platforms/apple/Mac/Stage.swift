@@ -183,6 +183,26 @@ import SwiftUI
     session?.send(Input.button(id, "left", down: false))
   }
 
+  /// Where the mouse is now, also if nobody has told us
+  var pointer: CGPoint? {
+    window.map { convert($0.mouseLocationOutsideOfEventStream, from: nil) }
+  }
+
+  /// Something of AppKit gets all that the mouse does from now on.
+  func letGoOfAll() {
+    for button in down { session?.send(Input.button(id, button, down: false)) }
+    down = []
+  }
+
+  /// The mouse is for us again, and can be somewhere else by now.
+  func findPointer() {
+    if let place = pointer, bounds.contains(place) {
+      session?.send(Input.pointer(id, place))
+    } else {
+      session?.send(Input.leave(id))
+    }
+  }
+
   func sendKey(_ key: Key, isDown: Bool, isRepeated: Bool) {
     session?.send(Input.key(id, key, down: isDown, isRepeated: isRepeated))
   }

@@ -7,10 +7,12 @@ let widgetTypes: [String] = {
   var types: [String] = [
     "window", "button", "checkbox", "switch", "radio-group", "segmented", "select", "slider",
     "stepper", "progress-bar", "toolbar", "toolbar-title", "button-group", "bubble",
-    "navigation-view", "source-list", "source-item",
+    "navigation-view", "source-list", "source-item", "text-frame",
   ]
   #if os(iOS)
     types.append("tab-bar")
+  #else
+    types += ["menu", "menu-bar", "app-menu"]
   #endif
   return types
 }()

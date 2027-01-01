@@ -25,6 +25,8 @@ import Observation
   /// Where a button of ours is that the engine doesn't know of, such as to go back
   @ObservationIgnored var ownButton: CGRect?
   @ObservationIgnored var stretch: Stretch = .unknown
+  /// The icon that we have said there is no symbol for
+  @ObservationIgnored var missingIcon: String?
   @ObservationIgnored weak var parent: Item?
   @ObservationIgnored weak var session: Session?
   @ObservationIgnored private var element: Element?

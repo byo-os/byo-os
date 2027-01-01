@@ -8,11 +8,21 @@ struct WidgetView: View {
   let widget: Widget
 
   var body: some View {
-    let hasRing: Bool = widget.hasFocus || widget.has("focused")
+    let isField: Bool = widget.name == "text-frame"
+    let hasRing: Bool = !isField && (widget.hasFocus || widget.has("focused"))
     WidgetBody(widget: widget, chosen: item.chosen, act: Act(item: item))
       .help(Text(verbatim: widget.text("tooltip")))
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
-      .overlay { if hasRing { FocusRing() } }
+      .overlay { if hasRing { FocusRing(radius: radius) } }
+  }
+
+  /// That of a button which isn't one of the system
+  private var radius: CGFloat? {
+    #if os(macOS)
+      return widget.tallness(item).map { TallButtonStyle.radius($0) }
+    #else
+      return nil
+    #endif
   }
 
   private var alignment: Alignment {
@@ -46,6 +56,7 @@ struct WidgetBody: View {
     case "slider": SliderWidget(widget: widget, chosen: chosen, act: act)
     case "stepper": StepperWidget(widget: widget, chosen: chosen, act: act)
     case "progress-bar": ProgressWidget(widget: widget)
+    case "text-frame": TextFrameWidget(widget: widget, height: act.item?.rect.height ?? 0)
     default: EmptyView()
     }
   }
@@ -53,18 +64,29 @@ struct WidgetBody: View {
 
 /// In the color that the system has for it
 struct FocusRing: View {
+  /// Of what it is around, if that isn't the usual one
+  var radius: CGFloat? = nil
+
   var body: some View {
     #if os(macOS)
       let color = Color(nsColor: .keyboardFocusIndicatorColor)
-      let radius: CGFloat = 7
+      let usual: CGFloat = 7
     #else
       let color = Color.accentColor
-      let radius: CGFloat = 12
+      let usual: CGFloat = 12
     #endif
-    RoundedRectangle(cornerRadius: radius)
+    RoundedRectangle(cornerRadius: radius.map { $0 + 2 } ?? usual)
       .stroke(color, lineWidth: 3)
       .padding(-2)
       .allowsHitTesting(false)
       .accessibilityHidden(true)
   }
+}
+
+/// Whether the system has glass, and rounder controls with it. They are only there with an SDK that knows them, too.
+var hasGlass: Bool {
+  #if compiler(>=6.2)
+    if #available(macOS 26, iOS 26, *) { return true }
+  #endif
+  return false
 }

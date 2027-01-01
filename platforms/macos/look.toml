@@ -12,6 +12,8 @@ search-sign = "left"
 [palette]
 control-size = 24
 item-size = 24
+# How far the text of an NSTextField is from its edge
+field-padding = 7
 font-size = 13
 
 [palette.light]

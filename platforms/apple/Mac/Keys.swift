@@ -8,6 +8,10 @@ import AppKit
   private var taken: Set<UInt16> = []
   /// Shortcuts that the engine has got, by their codes, in case that nobody uses them
   private var sent: [String: NSEvent] = [:]
+  /// Those that the engine thinks are down
+  private var down: [UInt16: Key] = [:]
+  /// A menu is open, and has the keyboard.
+  private var isPaused = false
 
   func start() {
     let kinds: NSEvent.EventTypeMask = [.keyDown, .keyUp, .flagsChanged]
@@ -21,19 +25,42 @@ import AppKit
   /// The event for a key that nobody had a use for, only once
   func giveBack(_ key: KeyLeft) -> NSEvent? { sent.removeValue(forKey: key.code) }
 
+  func pause() { isPaused = true }
+
+  /// Nobody has told us which keys went up in the meantime.
+  func goOn(_ stage: Stage?) {
+    isPaused = false
+    for (code, key) in down where !CGEventSource.keyState(.combinedSessionState, key: code) {
+      down[code] = nil
+      let up = Key(key: key.key, code: key.code, text: nil)
+      stage?.sendKey(up, isDown: false, isRepeated: false)
+    }
+  }
+
+  /// The engine lets go of all by itself if its window has no keyboard any more.
+  func forget() { down = [:] }
+
   private func take(_ event: NSEvent) -> Bool {
+    if isPaused { return false }
     guard let window = event.window as? HostWindow, let pane = window.delegate as? Pane else {
       return false
     }
     let stage: Stage = pane.stage
     if event.type == .flagsChanged {
       stage.sendModifier(event)
+      if let key = Keys.modifiers[event.keyCode], key.mask != 0 {
+        let isDown: Bool = event.modifierFlags.rawValue & key.mask != 0
+        down[event.keyCode] = isDown ? key.key : nil
+      }
       return false
     }
     if isOfSystem(event) { return false }
     var key: Key = Keys.named(event)
     guard event.type == .keyDown else {
-      if taken.remove(event.keyCode) == nil { stage.sendKey(key, isDown: false, isRepeated: false) }
+      let isTaken: Bool = taken.remove(event.keyCode) != nil
+      // A menu had it if we don't know that it is down.
+      let wasDown: Bool = down.removeValue(forKey: event.keyCode) != nil
+      if !isTaken && wasDown { stage.sendKey(key, isDown: false, isRepeated: false) }
       return true
     }
     switch stage.compose(event) {
@@ -45,6 +72,7 @@ import AppKit
     }
     taken.remove(event.keyCode)
     if !event.modifierFlags.isDisjoint(with: [.command, .control]) { sent[key.code] = event }
+    down[event.keyCode] = key
     stage.sendKey(key, isDown: true, isRepeated: event.isARepeat)
     return true
   }

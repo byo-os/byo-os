@@ -7,6 +7,8 @@ import SwiftUI
   let item: Item
   private weak var around: Stage?
   private var ring: NSView?
+  /// Our own icon, if the system has no symbol for it
+  private var picture: NSView?
 
   init(item: Item, stage: Stage) {
     self.item = item
@@ -27,7 +29,13 @@ import SwiftUI
 
   func update() {
     let widget: Widget = self.widget
-    if let name = symbol(widget.text("icon")) {
+    showPicture(widget.hasDrawnIcon)
+    if widget.hasDrawnIcon {
+      // Only as much space as for a symbol
+      image = NSImage(size: NSSize(width: widget.iconSize, height: widget.iconSize))
+      imagePosition = .imageOnly
+      title = ""
+    } else if let name = symbol(widget.text("icon")) {
       image = NSImage(systemSymbolName: name, accessibilityDescription: widget.spoken)
       imagePosition = .imageOnly
       title = ""
@@ -46,6 +54,7 @@ import SwiftUI
     switch widget.text("tone") {
     case "danger": contentTintColor = .systemRed
     case "quiet": contentTintColor = .secondaryLabelColor
+    // With glass, the toolbar says with a color of its own what is most important.
     case "accent": contentTintColor = hasGlass ? nil : .controlAccentColor
     default: contentTintColor = nil
     }
@@ -61,7 +70,7 @@ import SwiftUI
     // Without anyone who does it, a menu has it disabled.
     entry.target = widget.has("disabled") ? nil : self
     entry.state = widget.has("selected") ? .on : .off
-    entry.image = image
+    entry.image = widget.hasDrawnIcon ? nil : image
     bar.menuFormRepresentation = entry
     #if compiler(>=6.2)
       if #available(macOS 26, *) {
@@ -70,12 +79,24 @@ import SwiftUI
     #endif
   }
 
-  /// The toolbar says with a color of its own what is most important.
-  private var hasGlass: Bool {
-    #if compiler(>=6.2)
-      if #available(macOS 26, *) { return true }
-    #endif
-    return false
+  private func showPicture(_ isOn: Bool) {
+    if !isOn {
+      picture?.removeFromSuperview()
+      picture = nil
+    } else if picture == nil {
+      let new = NSHostingView(rootView: PictureView(item: item))
+      new.sizingOptions = []
+      new.safeAreaRegions = []
+      new.frame = bounds
+      new.autoresizingMask = [.width, .height]
+      addSubview(new)
+      picture = new
+    }
+  }
+
+  /// What is on top of it is only to be seen.
+  override func hitTest(_ point: NSPoint) -> NSView? {
+    super.hitTest(point) == nil ? nil : self
   }
 
   private func showRing(_ isOn: Bool) {

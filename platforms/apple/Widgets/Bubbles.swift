@@ -19,7 +19,9 @@ struct BubbleButton: View {
   /// In a toolbar, one only sees the icon.
   private var hidesLabel: Bool { widget.has("toolbar") || widget.text("label").isEmpty }
   private var icon: String? { symbol(widget.text("icon")) }
-  private var isRound: Bool { icon != nil && hidesLabel && !widget.has("caption") }
+  private var isRound: Bool {
+    (icon != nil || widget.hasDrawnIcon) && hidesLabel && !widget.has("caption")
+  }
 
   var body: some View {
     if isInGroup {
@@ -57,7 +59,16 @@ struct BubbleButton: View {
 
   @ViewBuilder private var content: some View {
     let label: String = widget.text("label")
-    if let name = icon {
+    if widget.hasDrawnIcon {
+      if widget.has("caption") {
+        VStack(spacing: 2) {
+          IconSpace(widget: widget)
+          Text(verbatim: label).font(.caption2).lineLimit(1)
+        }
+      } else {
+        IconSpace(widget: widget)
+      }
+    } else if let name = icon {
       if widget.has("caption") {
         VStack(spacing: 2) {
           Image(systemName: name)

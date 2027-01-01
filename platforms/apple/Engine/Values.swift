@@ -21,10 +21,15 @@ struct Frame: Decodable {
   let keys: [KeyLeft]
   /// Whether text can be typed now, if that has changed
   let typing: Typing?
+  /// Those that are new or different, each with all that is in it
+  let menus: [MenuState]
+  let menusGone: [NodeID]
   let isMoving: Bool
 
   enum CodingKeys: String, CodingKey {
     case windows, closed, asked, changed, removed, images, fonts, unused, cursor, keys, typing
+    case menus
+    case menusGone = "menus_gone"
     case isDark = "is_dark"
     case isMoving = "is_moving"
   }
@@ -73,6 +78,35 @@ struct Typing: Decodable {
   func isSameField(_ other: Typing?) -> Bool {
     isOn == other?.isOn && node == other?.node && purpose == other?.purpose
   }
+}
+
+/// A menu, or the menu bar of a window. See platforms/WIDGETS.md.
+struct MenuState: Decodable, Equatable {
+  let id: NodeID
+  let window: NodeID
+  let isBar: Bool
+  /// What it opens next to, in the window
+  let at: Four
+  let props: [String: String]
+  let items: [MenuEntry]
+
+  enum CodingKeys: String, CodingKey {
+    case id, window, at, props, items
+    case isBar = "is_bar"
+  }
+
+  func has(_ key: String) -> Bool { props[key] != nil && props[key] != "false" }
+}
+
+struct MenuEntry: Decodable, Equatable {
+  let id: NodeID
+  let props: [String: String]
+  /// What is in its submenu
+  let items: [MenuEntry]
+
+  func text(_ key: String) -> String { props[key] ?? "" }
+  func has(_ key: String) -> Bool { props[key] != nil && props[key] != "false" }
+  var isSeparator: Bool { text("type") == "separator" }
 }
 
 struct WindowState: Decodable {

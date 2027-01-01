@@ -32,6 +32,7 @@ import AppKit
   private var order: [NodeID] = []
   private let keys = KeyWatch()
   private let menus = Menus()
+  private lazy var contextMenus = ContextMenus(host: self)
   private let shot = Shot()
   private var isPassword = false
   /// One of our windows has the keyboard.
@@ -40,6 +41,13 @@ import AppKit
   func applicationDidFinishLaunching(_ notification: Notification) {
     keys.start()
     menus.make(for: self)
+    let center = NotificationCenter.default
+    center.addObserver(
+      self, selector: #selector(menuOpens(_:)), name: NSMenu.didBeginTrackingNotification,
+      object: nil)
+    center.addObserver(
+      self, selector: #selector(menuCloses(_:)), name: NSMenu.didEndTrackingNotification,
+      object: nil)
     let colors: Notification.Name = NSColor.systemColorsDidChangeNotification
     NotificationCenter.default.addObserver(
       self, selector: #selector(restyle(_:)), name: colors, object: nil)
@@ -52,6 +60,11 @@ import AppKit
       self, selector: #selector(restyle(_:)), name: contrast, object: nil)
     session?.update()
   }
+
+  /// Any of them, also those of a pop-up button and in the menu bar
+  @objc private func menuOpens(_ notification: Notification) { keys.pause() }
+  @objc private func menuCloses(_ notification: Notification) { menuIsClosed() }
+  func menuIsClosed() { keys.goOn(keyPane?.stage) }
 
   @objc private func restyle(_ notification: Notification) {
     session?.tell(surroundings)
@@ -120,6 +133,31 @@ import AppKit
   /// The one that keys go to
   var keyPane: Pane? { panes.values.first { $0.window.isKeyWindow } }
 
+  /// The content of a window that one sees
+  func stage(of id: NodeID) -> Stage? {
+    guard let pane = panes[id], pane.isShown else { return nil }
+    return pane.stage
+  }
+
+  /// The menus of the window with the keyboard. Those of a dialog are in the window that it is about.
+  private func showBar() {
+    var next: NodeID? = keyPane?.id
+    while let id = next, !menus.has(id) { next = panes[id]?.state.parent }
+    menus.show(next)
+  }
+
+  private func take(_ new: [MenuState], gone: [NodeID]) {
+    if new.isEmpty && gone.isEmpty { return }
+    for id in gone {
+      menus.drop(id)
+      contextMenus.drop(id)
+    }
+    for menu in new {
+      if menu.isBar { menus.take(menu) } else { contextMenus.take(menu) }
+    }
+    showBar()
+  }
+
   func apply(_ state: WindowState, _ item: Item) {
     if let pane = panes[state.id] {
       pane.apply(state)
@@ -130,6 +168,7 @@ import AppKit
     pane.onKey = { [weak self] (isKey: Bool) in
       self?.hasKeyboard = isKey
       self?.keepSecret()
+      if isKey { self?.showBar() } else { self?.keys.forget() }
     }
     panes[state.id] = pane
     order.append(state.id)
@@ -163,12 +202,7 @@ import AppKit
 
   private func use(_ key: KeyLeft, _ focused: Item?) {
     if key.isPlain, let onKey = focused?.onKey {
-      let stage: Stage? = keyPane?.stage
-      // Nobody has told us when it went up while a menu was open.
-      if onKey(key.key) {
-        let up = Key(key: key.key, code: key.code, text: nil)
-        stage?.sendKey(up, isDown: false, isRepeated: false)
-      }
+      _ = onKey(key.key)
     } else if let event = keys.giveBack(key) {
       menus.perform(event)
     }
@@ -206,6 +240,7 @@ import AppKit
       keepSecret()
     }
     if !frame.keys.isEmpty { use(frame.keys) }
+    take(frame.menus, gone: frame.menusGone)
     guard let shot = shot, !frame.isEmpty, let first = order.first, let pane = panes[first],
       pane.isShown
     else { return }
