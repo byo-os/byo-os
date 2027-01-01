@@ -107,7 +107,7 @@ pub fn changes(old: &[Item], new: &[Item], all: IRect, is_smooth: bool) -> Chang
         .into_iter()
         .max_by_key(|(by, area)| (*area, by.x, by.y));
     let shift = by.and_then(|(by, _)| {
-        let right = still_right((old, &places), new, &pairs, &is_gone, all, by);
+        let right = still_right((old, &places), new, &pairs, &is_gone, &damage, all, by);
         let mut to = Region::default();
         for part in damage.rects() {
             to.add_all(&right.cut(part));
@@ -132,15 +132,16 @@ fn still_right(
     new: &[Item],
     pairs: &[Option<(usize, IVec2)>],
     is_gone: &[bool],
+    damage: &Region,
     all: IRect,
     by: IVec2,
 ) -> Region {
     let mut right = Region::default();
-    // Nothing in front of these is different.
-    let mut open = Open::new(all.intersect(&all.shifted(by)));
+    // Nothing in front of these is different. What isn't damaged stays as it is, so nobody has to know that.
+    let mut open = Open::new(damage.cut(&all.intersect(&all.shifted(by))));
     // What is gone can have been in front of everything.
     for (item, _) in old.iter().zip(is_gone).filter(|(_, gone)| **gone) {
-        open.remove(&item.bounds().shifted(by));
+        open.remove_all(&item.drawn().shifted(by));
     }
     for (item, pair) in new.iter().zip(pairs).rev() {
         if open.parts.is_empty() {
@@ -149,18 +150,16 @@ fn still_right(
         if matches!(item.look, Look::Capture(_)) {
             continue;
         }
-        let here = item.bounds();
         let Some((before, moved)) = pair else {
-            open.remove(&here);
+            open.remove_all(&item.drawn());
             // It may have been something else, or somewhere else in the order.
             if let Some(before) = places.get(&item.key) {
-                open.remove(&old[*before].bounds().shifted(by));
+                open.remove_all(&old[*before].drawn().shifted(by));
             }
             continue;
         };
         item.news.iter().for_each(|part| open.remove(part));
         let before = &old[*before];
-        let there = before.bounds().shifted(by);
         let covers = Region::from_all(item.covers());
         let covered = Region::from_all(before.covers()).shifted(by);
         let is_even = item.is_even() && item.look == before.look;
@@ -179,13 +178,14 @@ fn still_right(
         if *moved == by {
             // It is seen here but not there, or the other way around, as it is cut off somewhere else.
             let both = item.uncut().intersect(&before.uncut().shifted(by));
-            let mut apart = Region::from(here);
-            apart.add(there);
+            let mut apart = item.drawn();
+            apart.add_all(&before.drawn().shifted(by));
             apart.remove(&both);
-            apart.rects().iter().for_each(|part| open.remove(part));
+            open.remove_all(&apart);
         } else {
-            open.remove(&here);
-            open.remove(&there);
+            // A border around a list isn't in front of what is in it.
+            open.remove_all(&item.drawn());
+            open.remove_all(&before.drawn().shifted(by));
             // What is around glass is only right if that is drawn again, too.
             if let Some(around) = seen_in(item, new) {
                 open.remove(&around);
@@ -206,13 +206,17 @@ struct Open {
 
 impl Open {
     /// This is only to save time, so it may not take much itself.
-    const MOST_WRONG: usize = 24;
+    const MOST_WRONG: usize = 64;
 
-    fn new(all: IRect) -> Self {
+    fn new(parts: Region) -> Self {
         Self {
-            parts: Region::from(all),
+            parts,
             wrong: Region::default(),
         }
+    }
+
+    fn remove_all(&mut self, all: &Region) {
+        all.rects().iter().for_each(|rect| self.remove(rect));
     }
 
     fn remove(&mut self, rect: &IRect) {

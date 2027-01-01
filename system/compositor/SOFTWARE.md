@@ -64,10 +64,17 @@ nineties use that when windows are [moved](../../services/windows/WINDOWS.md#mov
 takes about a quarter less time than a window, most of which is for everything else that happens in a frame.
 `byo-settings write appearance window-drag outline` has it with every theme.
 
+## Scrolling
+
+What scrolls is moved within the picture, as desktops once did, and only what comes into view is drawn. That only works for whole pixels, so
+without a GPU, lists also bounce at their ends by whole ones. In the window of the settings on a screen with 1280 x 720, a step takes drawing 22,000 pixels
+with `--software=direct`, instead of 260,000. They are those at the edge, the scroll bar, and buttons near the pointer, as their light
+leans to it. With compositing, what is behind glass has to be drawn again, too, such as below a dock that is in front of the window.
+
 ## What is different from a GPU
 
-- Layers at the top level are flat: they can be moved, turned and scaled, but there is no perspective, and no light, bloom or glass that bends
-  light in space. They are sorted by how far away their middle is.
+- Layers at the top level can be moved, turned and tilted in space, with the same perspective as on a GPU, but there is no light, bloom or glass that bends
+  what is behind it, and those that go through each other don't cut each other: the one whose middle is farther away is behind the other one
 - Borders with a gradient have its middle color.
 - Bubbles mirror only what is closer than 40 px.
 - HDR is shown as SDR.

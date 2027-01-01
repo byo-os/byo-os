@@ -41,6 +41,7 @@ mod font_atlas_set;
 mod font_loader;
 mod glyph;
 pub mod hard;
+pub mod subpixels;
 pub mod tuned;
 mod inline_box;
 mod parley_context;

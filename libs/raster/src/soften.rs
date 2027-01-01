@@ -32,9 +32,9 @@ fn rows<T: Send>(
     const LEAST: usize = 1 << 14;
     let width = width.max(1);
     let threads = (all.len() / LEAST).clamp(1, threads.max(1));
-    let count = (all.len() / width).div_ceil(threads).max(1);
+    let count = all.len().div_ceil(width).div_ceil(threads).max(1);
     let work = |first: usize, rows: &mut [T]| {
-        let rows = rows.chunks_exact_mut(width).enumerate();
+        let rows = rows.chunks_mut(width).enumerate();
         rows.for_each(|(i, row)| each(first + i, row));
     };
     if threads == 1 {
@@ -82,18 +82,38 @@ pub(crate) fn blur_with(
     }
     // Columns are rows of the picture on its side.
     let mut turned = vec![Vec4::ZERO; small.len()];
-    rows(&mut turned, height, threads, |x, line| {
-        for (y, to) in line.iter_mut().enumerate() {
-            *to = small[y * width + x];
+    rows(&mut turned, height * TURNED, threads, |x, lines| {
+        turn(&small, width, x * TURNED, lines, height, |c| c);
+        for line in lines.chunks_exact_mut(height) {
+            soft.soften(line, goes_on);
         }
-        soft.soften(line, goes_on);
     });
-    rows(&mut result.pixels, width, threads, |y, line| {
-        for (x, to) in line.iter_mut().enumerate() {
-            *to = light.encode(turned[x * height + y]);
-        }
+    rows(&mut result.pixels, width * TURNED, threads, |y, lines| {
+        turn(&turned, height, y * TURNED, lines, width, |c| {
+            light.encode(c)
+        });
     });
     result
+}
+
+/// As many columns are read at once, as what is next to each other in memory is there at once, too.
+const TURNED: usize = 8;
+
+/// Makes rows `to` of the columns of `from`, beginning with the one at `first`. Both have a width.
+fn turn<T>(
+    from: &[Vec4],
+    width: usize,
+    first: usize,
+    to: &mut [T],
+    to_width: usize,
+    make: impl Fn(Vec4) -> T,
+) {
+    let count = to.len() / to_width.max(1);
+    for (place, row) in from.chunks_exact(width).enumerate() {
+        for (i, color) in row[first..first + count].iter().enumerate() {
+            to[i * to_width + place] = make(*color);
+        }
+    }
 }
 
 /// A row of a picture that is smaller, where each pixel is the mean of some
@@ -167,33 +187,28 @@ impl Softness {
             Self::Means(radius) => {
                 let (whole, rest) = (radius.floor() as i32, radius.fract());
                 let share = 1.0 / (2.0 * radius + 1.0);
-                let mut old = Vec::with_capacity(line.len());
+                // With what is beyond both ends, as above
+                let (reach, width) = (whole as usize + 1, line.len());
+                let mut old = Vec::with_capacity(width + 2 * reach);
                 for _ in 0..3 {
+                    let ends = match (line.first(), line.last()) {
+                        (Some(first), Some(last)) if goes_on => (*first, *last),
+                        _ => (Vec4::ZERO, Vec4::ZERO),
+                    };
                     old.clear();
+                    old.resize(reach, ends.0);
                     old.extend_from_slice(line);
-                    let mut sum: Vec4 = (-whole..=whole).map(|i| at(&old, i, goes_on)).sum();
-                    for (x, to) in line.iter_mut().enumerate() {
-                        let x = x as i32;
-                        let (before, next) = (
-                            at(&old, x - whole - 1, goes_on),
-                            at(&old, x + whole + 1, goes_on),
-                        );
-                        *to = (sum + (before + next) * rest) * share;
-                        sum += next - at(&old, x - whole, goes_on);
+                    old.resize(width + 2 * reach, ends.1);
+                    let mut sum: Vec4 = old[1..2 * reach].iter().sum();
+                    let around = old.iter().zip(&old[1..]).zip(&old[2 * reach..]);
+                    for (to, ((before, first), next)) in line.iter_mut().zip(around) {
+                        *to = (sum + (*before + *next) * rest) * share;
+                        sum += *next - *first;
                     }
                 }
             }
         }
     }
-}
-
-#[inline(always)]
-fn at(line: &[Vec4], x: i32, goes_on: bool) -> Vec4 {
-    let last = line.len() as i32 - 1;
-    if !goes_on && (x < 0 || x > last) {
-        return Vec4::ZERO;
-    }
-    line[x.clamp(0, last) as usize]
 }
 
 /// Make a picture smaller (or cut something out of it): the first pixel begins at `offset`, and each is the mean of all
@@ -218,6 +233,9 @@ pub fn reduce(from: &Pixmap, offset: Vec2, ratio: f32, result: &mut Pixmap, to: 
         }
         return;
     }
+    if ratio < 1.0 {
+        return enlarge(from, offset, ratio, result, to);
+    }
     // How much of each pixel counts
     let parts = |start: f32, end: f32, most: i32| {
         let first = (start.floor() as i32).clamp(0, most);
@@ -227,14 +245,9 @@ pub fn reduce(from: &Pixmap, offset: Vec2, ratio: f32, result: &mut Pixmap, to: 
             (i as u32, part.max(0.0))
         })
     };
-    // With less than one, the closest one counts as a whole.
-    let wide = ratio.max(1.0);
     let span = |i: i32, offset: f32| {
         let middle = offset + (i as f32 + 0.5) * ratio;
-        match ratio < 1.0 {
-            true => (middle.floor(), middle.floor() + 1.0),
-            false => (middle - wide / 2.0, middle + wide / 2.0),
-        }
+        (middle - ratio / 2.0, middle + ratio / 2.0)
     };
     let columns: Vec<Vec<(u32, f32)>> = (to.x0..to.x1)
         .map(|x| {
@@ -242,7 +255,7 @@ pub fn reduce(from: &Pixmap, offset: Vec2, ratio: f32, result: &mut Pixmap, to: 
             parts(start, end, all.x1).collect()
         })
         .collect();
-    let share = 1.0 / (wide * wide);
+    let share = 1.0 / (ratio * ratio);
     let mut line = vec![Vec4::ZERO; columns.len()];
     for y in to.y0..to.y1 {
         line.fill(Vec4::ZERO);
@@ -259,6 +272,30 @@ pub fn reduce(from: &Pixmap, offset: Vec2, ratio: f32, result: &mut Pixmap, to: 
         for (pixel, sum) in row.iter_mut().zip(&line) {
             *pixel = light.encode(*sum * share);
         }
+    }
+}
+
+/// The same with a `ratio` below 1: each pixel is the closest one, so they are squares.
+fn enlarge(from: &Pixmap, offset: Vec2, ratio: f32, result: &mut Pixmap, to: IRect) {
+    let size = from.size();
+    let place = |i: i32, offset: f32, size: u32| {
+        let at = (offset + (i as f32 + 0.5) * ratio).floor();
+        (at >= 0.0 && at < size as f32).then_some(at as usize)
+    };
+    let columns: Vec<_> = (to.x0..to.x1).map(|x| place(x, offset.x, size.x)).collect();
+    let mut last = None;
+    let mut line = vec![0; columns.len()];
+    for y in to.y0..to.y1 {
+        let row = place(y, offset.y, size.y);
+        // Most rows are the same as the one above.
+        if last != Some(row) {
+            last = Some(row);
+            let row = row.map(|row| from.row(row as u32));
+            for (pixel, x) in line.iter_mut().zip(&columns) {
+                *pixel = row.zip(*x).map_or(0, |(row, x)| row[x]);
+            }
+        }
+        result.row_mut(y as u32)[to.x0 as usize..to.x1 as usize].copy_from_slice(&line);
     }
 }
 

@@ -43,6 +43,19 @@ That needs memory: 12 bytes for each pixel, or 20 while there is something with 
 8192 in one direction. Everything is drawn as with `mixed` then, there is a line about it in the log, and the `display` object has the flag
 `limited`.
 
+## Larger pixels
+
+`byo-settings write display pixel-size 2` draws everything as if the display had half as many pixels in each direction, and shows each of them as a square of
+2 × 2. It can be up to 4. This is another thing than `scale`, which makes everything larger with all the pixels that there are: here, the
+pixels themselves are larger, exactly the same size each, and nothing is blurred.
+
+A display with a pixel ratio of 2 shows everything as large as before then, only less finely. One with 1 has less space, as if it
+had a lower resolution. Without a GPU, a large display is much faster that way: four times as fast to draw with 2. It is also how colors and letters of old
+screens look right on a display of today, as their dots would be too small to see.
+
+Everyone hears the smaller number of `pixels`, and events are where they should be. The mouse pointer isn't drawn by us in a window, so it keeps its size. Virtual
+screens don't change. Everything is drawn into a picture of its own, as for [several screens](SCREENS.md), and the last pass makes the squares.
+
 ## What programs hear
 
 `scale` in `!resize` is how many pixels a program should draw for a logical one. It is always whole, rounded up, whatever is set

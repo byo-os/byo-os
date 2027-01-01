@@ -44,6 +44,8 @@ pub struct Theme {
     pub drawn: Drawn,
     /// The same as [`Self::is_hard`] for text that is smaller than this, in pixels of the display, as someone wants that.
     smooth_from: f32,
+    /// Letters use the strips that pixels consist of. With `true`, the blue one is the first.
+    pub subpixels: Option<bool>,
     /// Everything is for fingers, see `PHONES.md`. It is about the main screen, or about something that isn't on the same
     /// kind of device, see [`within`].
     pub is_phone: bool,
@@ -129,6 +131,7 @@ const DEFAULT: Theme = Theme {
     is_hard: false,
     drawn: Drawn::USUAL,
     smooth_from: 0.0,
+    subpixels: None,
     is_phone: false,
     has_tool_names: false,
     density: 1.0,
@@ -779,6 +782,11 @@ impl Theme {
                 Some("off") => f32::INFINITY,
                 Some(size) => size.parse().unwrap_or(0.0),
                 None => 0.0,
+            },
+            subpixels: match props.text_smoothing.as_deref() {
+                Some("subpixel") => Some(false),
+                Some("subpixel-bgr") => Some(true),
+                _ => None,
             },
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
             has_tool_names: props.toolbar_look.as_deref() == Some("labels"),

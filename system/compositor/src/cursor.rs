@@ -22,6 +22,7 @@ use crate::events::observers::pointer_id_to_i64;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
 use crate::scale;
+use crate::screens::Screens;
 use crate::screens::window_of_mouse;
 use crate::style::resolve_view_props;
 use crate::style::theme::{AppearanceProps, Made};
@@ -75,11 +76,11 @@ fn system_icon(name: &str) -> Option<SystemCursorIcon> {
 }
 
 /// How much smaller the pointers of programs have to be. They draw them for the whole scale that they
-/// are told, but the size of the UI is not that of pointers.
-fn shrinking(window: &Window) -> f32 {
+/// are told, but the size of the UI is not that of pointers. Each pixel of the UI is `zoom` of the window.
+fn shrinking(window: &Window, zoom: f32) -> f32 {
     let resolution = &window.resolution;
     match resolution.scale_factor_override() {
-        Some(shown) => (resolution.base_scale_factor() / scale::whole(shown)).min(1.0),
+        Some(shown) => (resolution.base_scale_factor() / scale::whole(shown / zoom)).min(1.0),
         None => 1.0,
     }
 }
@@ -410,7 +411,7 @@ pub fn update_cursor(
     mut known: Local<KnownImages>,
     mut images: ResMut<Assets<Image>>,
     parents: Query<&ChildOf>,
-    (drags, captures): (Res<Drags>, Res<CaptureState>),
+    (drags, captures, screens): (Res<Drags>, Res<CaptureState>, Option<Res<Screens>>),
     buttons: Res<ButtonInput<MouseButton>>,
     mut pressed: Local<Option<Entity>>,
     mut pointers: Pointers,
@@ -449,7 +450,10 @@ pub fn update_cursor(
             && (props.cursor.is_some() || props.class.is_some())
             && let Some(name) = resolve_view_props(props).cursor
         {
-            let by = found.as_ref().map_or(1.0, |w| shrinking(w.1));
+            let by = found.as_ref().map_or(1.0, |w| {
+                let zoom = screens.as_ref().map_or(1.0, |s| s.zoom_of(w.0));
+                shrinking(w.1, zoom)
+            });
             cursor = parse(&name, &ids, &pictures, by, &mut known, &mut images);
             break;
         }
@@ -487,12 +491,14 @@ mod tests {
     #[test]
     fn pointers_of_programs_keep_their_size() {
         let mut window = Window::default();
-        assert_eq!(shrinking(&window), 1.0);
+        assert_eq!(shrinking(&window, 1.0), 1.0);
         let resolution = &mut window.resolution;
         resolution.set_scale_factor_override(Some(1.5));
-        assert_eq!(shrinking(&window), 0.5);
+        assert_eq!(shrinking(&window, 1.0), 0.5);
+        window.resolution.set_scale_factor_override(Some(2.0));
+        assert_eq!(shrinking(&window, 2.0), 1.0);
         window.resolution.set_scale_factor_override(Some(0.75));
-        assert_eq!(shrinking(&window), 1.0);
+        assert_eq!(shrinking(&window, 1.0), 1.0);
 
         let extent = wgpu_types::Extent3d {
             width: 4,

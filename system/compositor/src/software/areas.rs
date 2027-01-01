@@ -175,7 +175,7 @@ fn flatten<'a>(
 ) {
     for item in items {
         let content = match &item.look {
-            Look::Group(group) => group.content,
+            Look::Group(group) if group.tilt.is_none() => group.content,
             _ => None,
         };
         let inner = content.and_then(|(id, at, _)| Some((inside(id)?, at)));

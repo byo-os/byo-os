@@ -58,7 +58,7 @@ impl ShowsPart {
         Self {
             at,
             offset: screen.drawn(plane.density).min - plane.min.as_vec2(),
-            ratio: plane.density / screen.shown,
+            ratio: plane.density / screen.in_window(),
             most: if plane.is_hdr {
                 screen.light.limit()
             } else {

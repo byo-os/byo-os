@@ -565,6 +565,111 @@ fn bubbles_have_a_line(is_plain: bool) {
     }
 }
 
+/// Letters have colored edges where that makes them sharper, which are only there if a pixel is one of the display.
+#[test]
+fn letters_use_the_strips_of_pixels() {
+    let mut app = drawing(Software::default());
+    send(
+        &mut app,
+        "+view v class=\"w-full h-full bg-white p-4\" { +text t content=\"Willow\" class=\"text-black text-sm\" }",
+    );
+    app.update();
+    // How many pixels have a color
+    let seen = |app: &mut App, smoothing: &str| {
+        let scheme = "color-scheme=light";
+        send(app, &format!("+appearance a {scheme} {smoothing}"));
+        app.update();
+        check(app, smoothing);
+        let picture = picture(app);
+        let colored = picture.pixels.iter().filter(|p| {
+            let [b, g, r, _] = p.to_le_bytes();
+            r.abs_diff(b).max(r.abs_diff(g)) > 8
+        });
+        (colored.count(), picture)
+    };
+    let (none, gray) = seen(&mut app, "");
+    let (some, rgb) = seen(&mut app, "text-smoothing=subpixel");
+    let (other, bgr) = seen(&mut app, "text-smoothing=subpixel-bgr");
+    assert!(
+        none == 0 && some > 40 && other > 40,
+        "{none} {some} {other}"
+    );
+    // As dark as before, and the other way around for the other order
+    let sum = |picture: &Pixmap, by: u32| -> f64 {
+        let light = |p: &u32| f64::from(byo_raster::from_srgb((p >> by & 0xff) as f32 / 255.0));
+        picture.pixels.iter().map(|p| 1.0 - light(p)).sum()
+    };
+    for by in [0, 8, 16] {
+        let (gray, rgb, bgr) = (sum(&gray, by), sum(&rgb, by), sum(&bgr, 16 - by));
+        assert!((rgb / gray - 1.0).abs() < 0.03, "{by}: {rgb} {gray}");
+        assert!((bgr / rgb - 1.0).abs() < 0.001, "{by}: {bgr} {rgb}");
+    }
+    send(
+        &mut app,
+        "+display-settings d scale=1.25 rendering=composited",
+    );
+    app.update();
+    assert_eq!(seen(&mut app, "text-smoothing=subpixel").0, 0);
+}
+
+/// The side that is farther away is smaller, also without pictures of groups, and what changes in it is drawn again.
+#[test]
+fn tilted_layers_have_perspective() {
+    for is_direct in [false, true] {
+        let mut app = drawing(Software {
+            is_direct,
+            ..default()
+        });
+        // As in `setup` and `frame_layers`
+        let fov = crate::CAMERA_3D_FOV;
+        let away = 720.0 * crate::WORLD_SCALE / 2.0 / (fov / 2.0).tan();
+        let place = Transform::from_xyz(0.0, 0.0, away);
+        let camera = main(&mut app);
+        let projection = PerspectiveProjection { fov, ..default() };
+        app.world_mut().entity_mut(camera).insert((
+            Projection::from(projection),
+            place,
+            GlobalTransform::from(place),
+        ));
+        send(
+            &mut app,
+            "+layer a width=400 height=300 rotate-y=50 {
+               +view av class=\"w-full h-full bg-white p-20\" { +view r class=\"w-20 h-20 bg-red-500\" }
+             }",
+        );
+        // Bevy's own system for this needs a window.
+        let world = app.world_mut();
+        let mut cameras = world.query_filtered::<&mut Camera, Without<MainCamera>>();
+        for mut camera in cameras.iter_mut(world) {
+            camera.computed.target_info = Some(bevy::camera::RenderTargetInfo {
+                physical_size: UVec2::new(400, 300),
+                scale_factor: 1.0,
+            });
+        }
+        send(&mut app, "@view av class=\"w-full h-full bg-white p-16\"");
+        app.update();
+        let high = |picture: &Pixmap, x: u32| {
+            let is_white = |y: &u32| picture.row(*y)[x as usize] & 0xff > 0x80;
+            (0..picture.size().y).filter(is_white).count()
+        };
+        let seen = picture(&mut app);
+        let middle = seen.size().x / 2;
+        let (left, right) = (high(&seen, middle - 120), high(&seen, middle + 120));
+        assert!(left > 300 && right < 290, "{is_direct}: {left} {right}");
+        check(&mut app, "tilted");
+        for step in [
+            "@view r class=\"w-20 h-32 bg-blue-500\"",
+            "@layer a rotate-y=-20 rotate-x=30",
+            "@layer a rotate-y=0 rotate-x=0",
+            "@layer a rotate-x=89",
+        ] {
+            send(&mut app, step);
+            app.update();
+            check(&mut app, step);
+        }
+    }
+}
+
 /// A faint outline would be a few dots, or nothing.
 #[test]
 fn dark_bubbles_have_an_outline() {

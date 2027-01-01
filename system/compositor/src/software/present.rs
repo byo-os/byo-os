@@ -224,7 +224,9 @@ impl Presented {
                 }
                 let corner = part.at.min.as_vec2();
                 let turn = part.turned.as_ref().map_or(0, |t| t.turn % 4);
-                let is_exact = (part.ratio - 1.0).abs() < 1e-4;
+                // Each pixel of it is a square of whole ones here, so there are no colors between them.
+                let squares = 1.0 / part.ratio;
+                let is_exact = squares > 0.99 && (squares - squares.round()).abs() < 1e-3;
                 let (from, rest) = match paper {
                     Some((paper, _)) if is_exact => (paper, None),
                     Some((_, paper)) => (picture, Some(paper)),
@@ -455,6 +457,33 @@ mod tests {
             assert_eq!(output.seen(size), wanted.pixels, "{step}");
             if step > 1 {
                 assert!(output.damage.iter().map(IRect::area).sum::<i64>() < 48);
+            }
+        }
+    }
+
+    /// Also the dots that colors are mixed with are as large as all other pixels then.
+    #[test]
+    fn larger_pixels_are_squares_of_one_color() {
+        let paper = Paper::new(byo_raster::Screen::Mono);
+        let picture = Pixmap::from_pixels(UVec2::new(6, 5), vec![0xff80_8080; 30]);
+        let mut dots = Pixmap::new(picture.size());
+        paper.show(&picture, &mut dots, picture.rect(), &[]);
+        for zoom in 2..=4 {
+            let size = picture.size() * zoom;
+            let part = ShowsPart {
+                at: URect::from_corners(UVec2::ZERO, size),
+                offset: Vec2::ZERO,
+                ratio: 1.0 / zoom as f32,
+                most: 0.0,
+                turned: None,
+            };
+            let mut shown = Presented::new(None);
+            let paper = Some((&dots, &paper));
+            let new = shown.update(size, vec![part], &picture, paper, &Region::default());
+            assert_eq!(new.rects(), [shown.pixels.rect()]);
+            for (i, pixel) in shown.pixels.pixels.iter().enumerate() {
+                let (x, y) = (i as u32 % size.x / zoom, i as u32 / size.x / zoom);
+                assert_eq!(*pixel, dots.row(y)[x as usize], "{zoom}: {x}, {y}");
             }
         }
     }

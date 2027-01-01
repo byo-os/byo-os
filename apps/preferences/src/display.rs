@@ -196,6 +196,13 @@ const COLORS: [(&str, &str); 9] = [
     ("mono", "Black and White"),
 ];
 
+const SIZES_OF_PIXELS: [(&str, &str); 4] = [
+    ("1", "Normal"),
+    ("2", "2 × 2"),
+    ("3", "3 × 3"),
+    ("4", "4 × 4"),
+];
+
 /// What draws everything, and how many colors it has. Both change at once.
 fn draw_renderer(screens: &Displays, settings: &Settings, page: &mut Page) {
     let possible = screens.renderers();
@@ -218,7 +225,7 @@ fn draw_renderer(screens: &Displays, settings: &Settings, page: &mut Page) {
     let chosen = |key: &str, all: &[(&str, &str)]| {
         let own = settings.get(key);
         let known = all.iter().find(|(key, _)| *key == own);
-        known.map_or("auto".to_owned(), |(key, _)| (*key).to_owned())
+        known.unwrap_or(&all[0]).0.to_owned()
     };
     let now = chosen("display-renderer", &all);
     row("display-renderer-r", "Rendering", "", page, |page| {
@@ -228,6 +235,16 @@ fn draw_renderer(screens: &Displays, settings: &Settings, page: &mut Page) {
     let about = "Show everything with fewer colors";
     row("display-colors-r", "Limit colors", about, page, |page| {
         select("opt-display-colors", &list(&COLORS), &now, page);
+    });
+    let now = chosen("display-pixel-size", &SIZES_OF_PIXELS);
+    let about = "Draw fewer, larger pixels, as on old displays";
+    row("display-pixel-size-r", "Pixel size", about, page, |page| {
+        select(
+            "opt-display-pixel-size",
+            &list(&SIZES_OF_PIXELS),
+            &now,
+            page,
+        );
     });
 }
 

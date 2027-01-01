@@ -23,7 +23,8 @@ for each frame, which is little work compared to drawing.
 
 - `changes` compares the list with the last one, and returns the damage: where something is new, gone or different. If several things
   have moved together, as when something scrolls, it also returns a `shift`, which is a copy within the picture. Then only what that has
-  uncovered is drawn.
+  uncovered is drawn. Something that stays where it is in front of it, such as a label or a border, is only drawn again where it is, not
+  what is between its lines. Nothing can be copied by a part of a pixel, so whatever moves should do that by whole ones.
 - `paint` goes through the items from the front to the back first. What is opaque takes its area away from all that is behind it, so
   each pixel is drawn about once, however many windows there are.
 
@@ -84,6 +85,27 @@ what was there. So if nothing but these has changed, they are in `flips` of a `C
 without anything below. That doesn't work where something is on top of them, for round corners, if something has moved by copying it, or without
 smooth edges, as everything becomes black or white there. Then they are drawn like all others. Of outlines and borders, only the lines themselves count as changed, and not what
 is in the middle, so a large one that moves is hardly any work.
+
+## What makes it fast
+
+`cargo run --release -p byo-raster --example speed` measures each kind of pixel with one thread. On a Xeon at 2.1 GHz, a plain area or a picture that is
+copied takes about 0.5 ns for a pixel, which is as fast as the memory is, letters 5 ns, a translucent picture or one in another size 13 ns, and a photo that is shown with
+16 inks up to 300 ns, once.
+
+Vectors of the processor matter less than one would think. Building everything for AVX2 (`-C target-cpu=x86-64-v3`) changed nothing that could be measured, as colors
+are mixed as light, and looking up what that is in tables takes most of the time. What helps is not to do something for each pixel that is the same for many:
+
+- Opaque pictures are copied row by row, also those with round corners, except for the corners (`To::spans`).
+- Pictures in another size are first made wider and then higher, so each of their pixels is looked at once instead of four times or more (`scale.rs`).
+- A plain area on paper is the same few dots again and again, which are copied as a block.
+- Columns are blurred eight at a time, as the next pixel in a row is in memory that is already there, and the one below it isn't.
+- What takes long is kept, as above, also which inks a color is made of.
+
+So it is as fast on processors that have no such vectors, and there is nothing that has to be written again for each of them. Anything that is faster has to look
+the same as asking for each pixel, which a test in `scale.rs` checks.
+
+Something in `Paper` that can change through a shared reference, such as a `Mutex`, has to be in a `Box`. Otherwise, everything in it is read again for each pixel,
+which makes it half as fast.
 
 ## Threads
 

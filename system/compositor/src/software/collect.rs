@@ -11,7 +11,8 @@ use bevy::image::ImageSampler;
 use bevy::math::{Affine2, FloatOrd};
 use bevy::prelude::*;
 use bevy::text::{
-    ComputedTextBlock, Strikethrough, StrikethroughColor, TextLayoutInfo, Underline, UnderlineColor,
+    ComputedTextBlock, GlyphFont, Strikethrough, StrikethroughColor, TextLayoutInfo, Underline,
+    UnderlineColor,
 };
 use bevy::ui::widget::TextShadow;
 use bevy::ui::{
@@ -35,6 +36,8 @@ use crate::render::group::{Backdrop, Effects, Group, GroupMaterial, Line, Width}
 use crate::render::layer::LayerRender;
 use crate::render::relief::ReliefMaterial;
 use crate::render::splash::SplashMaterial;
+use crate::scale::Scale;
+use crate::screens::Screens;
 use crate::style::theme;
 use crate::text::{Dots, DrawnMarks};
 
@@ -128,11 +131,22 @@ pub struct Parts<'w, 's> {
         ),
     >,
     images: Res<'w, Assets<Image>>,
+    screens: Option<Res<'w, Screens>>,
+    scale: Option<Res<'w, Scale>>,
     standard: Res<'w, Assets<StandardMaterial>>,
     edges: Option<Res<'w, Assets<EdgesMaterial>>>,
     reliefs: Option<Res<'w, Assets<ReliefMaterial>>>,
     splashes: Option<Res<'w, Assets<SplashMaterial>>>,
     materials: Option<Res<'w, Assets<GroupMaterial>>>,
+}
+
+impl Parts<'_, '_> {
+    /// Each pixel that is drawn is one of a display, and that is upright.
+    fn is_exact(&self) -> bool {
+        let is_scaled = (self.scale.as_ref()).is_some_and(|scale| scale.drawn != scale.shown);
+        let screens = self.screens.iter().flat_map(|screens| screens.iter());
+        !is_scaled && screens.into_iter().all(|s| s.turn == 0 && s.zoom <= 1.0)
+    }
 }
 
 /// What a camera draws into
@@ -166,6 +180,8 @@ struct Around {
 
 #[derive(Default)]
 struct Letters {
+    /// As in the theme
+    subpixels: Option<bool>,
     glyphs: Arc<Glyphs>,
     shadow: Option<(Color, Arc<Glyphs>)>,
 }
@@ -175,6 +191,7 @@ struct Letters {
 pub struct Kept {
     masks: HashMap<(AssetId<Image>, [u32; 4]), Arc<Mask>>,
     letters: EntityHashMap<Letters>,
+    fine: Fine,
     /// How many there were after the last time that someone has looked
     checked: usize,
 }
@@ -244,7 +261,8 @@ pub fn collect(
     let mut spaces: EntityHashMap<Space> = targets.iter().map(space).collect();
     if let Some((main, target)) = main.and_then(|m| Some((m, targets.get(&m)?))) {
         for (plane, rank) in planes(parts, target).iter().zip(0..) {
-            if software.is_direct {
+            // What is tilted needs a picture in any case.
+            if software.is_direct && plane.tilt.is_none() {
                 let space = plane.space(main, target, rank);
                 spaces.insert(plane.layer.camera, space);
                 continue;
@@ -339,11 +357,13 @@ fn around_of(parts: &Parts, entity: Entity, known: &mut EntityHashMap<Around>) -
     Some(around)
 }
 
-/// Where a layer at the top level is, which is behind everything else. They are in space, but drawn without perspective.
+/// Where a layer at the top level is, which is behind everything else. They are in space.
 struct Plane<'a> {
     layer: &'a LayerRender,
     /// From the pixels of its picture to those of the camera
     place: Affine2,
+    /// If it is tilted, so that a part of it is farther away: where it is, and from there to the pixels of its picture
+    tilt: Option<(IVec2, Vec2, Mat3)>,
     size: Vec2,
     opacity: f32,
 }
@@ -395,6 +415,14 @@ fn planes<'a>(parts: &'a Parts, target: &Target) -> Vec<Plane<'a>> {
         }
         let plane = Plane {
             layer,
+            tilt: tilt(
+                place,
+                &to_camera,
+                size,
+                (layer.width, layer.height),
+                focus,
+                middle,
+            ),
             place: Affine2 {
                 matrix2: matrix,
                 translation: corner,
@@ -408,11 +436,72 @@ fn planes<'a>(parts: &'a Parts, target: &Target) -> Vec<Plane<'a>> {
     found.into_iter().map(|(_, plane)| plane).collect()
 }
 
+/// How a layer that is `logical` large, and whose picture has `size` pixels, is seen if it isn't parallel to the picture of the
+/// camera. `focus` is how many pixels away from it the camera is, and `middle` is where it looks to.
+fn tilt(
+    place: &GlobalTransform,
+    to_camera: &Mat4,
+    size: Vec2,
+    logical: (u32, u32),
+    focus: f32,
+    middle: Vec2,
+) -> Option<(IVec2, Vec2, Mat3)> {
+    let logical = Vec2::new(logical.0 as f32, logical.1 as f32) * crate::WORLD_SCALE;
+    let at = |x: f32, y: f32| {
+        let at = Vec2::new(x - 0.5, 0.5 - y) * logical;
+        to_camera.transform_point3(place.transform_point(at.extend(0.0)))
+    };
+    let corner = at(0.0, 0.0);
+    let (right, down) = (
+        (at(1.0, 0.0) - corner) / size.x,
+        (at(0.0, 1.0) - corner) / size.y,
+    );
+    let far = -at(0.5, 0.5).z;
+    let differs = (right.z * size.x).abs() + (down.z * size.y).abs();
+    if far <= 0.01 || differs * size.max_element() < 0.25 * far {
+        // No pixel of it would be elsewhere.
+        return None;
+    }
+    // A point is divided by how far away it is afterwards.
+    let seen = |v: Vec3| {
+        let (x, y) = (focus * v.x - middle.x * v.z, -focus * v.y - middle.y * v.z);
+        Vec3::new(x, y, -v.z)
+    };
+    let matrix = Mat3::from_cols(seen(right), seen(down), seen(corner));
+    let corners = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)];
+    let mut found = [Vec2::ZERO; 4];
+    for ((x, y), found) in corners.into_iter().zip(&mut found) {
+        let at = matrix * (Vec2::new(x, y) * size).extend(1.0);
+        if at.z <= 0.01 {
+            return None;
+        }
+        *found = at.truncate() / at.z;
+    }
+    let min = found.into_iter().reduce(Vec2::min).unwrap_or_default();
+    let max = found.into_iter().reduce(Vec2::max).unwrap_or_default();
+    let min = (min - 1.0).floor();
+    if matrix.determinant().abs() < 1e-9 {
+        // One sees it from the side.
+        return None;
+    }
+    let back = matrix.inverse() * Mat3::from_translation(min);
+    let all = (max + 1.0).ceil() - min;
+    // What is in front of the camera counts as more than 0.
+    let side = (back * ((found[0] + found[2]) / 2.0 - min).extend(1.0))
+        .z
+        .signum();
+    Some((min.as_ivec2(), all, back * side))
+}
+
 impl Plane<'_> {
     fn item(&self, pictures: &mut Pictures) -> Item {
-        let half = self.size / 2.0;
+        let (size, tilt) = match self.tilt {
+            Some((_, size, tilt)) => (size, Some(tilt)),
+            None => (self.size, None),
+        };
+        let half = size / 2.0;
         let group = DrawnGroup {
-            size: self.size,
+            size,
             content: Some((pictures.id(self.layer.image.id()), Vec2::ZERO, self.size)),
             opaque: Opaque::default(),
             to_node: Affine2::from_translation(-half),
@@ -421,6 +510,7 @@ impl Plane<'_> {
                 max: half,
                 corners: Corners::default(),
             },
+            tilt,
             opacity: self.opacity,
             clips_corners: false,
             emerge: 1.0,
@@ -434,7 +524,11 @@ impl Plane<'_> {
         };
         let key = (self.layer.plane.to_bits(), 0);
         let look = Look::Group(Box::new(group));
-        Item::new(key, self.place, Clip::all(), look)
+        let place = match self.tilt {
+            Some((min, ..)) => Affine2::from_translation(min.as_vec2()),
+            None => self.place,
+        };
+        Item::new(key, place, Clip::all(), look)
     }
 
     /// What is in it, if it is drawn right into the picture of the main camera
@@ -580,8 +674,9 @@ impl NodeItems<'_, '_, '_> {
             None => background,
         };
         // Without relief, nothing needs to know where the light is.
-        // With only black and white, it would be a few stray dots.
-        let relief = relief.filter(|_| !is_simple && !self.software.is_mono());
+        // With only black and white, it would be a few stray dots, and with few colors, also colored ones around bubbles.
+        let is_rough = self.software.is_mono() || is_bubble && self.software.is_rough();
+        let relief = relief.filter(|_| !is_simple && !is_rough);
         if !background.is_fully_transparent() {
             let look = Look::Fill(Fill {
                 shape,
@@ -907,17 +1002,16 @@ impl NodeItems<'_, '_, '_> {
             }
         }
         let is_see_through = effects.bubble > 0.0 || effects.glass.is_some();
-        // The outlines of dark bubbles are so faint that nothing would be left of them with only black and white.
-        let is_faint = effects.bubble > 0.0
-            && self.software.is_mono()
-            && !crate::style::theme::current().is_light;
+        // The outlines of bubbles are so faint that only dots would be left of them. Light ones are fine in black and white.
+        let is_rough = effects.bubble > 0.0 && self.software.is_rough();
+        let is_light = crate::style::theme::current().is_light;
+        let is_faint = is_rough && !(is_light && self.software.is_mono());
         let has_outline = has_outline || lines.outer.is_some() || lines.inner.is_some();
         if is_see_through && (!has_outline || is_faint) {
             let strength = if self.software.is_simple { 0.8 } else { 0.3 };
             let strength = strength * effects.bubble.clamp(0.5, 1.0);
             // With few colors, a fainter one would be dots, which are for those that can't be used.
-            let is_rough = self.software.paper.is_some_and(|p| !p.is_smooth());
-            let strength = match is_rough && effects.bubble > 0.0 {
+            let strength = match is_rough {
                 true => 1.0,
                 false => strength,
             };
@@ -1108,6 +1202,12 @@ impl NodeItems<'_, '_, '_> {
         }
     }
 
+    /// Whether letters use the strips of pixels, which only makes sense if one that is drawn is one of the display.
+    fn subpixels(&self) -> Option<bool> {
+        let can = self.software.paper.is_none() && self.parts.is_exact();
+        crate::style::theme::current().subpixels.filter(|_| can)
+    }
+
     fn text(&mut self, stack: u32, place: Affine2, clip: &Clip) {
         let parts = self.parts;
         let Ok((info, block, color, marks, dots, shadow)) = parts.texts.get(self.entity) else {
@@ -1119,11 +1219,13 @@ impl NodeItems<'_, '_, '_> {
             parts.sections.get(entity).ok()
         };
         let shadow = shadow.filter(|s| !s.color.is_fully_transparent());
+        let subpixels = self.subpixels();
         let is_new = info.is_changed()
             || color.is_changed()
             || opacity < 1.0
             || self.kept.letters.get(&self.entity).is_none_or(|l| {
-                l.glyphs.0.len() != info.glyphs.len()
+                l.subpixels != subpixels
+                    || l.glyphs.0.len() != info.glyphs.len()
                     || l.shadow.as_ref().map(|s| s.0) != shadow.map(|s| s.color)
             })
             || (block.entities().iter())
@@ -1138,6 +1240,18 @@ impl NodeItems<'_, '_, '_> {
                     of_last = light(section(last).map_or(color.0, |s| s.0.0), opacity);
                 }
                 let at = glyph.position - atlas.rect.size() / 2.0;
+                let fine = subpixels
+                    .filter(|_| atlas.is_alpha_mask)
+                    .and_then(|is_bgr| {
+                        let font = info.fonts.get(glyph.font_index as usize)?;
+                        self.kept.fine.glyph(font, glyph.glyph, is_bgr)
+                    });
+                if let Some((mask, offset)) = fine {
+                    let at = at - atlas.offset + offset;
+                    let color = of_last;
+                    glyphs.push(Glyph { mask, at, color });
+                    continue;
+                }
                 let mask = mask(
                     &mut self.kept.masks,
                     &parts.images,
@@ -1160,6 +1274,7 @@ impl NodeItems<'_, '_, '_> {
                 (s.color, Arc::new(Glyphs(all.collect())))
             });
             let letters = Letters {
+                subpixels,
                 glyphs: Arc::new(Glyphs(glyphs)),
                 shadow,
             };
@@ -1222,6 +1337,46 @@ impl NodeItems<'_, '_, '_> {
                 self.put((stack, order::LINES), place, clip, look);
             }
         }
+    }
+}
+
+/// Letters with a part for each strip of a pixel
+#[derive(Default)]
+struct Fine {
+    context: bevy::text::subpixels::FineCx,
+    /// The fonts that these are of
+    fonts: Vec<GlyphFont>,
+    known: HashMap<(usize, u16, bool), Option<(Arc<Mask>, Vec2)>>,
+}
+
+impl Fine {
+    /// More than someone sees at once, also in Chinese
+    const MOST: usize = 8192;
+
+    /// What it looks like, and where that is from where the letter begins
+    fn glyph(&mut self, font: &GlyphFont, glyph: u16, is_bgr: bool) -> Option<(Arc<Mask>, Vec2)> {
+        if self.known.len() > Self::MOST {
+            self.known.clear();
+            self.fonts.clear();
+        }
+        let at = self.fonts.iter().position(|known| known == font);
+        let at = at.unwrap_or_else(|| {
+            self.fonts.push(font.clone());
+            self.fonts.len() - 1
+        });
+        let known = self.known.entry((at, glyph, is_bgr));
+        known
+            .or_insert_with(|| {
+                let drawn = self.context.glyph(font, glyph)?;
+                let mask = Mask::Thirds {
+                    width: drawn.width,
+                    parts: drawn.parts,
+                    is_bgr,
+                };
+                let at = Vec2::new(drawn.left as f32, drawn.top as f32);
+                Some((Arc::new(mask), at))
+            })
+            .clone()
     }
 }
 

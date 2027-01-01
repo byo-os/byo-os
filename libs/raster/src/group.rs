@@ -1,7 +1,7 @@
 //! Puts something that was drawn on its own on top of what is behind it, with effects. The same as `group.wesl` of the
 //! compositor, so a change there belongs here, too.
 
-use glam::{Affine2, Vec2, Vec3, Vec4, Vec4Swizzles, vec2};
+use glam::{Affine2, Mat3, Vec2, Vec3, Vec3Swizzles, Vec4, Vec4Swizzles, vec2};
 
 use crate::paint::Surfaces;
 use crate::pixmap::Pixmap;
@@ -21,6 +21,9 @@ pub struct Group {
     pub to_node: Affine2,
     /// The node, with its middle at 0
     pub node: RoundBox,
+    /// From a place to pixels of the content, if it is tilted in space, so that what is farther away is smaller. Nothing but
+    /// the opacity counts then.
+    pub tilt: Option<Mat3>,
     pub opacity: f32,
     pub clips_corners: bool,
     /// How much of it has come out of a slot, and whether it isn't bent on the way
@@ -136,6 +139,23 @@ impl Group {
             && self.inner.0.w <= 0.0
     }
 
+    /// Where a part of the content is, as `min` and `max`
+    pub fn place_of(&self, min: Vec2, max: Vec2) -> (Vec2, Vec2) {
+        let Some(tilt) = self.tilt else {
+            return (min, max);
+        };
+        let back = tilt.inverse();
+        let corners = [min, vec2(max.x, min.y), max, vec2(min.x, max.y)];
+        let corners = corners.map(|at| {
+            let at = back * at.extend(1.0);
+            at.xy() / at.z
+        });
+        let least = corners.into_iter().reduce(Vec2::min).unwrap_or_default();
+        let most = corners.into_iter().reduce(Vec2::max).unwrap_or_default();
+        // Pixels next to it have a bit of it.
+        (least - 1.0, most + 1.0)
+    }
+
     pub(crate) fn with<'a>(&'a self, surfaces: &'a Surfaces) -> Drawn<'a> {
         let content = self.content.and_then(|(id, min, size)| {
             let image = surfaces.get(&id)?;
@@ -227,9 +247,54 @@ impl Drawn<'_> {
         result
     }
 
+    /// What one sees of the content if it is tilted
+    fn tilted(&self, tilt: &Mat3, p: Vec2) -> Vec4 {
+        let Some((image, _, size)) = self.content else {
+            return Vec4::ZERO;
+        };
+        let at = *tilt * p.extend(1.0);
+        if at.z <= 1e-6 {
+            // It would be behind whoever looks at it.
+            return Vec4::ZERO;
+        }
+        let (at, far) = (at.xy() / at.z, at.z);
+        // How far one gets in the content with one pixel to the right, and one down
+        let right = (tilt.x_axis.xy() - at * tilt.x_axis.z) / far;
+        let down = (tilt.y_axis.xy() - at * tilt.y_axis.z) / far;
+        // How many pixels away from it the edges are
+        let pace = vec2(right.x.hypot(down.x), right.y.hypot(down.y)).max(Vec2::splat(1e-4));
+        let inside = (at.min(size - at) / pace + 0.5).clamp(Vec2::ZERO, Vec2::ONE);
+        let covered = inside.x * inside.y;
+        if covered <= 0.0 {
+            return Vec4::ZERO;
+        }
+        // Where it is smaller, a pixel is all that it covers.
+        let count = |step: Vec2| step.length().ceil().clamp(1.0, 8.0);
+        let (across, along) = (count(right), count(down));
+        let mut sum = Vec4::ZERO;
+        for y in 0..along as u32 {
+            for x in 0..across as u32 {
+                let part = vec2(x as f32 + 0.5, y as f32 + 0.5) / vec2(across, along) - 0.5;
+                let at = at + right * part.x + down * part.y;
+                sum += bilinear(image, at.clamp(Vec2::splat(0.5), size - 0.5));
+            }
+        }
+        sum * covered / (across * along)
+    }
+
+    /// Its picture, if there is nothing to do but to copy the pixels, where it is, how large, and its opacity
+    pub fn pixels(&self) -> Option<(&Pixmap, Vec2, Vec2, f32)> {
+        let is_as_it_is = self.is_exact && self.group.tilt.is_none() && !self.group.clips_corners;
+        let (image, min, size) = self.content.filter(|_| is_as_it_is)?;
+        Some((image, min, size, self.group.opacity))
+    }
+
     /// With an opacity and round corners only
     #[inline(always)]
     pub fn simple(&self, p: Vec2) -> Vec4 {
+        if let Some(tilt) = &self.group.tilt {
+            return self.tilted(tilt, p) * self.group.opacity;
+        }
         let mut color = self.content(p) * self.group.opacity;
         if self.group.clips_corners && color.w > 0.0 {
             let at = self.group.to_node.transform_point2(p);

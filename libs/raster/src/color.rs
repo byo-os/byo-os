@@ -82,6 +82,19 @@ impl Light {
         self.encode(color + self.decode(pixel) * (1.0 - color.w))
     }
 
+    /// The same with another share of the color for each of red, green and blue
+    #[inline(always)]
+    pub fn over_thirds(self, pixel: u32, color: Vec4, shares: [u8; 3]) -> u32 {
+        let [r, g, b] = shares.map(|share| f32::from(share) * (1.0 / 255.0));
+        let mean = (r + g + b) * (1.0 / 3.0);
+        // There is only one alpha, so this only works on top of something opaque.
+        if pixel < 0xff00_0000 {
+            return self.over(pixel, color * mean);
+        }
+        let shares = Vec4::new(r, g, b, mean);
+        self.encode(color * shares + self.decode(pixel) * (1.0 - shares * color.w))
+    }
+
     /// The same for a row of them
     pub fn fill(self, row: &mut [u32], color: Vec4) {
         if color.w >= 0.999 {

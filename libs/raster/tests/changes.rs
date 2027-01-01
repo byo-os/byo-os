@@ -157,6 +157,7 @@ fn with_glass(items: Vec<Item>, step: u32, seed: u64) -> Vec<Item> {
         let steps = if i == 1 { step as f32 } else { 0.0 };
         let at = vec2(20.0 + 50.0 * i as f32, 90.0 - 30.0 * i as f32 + 4.0 * steps);
         let glass = Group {
+            tilt: None,
             size,
             content: None,
             opaque: Opaque::default(),
@@ -322,6 +323,7 @@ fn glass_sees_what_is_behind_it() {
     let part = IRect::new(30, 40, 170, 120);
     let capture = Capture { to: vec![(5, 6.0)] };
     let glass = Group {
+        tilt: None,
         size: vec2(100.0, 50.0),
         content: None,
         opaque: Opaque::default(),
@@ -382,4 +384,41 @@ fn glass_sees_what_is_behind_it() {
     );
     assert!(drawn.contains(&IRect::new(47, 52, 153, 108)));
     assert_eq!(picture, right);
+}
+
+/// A window with a border, which is in front of a list that scrolls in it, and a button that always has another color
+#[test]
+fn scrolling_draws_little() {
+    let clip = Clip {
+        rect: IRect::new(10, 20, 190, 150),
+        shapes: Vec::new(),
+    };
+    let one = |key, at: Vec2, size: Vec2, kind, clip: Option<&Clip>, color| {
+        item(&Thing {
+            key,
+            at,
+            size,
+            kind,
+            color,
+            scrolls: false,
+            clip: clip.cloned(),
+        })
+    };
+    let (gray, blue) = (Vec4::new(0.2, 0.2, 0.2, 1.0), Vec4::new(0.1, 0.2, 0.9, 1.0));
+    let drawn = |y: f32| {
+        let mut items = vec![one(3, vec2(5.0, 5.0), vec2(190.0, 150.0), 0, None, gray)];
+        for i in 0..20_u64 {
+            let at = vec2(20.0, 20.0 + 12.0 * i as f32 - y);
+            items.push(one(10 + i, at, vec2(70.0, 10.0), 5, Some(&clip), blue));
+        }
+        let color = Vec4::new(y / 100.0, 0.5, 0.5, 1.0);
+        items.push(one(60, vec2(100.0, 60.0), vec2(20.0, 10.0), 0, None, color));
+        items.push(one(90, vec2(5.0, 5.0), vec2(190.0, 150.0), 3, None, blue));
+        items
+    };
+    let change = changes(&drawn(20.0), &drawn(24.0), IRect::new(0, 0, 200, 160), true);
+    let (to, by) = change.shift.expect("nothing has moved");
+    assert_eq!(by, glam::IVec2::new(0, -4));
+    assert!(to.area() > 6000, "{}", to.area());
+    assert!(change.damage.area() < 1500, "{}", change.damage.area());
 }

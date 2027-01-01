@@ -19,6 +19,7 @@ mod paper;
 mod photo;
 mod pixmap;
 mod region;
+mod scale;
 mod shape;
 mod soften;
 mod stamp;

@@ -442,6 +442,7 @@ impl GroupMaterial {
         });
         let (min, size) = place(p.content);
         let group = byo_raster::Group {
+            tilt: None,
             size: p.quad.zw(),
             content: (p.has_content > 0.0).then(|| (id(&self.content), min, size)),
             opaque: byo_raster::Opaque::default(),

@@ -257,12 +257,17 @@ impl Painter {
         }
         self.kept
             .clean(MOST_KEPT, |entity| world.get_entity(entity).is_ok());
-        let cameras = self.cameras(world);
-        self.canvases
-            .retain(|camera, _| cameras.iter().any(|c| c.entity == *camera));
+        let is_direct = world.resource::<Software>().is_direct;
+        let mut cameras = self.cameras(world);
         let main = cameras.iter().find(|c| c.is_main).map(|c| c.entity);
         let targets = cameras.iter().map(|c| (c.entity, c.target)).collect();
         let mut found = self.find(world, &targets, main);
+        if is_direct {
+            // The others are part of the picture of the main one. Only what is tilted has its own.
+            cameras.retain(|c| !c.is_layer || found.contains_key(&c.entity));
+        }
+        self.canvases
+            .retain(|camera, _| cameras.iter().any(|c| c.entity == *camera));
         let collected = started.elapsed();
 
         let mut blurs: HashMap<u64, Vec<(Entity, ShadowBlur)>> = HashMap::new();
@@ -346,7 +351,6 @@ impl Painter {
 
     /// The cameras that draw something, in the order in which they do it
     fn cameras(&mut self, world: &mut World) -> Vec<Seen> {
-        let is_direct = world.resource::<Software>().is_direct;
         let clear = world
             .get_resource::<ClearColor>()
             .map_or(Color::BLACK, |c| c.0);
@@ -362,8 +366,7 @@ impl Painter {
         ), Without<Shows>>();
         let mut found = Vec::new();
         for (entity, camera, target, drawing, space, is_main) in cameras.iter(world) {
-            // These are part of the picture of the main one.
-            if !camera.is_active || (is_direct && layers.contains(&entity)) {
+            if !camera.is_active {
                 continue;
             }
             let image = match target {
@@ -395,6 +398,7 @@ impl Painter {
                 entity,
                 order: camera.order,
                 is_main,
+                is_layer: layers.contains(&entity),
                 // What is behind everything is never the desktop of someone else.
                 clear: if is_main { clear | 0xff00_0000 } else { clear },
                 image: image.filter(|_| !is_main),
@@ -620,6 +624,7 @@ impl Painter {
                 let mut add = |id: u64, min: Vec2, size: Vec2| {
                     for part in news.get(&id).into_iter().flatten() {
                         let (from, to) = (min + part.min * size, min + part.max * size);
+                        let (from, to) = group.place_of(from, to);
                         let new = around(place, from, to).intersect(&bounds);
                         if !new.is_empty() {
                             item.news.push(new);
@@ -633,6 +638,7 @@ impl Painter {
                     add(shadow.image, shadow.at.0, shadow.at.1);
                 }
                 if let Some((id, min, size)) = group.content
+                    && group.tilt.is_none()
                     && let Some(pixels) = self.surfaces.get(&id)
                 {
                     let canvases = self.canvases.values();
@@ -900,6 +906,7 @@ struct Seen {
     entity: Entity,
     order: isize,
     is_main: bool,
+    is_layer: bool,
     clear: u32,
     /// What it draws into, if others use that
     image: Option<AssetId<Image>>,

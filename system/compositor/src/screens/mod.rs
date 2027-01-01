@@ -150,6 +150,8 @@ pub struct Screen {
     pub turn: u8,
     /// Whether it can show more than white, and does
     pub light: Light,
+    /// How many pixels of the window are one of `pixels`, in each direction
+    pub zoom: f32,
 }
 
 /// A window has got a number, which never changes.
@@ -314,7 +316,7 @@ impl Screens {
         let min = Vec2::new(screen.place.x as f32, screen.place.y as f32);
         let back = (4 - screen.turn % 4) % 4;
         let content = turned_size(part.size().as_vec2(), screen.turn);
-        let at = to_content((at - min) * screen.shown, content, back);
+        let at = to_content((at - min) * screen.in_window(), content, back);
         Some((window, part.min.as_vec2() + at, screen.turn))
     }
 
@@ -335,6 +337,7 @@ impl Screens {
             orientation: None,
             turn: 0,
             light: Light::default(),
+            zoom: 1.0,
         };
         Self {
             all: vec![only],
@@ -345,6 +348,12 @@ impl Screens {
     /// How many pixels a logical one has at a point
     pub fn scale_at(&self, point: Vec2) -> f32 {
         self.at(point).map_or(1.0, |s| s.shown)
+    }
+
+    /// How many pixels of a window are one that is drawn
+    pub fn zoom_of(&self, window: Entity) -> f32 {
+        let is_it = |s: &&Screen| matches!(s.source, Source::Window(w, _) if w == window);
+        self.all.iter().find(is_it).map_or(1.0, |s| s.zoom)
     }
 
     pub fn finger(&self, id: u64) -> Vec2 {
@@ -382,7 +391,7 @@ impl Screens {
         let (screen, part) = parts.min_by(|a, b| far(a.1).total_cmp(&far(b.1)))?;
         let min = Vec2::new(screen.place.x as f32, screen.place.y as f32);
         let at = turn::to_content(at - part.min.as_vec2(), part.size().as_vec2(), screen.turn);
-        let mut new = min + at / screen.shown;
+        let mut new = min + at / screen.in_window();
         if let Some((left, right)) = self.region(screen) {
             // Not halfway between two, where it would be on both
             new.x = new.x.clamp(left + 1.0, right - 1.0);
@@ -392,6 +401,11 @@ impl Screens {
 }
 
 impl Screen {
+    /// How many pixels of its window there are for a logical one
+    pub fn in_window(&self) -> f32 {
+        self.shown * self.zoom
+    }
+
     /// What it shows in pixels that are drawn
     pub fn drawn(&self, density: f32) -> Rect {
         let [x, y, right, bottom] = [
@@ -645,7 +659,8 @@ pub fn arrange(
             };
             vec![(monitor.or_else(only).unwrap_or_default(), all)]
         });
-        let base = window.resolution.base_scale_factor();
+        let zoom = settings.zoom();
+        let base = (window.resolution.base_scale_factor() / zoom).max(1.0);
         let own_name = of.map(|of| of.screen.clone());
         let mut shown_first = None;
         for (i, (plug, part)) in parts.into_iter().enumerate() {
@@ -668,7 +683,8 @@ pub fn arrange(
                 rendering: settings.rendering.clone(),
                 ..default()
             };
-            let shown = Scale::new(base, part.size(), &own).shown;
+            let pixels = (part.size().as_vec2() / zoom).ceil().as_uvec2();
+            let shown = Scale::new(base, pixels, &own).shown;
             shown_first.get_or_insert(shown);
             let hdr = wish.and_then(|w| w.hdr.as_deref());
             let hdr = hdr.or(settings.hdr.as_deref());
@@ -676,10 +692,10 @@ pub fn arrange(
                 id,
                 name,
                 source: Source::Window(*entity, part),
-                pixels: part.size(),
+                pixels,
                 base,
                 shown,
-                place: place(wish, part.size(), shown),
+                place: place(wish, pixels, shown),
                 device: None,
                 cutout: None,
                 orientation: None,
@@ -688,6 +704,7 @@ pub fn arrange(
                     Some(_) => Light::default(),
                     None => lights.of(*entity, hdr),
                 },
+                zoom,
             };
             found.push(Found {
                 screen,
@@ -695,8 +712,8 @@ pub fn arrange(
             });
         }
         // Bevy divides the places of pointers and fingers by it.
-        let shown = shown_first.unwrap_or(base);
-        let instead = (shown != base).then_some(shown);
+        let shown = shown_first.unwrap_or(base) * zoom;
+        let instead = (shown != window.resolution.base_scale_factor()).then_some(shown);
         if window.resolution.scale_factor_override() != instead {
             window.resolution.set_scale_factor_override(instead);
         }
@@ -732,6 +749,7 @@ pub fn arrange(
                 orientation: None,
                 turn: 0,
                 light: Light::default(),
+                zoom: 1.0,
                 id,
             },
             has_place: wish.is_some_and(|w| w.x.is_some()),
@@ -803,17 +821,18 @@ pub fn arrange(
             window.resolution.set_physical_resolution(size.y, size.x);
         }
         (screen.turn, screen.orientation) = (next.turn, next.orientation);
-        let pixels = turned_size(part.size().as_vec2(), next.turn);
+        let pixels = turned_size((part.size().as_vec2() / screen.zoom).ceil(), next.turn);
         screen.pixels = pixels.as_uvec2();
         let size = pixels.as_dvec2() / f64::from(screen.shown);
         (screen.place.width, screen.place.height) = (size.x, size.y);
+        let in_window = screen.in_window();
         if next.held != 0
             && let Some(cutout) = &mut screen.cutout
             && let Some(place) = Place::parse(cutout, ' ')
         {
             // A window that is turned has its new shape already.
             let size = turned_size(part.size().as_vec2(), next.held + next.turn);
-            *cutout = turn::turned_place(place, size / screen.shown, next.held).to_prop();
+            *cutout = turn::turned_place(place, size / in_window, next.held).to_prop();
         }
     }
     let mut new = put(found);
@@ -828,7 +847,9 @@ pub fn arrange(
     let has_copies = copies.iter().any(is_of_screen);
     let is_plane = new.len() > 1 || has_virtuals || has_copies || turns.needs_picture() || is_hdr
         // The GPU only shows a picture then, and the main camera has to leave the window to it.
-        || ours.is_uploaded();
+        || ours.is_uploaded()
+        // Drawn with fewer pixels than there are, each of which then becomes several
+        || new.iter().any(|s| s.zoom > 1.0);
     let old = screens.plane.take().filter(|_| !has_new_picture);
     if is_plane && !new.is_empty() {
         let is_composited = settings.rendering.as_deref() == Some("composited");
@@ -976,6 +997,9 @@ fn tell_screens(
             props.extend(screen.cutout.as_deref().map(|c| Prop::val("cutout", c)));
             props.extend(screen.orientation.map(|o| Prop::val("orientation", o)));
             props.extend(screen.light.to_props());
+            props.extend(
+                (screen.zoom > 1.0).then(|| Prop::val("pixel-size", screen.zoom.to_string())),
+            );
             props.extend(is_paper.then(|| Prop::flag("paper")));
             props.extend(drawn.clone());
             match screen.source {
@@ -1035,6 +1059,7 @@ mod tests {
                 orientation: None,
                 turn: 0,
                 light: Light::default(),
+                zoom: 1.0,
             },
             has_place: at.is_some(),
         }

@@ -368,7 +368,7 @@ const FIRST_BACK: &str = "#3b82f6";
 
 /// From how many pixels on text is large enough to be smooth, as on old systems
 const LARGE_TEXT: &str = "18";
-const SMOOTHING: &str = "on=Always\n18=Only large text\noff=Never";
+const SMOOTHING: &str = "on=Always\nsubpixel=Sharper on LCDs\n18=Only large text\noff=Never";
 
 /// What makes everything easier to see, also on the page for that
 pub fn reading(look: &[Prop], page: &mut Page) {

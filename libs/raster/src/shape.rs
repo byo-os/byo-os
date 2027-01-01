@@ -73,6 +73,17 @@ pub struct RoundBox {
     pub corners: Corners,
 }
 
+impl From<(Vec2, Vec2)> for RoundBox {
+    /// A box without round corners
+    fn from((min, max): (Vec2, Vec2)) -> Self {
+        Self {
+            min,
+            max,
+            corners: Corners::default(),
+        }
+    }
+}
+
 impl RoundBox {
     pub fn new(size: Vec2, corners: Corners) -> Self {
         Self {
@@ -865,6 +876,13 @@ impl Around {
 pub enum Mask {
     /// How much of each pixel it covers
     Alpha { width: u32, alpha: Vec<u8> },
+    /// The same for each third of a pixel, as the red, green and blue strips of a display are at different places. With
+    /// `is_bgr`, the blue one is the first. `width` is in whole pixels.
+    Thirds {
+        width: u32,
+        parts: Vec<u8>,
+        is_bgr: bool,
+    },
     /// It has colors itself, such as an emoji. They are multiplied by alpha.
     Color(Pixmap),
 }
@@ -874,6 +892,10 @@ impl Mask {
         match self {
             Self::Alpha { width, alpha } => {
                 let height = alpha.len() as u32 / (*width).max(1);
+                vec2(*width as f32, height as f32)
+            }
+            Self::Thirds { width, parts, .. } => {
+                let height = parts.len() as u32 / (*width * 3).max(1);
                 vec2(*width as f32, height as f32)
             }
             Self::Color(pixels) => pixels.size().as_vec2(),

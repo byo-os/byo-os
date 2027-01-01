@@ -52,6 +52,22 @@ With `text-smoothing=off` of [`appearance`](../../services/DESKTOP.md#appearance
 what Windows and Mac OS did when they began to have smooth text. This works with and without a GPU, and only makes sense on displays that aren't sharp. Text can become a bit wider
 or narrower, as each letter is a whole number of pixels wide. Text that is scaled or turned looks rough.
 
+### With the strips of an LCD
+
+A pixel of most LCDs is a red, a green and a blue strip next to each other. With `text-smoothing=subpixel`, letters have another edge for each of them, which makes
+them sharper from left to right, as ClearType of Windows did. `subpixel-bgr` is for displays whose blue strip is the first. Nothing finds that out, so it is never
+on by itself. It makes sense for displays that aren't sharp and have such strips, which most OLEDs and everything that is turned on its side don't.
+
+It only works [without a GPU](SOFTWARE.md). With one, text is as usual, as Bevy gives each pixel of a letter one alpha, and another one for each color would need another
+way to blend, and groups that know it, too. Letters are as usual, too, where the strips would be at the wrong places:
+
+- if a picture is made smaller for the display, or pixels are [larger](SCALE.md#larger-pixels), or the screen or the text is turned
+- in parts of groups with nothing opaque behind them, as there is only one alpha
+- on paper and with few colors
+
+Each letter begins at a third of a pixel, so the space between them is more even. What a third covers is spread over five of them, as in FreeType, as one would see colors otherwise.
+A screenshot has the colors, too, which look wrong if it is enlarged.
+
 ## Marks
 
 What is drawn behind or over text without changing where anything is:

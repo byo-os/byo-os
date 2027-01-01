@@ -371,7 +371,7 @@ theirs in the window, too.
 | `contrast`       | `high`, for those who need it                          |
 | `reduced-motion` | A flag: nothing should move unless it has to           |
 | `text-scale`     | How much larger text should be, such as `1.2`. The compositor does that by itself |
-| `text-smoothing` | With `off`, letters are made of whole pixels. With a number, such as `18`, only those smaller than that many pixels of the screen are, as on old systems. The compositor does that by itself, see [`TEXT.md`](../system/compositor/TEXT.md#without-smooth-edges) |
+| `text-smoothing` | With `off`, letters are made of whole pixels. With a number, such as `18`, only those smaller than that many pixels of the screen are, as on old systems. With `subpixel`, they use the strips of the pixels of an LCD. The compositor does that by itself, see [`TEXT.md`](../system/compositor/TEXT.md#without-smooth-edges) |
 | `icon-theme`     | Icons of apps, files and folders: the name of a folder with an icon theme. A theme can recommend one, which counts if nobody has chosen any |
 | `app-icon-shape`, `app-icon-background`, `app-icon-shading` | What is behind icons of apps, see [`ICONS.md`](icons/ICONS.md#shapes). Only `byo-icons` needs them |
 | `symbol-theme`   | The same for what is in toolbars, buttons and sidebars: `Nudge`, `NudgeFlat` or `NudgeMonochrome`, see [`ICONS.md`](icons/ICONS.md#themes) |

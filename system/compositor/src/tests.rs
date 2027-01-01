@@ -4963,6 +4963,34 @@ fn a_screen_shows_hdr_while_there_is_some() {
 }
 
 /// Open one more window next to the first one, and have the camera draw both.
+/// Each pixel that is drawn is four of the window, and pointers are still where they are seen.
+#[test]
+fn larger_pixels() {
+    let mut app = app();
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera>>();
+    let camera = cameras.iter(world).next().unwrap();
+    world.entity_mut(camera).insert(screens::MainCamera);
+    send(&mut app, "+display-settings d pixel-size=2");
+    app.update();
+    let screens = app.world().resource::<screens::Screens>();
+    let only = screens.main().unwrap();
+    assert_eq!((only.pixels, only.shown), (UVec2::new(640, 360), 1.0));
+    assert_eq!((only.place.width, only.place.height), (640.0, 360.0));
+    assert!(screens.plane().is_some_and(|p| p.density == 1.0));
+    let world = app.world_mut();
+    let mut windows = world.query::<&Window>();
+    assert_eq!(windows.single(world).unwrap().scale_factor(), 2.0);
+    let mut shows = world.query::<&screens::Shows>();
+    let parts = &shows.single(world).unwrap().parts;
+    assert_eq!((parts[0].ratio, parts[0].offset), (0.5, Vec2::ZERO));
+    send(&mut app, "@display-settings d ~pixel-size");
+    app.update();
+    let screens = app.world().resource::<screens::Screens>();
+    assert_eq!(screens.main().unwrap().pixels, UVec2::new(1280, 720));
+    assert!(screens.plane().is_none());
+}
+
 fn second_screen(app: &mut App) -> Entity {
     let world = app.world_mut();
     let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();

@@ -117,7 +117,7 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 | `appearance` | `appearance settings:look`    | see [Appearance](../DESKTOP.md#appearance) |
 | `keys`       | `key-bindings settings:keys`  | `style`, `text-editing` and `keyboard-navigation`, see below |
 | `region`     | `region settings:region`      | `country`, `clock`, `date`, `first-day`, `temperature` and `units`, see below. It is always there |
-| `display`    | `display-settings settings:display` | `scale` and `rendering`, see [`SCALE.md`](../../system/compositor/SCALE.md), `renderer` and `colors`, see [`SOFTWARE.md`](../../system/compositor/SOFTWARE.md#while-it-runs), and `hdr`, see [`COLOR.md`](../../system/compositor/COLOR.md). It is only there if one of them is set |
+| `display`    | `display-settings settings:display` | `scale` and `rendering`, see [`SCALE.md`](../../system/compositor/SCALE.md), `renderer` and `colors`, see [`SOFTWARE.md`](../../system/compositor/SOFTWARE.md#while-it-runs), `pixel-size`, see [`SCALE.md`](../../system/compositor/SCALE.md#larger-pixels), and `hdr`, see [`COLOR.md`](../../system/compositor/COLOR.md). It is only there if one of them is set |
 |              | `screen-settings settings:screen-<name>` | One for each entry of the list `screens`, such as `dp-1 x=0 y=0 scale=1.5 main` or `dsi-1 device=desktop`, and for each other screen that is a phone, see [`SCREENS.md`](../../system/compositor/SCREENS.md). `.turn` changes its [`orientation`](../../system/compositor/SCREENS.md#orientation) |
 
 `.set settings:look color-scheme=light ~contrast` changes them: `~` goes back to the default.

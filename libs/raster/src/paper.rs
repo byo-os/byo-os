@@ -5,9 +5,9 @@
 
 use std::collections::HashMap;
 use std::ops::Range;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
-use glam::Vec3;
+use glam::{Vec3, Vec4};
 
 use crate::color::{decode, encode, from_srgb, to_srgb};
 use crate::ink::Inks;
@@ -150,6 +150,9 @@ pub struct Paper {
     pub(crate) mixes: HashMap<u32, Mixed>,
     pub(crate) near: Option<Nearest>,
     palette: Option<Palette>,
+    /// The last mixes of inks that were looked for, each at a place that depends on its color. It is
+    /// somewhere else, as everything here would have to be read again for each pixel if a part of it could change.
+    last: Box<Mutex<Vec<(u32, Mixed)>>>,
 }
 
 /// A part of a picture in which colors are mixed in another way. Later ones are in front of earlier ones.
@@ -199,6 +202,7 @@ impl Paper {
             inks,
             near,
             palette: (screen == Screen::Indexed).then(Palette::default),
+            last: Box::default(),
         }
     }
 
@@ -287,30 +291,66 @@ impl Paper {
         let dither = area.map_or(Dither::Even, |a| a.dither);
         let photo = area.and_then(|a| a.photo.as_deref());
         let mut changed = IRect::EMPTY;
+        // Most are like the one before.
         let (mut last, mut made) = (None, Made::Gray(0));
+        let mut tile = Vec::new();
         for y in band.y0..band.y1 {
             let order = order::row(dither, y);
-            let source = &from.row(y as u32)[band.x0 as usize..band.x1 as usize];
-            let row = &mut to.row_mut(y as u32)[band.x0 as usize..band.x1 as usize];
+            let columns = band.x0 as usize..band.x1 as usize;
+            let source = &from.row(y as u32)[columns.clone()];
+            let row = &mut to.row_mut(y as u32)[columns.clone()];
             let own = photo.and_then(|p| p.row(y, band.x0..band.x1));
             // The first and last one that are others
             let mut ends: Option<(i32, i32)> = None;
-            for (i, (old, new)) in row.iter_mut().zip(source).enumerate() {
-                let x = band.x0 + i as i32;
-                let shown = match own {
-                    Some((pixels, shown)) if pixels[i] == *new => shown[i],
-                    _ => {
-                        if last != Some(*new) {
-                            last = Some(*new);
-                            made = self.made(*new, dither);
-                        }
-                        self.pixel(made, order[x as usize % order.len()])
+            let mut note = |from: usize, to: usize| {
+                let (from, to) = (band.x0 + from as i32, band.x0 + to as i32);
+                ends = Some((ends.map_or(from, |e| e.0), to));
+            };
+            // What the last color is in this row, with all dots of the order
+            let mut is_tile = false;
+            let mut start = 0;
+            // Each block ends where the order begins again.
+            while start < source.len() {
+                let first = (columns.start + start) % order.len();
+                let end = (start + order.len() - first).min(source.len());
+                let (new, old) = (&source[start..end], &mut row[start..end]);
+                if own.is_none() && new.iter().fold(0, |all, p| all | (p ^ new[0])) == 0 {
+                    if last != Some(new[0]) {
+                        (last, is_tile) = (Some(new[0]), false);
+                        made = self.made(new[0], dither);
                     }
-                };
-                if *old != shown {
-                    *old = shown;
-                    ends = Some((ends.map_or(x, |e| e.0), x + 1));
+                    if !is_tile {
+                        is_tile = true;
+                        tile.clear();
+                        tile.extend(order.iter().map(|order| self.pixel(made, *order)));
+                    }
+                    let shown = &tile[first..first + new.len()];
+                    if old != shown {
+                        old.copy_from_slice(shown);
+                        note(start, end);
+                    }
+                    start = end;
+                    continue;
                 }
+                let order = &order[first..first + new.len()];
+                for (i, ((old, new), order)) in old.iter_mut().zip(new).zip(order).enumerate() {
+                    let i = start + i;
+                    let shown = match own {
+                        Some((pixels, shown)) if pixels[i] == *new => shown[i],
+                        _ => {
+                            if last != Some(*new) {
+                                (last, is_tile) = (Some(*new), false);
+                                made = self.made(*new, dither);
+                            }
+                            self.pixel(made, *order)
+                        }
+                    };
+                    if *old != shown {
+                        *old = shown;
+                        note(i, i + 1);
+                    }
+                }
+                start = end;
             }
             if let Some((x0, x1)) = ends {
                 changed = changed.union(&IRect::new(x0, y, x1, y + 1));
@@ -348,6 +388,7 @@ impl Paper {
         }
     }
 
+    #[inline(always)]
     fn made(&self, pixel: u32, dither: Dither) -> Made {
         let [b, g, r, _] = pixel.to_le_bytes();
         match self.screen {
@@ -358,6 +399,7 @@ impl Paper {
         }
     }
 
+    #[inline(never)]
     fn indexed(&self, pixel: u32, dither: Dither) -> Made {
         let Some(palette) = &self.palette else {
             return Made::Gray(0);
@@ -399,17 +441,29 @@ impl Paper {
     }
 
     /// The up to three inks that together come closest to a color. If that has another hue, it is a gray instead.
+    #[inline(never)]
     fn mixed(&self, color: [u8; 3]) -> Mixed {
         let [r, g, b] = color;
         let pixel = u32::from_le_bytes([b, g, r, 0xff]);
         if let Some(mixed) = self.known(pixel) {
             return mixed;
         }
-        let (mixed, light) = self.look_for(color, false);
-        match is_other_hue(pixel, encode(light.extend(1.0))) {
-            true => self.look_for(color, true).0,
-            false => mixed,
+        const COUNT: usize = 1 << 13;
+        // Similar colors, which are often in the same picture, get different places.
+        let place = (pixel.wrapping_mul(0x9e37_79b1) >> 19) as usize;
+        let mut last = self.last.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some((known, mixed)) = last.get(place)
+            && *known == pixel
+        {
+            return *mixed;
         }
+        let (mut mixed, light) = self.look_for(color, false);
+        if is_other_hue(pixel, encode(light.extend(1.0))) {
+            mixed = self.look_for(color, true).0;
+        }
+        last.resize(COUNT, (0, Mixed::default()));
+        last[place] = (pixel, mixed);
+        mixed
     }
 
     /// The light of a color, or of the closest one that these inks can make if they can't make that one. Also whether only gray
@@ -462,15 +516,15 @@ impl Paper {
         let (least, most) = (color.iter().min(), color.iter().max());
         let is_gray = is_gray || most.zip(least).is_some_and(|(a, b)| a - b < LEAST_COLOR);
         let is_gray = is_gray && self.inks.iter().filter(|i| is_gray_ink(i.0)).count() > 1;
-        let goal = Vec3::from(color.map(light_of));
         // Steps of dark colors are easier to see.
-        let seen = |c: Vec3| c.map(|v| v.max(0.0).sqrt());
+        let seen = |c: Vec3| Vec3::from_array(c.to_array().map(|v| v.max(0.0).sqrt()));
+        let goal = seen(Vec3::from(color.map(light_of)));
         let mut counts = [0; 16];
         let mut sum = Vec3::ZERO;
         for used in 0..PARTS {
             let kinds = counts.iter().filter(|c| **c > 0).count();
             let after = |ink: usize| (sum + self.inks[ink].1) / (used + 1) as f32;
-            let error = |ink: &usize| (seen(after(*ink)) - seen(goal)).length_squared();
+            let error = |ink: &usize| (seen(after(*ink)) - goal).length_squared();
             let can = (0..self.inks.len())
                 .filter(|i| kinds < 3 || counts[*i] > 0)
                 .filter(|i| !is_gray || is_gray_ink(self.inks[*i].0));
@@ -560,9 +614,10 @@ pub(crate) fn gray(r: u8, g: u8, b: u8) -> u8 {
     if r == g && g == b {
         return r;
     }
-    let light = |v: u8| from_srgb(f32::from(v) / 255.0);
-    let sum = 0.2126 * light(r) + 0.7152 * light(g) + 0.0722 * light(b);
-    (to_srgb(sum) * 255.0).round() as u8
+    let light = crate::color::Light::get();
+    let color = light.decode(u32::from_le_bytes([b, g, r, 0xff]));
+    let sum = color.dot(Vec4::new(0.2126, 0.7152, 0.0722, 0.0));
+    light.encode(Vec4::splat(sum)) as u8
 }
 
 /// What a color becomes

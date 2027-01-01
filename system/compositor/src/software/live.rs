@@ -39,6 +39,11 @@ impl Software {
         }
     }
 
+    /// There are so few colors that smooth edges would only be dots.
+    pub fn is_rough(&self) -> bool {
+        self.paper.is_some_and(|paper| !paper.is_smooth())
+    }
+
     /// What is used if someone has chosen `renderer` and `colors`. A screen that only has `depth` bits for a pixel doesn't get
     /// more colors than that.
     pub fn chosen(

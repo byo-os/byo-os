@@ -1387,6 +1387,7 @@ pub fn reconcile_tty_style(
 pub fn apply_overscroll_offset(
     mut commands: Commands,
     mut physics: ResMut<crate::scroll::ScrollPhysics>,
+    software: Option<Res<crate::software::Software>>,
     view_props_query: Query<&ViewProps>,
     mut scroll_query: Query<&mut ScrollPosition>,
     mut overscroll_query: Query<(
@@ -1437,6 +1438,14 @@ pub fn apply_overscroll_offset(
         let size = computed.size() * computed.inverse_scale_factor() * own;
         let (x, more_x) = ends.place(overscroll.offset_x, size.x);
         let (y, more_y) = ends.place(overscroll.offset_y, size.y);
+        // Without a GPU, pixels that are there already can be moved by whole ones, which is much faster than to draw them again.
+        let whole = |v: f32, more: f32| match computed.inverse_scale_factor() {
+            pixel if software.is_some() && more == 1.0 && pixel > 0.0 => {
+                (v / pixel).round() * pixel
+            }
+            _ => v,
+        };
+        let (x, y) = (whole(x, more_x), whole(y, more_y));
         ui_transform.translation.x = offset(AnimatableProp::TranslateX, x);
         ui_transform.translation.y = offset(AnimatableProp::TranslateY, y);
         ui_transform.scale = own * Vec2::new(more_x, more_y);

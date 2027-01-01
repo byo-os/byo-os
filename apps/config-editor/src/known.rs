@@ -101,7 +101,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 403] = [
+static KEYS: [Known; 404] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -144,8 +144,8 @@ static KEYS: [Known; 403] = [
         "With “off”, shaking the pointer doesn’t make it larger."),
     key("appearance", "pointer-theme", "''", &["", "system"],
         "With “system”, the pointers of the system’s theme are used."),
-    key("appearance", "text-smoothing", "''", &["", "on", "off"],
-        "With “off”, letters are made of whole pixels. A number, such as “18”, is the size in pixels from which on they are smooth."),
+    key("appearance", "text-smoothing", "''", &["", "on", "off", "subpixel", "subpixel-bgr"],
+        "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."),
     key("appearance", "theme", "''", &["", "redmond-classic", "cupertino-classic", "redmond-glass", "redmond-blue", "redmond-vintage", "cupertino-vintage", "cupertino-pinstripe", "mountain-view-classic", "mountain-view-studio", "workstation-classic", "redwood-classic", "menlo-classic", "ceramic", "paper"],
         "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."),
     key("appearance", "theme-accent", "''", &[],
@@ -446,6 +446,8 @@ static KEYS: [Known; 403] = [
         "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."),
     key("display", "colors", "'auto'", &["auto", "all", "565", "555", "256", "64", "16", "cga", "gray16", "gray4", "mono"],
         "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."),
+    key("display", "pixel-size", "1", &[],
+        "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."),
     key("display", "hdr", "'off'", &["auto", "on", "off"],
         "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."),
     key("display", "screens", "[]", &[],
