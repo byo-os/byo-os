@@ -440,6 +440,7 @@ fn windows_of_the_platform_go_where_it_wants() {
     let mut t = start("alone");
     t.send("+native-widgets c:w types='button window'");
     let out = t.send("+window-info w:1 window=p:main title=One app-id=org.x.Paint active");
+    has(&out, "label=\"Quit Paint\" shortcut=Ctrl+Q");
     has(&out, "+menu-item window-min label=Minimize");
     has(&out, "+menu-item window-full");
     for id in ["app-hide", "window-fill", "window-tile", "window-space"] {

@@ -360,3 +360,18 @@ fn it_turns_out_to_be_a_phone() {
     has(&out, "+native-window native");
     assert!(t.window("a").phone.is_some() && t.window("a").native.is_none());
 }
+
+#[test]
+fn control_q_ends_the_app() {
+    let mut t = plain();
+    t.open("a", "app-id=org.byo.Notes width=400 height=300");
+    t.open("b", "app-id=org.byo.Notes width=400 height=300");
+    let keys = "!keydown 0 app_-a-root key=q code=KeyQ mod-ctrl seat=c:s";
+    t.send("+key-bindings s:keys style=pc");
+    let out = t.send(keys);
+    has(&out, "!close 0 app:a");
+    has(&out, "!close 1 app:b");
+    // With its keys, it is ⌘Q.
+    t.send("+key-bindings s:keys style=mac");
+    has_no(&t.send(keys), "!close");
+}
