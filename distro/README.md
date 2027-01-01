@@ -51,6 +51,10 @@ The packages have the same names, except for `byo-os-data`, which is in `byo-os`
 dracut instead of mkinitcpio, which a hook of pacman does for each kernel, and another hook puts our name into `/etc/os-release` again when `filesystem` is updated.
 It is always as new as the day it was made on, and only for `x86_64`.
 
+## Before an update
+
+On btrfs, Ubuntu and Arch keep the system as it was before each update, and have it in the menu of the boot loader. See [`SNAPSHOTS.md`](SNAPSHOTS.md).
+
 ## NixOS
 
 [`flake.nix`](../flake.nix) has all of it, so nothing but Nix is needed:
