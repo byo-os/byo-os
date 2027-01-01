@@ -393,8 +393,8 @@ impl App {
     fn command(&mut self, command: Command) -> bool {
         if let Command::Response { props, .. } = &command {
             if let Some(why) = get(props, "error") {
-                let alert =
-                    Alert::new(tr!("Disk Utility couldn’t be opened.")).text(&plain::line(why, 200));
+                let alert = Alert::new(tr!("Disk Utility couldn’t be opened."))
+                    .text(&plain::line(why, 200));
                 self.alert(alert, "said");
             }
             return true;
