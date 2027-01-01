@@ -6,98 +6,526 @@ msgstr ""
 "Language: id\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "Program"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "Kamus"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "Suara"
+
+#: libs/kit/src/component/list.rs
+msgid "Speech Models"
+msgstr "Model Ucapan"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "Font"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "“{name}” memerlukan URL https, SHA-256, dan nama"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "Instal {name} untuk {to}, dengan menjalankan {command} di terminal."
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "Instal {name} untuk {to}. Tersedia di {website}."
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "Perintah ini memerlukan Homebrew, yang belum diinstal. Anda bisa mendapatkannya dari brew.sh."
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "Perubahan tidak diotorisasi."
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "Sistem Anda tidak memiliki cara untuk meminta kata sandi di sini."
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "Kesalahan tidak diketahui"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "Sistem mungkin akan meminta kata sandi terlebih dahulu."
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "Menghentikan…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "Penginstalan tidak dapat dihentikan lagi."
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew menjalankan perintah ini:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "Menginstal paket “{name}” dari Nixpkgs hanya untuk akun Anda. Anda juga dapat menjalankan perintah ini di terminal, lalu coba lagi:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "Menginstal paket “{name}” dan dependensinya dari sumber paket sistem Anda."
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "Anda juga dapat menjalankan perintah ini di terminal, lalu coba lagi:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "Jalankan perintah ini di terminal, lalu coba lagi."
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} tidak menyediakan {name} untuk komputer ini."
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "Instal {name} dengan pengelola paket sistem Anda, lalu coba lagi."
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "Mengunduh {name}…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "Menginstal {name}…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "Instal {name} untuk {to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "Info Ringkas"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "Sembunyikan Petunjuk"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "Tampilkan Petunjuk"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "Kelola Komponen…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "Mengunduh…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "Menginstal…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "Tidak dapat mengunduh {name}: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "Tidak dapat menginstal {name}: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "Pertanyaan ini hanya muncul sekali. Anda dapat mengubahnya di Pengaturan."
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "Sembunyikan Detail"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "Tampilkan Detail"
+
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} kali"
+
 #: libs/kit/src/dates.rs
 msgid "yesterday at {clock}"
-msgstr ""
+msgstr "kemarin pukul {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "today at {clock}"
-msgstr ""
+msgstr "hari ini pukul {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "tomorrow at {clock}"
-msgstr ""
+msgstr "besok pukul {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "Sinonim"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "Antonim"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "Serupa"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "Lebih umum"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "Lebih khusus"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "Terkait"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "Lihat juga"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "Mungkin maksud Anda"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "ini bukan file"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "Nama tidak boleh berisi < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "Nama tidak boleh diakhiri dengan titik atau spasi"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "Nama ini dicadangkan oleh Windows"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "Nama tidak boleh berisi “/”"
+
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "Publik"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "Buang {what}"
 
 #: libs/kit/src/formats.rs
 msgid "just now"
-msgstr ""
+msgstr "baru saja"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute ago"
 msgid_plural "{count} minutes ago"
-msgstr[0] ""
+msgstr[0] "{count} menit yang lalu"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
-msgstr[0] ""
+msgstr[0] "{count} jam yang lalu"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
-msgstr[0] ""
+msgstr[0] "{count} hari yang lalu"
 
 #: libs/kit/src/formats.rs
 msgid "{count} month ago"
 msgid_plural "{count} months ago"
-msgstr[0] ""
+msgstr[0] "{count} bulan yang lalu"
 
 #: libs/kit/src/formats.rs
 msgid "{count} year ago"
 msgid_plural "{count} years ago"
-msgstr[0] ""
+msgstr[0] "{count} tahun yang lalu"
 
 #. After the names of people or things: “Ana, Ben and 3 more”
 #: libs/kit/src/formats.rs
 msgid "{count} more"
 msgid_plural "{count} more"
-msgstr[0] ""
+msgstr[0] "{count} lainnya"
 
 #. Two of a list with more than two things
 #: libs/kit/src/formats.rs
 msgid "{start}, {next}"
-msgstr ""
+msgstr "{start}, {next}"
 
 #. The end of a list of things
 #: libs/kit/src/formats.rs
 msgid "{start} and {last}"
-msgstr ""
+msgstr "{start}, dan {last}"
 
 #: libs/kit/src/formats.rs
 msgid "{count} byte"
 msgid_plural "{count} bytes"
-msgstr[0] ""
+msgstr[0] "{count} byte"
 
 #. How much is done or used: “3.1 of 16.0 GB”
 #: libs/kit/src/formats.rs
 msgid "{done} of {total}"
-msgstr ""
+msgstr "{done} dari {total}"
 
 #: libs/kit/src/formats.rs
 msgid "a few seconds remaining"
-msgstr ""
+msgstr "beberapa detik lagi"
 
 #: libs/kit/src/formats.rs
 msgid "{count} second remaining"
 msgid_plural "{count} seconds remaining"
-msgstr[0] ""
+msgstr[0] "{count} detik lagi"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute remaining"
 msgid_plural "{count} minutes remaining"
-msgstr[0] ""
+msgstr[0] "{count} menit lagi"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour remaining"
 msgid_plural "{count} hours remaining"
-msgstr[0] ""
+msgstr[0] "{count} jam lagi"
 
 #. Both are short, as in “2 h 15 min”.
 #: libs/kit/src/formats.rs
 msgid "{hours} h {minutes} min remaining"
-msgstr ""
+msgstr "{hours} jam {minutes} mnt lagi"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day remaining"
 msgid_plural "{count} days remaining"
-msgstr[0] ""
+msgstr[0] "{count} hari lagi"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "Kontak"
+
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "Acara"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "Pengingat"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "Email"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "Pesan"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "Markah"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "Riwayat"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "Perangkat Lain"
+
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "Tidur"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "Luring"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "Laptop"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "Komputer desktop"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "Tablet"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "Server"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "Perangkat Tanpa Nama"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "Layanan untuk sambungan jarak jauh tidak berjalan."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "“{name}” tidak lagi tertaut dengan perangkat ini."
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Tidak dapat menyambung ke “{name}”."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "“{name}” tidak mengizinkan akses jarak jauh."
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "Pengaturan {app}"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "Pilih Folder"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "Bar Samping"
+
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "Periksa Tulisan"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "Tulis Ulang"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "Buat Ringkas"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "Buat Ramah"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "Buat Profesional"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "Teks telah berubah"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "Teks asli telah berubah, jadi tidak diganti."
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "Teks terlalu panjang"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "Pilih bagian yang lebih pendek."
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "Alat Penulisan tidak tersedia"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "Periksa pengaturan Alat Penulisan."
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "Cari Arti “{text}”"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "Jelaskan Perubahan Anda…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "Ringkas"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "Buka di Terjemahkan"
+
+#: libs/kit/src/text_tools.rs
+msgid "Translate"
+msgstr "Terjemahkan"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "Alat Penulisan"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "Berhenti Berbicara"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "Ucapkan Pilihan"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "Ucapkan Teks"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "Mulai Dikte"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "volume ini tidak dapat dipindahkan ke Tong Sampah"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "volume ini tidak memiliki Tong Sampah"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "Anda tidak memiliki izin untuk menggunakan Tong Sampah volume ini"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "Anda tidak memiliki izin."
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "Item tidak ada lagi."
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "Volume ini hanya dapat dibaca."
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "Item dengan nama ini sudah ada."
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "Item sedang digunakan."
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "Tong Sampah berada di volume lain."
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "Tidak ada yang dapat diurungkan."
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "Program lain telah mengubahnya, jadi tidak dapat diurungkan."

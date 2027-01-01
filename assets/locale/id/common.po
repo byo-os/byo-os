@@ -9,717 +9,717 @@ msgstr ""
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "File"
-msgstr ""
+msgstr "File"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Edit"
-msgstr ""
+msgstr "Edit"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "View"
-msgstr ""
+msgstr "Lihat"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Insert"
-msgstr ""
+msgstr "Sisipkan"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Go"
-msgstr ""
+msgstr "Buka"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Window"
-msgstr ""
+msgstr "Jendela"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Help"
-msgstr ""
+msgstr "Bantuan"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Tools"
-msgstr ""
+msgstr "Alat"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Batal"
 
 msgid "Done"
-msgstr ""
+msgstr "Selesai"
 
 msgid "Save"
-msgstr ""
+msgstr "Simpan"
 
 msgid "Save As…"
-msgstr ""
+msgstr "Simpan Sebagai…"
 
 msgid "Save…"
-msgstr ""
+msgstr "Simpan…"
 
 msgid "Don’t Save"
-msgstr ""
+msgstr "Jangan Simpan"
 
 msgid "Don't Save"
-msgstr ""
+msgstr "Jangan Simpan"
 
 msgid "Delete"
-msgstr ""
+msgstr "Hapus"
 
 msgid "Delete…"
-msgstr ""
+msgstr "Hapus…"
 
 msgid "Remove"
-msgstr ""
+msgstr "Buang"
 
 msgid "Remove…"
-msgstr ""
+msgstr "Buang…"
 
 msgid "Add"
-msgstr ""
+msgstr "Tambah"
 
 msgid "Add…"
-msgstr ""
+msgstr "Tambah…"
 
 msgid "Create"
-msgstr ""
+msgstr "Buat"
 
 msgid "Continue"
-msgstr ""
+msgstr "Lanjutkan"
 
 msgid "Skip"
-msgstr ""
+msgstr "Lewati"
 
 msgid "Try Again"
-msgstr ""
+msgstr "Coba Lagi"
 
 msgid "Allow"
-msgstr ""
+msgstr "Izinkan"
 
 msgid "Don’t Allow"
-msgstr ""
+msgstr "Jangan Izinkan"
 
 msgid "Don't Allow"
-msgstr ""
+msgstr "Jangan Izinkan"
 
 msgid "Allow Once"
-msgstr ""
+msgstr "Izinkan Sekali"
 
 msgid "More Info"
-msgstr ""
+msgstr "Info Lainnya"
 
 msgid "Restore Defaults"
-msgstr ""
+msgstr "Pulihkan Default"
 
 msgid "Settings"
-msgstr ""
+msgstr "Pengaturan"
 
 msgid "Settings…"
-msgstr ""
+msgstr "Pengaturan…"
 
 msgid "Search"
-msgstr ""
+msgstr "Cari"
 
 msgid "Print"
-msgstr ""
+msgstr "Cetak"
 
 msgid "Print…"
-msgstr ""
+msgstr "Cetak…"
 
 msgid "Share"
-msgstr ""
+msgstr "Bagikan"
 
 msgid "Share…"
-msgstr ""
+msgstr "Bagikan…"
 
 msgid "Undo"
-msgstr ""
+msgstr "Urungkan"
 
 msgid "Redo"
-msgstr ""
+msgstr "Ulangi"
 
 msgid "Cut"
-msgstr ""
+msgstr "Potong"
 
 msgid "Copy"
-msgstr ""
+msgstr "Salin"
 
 msgid "Paste"
-msgstr ""
+msgstr "Tempel"
 
 msgid "Select All"
-msgstr ""
+msgstr "Pilih Semua"
 
 msgid "Quit"
-msgstr ""
+msgstr "Keluar"
 
 msgid "Find"
-msgstr ""
+msgstr "Cari"
 
 msgid "Find…"
-msgstr ""
+msgstr "Cari…"
 
 msgid "Find Next"
-msgstr ""
+msgstr "Cari Berikutnya"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Cari Sebelumnya"
 
 msgid "Replace"
-msgstr ""
+msgstr "Ganti"
 
 msgid "Replace…"
-msgstr ""
+msgstr "Ganti…"
 
 msgid "Replace All"
-msgstr ""
+msgstr "Ganti Semua"
 
 #. The verb: a window or so
 msgid "Close"
-msgstr ""
+msgstr "Tutup"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Tutup Jendela"
 
 #. The verb, such as on a button
 msgid "Open"
-msgstr ""
+msgstr "Buka"
 
 msgid "Open…"
-msgstr ""
+msgstr "Buka…"
 
 msgid "Open With"
-msgstr ""
+msgstr "Buka Dengan"
 
 msgid "Open With…"
-msgstr ""
+msgstr "Buka Dengan…"
 
 #. To the page before
 msgid "Back"
-msgstr ""
+msgstr "Kembali"
 
 msgid "Forward"
-msgstr ""
+msgstr "Maju"
 
 msgid "Next"
-msgstr ""
+msgstr "Berikutnya"
 
 msgid "Previous"
-msgstr ""
+msgstr "Sebelumnya"
 
 #. The verb, not the menu
 msgid "Edit"
-msgstr ""
+msgstr "Edit"
 
 msgid "Edit…"
-msgstr ""
+msgstr "Edit…"
 
 msgid "Rename"
-msgstr ""
+msgstr "Ganti Nama"
 
 msgid "Rename…"
-msgstr ""
+msgstr "Ganti Nama…"
 
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplikat"
 
 #. The verb: make a new one
 msgid "New"
-msgstr ""
+msgstr "Baru"
 
 msgid "New Window"
-msgstr ""
+msgstr "Jendela Baru"
 
 msgid "New Tab"
-msgstr ""
+msgstr "Tab Baru"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Folder Baru"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Tutup Tab"
 
 msgid "Choose…"
-msgstr ""
+msgstr "Pilih…"
 
 msgid "Change…"
-msgstr ""
+msgstr "Ubah…"
 
 msgid "Apply"
-msgstr ""
+msgstr "Terapkan"
 
 msgid "Reset"
-msgstr ""
+msgstr "Atur Ulang"
 
 #. The verb: what was entered or a list
 msgid "Clear"
-msgstr ""
+msgstr "Bersihkan"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Segarkan"
 
 msgid "Reload"
-msgstr ""
+msgstr "Muat Ulang"
 
 msgid "Update"
-msgstr ""
+msgstr "Perbarui"
 
 msgid "Install"
-msgstr ""
+msgstr "Instal"
 
 msgid "Install…"
-msgstr ""
+msgstr "Instal…"
 
 msgid "Uninstall"
-msgstr ""
+msgstr "Copot"
 
 msgid "Download"
-msgstr ""
+msgstr "Unduh"
 
 msgid "Export…"
-msgstr ""
+msgstr "Ekspor…"
 
 msgid "Import…"
-msgstr ""
+msgstr "Impor…"
 
 #. The verb
 msgid "Show"
-msgstr ""
+msgstr "Tampilkan"
 
 msgid "Hide"
-msgstr ""
+msgstr "Sembunyikan"
 
 msgid "Show in Files"
-msgstr ""
+msgstr "Tampilkan di File"
 
 msgid "Show Info"
-msgstr ""
+msgstr "Tampilkan Info"
 
 msgid "Move to Trash"
-msgstr ""
+msgstr "Pindahkan ke Tong Sampah"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Perbesar"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Perkecil"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "Ukuran Sebenarnya"
 
 msgid "Zoom to Fit"
-msgstr ""
+msgstr "Sesuaikan Ukuran"
 
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "Masuk ke Layar Penuh"
 
 msgid "Exit Full Screen"
-msgstr ""
+msgstr "Keluar dari Layar Penuh"
 
 msgid "Customize Toolbar…"
-msgstr ""
+msgstr "Sesuaikan Bar Alat…"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "Sembunyikan Bar Samping"
 
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Tampilkan Bar Samping"
 
 msgid "Play"
-msgstr ""
+msgstr "Putar"
 
 msgid "Pause"
-msgstr ""
+msgstr "Jeda"
 
 msgid "Resume"
-msgstr ""
+msgstr "Lanjutkan"
 
 msgid "Stop"
-msgstr ""
+msgstr "Hentikan"
 
 msgid "Mute"
-msgstr ""
+msgstr "Bisukan"
 
 msgid "Connect"
-msgstr ""
+msgstr "Sambungkan"
 
 msgid "Connect…"
-msgstr ""
+msgstr "Sambungkan…"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Putuskan Sambungan"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Menyambungkan…"
 
 msgid "Connected"
-msgstr ""
+msgstr "Tersambung"
 
 msgid "Not connected"
-msgstr ""
+msgstr "Tidak tersambung"
 
 msgid "Loading…"
-msgstr ""
+msgstr "Memuat…"
 
 msgid "Waiting…"
-msgstr ""
+msgstr "Menunggu…"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Mencari…"
 
 msgid "Paused"
-msgstr ""
+msgstr "Dijeda"
 
 msgid "No Results"
-msgstr ""
+msgstr "Tidak Ada Hasil"
 
 msgid "No results"
-msgstr ""
+msgstr "Tidak ada hasil"
 
 msgid "Untitled"
-msgstr ""
+msgstr "Tanpa Judul"
 
 #. No item is chosen
 msgid "None"
-msgstr ""
+msgstr "Tidak Ada"
 
 #. Everything of a list
 msgid "All"
-msgstr ""
+msgstr "Semua"
 
 #. The rest of a list of kinds
 msgid "Other"
-msgstr ""
+msgstr "Lainnya"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Tidak Diketahui"
 
 msgid "Automatic"
-msgstr ""
+msgstr "Otomatis"
 
 msgid "Default"
-msgstr ""
+msgstr "Default"
 
 #. Something that people have chosen themselves
 msgid "Custom"
-msgstr ""
+msgstr "Khusus"
 
 msgid "Custom…"
-msgstr ""
+msgstr "Khusus…"
 
 #. A state
 msgid "On"
-msgstr ""
+msgstr "Nyala"
 
 #. A state
 msgid "Off"
-msgstr ""
+msgstr "Mati"
 
 msgid "Yes"
-msgstr ""
+msgstr "Ya"
 
 msgid "No"
-msgstr ""
+msgstr "Tidak"
 
 msgid "Never"
-msgstr ""
+msgstr "Jangan Pernah"
 
 msgid "Always"
-msgstr ""
+msgstr "Selalu"
 
 msgid "Today"
-msgstr ""
+msgstr "Hari Ini"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "Kemarin"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "Besok"
 
 msgid "Name"
-msgstr ""
+msgstr "Nama"
 
 msgid "Title"
-msgstr ""
+msgstr "Judul"
 
 msgid "Size"
-msgstr ""
+msgstr "Ukuran"
 
 #. What kind of file something is
 msgid "Kind"
-msgstr ""
+msgstr "Jenis"
 
 msgid "Type"
-msgstr ""
+msgstr "Tipe"
 
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 msgid "Date"
-msgstr ""
+msgstr "Tanggal"
 
 msgid "Time"
-msgstr ""
+msgstr "Waktu"
 
 msgid "Description"
-msgstr ""
+msgstr "Deskripsi"
 
 msgid "Details"
-msgstr ""
+msgstr "Detail"
 
 msgid "Version"
-msgstr ""
+msgstr "Versi"
 
 msgid "Password"
-msgstr ""
+msgstr "Kata Sandi"
 
 msgid "Username"
-msgstr ""
+msgstr "Nama Pengguna"
 
 msgid "Email"
-msgstr ""
+msgstr "Email"
 
 #. Such as of a server or a person
 msgid "Address"
-msgstr ""
+msgstr "Alamat"
 
 msgid "Folder"
-msgstr ""
+msgstr "Folder"
 
 #. A file, not the menu
 msgid "File"
-msgstr ""
+msgstr "File"
 
 msgid "Files"
-msgstr ""
+msgstr "File"
 
 msgid "Device"
-msgstr ""
+msgstr "Perangkat"
 
 msgid "Devices"
-msgstr ""
+msgstr "Perangkat"
 
 msgid "Computer"
-msgstr ""
+msgstr "Komputer"
 
 msgid "Phone"
-msgstr ""
+msgstr "Telepon"
 
 msgid "Color"
-msgstr ""
+msgstr "Warna"
 
 msgid "Font"
-msgstr ""
+msgstr "Font"
 
 msgid "Language"
-msgstr ""
+msgstr "Bahasa"
 
 msgid "Region"
-msgstr ""
+msgstr "Wilayah"
 
 msgid "General"
-msgstr ""
+msgstr "Umum"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Penampilan"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Lanjutan"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privasi"
 
 msgid "Notifications"
-msgstr ""
+msgstr "Pemberitahuan"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Papan Ketik"
 
 #. The hardware
 msgid "Display"
-msgstr ""
+msgstr "Layar"
 
 msgid "Sound"
-msgstr ""
+msgstr "Suara"
 
 msgid "Network"
-msgstr ""
+msgstr "Jaringan"
 
 msgid "Battery"
-msgstr ""
+msgstr "Baterai"
 
 msgid "Storage"
-msgstr ""
+msgstr "Penyimpanan"
 
 #. RAM
 msgid "Memory"
-msgstr ""
+msgstr "Memori"
 
 msgid "Help"
-msgstr ""
+msgstr "Bantuan"
 
 msgid "Learn More"
-msgstr ""
+msgstr "Pelajari Lebih Lanjut"
 
 msgid "Get Started"
-msgstr ""
+msgstr "Mulai"
 
 msgid "Sign In"
-msgstr ""
+msgstr "Masuk"
 
 msgid "Sign In…"
-msgstr ""
+msgstr "Masuk…"
 
 msgid "Sign Out"
-msgstr ""
+msgstr "Keluar"
 
 msgid "Turn On"
-msgstr ""
+msgstr "Nyalakan"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "Matikan"
 
 #. The side
 msgid "Left"
-msgstr ""
+msgstr "Kiri"
 
 #. The side
 msgid "Right"
-msgstr ""
+msgstr "Kanan"
 
 msgid "Center"
-msgstr ""
+msgstr "Tengah"
 
 #. The edge
 msgid "Top"
-msgstr ""
+msgstr "Atas"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Bawah"
 
 msgid "Small"
-msgstr ""
+msgstr "Kecil"
 
 msgid "Medium"
-msgstr ""
+msgstr "Sedang"
 
 msgid "Large"
-msgstr ""
+msgstr "Besar"
 
 #. The appearance, as opposed to dark
 msgid "Light"
-msgstr ""
+msgstr "Terang"
 
 msgid "Dark"
-msgstr ""
+msgstr "Gelap"
 
 msgid "Desktop"
-msgstr ""
+msgstr "Desktop"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Unduhan"
 
 msgid "Documents"
-msgstr ""
+msgstr "Dokumen"
 
 msgid "Pictures"
-msgstr ""
+msgstr "Gambar"
 
 msgid "Music"
-msgstr ""
+msgstr "Musik"
 
 msgid "Videos"
-msgstr ""
+msgstr "Video"
 
 #. The place
 msgid "Trash"
-msgstr ""
+msgstr "Tong Sampah"
 
 msgid "Quick Look"
-msgstr ""
+msgstr "Lihat Cepat"
 
 #. The verb
 msgid "Send"
-msgstr ""
+msgstr "Kirim"
 
 msgid "Send…"
-msgstr ""
+msgstr "Kirim…"
 
 msgid "Receive"
-msgstr ""
+msgstr "Terima"
 
 #. Such as files that were opened lately
 msgid "Recent"
-msgstr ""
+msgstr "Terbaru"
 
 msgid "Favorites"
-msgstr ""
+msgstr "Favorit"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Urutkan Menurut"
 
 msgid "View As"
-msgstr ""
+msgstr "Lihat Sebagai"
 
 #. A way to show items
 msgid "List"
-msgstr ""
+msgstr "Daftar"
 
 msgid "Grid"
-msgstr ""
+msgstr "Kisi"
 
 msgid "Error"
-msgstr ""
+msgstr "Kesalahan"
 
 msgid "Warning"
-msgstr ""
+msgstr "Peringatan"
 
 #. Shown for a moment after copying something
 msgid "Copied"
-msgstr ""
+msgstr "Disalin"
 
 msgid "Move Up"
-msgstr ""
+msgstr "Pindahkan ke Atas"
 
 msgid "Move Down"
-msgstr ""
+msgstr "Pindahkan ke Bawah"
 
 msgid "Rotate Left"
-msgstr ""
+msgstr "Putar ke Kiri"
 
 msgid "Rotate Right"
-msgstr ""
+msgstr "Putar ke Kanan"
 
 msgid "Previous Tab"
-msgstr ""
+msgstr "Tab Sebelumnya"
 
 msgid "Next Tab"
-msgstr ""
+msgstr "Tab Berikutnya"
 
 #. The verb: keep at the top
 msgid "Pin"
-msgstr ""
+msgstr "Sematkan"
 
 msgid "Unpin"
-msgstr ""
+msgstr "Lepas Sematan"
 
 msgid "Preview"
-msgstr ""
+msgstr "Pratinjau"
 
 msgid "Options"
-msgstr ""
+msgstr "Pilihan"
 
 msgid "Not Now"
-msgstr ""
+msgstr "Jangan Sekarang"

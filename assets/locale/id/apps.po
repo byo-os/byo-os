@@ -9,1270 +9,1290 @@ msgstr ""
 #. The name of an app
 #: apps/about/app.toml
 msgid "About This Computer"
-msgstr ""
+msgstr "Mengenai Komputer Ini"
 
 #. What an app is for
 #: apps/about/app.toml
 msgid "Show details about this computer and its version of BYO/OS"
-msgstr ""
+msgstr "Tampilkan detail komputer ini dan versi BYO/OS-nya"
 
 #. The name of an app
 #: apps/contacts/app.toml
 msgid "Contacts"
-msgstr ""
+msgstr "Kontak"
 
 #. What kind of app it is
 #: apps/contacts/app.toml
 msgid "Address Book"
-msgstr ""
+msgstr "Buku Alamat"
 
 #. What an app is for
 #: apps/contacts/app.toml
 msgid "Addresses, phone numbers, and birthdays"
-msgstr ""
+msgstr "Alamat, nomor telepon, dan ulang tahun"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/contacts/app.toml
 msgid "contact;address;phone;mail;people;vcard;birthday"
-msgstr ""
+msgstr "kontak;alamat;telepon;nomor;email;orang;vcard;ulang tahun;contact"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/agenda/app.toml
 msgid "Calendar"
-msgstr ""
+msgstr "Kalender"
 
 #. What an app is for
 #: apps/agenda/app.toml
 msgid "Events, birthdays, and schedules"
-msgstr ""
+msgstr "Acara, ulang tahun, dan jadwal"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/agenda/app.toml
 msgid "calendar;events;birthday;agenda;appointment;event;date;schedule"
-msgstr ""
+msgstr "kalender;acara;ulang tahun;agenda;janji;jadwal;tanggal;calendar"
 
 #. The name of an app
 #: apps/agents/app.toml
 msgid "Agents"
-msgstr ""
+msgstr "Agen"
 
 #. What kind of app it is
 #: apps/agents/app.toml
 msgid "Coding Agents"
-msgstr ""
+msgstr "Agen Pemrograman"
 
 #. What an app is for
 #: apps/agents/app.toml
 msgid "Work with Claude Code, Codex, Antigravity, Grok Build, OpenCode and other coding agents"
-msgstr ""
+msgstr "Bekerja dengan Claude Code, Codex, Antigravity, Grok Build, OpenCode, dan agen pemrograman lainnya"
 
 #. An item in the menu of an app’s icon
 #: apps/agents/app.toml
 msgid "New Session"
-msgstr ""
+msgstr "Sesi Baru"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/agents/app.toml
 msgid "ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;opencode"
-msgstr ""
+msgstr "ai;asisten;agen;agent;acp;kode;obrolan;chat;claude;codex;antigravity;agy;gemini;grok;opencode;kecerdasan buatan"
 
 #. The name of an app
 #: apps/audio-recorder/app.toml
 msgid "Audio Recorder"
-msgstr ""
+msgstr "Perekam Audio"
 
 #. What kind of app it is
 #: apps/audio-recorder/app.toml
 msgid "Voice and Sound Recorder"
-msgstr ""
+msgstr "Perekam Suara"
 
 #. What an app is for
 #: apps/audio-recorder/app.toml
 msgid "Record with a microphone, and play and trim your recordings"
-msgstr ""
+msgstr "Rekam dengan mikrofon, lalu putar dan pangkas rekaman Anda"
 
 #. An item in the menu of an app’s icon
 #: apps/audio-recorder/app.toml
 msgid "New Recording"
-msgstr ""
+msgstr "Rekaman Baru"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/audio-recorder/app.toml
 msgid "voice;memo;microphone;record;recording;sound;audio;dictaphone;wav"
-msgstr ""
+msgstr "suara;memo;mikrofon;rekam;rekaman;audio;dikte;wav;voice;record"
 
 #. The name of an app
 #: apps/backup/app.toml
 msgid "Backups"
-msgstr ""
+msgstr "Cadangan"
 
 #. What kind of app it is
 #: apps/backup/app.toml
 msgid "Backup"
-msgstr ""
+msgstr "Pencadangan"
 
 #. What an app is for
 #: apps/backup/app.toml
 msgid "Back up your files, and restore earlier versions"
-msgstr ""
+msgstr "Cadangkan file Anda, dan pulihkan versi sebelumnya"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/backup/app.toml
 msgid "backup;restore;history;version;snapshot;recovery;disk;restic"
-msgstr ""
+msgstr "cadangan;cadangkan;backup;pulihkan;restore;riwayat;versi;snapshot;pemulihan;disk;restic"
 
 #. The name of an app
 #: apps/browser/app.toml
 msgid "Browser"
-msgstr ""
+msgstr "Browser"
 
 #. What kind of app it is
 #: apps/browser/app.toml
 msgid "Web Browser"
-msgstr ""
+msgstr "Browser Web"
 
 #. What an app is for
 #: apps/browser/app.toml
 msgid "Browse the web with the Ladybird engine"
-msgstr ""
+msgstr "Jelajahi web dengan mesin Ladybird"
 
 #. An item in the menu of an app’s icon
 #: apps/browser/app.toml
 msgid "New Private Window"
-msgstr ""
+msgstr "Jendela Pribadi Baru"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/browser/app.toml
 msgid "web;internet;www;website;ladybird;html"
-msgstr ""
+msgstr "web;internet;www;situs;browser;peramban;ladybird;html"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/calculator/app.toml
 msgid "Calculator"
-msgstr ""
+msgstr "Kalkulator"
 
 #. What an app is for
 #: apps/calculator/app.toml
 msgid "Basic, scientific and programmer calculations"
-msgstr ""
+msgstr "Perhitungan dasar, ilmiah, dan pemrogram"
 
 #. An item in the menu of an app’s icon
 #: apps/calculator/app.toml
 msgid "Basic"
-msgstr ""
+msgstr "Dasar"
 
 #. An item in the menu of an app’s icon
 #: apps/calculator/app.toml
 msgid "Scientific"
-msgstr ""
+msgstr "Ilmiah"
 
 #. An item in the menu of an app’s icon
 #: apps/calculator/app.toml
 msgid "Programmer"
-msgstr ""
+msgstr "Pemrogram"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/calculator/app.toml
 msgid "math;arithmetic;scientific;hexadecimal;binary;octal;sum"
-msgstr ""
+msgstr "matematika;hitung;aritmetika;ilmiah;heksadesimal;biner;oktal;jumlah;calculator"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/camera/app.toml
 msgid "Camera"
-msgstr ""
+msgstr "Kamera"
 
 #. What an app is for
 #: apps/camera/app.toml
 msgid "Take photos and videos"
-msgstr ""
+msgstr "Ambil foto dan video"
 
 #. An item in the menu of an app’s icon
 #: apps/camera/app.toml
 msgid "Take Photo"
-msgstr ""
+msgstr "Ambil Foto"
 
 #. An item in the menu of an app’s icon
 #: apps/camera/app.toml
 msgid "Record Video"
-msgstr ""
+msgstr "Rekam Video"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/camera/app.toml
 msgid "photo;picture;video;webcam;selfie;booth;record"
-msgstr ""
+msgstr "foto;gambar;video;webcam;kamera;selfie;swafoto;rekam"
 
 #. The name of an app
 #: apps/character-map/app.toml
 msgid "Character Map"
-msgstr ""
+msgstr "Peta Karakter"
 
 #. What kind of app it is
 #: apps/character-map/app.toml
 msgid "Characters and Emoji"
-msgstr ""
+msgstr "Karakter dan Emoji"
 
 #. What an app is for
 #: apps/character-map/app.toml
 msgid "Find and copy emoji, symbols and letters"
-msgstr ""
+msgstr "Cari dan salin emoji, simbol, dan huruf"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/character-map/app.toml
 msgid "emoji;symbol;unicode;character;letter;arrow;accent;font;smiley"
-msgstr ""
+msgstr "emoji;simbol;unicode;karakter;huruf;panah;aksen;font;smiley"
 
 #. The name of an app
 #: apps/chat/app.toml
 msgid "Chat"
-msgstr ""
+msgstr "Obrolan"
 
 #. What kind of app it is
 #: apps/chat/app.toml
 msgid "Messages"
-msgstr ""
+msgstr "Pesan"
 
 #. What an app is for
 #: apps/chat/app.toml
 msgid "Write to family, friends and groups"
-msgstr ""
+msgstr "Menulis kepada keluarga, teman, dan grup"
 
 #. An item in the menu of an app’s icon
 #: apps/chat/app.toml
 msgid "New Conversation…"
-msgstr ""
+msgstr "Percakapan Baru…"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/chat/app.toml
 msgid "chat;message;messages;messenger;conversation;group;family;friends;write;text"
-msgstr ""
+msgstr "obrolan;chat;pesan;percakapan;grup;keluarga;teman;tulis;teks;messenger"
 
 #. The name of an app
 #: apps/clipboard-history/app.toml
 msgid "Clipboard"
-msgstr ""
+msgstr "Papan Klip"
 
 #. What kind of app it is
 #: apps/clipboard-history/app.toml
 msgid "Clipboard Manager"
-msgstr ""
+msgstr "Pengelola Papan Klip"
 
 #. What an app is for
 #: apps/clipboard-history/app.toml
 msgid "Find and reuse copied items"
-msgstr ""
+msgstr "Cari dan gunakan lagi item yang disalin"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/clipboard-history/app.toml
 msgid "clipboard;copy;paste;history;snippets"
-msgstr ""
+msgstr "papan klip;clipboard;salin;tempel;riwayat;cuplikan;copy;paste"
 
 #. The name of an app
 #: apps/color-meter/app.toml
 msgid "Color Meter"
-msgstr ""
+msgstr "Pengukur Warna"
 
 #. What kind of app it is
 #: apps/color-meter/app.toml
 msgid "Screen Color Picker"
-msgstr ""
+msgstr "Pemilih Warna Layar"
 
 #. What an app is for
 #: apps/color-meter/app.toml
 msgid "View and copy the color of anything on the screen"
-msgstr ""
+msgstr "Lihat dan salin warna apa pun di layar"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/color-meter/app.toml
 msgid "color;colour;hex;rgb;eyedropper;pixel;magnifier;contrast"
-msgstr ""
+msgstr "warna;color;hex;rgb;pipet;piksel;pixel;kaca pembesar;kontras"
 
 #. The name of an app
 #: apps/commands/app.toml
 msgid "Commands"
-msgstr ""
+msgstr "Perintah"
 
 #. What an app is for
 #: apps/commands/app.toml
 msgid "Finds what the active app can do"
-msgstr ""
+msgstr "Menemukan apa yang dapat dilakukan aplikasi aktif"
 
 #. The name of an app
 #. An item in the menu of an app’s icon
 #: apps/config-editor/app.toml
 #: apps/preferences/app.toml
 msgid "Config Editor"
-msgstr ""
+msgstr "Editor Konfigurasi"
 
 #. What kind of app it is
 #: apps/config-editor/app.toml
 msgid "Settings Editor"
-msgstr ""
+msgstr "Editor Pengaturan"
 
 #. What an app is for
 #: apps/config-editor/app.toml
 msgid "View and edit the settings of all apps"
-msgstr ""
+msgstr "Lihat dan edit pengaturan semua aplikasi"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/config-editor/app.toml
 msgid "settings;registry;defaults;preferences;config;toml"
-msgstr ""
+msgstr "pengaturan;setelan;registry;default;preferensi;konfigurasi;config;toml"
 
 #. The name of an app
 #: apps/containers/app.toml
 msgid "Containers"
-msgstr ""
+msgstr "Kontainer"
 
 #. What kind of app it is
 #: apps/containers/app.toml
 msgid "Container Manager"
-msgstr ""
+msgstr "Pengelola Kontainer"
 
 #. What an app is for
 #: apps/containers/app.toml
 msgid "Run and manage containers, images and volumes"
-msgstr ""
+msgstr "Jalankan dan kelola kontainer, image, dan volume"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/containers/app.toml
 msgid "docker;podman;compose;container;image;volume;orbstack;colima"
-msgstr ""
+msgstr "docker;podman;compose;kontainer;container;image;volume;orbstack;colima"
 
 #. The name of an app
 #: apps/gallery/app.toml
 msgid "Control Gallery"
-msgstr ""
+msgstr "Galeri Kontrol"
 
 #. What kind of app it is
 #: apps/gallery/app.toml
 msgid "Controls"
-msgstr ""
+msgstr "Kontrol"
 
 #. What an app is for
 #: apps/gallery/app.toml
 msgid "See and try all controls, lists and dialogs"
-msgstr ""
+msgstr "Lihat dan coba semua kontrol, daftar, dan dialog"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/gallery/app.toml
 msgid "button;widget;theme;design;developer"
-msgstr ""
+msgstr "tombol;widget;tema;desain;pengembang;button"
 
 #. What an app is for
 #: apps/desktop/app.toml
 msgid "The wallpaper, and the files on it"
-msgstr ""
+msgstr "Gambar desktop, dan file di atasnya"
 
 #. What kind of app it is
 #: apps/devices/app.toml
 msgid "Connected Devices"
-msgstr ""
+msgstr "Perangkat Tersambung"
 
 #. What an app is for
 #: apps/devices/app.toml
 msgid "Use your other devices from this one"
-msgstr ""
+msgstr "Gunakan perangkat Anda yang lain dari perangkat ini"
 
 #. An item in the menu of an app’s icon
 #: apps/devices/app.toml
 msgid "Add Device…"
-msgstr ""
+msgstr "Tambah Perangkat…"
 
 #. An item in the menu of an app’s icon
 #: apps/devices/app.toml
 msgid "Add Person…"
-msgstr ""
+msgstr "Tambah Orang…"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/devices/app.toml
 msgid "devices;pair;phone;laptop;tablet;sharing;send;remote;screen;lost"
-msgstr ""
+msgstr "perangkat;pasangkan;telepon;ponsel;hp;laptop;tablet;berbagi;kirim;jarak jauh;layar;hilang"
 
 #. The name of an app
 #: apps/device-info/app.toml
 msgid "Device Info"
-msgstr ""
+msgstr "Info Perangkat"
 
 #. What kind of app it is
 #: apps/device-info/app.toml
 msgid "System Information"
-msgstr ""
+msgstr "Informasi Sistem"
 
 #. What an app is for
 #: apps/device-info/app.toml
 msgid "View details about this computer’s hardware and software"
-msgstr ""
+msgstr "Lihat detail perangkat keras dan perangkat lunak komputer ini"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/device-info/app.toml
 msgid "system;info;specs;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report"
-msgstr ""
+msgstr "sistem;info;spesifikasi;perangkat keras;hardware;prosesor;cpu;memori;ram;grafis;gpu;disk;baterai;suhu;usb;pci;laporan"
 
 #. The name of an app
 #: apps/disk-usage/app.toml
 msgid "Disk Usage"
-msgstr ""
+msgstr "Penggunaan Disk"
 
 #. What kind of app it is
 #: apps/disk-usage/app.toml
 msgid "Disk Space Analyzer"
-msgstr ""
+msgstr "Penganalisis Ruang Disk"
 
 #. What an app is for
 #: apps/disk-usage/app.toml
 msgid "See which files and folders take up space"
-msgstr ""
+msgstr "Lihat file dan folder mana yang memakan ruang"
 
 #. An item in the menu of an app’s icon
 #: apps/disk-usage/app.toml
 msgid "New Scan"
-msgstr ""
+msgstr "Pemindaian Baru"
 
 #. An item in the menu of an app’s icon
 #: apps/disk-usage/app.toml
 msgid "Scan Home Folder"
-msgstr ""
+msgstr "Pindai Folder Rumah"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/disk-usage/app.toml
 msgid "disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective"
-msgstr ""
+msgstr "disk;penggunaan;ruang;penyimpanan;ukuran;penuh;kosong;bersihkan;besar;file;folder;treemap;analisis;windirstat;baobab;grandperspective"
 
 #. The name of an app
 #: apps/disk-utility/app.toml
 msgid "Disk Utility"
-msgstr ""
+msgstr "Utilitas Disk"
 
 #. What kind of app it is
 #: apps/disk-utility/app.toml
 msgid "Partition Manager"
-msgstr ""
+msgstr "Pengelola Partisi"
 
 #. What an app is for
 #: apps/disk-utility/app.toml
 msgid "Erase, partition and repair disks"
-msgstr ""
+msgstr "Hapus, partisi, dan perbaiki disk"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/disk-utility/app.toml
 msgid "disk;drive;partition;format;erase;mount;eject;usb;image;iso;smart;repair"
-msgstr ""
+msgstr "disk;drive;partisi;format;hapus;pasang;keluarkan;flashdisk;usb;image;iso;smart;perbaiki"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/editor/app.toml
 msgid "Text Editor"
-msgstr ""
+msgstr "Editor Teks"
 
 #. What an app is for
 #: apps/editor/app.toml
 msgid "Edit text files and rich text documents"
-msgstr ""
+msgstr "Edit file teks dan dokumen teks berformat"
 
 #. An item in the menu of an app’s icon
 #: apps/editor/app.toml
 msgid "New Text Document"
-msgstr ""
+msgstr "Dokumen Teks Baru"
 
 #. An item in the menu of an app’s icon
 #: apps/editor/app.toml
 msgid "New Rich Text Document"
-msgstr ""
+msgstr "Dokumen Teks Berformat Baru"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/editor/app.toml
 msgid "text;edit;write;document;rtf;note;code"
-msgstr ""
+msgstr "teks;edit;tulis;dokumen;rtf;catatan;kode;notepad"
 
 #. What kind of app it is
 #: apps/explorer/app.toml
 msgid "File Manager"
-msgstr ""
+msgstr "Pengelola File"
 
 #. What an app is for
 #: apps/explorer/app.toml
 msgid "Browse and organize your files"
-msgstr ""
+msgstr "Jelajahi dan atur file Anda"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/explorer/app.toml
 msgid "folder;explorer;finder;directory;browse;copy;move;delete;trash"
-msgstr ""
+msgstr "folder;explorer;finder;direktori;jelajahi;salin;pindahkan;hapus;tong sampah;berkas"
 
 #. The name of an app
 #: apps/feedback/app.toml
 msgid "Feedback Assistant"
-msgstr ""
+msgstr "Asisten Umpan Balik"
 
 #. What kind of app it is
 #: apps/feedback/app.toml
 msgid "Problem Reports"
-msgstr ""
+msgstr "Laporan Masalah"
 
 #. What an app is for
 #: apps/feedback/app.toml
 msgid "Report a problem or suggest an improvement"
-msgstr ""
+msgstr "Laporkan masalah atau sarankan perbaikan"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/feedback/app.toml
 msgid "feedback;bug;crash;report;issue;problem;suggestion"
-msgstr ""
+msgstr "umpan balik;feedback;bug;rusak;crash;laporan;masalah;saran"
 
 #. The name of an app
 #: apps/font-book/app.toml
 msgid "Font Book"
-msgstr ""
+msgstr "Buku Font"
 
 #. What kind of app it is
 #: apps/font-book/app.toml
 msgid "Fonts"
-msgstr ""
+msgstr "Font"
 
 #. What an app is for
 #: apps/font-book/app.toml
 msgid "View and install fonts"
-msgstr ""
+msgstr "Lihat dan instal font"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/font-book/app.toml
 msgid "font;typeface;character;glyph;symbol;install"
-msgstr ""
+msgstr "font;jenis huruf;karakter;glif;simbol;instal;huruf;tulisan"
 
 #. The name of an app
 #: apps/forecast/app.toml
 msgid "Weather"
-msgstr ""
+msgstr "Cuaca"
 
 #. What kind of app it is
 #: apps/forecast/app.toml
 msgid "Weather Forecast"
-msgstr ""
+msgstr "Prakiraan Cuaca"
 
 #. What an app is for
 #: apps/forecast/app.toml
 msgid "Forecasts for your places"
-msgstr ""
+msgstr "Prakiraan untuk tempat-tempat Anda"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/forecast/app.toml
 msgid "weather;forecast;rain;sun;temperature;wind"
-msgstr ""
+msgstr "cuaca;prakiraan;ramalan;hujan;matahari;suhu;angin;weather"
 
 #. What kind of app it is
 #: apps/help/app.toml
 msgid "Help and Manuals"
-msgstr ""
+msgstr "Bantuan dan Panduan"
 
 #. What an app is for
 #: apps/help/app.toml
 msgid "Learn how to use this computer and its apps, and read manual pages"
-msgstr ""
+msgstr "Pelajari cara menggunakan komputer ini dan aplikasinya, dan baca halaman panduan"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/help/app.toml
 msgid "help;manual;man;guide;documentation;how to;support;learn;handbook;instructions;tips"
-msgstr ""
+msgstr "bantuan;panduan;manual;man;petunjuk;dokumentasi;cara;dukungan;belajar;buku pegangan;instruksi;tips;help"
 
 #. The name of an app
 #: apps/icon-browser/app.toml
 msgid "Icon Browser"
-msgstr ""
+msgstr "Browser Ikon"
 
 #. What kind of app it is
 #: apps/icon-browser/app.toml
 msgid "Icons and Symbols"
-msgstr ""
+msgstr "Ikon dan Simbol"
 
 #. What an app is for
 #: apps/icon-browser/app.toml
 msgid "Browse the icons and symbols that apps can use, and find their names"
-msgstr ""
+msgstr "Jelajahi ikon dan simbol yang dapat digunakan aplikasi, dan temukan namanya"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/icon-browser/app.toml
 msgid "icons;symbols;pictograms;theme;names;design"
-msgstr ""
+msgstr "ikon;icon;simbol;piktogram;tema;nama;desain"
 
 #. The name of an app
 #: apps/keyring/app.toml
 msgid "Passwords"
-msgstr ""
+msgstr "Kata Sandi"
 
 #. What kind of app it is
 #: apps/keyring/app.toml
 msgid "Password Manager"
-msgstr ""
+msgstr "Pengelola Kata Sandi"
 
 #. What an app is for
 #: apps/keyring/app.toml
 msgid "Store passwords and verification codes securely"
-msgstr ""
+msgstr "Simpan kata sandi dan kode verifikasi dengan aman"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/keyring/app.toml
 msgid "password;login;account;security;code;otp;2fa;keepass;keyring"
-msgstr ""
+msgstr "kata sandi;password;sandi;masuk;login;akun;keamanan;kode;otp;2fa;keepass;keyring"
 
 #. The name of an app
 #: apps/launcher/app.toml
 msgid "Launcher"
-msgstr ""
+msgstr "Peluncur"
 
 #. What an app is for
 #: apps/launcher/app.toml
 msgid "The dock and the menu with all apps"
-msgstr ""
+msgstr "Dock dan menu berisi semua aplikasi"
 
 #. The name of an app
 #: apps/lexicon/app.toml
 msgid "Dictionary"
-msgstr ""
+msgstr "Kamus"
 
 #. What kind of app it is
 #: apps/lexicon/app.toml
 msgid "Dictionary and Thesaurus"
-msgstr ""
+msgstr "Kamus dan Tesaurus"
 
 #. What an app is for
 #: apps/lexicon/app.toml
 msgid "Look up definitions, synonyms and translations"
-msgstr ""
+msgstr "Cari definisi, sinonim, dan terjemahan"
 
 #. An item in the menu of an app’s icon
 #: apps/lexicon/app.toml
 msgid "Dictionaries"
-msgstr ""
+msgstr "Kamus"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/lexicon/app.toml
 msgid "dictionary;thesaurus;word;definition;synonym;antonym;meaning;translate;translation;lexicon"
-msgstr ""
+msgstr "kamus;tesaurus;kata;definisi;sinonim;antonim;arti;makna;terjemahkan;terjemahan;leksikon;dictionary"
 
 #. The name of an app
 #: apps/licenses/app.toml
 msgid "Licenses"
-msgstr ""
+msgstr "Lisensi"
 
 #. What kind of app it is
 #: apps/licenses/app.toml
 msgid "Open Source Credits"
-msgstr ""
+msgstr "Kredit Sumber Terbuka"
 
 #. What an app is for
 #: apps/licenses/app.toml
 msgid "See who made the software and fonts on this computer, and their licenses"
-msgstr ""
+msgstr "Lihat siapa yang membuat perangkat lunak dan font di komputer ini, serta lisensinya"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/licenses/app.toml
 msgid "license;licence;copyright;credits;open source;free software;legal;about;attribution"
-msgstr ""
+msgstr "lisensi;license;hak cipta;kredit;sumber terbuka;open source;perangkat lunak bebas;legal;mengenai;tentang;atribusi"
 
 #. The name of an app
 #: apps/machines/app.toml
 msgid "Virtual Machines"
-msgstr ""
+msgstr "Mesin Virtual"
 
 #. What kind of app it is
 #: apps/machines/app.toml
 msgid "Virtual Machine Manager"
-msgstr ""
+msgstr "Pengelola Mesin Virtual"
 
 #. What an app is for
 #: apps/machines/app.toml
 msgid "Run other operating systems in windows"
-msgstr ""
+msgstr "Jalankan sistem operasi lain di jendela"
 
 #. An item in the menu of an app’s icon
 #: apps/machines/app.toml
 msgid "New Virtual Machine…"
-msgstr ""
+msgstr "Mesin Virtual Baru…"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/machines/app.toml
 msgid "vm;virtual;machine;qemu;kvm;emulator;boxes;linux;windows;iso"
-msgstr ""
+msgstr "vm;virtual;mesin;qemu;kvm;emulator;boxes;linux;windows;iso"
 
 #. The name of an app
 #: apps/mail/app.toml
 msgid "Mail"
-msgstr ""
+msgstr "Email"
 
 #. What kind of app it is
 #: apps/mail/app.toml
 msgid "Mail Client"
-msgstr ""
+msgstr "Klien Email"
 
 #. What an app is for
 #: apps/mail/app.toml
 msgid "Send and receive email"
-msgstr ""
+msgstr "Kirim dan terima email"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/mail/app.toml
 msgid "mail;email;message;inbox;imap;newsletter"
-msgstr ""
+msgstr "email;mail;surel;surat;pesan;kotak masuk;imap;buletin"
 
 #. The name of an app
 #: apps/maps/app.toml
 msgid "Maps"
-msgstr ""
+msgstr "Peta"
 
 #. What kind of app it is
 #: apps/maps/app.toml
 msgid "Map"
-msgstr ""
+msgstr "Peta"
 
 #. What an app is for
 #: apps/maps/app.toml
 msgid "Find places and get directions with OpenStreetMap"
-msgstr ""
+msgstr "Temukan tempat dan dapatkan petunjuk arah dengan OpenStreetMap"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/maps/app.toml
 msgid "map;route;directions;place;address;navigation;osm;openstreetmap"
-msgstr ""
+msgstr "peta;rute;petunjuk arah;tempat;alamat;navigasi;osm;openstreetmap;maps"
 
 #. The name of an app
 #: apps/minefield/app.toml
 msgid "Minefield"
-msgstr ""
+msgstr "Ladang Ranjau"
 
 #. What kind of app it is
 #: apps/minefield/app.toml
 msgid "Logic Game"
-msgstr ""
+msgstr "Permainan Logika"
 
 #. What an app is for
 #: apps/minefield/app.toml
 msgid "Find all the mines without hitting one"
-msgstr ""
+msgstr "Temukan semua ranjau tanpa mengenai satu pun"
 
 #. An item in the menu of an app’s icon
 #: apps/minefield/app.toml
 msgid "Beginner"
-msgstr ""
+msgstr "Pemula"
 
 #. An item in the menu of an app’s icon
 #: apps/minefield/app.toml
 msgid "Intermediate"
-msgstr ""
+msgstr "Menengah"
 
 #. An item in the menu of an app’s icon
 #: apps/minefield/app.toml
 msgid "Expert"
-msgstr ""
+msgstr "Ahli"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/minefield/app.toml
 msgid "game;mines;bombs;puzzle;logic"
-msgstr ""
+msgstr "game;permainan;ranjau;bom;teka-teki;logika;minesweeper"
 
 #. The name of an app
 #: apps/mixer/app.toml
 msgid "Audio Mixer"
-msgstr ""
+msgstr "Mixer Audio"
 
 #. What kind of app it is
 #: apps/mixer/app.toml
 msgid "Volume Control"
-msgstr ""
+msgstr "Kontrol Volume"
 
 #. What an app is for
 #: apps/mixer/app.toml
 msgid "Volume, input and output for each app"
-msgstr ""
+msgstr "Volume, input, dan output untuk setiap aplikasi"
 
 #. An item in the menu of an app’s icon
 #: apps/mixer/app.toml
 msgid "Switchboard"
-msgstr ""
+msgstr "Papan Sambungan"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/mixer/app.toml
 msgid "sound;audio;volume;mixer;mute;output;input;loudspeaker;microphone;headphones;patchbay;pipewire"
-msgstr ""
+msgstr "suara;audio;volume;mixer;bisukan;output;input;pengeras suara;speaker;mikrofon;headphone;patchbay;pipewire"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/notes/app.toml
 msgid "Notes"
-msgstr ""
+msgstr "Catatan"
 
 #. What an app is for
 #: apps/notes/app.toml
 msgid "Write and organize notes"
-msgstr ""
+msgstr "Tulis dan atur catatan"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/notes/app.toml
 msgid "note;text;write;list;markdown;memo"
-msgstr ""
+msgstr "catatan;teks;tulis;daftar;markdown;memo;notes"
 
 #. The name of an app
 #: apps/paint/app.toml
 msgid "Paint"
-msgstr ""
+msgstr "Lukis"
 
 #. What kind of app it is
 #: apps/paint/app.toml
 msgid "Image Editor"
-msgstr ""
+msgstr "Editor Gambar"
 
 #. What an app is for
 #: apps/paint/app.toml
 msgid "Draw, and edit images"
-msgstr ""
+msgstr "Menggambar, dan mengedit gambar"
 
 #. An item in the menu of an app’s icon
 #: apps/paint/app.toml
 msgid "New Image"
-msgstr ""
+msgstr "Gambar Baru"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/paint/app.toml
 msgid "draw;paint;picture;image;bitmap;brush;pencil;color;crop;resize;canvas;pixel;png;jpeg;bmp;webp"
-msgstr ""
+msgstr "gambar;menggambar;lukis;paint;bitmap;kuas;pensil;warna;pangkas;ubah ukuran;kanvas;piksel;png;jpeg;bmp;webp"
 
 #. The name of an app
 #: apps/panel/app.toml
 msgid "Panel"
-msgstr ""
+msgstr "Panel"
 
 #. What an app is for
 #: apps/panel/app.toml
 msgid "The clock, notifications, and what the computer is doing"
-msgstr ""
+msgstr "Jam, pemberitahuan, dan apa yang sedang dilakukan komputer"
 
 #. The name of an app
 #: apps/photos/app.toml
 msgid "Photos"
-msgstr ""
+msgstr "Foto"
 
 #. What kind of app it is
 #: apps/photos/app.toml
 msgid "Photo Library"
-msgstr ""
+msgstr "Perpustakaan Foto"
 
 #. What an app is for
 #: apps/photos/app.toml
 msgid "Your photos and videos by date, album and place"
-msgstr ""
+msgstr "Foto dan video Anda menurut tanggal, album, dan tempat"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/photos/app.toml
 msgid "photo;picture;image;gallery;album;camera;import;slideshow;video"
-msgstr ""
+msgstr "foto;gambar;galeri;album;kamera;impor;slideshow;video;photos"
 
 #. The name of an app
 #: apps/player/app.toml
 msgid "Player"
-msgstr ""
+msgstr "Pemutar"
 
 #. What kind of app it is
 #: apps/player/app.toml
 msgid "Video and Music Player"
-msgstr ""
+msgstr "Pemutar Video dan Musik"
 
 #. What an app is for
 #: apps/player/app.toml
 msgid "Watch videos and listen to music"
-msgstr ""
+msgstr "Tonton video dan dengarkan musik"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/player/app.toml
 msgid "video;music;audio;movie;film;song;sound"
-msgstr ""
+msgstr "video;musik;audio;film;lagu;suara;player"
 
 #. The name of an app
 #: apps/podcasts/app.toml
 msgid "Podcasts"
-msgstr ""
+msgstr "Podcast"
 
 #. What kind of app it is
 #: apps/podcasts/app.toml
 msgid "Podcasts and Audiobooks"
-msgstr ""
+msgstr "Podcast dan Buku Audio"
 
 #. What an app is for
 #: apps/podcasts/app.toml
 msgid "Listen to podcasts and audiobooks"
-msgstr ""
+msgstr "Dengarkan podcast dan buku audio"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/podcasts/app.toml
 msgid "podcast;episode;audiobook;book;listen;audio;radio;show"
-msgstr ""
+msgstr "podcast;siniar;episode;buku audio;audiobook;buku;dengarkan;audio;radio;acara"
 
 #. What kind of app it is
 #: apps/preferences/app.toml
 msgid "System Settings"
-msgstr ""
+msgstr "Pengaturan Sistem"
 
 #. What an app is for
 #: apps/preferences/app.toml
 msgid "Customize your system"
-msgstr ""
+msgstr "Sesuaikan sistem Anda"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
-msgstr ""
+msgstr "preferensi;setelan;akun;keluarga;orang;grup;selaraskan;sinkronisasi;tema;gelap;terang;aksen;kontras;gerakan;papan ketik;keyboard;pintasan;gambar desktop;wallpaper;dock;penunjuk;jaringan;bluetooth;suara;baterai;tangkapan layar"
 
 #. The name of an app
 #: apps/reader/app.toml
 msgid "Reader"
-msgstr ""
+msgstr "Pembaca"
 
 #. What kind of app it is
 #: apps/reader/app.toml
 msgid "Feeds and Books"
-msgstr ""
+msgstr "Umpan dan Buku"
 
 #. What an app is for
 #: apps/reader/app.toml
 msgid "Articles of websites you follow, and books"
-msgstr ""
+msgstr "Artikel dari situs web yang Anda ikuti, dan buku"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/reader/app.toml
 msgid "reader;rss;atom;feeds;news;articles;blogs;opml;books;ebooks;epub;library;reading"
-msgstr ""
+msgstr "pembaca;rss;atom;umpan;feed;berita;artikel;blog;opml;buku;ebook;epub;perpustakaan;membaca"
 
 #. The name of an app
 #: apps/reminders/app.toml
 msgid "Reminders"
-msgstr ""
+msgstr "Pengingat"
 
 #. What kind of app it is
 #. An item in the menu of an app’s icon
 #: apps/reminders/app.toml
 #: apps/task-manager/app.toml
 msgid "Tasks"
-msgstr ""
+msgstr "Tugas"
 
 #. What an app is for
 #: apps/reminders/app.toml
 msgid "To-do lists with due dates"
-msgstr ""
+msgstr "Daftar tugas dengan tenggat"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/reminders/app.toml
 msgid "reminder;task;todo;to-do;list;shopping;due"
-msgstr ""
+msgstr "pengingat;tugas;todo;to-do;daftar;belanja;tenggat;reminder"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/remote-apps/app.toml
 msgid "Remote Apps"
-msgstr ""
+msgstr "Aplikasi Jarak Jauh"
 
 #. What an app is for
 #: apps/remote-apps/app.toml
 msgid "Apps and files on other computers"
-msgstr ""
+msgstr "Aplikasi dan file di komputer lain"
 
 #. An item in the menu of an app’s icon
 #: apps/remote-apps/app.toml
 msgid "Add Computer…"
-msgstr ""
+msgstr "Tambah Komputer…"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/remote-apps/app.toml
 msgid "remote;ssh;server;computer;sftp;network"
-msgstr ""
+msgstr "jarak jauh;remote;ssh;server;komputer;sftp;jaringan"
 
 #. The name of an app
 #: apps/remote-desktop/app.toml
 msgid "Remote Desktop"
-msgstr ""
+msgstr "Desktop Jarak Jauh"
 
 #. What kind of app it is
 #: apps/remote-desktop/app.toml
 msgid "Remote Desktop Viewer"
-msgstr ""
+msgstr "Penampil Desktop Jarak Jauh"
 
 #. What an app is for
 #: apps/remote-desktop/app.toml
 msgid "View and control the screens of other computers"
-msgstr ""
+msgstr "Lihat dan kendalikan layar komputer lain"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/remote-desktop/app.toml
 msgid "remote;desktop;screen;sharing;vnc;ssh;control;viewer"
-msgstr ""
+msgstr "jarak jauh;remote;desktop;layar;berbagi;vnc;ssh;kendali;kontrol;penampil"
 
 #. The name of an app
 #: apps/rules/app.toml
 msgid "Firewall"
-msgstr ""
+msgstr "Firewall"
 
 #. What kind of app it is
 #: apps/rules/app.toml
 msgid "Security"
-msgstr ""
+msgstr "Keamanan"
 
 #. What an app is for
 #: apps/rules/app.toml
 msgid "Control network connections, and what apps may do to each other"
-msgstr ""
+msgstr "Atur sambungan jaringan, dan apa yang boleh dilakukan aplikasi satu sama lain"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/rules/app.toml
 msgid "firewall;network;connections;ports;firewalld;ufw;opensnitch;rules;security;permissions;protocol;profiles;allow;deny;block"
-msgstr ""
+msgstr "firewall;jaringan;sambungan;koneksi;port;firewalld;ufw;opensnitch;aturan;keamanan;izin;protokol;profil;izinkan;tolak;blokir"
 
 #. The name of an app
 #: apps/screenshot/app.toml
 msgid "Screenshot"
-msgstr ""
+msgstr "Tangkapan Layar"
 
 #. What kind of app it is
 #: apps/screenshot/app.toml
 msgid "Screenshots and Screen Recording"
-msgstr ""
+msgstr "Tangkapan dan Rekaman Layar"
 
 #. What an app is for
 #: apps/screenshot/app.toml
 msgid "Take screenshots and record the screen"
-msgstr ""
+msgstr "Ambil tangkapan layar dan rekam layar"
 
 #. An item in the menu of an app’s icon
 #: apps/screenshot/app.toml
 msgid "Capture Entire Screen"
-msgstr ""
+msgstr "Tangkap Seluruh Layar"
 
 #. An item in the menu of an app’s icon
 #: apps/screenshot/app.toml
 msgid "Capture Selected Window"
-msgstr ""
+msgstr "Tangkap Jendela yang Dipilih"
 
 #. An item in the menu of an app’s icon
 #: apps/screenshot/app.toml
 msgid "Capture Selected Portion"
-msgstr ""
+msgstr "Tangkap Bagian yang Dipilih"
 
 #. An item in the menu of an app’s icon
 #: apps/screenshot/app.toml
 msgid "Record Entire Screen"
-msgstr ""
+msgstr "Rekam Seluruh Layar"
 
 #. An item in the menu of an app’s icon
 #: apps/screenshot/app.toml
 msgid "Record Selected Portion"
-msgstr ""
+msgstr "Rekam Bagian yang Dipilih"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/screenshot/app.toml
 msgid "screenshot;screen;capture;record;recorder;recording;video;snapshot;picture"
-msgstr ""
+msgstr "tangkapan layar;screenshot;layar;tangkap;rekam;perekam;rekaman;video;snapshot;gambar"
 
 #. The name of an app
 #: apps/solitaire/app.toml
 msgid "Solitaire"
-msgstr ""
+msgstr "Solitaire"
 
 #. What kind of app it is
 #: apps/solitaire/app.toml
 msgid "Card Game"
-msgstr ""
+msgstr "Permainan Kartu"
 
 #. What an app is for
 #: apps/solitaire/app.toml
 msgid "The classic Klondike card game"
-msgstr ""
+msgstr "Permainan kartu Klondike klasik"
 
 #. An item in the menu of an app’s icon
 #: apps/solitaire/app.toml
 msgid "New Game"
-msgstr ""
+msgstr "Permainan Baru"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/solitaire/app.toml
 msgid "game;cards;klondike;patience;vegas"
-msgstr ""
+msgstr "game;permainan;kartu;klondike;patience;soliter;vegas"
 
 #. The name of an app
 #: apps/stocks/app.toml
 msgid "Stocks"
-msgstr ""
+msgstr "Saham"
 
 #. What kind of app it is
 #: apps/stocks/app.toml
 msgid "Stock Prices"
-msgstr ""
+msgstr "Harga Saham"
 
 #. What an app is for
 #: apps/stocks/app.toml
 msgid "Prices of shares, funds, currencies and crypto"
-msgstr ""
+msgstr "Harga saham, reksa dana, mata uang, dan kripto"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/stocks/app.toml
 msgid "stocks;shares;funds;etf;currency;exchange rate;crypto;bitcoin;market;prices;finance"
-msgstr ""
+msgstr "saham;reksa dana;etf;mata uang;kurs;kripto;bitcoin;pasar;harga;keuangan;stocks"
 
 #. The name of an app
 #: apps/task-manager/app.toml
 msgid "Task Manager"
-msgstr ""
+msgstr "Pengelola Tugas"
 
 #. What kind of app it is
 #: apps/task-manager/app.toml
 msgid "System Monitor"
-msgstr ""
+msgstr "Monitor Sistem"
 
 #. What an app is for
 #: apps/task-manager/app.toml
 msgid "View running apps and processes, and quit them"
-msgstr ""
+msgstr "Lihat aplikasi dan proses yang berjalan, dan keluarkan"
 
 #. An item in the menu of an app’s icon
 #: apps/task-manager/app.toml
 msgid "Processes"
-msgstr ""
+msgstr "Proses"
 
 #. An item in the menu of an app’s icon
 #: apps/task-manager/app.toml
 msgid "Performance"
-msgstr ""
+msgstr "Kinerja"
 
 #. An item in the menu of an app’s icon
 #: apps/task-manager/app.toml
 msgid "Energy"
-msgstr ""
+msgstr "Energi"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/task-manager/app.toml
 msgid "process;cpu;memory;gpu;energy;battery;network;disk;kill;quit;force quit;end;activity;monitor;performance"
-msgstr ""
+msgstr "proses;cpu;memori;gpu;energi;baterai;jaringan;disk;hentikan;keluar;paksa keluar;akhiri;aktivitas;monitor;kinerja;performa;task manager"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/terminal/app.toml
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 #. What an app is for
 #: apps/terminal/app.toml
 msgid "Use the command line"
-msgstr ""
+msgstr "Gunakan baris perintah"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/terminal/app.toml
 msgid "shell;prompt;command;commandline;console;run;programs"
-msgstr ""
+msgstr "shell;prompt;perintah;baris perintah;command;konsol;jalankan;program"
 
 #. The name of an app
 #: apps/torrents/app.toml
 msgid "Torrents"
-msgstr ""
+msgstr "Torrent"
 
 #. What kind of app it is
 #: apps/torrents/app.toml
 msgid "BitTorrent Client"
-msgstr ""
+msgstr "Klien BitTorrent"
 
 #. What an app is for
 #: apps/torrents/app.toml
 msgid "Download and share files over BitTorrent"
-msgstr ""
+msgstr "Unduh dan bagikan file melalui BitTorrent"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/torrents/app.toml
 msgid "torrent;bittorrent;magnet;download;p2p;share"
-msgstr ""
+msgstr "torrent;bittorrent;magnet;unduh;download;p2p;bagikan"
 
 #. The name of an app
 #: apps/trackpad/app.toml
 msgid "Trackpad"
-msgstr ""
+msgstr "Trackpad"
 
 #. What kind of app it is
 #: apps/trackpad/app.toml
 msgid "Remote Trackpad and Keyboard"
-msgstr ""
+msgstr "Trackpad dan Papan Ketik Jarak Jauh"
 
 #. What an app is for
 #: apps/trackpad/app.toml
 msgid "Control the pointer and keyboard of your other devices"
-msgstr ""
+msgstr "Kendalikan penunjuk dan papan ketik perangkat Anda yang lain"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
 msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr ""
+msgstr "touchpad;mouse;penunjuk;papan ketik;keyboard;jarak jauh;remote;kendali;presentasi;volume"
 
 #. The name of an app
 #: apps/translate/app.toml
 msgid "Translate"
-msgstr ""
+msgstr "Terjemahkan"
 
 #. What kind of app it is
 #: apps/translate/app.toml
 msgid "Translator"
-msgstr ""
+msgstr "Penerjemah"
 
 #. What an app is for
 #: apps/translate/app.toml
 msgid "Translate text into another language"
-msgstr ""
+msgstr "Terjemahkan teks ke bahasa lain"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/translate/app.toml
 msgid "translate;translation;translator;language;foreign;phrases;interpreter"
-msgstr ""
+msgstr "terjemahkan;terjemahan;penerjemah;bahasa;asing;frasa;juru bahasa;translate"
+
+#. The name of an app
+#: apps/translations/app.toml
+msgid "Translations"
+msgstr "Terjemahan"
+
+#. What kind of app it is
+#: apps/translations/app.toml
+msgid "Translation Editor"
+msgstr "Editor Terjemahan"
+
+#. What an app is for
+#: apps/translations/app.toml
+msgid "Translate the texts of apps in PO files"
+msgstr "Terjemahkan teks aplikasi dalam file PO"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translations/app.toml
+msgid "translation;translate;localization;gettext;po;pot;catalog;language;strings"
+msgstr "terjemahan;terjemahkan;lokalisasi;pelokalan;gettext;po;pot;katalog;bahasa;string"
 
 #. The name of an app
 #: apps/video-editor/app.toml
 msgid "Video Editor"
-msgstr ""
+msgstr "Editor Video"
 
 #. What kind of app it is
 #: apps/video-editor/app.toml
 msgid "Cut and Convert Videos"
-msgstr ""
+msgstr "Potong dan Konversi Video"
 
 #. What an app is for
 #: apps/video-editor/app.toml
 msgid "Cut, crop, combine and convert videos, and extract their audio"
-msgstr ""
+msgstr "Potong, pangkas, gabungkan, dan konversi video, serta ekstrak audionya"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/video-editor/app.toml
 msgid "video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg"
-msgstr ""
+msgstr "video;potong;pangkas;crop;pisahkan;gabung;satukan;konversi;ubah;enkode;kompres;ekstrak;suara;audio;gif;ffmpeg"
 
 #. The name of an app
 #: apps/viewer/app.toml
 msgid "Viewer"
-msgstr ""
+msgstr "Penampil"
 
 #. What kind of app it is
 #: apps/viewer/app.toml
 msgid "Image and Document Viewer"
-msgstr ""
+msgstr "Penampil Gambar dan Dokumen"
 
 #. What an app is for
 #: apps/viewer/app.toml
 msgid "View images and PDF files"
-msgstr ""
+msgstr "Lihat gambar dan file PDF"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/viewer/app.toml
 msgid "image;picture;photo;pdf;preview;document"
-msgstr ""
+msgstr "gambar;foto;pdf;pratinjau;preview;dokumen"
 
 #. The name of an app
 #: apps/web-app/app.toml
 msgid "Web App"
-msgstr ""
+msgstr "Aplikasi Web"
 
 #. What an app is for
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
-msgstr ""
+msgstr "Menjalankan situs web yang diinstal sebagai aplikasi"
