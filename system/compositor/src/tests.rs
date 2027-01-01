@@ -4378,6 +4378,23 @@ fn other_fonts_are_found_without_losing_ours() {
     assert!(cx.collection.family_id("BYO Symbols").is_some());
 }
 
+/// See `third_party/parley.patch`. The arrows are from another font.
+#[test]
+fn ligatures_after_another_font_are_measured() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+text t content=\"▸▸▸fixffi\" font-family=\"Source Serif 4\"",
+    );
+    wait_for_fonts(&mut app, "t");
+    let block = get::<bevy::text::ComputedTextBlock>(&app, "t");
+    let text = block.buffer();
+    let all = text.calculate_content_widths().max;
+    let line = text.lines().next().unwrap().metrics().advance;
+    assert!(all > 10.0);
+    assert!((all - line).abs() < 0.01, "{line} instead of {all}");
+}
+
 /// Put a finger on the screen, move it or lift it, as the window would report it.
 fn finger(app: &mut App, id: u64, phase: bevy::input::touch::TouchPhase, x: f32, y: f32) {
     let world = app.world_mut();

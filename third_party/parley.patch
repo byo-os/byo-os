@@ -1,0 +1,14 @@
+--- a/src/layout/line_break.rs
++++ b/src/layout/line_break.rs
+@@ -605,7 +605,10 @@
+                         // the remaining clusters that make up the ligature
+                         let mut advance = cluster.advance();
+                         if cluster.is_ligature_start() {
+-                            while let Some(cluster) = run.get(self.state.cluster_idx + 1) {
++                            // BYO/OS: they are counted from the start of the run.
++                            while let Some(cluster) =
++                                run.get(self.state.cluster_idx + 1 - cluster_start)
++                            {
+                                 if !cluster.is_ligature_continuation() {
+                                     break;
+                                 } else {

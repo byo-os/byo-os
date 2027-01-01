@@ -11,8 +11,10 @@ own licenses.
   seemed to be longer than it is. The change is in `src/measurement.rs`, and used in `src/widget/text.rs` and
   `src/layout/ui_surface.rs`, marked with `BYO/OS`.
   What begins at the right (`direction`) also scrolled to the wrong side, which is repaired in `src/layout/mod.rs`.
+- `parley` 0.11.1: a line with several fonts was measured too short if a later one has ligatures, such as “مُشغَّلاً” after an
+  Arabic word, as the letters of others were skipped. The change is in `src/layout/line_break.rs`, marked with `BYO/OS`.
 
 Each copy is the published crate with `<name>.patch`, made by `patch.sh`. After changing a copy, run `./patch.sh --save`,
-which writes its patch again. `./patch.sh --check` says whether both are the same, also in CI. For a new version of Bevy,
+which writes its patch again. `./patch.sh --check` says whether both are the same, also in CI. For a new version of Bevy or Parley,
 change the versions and checksums in `patch.sh`, and run it without anything: it stops where a patch doesn't fit any more.
 The copies are in the repository so that building doesn't need any of this.
