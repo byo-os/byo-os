@@ -216,8 +216,8 @@ fn merge(old: &mut Vec<Prop>, new: &[Prop], limits: Limits) {
         };
         let at = old.iter().position(|p| p.key() == prop.key());
         match (prop, at) {
-            (Prop::Remove { .. }, Some(at)) => drop(old.remove(at)),
-            (Prop::Remove { .. }, None) => {}
+            (Prop::Remove { .. } | Prop::Refer { .. }, Some(at)) => drop(old.remove(at)),
+            (Prop::Remove { .. } | Prop::Refer { .. }, None) => {}
             _ if is_too_long => {}
             (_, Some(at)) => old[at] = prop.clone(),
             (_, None) if old.len() < limits.props => old.push(prop.clone()),

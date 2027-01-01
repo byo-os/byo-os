@@ -42,7 +42,7 @@ fn keep(all: &mut Props, props: &[Prop], is_new: bool) {
         match prop {
             Prop::Value { key, value } => all.insert(key.to_string(), value.to_string()),
             Prop::Boolean { key } => all.insert(key.to_string(), String::new()),
-            Prop::Remove { key } => all.remove(&**key),
+            Prop::Remove { key } | Prop::Refer { key, .. } => all.remove(&**key),
         };
     }
 }

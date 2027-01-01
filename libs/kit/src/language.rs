@@ -92,6 +92,42 @@ pub fn system() -> String {
     of_environment(vars.iter().filter_map(|v| std::env::var(v).ok()))
 }
 
+/// The languages that someone wants, with the best first: what they have `chosen`, such as `pt-BR en`, or else those of
+/// the system
+pub fn wanted(chosen: &str) -> Vec<String> {
+    let chosen = if chosen == "auto" { "" } else { chosen };
+    let mut all: Vec<String> = Vec::new();
+    for code in chosen.split([' ', ',']).map(plain) {
+        let is_fine = |c: char| c.is_ascii_alphanumeric() || c == '-';
+        if !code.is_empty() && code.chars().all(is_fine) && !all.contains(&code) {
+            all.push(code);
+        }
+    }
+    if !all.is_empty() {
+        return all;
+    }
+    let several = std::env::var("LANGUAGE").unwrap_or_default();
+    let several = several.split(':').filter(|l| !l.is_empty()).map(plain);
+    let mut all = vec![system()];
+    for code in several {
+        if !all.contains(&code) {
+            all.push(code);
+        }
+    }
+    all
+}
+
+/// Whether it is written from right to left
+pub fn is_rtl(code: &str) -> bool {
+    let main = main_part(code);
+    let of_language = [
+        "ar", "he", "iw", "fa", "ur", "yi", "ps", "sd", "ug", "dv", "ckb", "syr",
+    ];
+    // Some have several scripts.
+    let script = |names: &[&str]| code.split('-').any(|part| names.contains(&part));
+    (of_language.contains(&&*main) && !script(&["Latn", "Deva"])) || script(&["Arab", "Hebr"])
+}
+
 fn of_environment(values: impl Iterator<Item = String>) -> String {
     let mut found = values.map(|v| plain(&v));
     let found = found.find(|v| !matches!(v.as_str(), "" | "C" | "POSIX"));
@@ -112,6 +148,15 @@ mod tests {
         let of = |all: &[&str]| of_environment(all.iter().map(|v| (*v).to_owned()));
         assert_eq!(of(&["", "C.UTF-8", "fr_CA.UTF-8"]), "fr-CA");
         assert_eq!(of(&[]), "en-US");
+    }
+
+    #[test]
+    fn several() {
+        assert_eq!(wanted("pt_BR.UTF-8 en pt-BR"), ["pt-BR", "en"]);
+        assert_eq!(wanted("ja, \"x{"), ["ja"]);
+        assert!(!wanted("auto").is_empty());
+        assert!(is_rtl("he-IL") && is_rtl("ar") && is_rtl("pa-Arab"));
+        assert!(!is_rtl("en") && !is_rtl("ar-Latn"));
     }
 
     #[test]

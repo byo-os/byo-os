@@ -19,6 +19,7 @@ mod scenarios {
     pub mod saved;
     pub mod slots;
     pub mod state_reduction;
+    pub mod texts;
 }
 
 use byo_orchestrator::channel::{TrackedUnboundedReceiver, tracked_unbounded_channel};

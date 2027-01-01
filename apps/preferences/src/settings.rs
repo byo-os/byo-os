@@ -325,7 +325,7 @@ impl Settings {
             let new = match prop {
                 Prop::Value { value, .. } => Some(Value::of_kind(value, guess(value))),
                 Prop::Boolean { .. } => Some(Value::of_kind("true", "bool")),
-                Prop::Remove { .. } => None,
+                Prop::Remove { .. } | Prop::Refer { .. } => None,
             };
             self.change(&format!("{domain}-{}", prop.key()), new);
         }

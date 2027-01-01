@@ -630,6 +630,8 @@ rules = [
   "allow make    file-view,file-browser,file-dialog,file-icon,thumbnail,file-preview",
   "allow make    color-*,font-well,font-dialog,font-view,character-view",
   "allow make    clipboard,clipboard-item,drag,setting,task,tray-item,media-player,*.*",
+  # Texts that are translated here. A `catalog` would name a file of this computer.
+  "allow make    t",
   # `byo-remote-run` makes these itself, with its own memory. Paths and names of memory that the app says are left out before.
   "allow make    buffer",
   # How large the screen is, and what the toolkits of Wayland and X11 apps should look like

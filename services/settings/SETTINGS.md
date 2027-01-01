@@ -116,7 +116,7 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 |--------------|-------------------------------|--------------------------------------------|
 | `appearance` | `appearance settings:look`    | see [Appearance](../DESKTOP.md#appearance) |
 | `keys`       | `key-bindings settings:keys`  | `style`, `text-editing` and `keyboard-navigation`, see below |
-| `region`     | `region settings:region`      | `country`, `clock`, `date`, `first-day`, `temperature` and `units`, see below. It is always there |
+| `region`     | `region settings:region`      | `country`, `clock`, `date`, `first-day`, `temperature`, `units` and `language`, see below. It is always there |
 | `display`    | `display-settings settings:display` | `scale` and `rendering`, see [`SCALE.md`](../../system/compositor/SCALE.md), and `hdr`, see [`COLOR.md`](../../system/compositor/COLOR.md). It is only there if one of them is set |
 |              | `screen-settings settings:screen-<name>` | One for each entry of the list `screens`, such as `dp-1 x=0 y=0 scale=1.5 main` or `dsi-1 device=desktop`, and for each other screen that is a phone, see [`SCREENS.md`](../../system/compositor/SCREENS.md). `.turn` changes its [`orientation`](../../system/compositor/SCREENS.md#orientation) |
 
@@ -131,6 +131,9 @@ The domain `region` has `locale`, `clock` (`12` or `24`), `date` (`day-first` or
 nobody else has to know what is usual where. In Rust, observe `byo_kit::formats::OBSERVED`, write times with
 `strftime(&formats::shown("%-d %B %Y at %H:%M"))`, and draw again if `formats::is_new(&commands)`. The clock in the menu bar has
 `clock-weekday`, `clock-date` and `clock-seconds` in the domain `panel`.
+
+`language` there is a list, with the best first: `byo-settings write region language "pt-BR en"`. Without it, it is that of the system. Apps that use
+[`t`](../localization/LOCALIZATION.md) change at once. If the first one is written from right to left, `appearance` has `direction=rtl`.
 
 The logo at the start of the menu bar has the color of text. `byo-settings write panel logo color`
 gives it its own colors. `windows` has the

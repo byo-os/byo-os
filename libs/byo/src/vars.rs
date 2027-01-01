@@ -45,6 +45,45 @@ pub fn may_refer(key: &str) -> bool {
     key == "font-family" || matches!(last, "cursor" | "icon" | "icons" | "image")
 }
 
+/// Whether a prop of this name can be the text of a `t`, as in `label=$t(save)`: it is or ends in one of a few words, such as
+/// `label`, `title` or `content`.
+///
+/// Others have a meaning for programs. What is allowed in some of them is checked before anyone knows what the text is.
+pub fn may_be_text(key: &str) -> bool {
+    const LAST: [&str; 15] = [
+        "body",
+        "caption",
+        "content",
+        "description",
+        "detail",
+        "hint",
+        "label",
+        "message",
+        "note",
+        "placeholder",
+        "subtitle",
+        "summary",
+        "text",
+        "title",
+        "tooltip",
+    ];
+    LAST.contains(&key.rsplit('-').next().unwrap_or_default())
+}
+
+/// The ID in `$t(id)`, if that is all there is. It is only a reference if it isn't in quotes.
+///
+/// ```
+/// use byo::vars::text_id;
+///
+/// assert_eq!(text_id("$t(save)"), Some("save"));
+/// assert_eq!(text_id("$t(save) now"), None);
+/// ```
+pub fn text_id(value: &str) -> Option<&str> {
+    let id = value.strip_prefix("$t(")?.strip_suffix(')')?;
+    let is_part = |b: u8| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b':');
+    (!id.is_empty() && id.bytes().all(is_part)).then_some(id)
+}
+
 /// Find all `$name(args)` references in a string.
 ///
 /// Returns references in order of appearance. Nested parentheses are not

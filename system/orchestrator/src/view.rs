@@ -15,10 +15,10 @@ use std::collections::{HashMap, HashSet};
 
 use byo::parser::MAX_DEPTH;
 use byo::protocol::{Command, Prop};
-use byo::tree::{PropValue, map_to_props};
 
 use crate::id::QualifiedId;
 use crate::state::{Changes, Kind, Object, ObjectTree, Touch};
+use crate::texts::{TEXT, is_text};
 
 /// How many objects that an observer doesn't have can be around one that it has. This is recursive.
 const MAX_HIDDEN: usize = 1024;
@@ -180,6 +180,9 @@ impl View {
     fn update_roots(&mut self, tree: &ObjectTree, sent: &mut Sent, out: &mut Vec<Command>) {
         let mut target = Vec::new();
         for id in tree.roots() {
+            if tree.get(id).is_some_and(|o| self.is_only_for_others(o)) {
+                continue;
+            }
             self.flatten(tree, id, 0, &mut target);
         }
         let wanted: HashSet<&QualifiedId> = target.iter().collect();
@@ -282,7 +285,7 @@ impl View {
         }
         // The children are updated separately, if they changed.
         sent.insert(id.clone(), false);
-        out.push(upsert(id, tree.get(id).expect("shown objects exist")));
+        out.push(upsert(tree, id, tree.get(id).expect("shown objects exist")));
     }
 
     fn create(
@@ -294,7 +297,7 @@ impl View {
         out: &mut Vec<Command>,
     ) {
         let obj = tree.get(id).expect("only existing objects are shown");
-        out.push(upsert(id, obj));
+        out.push(upsert(tree, id, obj));
         sent.insert(id.clone(), true);
         let level = parent.map_or(0, |p| self.level(p) + 1);
         let children = self.children(tree, id, level);
@@ -358,15 +361,14 @@ impl View {
     ) -> Option<Command> {
         let obj = tree.get(id)?;
         match changes.touched.get(id)? {
-            Touch::Replace => Some(upsert(id, obj)),
+            Touch::Replace => Some(upsert(tree, id, obj)),
             Touch::Patch(names) => Some(Command::Patch {
                 kind: self.shown[id].kind.as_str().into(),
                 id: id.as_str().into(),
                 props: names
                     .iter()
                     .map(|name| match obj.props.get(name) {
-                        Some(PropValue::Str(s)) => Prop::val(name.as_str(), s.as_str()),
-                        Some(PropValue::Flag) => Prop::flag(name.as_str()),
+                        Some(value) => tree.said_one(name, value),
                         None => Prop::remove(name.as_str()),
                     })
                     .collect(),
@@ -438,6 +440,11 @@ impl View {
         }
     }
 
+    /// A `t` at the top level isn't shown. What a daemon draws for it is what others refer to.
+    fn is_only_for_others(&self, root: &Object) -> bool {
+        is_text(root) && !self.types.contains(TEXT)
+    }
+
     /// Find the observed object under which a change to `id`'s children shows.
     fn anchor(&self, tree: &ObjectTree, id: &QualifiedId) -> Anchor {
         let mut found: Option<QualifiedId> = None;
@@ -453,7 +460,12 @@ impl View {
                 depth = 0;
             }
             depth += 1;
-            let Some(parent_id) = &obj.parent else { break };
+            let Some(parent_id) = &obj.parent else {
+                if self.is_only_for_others(obj) {
+                    return Anchor::Hidden;
+                }
+                break;
+            };
             let parent = tree.get(parent_id).expect("parents exist");
 
             let in_expansion = obj.scope.as_ref() == Some(parent_id);
@@ -502,10 +514,10 @@ fn not_in(old: Vec<QualifiedId>, new: &[QualifiedId]) -> Vec<QualifiedId> {
     old.into_iter().filter(|id| !new.contains(id)).collect()
 }
 
-fn upsert(id: &QualifiedId, obj: &Object) -> Command {
+fn upsert(tree: &ObjectTree, id: &QualifiedId, obj: &Object) -> Command {
     Command::Upsert {
         kind: obj.kind.as_type().unwrap_or_default().into(),
         id: id.as_str().into(),
-        props: map_to_props(&obj.props),
+        props: tree.said(&obj.props),
     }
 }

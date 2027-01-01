@@ -151,6 +151,11 @@ APC sequence.
   and `type!event` syntax in `#handle` and `#tap` pragmas). To use a
   value that starts with an operator character, quote it: `value="+5"`.
 
+- **References to texts.** A bare value that is exactly `$t(id)`, in a prop for
+  text such as `label`, stands for the text of that `t`. In quotes it is an
+  ordinary value: `label="$t(id)"`. So whoever writes a value that looks like
+  one has to quote it.
+
 - **Negative values.** `-` is special-cased in value position: after
   `=`, a `-` immediately followed by a bare word is parsed as a single
   negative value (e.g. `x=-91.4`, `translate-x=-100`). At the top

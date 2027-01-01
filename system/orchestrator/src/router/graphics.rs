@@ -225,6 +225,9 @@ impl Router {
         props: &mut [Prop],
         global: &HashSet<u32>,
     ) {
+        if let Some(process) = self.processes.get(&from) {
+            crate::texts::own(&process.name, props);
+        }
         let has_any = |p: &Prop| matches!(p, Prop::Value { key, value } if value.contains('$') && byo::vars::may_refer(key));
         if !props.iter().any(has_any) {
             return;

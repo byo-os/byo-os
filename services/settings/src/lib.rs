@@ -17,6 +17,7 @@ use byo::pipes::Io;
 use byo::screens::{self, Screen, Screens, Wanted};
 use byo::{Command, Prop};
 use byo_kit::formats::{self, Formats};
+use byo_kit::language;
 use byo_kit::native;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -300,6 +301,7 @@ impl Settings {
                     self.show_theme(&mut props, &own, &mut page);
                     self.take_accent(&mut props);
                     self.show_device(&mut props);
+                    self.show_direction(&mut props);
                 }
                 "keys" => {
                     // Unless it is a flag, it would only be there if it is a mistake.
@@ -315,7 +317,9 @@ impl Settings {
                 // What is usual there is already in it, so that nobody else has to know that.
                 "region" => {
                     let (country, chosen) = Formats::choose(&props, formats::system());
+                    let languages = language::wanted(get(&props, "language").unwrap_or_default());
                     props = chosen.props(&country);
+                    props.push(val("language", languages.join(" ")));
                 }
                 _ => {}
             }
@@ -409,6 +413,21 @@ impl Settings {
         };
         props.retain(|p| p.key() != DEVICE);
         props.extend(device.map(|d| val(DEVICE, d)));
+    }
+
+    /// The language, and whether it is written from right to left, so that rows are, too. Nobody can choose that alone.
+    fn show_direction(&self, props: &mut Vec<Prop>) {
+        let chosen = self.store.get("region", "language").map(|s| s.value);
+        let chosen = chosen.filter(|c| !matches!(c.trim(), "" | "auto"));
+        let is_chosen = chosen.is_some();
+        let languages = language::wanted(&chosen.unwrap_or_default());
+        props.retain(|p| p.key() != "direction");
+        let is_rtl = languages.first().is_some_and(|l| language::is_rtl(l));
+        props.extend(is_rtl.then(|| val("direction", "rtl")));
+        props.retain(|p| p.key() != "language");
+        // Otherwise, it is that of the system, which everyone knows.
+        let first = languages.into_iter().next().filter(|_| is_chosen);
+        props.extend(first.map(|l| val("language", l)));
     }
 
     /// In another system, everything is as dark as there, unless someone has chosen something else for our apps.
@@ -672,7 +691,7 @@ impl Settings {
                     (key, Some(Setting::new(Setting::guess(value), &**value)))
                 }
                 Prop::Boolean { key } => (key, Some(Setting::new("bool", "true"))),
-                Prop::Remove { key } => (key, None),
+                Prop::Remove { key } | Prop::Refer { key, .. } => (key, None),
             };
             if let Err(e) = self.store.set(domain, key, new) {
                 tracing::warn!("{e}");
@@ -924,6 +943,9 @@ mod tests {
         assert!(
             send(".set settings:region clock=12 temperature=f").contains("+region region country=")
         );
+        let out = send(".set settings:region language=\"he pt_BR\"");
+        assert!(out.contains("language=\"he pt-BR\""), "{out}");
+        assert!(out.contains("direction=rtl"), "{out}");
         let out = send(".set settings:region ~clock clock=24");
         assert!(
             out.contains("clock=24") && out.contains("temperature=f"),

@@ -967,7 +967,7 @@ impl StdinHandler {
                 }
                 "scroll-arrows" => {
                     self.arrows = match prop {
-                        Prop::Remove { .. } => None,
+                        Prop::Remove { .. } | Prop::Refer { .. } => None,
                         _ if is("false") => None,
                         _ if is(expand::TOGETHER) => Some(expand::TOGETHER.to_owned()),
                         _ if is(expand::ON_KNOB) => Some(expand::ON_KNOB.to_owned()),
@@ -1145,7 +1145,7 @@ fn props_to_map(props: &[Prop]) -> HashMap<String, String> {
             Prop::Boolean { key } => {
                 map.insert(key.to_string(), String::new());
             }
-            Prop::Remove { .. } => {}
+            Prop::Remove { .. } | Prop::Refer { .. } => {}
         }
     }
     map

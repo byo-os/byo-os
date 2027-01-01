@@ -25,6 +25,7 @@ pub mod session;
 pub mod state;
 #[cfg(not(target_os = "wasi"))]
 pub mod supervisor;
+pub mod texts;
 pub mod threads;
 pub mod timer;
 #[cfg(unix)]
