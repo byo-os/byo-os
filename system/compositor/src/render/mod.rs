@@ -15,6 +15,8 @@ pub mod rings;
 pub mod skip;
 pub mod splash;
 #[cfg(feature = "gpu")]
+pub mod stack;
+#[cfg(feature = "gpu")]
 mod turn;
 
 use bevy::asset::AssetApp;

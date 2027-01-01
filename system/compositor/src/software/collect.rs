@@ -431,7 +431,8 @@ fn planes<'a>(parts: &'a Parts, target: &Target) -> Vec<Plane<'a>> {
             size,
             opacity: material.base_color.alpha().clamp(0.0, 1.0),
         };
-        found.push((far, plane));
+        // As Bevy does it, see `render/stack.rs`
+        found.push((far - material.depth_bias, plane));
     }
     found.sort_by_key(|(far, _)| std::cmp::Reverse(FloatOrd(*far)));
     found.into_iter().map(|(_, plane)| plane).collect()
