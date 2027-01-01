@@ -58,7 +58,7 @@ impl Select {
         let is_plain =
             new.icons.iter().all(Option::is_none) && !new.lines.contains(&Line::Separator);
         let factory = (!is_plain).then(|| rows(&self.menu, self.shown.clone()));
-        let labels: Vec<String> = new.lines.iter().map(label).collect();
+        let labels: Vec<String> = new.lines.iter().map(label_of).collect();
         // Rows are made for what is in it now.
         self.shown.replace(new);
         self.menu.set_list_factory(factory.as_ref());
@@ -82,7 +82,7 @@ fn empty(around: &gtk::Widget) -> Option<gtk::Label> {
     None
 }
 
-fn label(line: &Line) -> String {
+fn label_of(line: &Line) -> String {
     match line {
         Line::Choice { label, .. } => label.clone(),
         Line::Separator => String::new(),
@@ -194,7 +194,19 @@ impl Kind for Select {
     }
 
     fn width(&self) -> i32 {
-        self.width.get()
+        // GTK only has a row for what is chosen once it is in a window, so the text is missing in its width until then.
+        let shown = self.shown.borrow();
+        let line = shown.lines.get(self.menu.selected() as usize);
+        let label = self
+            .placeholder
+            .as_ref()
+            .filter(|_| !self.menu.root().is_some());
+        let (Some(line), Some(font)) = (line, label) else {
+            return self.width.get();
+        };
+        let (text, _) = font.create_pango_layout(Some(&label_of(line))).pixel_size();
+        let (_, rest, ..) = self.menu.measure(gtk::Orientation::Horizontal, -1);
+        self.width.get().max(rest + text)
     }
 
     /// What is chosen is cut off if there isn't enough space.
