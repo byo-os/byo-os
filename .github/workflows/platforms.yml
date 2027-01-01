@@ -10,6 +10,9 @@ on:
       only:
         description: One of the jobs, instead of all
         default: ""
+      built:
+        description: For winui, the run that has built the apps, instead of building them again
+        default: ""
 
 concurrency:
   group: platforms-${{ github.ref }}
@@ -219,7 +222,7 @@ jobs:
 
   # Linux is much faster at this, and the job before tests that Windows can build, too.
   winui-build:
-    if: ${{ !inputs.only || inputs.only == 'winui' }}
+    if: ${{ (!inputs.only || inputs.only == 'winui') && !inputs.built }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -241,6 +244,7 @@ jobs:
 
   winui:
     needs: winui-build
+    if: ${{ needs.winui-build.result == 'success' || (always() && inputs.built) }}
     runs-on: windows-latest
     defaults:
       run:
@@ -249,6 +253,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: winui-apps
+          run-id: ${{ inputs.built || github.run_id }}
+          github-token: ${{ github.token }}
       - run: mkdir -p target/native && zstd -dc winui.tar.zst | tar -C target/native -x
       - name: Get the Windows App Runtime
         run: curl -fsSL -o runtime.exe https://aka.ms/windowsappsdk/2.6/latest/windowsappruntimeinstall-x64.exe && ./runtime.exe --quiet
@@ -259,10 +265,12 @@ jobs:
             powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$1.png')" || true
           }
           is_good=true
+          ls -la target/native/winui/gallery target/native/winui/gallery/bin
+          (cd target/native/winui/gallery && BYO_CONFIG=system.toml timeout 10 bin/byo-orchestrator.exe) 2>&1 | head -n 40; echo "ended with ${PIPESTATUS[*]}"
           for shown in $SHOWN; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
             # With two slashes, the shell doesn't make a path of it.
-            (cd target/native/winui/$app && exec cmd //c $app.cmd ${page:+/$page}) > shots/$name.log 2>&1 &
+            (cd target/native/winui/$app && cmd //c $app.cmd ${page:+/$page}) > shots/$name.log 2>&1 < /dev/null
             for i in $(seq 40); do grep -q "is shown" shots/$name.log && break; sleep 1; done
             # What the picture has to have comes after that.
             sleep 6
