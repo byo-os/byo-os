@@ -1,0 +1,6118 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "Энэ компьютер"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "Техник хангамжийн дэлгэрэнгүй"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "Төхөөрөмжийн мэдээлэл"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "Программ хангамжийн лиценз"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "Лиценз"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "Нарийвчилсан тохиргоо"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "Тохиргооны файл засагч"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "Бусад"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "Энэ төхөөрөмжид холбогдох боломжгүй. Дараа дахин оролдоно уу."
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "Тохиргоог одоо хуваалцах боломжгүй. Дахин оролдоно уу."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "Бүртгэл"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "Бүртгэл тохируулах"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "Төхөөрөмжүүдээ холбох"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "Файл хүлээн авах"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "Сүүлийн хоёр минутад өөр төхөөрөмж дээр хуулсныг буулгах"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "Хуваалцсан түр санах ой"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "Өөр төхөөрөмж дээр хийж буй зүйл Dock дээр хамгийн сүүлд харагдана"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "Бусад төхөөрөмж дээр үргэлжлүүлэх"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "Медиа удирдлага"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "Хэвлэгч"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "Мэдэгдлийг бусад төхөөрөмж дээрээ харуулах"
+
+#: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Зөвхөн энэ төхөөрөмжид"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Бүх төхөөрөмж дээр ижил"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "“{name}” төхөөрөмжтэй ижил"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "Энэ төхөөрөмжийн одоогийн тохиргоог 30 хоног хадгална."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "Тохиргоо ба загвар"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "“{setting}” тохиргооны өөрчлөлтийг буцаах"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "“{setting}” тохиргооны өөрчлөлтийг дахин хийх"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "Цонх ба товч"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "Талбар ба жагсаалт"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "Гарчгийн мөр"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "Идэвхгүй гарчгийн мөр"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "Идэвхгүй гарчиг"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "Сонголт"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "Сонгосон текст"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "Товч тайлбар"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "Өнгөний схем"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "Өөрчлөх…"
+
+#. The title of a small window that doesn’t have the focus, to show its colors
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "Идэвхгүй"
+
+#. Title of a small picture of the active window
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "Идэвхтэй"
+
+#. An example of text that is selected
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "Сонгосон"
+
+#. An example of a button in a window
+#. The menus of an app are behind one button
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "Товч"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "Товч тайлбар"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color} (баруун)"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "Өнгөний схем"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” гэснийг устгах уу?"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "Үүнийг буцаах боломжгүй."
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "Өнгөний схемийг хадгалах"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "Бүрэлдэхүүн хэсгүүдийг удирдах…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "{count} суулгасан"
+msgstr[1] "{count} суулгасан"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "Суулгах боломжтой толь бичиг"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "Суулгах боломжтой дуу хоолой"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "Суулгах боломжтой яриа таних модель"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "Суулгах боломжтой фонт"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "Суулгах боломжтой программ"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "Бүрэлдэхүүн хэсэг"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "Суулгасан зүйл алга"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "Бүрэлдэхүүн хэсгийг шалгаж байна…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "Фонтыг харуулж, нэмж, хасна"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "Фонт"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "Фонтын номыг нээх"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "Аппуудын ашигладаг программ, толь бичиг, дуу хоолой"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "Хуучин хувилбар"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what}. Үүнийг суулгахын тулд терминалд энэ тушаалыг ажиллуулна уу: {command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "Цөөнийг харуулах"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "Бүгдийг харуулах"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count} суулгах боломжтой"
+msgstr[1] "{count} суулгах боломжтой"
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "Веб хөтөч"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "Календарь"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Зураг"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "PDF документ"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "Текст файл"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "Хавтас"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "Архив"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "Өгөгдмөл апп"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "Өгөгдмөл болгох"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "Өгөгдмөл аппыг өөрчилж чадсангүй"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "byo-apps ажиллахгүй байгаа тул аппуудыг жагсаах боломжгүй"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "Дэлгэц дүүргэх"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "Дэлгэцэд багтаах"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "Хавтанлах"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "Маш жижиг"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "Маш том"
+
+#. A size of icons
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "Асар том"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "Өөрчилсөн огноо"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "Сүүлд нээсэн огноо"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "Нэмсэн огноо"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "Үүсгэсэн огноо"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "Шошго"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "Апп"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "Хар"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "Цагаан"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "Саарал"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "Цэнхэр"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "Ногоон"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "Улаан"
+
+#: apps/preferences/src/desktop.rs
+msgid "Graphite"
+msgstr "Бал чулуу"
+
+#: apps/preferences/src/desktop.rs
+msgid "Silver"
+msgstr "Мөнгөлөг"
+
+#: apps/preferences/src/desktop.rs
+msgid "Teal"
+msgstr "Хөх ногоон"
+
+#. The color navy blue
+#: apps/preferences/src/desktop.rs
+msgid "Navy"
+msgstr "Хар хөх"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "Нил ягаан"
+
+#: apps/preferences/src/desktop.rs
+msgid "Plum"
+msgstr "Чавга"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "Улбар шар"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "Шар"
+
+#: apps/preferences/src/desktop.rs
+msgid "Brown"
+msgstr "Бор"
+
+#: apps/preferences/src/desktop.rs
+msgid "On This Computer"
+msgstr "Энэ компьютер дээр"
+
+#: apps/preferences/src/desktop.rs
+msgid "Changes with Dark Mode"
+msgstr "Бараан горимтой хамт өөрчлөгдөнө"
+
+#: apps/preferences/src/desktop.rs
+msgid "Drawn for your display"
+msgstr "Таны дэлгэцэд зориулж зурсан"
+
+#: apps/preferences/src/desktop.rs
+msgid "Your image"
+msgstr "Таны зураг"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose File…"
+msgstr "Файл сонгох…"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "Өгөгдмөлийг ашиглах"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "Ижил зураг"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "Бараан горимын зураг"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "Ижил зургийг ашиглах"
+
+#. How the wallpaper fits the screen
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "Тааруулалт"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "Дэвсгэр өнгө"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "Дэвсгэр зураг"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/saver.rs
+msgid "Matches {theme}"
+msgstr "{theme} загварт тохирно"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "Өнгө"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "Файлыг ажлын талбар дээр харуулах"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "Дүрсний хэмжээ"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} пкс"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "Эрэмбэлэх"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "Урвуу дараалал"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "Багцыг дэлгэхийн тулд дээр нь дарна уу"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "Багцлах"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "Дэвсгэр зураг сонгох"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "Толь бичгүүд"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "LibreOffice төслөөс"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "Бусад хэл"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} (Recommended)"
+msgstr "{scale} (санал болгосон)"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} ({own} recommended)"
+msgstr "{scale} ({own} санал болгосон)"
+
+#: apps/preferences/src/display.rs
+msgid "Looks like {width} × {height}"
+msgstr "{width} × {height} шиг харагдана"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "Илүү их зай"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "Томруулах"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "Масштаб"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "Хэт олон пиксел шаардах тул энэ масштабад боломжгүй"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "Энэ масштабад нөлөөгүй"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "Бүгдийг томоор зураад дараа нь багасгадаг тул зураас жигд байна"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "Текст, удирдлага тод байна. Зөвхөн аппуудын өөрсдөө зурдаг зүйлийг багасгана."
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "Бутархай масштаб"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "Тод"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "Жигд"
+
+#: apps/preferences/src/display.rs
+msgid "Graphics Processor"
+msgstr "График процессор"
+
+#: apps/preferences/src/display.rs
+msgid "Software"
+msgstr "Программ хангамж"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Transparency"
+msgstr "Программ хангамж, тунгалаг байдалгүй"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Compositing"
+msgstr "Программ хангамж, давхарлалтгүй"
+
+#: apps/preferences/src/display.rs
+msgid "Software, Simplified"
+msgstr "Программ хангамж, хялбаршуулсан"
+
+#. How many colors there are
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Millions"
+msgstr "Олон сая"
+
+#: apps/preferences/src/display.rs
+msgid "Thousands"
+msgstr "Олон мянга"
+
+#: apps/preferences/src/display.rs
+msgid "16 Grays"
+msgstr "16 саарал өнгө"
+
+#: apps/preferences/src/display.rs
+msgid "4 Grays"
+msgstr "4 саарал өнгө"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Black and White"
+msgstr "Хар цагаан"
+
+#. The size of pixels
+#: apps/preferences/src/display.rs
+msgid "Normal"
+msgstr "Хэвийн"
+
+#. What draws the screen: the graphics processor or software
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Rendering"
+msgstr "Дүрслэл"
+
+#: apps/preferences/src/display.rs
+msgid "Show everything with fewer colors"
+msgstr "Бүгдийг цөөн өнгөөр харуулах"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Limit colors"
+msgstr "Өнгийг хязгаарлах"
+
+#: apps/preferences/src/display.rs
+msgid "Draw fewer, larger pixels, as on old displays"
+msgstr "Хуучин дэлгэц шиг цөөн, том пикселээр зурах"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Pixel size"
+msgstr "Пикселийн хэмжээ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "Хэв маяг"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "Даалгаврын мөр"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "Ажлын талбар дээрх дүрс"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Байрлал"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "Даалгаврын мөрийг автоматаар нуух"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "Даалгаврын мөрийг харуулахын тулд заагчийг дэлгэцийн тэр ирмэг рүү хөдөлгөнө үү"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "Dock автоматаар нуух"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "Dock харуулахын тулд заагчийг дэлгэцийн тэр ирмэг рүү хөдөлгөнө үү"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "Цонхыг аппын дүрс рүү багасгах"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "Дэвсгэрийг харуулах"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "Цонхны урьдчилан харалтыг харуулах"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "Аппын цонхыг харахын тулд заагчийг дээр нь байлгана уу"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "Цэсний мөр"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "Аппын цэс"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "Дэлгэцийн дээд хэсэг"
+
+#. Where the menu bar of apps is
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "Цонхонд"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgctxt "menu"
+msgid "Floating"
+msgstr "Хөвөгч"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "Аппын цэсийг товч болгож харуулах"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "Цэсний мөрийг харуулахын тулд заагчийг дэлгэцийн дээд ирмэг рүү хөдөлгөнө үү"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "Цэсний мөрийг автоматаар нуух"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "Бүтэн дэлгэцэд"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "Логог өнгөтэй харуулах"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "Календарь апп болон цэсний мөрийн календарьт ашиглана"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "Цэс"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "Хоёр багана"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "Бүх апп"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "Бэхэлсэн аппыг ажлын талбар дээр харуулах"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "Ажлын талбар дээрх файлуудыг нуусан"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "Бэхэлсэн апп"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "Долоо хоногийн эхний өдөр"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "Даваа"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "Ням"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "Цонхыг аппаар бүлэглэх"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "Даалгаврын мөр дүүрсэн үед"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "Даалгаврын мөрөнд байлгадаг аппыг харуулах"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "Диск бараг дүүрсэн тул түр зогссон"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "Энэ системд файлыг аюулгүй нээх боломжгүй тул зөвхөн нэрээр хайна"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "Индекс дүүрсэн тул шинэ файлыг зөвхөн нэрээр хайна"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} файл"
+msgstr[1] "{count} файл"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "Компьютерийн ачаалал багасахад үргэлжилнэ"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "Компьютер цэнэглэгдэж байх үед үргэлжилнэ"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "Файл хайж байна…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "{count} файл үлдсэн"
+msgstr[1] "{count} файл үлдсэн"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show Less"
+msgstr "Цөөнийг харуулах"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show All {count, number}"
+msgstr "Бүгдийг харуулах ({count, number})"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "Нууц үг буруу байна"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "Энэ төрлийн хамгаалалтыг дэмждэггүй"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "Хариу өгөхгүй байна"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "Хослуулахаас татгалзсан"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "Холбогдож чадсангүй"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} мин"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} ц"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ц {minutes} мин"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "Төхөөрөмж хайх"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "Миний төхөөрөмжүүд"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "Ойролцоох төхөөрөмжүүд"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "Батарей {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "Дэлгэрэнгүй…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "Дууг хаасан"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "Дууны түвшин"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "Дууг нээх"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "Гаралт"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Input"
+msgstr "Оролт"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "Оролтын түвшин"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "Аппуудын дууны түвшин ба холболт"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "Дууны холигчийг нээх"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "Аппууд"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "Цэнэглэж байна, дүүрэхэд {time}"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "Цэнэглэж байна"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "Бүрэн цэнэглэгдсэн"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "Залгаатай, цэнэглэхгүй байна"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} үлдсэн"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "Батарейгаар ажиллаж байна"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "Удаан боловч батарей илүү удаан барина"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "Илүү их эрчим хүч зарцуулна"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "Тэжээлийн горим"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "Тэжээл хэмнэх"
+
+#: apps/preferences/src/hardware.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Тэнцвэртэй"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "Өндөр гүйцэтгэл"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "Гэрэлтүүлэг"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "Dock дээр байлгадаг эхний аппуудыг харуулна"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "Dock дээрх апп"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "Бүх аппыг байранд нь буцааж, хавтсыг хасна"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "Өгөгдмөл байрлал"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "Үндсэн дэлгэцийг анхны байдалд оруулах"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "Үндсэн дэлгэцийг анхны байдалд оруулах уу?"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "Бүх апп анх байсан байрандаа буцаж, хавтаснууд хасагдана. Аппууд суулгасан хэвээр үлдэнэ."
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "Биет гар"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "⌘C хуулах, ⌘Q гарах, ⌘Tab апп солих"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Ctrl+C хуулах, Alt+F4 гарах, Alt+Tab апп солих"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "Гарын товчлол"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "Купертино хэв маяг"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "Редмонд хэв маяг"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Tab товчлуур бүх удирдлагын хооронд шилжинэ. Үүнийг унтраахын тулд ⌃F7 дарна уу."
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Tab товчлуур зөвхөн текстийн талбар ба жагсаалтын хооронд шилжинэ. Үүнийг асаахын тулд ⌃F7 дарна уу."
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "Гараар шилжих"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "⌃K таслах, ⌃Y буулгах, ⌃Space тэмдэг тавих"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "Нэг мөртэй талбар оруулах горимоор эхэлнэ"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "Текст засах"
+
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "Стандарт"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "Олон өнгө"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "Ягаан"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "Гүйлгэх мөр"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "Гүйлгэх үед"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "Төгсгөлөөс хэтрүүлж гүйлгэх"
+
+#. What happens when scrolling past the end
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "Ойх"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "Сунах"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "Гэрэлтэх"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "Гарчгийн мөр"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "Зөвхөн шаардлагатай үед"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "Хэрэгслийн мөр"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "Зөвхөн дүрс"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "Дүрс ба текст"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "Цонхны хөдөлгөөнт эффект"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "Бүдгэрэх ба томрох"
+
+#. An animation: windows fade in and out
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "Бүдгэрэх"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "Бүдгэрэх ба хазайх"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "Контур"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "Багасгах үед контур"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "Хөдөлдөг гарчгийн мөр"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Moving windows"
+msgstr "Цонх зөөх үед"
+
+#: apps/preferences/src/looks.rs
+msgid "Show content"
+msgstr "Агуулгыг харуулах"
+
+#: apps/preferences/src/looks.rs
+msgid "Show outline"
+msgstr "Контурыг харуулах"
+
+#: apps/preferences/src/looks.rs
+msgid "Show frame"
+msgstr "Хүрээг харуулах"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "Томруулах товч"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "Дэлгэц дүүргэж томруулах"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "Агуулгад тааруулах"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "{name} загвар зөвхөн цайвар харагдах байдалтай"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "{name} загвар зөвхөн бараан харагдах байдалтай"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "{name} загвар тохируулсан"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "Тодруулах өнгө"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "Аппын тодруулах өнгө"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "Шинэ дүрсийг харахын тулд аппуудыг дахин нээнэ үү"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "Апп, файлын дүрс"
+
+#: apps/preferences/src/looks.rs
+msgid "Such as Calendar with the day on it"
+msgstr "Жишээ нь тухайн өдрийг харуулсан Календарь"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Live app icons"
+msgstr "Аппын хөдөлгөөнт дүрс"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "Хэрэгслийн мөрийн дүрс"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "Хэрэгслийн мөрийн өнгөлөг дүрс"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "Аппын дүрсний хэлбэр"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "Аппын дүрсний дэвсгэр"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "Дүрснээс хамаарсан"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "Гэрэл, сүүдэр нэмнэ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "Аппын дүрсний сүүдэрлэлт"
+
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs"
+msgstr "LCD дэлгэц дээр илүү тод"
+
+#: apps/preferences/src/looks.rs
+msgid "Only large text"
+msgstr "Зөвхөн том текст"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "Хүртээмж"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "Текстийн хэмжээ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Smooth text"
+msgstr "Текстийг зөөлрүүлэх"
+
+#: apps/preferences/src/looks.rs
+msgid "From {value} pixels"
+msgstr "{value} пикселээс эхлэн"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "Ялгарлыг нэмэгдүүлэх"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "Хөдөлгөөнийг багасгах"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "byo-settings ажиллаагүй тул тохиргоог ашиглах боломжгүй байна"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge Flat"
+
+#. App icons keep the shape that they have
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "Эх зураг"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "Дугуйруулсан"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "Дугуйвтар дөрвөлжин"
+
+#. The shape of app icons
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "Дугуй"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge Monochrome"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "Dock хэв маяг"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "“Бүх апп” цэсний хэв маяг"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "Хоёр багана"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "Dock байрлал"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "Аппын цэсний хэв маяг"
+
+#. The menus of an app are shown as a row of titles, not as one button
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "Гарчиг"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "Цаг ба цэсний мөрийн дүрс"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "Цэсний мөрөнд"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "Буланд"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "Даалгаврын мөрөнд"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "Ажлын талбарын дэвсгэр"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "Өгөгдмөл дэвсгэр зураг"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "Загварын дэвсгэр зураг"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "Бүгдэд ижил"
+
+#. Each app has another accent color
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "Өөр өөр"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "Товчийн байрлал"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "Харилцах цонх"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "Цонхонд наалдсан"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "Тусдаа цонх"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "Дэлгэцийн голд"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "Гүйлгэх мөрийн байрлал"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "Хоёр талд"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "Багасгах, хаах"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "Хаах, томруулах"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "Цэсний товч"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "Зөвхөн цэс"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "Өнгө ба дүрс"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "Ажлын талбар ба Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "Цэс"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "Цонх"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "Гүйлгэх"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "Бусад тохиргоог “{theme}” загварт тааруулах уу?"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "Тохиргоог “{theme}” загварт тааруулах"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "Бүгдийг тааруулах"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "Одоогийн тохиргоог үлдээх"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "Загварт тааруулах"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "Энэ загвар {a}, {b} болон өөр {count} зүйлд өөр тохиргоо санал болгож байна."
+msgstr[1] "Энэ загвар {a}, {b} болон өөр {count} зүйлд өөр тохиргоо санал болгож байна."
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "Энэ загвар дараах зүйлд өөр тохиргоо санал болгож байна: {settings}."
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "Загварт тааруулах"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "Санал болгосон: {value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "Тэмдэглэл"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "Ирсэн имэйл"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "Зураг"
+
+#. The folder with all files of a person
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "Үндсэн хавтас"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "Нэхэмжлэх"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "Жор"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "Аялал"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "Бүх тэмдэглэл"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "Худалдан авалт"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "Алим"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "Талх"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "Кофе"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "Чидуны тос"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "Улаан лооль"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "Хажууд нь биш"
+
+#. The other device is above this display
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "Дээр"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "Доор"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "Нэг сүлжээнд биш"
+
+#. The state of another device, whose screen is locked
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "Түгжээтэй"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "Удирдахыг зөвшөөрдөггүй"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "Хажуугийн төхөөрөмж рүү шилжихийн тулд заагчийг дэлгэцийн ирмэг рүү түлхэнэ үү"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "Гар ба заагч"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "Бүх төхөөрөмжид нэг гар ба заагч"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "Сүлжээ хайх"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "Мэдэгдэж буй сүлжээ"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "Хүрээнээс гадуурх сүлжээ"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "Бусад сүлжээ"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "Нуугдсан сүлжээ"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "Өөр сүлжээнд холбогдох…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard эсвэл OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "Файлаас нэмэх"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "Хүрээнд алга"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "Кабель салсан"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "Хамгаалалтгүй: бусад хүн шифрлээгүй өгөгдлийг харах боломжтой"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "Энэ нь WireGuard эсвэл OpenVPN файл биш байна"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "Эхлээд файлын нэрийг өөрчилнө үү: 15 хүртэлх латин үсэг, тоо, зураасны ард .conf байна"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "Энэ төрлийн VPN-ийн дэмжлэг суулгаагүй байна"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "Энэ компьютер дээр VPN файл импортлох боломжгүй"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "Файлыг импортолж чадсангүй"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "Архив нээх"
+
+#. An option: archives are extracted when opened
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "Задлах"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "Доторхыг харуулах"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "Хайлт"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "Унтраалттай үед зөвхөн файлын нэрээр хайна"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "Файлын агуулгаас хайх"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "Бусад төхөөрөмжөөсөө хайх"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "Зөвхөн онлайн байх үед нь"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "Индекслэлтийг түр зогсоох"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "Индекс"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "Индексийг дахин үүсгэх"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "Дэлгэцийн агшин ба бичлэг"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "Бичлэгийг ажлын талбар дээр хадгална"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "Хадгалах байршил"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "Түр санах ой"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "Заагчийг харуулах"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "Хөвөгч бяцхан зургийг харуулах"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "Буланд хэдэн секунд харагдана. Нээхийн тулд дарах эсвэл өөр газар чирнэ үү."
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "Цонхны сүүдрийг оруулах"
+
+#. A heading above settings for videos of the screen
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "Бичлэг"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "Компьютерийн дууг бичих"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "Кадрын хурд"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 кадр/сек"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 кадр/сек"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 кадр/сек"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} кадр/сек"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "1 минутын дараа"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "5 минутын дараа"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "10 минутын дараа"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "30 минутын дараа"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "1 цагийн дараа"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "{count} минутын дараа"
+msgstr[1] "{count} минутын дараа"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "Түгжээтэй дэлгэц"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use"
+msgstr "Компьютер ашиглагдаагүй үед"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "Автоматаар түгжих"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "Нойрсохын өмнө түгжих"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "Нууц үг"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "Нууц үгийн сан ашиглагдаагүй үед"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "Зөвхөн яаралтай мэдэгдэл гарч ирнэ. Бусад нь жагсаалтад орно."
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "Бүү саад бол"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "Үндсэн системтэй хуваалцах"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "BYO/OS цонхонд ажиллаж байвал түүний болон гаднах системийн хооронд хуулж, буулгах боломжтой"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "Түүх"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Үүнийг унтраавал бэхэлсэн зүйлийг оролцуулаад түүхийг устгана"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "Түр санах ойн түүхийг хадгалах"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "Унтраалттай үед таны сонгосон зүйлийг зөвхөн хуулна"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "Сонгосон зүйлийг шууд буулгах"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "Бусад сонголт"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "Зүйл"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "Бэхэлсэн зүйлийг тоолохгүй"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "Дээд тоо"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "Хадгалах хугацаа"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "1 хоног"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7 хоног"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30 хоног"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "1 жил"
+
+#. How long something is kept
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "Үргэлж"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} хоног"
+msgstr[1] "{count} хоног"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "Зургийг оруулах"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "Файлуудыг шифрлэдэггүй. Унтраалттай үед системээс гарахад түүхийг устгана."
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "Түүхийг дискэнд хадгалах"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "Техник хангамж"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "Систем"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "тохируулах нэвтрэх гарах төхөөрөмж гэр бүл найз найзууд хүн хүмүүс бүлэг синк хуваалцах хуваалцсан хавтас сэргээх нууц үг мартсан хослуулах холбох sync share recovery password pair account"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "Нэвтрэх ба сэргээх"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "сэргээх мартсан нууц үг имэйл нууц хэллэг итгэмжлэгдсэн хүн сервер төхөөрөмж буцааж авах recover password email passphrase kit"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "Миний төхөөрөмжүүдийн хооронд хуваалцсан"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "синк хуваалцах түр санах ой мэдэгдэл үргэлжлүүлэх тохиргоо загвар хэвлэгч медиа утас зөөврийн компьютер бусад төхөөрөмж түр зогсоох sync share clipboard continue laptop"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "Хуваалцсан хавтас"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "синк хуваалцах файл илгээх холбоос хүн хүмүүс төхөөрөмж sync share send link"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "Гэр бүл"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "хүүхэд хүүхдүүд эцэг эхийн хяналт насанд хүрэгч гишүүн зохион байгуулагч parental controls family"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "Хүмүүс ба бүлгүүд"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "найз найзууд харилцагч жагсаалт баг гэр бүл блоклосон зочин нэвтрэх эрх зөвшөөрөл friends contacts team guest pass permissions"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "загвар харагдах байдал бараан цайвар theme dark light"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "дэвсгэр зураг цонх цэсний мөр wallpaper windows menu bar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "дэвсгэр зураг файл арын дэвсгэр wallpaper background"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/wallpapers.rs
+msgid "Online Wallpapers"
+msgstr "Онлайн дэвсгэр зураг"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "photos paintings commons museum browse download background"
+msgstr "гэрэл зураг уран зураг музей үзэх татах дэвсгэр commons museum browse download background"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver"
+msgstr "Дэлгэц амраагч"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle animation pipes flying"
+msgstr "дэлгэц амраагч сул зогсох хөдөлгөөнт зураг хоолой нисэх screensaver idle animation pipes"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "Dock ба цэсний мөр"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "самбар даалгаврын мөр panel taskbar"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "идэвхтэй булан дэлгэцийн булан цонх hot corners"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "Үндсэн дэлгэц"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "апп хавтас dock шинэчлэх анхны байдал apps folders reset"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "чимээгүй сэрэмжлүүлэг мессеж зөвшөөрөл quiet alerts messages permissions"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "утасгүй интернэт сүлжээ нууц үг нуугдсан wireless wlan internet network password hidden"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "интернэт кабель утастай сүлжээ хаяг чиглүүлэгч прокси ethernet vpn wireguard openvpn ip address dhcp dns router proxy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "төхөөрөмж чихэвч devices headphones"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "аудио дуу чимээ audio"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "дэлгэц монитор нягтрал байрлал screen monitor resolution arrangement"
+
+#: apps/preferences/src/pages.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "Тэжээл"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "эрчим хүч цахилгаан тэжээл хэмнэх energy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "бичих хэл товчлол typing languages shortcuts"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "Дэлгэцийн гар"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "мэдрэгчтэй виртуал утас таблет дэлгэцийн гар touch virtual phone tablet"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "Оруулах эх сурвалж"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "оруулах арга хэл гарын бүдүүвч бичих япон хятад солонгос input methods layout japanese chinese korean"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "Зөв бичгийн дүрэм"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "толь бичиг алдаа текст үсгийн алдаа dictionary mistakes text spelling"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "Яриагаар бичих"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "дуу хоолой ярих яриаг текст болгох микрофон хүртээмж voice speak speech to text microphone whisper accessibility"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "Хулганы заагч"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "курсор заагч cursor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "хэвлэх хэвлэлт дараалал ажил сканер print printing queue jobs scanner"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "систем компьютер system computer"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "Тухай"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "хувилбар компьютер процессор санах ой лиценз version computer processor memory licenses"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "Хэл ба бүс нутаг"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "улс формат нэгж цельс фаренгейт метр country formats units celsius fahrenheit metric locale"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "Огноо ба цаг"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "цаг цагийн бүс 24 цаг календарь автомат clock timezone 24-hour calendar automatic ntp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "диск зай сул дүүрсэн боть disk space free full volumes"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "Хэрэглэгч"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "бүртгэл нэр зураг аватар accounts name picture avatar"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "Файл ба хайлт"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "архив шахсан файл archives zip"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "хуулах буулгах түүх copy paste history"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "Дэлгэцийн агшин"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "бичлэг видео дэлгэцийн бичлэг дэлгэцийн зураг recordings videos screen capture"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Writing Tools"
+msgstr "Бичих хэрэгсэл"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "хиймэл оюун хэлний модель туслах алдаа хянах дахин бичих хураангуйлах орчуулах агент ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "Тусламж ба удирдлага"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "тусламж авах дэмжлэг алсаас админ удирдах тохируулах код баг help support remote administrator manage setup code team"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "программ тохиргоо зөвшөөрөл газрын зураг тоглуулагч үзүүлэгч сануулга харилцагч торрент виртуал машин агент алсын ажлын талбар дэлгэц хуваалцах programs maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "Өгөгдмөл апп"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "өөр аппаар нээх хөтөч шуудан хөгжим зураг видео текст PDF хавтас архив календарь open with browser mail music pictures videos text folders archives calendar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "суулгах суулгасан устгах хасах хамаарал багц татах татсан хадгалах сан зай хэмжээ нэмэлт өргөтгөл хөдөлгүүр толь бичиг дуу хоолой модель яриа зөв бичих фонт install uninstall remove dependencies packages downloads storage optional extensions engine dictionary voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "Нууцлал ба аюулгүй байдал"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "зөвшөөрөл апп тусгаарлагдсан орчин харилцагч календарь мэдэгдэл бичлэг permissions apps sandbox contacts calendars notifications recording"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "Тусгаарлагдсан орчин"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "тусгаарлагдсан орчин хязгаарлах файл сүлжээ хандалт апп sandbox restrict files network access apps"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "Түгжээтэй дэлгэц"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
+msgstr "түгжих түгжээг тайлах нууц үг PIN код хээ хурууны хээ аюулгүй байдлын түлхүүр царай таних нууцлал lock unlock passwords pin pattern fingerprint security key yubikey face recognition privacy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "текстийн хэмжээ ялгарал хөдөлгөөн томруулах заагч том гар яриагаар бичих text size contrast motion zoom pointer larger keyboard dictation"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "Уншиж өгөх текст"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "дуу хоолой ярих чангаар унших текстийг яриа болгох voice voices speak read aloud text to speech piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "Загвар"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "хэв маяг хуучны сонгодог цаас тааруулах style skin retro classic redmond cupertino paper match"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "өнгө загвар хослол өөрчлөх товч цөл тоосго өндөр ялгарал colors theme combination customize face buttons desert brick high contrast"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "бараан цайвар өнгө горим загвар шөнө dark light colors mode theme night"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "тодруулах өнгө highlight"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "Дүрсний загвар"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "дүрс дүрс тэмдэг icons"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "дүрс хавтан бөөрөнхий дугуй дөрвөлжин булан хэлбэр icons tiles rounded squircle circle ios android squares corners"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "дүрс хавтан өнгө цагаан хар icons tiles color white black"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "widgets dynamic calendar day weather clock changing"
+msgstr "виджет динамик календарь өдөр цаг агаар цаг өөрчлөгдөх widgets dynamic calendar day weather clock changing"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "дүрс хавтан гэрэл сүүдэр гүн уусмал өнгө хавтгай icons tiles light shadows depth gradient flat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "үргэлж харуулах нуух гүйлгэх давхарлах always show hide scrolling overlay"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "гүйлгэж төгсгөлд хүрэх ойх резин пүрш сунах гэрэлтэх зогсох байхгүй at the end scrolling bounce rubber band spring stretch glow light stop none"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "цонх үргэлж гарчиг windows always caption"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "нээх хаах багасгах эффект томруулах уусах шил хүрээ гарчгийн мөр байхгүй open close minimize effects zoom fade glass outlines title bar none"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "move resize drag outline content live wireframe"
+msgstr "зөөх хэмжээ өөрчлөх чирэх хүрээ агуулга шууд move resize drag outline content live wireframe"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "томруулах ногоон бүтэн дэлгэц агуулгад тааруулах дүүргэх хэмжээ цонх хоёр товших гарчгийн мөр zoom green full screen fullscreen fit content fill size option window double-click title bar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "фонт том жижиг масштаб томруулах font larger smaller scale zoom"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+msgstr "фонт гөлгөр жигдрүүлэх пиксел хурц тод font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "илүү өндөр хүртээмж more high accessibility"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "бага цөөн хөдөлгөөн анимац хүртээмж less animations accessibility"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "дэвсгэр зураг арын дэвсгэр background picture image"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "Дэвсгэр зургийн эх сурвалж"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "онлайн веб интернэт гэрэл зураг уран зураг музей өдрийн зураг online web internet photos paintings museum wikimedia picture of the day"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "Дэвсгэр зургийн сэдэв"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "байгаль амьтан хот онлайн зураг landscapes animals cities online images"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "Дэвсгэр зургийг автоматаар солих"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "цаг тутам өдөр бүр долоо хоног дараагийн ээлжлэх слайд every hour day week next rotate slideshow"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "Бараан горимын дэвсгэр зураг"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "бүх зүйл бараан үед дэвсгэр зураг dark background picture image"
+
+#: apps/preferences/src/pages.rs
+msgid "Solid color as wallpaper"
+msgstr "Дэвсгэрт нэг өнгө ашиглах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "plain background"
+msgstr "энгийн дэвсгэр plain background"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "Дэвсгэр зургийн масштаб"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "дэвсгэрийн хэмжээ дүүргэх багтаах голлуулах давтах сунгах size of the background fill fit center tile stretch"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "Дэвсгэр зургийн арын өнгө"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "эргэн тойрон захын around"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "дүрс нуух icons hide"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "Ажлын талбарын дүрсний хэмжээ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "ажлын талбар дээрх дүрс том жижиг size of icons on the desktop larger smaller"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "Ажлын талбарын файлыг эрэмбэлэх"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "дараалал байрлуулах эмхлэх order arrange"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "Файлыг урвуу дарааллаар эрэмбэлэх"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "эсрэгээр буурахаар ажлын талбар the other way around descending desktop"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "Файлыг багцлах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "багц бүлэглэх ажлын талбар төрөл stacks desktop kind"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "үндсэн дэлгэц тоо home screen number of"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "өгөгдмөл бүдүүвч дараалал хавтас эмхлэх default layout order folders arrange"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "Dock байрлал"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "тал зүүн баруун доод side left right bottom"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "харуулах автоматаар нуух show autohide"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "Dock хэв маяг"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "даалгаврын мөр товч цонх эхлэх харагдах байдал taskbar bar buttons windows start look"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "жижиг зураг урьдчилан харах апп заах dock даалгаврын мөр small pictures previews pointing taskbar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dock application program"
+msgstr "dock апп программ application program"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "Dock дэвсгэрийг харуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "тунгалаг дүрс transparent icons"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "эхлүүлэгч цэс жагсаалт хоёр багана бүтэн дэлгэц launcher menu list two columns full screen start"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "эхлүүлэгч үндсэн дэлгэц дүрс файлын оронд дэвсгэр зураг launcher home screen icons instead of files wallpaper"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "Бэхэлсэн аппыг анхны байдалд оруулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "эхлүүлэгч өгөгдмөл хавтас дараалал бүгд launcher default folders order all"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "цэсний мөр байрлал нэгдсэн цонхонд хөвөгч босоо самбар салгах menu bar position global in windows floating vertical panel tear off"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "цэсний мөр гурван зураас нуух гарчиг menu bar hamburger hide titles"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "харуулах бүтэн дэлгэц самбар автоматаар нуух show full screen panel autohide"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "өнгөтэй цэсний мөр лого colors menu bar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "календарь даваа ням calendar monday sunday"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "Dock дээрх аппын дараалал"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "зөөх эмхлэх дахин байрлуулах дүрс move arrange rearrange icons"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "Цэсний мөрийн дүрс"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "мэдэгдлийн хэсэг харуулах нуух дараалал зөөх түр санах ой цаг агаар ажил дуу батарей tray show hide order move clipboard weather tasks sound battery"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "Цонхны товчийн байрлал"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "цонхны товч тал зүүн баруун хаах багасгах гарчгийн мөр buttons of windows side left right close minimize title bar"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "Зангааны мөр"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "цонхны доод хэсэг мэдрэгчтэй бариул хуруу шудрах нүүр bottom of windows touch handle finger swipe home"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "Идэвхтэй булан"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "дэлгэцийн булан тойм ажлын талбар харуулах бүх цонх screen overview show desktop all windows"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "Тавиурыг харуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "чирэх тавих түр барих захад сэгсрэх drag and drop hold dragging staging edge shake"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "Тавиурын байрлал"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "чирэх тавих тал зүүн баруун дэлгэцийн зах drag and drop side left right edge of the screen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "мэдэгдэл чимээгүй дуугүй төвлөрөх notifications quiet silent focus"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Refresh apps in the background"
+msgstr "Аппуудыг далд шинэчлэх"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background refresh update fetch news battery data closed"
+msgstr "далд шинэчлэх татах мэдээ батарей дата хаалттай background refresh update fetch news battery data closed"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Show badges on app icons"
+msgstr "Аппын дүрс дээр тоон тэмдэг харуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "badge count number unread dock taskbar red dot"
+msgstr "тоон тэмдэг тоо уншаагүй dock даалгаврын мөр улаан цэг badge count number unread taskbar red dot"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "товчлуур товчлол keys mac pc command control"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "таб фокус товч удирдлага хүртээмж tab focus buttons controls accessibility"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "засах текст товчлуур editing emacs vim keys"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "Зөв бичгийн алдаа шалгах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "алдаа толь бичиг зөв бичих mistakes dictionary"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "Зөв бичгийн алдаа шалгах хэл"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "толь бичгийн dictionary"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "Зөв бичгийн толь"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "татах суулгах хэл download install languages hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "Дэлгэцийн гар"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "харуулах мэдрэгчтэй виртуал утас таблет show touch virtual phone tablet"
+
+#: apps/preferences/src/pages.rs
+msgid "Add on-screen keyboard"
+msgstr "Дэлгэцийн гар нэмэх"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
+msgstr "гарын бүдүүвч хэл япон хятад солонгос layout language qwerty azerty qwertz dvorak japanese chinese korean"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "Дэлгэцийн гарын товчлуурын хэмжээ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "гар том жижиг keyboard larger smaller"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "Автоматаар том үсгээр эхлэх"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "том үсэг өгүүлбэр дэлгэцийн гар capital letters sentences on-screen keyboard shift"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "Цэг тавих товчлол"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "цэг зай хоёр дарах дэлгэцийн гар full stop period double tap space twice on-screen keyboard"
+
+#. Each letter is shown larger while its key is pressed
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Character previews"
+msgstr "Тэмдэгтийг томоор харуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "гарч ирэх үсэг товчлуур дэлгэцийн гар pop up letters keys on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard position"
+msgstr "Дэлгэцийн гарын байрлал"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "one hand left right split floating landscape"
+msgstr "нэг гар зүүн баруун хуваасан хөвөгч хэвтээ one hand left right split floating landscape"
+
+#: apps/preferences/src/pages.rs
+msgid "Suggestions while typing"
+msgstr "Бичих үед санал болгох"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "words predictive completions on-screen keyboard"
+msgstr "үг таамаглах гүйцээх дэлгэцийн гар words predictive completions on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-correction"
+msgstr "Автомат залруулга"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "autocorrect typos mistakes on-screen keyboard"
+msgstr "автоматаар засах үсгийн алдаа дэлгэцийн гар autocorrect typos mistakes on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide to type"
+msgstr "Гулсуулж бичих"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "swipe glide gesture on-screen keyboard"
+msgstr "шудрах гулсуулах зангаа дэлгэцийн гар swipe glide gesture on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest phrases"
+msgstr "Хэллэг санал болгох"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "predict sentences words ai language model on-screen keyboard"
+msgstr "таамаглах өгүүлбэр үг хиймэл оюун хэлний модель дэлгэцийн гар predict sentences words ai language model on-screen keyboard"
+
+#. Turns straight quotes into curly ones and two hyphens into a dash
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Smart punctuation"
+msgstr "Ухаалаг цэг таслал"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quotes dashes on-screen keyboard"
+msgstr "хашилт зураас дэлгэцийн гар quotes dashes on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Number row"
+msgstr "Тооны мөр"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "digits on-screen keyboard"
+msgstr "цифр тоо дэлгэцийн гар digits on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen modifier keys"
+msgstr "Дэлгэцийн гарын хослох товчлуур"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "control option command escape tab terminal code"
+msgstr "терминал код control option command escape tab terminal code"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Key clicks"
+msgstr "Товчлуурын дуу"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the on-screen keyboard"
+msgstr "дэлгэцийн гарын дуу чимээ sound of the on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+msgid "Vibration of the on-screen keyboard"
+msgstr "Дэлгэцийн гарын чичиргээ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "haptics haptic feedback touch"
+msgstr "чичрэх чичиргээ мэдрэгдэх хариу haptics haptic feedback touch"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Stickers"
+msgstr "Стикер"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen keyboard pictures"
+msgstr "дэлгэцийн гар зураг on-screen keyboard pictures stickers"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Show keyboard panel"
+msgstr "Гарын самбарыг харуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "дэлгэцийн виртуал ажлын талбар хулгана цонх хүртээмж on-screen virtual desktop mouse window accessibility"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Function keys"
+msgstr "Функцийн товчлуур"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "дэлгэцийн гар самбар f1 f12 escape on-screen keyboard panel"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "Оруулах хэл"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "бичих оруулах арга бүдүүвч япон хятад солонгос typing input method layout japanese chinese korean"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "Таны сонголтоос суралцах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "сонгосныг санах япон хятад оруулах remember what is chosen japanese chinese input"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "Заагчийн хэмжээ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "хулганы курсор том хүртээмж mouse cursor larger accessibility"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "Заагчийн өнгө"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "хулганы курсор mouse cursor color"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "Заагчийг сэгсэрч олох"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "хулганы курсорыг олох том find the mouse cursor larger shake"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "Системийн заагч ашиглах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "курсорын загвар хулгана cursor theme mouse"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "ярих дуу хоолой яриа таних текст болгох микрофон бичих speak voice speech recognition to text microphone typing whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "Яриагаар бичих товчлол"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "товчлуур эхлүүлэх хоёр удаа микрофон keys start control twice microphone"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "Яриагаар бичих хэл"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "яриа таних speech recognition"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "Яриа таних"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "яриагаар бичих хөдөлгүүр шууд онлайн сервер dictation engine live streaming online openai server whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "Яриа таних модель"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "нарийвчлал хурдан нарийн тэнцвэртэй accuracy whisper fast accurate balanced"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "Текст унших дуу хоолой"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "чангаар унших ярих текстийг яриа болгох read aloud speak text to speech"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Унших хурд"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "дуу хоолойн хурд хурдан удаан чангаар унших speed of the voice faster slower read aloud"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "Унших үед удирдлагыг харуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "чангаар унших түр зогсоох зогсоох read aloud pause stop"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "утасгүй интернэт сүлжээ wireless wlan internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "Нуугдсан сүлжээнд холбогдох"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "өөр утасгүй нууц үг other wi-fi wireless password"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "VPN нэмэх"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "импортлох файл import wireguard openvpn file"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "хэвлэх дараалал документ print queue documents"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "Огноо, цагийг автоматаар тохируулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "сервер интернэт цаг ntp server internet clock"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "Цагийн бүс"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "хот цагийн бүс цаг city timezone clock"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "Цэсний мөрөнд гарагийг харуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "цаг даваа гараг clock monday"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "Цэсний мөрөнд огноог харуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "цаг өдөр clock day"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "Цэсний мөрөнд секундийг харуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "цаг хугацаа clock time"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "12 цагийн формат 24 цаг үдээс өмнө үдээс хойш 12-hour clock format am pm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "орчуулга орчуулах хэл locale translation translate"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "Системийн хэл"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "орчуулга хэл locale translation"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "Богино огноо"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "формат он жил format year"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "Тоо"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "бутархай тусгаарлагч таслал цэг мянгат decimal separator comma point thousands"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "Валют"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "мөнгө төгрөг евро доллар money euro dollar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "улс формат country formats locale"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "Огнооны формат"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "өдөр сар эхэнд дараалал day month first order"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "Температурын нэгж"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "цельс фаренгейт цаг агаар хэм celsius fahrenheit weather"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "Хэмжих нэгж"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "метрийн английн миль километр metric imperial miles kilometers"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "Таны нэр"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "бүтэн нэр бүртгэл хэрэглэгч full account user"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "Юу зай эзэлж байгааг харах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "дискийн ашиглалт сул дүүрсэн disk usage free full"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "микрофон чанга турших microphone loud test"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "Аппын дууны түвшин"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "аудио холигч холболт audio mixer connections"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "утасгүй төхөөрөмж wireless devices"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "Гаралтын төхөөрөмж"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "чанга яригч чихэвч дуу loudspeakers headphones sound"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "Оролтын төхөөрөмж"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "микрофон дуу microphone sound"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "Дэлгэцийн масштаб"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "бүх зүйлийн хэмжээ том жижиг илүү зай масштаб томруулах нягтрал хувь санал болгосон size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "Үндсэн дэлгэц"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "дэлгэц монитор dock байрлал таних дугаар ажлын орчин тусдаа нийтийн хамт screens monitors arrangement identify number spaces separate shared together"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "хулгана мэдрэгч самбар хуваалцах удирдах зөөврийн компьютер хажууд зах байрлал mouse trackpad share control laptop next to edge arrangement"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "утас суурин компьютер болгон ашиглах автомат горим таблет мэдрэгчтэй use as phone desktop automatic mode tablet mobile touch"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "завсрын хэмжээ хурц жигд бүдэг бутархай sizes in between sharp even uniform blurry"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Resolution"
+msgstr "Нягтрал"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen size pixels refresh rate hz mode"
+msgstr "дэлгэцийн хэмжээ пиксел шинэчлэх давтамж герц горим display screen size pixels refresh rate hz mode"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth bits 16 256 palette"
+msgstr "дэлгэцийн өнгөний гүн бит палитр display screen color depth bits 16 256 palette"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
+msgstr "график процессор карт программ техник хангамж хурдасгуур шууд энгийн удаан хурдан gpu graphics card software hardware acceleration composited direct simple slow fast"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgstr "дэлгэцийн өнгөний гүн мянга сая саарал хар цагаан нэг өнгийн палитр хуучны display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen large pixels double triple retro low resolution integer scaling"
+msgstr "дэлгэц том пиксел хоёр дахин гурав дахин хуучны бага нягтрал бүхэл масштаб display screen large pixels double triple retro low resolution integer scaling"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "Өндөр динамик хүрээ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "цагаанаас илүү тод гэрэл өргөн өнгө видео hdr brighter than white xdr edr wide gamut colors videos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "цэнэг цэнэглэх charge"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "хурд бага хэмнэх өндөр гүйцэтгэл тэнцвэртэй хурдан батарей speed low saving high performance balanced fast battery"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "дэлгэц гэрэл гэрэлтүүлэг screen display light"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Turn the display off"
+msgstr "Дэлгэцийг унтраах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen black idle minutes time energy"
+msgstr "дэлгэц хар сул зогсох минут хугацаа эрчим хүч screen black idle minutes time energy"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Sleep on battery power"
+msgstr "Батарейгаар ажиллах үед нойрсуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend idle minutes time standby"
+msgstr "нойрсох сул зогсох минут хугацаа suspend idle minutes time standby"
+
+#: apps/preferences/src/pages.rs
+msgid "Sleep automatically"
+msgstr "Автоматаар нойрсуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend when plugged in idle minutes time standby"
+msgstr "нойрсох цэнэглэгчтэй сул зогсох минут хугацаа suspend when plugged in idle minutes time standby"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Start screen saver"
+msgstr "Дэлгэц амраагчийг эхлүүлэх"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle minutes time never"
+msgstr "дэлгэц амраагч сул зогсох минут хугацаа хэзээ ч үгүй screensaver idle minutes time never"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "Өгөгдмөл веб хөтөч"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "вебсайт интернэт websites internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "Өгөгдмөл имэйл апп"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "шуудан имэйл mail"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "хуулах буулгах бусад төхөөрөмж copy paste other devices"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "утас зөөврийн компьютер зөвшөөрөх phone laptop allow"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "Энэ төхөөрөмжтэй хуваалцахыг түр зогсоох"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "зогсоох бүх бусад төхөөрөмж офлайн stop all other devices offline"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "хөгжим видео тоглуулах түр зогсоох бусад төхөөрөмж music video play pause other devices"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "үргэлжлүүлэх dock апп цонх go on continue apps windows"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "синк ижил дэвсгэр зураг харагдах байдал бусад төхөөрөмж sync same wallpaper look other devices"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "хуваалцах хэвлэх бусад төхөөрөмж share print other devices"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "архив задлах archive zip extract"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "файл дотор агуулга индекс хайх look into files content index"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "зөөврийн компьютер утас дээрх файл files on laptop phone"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "зогсоох индекс батарей stop index battery"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "дахин үүсгэх хайлт илэрц дутуу rebuild search missing results index"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "Дэлгэцийн агшин хадгалах газар"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "дэлгэцийн агшин хаана хавтас түр санах ой where screenshots go folder clipboard"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "Дэлгэцийн агшинд заагчийг харуулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "хулганы курсор mouse cursor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "дэлгэцийн агшны дараах жижиг зураг урьдчилан харах small picture after a screenshot preview"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "Дэлгэцийн агшинд цонхны сүүдрийг оруулах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "цонхны сүүдэр shadows of windows"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "видеоны дуу систем sound in videos system"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "Бичлэгийн кадрын хурд"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "секундэд кадр видео pictures per second in videos fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "хуулсан зүйл what is copied"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "Түр санах ойн түүхээс шууд буулгах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "сонгосныг шууд нэг дор what is chosen at once"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "Түр санах ойн түүхийн хэмжээ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "хэдийг хадгалах зүйлийн тоо how much is kept number of items"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "Түр санах ойн түүхийг хадгалах хугацаа"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "хэр удаан хадгалах хоног өдөр how long is kept days"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "Түр санах ойн түүх дэх зураг"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "зураг pictures"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "Түр санах ойн түүхийг дискэнд хадгалах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep store remember"
+msgstr "хадгалах санах keep store remember"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "Түр санах ойг үндсэн системтэй хуваалцах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "гаднах цонх хуулах буулгах outside mac window copy paste"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "Бичих хэрэгслийн үйлчилгээ үзүүлэгч"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "хиймэл оюун хэлний модель дотоод агент ai language model local ollama agent claude codex"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "“Орчуулах” цэсний хэл"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "орчуулах хэл нэмэх translate add language"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "Ойролцоох хэнээс ч хүлээн авах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "файл илгээх танихгүй хүн тодорхойгүй files send strangers localsend unknown"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a PIN"
+msgstr "PIN кодоор түгжээг тайлах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "passcode digits code"
+msgstr "нэвтрэх код цифр тоо passcode digits code"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a pattern"
+msgstr "Хээгээр түгжээг тайлах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dots draw gesture"
+msgstr "цэг зурах зангаа dots draw gesture"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a fingerprint"
+msgstr "Хурууны хээгээр түгжээг тайлах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "finger reader touch biometric"
+msgstr "хуруу уншигч мэдрэгч биометр finger reader touch biometric"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a security key"
+msgstr "Аюулгүй байдлын түлхүүрээр түгжээг тайлах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "yubikey fido u2f usb passkey nitrokey"
+msgstr "нэвтрэх түлхүүр yubikey fido u2f usb passkey nitrokey"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with your face"
+msgstr "Царайгаар түгжээг тайлах"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "face recognition camera biometric"
+msgstr "царай таних камер биометр face recognition camera biometric"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "Дэлгэцийг автоматаар түгжих"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "өөрөө минут сул зогсох хугацаа by itself minutes idle time"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "Нойрсохын өмнө дэлгэцийг түгжих"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "нойрсох нойр sleeping suspend"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "Нууц үгийг автоматаар түгжих"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "өөрөө минут түлхүүрийн сан хугацаа by themselves minutes keyring time"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "энэ компьютерт юу байгаа төхөөрөмжийн мэдээлэл техник хангамж процессор санах ой device info hardware processor memory"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "нээлттэй эх талархал open source credits"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "бүх тохиргоо засагч өгөгдмөл мэргэжилтэн all config editor defaults expert"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "Хулганы заагч"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "Заагчийг нааш цааш хурдан хөдөлгөж томруулна"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "Сэгсэрч олох"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "Тэдгээрийн хэмжээ, өнгийг өөрчлөх боломжгүй"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "Дөнгөж сая ашигласан"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "{count} минутын өмнө ашигласан"
+msgstr[1] "{count} минутын өмнө ашигласан"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "{count} цагийн өмнө ашигласан"
+msgstr[1] "{count} цагийн өмнө ашигласан"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "{count} хоногийн өмнө ашигласан"
+msgstr[1] "{count} хоногийн өмнө ашигласан"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "файл"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "сүлжээ"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "бусад программ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "Аппууд эдгээрийг анх хэрэг болоход зөвшөөрөл асууна."
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "Зөвшөөрөл"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} апп"
+msgstr[1] "{count} апп"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "Үүнийг хүссэн апп алга"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "Тусгаарлагдсан орчин"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "Тусгаарлагдсан орчинд байгаа апп зөвхөн өөрийн файлд хандах боломжтой. Бусад зүйлд та зөвшөөрсөн үед л хандана."
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "Апп нээгдэх бүрд асууна"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "Дараагийн удаа асууна"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "Дахин асуух"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "Таны хандаж чадах бүх зүйлд хандах боломжтой"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "Тусгаарлагдсан орчинд ажиллаж байна"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "Энэ компьютер дараах зүйлд хандахыг хязгаарлах боломжгүй: {things}"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "Энэ компьютер тусгаарлагдсан орчныг дэмждэггүй тул апп бүх зүйлд хандах боломжтой"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "Аппыг дараагийн удаа нээхэд хэрэгжинэ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "Энэ өөрчлөлтийг хэрэгжүүлэхийн тулд аппаас гарна уу."
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "Аппаас гарах"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Навигац"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "Аппууд хэсгүүдээ хаана харуулах"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "Хажуугийн самбар"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "Аппаас хамаарах"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "Доод талын таб"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "Тусдаа хуудас"
+
+#. The small numbers at the icons of apps
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Badges"
+msgstr "Тоон тэмдэг"
+
+#: apps/preferences/src/programs.rs
+msgid "Such as the number of unread messages, also when the app is closed"
+msgstr "Жишээ нь, уншаагүй мессежийн тоо. Апп хаалттай үед ч харагдана"
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Background Refresh"
+msgstr "Далд шинэчлэлт"
+
+#: apps/preferences/src/programs.rs
+msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+msgstr "Аппууд хаалттай үедээ шинэ агуулга шалгана. Харин батарей бага эсвэл сүлжээ дата хязгаартай үед шалгахгүй"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "Апп хайх"
+
+#: apps/preferences/src/saver.rs
+msgid "After {count} hour"
+msgid_plural "After {count} hours"
+msgstr[0] "{count} цагийн дараа"
+msgstr[1] "{count} цагийн дараа"
+
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use. Videos and presentations keep it awake."
+msgstr "Компьютер ашиглагдаагүй үед. Видео болон илтгэл үзүүлж байхад нойрсохгүй."
+
+#: apps/preferences/src/saver.rs
+msgid "Display and Sleep"
+msgstr "Дэлгэц ба нойр"
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep when plugged in"
+msgstr "Цахилгаанд залгаатай үед нойрсуулах"
+
+#. A label for how long it takes until the computer sleeps
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Sleep"
+msgstr "Нойр"
+
+#. A different screen saver each time
+#: apps/preferences/src/saver.rs
+msgid "Random"
+msgstr "Санамсаргүй"
+
+#: apps/preferences/src/saver.rs
+msgid "Another one each time."
+msgstr "Удаа бүр өөр дэлгэц амраагч гарна."
+
+#: apps/preferences/src/saver.rs
+msgid "Start Now"
+msgstr "Одоо эхлүүлэх"
+
+#. The text that a screen saver shows. A noun
+#: apps/preferences/src/saver.rs
+msgid "Message"
+msgstr "Мессеж"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder…"
+msgstr "Хавтас сонгох…"
+
+#. A label for how long it takes until the screen saver starts
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Start"
+msgstr "Эхлэх"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder"
+msgstr "Хавтас сонгох"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows several words at once if they are likely to come next"
+msgstr "Дараа нь орох магадлалтай хэд хэдэн үгийг нэг дор харуулна"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "Санал болголт"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows words above the keys. Touch and hold one to remove it"
+msgstr "Товчлууруудын дээр үг харуулна. Хасахын тулд үгэн дээр удаан дарна уу"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest emoji"
+msgstr "Эможи санал болгох"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Combine languages"
+msgstr "Хэлүүдийг хослуулах"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggests words in all languages that you have added"
+msgstr "Таны нэмсэн бүх хэлээр үг санал болгоно"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide from letter to letter to write a word"
+msgstr "Үсгээс үсэг рүү хуруугаа гулсуулж үг бичнэ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Learn new words"
+msgstr "Шинэ үг сурах"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Words stay on this device"
+msgstr "Үгс энэ төхөөрөмж дээр үлдэнэ"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "Цэг оруулахын тулд зайн товчлуурыг хоёр удаа дарна уу"
+
+#. Turns straight quotes into curly ones and two hyphens into a dash
+#: apps/preferences/src/screen_keys.rs
+msgid "Uses typographic quotes and dashes"
+msgstr "Хэвлэлийн хашилт, зураас ашиглана"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Arrow keys"
+msgstr "Сумтай товчлуур"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dictation key"
+msgstr "Яриагаар бичих товчлуур"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Чичиргээ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On devices that can vibrate"
+msgstr "Чичирдэг төхөөрөмж дээр"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Width"
+msgstr "Бүтэн өргөн"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Left Hand"
+msgstr "Зүүн гар"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Right Hand"
+msgstr "Баруун гар"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Хуваасан"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Хөвөгч"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (US)"
+msgstr "Англи (АНУ)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (UK)"
+msgstr "Англи (Их Британи)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Bulgarian (Phonetic)"
+msgstr "Болгар (авиазүйн)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Serbian (Latin)"
+msgstr "Серб (латин)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Simplified"
+msgstr "Хятад (хялбаршуулсан)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Traditional"
+msgstr "Хятад (уламжлалт)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Japanese"
+msgstr "Япон"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Korean"
+msgstr "Солонгос"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Romaji"
+msgstr "Ромажи"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dubeolsik"
+msgstr "Дүбольсик"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Keyboard"
+msgstr "Бүтэн гар"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "9 Keys"
+msgstr "9 товчлуур"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keyboards"
+msgstr "Гар"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Always there for addresses and passwords"
+msgstr "Хаяг, нууц үг оруулахад үргэлж бэлэн байна"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Add keyboard"
+msgstr "Гар нэмэх"
+
+#. How words are typed on number keys: with one press for each letter (T9)
+#: apps/preferences/src/screen_keys.rs
+msgid "Predictive"
+msgstr "Таамаглах"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press Repeatedly"
+msgstr "Давтан дарах"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing with 9 keys"
+msgstr "9 товчлуураар бичих"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "To switch between keyboards, press the globe key."
+msgstr "Гар солихын тулд бөмбөрцөгтэй товчлуурыг дарна уу."
+
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "Утас болон мэдрэгчтэй дэлгэцэд"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "Утсан дээр, бусад төхөөрөмжид текстийн талбар сонгоход"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Stays on the screen, even if nothing takes text"
+msgstr "Текст оруулах газар байхгүй ч дэлгэц дээр үлдэнэ"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Харуулах"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In Text Fields"
+msgstr "Текстийн талбарт"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Key size"
+msgstr "Товчлуурын хэмжээ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "While a phone is on its side"
+msgstr "Утас хажуугаараа байх үед"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Position in landscape"
+msgstr "Хэвтээ үеийн байрлал"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing"
+msgstr "Бичих"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download the most common words of about 40 languages"
+msgstr "40 орчим хэлний хамгийн түгээмэл үгийг татна"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Word lists"
+msgstr "Үгийн жагсаалт"
+
+#. The button that downloads word lists or a model
+#: apps/preferences/src/screen_keys.rs
+msgid "Get…"
+msgstr "Татах…"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+msgstr "Өгүүлбэрт тохирох үг санал болгодог хэлний модель татна. Таны бичсэн зүйл энэ төхөөрөмжөөс гарахгүй"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Smarter suggestions"
+msgstr "Илүү ухаалаг санал болголт"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "Сурсан үг"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Removed suggestions"
+msgstr "Хассан санал болголт"
+
+#. Lets the keyboard suggest the removed words again
+#: apps/preferences/src/screen_keys.rs
+msgid "Restore"
+msgstr "Сэргээх"
+
+#. Keys of a keyboard
+#: apps/preferences/src/screen_keys.rs
+msgid "Keys"
+msgstr "Товчлуур"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In terminals and code editors"
+msgstr "Терминал болон код засагчид"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Modifier keys"
+msgstr "Хослох товчлуур"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "1 2 3 on Top"
+msgstr "1 2 3 дээд эгнээнд"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "7 8 9 on Top"
+msgstr "7 8 9 дээд эгнээнд"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Number keyboard"
+msgstr "Тооны гар"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Moves a pointer with your finger"
+msgstr "Заагчийг хуруугаараа хөдөлгөнө"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Trackpad"
+msgstr "Мэдрэгч самбар"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On large screens"
+msgstr "Том дэлгэцэд"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys"
+msgstr "Шилжих товчлуур"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys and Number Pad"
+msgstr "Шилжих товчлуур ба тооны хэсэг"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional keys"
+msgstr "Нэмэлт товчлуур"
+
+#. Sounds and vibration when keys are pressed
+#: apps/preferences/src/screen_keys.rs
+msgid "Feedback"
+msgstr "Хариу мэдрэмж"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "A computer keyboard for the mouse or a touchscreen"
+msgstr "Хулгана эсвэл мэдрэгчтэй дэлгэцэд зориулсан компьютерийн гар"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "Суурин компьютер"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Захад бэхэлсэн"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Entire Screen"
+msgstr "Дэлгэц дүүрэн"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Panel position"
+msgstr "Самбарын байрлал"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional panel keys"
+msgstr "Самбарын нэмэлт товчлуур"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Trackpad below the keys"
+msgstr "Товчлуурын доорх мэдрэгч самбар"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "When the panel is docked or fills a screen"
+msgstr "Самбарыг захад бэхэлсэн эсвэл дэлгэц дүүргэсэн үед"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "Байрлал"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "Дэлгэцүүдийг чирж байрлуулна уу"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "Дэлгэц"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "Ажлын орчин"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "Нийтийн ажлын орчин бүх дэлгэц дээр зэрэг солигдоно"
+
+#. Each display has its own workspaces; the other choice is “Shared”
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "Тусдаа"
+
+#: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
+msgid "Shared"
+msgstr "Нийтийн"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "Дэлгэц бүр дээр дугаар, нэрийг нь харуулна"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "Дэлгэцийн дугаар"
+
+#. The button that shows on each display which one it is
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "Дугаар харуулах"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "Дэлгэц бүр нэг цонх. Дэлгэцийг хасахын тулд цонхыг нь хаана уу."
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "Дэлгэцийн цонх"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "Дэлгэц нэмэх"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "Утас үндсэн дэлгэцтэй бөгөөд апп нь дэлгэц дүүрэн нээгддэг"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "Ашиглах хэлбэр"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "Утас үндсэн дэлгэцтэй бөгөөд апп нь дэлгэц дүүрэн нээгддэг. Бусад дэлгэцтэй хамт байрлуулахгүй."
+
+#. The screen is higher than wide
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "Босоо"
+
+#. The screen is wider than high
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "Хэвтээ"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "Чиглэл"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "{display} дэлгэцийн чиглэл"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "Видео, зургийн гэрэлтэй хэсэг цагаан өнгөнөөс илүү тод харагдана"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "Ийм видео эсвэл зураг байх үед ашиглана"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "Видео, зургийн гэрэлтэй хэсэг цагаан өнгөнөөс илүү тод харагдахгүй"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "{display} дэлгэцийн өндөр динамик хүрээ"
+
+#: apps/preferences/src/screens.rs
+msgid "The previous resolution will be restored in {count} second unless you keep the new one."
+msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
+msgstr[0] "Шинэ нягтралыг хэвээр үлдээхгүй бол {count} секундийн дараа өмнөх нягтралыг сэргээнэ."
+msgstr[1] "Шинэ нягтралыг хэвээр үлдээхгүй бол {count} секундийн дараа өмнөх нягтралыг сэргээнэ."
+
+#: apps/preferences/src/screens.rs
+msgid "Keep This Resolution?"
+msgstr "Энэ нягтралыг үлдээх үү?"
+
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "Үлдээх"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr "Сэргээх"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "Шифрлэсэн, нууц үггүй"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP (хамгаалалт муутай)"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA Enterprise"
+
+#. The Wi-Fi signal
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "Сул"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "Дунд зэрэг"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "Сайн"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "Маш сайн"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "IP хаяг буруу байна"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "Дэд сүлжээний маск буруу байна"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "Чиглүүлэгчийн хаяг буруу байна"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "DNS сервер нь IP хаяг байх ёстой"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "Хайлтын домэйн буруу байна"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "Прокси тохиргоо http:// эсвэл https:// гэж эхлэх ёстой"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "Сүлжээний нэр 1–32 тэмдэгттэй байх ёстой"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "Хэрэглэгчийн нэрээ оруулна уу"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "Хэрэглэгчийн нэр, нууц үгээ шалгана уу"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "Серверийн домэйныг оруулах эсвэл “Серверийг шалгах” сонголтыг унтраана уу"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "Танд энэ сүлжээг өөрчлөх зөвшөөрөл байхгүй"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "Энэ тохиргоогоор холбогдож чадсангүй. Өмнөх тохиргоог сэргээлээ."
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "Эхлээд өмнөх өөрчлөлтийг баталгаажуулна уу"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "Өөрчлөлтийг хэрэгжүүлж чадсангүй"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "Автомат (DHCP)"
+
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "Гараар"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "IPv4 тохируулах"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "IP хаяг"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "Дэд сүлжээний маск"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "Чиглүүлэгч"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "IPv6 тохируулах"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS ба прокси"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "DNS сервер"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "Хайлтын домэйн"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "Прокси тохиргооны URL"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "Сүлжээний нэр"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 Enterprise"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "Аюулгүй байдал"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "Баталгаажуулалт"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "Хэрэглэгчийн нэр"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "Нэргүй таних мэдээлэл"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "Заавал биш"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "Өөр хүн энэ сүлжээний дүр эсгэж, таны нууц үгийг авч болзошгүй"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "Серверийг шалгах"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "Серверийн домэйн"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "Хамгийн ойр хот"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "Сонгох"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "Автоматаар холбогдох"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "Дата хязгаартай сүлжээнд аппууд бага дата ашиглаж болно"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "Дата хязгаартай сүлжээ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "Холболт"
+
+#. How strong the Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "Дохио"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel} ({band} ГГц)"
+
+#. The channel of a Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "Суваг"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Гбит/с"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Мбит/с"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "Хурд"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "IPv6 хаяг"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "Төхөөрөмжийн хаяг (MAC)"
+
+#. A network interface, such as eth0
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "Интерфейс"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "VPN хасах…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "Энэ сүлжээг мартах…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "Хослолыг салгах…"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "network"
+msgid "Join"
+msgstr "Холбогдох"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "button"
+msgid "Set"
+msgstr "Тохируулах"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "“{name}” сүлжээнд холбогдох"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "Өөр сүлжээнд холбогдох"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "Цагийн бүс"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "Огноо, цагийг тохируулах"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "Шинэ тохиргоог хэвээр үлдээхгүй бол {seconds} секундийн дараа өмнөх тохиргоог сэргээнэ."
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "Сүлжээний шинэ тохиргоог үлдээх үү?"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "Сүлжээнд холбогдож чадсангүй"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "Огноо эсвэл цаг буруу байна"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "Хослолыг салгах"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "Дахин ашиглахын тулд дахин хослуулах шаардлагатай."
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "Үүний тохиргоо устана."
+
+#. Removes a saved Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "Мартах"
+
+#. Removes a saved Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "Энэ сүлжээнд дахин холбогдоход нууц үг шаардлагатай."
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "Микрофонтой чихэвч"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "Чихэвч"
+
+#. A loudspeaker, not a person
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "Чанга яригч"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "Хулгана"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "Тоглоомын удирдлага"
+
+#. A graphics tablet with a pen, not a computer
+#: apps/preferences/src/sheet.rs
+msgctxt "drawing"
+msgid "Tablet"
+msgstr "Зургийн таблет"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "Хэвлэгч"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "Камер"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "Өмнөх хуудас"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "Дараагийн хуудас"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "Хурдан хүрэн үнэг залхуу нохойн дээгүүр үсрэн гарав. Дараа нь хөгшин модны сүүдэрт түр амсхийж, гэртээ харих замаа бодно."
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "Control товчлуурыг хоёр удаа дарах"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "Alt товчлуурыг хоёр удаа дарах"
+
+#. A kind of dictation that writes words while someone speaks
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "Шууд"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "Онлайн үйлчилгээ"
+
+#. A speech model that is fast, but makes more mistakes
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "Хурдан"
+
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "Тэнцвэртэй"
+
+#. A speech model that makes few mistakes
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "Нарийвчлалтай"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "Таны хэлснийг дараах сервер рүү илгээнэ: {server}"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "Таны хэлснийг энэ компьютер дээр текст болгох бөгөөд хаашаа ч илгээхгүй"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "Яриагаар бичихэд микрофон ашиглах"
+
+#. The keys that start dictation
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "Товчлол"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "Системийн хэл"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "Автоматаар таних"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "Ярьж байхад текст гарч ирнэ"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "Тухайн үйлчилгээнд бүртгэлтэй байх шаардлагатай"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "Компьютер хангалттай хурдан бол ярьж байхад, үгүй бол өгүүлбэр бүрийн дараа текст гарч ирнэ"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "Модель"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "“Хурдан” нь зөвхөн англи, герман, испани хэлд ажиллана. Бусад хэлд үргэлж “Нарийвчлалтай” моделийг ашиглана."
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "Сервер"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/unlock.rs
+msgid "Set Up…"
+msgstr "Тохируулах…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "“Нарийвчлалтай” модельд хурдан компьютер хэрэгтэй"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "Дуу хоолой"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "Суулгаагүй"
+
+#. A label next to a button that plays how the voice sounds
+#: apps/preferences/src/speech.rs
+msgctxt "sound"
+msgid "Sample"
+msgstr "Жишээ"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "Толь бичиг суулгаагүй байна. Доороос нэгийг татна уу."
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "Толь бичигт байхгүй үгийн доогуур зурна"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "Хэл"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "Өөр хэл нэмэх хүртэл системийн хэлийг ашиглана"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "Хэл нэмэх"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "Огноо ба цаг"
+
+#. A button to change the date and time
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "Тохируулах…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "Цэсний мөрийн цаг"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "Гарагийг харуулах"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "Огноог харуулах"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "Секундийг харуулах"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "Формат"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "Бүс нутгаас хамаарах"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24 цаг"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12 цаг"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "Цагийн формат"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "Бямба"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "BYO/OS болон түүнийг дагадаг аппад хамаарна. Шууд өөрчлөгдөнө"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "Системтэй ижил ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Өөрчлөлт дараагийн удаа нэвтрэхэд хэрэгжинэ"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "Хэлнээс хамаарах"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "Өдөр эхэндээ"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "Сар эхэндээ"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "Цифр"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "Цельс"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "Фаренгейт"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "Температур"
+
+#. Units such as kilometers
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "Метрийн"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "АНУ"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "Их Британи"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "Таны сүлжээнд байгаа хэвлэгчид автоматаар гарч ирнэ"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "Хэвлэгч олдсонгүй"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "Хэвлэж байна"
+
+#. The state of a printer
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "Бэлэн"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "Документ, илгээгч: {name}"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "Хэвлэхийг цуцлах"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "Миний бүртгэл"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "Зураг солих…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "Бүтэн нэр"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "Бусад хэрэглэгч"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "Дискийн ашиглалтыг нээх"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "Диск, ботийг удирдах"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "Дискийн хэрэгслийг нээх"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "Системийн тохиргоог нээх"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "VPN файл"
+
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr "Оролт"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "Орчин үеийн"
+
+#. A group of themes that look like Windows, named after the city
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#. A group of themes that look like Unix workstations of the 1990s
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "Ажлын станц"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "Бусад"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme}. Энэ загварын файлын зарим хэсэг буруу тул үл тоосон. {reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "Тохиргоог загварт тааруулах…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "Зай хүрэлцэхгүй бол дээр байгаа дүрсийг эхэлж нууна"
+
+#. Which icon comes after which
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "Дараалал"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr "Харуулах"
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr "Нуух"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "“{name}” дотор"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "Бичих үед үг санал болгох"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "Япон хэлэнд"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "Бүтэн өргөнтэй зай"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "Япон хэлэнд. Ердийн зай оруулахын тулд Shift товчлуурыг дарж байна уу."
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "Shift товчлуураар англи хэл рүү сэлгэх"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "Хятадаар бичиж байхдаа зөвхөн Shift товчлуурыг дарна уу"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "Хятад цэг таслал"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr ",.? оронд ，。？"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "Ойролцоо пиньинь"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "z ба zh, n ба ng зэрэг төстэй авиаг ижил гэж үзнэ"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "Таны өмнө сонгосон үгийг эхэнд санал болгоно"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Space өмнөх хэл рүү, ⌃⌥Space дараагийн хэл рүү сэлгэнэ."
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "Япон ба хятад"
+
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "Дараах хэлээр бичихэд шаардлагатай: {languages}"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "Тодруулах өнгө"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "Текстийн хэмжээ"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Smoothing"
+msgstr "Текст жигдрүүлэлт"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "Апп, файлын дүрс"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "Хэрэгслийн мөрийн дүрс"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "Аппын дүрсний хэлбэр"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "Аппын дүрсний дэвсгэр"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "Аппын дүрсний сүүдэрлэлт"
+
+#: apps/preferences/src/undo.rs
+msgid "Live App Icons"
+msgstr "Аппын хөдөлгөөнт дүрс"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "Хэрэгслийн мөрийн дүрсний өнгө"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "Аппын тодруулах өнгө"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "Ялгарал"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "Багасгасан хөдөлгөөн"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "Заагчийн хэмжээ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "Заагчийн өнгө"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "Сэгсэрч олох"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "Заагч"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "Гүйлгэх мөр"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "Гүйлгэх мөрийн байрлал"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "Гарчгийн мөр"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "Хэрэгслийн мөрийн хэв маяг"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "Цонхны хөдөлгөөнт эффект"
+
+#: apps/preferences/src/undo.rs
+msgid "Moving Windows"
+msgstr "Цонх зөөх үед"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "Томруулах товч"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "Товчийн байрлал"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "Аппын цэс"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "Аппын цэсний хэв маяг"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "Цагийн байрлал"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "Dock хэв маяг"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "“Бүх апп” хэсгийн хэв маяг"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "Dock байрлал"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "Ажлын талбарын дэвсгэр"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "Дэвсгэр зургийн масштаб"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "Ажлын талбарын өнгө"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "Ажлын талбар дээрх файл"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "Дүрсний хэмжээ"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "Эрэмбэлэх дараалал"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "Багцлах"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "Дэвсгэр зургийн эх сурвалж"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "Дэвсгэр зургийн сэдэв"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "Дэвсгэр зураг солих давтамж"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "Бутархай масштаб"
+
+#: apps/preferences/src/undo.rs
+msgid "Limit Colors"
+msgstr "Өнгийг хязгаарлах"
+
+#: apps/preferences/src/undo.rs
+msgid "Pixel Size"
+msgstr "Пикселийн хэмжээ"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "Өндөр динамик хүрээ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "Dock нуух"
+
+#. In “Undo Change of Minimizing”: where minimized windows go
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "Багасгах"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "Dock дэвсгэр"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "Даалгаврын мөрийн апп"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "Цонхны бүлэг"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "Цонхыг урьдчилан харах"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "Ажлын талбар дээрх апп"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "Бэхэлсэн апп"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "Dock дээрх апп"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "Цэсний мөрийн дүрс"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "Цэсний мөр нуух"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "Логоны өнгө"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "Цаг"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "Богино огноо"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "Цагийн формат"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "Огнооны формат"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "Температурын нэгж"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "Хэмжих нэгж"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "Долоо хоногийн эхний өдөр"
+
+#. Whether apps on a phone have a row of tabs at the bottom
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "Таб"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "Гарын бүдүүвч"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "Товчлуурын хэмжээ"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "Автоматаар том үсгээр эхлэх"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "Цэг тавих товчлол"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "Тэмдэгтийг томоор харуулах"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "Гарын самбар"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Correction"
+msgstr "Автомат залруулга"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning Words"
+msgstr "Үг сурах"
+
+#: apps/preferences/src/undo.rs
+msgid "Removed Suggestions"
+msgstr "Хассан санал болголт"
+
+#: apps/preferences/src/undo.rs
+msgid "Emoji Suggestions"
+msgstr "Эможи санал болголт"
+
+#: apps/preferences/src/undo.rs
+msgid "Combining Languages"
+msgstr "Хэл хослуулах"
+
+#: apps/preferences/src/undo.rs
+msgid "Slide to Type"
+msgstr "Гулсуулж бичих"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggest Phrases"
+msgstr "Хэллэг санал болгох"
+
+#: apps/preferences/src/undo.rs
+msgid "Smart Punctuation"
+msgstr "Ухаалаг цэг таслал"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Row"
+msgstr "Тооны мөр"
+
+#: apps/preferences/src/undo.rs
+msgid "Modifier Keys"
+msgstr "Хослох товчлуур"
+
+#: apps/preferences/src/undo.rs
+msgid "Arrow Keys"
+msgstr "Сумтай товчлуур"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Keyboard"
+msgstr "Тооны гар"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Key"
+msgstr "Яриагаар бичих товчлуур"
+
+#: apps/preferences/src/undo.rs
+msgid "Writing Tools Key"
+msgstr "Бичих хэрэгслийн товчлуур"
+
+#: apps/preferences/src/undo.rs
+msgid "Typing with 9 Keys"
+msgstr "9 товчлуураар бичих"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Position"
+msgstr "Гарын байрлал"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Clicks"
+msgstr "Товчлуурын дуу"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Keys"
+msgstr "Нэмэлт товчлуур"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Position"
+msgstr "Самбарын байрлал"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Panel Keys"
+msgstr "Самбарын нэмэлт товчлуур"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Trackpad"
+msgstr "Гарын самбарын мэдрэгч самбар"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "Функцийн товчлуур"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "Гарын товчлол"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "Текст засах"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "Гараар шилжих"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "Тавиур"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "Тавиурын байрлал"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "Зангааны мөр"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "Идэвхтэй булан"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "Яриагаар бичих товчлол"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "Яриагаар бичих хэл"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "Яриа таних"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "Таних модель"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "Яриагаар бичих сервер"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Унших хурд"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "Уншилтын удирдлага"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "Архив нээх"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "Бусад төхөөрөмжөөсөө хайх"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "Индекслэлтийг түр зогсоох"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Time"
+msgstr "Дэлгэц амраагчийн хугацаа"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Message"
+msgstr "Дэлгэц амраагчийн мессеж"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Folder"
+msgstr "Дэлгэц амраагчийн хавтас"
+
+#: apps/preferences/src/undo.rs
+msgid "Display Off Time"
+msgstr "Дэлгэц унтрах хугацаа"
+
+#: apps/preferences/src/undo.rs
+msgid "Sleep Time"
+msgstr "Нойрсох хугацаа"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "Түгжих хугацаа"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "Нойрсохын өмнө түгжих"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "Нууц үг түгжих хугацаа"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "Дэлгэцийн агшны байршил"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "Дэлгэцийн агшин дахь заагч"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "Хөвөгч бяцхан зураг"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "Цонхны сүүдэр"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "Компьютерийн дуу"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "Кадрын хурд"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "Түр санах ойн түүх"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "Түр санах ой хуваалцах"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "Мэдэгдлийг бусад төхөөрөмж дээрээ харуулах"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "Медиа удирдлага"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "Бүтэн өргөнтэй зай"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "Shift товчлуураар сэлгэх"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "Хятад цэг таслал"
+
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "Суралцах"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "Үйлчилгээ үзүүлэгч"
+
+#. How long a language model thinks before it answers
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "Бодох түвшин"
+
+#: apps/preferences/src/unlock.rs
+msgid "PIN"
+msgstr "PIN код"
+
+#: apps/preferences/src/unlock.rs
+msgid "4 to 16 digits"
+msgstr "4–16 цифр"
+
+#. What someone draws with a finger to unlock the screen
+#: apps/preferences/src/unlock.rs
+msgid "Pattern"
+msgstr "Хээ"
+
+#. What someone draws with a finger to unlock the screen
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN"
+msgstr "PIN кодоос аюулгүй байдал муутай"
+
+#: apps/preferences/src/unlock.rs
+msgid "Fingerprint"
+msgstr "Хурууны хээ"
+
+#: apps/preferences/src/unlock.rs
+msgid "Security key"
+msgstr "Аюулгүй байдлын түлхүүр"
+
+#: apps/preferences/src/unlock.rs
+msgid "Such as a YubiKey, connected with USB"
+msgstr "Жишээ нь, USB-ээр холбосон YubiKey"
+
+#: apps/preferences/src/unlock.rs
+msgid "Face recognition"
+msgstr "Царай таних"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN. A good photo of you may be enough."
+msgstr "PIN кодоос аюулгүй байдал муутай. Таны сайн чанарын зураг ч хангалттай байж болзошгүй."
+
+#: apps/preferences/src/unlock.rs
+msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+msgstr "Таны нууц үг ч мөн үргэлж ажиллах бөгөөд эдгээрийн алийг нь ч нэмэхэд шаардлагатай. 5 удаа буруу оролдсоны дараа зөвхөн нууц үг ажиллана."
+
+#: apps/preferences/src/unlock.rs
+msgid "Unlock with"
+msgstr "Түгжээг тайлах арга"
+
+#: apps/preferences/src/unlock.rs
+msgid "No fingerprint reader was found"
+msgstr "Хурууны хээ уншигч олдсонгүй"
+
+#: apps/preferences/src/unlock.rs
+msgid "No camera was found"
+msgstr "Камер олдсонгүй"
+
+#: apps/preferences/src/unlock.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Энэ компьютер дээр нууц үг шалгах боломжгүй"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "Цаг тутам"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "Өдөр бүр"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "Долоо хоног бүр"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "Гараар"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
+msgstr "byo-wallpapers ажиллаагүй тул онлайн дэвсгэр зураг ашиглах боломжгүй"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "Онлайн эх сурвалжид таны IP хаяг харагдана"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "Эх сурвалж"
+
+#. What the wallpapers show, such as landscapes
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "Сэдэв"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Nothing is downloaded before you press this button"
+msgstr "Энэ товчийг дарахаас өмнө юу ч татахгүй"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images from {source}"
+msgstr "Зургийн эх сурвалж: {source}"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Show Images"
+msgstr "Зураг харуулах"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "Татаж байна…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "No images fit this display"
+msgstr "Энэ дэлгэцэд тохирох зураг алга"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Choose an image to use it as your wallpaper"
+msgstr "Дэвсгэр зураг болгох зургаа сонгоно уу"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Load More"
+msgstr "Илүү ихийг ачаалах"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "Веб хуудас"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "Зургийг дараах серверээс авах бөгөөд түүнд таны IP хаяг харагдана: {server}"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Choice"
+msgstr "Таны сонголт"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "Зураг солих"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "Бараан горимд бараан зураг"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "Дэлгэц бүрд өөр зураг"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "Дараагийн зураг"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "Дараагийн зураг"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "Лиценз"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "Бүх цонх"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "Аппын цонх"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "Ажлын талбарыг харуулах"
+
+#: apps/preferences/src/windows.rs
+msgid "Turn display off"
+msgstr "Дэлгэцийг унтраах"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "Бүтэн дэлгэцийн үед дээш шудрахад бүх цонх харагдаж, хажуу тийш шудрахад ажлын орчин солигдоно"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "Мэдрэгчтэй дэлгэц дээр"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "Заагчийг дэлгэцийн буланд аваачихад юу болох"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "Зүйлийг тавиур дээр түр тавиад, дараа нь цааш чирж болно"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "Захад эсвэл чирж буй зүйлээ сэгсрэх үед"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "Зах руу чирэх үед"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "Чирэх бүрд"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "Маш бага"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "Бага"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "Дунд"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "Өндөр"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "Дээд"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "Энэ компьютер дээр модель ашиглахын тулд Ollama (ollama.com) эсвэл LM Studio (lmstudio.ai) зэрэг апп суулгаад нээнэ үү."
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "Текстийн талбарын баруун товчийн цэсээс текстийн алдааг хянах, дахин бичих, хураангуйлах, орчуулах"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "Серверийн хаяг"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "OpenAI-тай төстэй API бүхий дурын сервер"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "Модель хайж байна…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "Энэ үйлчилгээ үзүүлэгч сонгох моделийн жагсаалт өгдөггүй"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "Модель сонгохын тулд эхлээд энэ үйлчилгээ үзүүлэгчид текст хүлээн авахыг зөвшөөрнө үү"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "Зөвшөөрөх…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "Өндөр түвшин удаан ажилладаг бөгөөд богино текстэд илүү сайн байх нь ховор"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "Хамгийн бага"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "Бичих хэрэгсэл сонгосон үед л текстийг илгээнэ"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "Текст хүлээн авахыг зөвшөөрсөн"

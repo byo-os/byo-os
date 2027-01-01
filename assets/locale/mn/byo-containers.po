@@ -1,0 +1,954 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "“container” программын хариуг уншиж чадсангүй."
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS, контейнер бүрд нэг виртуал машин"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "Энэ контейнер байхгүй болсон."
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "Энэ хөдөлгүүр контейнерийг түр зогсоох боломжгүй."
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "Энэ контейнерт shell байхгүй."
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "Хөдөлгүүр хариу өгөхгүй байна."
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "Хөдөлгүүрийн холболт тасарлаа: {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "Хөдөлгүүр ажиллахгүй байна."
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "Танд хөдөлгүүрийг ашиглах зөвшөөрөл алга."
+
+#. The state of a container that isn’t running
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "Зогссон"
+
+#. Docker Compose, which isn’t translated
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "Compose төсөл ашиглахын тулд “docker-compose” багцыг суулгана уу."
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "Санах ой дууссан тул зогссон"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "Хөдөлгүүр {status} алдаатай хариу өглөө."
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "Энэ сокет контейнерийн хөдөлгүүрийнх биш байна."
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "Хөдөлгүүрийн хариуг уншиж чадсангүй."
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "Имиж ажиллуулах…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "Имиж татах…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "Compose файл нээх…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "Шинэ боть…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "Шинэ сүлжээ…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "Цэвэрлэх…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "Нэрийг хуулах"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "ID-г хуулах"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "Контейнер"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "Эхлүүлэх"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "Дахин эхлүүлэх"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "Хүчээр зогсоох"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "Лог харуулах"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "Терминал нээх"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "Хөтчөөр нээх"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "Контейнерууд"
+
+#: apps/containers/src/draw.rs
+msgctxt "container"
+msgid "Images"
+msgstr "Имиж"
+
+#. Storage of containers, not loudness
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "Боть"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "Сүлжээ"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "Хөдөлгүүр хайх"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "Мэдээлэл"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "Лог"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "Терминал"
+
+#. The state of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "Ажиллаж байна"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "Ажиллаагүй"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "Боломжгүй"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "Дэмждэггүй"
+
+#. Programs that run containers, such as Docker
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "Хөдөлгүүр"
+
+#. A program that runs containers, such as Docker
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "Хөдөлгүүр"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "Имиж ажиллуулах"
+
+#. A button that starts a container from an image
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "Ажиллуулах"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "Имиж татах"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "Шинэ боть"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "Шинэ сүлжээ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "Цэвэрлэх"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "{name} эхлүүлж байна…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "Хэдэн минут болж магадгүй."
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "{name} программыг эхлүүлэх"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "Контейнерийн хөдөлгүүр хайж байна…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "Ажиллаж байгаа контейнерийн хөдөлгүүр алга"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "Холбогдож байна: {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} ажиллахгүй байна"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "Танд {name} программыг ашиглах зөвшөөрөл алга"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "Үүнийг зөвхөн админ болон “docker” бүлгийн гишүүд ашиглах боломжтой. Энэ бүлгийн гишүүд энэ компьютерт бүрэн хандах эрхтэй. Бүлэгт нэмэгдсэний дараа системээс гараад дахин нэвтэрнэ үү."
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name} ашиглах боломжгүй байна"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "Үүсгэсэн"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "Ашиглагч"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "Төлөв"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "Драйвер"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "Дэд сүлжээ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgctxt "container"
+msgid "Image"
+msgstr "Имиж"
+
+#. Network ports
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "Порт"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "Имиж алга"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "Имиж нэмэхийн тулд татна уу."
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "Боть алга"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "Боть нь контейнерийн өгөгдлийг хадгална."
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "Сүлжээ алга"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "Контейнер алга"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "Контейнер үүсгэхийн тулд имиж ажиллуулна уу."
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” гэсэн хайлтад илэрц алга"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "Нэргүй ({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}, дотоод"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "{total} контейнерээс {running} ажиллаж байна"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "Ажиллаж байна…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "CPU {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "Санах ой {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "Бүгдийг хуулах"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "Доод тал руу гүйлгэх"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "Контейнер ажиллахгүй байна."
+
+#. When the container is started again: always, unless someone has stopped it
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "Зогсоогоогүй бол"
+
+#. When a container starts again
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "Алдаа гарвал"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago}, {code} кодтой"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "Тушаал"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "Ажлын хавтас"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "Хэрэглэгч"
+
+#. A label for when the container was started
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "Эхэлсэн"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Ended"
+msgstr "Дууссан"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "Дахин эхлүүлэлт"
+
+#. A label for how often the container was restarted, such as “3 times”
+#: apps/containers/src/draw.rs
+msgctxt "count"
+msgid "Restarted"
+msgstr "Дахин эхэлсэн"
+
+#. How often a container was restarted
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} удаа"
+msgstr[1] "{count} удаа"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "Санах ойн хязгаар"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "CPU-ийн хязгаар"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "{count} CPU"
+msgstr[1] "{count} CPU"
+
+#. A container that may do everything on this computer
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "Бүрэн эрхтэй"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "Тийм, контейнер энэ компьютерт бүрэн хандах эрхтэй"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "Compose төсөл"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "Зөвхөн бусад контейнерт"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "Зөвхөн энэ компьютерт"
+
+#. Folders that a container can use. A noun
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "Залгасан хавтас"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "Нэргүй боть ({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "“{name}” боть"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "Санах ойд"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}, зөвхөн унших"
+
+#: apps/containers/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Хоосон"
+
+#. The environment variables of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "Орчны хувьсагч"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "Утгыг нуух"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "Утгыг харуулах"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "Систем"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "CPU"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "Холболт"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "Өгөгдөл"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "Ажиллуулах…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "Энэ компьютерийн хаяг буруу байна."
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "TLS холболтыг дэмждэггүй. Оронд нь ssh ашиглана уу."
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "Ийм төрлийн холболтыг дэмждэггүй."
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "Эхлүүлэх зүйл алга"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "Нэр дор хаяж 2 тэмдэгттэй байна: үсэг, цифр, “_”, “.” ба “-”. Үсэг эсвэл цифрээр эхэлнэ."
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "Имижийн нэрийг оруулна уу."
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "“{image}” нь имижийн зөв нэр биш байна."
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "{number}-р хувьсагч буруу байна. Мөр бүрд нэгийг бичнэ үү, жишээ нь NAME=value."
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "Тушаалд байгаа хашилтыг хаагаагүй байна."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "“{text}” нь зөв порт биш байна. Портыг 8080:80 хэлбэрээр бичнэ үү."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "“{text}” нь зөв боть биш байна. Ботийг data:/data эсвэл ~/Sites:/srv хэлбэрээр бичнэ үү."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "Холболтын хавтсыг үүсгэж чадсангүй: {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "ssh программыг эхлүүлж чадсангүй: {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "Холболт хаагдлаа."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "“{host}” серверт холбогдож чадсангүй: {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "“{host}” хариу өгөхгүй байна."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "“{name}” гэснийг эхлүүлж чадсангүй: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "“{name}” гэснийг зогсоож чадсангүй: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "“{name}” гэснийг дахин эхлүүлж чадсангүй: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "“{name}” гэснийг түр зогсоож чадсангүй: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "“{name}” гэснийг үргэлжлүүлж чадсангүй: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "“{name}” гэснийг устгаж чадсангүй: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "{name} программыг эхлүүлж чадсангүй: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "“{name}” имижийг татаж байна"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "“{name}” ажиллаж байна."
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "“{name}” имижийг татлаа."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "“{name}” имижийг татаж чадсангүй"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "Контейнерийг эхлүүлж байна…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "“{name}” гэснийг эхлүүлж байна"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "“{name}” гэснийг эхлүүлж чадсангүй"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "“{name}” гэснийг үүсгэж чадсангүй: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "Compose файл нээх"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "Compose файл"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "Бүх файл"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "“{project}” төслийн Compose файл олдсонгүй."
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "Энэ хөдөлгүүр Compose файл нээх боломжгүй."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "Хөтчийг нээж чадсангүй: {error}"
+
+#. The container says that it has a problem
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "Асуудалтай"
+
+#. The container says that it has a problem
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "Эхэлж байна"
+
+#. The state of a container
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "Дахин эхэлж байна"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "Үүсгэсэн"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "Устгаж байна…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "Амжилтгүй"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "Зогссон ({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "Шошгогүй ({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "Бүтээлтийн кэш"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "Ачаалах мөрийн тоо"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "Цагийг харуулах"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "Фонтын хэмжээ"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "Зогссон контейнер"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "Ашиглаагүй имиж"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "Ашиглаагүй боть"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "Ашиглаагүй сүлжээ"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "{count} контейнер"
+msgstr[1] "{count} контейнер"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "{count} имиж"
+msgstr[1] "{count} имиж"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "{count} боть"
+msgstr[1] "{count} боть"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "{count} сүлжээ"
+msgstr[1] "{count} сүлжээ"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "бүтээлтийн кэш"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "Юу ч устгаагүй."
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "Устгасан: {items}."
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "Устгасан: {items}, нийт {size}."
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "{count} зүйлийг устгаж чадсангүй. {error}"
+msgstr[1] "{count} зүйлийг устгаж чадсангүй. {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "Имижийн нэр буруу байна."
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "Имиж татах"
+
+#. The verb: downloads an image for containers
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "Татах"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "Шинэ боть"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "Шинэ сүлжээ"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "Үүнийг буцаах боломжгүй."
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "Контейнер ажиллаж байгаа тул эхлээд зогсооно."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "Контейнер доторх өөрчлөлт устана."
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "{names} боть хэвээр үлдэнэ."
+msgstr[1] "{names} боть хэвээр үлдэнэ."
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "Нэргүй ботийг нь доторх өгөгдөлтэй нь хамт устгах"
+msgstr[1] "{count} нэргүй ботийг нь доторх өгөгдөлтэй нь хамт устгах"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "Имиж дараах нэрээрээ мөн устана: {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "Боть доторх бүх өгөгдөл устана."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” гэснийг устгах уу?"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "Дараах контейнерүүдийг зогсоож, устгана: {containers}."
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "{containers} контейнерүүдийг зогсоож, {networks} сүлжээний хамт устгана."
+msgstr[1] "{containers} контейнерүүдийг зогсоож, {networks} сүлжээний хамт устгана."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "Контейнерүүд доторх өөрчлөлт устана. Боть хэвээр үлдэнэ."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "“{project}” төслийн контейнерүүдийг устгах уу?"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose эдгээр файлд байгаа бүхнийг үүсгэж, эхлүүлнэ. Ингэснээр контейнерүүд таны компьютерт хандах боломжтой болж магадгүй:"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "“{name}” төслийг эхлүүлэх үү?"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "Хөдөлгүүр сонгоно"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "Имижийнх"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "Бусад төхөөрөмжөөс холбогдохыг зөвшөөрөх"
+
+#. Storage of containers, not loudness
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "Мөр бүрд нэг"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "Автоматаар дахин эхлүүлэх"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "Ашиглаагүй зүйл хайж байна…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "Ашиглаагүй зүйл алга."
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ба өөр {count}"
+msgstr[1] "ба өөр {count}"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "Логийн бичлэг алга"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "Сесс дууслаа."
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "Шинэ сесс эхлүүлэхийн тулд Enter дарна уу."
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "Тодорхойгүй алдаа"

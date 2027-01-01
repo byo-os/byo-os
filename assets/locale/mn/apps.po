@@ -1,0 +1,1321 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The name of an app
+#: apps/about/app.toml
+msgid "About This Computer"
+msgstr "Энэ компьютерийн тухай"
+
+#. What an app is for
+#: apps/about/app.toml
+msgid "Show details about this computer and its version of BYO/OS"
+msgstr "Энэ компьютер болон BYO/OS-ийн хувилбарын дэлгэрэнгүйг харуулах"
+
+#. The name of an app
+#: apps/contacts/app.toml
+msgid "Contacts"
+msgstr "Харилцагчид"
+
+#. What kind of app it is
+#: apps/contacts/app.toml
+msgid "Address Book"
+msgstr "Хаягийн дэвтэр"
+
+#. What an app is for
+#: apps/contacts/app.toml
+msgid "Addresses, phone numbers, and birthdays"
+msgstr "Хаяг, утасны дугаар, төрсөн өдөр"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/contacts/app.toml
+msgid "contact;address;phone;mail;people;vcard;birthday"
+msgstr "харилцагч;хаяг;утас;дугаар;шуудан;хүмүүс;төрсөн өдөр;contact;address;phone;mail;people;vcard;birthday"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/agenda/app.toml
+msgid "Calendar"
+msgstr "Календарь"
+
+#. What an app is for
+#: apps/agenda/app.toml
+msgid "Events, birthdays, and schedules"
+msgstr "Арга хэмжээ, төрсөн өдөр, цагийн хуваарь"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/agenda/app.toml
+msgid "calendar;events;birthday;agenda;appointment;event;date;schedule"
+msgstr "календарь;хуанли;арга хэмжээ;төрсөн өдөр;уулзалт;огноо;хуваарь;calendar;events;agenda;appointment;date;schedule"
+
+#. The name of an app
+#: apps/agents/app.toml
+msgid "Agents"
+msgstr "Агентууд"
+
+#. What kind of app it is
+#: apps/agents/app.toml
+msgid "Coding Agents"
+msgstr "Код бичдэг агентууд"
+
+#. What an app is for
+#: apps/agents/app.toml
+msgid "Work with Claude Code, Codex, Antigravity, Grok Build, OpenCode and other coding agents"
+msgstr "Claude Code, Codex, Antigravity, Grok Build, OpenCode болон код бичдэг бусад агенттай ажиллах"
+
+#. An item in the menu of an app’s icon
+#: apps/agents/app.toml
+msgid "New Session"
+msgstr "Шинэ сесс"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/agents/app.toml
+msgid "ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;opencode"
+msgstr "хиймэл оюун;туслах;агент;код;чат;ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;opencode"
+
+#. The name of an app
+#: apps/audio-recorder/app.toml
+msgid "Audio Recorder"
+msgstr "Дуу хураагуур"
+
+#. What kind of app it is
+#: apps/audio-recorder/app.toml
+msgid "Voice and Sound Recorder"
+msgstr "Яриа, дуу бичигч"
+
+#. What an app is for
+#: apps/audio-recorder/app.toml
+msgid "Record with a microphone, and play and trim your recordings"
+msgstr "Микрофоноор дуу бичиж, бичлэгээ сонсож, тайрах"
+
+#. An item in the menu of an app’s icon
+#: apps/audio-recorder/app.toml
+msgid "New Recording"
+msgstr "Шинэ бичлэг"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/audio-recorder/app.toml
+msgid "voice;memo;microphone;record;recording;sound;audio;dictaphone;wav"
+msgstr "дуу хоолой;тэмдэглэл;микрофон;бичих;бичлэг;дуу;аудио;диктофон;voice;memo;record;recording;sound;audio;wav"
+
+#. The name of an app
+#: apps/backup/app.toml
+msgid "Backups"
+msgstr "Нөөцлөлт"
+
+#. What kind of app it is
+#: apps/backup/app.toml
+msgid "Backup"
+msgstr "Нөөцлөлт"
+
+#. What an app is for
+#: apps/backup/app.toml
+msgid "Back up your files, and restore earlier versions"
+msgstr "Файлаа нөөцөлж, өмнөх хувилбарыг нь сэргээх"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/backup/app.toml
+msgid "backup;restore;history;version;snapshot;recovery;disk;restic"
+msgstr "нөөцлөх;нөөц хуулбар;сэргээх;түүх;хувилбар;диск;backup;restore;history;version;snapshot;recovery;disk;restic"
+
+#. The name of an app
+#: apps/browser/app.toml
+msgid "Browser"
+msgstr "Хөтөч"
+
+#. What kind of app it is
+#: apps/browser/app.toml
+msgid "Web Browser"
+msgstr "Веб хөтөч"
+
+#. What an app is for
+#: apps/browser/app.toml
+msgid "Browse the web with the Ladybird engine"
+msgstr "Ladybird хөдөлгүүрээр вебээр аялах"
+
+#. An item in the menu of an app’s icon
+#: apps/browser/app.toml
+msgid "New Private Window"
+msgstr "Шинэ нууцлалтай цонх"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/browser/app.toml
+msgid "web;internet;www;website;ladybird;html"
+msgstr "веб;интернэт;вебсайт;сайт;хөтөч;web;internet;www;website;browser;ladybird;html"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/calculator/app.toml
+msgid "Calculator"
+msgstr "Тооны машин"
+
+#. What an app is for
+#: apps/calculator/app.toml
+msgid "Basic, scientific and programmer calculations"
+msgstr "Энгийн, шинжлэх ухааны болон программистын тооцоо"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Basic"
+msgstr "Энгийн"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Scientific"
+msgstr "Шинжлэх ухааны"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Programmer"
+msgstr "Программистын"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/calculator/app.toml
+msgid "math;arithmetic;scientific;hexadecimal;binary;octal;sum"
+msgstr "математик;тооцоо;тооцоолох;арван зургаат;хоёрт;наймт;нийлбэр;calculator;math;arithmetic;scientific;hexadecimal;binary;octal;sum"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/camera/app.toml
+msgid "Camera"
+msgstr "Камер"
+
+#. What an app is for
+#: apps/camera/app.toml
+msgid "Take photos and videos"
+msgstr "Зураг авах, видео бичих"
+
+#. An item in the menu of an app’s icon
+#: apps/camera/app.toml
+msgid "Take Photo"
+msgstr "Зураг авах"
+
+#. An item in the menu of an app’s icon
+#: apps/camera/app.toml
+msgid "Record Video"
+msgstr "Видео бичих"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/camera/app.toml
+msgid "photo;picture;video;webcam;selfie;booth;record"
+msgstr "зураг;видео;вебкамер;сэлфи;бичлэг;photo;picture;video;webcam;selfie;booth;record"
+
+#. The name of an app
+#: apps/character-map/app.toml
+msgid "Character Map"
+msgstr "Тэмдэгтийн хүснэгт"
+
+#. What kind of app it is
+#: apps/character-map/app.toml
+msgid "Characters and Emoji"
+msgstr "Тэмдэгт ба эможи"
+
+#. What an app is for
+#: apps/character-map/app.toml
+msgid "Find and copy emoji, symbols and letters"
+msgstr "Эможи, тэмдэг, үсэг хайж хуулах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/character-map/app.toml
+msgid "emoji;symbol;unicode;character;letter;arrow;accent;font;smiley"
+msgstr "эможи;тэмдэг;тэмдэгт;үсэг;сум;өргөлт;фонт;инээмсэглэл;emoji;symbol;unicode;character;letter;arrow;accent;font;smiley"
+
+#. The name of an app
+#: apps/chat/app.toml
+msgid "Chat"
+msgstr "Чат"
+
+#. What kind of app it is
+#: apps/chat/app.toml
+msgid "Messages"
+msgstr "Мессеж"
+
+#. What an app is for
+#: apps/chat/app.toml
+msgid "Write to family, friends and groups"
+msgstr "Гэр бүл, найз нөхөд, бүлэгтээ бичих"
+
+#. An item in the menu of an app’s icon
+#: apps/chat/app.toml
+msgid "New Conversation…"
+msgstr "Шинэ харилцан яриа…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/chat/app.toml
+msgid "chat;message;messages;messenger;conversation;group;family;friends;write;text"
+msgstr "чат;мессеж;зурвас;яриа;бүлэг;гэр бүл;найзууд;бичих;chat;message;messages;messenger;conversation;group;family;friends;write;text"
+
+#. The name of an app
+#: apps/clipboard-history/app.toml
+msgid "Clipboard"
+msgstr "Түр санах ой"
+
+#. What kind of app it is
+#: apps/clipboard-history/app.toml
+msgid "Clipboard Manager"
+msgstr "Түр санах ойн менежер"
+
+#. What an app is for
+#: apps/clipboard-history/app.toml
+msgid "Find and reuse copied items"
+msgstr "Хуулсан зүйлээ олж, дахин ашиглах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/clipboard-history/app.toml
+msgid "clipboard;copy;paste;history;snippets"
+msgstr "түр санах ой;хуулах;буулгах;түүх;clipboard;copy;paste;history;snippets"
+
+#. The name of an app
+#: apps/color-meter/app.toml
+msgid "Color Meter"
+msgstr "Өнгө хэмжигч"
+
+#. What kind of app it is
+#: apps/color-meter/app.toml
+msgid "Screen Color Picker"
+msgstr "Дэлгэцээс өнгө сонгогч"
+
+#. What an app is for
+#: apps/color-meter/app.toml
+msgid "View and copy the color of anything on the screen"
+msgstr "Дэлгэц дээрх аливаа зүйлийн өнгийг харж, хуулах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/color-meter/app.toml
+msgid "color;colour;hex;rgb;eyedropper;pixel;magnifier;contrast"
+msgstr "өнгө;пиксел;томруулагч;ялгарал;color;colour;hex;rgb;eyedropper;pixel;magnifier;contrast"
+
+#. The name of an app
+#: apps/commands/app.toml
+msgid "Commands"
+msgstr "Тушаалууд"
+
+#. What an app is for
+#: apps/commands/app.toml
+msgid "Finds what the active app can do"
+msgstr "Идэвхтэй аппын хийж чадах зүйлийг олно"
+
+#. The name of an app
+#. An item in the menu of an app’s icon
+#: apps/config-editor/app.toml
+#: apps/preferences/app.toml
+msgid "Config Editor"
+msgstr "Тохиргооны файл засагч"
+
+#. What kind of app it is
+#: apps/config-editor/app.toml
+msgid "Settings Editor"
+msgstr "Тохиргоо засагч"
+
+#. What an app is for
+#: apps/config-editor/app.toml
+msgid "View and edit the settings of all apps"
+msgstr "Бүх аппын тохиргоог харж, засах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/config-editor/app.toml
+msgid "settings;registry;defaults;preferences;config;toml"
+msgstr "тохиргоо;өгөгдмөл;settings;registry;defaults;preferences;config;toml"
+
+#. The name of an app
+#: apps/containers/app.toml
+msgid "Containers"
+msgstr "Контейнерууд"
+
+#. What kind of app it is
+#: apps/containers/app.toml
+msgid "Container Manager"
+msgstr "Контейнерын менежер"
+
+#. What an app is for
+#: apps/containers/app.toml
+msgid "Run and manage containers, images and volumes"
+msgstr "Контейнер, имиж, ботийг ажиллуулж, удирдах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/containers/app.toml
+msgid "docker;podman;compose;container;image;volume;orbstack;colima"
+msgstr "контейнер;имиж;боть;docker;podman;compose;container;image;volume;orbstack;colima"
+
+#. The name of an app
+#: apps/gallery/app.toml
+msgid "Control Gallery"
+msgstr "Удирдлагын элементийн галерей"
+
+#. What kind of app it is
+#: apps/gallery/app.toml
+msgid "Controls"
+msgstr "Удирдлагын элементүүд"
+
+#. What an app is for
+#: apps/gallery/app.toml
+msgid "See and try all controls, lists and dialogs"
+msgstr "Бүх удирдлагын элемент, жагсаалт, харилцах цонхыг үзэж турших"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/gallery/app.toml
+msgid "button;widget;theme;design;developer"
+msgstr "товч;виджет;загвар;дизайн;хөгжүүлэгч;button;widget;theme;design;developer"
+
+#. What an app is for
+#: apps/desktop/app.toml
+msgid "The wallpaper, and the files on it"
+msgstr "Дэвсгэр зураг болон түүн дээрх файлууд"
+
+#. What kind of app it is
+#: apps/devices/app.toml
+msgid "Connected Devices"
+msgstr "Холбогдсон төхөөрөмж"
+
+#. What an app is for
+#: apps/devices/app.toml
+msgid "Use your other devices from this one"
+msgstr "Бусад төхөөрөмжөө эндээс ашиглах"
+
+#. An item in the menu of an app’s icon
+#: apps/devices/app.toml
+msgid "Add Device…"
+msgstr "Төхөөрөмж нэмэх…"
+
+#. An item in the menu of an app’s icon
+#: apps/devices/app.toml
+msgid "Add Person…"
+msgstr "Хүн нэмэх…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/devices/app.toml
+msgid "devices;pair;phone;laptop;tablet;sharing;send;remote;screen;lost"
+msgstr "төхөөрөмж;хослуулах;утас;зөөврийн компьютер;таблет;хуваалцах;илгээх;алсын;дэлгэц;алдсан;devices;pair;phone;laptop;tablet;sharing;send;remote;screen;lost"
+
+#. The name of an app
+#: apps/device-info/app.toml
+msgid "Device Info"
+msgstr "Төхөөрөмжийн мэдээлэл"
+
+#. What kind of app it is
+#: apps/device-info/app.toml
+msgid "System Information"
+msgstr "Системийн мэдээлэл"
+
+#. What an app is for
+#: apps/device-info/app.toml
+msgid "View details about this computer’s hardware and software"
+msgstr "Энэ компьютерийн техник хангамж, программ хангамжийн дэлгэрэнгүйг харах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/device-info/app.toml
+msgid "system;info;specs;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report"
+msgstr "систем;мэдээлэл;үзүүлэлт;техник хангамж;процессор;санах ой;график;диск;батарей;температур;тайлан;system;info;specs;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report"
+
+#. The name of an app
+#: apps/disk-usage/app.toml
+msgid "Disk Usage"
+msgstr "Дискийн ашиглалт"
+
+#. What kind of app it is
+#: apps/disk-usage/app.toml
+msgid "Disk Space Analyzer"
+msgstr "Дискийн зай шинжлэгч"
+
+#. What an app is for
+#: apps/disk-usage/app.toml
+msgid "See which files and folders take up space"
+msgstr "Ямар файл, хавтас зай эзэлж байгааг харах"
+
+#. An item in the menu of an app’s icon
+#: apps/disk-usage/app.toml
+msgid "New Scan"
+msgstr "Шинэ скан"
+
+#. An item in the menu of an app’s icon
+#: apps/disk-usage/app.toml
+msgid "Scan Home Folder"
+msgstr "Үндсэн хавтсыг скан хийх"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/disk-usage/app.toml
+msgid "disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective"
+msgstr "диск;ашиглалт;зай;хадгалах сан;хэмжээ;дүүрсэн;сул;цэвэрлэх;том;файл;хавтас;disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective"
+
+#. The name of an app
+#: apps/disk-utility/app.toml
+msgid "Disk Utility"
+msgstr "Дискийн хэрэгсэл"
+
+#. What kind of app it is
+#: apps/disk-utility/app.toml
+msgid "Partition Manager"
+msgstr "Дискийн хуваалтын менежер"
+
+#. What an app is for
+#: apps/disk-utility/app.toml
+msgid "Erase, partition and repair disks"
+msgstr "Дискийг арилгах, хуваах, засах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/disk-utility/app.toml
+msgid "disk;drive;partition;format;erase;mount;eject;usb;image;iso;smart;repair"
+msgstr "диск;драйв;хуваалт;форматлах;арилгах;залгах;гаргах;имиж;засах;disk;drive;partition;format;erase;mount;eject;usb;image;iso;smart;repair"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/editor/app.toml
+msgid "Text Editor"
+msgstr "Текст засагч"
+
+#. What an app is for
+#: apps/editor/app.toml
+msgid "Edit text files and rich text documents"
+msgstr "Текст файл болон форматтай текстийн документ засах"
+
+#. An item in the menu of an app’s icon
+#: apps/editor/app.toml
+msgid "New Text Document"
+msgstr "Шинэ текст документ"
+
+#. An item in the menu of an app’s icon
+#: apps/editor/app.toml
+msgid "New Rich Text Document"
+msgstr "Шинэ форматтай текстийн документ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/editor/app.toml
+msgid "text;edit;write;document;rtf;note;code"
+msgstr "текст;засах;бичих;документ;тэмдэглэл;код;text;edit;write;document;rtf;note;code"
+
+#. What kind of app it is
+#: apps/explorer/app.toml
+msgid "File Manager"
+msgstr "Файлын менежер"
+
+#. What an app is for
+#: apps/explorer/app.toml
+msgid "Browse and organize your files"
+msgstr "Файлаа үзэж, эмхлэх"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/explorer/app.toml
+msgid "folder;explorer;finder;directory;browse;copy;move;delete;trash"
+msgstr "хавтас;файл;үзэх;хуулах;зөөх;устгах;хогийн сав;folder;explorer;finder;directory;browse;copy;move;delete;trash"
+
+#. The name of an app
+#: apps/feedback/app.toml
+msgid "Feedback Assistant"
+msgstr "Санал хүсэлтийн туслах"
+
+#. What kind of app it is
+#: apps/feedback/app.toml
+msgid "Problem Reports"
+msgstr "Асуудлын тайлан"
+
+#. What an app is for
+#: apps/feedback/app.toml
+msgid "Report a problem or suggest an improvement"
+msgstr "Асуудал мэдэгдэх, сайжруулах санал өгөх"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/feedback/app.toml
+msgid "feedback;bug;crash;report;issue;problem;suggestion"
+msgstr "санал хүсэлт;алдаа;гэмтэл;тайлан;асуудал;санал;feedback;bug;crash;report;issue;problem;suggestion"
+
+#. The name of an app
+#: apps/font-book/app.toml
+msgid "Font Book"
+msgstr "Фонтын ном"
+
+#. What kind of app it is
+#: apps/font-book/app.toml
+msgid "Fonts"
+msgstr "Фонт"
+
+#. What an app is for
+#: apps/font-book/app.toml
+msgid "View and install fonts"
+msgstr "Фонт үзэж, суулгах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/font-book/app.toml
+msgid "font;typeface;character;glyph;symbol;install"
+msgstr "фонт;үсгийн хэв;тэмдэгт;тэмдэг;суулгах;font;typeface;character;glyph;symbol;install"
+
+#. The name of an app
+#: apps/forecast/app.toml
+msgid "Weather"
+msgstr "Цаг агаар"
+
+#. What kind of app it is
+#: apps/forecast/app.toml
+msgid "Weather Forecast"
+msgstr "Цаг агаарын урьдчилсан мэдээ"
+
+#. What an app is for
+#: apps/forecast/app.toml
+msgid "Forecasts for your places"
+msgstr "Сонгосон газруудын урьдчилсан мэдээ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/forecast/app.toml
+msgid "weather;forecast;rain;sun;temperature;wind"
+msgstr "цаг агаар;урьдчилсан мэдээ;бороо;цас;нар;хэм;салхи;weather;forecast;rain;sun;temperature;wind"
+
+#. What kind of app it is
+#: apps/help/app.toml
+msgid "Help and Manuals"
+msgstr "Тусламж ба гарын авлага"
+
+#. What an app is for
+#: apps/help/app.toml
+msgid "Learn how to use this computer and its apps, and read manual pages"
+msgstr "Энэ компьютер болон аппуудыг нь хэрхэн ашиглахыг мэдэж, гарын авлага унших"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/help/app.toml
+msgid "help;manual;man;guide;documentation;how to;support;learn;handbook;instructions;tips"
+msgstr "тусламж;гарын авлага;заавар;зөвлөмж;дэмжлэг;сурах;help;manual;man;guide;documentation;how to;support;learn;handbook;instructions;tips"
+
+#. The name of an app
+#: apps/icon-browser/app.toml
+msgid "Icon Browser"
+msgstr "Дүрс үзэгч"
+
+#. What kind of app it is
+#: apps/icon-browser/app.toml
+msgid "Icons and Symbols"
+msgstr "Дүрс ба тэмдэг"
+
+#. What an app is for
+#: apps/icon-browser/app.toml
+msgid "Browse the icons and symbols that apps can use, and find their names"
+msgstr "Аппуудын ашиглаж болох дүрс, тэмдгийг үзэж, нэрийг нь олох"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/icon-browser/app.toml
+msgid "icons;symbols;pictograms;theme;names;design"
+msgstr "дүрс;тэмдэг;загвар;нэр;дизайн;icons;symbols;pictograms;theme;names;design"
+
+#. The name of an app
+#: apps/installer/app.toml
+msgid "Install System"
+msgstr "Систем суулгах"
+
+#. What kind of app it is
+#: apps/installer/app.toml
+msgid "System Installer"
+msgstr "Систем суулгагч"
+
+#. What an app is for
+#: apps/installer/app.toml
+msgid "Install this system on a disk"
+msgstr "Энэ системийг дискэнд суулгах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/installer/app.toml
+msgid "install;setup;disk;live;linux"
+msgstr "суулгах;тохируулах;диск;install;setup;disk;live;linux"
+
+#. The name of an app
+#: apps/keyring/app.toml
+msgid "Passwords"
+msgstr "Нууц үг"
+
+#. What kind of app it is
+#: apps/keyring/app.toml
+msgid "Password Manager"
+msgstr "Нууц үгийн менежер"
+
+#. What an app is for
+#: apps/keyring/app.toml
+msgid "Store passwords and verification codes securely"
+msgstr "Нууц үг болон баталгаажуулах кодыг аюулгүй хадгалах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/keyring/app.toml
+msgid "password;login;account;security;code;otp;2fa;keepass;keyring"
+msgstr "нууц үг;нэвтрэх;бүртгэл;аюулгүй байдал;код;password;login;account;security;code;otp;2fa;keepass;keyring"
+
+#. The name of an app
+#: apps/launcher/app.toml
+msgid "Launcher"
+msgstr "Эхлүүлэгч"
+
+#. What an app is for
+#: apps/launcher/app.toml
+msgid "The dock and the menu with all apps"
+msgstr "Dock болон бүх аппын цэс"
+
+#. The name of an app
+#: apps/lexicon/app.toml
+msgid "Dictionary"
+msgstr "Толь бичиг"
+
+#. What kind of app it is
+#: apps/lexicon/app.toml
+msgid "Dictionary and Thesaurus"
+msgstr "Толь бичиг ба ойролцоо үгийн толь"
+
+#. What an app is for
+#: apps/lexicon/app.toml
+msgid "Look up definitions, synonyms and translations"
+msgstr "Үгийн тайлбар, ойролцоо үг, орчуулга хайх"
+
+#. An item in the menu of an app’s icon
+#: apps/lexicon/app.toml
+msgid "Dictionaries"
+msgstr "Толь бичгүүд"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/lexicon/app.toml
+msgid "dictionary;thesaurus;word;definition;synonym;antonym;meaning;translate;translation;lexicon"
+msgstr "толь бичиг;үг;тайлбар;ойролцоо үг;эсрэг үг;утга;орчуулах;орчуулга;dictionary;thesaurus;word;definition;synonym;antonym;meaning;translate;translation;lexicon"
+
+#. The name of an app
+#: apps/licenses/app.toml
+msgid "Licenses"
+msgstr "Лиценз"
+
+#. What kind of app it is
+#: apps/licenses/app.toml
+msgid "Open Source Credits"
+msgstr "Нээлттэй эхийн зохиогчид"
+
+#. What an app is for
+#: apps/licenses/app.toml
+msgid "See who made the software and fonts on this computer, and their licenses"
+msgstr "Энэ компьютерийн программ, фонтыг хэн бүтээсэн, ямар лицензтэйг харах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/licenses/app.toml
+msgid "license;licence;copyright;credits;open source;free software;legal;about;attribution"
+msgstr "лиценз;зохиогчийн эрх;нээлттэй эх;чөлөөт программ;хууль;тухай;license;licence;copyright;credits;open source;free software;legal;about;attribution"
+
+#. The name of an app
+#: apps/machines/app.toml
+msgid "Virtual Machines"
+msgstr "Виртуал машинууд"
+
+#. What kind of app it is
+#: apps/machines/app.toml
+msgid "Virtual Machine Manager"
+msgstr "Виртуал машины менежер"
+
+#. What an app is for
+#: apps/machines/app.toml
+msgid "Run other operating systems in windows"
+msgstr "Өөр үйлдлийн системийг цонхонд ажиллуулах"
+
+#. An item in the menu of an app’s icon
+#: apps/machines/app.toml
+msgid "New Virtual Machine…"
+msgstr "Шинэ виртуал машин…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/machines/app.toml
+msgid "vm;virtual;machine;qemu;kvm;emulator;boxes;linux;windows;iso"
+msgstr "виртуал;машин;эмулятор;vm;virtual;machine;qemu;kvm;emulator;boxes;linux;windows;iso"
+
+#. The name of an app
+#: apps/mail/app.toml
+msgid "Mail"
+msgstr "Шуудан"
+
+#. What kind of app it is
+#: apps/mail/app.toml
+msgid "Mail Client"
+msgstr "Шуудангийн апп"
+
+#. What an app is for
+#: apps/mail/app.toml
+msgid "Send and receive email"
+msgstr "Имэйл илгээх, хүлээн авах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/mail/app.toml
+msgid "mail;email;message;inbox;imap;newsletter"
+msgstr "шуудан;имэйл;мэйл;мессеж;ирсэн имэйл;mail;email;message;inbox;imap;newsletter"
+
+#. The name of an app
+#: apps/maps/app.toml
+msgid "Maps"
+msgstr "Газрын зураг"
+
+#. What kind of app it is
+#: apps/maps/app.toml
+msgid "Map"
+msgstr "Газрын зураг"
+
+#. What an app is for
+#: apps/maps/app.toml
+msgid "Find places and get directions with OpenStreetMap"
+msgstr "OpenStreetMap ашиглан газар хайж, чиглэл авах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/maps/app.toml
+msgid "map;route;directions;place;address;navigation;osm;openstreetmap"
+msgstr "газрын зураг;маршрут;чиглэл;газар;хаяг;зам;map;route;directions;place;address;navigation;osm;openstreetmap"
+
+#. The name of an app
+#: apps/minefield/app.toml
+msgid "Minefield"
+msgstr "Минатай талбай"
+
+#. What kind of app it is
+#: apps/minefield/app.toml
+msgid "Logic Game"
+msgstr "Логик тоглоом"
+
+#. What an app is for
+#: apps/minefield/app.toml
+msgid "Find all the mines without hitting one"
+msgstr "Мина дэлбэлэлгүйгээр бүгдийг нь олох"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Beginner"
+msgstr "Анхан шат"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Intermediate"
+msgstr "Дунд шат"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Expert"
+msgstr "Ахисан шат"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/minefield/app.toml
+msgid "game;mines;bombs;puzzle;logic"
+msgstr "тоглоом;мина;бөмбөг;оньсого;логик;game;mines;bombs;puzzle;logic;minesweeper"
+
+#. The name of an app
+#: apps/mixer/app.toml
+msgid "Audio Mixer"
+msgstr "Дууны холигч"
+
+#. What kind of app it is
+#: apps/mixer/app.toml
+msgid "Volume Control"
+msgstr "Дууны түвшний удирдлага"
+
+#. What an app is for
+#: apps/mixer/app.toml
+msgid "Volume, input and output for each app"
+msgstr "Апп бүрийн дууны түвшин, оролт, гаралт"
+
+#. An item in the menu of an app’s icon
+#: apps/mixer/app.toml
+msgid "Switchboard"
+msgstr "Холболтын самбар"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/mixer/app.toml
+msgid "sound;audio;volume;mixer;mute;output;input;loudspeaker;microphone;headphones;patchbay;pipewire"
+msgstr "дуу;аудио;дууны түвшин;холигч;дууг хаах;гаралт;оролт;чанга яригч;микрофон;чихэвч;sound;audio;volume;mixer;mute;output;input;loudspeaker;microphone;headphones;patchbay;pipewire"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/notes/app.toml
+msgid "Notes"
+msgstr "Тэмдэглэл"
+
+#. What an app is for
+#: apps/notes/app.toml
+msgid "Write and organize notes"
+msgstr "Тэмдэглэл бичиж, эмхлэх"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/notes/app.toml
+msgid "note;text;write;list;markdown;memo"
+msgstr "тэмдэглэл;текст;бичих;жагсаалт;note;text;write;list;markdown;memo"
+
+#. The name of an app
+#: apps/paint/app.toml
+msgid "Paint"
+msgstr "Зурах"
+
+#. What kind of app it is
+#: apps/paint/app.toml
+msgid "Image Editor"
+msgstr "Зураг засагч"
+
+#. What an app is for
+#: apps/paint/app.toml
+msgid "Draw, and edit images"
+msgstr "Зурах, зураг засах"
+
+#. An item in the menu of an app’s icon
+#: apps/paint/app.toml
+msgid "New Image"
+msgstr "Шинэ зураг"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/paint/app.toml
+msgid "draw;paint;picture;image;bitmap;brush;pencil;color;crop;resize;canvas;pixel;png;jpeg;bmp;webp"
+msgstr "зурах;будах;зураг;бийр;харандаа;өнгө;тайрах;хэмжээ;пиксел;draw;paint;picture;image;bitmap;brush;pencil;color;crop;resize;canvas;pixel;png;jpeg;bmp;webp"
+
+#. The name of an app
+#: apps/panel/app.toml
+msgid "Panel"
+msgstr "Самбар"
+
+#. What an app is for
+#: apps/panel/app.toml
+msgid "The clock, notifications, and what the computer is doing"
+msgstr "Цаг, мэдэгдэл болон компьютерийн хийж буй зүйлс"
+
+#. The name of an app
+#: apps/photos/app.toml
+msgid "Photos"
+msgstr "Зураг"
+
+#. What kind of app it is
+#: apps/photos/app.toml
+msgid "Photo Library"
+msgstr "Зургийн сан"
+
+#. What an app is for
+#: apps/photos/app.toml
+msgid "Your photos and videos by date, album and place"
+msgstr "Зураг, видеогоо огноо, цомог, газраар үзэх"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/photos/app.toml
+msgid "photo;picture;image;gallery;album;camera;import;slideshow;video"
+msgstr "зураг;гэрэл зураг;галерей;цомог;камер;импортлох;слайд;видео;photo;picture;image;gallery;album;camera;import;slideshow;video"
+
+#. The name of an app
+#: apps/player/app.toml
+msgid "Player"
+msgstr "Тоглуулагч"
+
+#. What kind of app it is
+#: apps/player/app.toml
+msgid "Video and Music Player"
+msgstr "Видео, хөгжим тоглуулагч"
+
+#. What an app is for
+#: apps/player/app.toml
+msgid "Watch videos and listen to music"
+msgstr "Видео үзэж, хөгжим сонсох"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/player/app.toml
+msgid "video;music;audio;movie;film;song;sound"
+msgstr "видео;хөгжим;аудио;кино;дуу;video;music;audio;movie;film;song;sound"
+
+#. The name of an app
+#: apps/podcasts/app.toml
+msgid "Podcasts"
+msgstr "Подкаст"
+
+#. What kind of app it is
+#: apps/podcasts/app.toml
+msgid "Podcasts and Audiobooks"
+msgstr "Подкаст ба аудио ном"
+
+#. What an app is for
+#: apps/podcasts/app.toml
+msgid "Listen to podcasts and audiobooks"
+msgstr "Подкаст, аудио ном сонсох"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/podcasts/app.toml
+msgid "podcast;episode;audiobook;book;listen;audio;radio;show"
+msgstr "подкаст;анги;аудио ном;ном;сонсох;аудио;радио;нэвтрүүлэг;podcast;episode;audiobook;book;listen;audio;radio;show"
+
+#. What kind of app it is
+#: apps/preferences/app.toml
+msgid "System Settings"
+msgstr "Системийн тохиргоо"
+
+#. What an app is for
+#: apps/preferences/app.toml
+msgid "Customize your system"
+msgstr "Системээ өөртөө тохируулах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/preferences/app.toml
+msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
+msgstr "тохиргоо;бүртгэл;гэр бүл;хүмүүс;бүлэг;синк;загвар;бараан;цайвар;ялгарал;хөдөлгөөн;гар;товчлол;дэвсгэр зураг;заагч;сүлжээ;дуу;батарей;нойр;preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
+
+#. The name of an app
+#: apps/reader/app.toml
+msgid "Reader"
+msgstr "Уншигч"
+
+#. What kind of app it is
+#: apps/reader/app.toml
+msgid "Feeds and Books"
+msgstr "Мэдээний урсгал ба ном"
+
+#. What an app is for
+#: apps/reader/app.toml
+msgid "Articles of websites you follow, and books"
+msgstr "Дагадаг вебсайтуудын нийтлэл болон ном"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/reader/app.toml
+msgid "reader;rss;atom;feeds;news;articles;blogs;opml;books;ebooks;epub;library;reading"
+msgstr "уншигч;мэдээ;нийтлэл;блог;ном;цахим ном;номын сан;унших;reader;rss;atom;feeds;news;articles;blogs;opml;books;ebooks;epub;library;reading"
+
+#. The name of an app
+#: apps/reminders/app.toml
+msgid "Reminders"
+msgstr "Сануулга"
+
+#. What kind of app it is
+#: apps/reminders/app.toml
+msgid "To-Do Lists"
+msgstr "Хийх зүйлсийн жагсаалт"
+
+#. What an app is for
+#: apps/reminders/app.toml
+msgid "To-do lists with due dates"
+msgstr "Дуусах хугацаатай хийх зүйлсийн жагсаалт"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/reminders/app.toml
+msgid "reminder;task;todo;to-do;list;shopping;due"
+msgstr "сануулга;даалгавар;хийх зүйл;жагсаалт;худалдан авалт;хугацаа;reminder;task;todo;to-do;list;shopping;due"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/remote-apps/app.toml
+msgid "Remote Apps"
+msgstr "Алсын аппууд"
+
+#. What an app is for
+#: apps/remote-apps/app.toml
+msgid "Apps and files on other computers"
+msgstr "Бусад компьютер дээрх апп ба файл"
+
+#. An item in the menu of an app’s icon
+#: apps/remote-apps/app.toml
+msgid "Add Computer…"
+msgstr "Компьютер нэмэх…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/remote-apps/app.toml
+msgid "remote;ssh;server;computer;sftp;network"
+msgstr "алсын;сервер;компьютер;сүлжээ;remote;ssh;server;computer;sftp;network"
+
+#. The name of an app
+#: apps/remote-desktop/app.toml
+msgid "Remote Desktop"
+msgstr "Алсын дэлгэц"
+
+#. What kind of app it is
+#: apps/remote-desktop/app.toml
+msgid "Remote Desktop Viewer"
+msgstr "Алсын дэлгэц үзүүлэгч"
+
+#. What an app is for
+#: apps/remote-desktop/app.toml
+msgid "View and control the screens of other computers"
+msgstr "Бусад компьютерийн дэлгэцийг харж, удирдах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/remote-desktop/app.toml
+msgid "remote;desktop;screen;sharing;vnc;ssh;control;viewer"
+msgstr "алсын;дэлгэц;ажлын талбар;хуваалцах;удирдах;remote;desktop;screen;sharing;vnc;ssh;control;viewer"
+
+#. The name of an app
+#: apps/rules/app.toml
+msgid "Firewall"
+msgstr "Галт хана"
+
+#. What kind of app it is
+#: apps/rules/app.toml
+msgid "Security"
+msgstr "Аюулгүй байдал"
+
+#. What an app is for
+#: apps/rules/app.toml
+msgid "Control network connections, and what apps may do to each other"
+msgstr "Сүлжээний холболт болон аппууд бие биедээ юу хийж болохыг удирдах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/rules/app.toml
+msgid "firewall;network;connections;ports;firewalld;ufw;opensnitch;rules;security;permissions;protocol;profiles;allow;deny;block"
+msgstr "галт хана;сүлжээ;холболт;порт;дүрэм;аюулгүй байдал;зөвшөөрөл;зөвшөөрөх;татгалзах;блоклох;firewall;network;connections;ports;firewalld;ufw;opensnitch;rules;security;permissions;protocol;profiles;allow;deny;block"
+
+#. The name of an app
+#: apps/screenshot/app.toml
+msgid "Screenshot"
+msgstr "Дэлгэцийн агшин"
+
+#. What kind of app it is
+#: apps/screenshot/app.toml
+msgid "Screenshots and Screen Recording"
+msgstr "Дэлгэцийн агшин ба бичлэг"
+
+#. What an app is for
+#: apps/screenshot/app.toml
+msgid "Take screenshots and record the screen"
+msgstr "Дэлгэцийн агшин авч, дэлгэцийн бичлэг хийх"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Entire Screen"
+msgstr "Бүтэн дэлгэцийн агшин авах"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Selected Window"
+msgstr "Сонгосон цонхны агшин авах"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Selected Portion"
+msgstr "Сонгосон хэсгийн агшин авах"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Record Entire Screen"
+msgstr "Бүтэн дэлгэцийн бичлэг хийх"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Record Selected Portion"
+msgstr "Сонгосон хэсгийн бичлэг хийх"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/screenshot/app.toml
+msgid "screenshot;screen;capture;record;recorder;recording;video;snapshot;picture"
+msgstr "дэлгэцийн агшин;дэлгэц;бичих;бичлэг;видео;зураг;screenshot;screen;capture;record;recorder;recording;video;snapshot;picture"
+
+#. The name of an app
+#: apps/solitaire/app.toml
+msgid "Solitaire"
+msgstr "Пасьянс"
+
+#. What kind of app it is
+#: apps/solitaire/app.toml
+msgid "Card Game"
+msgstr "Хөзрийн тоглоом"
+
+#. What an app is for
+#: apps/solitaire/app.toml
+msgid "The classic Klondike card game"
+msgstr "Сонгодог Клондайк хөзрийн тоглоом"
+
+#. An item in the menu of an app’s icon
+#: apps/solitaire/app.toml
+msgid "New Game"
+msgstr "Шинэ тоглоом"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/solitaire/app.toml
+msgid "game;cards;klondike;patience;vegas"
+msgstr "тоглоом;хөзөр;пасьянс;солитер;game;cards;klondike;patience;vegas;solitaire"
+
+#. The name of an app
+#: apps/stocks/app.toml
+msgid "Stocks"
+msgstr "Хувьцаа"
+
+#. What kind of app it is
+#: apps/stocks/app.toml
+msgid "Stock Prices"
+msgstr "Хувьцааны үнэ"
+
+#. What an app is for
+#: apps/stocks/app.toml
+msgid "Prices of shares, funds, currencies and crypto"
+msgstr "Хувьцаа, сан, валют, криптовалютын үнэ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/stocks/app.toml
+msgid "stocks;shares;funds;etf;currency;exchange rate;crypto;bitcoin;market;prices;finance"
+msgstr "хувьцаа;сан;валют;ханш;крипто;биткойн;зах зээл;бирж;үнэ;санхүү;stocks;shares;funds;etf;currency;exchange rate;crypto;bitcoin;market;prices;finance"
+
+#. The name of an app
+#: apps/task-manager/app.toml
+msgid "Task Manager"
+msgstr "Даалгаврын менежер"
+
+#. What kind of app it is
+#: apps/task-manager/app.toml
+msgid "System Monitor"
+msgstr "Системийн хяналт"
+
+#. What an app is for
+#: apps/task-manager/app.toml
+msgid "View running apps and processes, and quit them"
+msgstr "Ажиллаж байгаа апп, процессыг харж, хаах"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Processes"
+msgstr "Процесс"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Performance"
+msgstr "Гүйцэтгэл"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Energy"
+msgstr "Эрчим хүч"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Tasks"
+msgstr "Ажил"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/task-manager/app.toml
+msgid "process;cpu;memory;gpu;energy;battery;network;disk;kill;quit;force quit;end;activity;monitor;performance"
+msgstr "процесс;процессор;санах ой;эрчим хүч;батарей;сүлжээ;диск;хаах;хүчээр хаах;хяналт;гүйцэтгэл;process;cpu;memory;gpu;energy;battery;network;disk;kill;quit;force quit;end;activity;monitor;performance"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/terminal/app.toml
+msgid "Terminal"
+msgstr "Терминал"
+
+#. What an app is for
+#: apps/terminal/app.toml
+msgid "Use the command line"
+msgstr "Тушаалын мөр ашиглах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/terminal/app.toml
+msgid "shell;prompt;command;commandline;console;run;programs"
+msgstr "тушаал;тушаалын мөр;консол;ажиллуулах;программ;shell;prompt;command;commandline;console;run;programs"
+
+#. The name of an app
+#: apps/torrents/app.toml
+msgid "Torrents"
+msgstr "Торрент"
+
+#. What kind of app it is
+#: apps/torrents/app.toml
+msgid "BitTorrent Client"
+msgstr "BitTorrent татагч"
+
+#. What an app is for
+#: apps/torrents/app.toml
+msgid "Download and share files over BitTorrent"
+msgstr "BitTorrent-оор файл татах, хуваалцах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/torrents/app.toml
+msgid "torrent;bittorrent;magnet;download;p2p;share"
+msgstr "торрент;татах;хуваалцах;torrent;bittorrent;magnet;download;p2p;share"
+
+#. The name of an app
+#: apps/trackpad/app.toml
+msgid "Trackpad"
+msgstr "Мэдрэгч самбар"
+
+#. What kind of app it is
+#: apps/trackpad/app.toml
+msgid "Remote Trackpad and Keyboard"
+msgstr "Алсын мэдрэгч самбар ба гар"
+
+#. What an app is for
+#: apps/trackpad/app.toml
+msgid "Control the pointer and keyboard of your other devices"
+msgstr "Бусад төхөөрөмжийнхөө заагч, гарыг удирдах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/trackpad/app.toml
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+msgstr "мэдрэгч самбар;хулгана;заагч;гар;алсын;удирдах;танилцуулга;дууны түвшин;touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+
+#. The name of an app
+#: apps/translate/app.toml
+msgid "Translate"
+msgstr "Орчуулагч"
+
+#. What kind of app it is
+#: apps/translate/app.toml
+msgid "Translator"
+msgstr "Орчуулагч"
+
+#. What an app is for
+#: apps/translate/app.toml
+msgid "Translate text into another language"
+msgstr "Текстийг өөр хэл рүү орчуулах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translate/app.toml
+msgid "translate;translation;translator;language;foreign;phrases;interpreter"
+msgstr "орчуулах;орчуулга;орчуулагч;хэл;гадаад;хэллэг;хэлмэрч;translate;translation;translator;language;foreign;phrases;interpreter"
+
+#. The name of an app
+#: apps/translations/app.toml
+msgid "Translations"
+msgstr "Орчуулга"
+
+#. What kind of app it is
+#: apps/translations/app.toml
+msgid "Translation Editor"
+msgstr "Орчуулга засагч"
+
+#. What an app is for
+#: apps/translations/app.toml
+msgid "Translate the texts of apps in PO files"
+msgstr "Аппын текстийг PO файлд орчуулах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translations/app.toml
+msgid "translation;translate;localization;gettext;po;pot;catalog;language;strings"
+msgstr "орчуулга;орчуулах;нутагшуулалт;каталог;хэл;текст;translation;translate;localization;gettext;po;pot;catalog;language;strings"
+
+#. The name of an app
+#: apps/video-editor/app.toml
+msgid "Video Editor"
+msgstr "Видео засагч"
+
+#. What kind of app it is
+#: apps/video-editor/app.toml
+msgid "Cut and Convert Videos"
+msgstr "Видео хайчлах, хөрвүүлэх"
+
+#. What an app is for
+#: apps/video-editor/app.toml
+msgid "Cut, crop, combine and convert videos, and extract their audio"
+msgstr "Видеог хайчлах, тайрах, нэгтгэх, хөрвүүлэх, дууг нь ялгаж авах"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/video-editor/app.toml
+msgid "video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg"
+msgstr "видео;хайчлах;тайрах;хуваах;нийлүүлэх;нэгтгэх;хөрвүүлэх;шахах;дуу;аудио;video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg"
+
+#. The name of an app
+#: apps/viewer/app.toml
+msgid "Viewer"
+msgstr "Үзүүлэгч"
+
+#. What kind of app it is
+#: apps/viewer/app.toml
+msgid "Image and Document Viewer"
+msgstr "Зураг, документ үзүүлэгч"
+
+#. What an app is for
+#: apps/viewer/app.toml
+msgid "View images and PDF files"
+msgstr "Зураг болон PDF файл үзэх"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/viewer/app.toml
+msgid "image;picture;photo;pdf;preview;document"
+msgstr "зураг;гэрэл зураг;урьдчилан харах;документ;image;picture;photo;pdf;preview;document"
+
+#. The name of an app
+#: apps/web-app/app.toml
+msgid "Web App"
+msgstr "Веб апп"
+
+#. What an app is for
+#: apps/web-app/app.toml
+msgid "Runs websites that were installed as apps"
+msgstr "Апп болгон суулгасан вебсайтуудыг ажиллуулна"

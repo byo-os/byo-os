@@ -11,7 +11,7 @@ use crate::find::{composed, plain};
 
 /// Letters that are others than those without what they have, and after which one they come. All languages not listed have
 /// them where the plain ones are. What comes first in a list is before what is next if they come after the same one.
-const OWN: [(&str, &str); 23] = [
+const OWN: [(&str, &str); 24] = [
     ("sv fi", "zå zä zö"),
     ("da nb nn no", "zæ zø zå"),
     ("is", "aá dð eé ií oó uú yý zþ zæ zö"),
@@ -31,6 +31,7 @@ const OWN: [(&str, &str); 23] = [
     ("vi", "aă aâ dđ eê oô oơ uư"),
     ("ru be", "ий"),
     ("uk", "гґ еє иі иї ий"),
+    ("mn", "ий оө уү"),
     ("sr mk", "дђ дѓ зѕ иј лљ нњ тћ тќ џџ"),
     ("bg", "ий"),
     ("kk", "аә гғ ий кқ нң оө уұ уү хһ иі"),
@@ -164,6 +165,7 @@ mod tests {
             sorted("pl", "łan lot mak źle zza żal"),
             "lot łan mak zza źle żal"
         );
+        assert_eq!(sorted("mn", "өвөл ор үг ус оюу"), "ор оюу өвөл ус үг");
         assert_eq!(
             sorted("uk", "їжак йод ірис кіт ибіс"),
             "ибіс ірис їжак йод кіт"

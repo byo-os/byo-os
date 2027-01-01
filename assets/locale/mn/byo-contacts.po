@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "Мөн: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "Хоч"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "Компани"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "Хэлтэс"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "Албан тушаал"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "Төрсөн өдөр: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "Төрсөн өдрийг 1985-04-12 эсвэл --04-12 хэлбэрээр бичнэ."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "Энэ зураг хэт том байна."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "Энэ файл дэмжигдсэн зураг биш байна."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Харилцагчид"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "Ийм харилцагч байхгүй."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "Энэ харилцагч зураггүй байна."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "Зургийг уншиж чадсангүй."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "Өөрчилж болох хаягийн дэвтэр алга."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "Нэгтгэхийн тулд дор хаяж хоёр харилцагч сонгоно уу."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "Ийм бүлэг байхгүй."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "Файл байхгүй байна."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "Ийм хаягийн дэвтэр байхгүй."

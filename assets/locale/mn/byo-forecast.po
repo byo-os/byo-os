@@ -1,0 +1,441 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/forecast/src/consent.rs
+msgid "Search online?"
+msgstr "Онлайнаар хайх уу?"
+
+#: apps/forecast/src/consent.rs
+msgid "Get forecasts online?"
+msgstr "Урьдчилсан мэдээг онлайнаар авах уу?"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap Foundation. Nothing is sent until you agree."
+msgstr "Таны хайсан “{text}” текст болон IP хаягийг OpenStreetMap сангийн {host} сервер лүү илгээнэ. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "Таны хайсан “{text}” текст болон IP хаягийг {host} сервер лүү илгээнэ. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a server of the Norwegian Meteorological Institute. Nothing is sent until you agree."
+msgstr "{place} гэсэн газрын ойролцоогоор нэг километр хүртэл бүхэлчилсэн байршил болон таны IP хаягийг Норвегийн Цаг уурын хүрээлэнгийн {host} сервер лүү илгээнэ. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "{place} гэсэн газрын ойролцоогоор нэг километр хүртэл бүхэлчилсэн байршил болон таны IP хаягийг {host} сервер лүү илгээнэ. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Each request includes the languages you read and the name of this app. Nothing is sent while you type."
+msgstr "Зөвшөөрвөл энэ сервер таны дараагийн хайлтуудыг мөн хүлээж авна. Хүсэлт бүрд таны уншдаг хэл болон энэ аппын нэр орно. Таныг бичиж байх үед юу ч илгээхгүй."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, forecasts are requested from this server for each place while it’s shown here or in the menu bar, at most every half hour. Requests include the name of this app. The names of your places aren’t sent, and your own location isn’t looked up."
+msgstr "Зөвшөөрвөл газар бүрийг энд эсвэл цэсний мөрөнд харуулж байх үед урьдчилсан мэдээг нь энэ серверээс хамгийн ихдээ хагас цаг тутам авна. Хүсэлтэд энэ аппын нэр орно. Таны нэмсэн газруудын нэрийг илгээхгүй, таны өөрийн байршлыг ч тодорхойлохгүй."
+
+#: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Хайх"
+
+#: apps/forecast/src/consent.rs
+msgid "Get Forecast"
+msgstr "Урьдчилсан мэдээ авах"
+
+#: apps/forecast/src/draw.rs
+msgid "Add Place"
+msgstr "Газар нэмэх"
+
+#: apps/forecast/src/draw.rs
+msgid "Remove Place"
+msgstr "Газрыг хасах"
+
+#: apps/forecast/src/draw.rs
+msgctxt "menu"
+msgid "Place"
+msgstr "Газар"
+
+#: apps/forecast/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/forecast/src/draw.rs
+msgid "Show in Menu Bar"
+msgstr "Цэсний мөрөнд харуулах"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/main.rs
+msgid "Weather"
+msgstr "Цаг агаар"
+
+#: apps/forecast/src/draw.rs
+msgid "The weather service isn’t running"
+msgstr "Цаг агаарын үйлчилгээ ажиллахгүй байна"
+
+#: apps/forecast/src/draw.rs
+msgid "No Forecast"
+msgstr "Урьдчилсан мэдээ алга"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecasts come from an online server. You have to allow this first."
+msgstr "Урьдчилсан мэдээг онлайн серверээс авдаг. Та эхлээд үүнийг зөвшөөрөх шаардлагатай."
+
+#: apps/forecast/src/draw.rs
+msgid "Get Forecast…"
+msgstr "Урьдчилсан мэдээ авах…"
+
+#: apps/forecast/src/draw.rs
+msgid "Loading forecast…"
+msgstr "Урьдчилсан мэдээг ачаалж байна…"
+
+#: apps/forecast/src/draw.rs
+msgid "Feels like {temperature}"
+msgstr "Мэдрэгдэх нь {temperature}"
+
+#: apps/forecast/src/draw.rs
+msgid "Low {low}, high {high}"
+msgstr "Доод {low}, дээд {high}"
+
+#: apps/forecast/src/draw.rs
+msgid "{trouble} This is the forecast from {since}."
+msgstr "{trouble} Энэ мэдээг авсан: {since}."
+
+#: apps/forecast/src/draw.rs
+msgid "Forecast updates are turned off."
+msgstr "Урьдчилсан мэдээг шинэчлэх нь унтраалттай байна."
+
+#: apps/forecast/src/draw.rs
+msgid "Allow…"
+msgstr "Зөвшөөрөх…"
+
+#: apps/forecast/src/draw.rs
+msgid "Hourly forecast"
+msgstr "Цаг тутмын мэдээ"
+
+#: apps/forecast/src/draw.rs
+msgid "Now"
+msgstr "Одоо"
+
+#: apps/forecast/src/draw.rs
+msgid "Daily forecast"
+msgstr "Өдөр тутмын мэдээ"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/settings.rs
+msgid "Wind"
+msgstr "Салхи"
+
+#: apps/forecast/src/draw.rs
+msgctxt "amount"
+msgid "Rain"
+msgstr "Бороо"
+
+#: apps/forecast/src/draw.rs
+msgid "Humidity"
+msgstr "Чийгшил"
+
+#. The pressure of the air
+#: apps/forecast/src/draw.rs
+msgid "Pressure"
+msgstr "Агаарын даралт"
+
+#: apps/forecast/src/draw.rs
+msgid "Clear-sky UV index"
+msgstr "Цэлмэг тэнгэрийн UV индекс"
+
+#: apps/forecast/src/draw.rs
+msgid "Current conditions"
+msgstr "Одоогийн байдал"
+
+#: apps/forecast/src/draw.rs
+msgid "As of {since}. Values are rounded and summarized by day."
+msgstr "Шинэчилсэн: {since}. Утгуудыг бүхэлчилж, өдрөөр нэгтгэсэн."
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place to see its weather"
+msgstr "Цаг агаарыг нь харахын тулд газар нэмнэ үү"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place"
+msgstr "Газар нэмэх"
+
+#: apps/forecast/src/draw.rs
+msgid "Enter the name of a town and press Enter. Nothing is sent while you type."
+msgstr "Хотын нэрийг оруулаад Enter дарна уу. Таныг бичиж байх үед юу ч илгээхгүй."
+
+#: apps/forecast/src/draw.rs
+msgid "Lisbon"
+msgstr "Лиссабон"
+
+#: apps/forecast/src/draw.rs
+msgid "Place"
+msgstr "Газар"
+
+#: apps/forecast/src/draw.rs
+msgid "Results"
+msgstr "Үр дүн"
+
+#: apps/forecast/src/main.rs
+msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
+msgstr "Цаг агаарын үйлчилгээ ажиллахгүй байна, эсвэл Цаг агаар аппад үүнийг ашиглахыг зөвшөөрөөгүй байна."
+
+#: apps/forecast/src/main.rs
+msgid "This is no longer allowed in Settings."
+msgstr "Үүнийг Тохиргоонд зөвшөөрөхөө больсон байна."
+
+#: apps/forecast/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Үйлдлийг гүйцэтгэж чадсангүй"
+
+#: apps/forecast/src/main.rs
+msgid "Next update at {time}."
+msgstr "Дараагийн шинэчлэлт: {time}."
+
+#: apps/forecast/src/main.rs
+msgid "Allowed"
+msgstr "Зөвшөөрсөн"
+
+#: apps/forecast/src/main.rs
+msgid "The forecast is up to date. {next}"
+msgstr "Урьдчилсан мэдээ хамгийн сүүлийнх байна. {next}"
+
+#: apps/forecast/src/main.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” гэсэн хайлтад илэрц алга"
+
+#: apps/forecast/src/main.rs
+msgid "No server is configured for this."
+msgstr "Үүнд зориулсан сервер тохируулаагүй байна."
+
+#: apps/forecast/src/main.rs
+msgid "Nothing was sent."
+msgstr "Юу ч илгээгээгүй."
+
+#: apps/forecast/src/main.rs
+msgid "Weather in {place}"
+msgstr "Цаг агаар: {place}"
+
+#: apps/forecast/src/settings.rs
+msgid "Celsius"
+msgstr "Цельс"
+
+#: apps/forecast/src/settings.rs
+msgid "Fahrenheit"
+msgstr "Фаренгейт"
+
+#. The unit of speed, for wind
+#: apps/forecast/src/settings.rs
+msgid "Knots"
+msgstr "Зангилаа"
+
+#: apps/forecast/src/settings.rs
+msgid "Ask first"
+msgstr "Эхлээд асуух"
+
+#: apps/forecast/src/settings.rs
+msgid "Units"
+msgstr "Нэгж"
+
+#: apps/forecast/src/settings.rs
+msgctxt "weather"
+msgid "Temperature"
+msgstr "Агаарын хэм"
+
+#: apps/forecast/src/settings.rs
+msgid "Show weather in the menu bar"
+msgstr "Цаг агаарыг цэсний мөрөнд харуулах"
+
+#: apps/forecast/src/settings.rs
+msgid "After you’ve added a place"
+msgstr "Газар нэмсний дараа"
+
+#: apps/forecast/src/settings.rs
+msgid "Forecast provider"
+msgstr "Урьдчилсан мэдээ үзүүлэгч"
+
+#: apps/forecast/src/settings.rs
+msgid "Get forecasts online"
+msgstr "Урьдчилсан мэдээг онлайнаар авах"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends the approximate location of your places to a server"
+msgstr "Таны газруудын ойролцоо байршлыг сервер лүү илгээнэ"
+
+#: apps/forecast/src/settings.rs
+msgid "Search for places online"
+msgstr "Газрыг онлайнаар хайх"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends your search text to a server"
+msgstr "Таны хайлтын текстийг сервер лүү илгээнэ"
+
+#: apps/forecast/src/words.rs
+msgid "yesterday at {time}"
+msgstr "өчигдөр {time}"
+
+#: apps/forecast/src/words.rs
+msgid "The server can’t be reached."
+msgstr "Серверт холбогдох боломжгүй."
+
+#: apps/forecast/src/words.rs
+msgid "The server is busy."
+msgstr "Сервер завгүй байна."
+
+#: apps/forecast/src/words.rs
+msgid "The server rejected the request."
+msgstr "Сервер хүсэлтээс татгалзлаа."
+
+#: apps/forecast/src/words.rs
+msgid "The server sent an invalid response."
+msgstr "Сервер буруу хариу илгээлээ."
+
+#: apps/forecast/src/words.rs
+msgid "No new forecast is available."
+msgstr "Шинэ урьдчилсан мэдээ алга."
+
+#: apps/forecast/src/words.rs
+msgid "km/h"
+msgstr "км/ц"
+
+#: apps/forecast/src/words.rs
+msgid "mph"
+msgstr "миль/ц"
+
+#: apps/forecast/src/words.rs
+msgid "m/s"
+msgstr "м/с"
+
+#. Knots
+#: apps/forecast/src/words.rs
+msgid "kn"
+msgstr "зангилаа"
+
+#: apps/forecast/src/words.rs
+msgid "mm"
+msgstr "мм"
+
+#. Inches
+#: apps/forecast/src/words.rs
+msgid "in"
+msgstr "инч"
+
+#: apps/forecast/src/words.rs
+msgid "hPa"
+msgstr "гПа"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "N"
+msgstr "Х"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NE"
+msgstr "ЗХ"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "E"
+msgstr "З"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SE"
+msgstr "ЗӨ"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "S"
+msgstr "Ө"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SW"
+msgstr "БӨ"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "W"
+msgstr "Б"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NW"
+msgstr "БХ"
+
+#: apps/forecast/src/words.rs
+msgctxt "wind"
+msgid "Calm"
+msgstr "Салхигүй"
+
+#. {wind} is a speed, and {from} a direction such as SW.
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}, gusts of {gust}"
+msgstr "{from} зүгээс {wind}, ширүүсэхдээ {gust}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}"
+msgstr "{from} зүгээс {wind}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind}, gusts of {gust}"
+msgstr "{wind}, ширүүсэхдээ {gust}"
+
+#: apps/forecast/src/words.rs
+msgctxt "rain"
+msgid "None"
+msgstr "Орохгүй"
+
+#: apps/forecast/src/words.rs
+msgid "{chance} likely"
+msgstr "{chance} магадлалтай"
+
+#: apps/forecast/src/words.rs
+msgid "{amount}, {chance} likely"
+msgstr "{amount}, {chance} магадлалтай"
+
+#: apps/forecast/src/words.rs
+msgid "Sunrise"
+msgstr "Нар мандах"
+
+#: apps/forecast/src/words.rs
+msgid "Sunset"
+msgstr "Нар жаргах"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Sun"
+msgstr "Нар"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Up all day"
+msgstr "Хоногийн турш жаргахгүй"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Down all day"
+msgstr "Хоногийн турш мандахгүй"
+
+#: apps/forecast/src/words.rs
+msgid "Times are in this computer’s time zone, because the time zone of {place} is unknown."
+msgstr "{place} гэсэн газрын цагийн бүс тодорхойгүй тул цагийг энэ компьютерийн цагийн бүсээр харуулж байна."
+
+#: apps/forecast/src/words.rs
+msgid "Times are local to {place}."
+msgstr "Цагийг тухайн газрын цагаар харуулж байна: {place}."
+
+#: apps/forecast/src/words.rs
+msgid "Today between {low} and {high}"
+msgstr "Өнөөдөр доод {low}, дээд {high}"
+
+#: apps/forecast/src/words.rs
+msgid "Tomorrow between {low} and {high}, {text}"
+msgstr "Маргааш доод {low}, дээд {high}, {text}"

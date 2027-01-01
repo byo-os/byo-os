@@ -1,0 +1,333 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "Вебсайт хуваалцах…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "Шинэ нууц үг"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "Шинэ сан…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "KeePass файл нээх…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "Нууц үг импортлох…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "Сангийн нууц үгийг өөрчлөх…"
+
+#. The verb, such as on a button
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "Түгжих"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "Хэрэглэгчийн нэрийг хуулах"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "Нууц үгийг хуулах"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "Кодыг хуулах"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "Вебсайтыг нээх"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "Нууц үг"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "Кодтой"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "Сул эсвэл давтан ашигласан"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "Устгасан"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "Нууц үгээ нэг дор хадгалаарай"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "Таны нууц үгийг энэ компьютер дээрх зөвхөн та түгжээг нь тайлж чадах шифрлэсэн файлд хадгална. KeePass файл дэмждэг бусад апп ч үүнийг ашиглаж болно."
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "Сан үүсгэх"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "Одоо байгаа файлыг нээх…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "“{name}” түгжээтэй байна"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "Түгжээг тайлах"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "Нууц үг алга"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "Нууц үг сонгоогүй"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "Энэ нууц үгийг таахад амархан. Вебсайт эсвэл апп дээр солиод, дараа нь энд шинэчилнэ үү."
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "Та энэ нууц үгийг өөр газар ч ашигладаг. Хэн нэгэн мэдчихвэл эдгээр бүх бүртгэл эрсдэлд орно."
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "Хэрэглэгчийн нэр"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#: apps/keyring/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "Тэмдэглэл"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "30 секундийн турш буулгах боломжтой."
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "Өөрчилсөн: {time}"
+
+#. A one-time code to sign in
+#: apps/keyring/src/draw.rs
+msgctxt "one-time code"
+msgid "Code"
+msgstr "Код"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} сек"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "Нууц үгийг засах"
+
+#. The button that makes a random password
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "Үүсгэх"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "Жишээ нь, {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "Жишээ нь, Ажил"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "Вебсайт эсвэл апп"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "Эсвэл имэйл хаяг"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "Тохируулах түлхүүр"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "Вебсайт QR кодын хамт харуулдаг"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "Бүлэг"
+
+#. A placeholder in a field for a value that is hidden, such as a PIN
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "Нууц"
+
+#. A placeholder in a field for a value that is hidden, such as a PIN
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "Утга"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "Талбар нэмэх"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "Нууц талбар нэмэх"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "Устгасныг буцаах"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "Дахин устгах"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "Энэ нууц үгийг бүрмөсөн устгах уу?"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "Үүнийг буцаах боломжгүй."
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "Хадгалаагүй өөрчлөлт байна"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "Эхлээд өөрчлөлтөө хадгалах эсвэл цуцална уу."
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "CSV файл"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "Нууц үг импортлох"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "KeePass файл нээх"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "Нууц үг {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "Нууц үгийн үйлчилгээ ажиллахгүй байна, эсвэл “Нууц үг” аппад үүнийг ашиглах зөвшөөрөл алга."
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "Энэ зүйл байхгүй болсон."
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "Энэ зүйлд ийм мэдээлэл алга."
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "Энэ сан байхгүй болсон."
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Үйлдлийг гүйцэтгэж чадсангүй"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "{count} нууц үг импортолсон"
+msgstr[1] "{count} нууц үг импортолсон"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "Эх файлыг устгана уу. Доторх нууц үгийг хэн ч уншиж чадна."
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1 минут"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 минут"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 минут"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 минут"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1 цаг"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 тэмдэгт"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 тэмдэгт"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 тэмдэгт"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 тэмдэгт"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 тэмдэгт"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "Автоматаар түгжих хугацаа"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "Шинэ нууц үг"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "Урт"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "Тэмдэг оруулах"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "Төстэй тэмдэгтээс зайлсхийх"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "Жишээ нь 0 ба O"

@@ -1,0 +1,254 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic суулгаагүй байна."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "Суулгасан restic хэт хуучин байна. 0.17 эсвэл түүнээс хойших хувилбар хэрэгтэй."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "Энэ байршилд нөөц хуулбар алга."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "Нөөц хуулбарыг өөр программ ашиглаж байна."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "Нууц үг энэ нөөц хуулбарт тохирохгүй байна."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "Зай хүрэлцэхгүй байна."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "Зогсоосон."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "Нөөц хуулбарт байхгүй байна."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic алдаатай дууслаа."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic алдаатай дууслаа: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "нууц үгийг уншиж чадсангүй"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "Нөөцлөлт"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "Зогсоож байна…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "“{name}” холбогдохыг хүлээж байна…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "Бэлтгэж байна…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "Нөөцөлж байна ({number}/{total} алхам)…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "Нөөцөлж байна…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "Хуучин нөөц хуулбарыг хасаж байна…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "Нөөц хуулбарыг шалгаж байна…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "“{name}” холбогдохыг хүлээж байна"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}” холбогдоогүй байна."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "Сүлжээ хүлээж байна"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "Дата хязгааргүй сүлжээ хүлээж байна"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "Цэнэглэгч залгахыг хүлээж байна"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "Автомат нөөцлөлт унтраалттай байна."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "Нөөцлөлт түр зогссон."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "Бусад зүйл"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "“{name}” дээр нөөцөлж байна"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "Миний төхөөрөмжүүд"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "Нөөцлөлтийн нууц үгийг уншиж чадсангүй."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "“{name}” дээр {count} хоног нөөцлөөгүй байна"
+msgstr[1] "“{name}” дээр {count} хоног нөөцлөөгүй байна"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "“{name}” дээр нөөцөлж чадсангүй"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "“{name}” дээрх өмнөх {count} нөөц хуулбар алга болсон"
+msgstr[1] "“{name}” дээрх өмнөх {count} нөөц хуулбар алга болсон"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "Тэндээс устгасан байна. Хадгалж буй төхөөрөмж дээр нь 30 хоногийн дотор сэргээх боломжтой."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "“Нөөцлөлт” аппаас өөр зүйл устгасан байна."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "Төхөөрөмж байхгүй болсон."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "Нууц үгийг зөвхөн анхны нөөцлөлтийг тохируулахаас өмнө сонгох боломжтой."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "Нууц үгийг хадгалж чадсангүй: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "Хавтас байхгүй байна."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "“{name}” дээр аль хэдийн нөөцөлдөг байна."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "Энэ зүйл нөөц хуулбарт байхгүй байна."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "Файл сэргээж байна"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "Файлуудыг сэргээж байна"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "“{name}” сэргээж байна"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "Энэ хүн тантай холбогдоогүй байна."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "“{name}” гэдэг хүнд зориулсан хадгалах зай аль хэдийн байна."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "Хадгалах зай дор хаяж 1 ГБ байх ёстой."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "Нөөцлөлт"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "Кэш"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "Бүтээлтийн файл ба багцууд"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "Татсан бүрэлдэхүүн хэсэг"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Steam-ийн тоглоомууд"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "Контейнерууд"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "Виртуал машинууд"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "“{name}” энэ төхөөрөмжид хадгалах зай санал болгоогүй байна."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "“{name}” дээр хүлээж байснаас өөр нөөц хуулбар байна."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "“{name}” дээрх нөөц хуулбар гэмтсэн байна."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "Нууц үг дор хаяж {least} тэмдэгттэй байх ёстой."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "хадгалах сан {status} гэж хариулсан"

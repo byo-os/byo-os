@@ -1,0 +1,468 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "Порт нь тоо байх ёстой."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "Шуудан"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "Ийм бүртгэл байхгүй."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "Имэйл хаяг буруу байна."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "Энэ хаягт тохирох сервер олдсонгүй."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "Энэ бүртгэлийг аль хэдийн нэмсэн байна."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "Нууц үгээ оруулна уу."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "Диск рүү бичиж чадсангүй: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "Бүртгэлийн зарим өгөгдлийг устгаж чадсангүй: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "Дамжуулсан имэйл"
+
+#. Who sent an email, in front of the name
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "Илгээгч"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "Гарчиг"
+
+#. The people who get an email
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "Хүлээн авагч"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "Хуулбар"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} бичсэн нь:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "{date}, {who} бичсэн нь:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "Бусад апп холбогдохоос өмнө үйлчилгээ үзүүлэгчийн вебсайтын тохиргоонд IMAP-ийг асаах шаардлагатай."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google ердийн нууц үгийн оронд аппын нууц үг шаарддаг. Үүнийг үүсгэхийн тулд 2 алхамт баталгаажуулалт хэрэгтэй."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple ердийн нууц үгийн оронд аппад зориулсан тусгай нууц үг шаарддаг."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft зөвхөн өөрт нь бүртгүүлсэн аппыг зөвшөөрдөг бөгөөд бусад аппаас нууц үг хүлээн авдаггүй. “Шуудан” апп бүртгэлгүй."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo ердийн нууц үгийн оронд аппын нууц үг шаарддаг. Үүнийг бүртгэлийнхээ тохиргоонд үүсгэнэ үү."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL ердийн нууц үгийн оронд аппын нууц үг шаарддаг. Үүнийг бүртгэлийнхээ тохиргоонд үүсгэнэ үү."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail ердийн нууц үгийн оронд аппын нууц үг шаарддаг. Үүнийг тохиргоонд нь үүсгэнэ үү."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online имэйлийн аппад зориулсан тусдаа нууц үг шаарддаг. Үүнийг хэрэглэгчийн төвд нь тохируулж болно."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "Бусад апп зөвхөн Proton Mail Bridge-ээр дамжин холбогдож чадна. Хэрэв энэ компьютер дээр ажиллаж байгаа бол түүний харуулсан сервер болон нууц үгийг оруулна уу."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "Энэ үйлчилгээ үзүүлэгч нууц үгээр нэвтрэхийг зөвшөөрдөггүй байж магадгүй."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "“{address}” имэйл хаяг буруу байна."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "Дор хаяж нэг хүлээн авагч оруулна уу."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "Хавсралт нийтдээ 50 МБ-аас том байж болохгүй."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "Ийм ноорог байхгүй."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "“{file}” файлыг унших боломжгүй: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "Сервер энэ имэйлийг баталгаажуулахаас өмнө холболт тасарсан тул илгээгдсэн байж магадгүй. Дахин илгээхээсээ өмнө “Илгээсэн” хавтсыг шалгах эсвэл хүлээн авагчаас асууна уу."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "Зөвхөн файл хавсаргах боломжтой."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} сервер {port} порт дээр шифрлэлт санал болгодоггүй."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "Сервер холболтыг хаасан."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "нууц үгээр нэвтрэхийг зөвшөөрдөггүй"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "Хавтас байхгүй байна."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "Энэ имэйл байхгүй болсон."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "Файл заагаагүй байна."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "Файл байхгүй байна."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "Зам налуу зураасаар эхлэх ёстой."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "Энэ файл программ болон ажиллаж чадах тул зөвхөн хадгалах боломжтой, нээх боломжгүй."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "Файлыг хадгалж чадсангүй: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "Уншсан гэж тэмдэглэх"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "Уншаагүй гэж тэмдэглэх"
+
+#. The verb: mark a message with a flag
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "Туг тавих"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "Тугийг хасах"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "Туг нь “seen” эсвэл “flagged” байх ёстой."
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+msgid "Archive"
+msgstr "Архивлах"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "Спам руу зөөх"
+
+#. What was done to messages and can be undone
+#: services/mail/src/lists.rs
+msgctxt "message"
+msgid "Move"
+msgstr "Зөөх"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "Бүртгэл хооронд имэйл зөөх боломжгүй."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "Энэ имэйл аль хэдийн хогийн саванд байна."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "Зөвхөн “Хогийн сав” болон “Спам” хавтсыг хоослох боломжтой."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "Буцаах зүйл алга."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "Хайх текст заагаагүй байна."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "Бүртгэл алга."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "Энэ имэйл хэт том тул харуулах боломжгүй."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "Серверт одоогоор холбогдох боломжгүй байна."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "Хэрэглэгчийн нэр эсвэл нууц үг буруу байна."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "Серверийн сертификат итгэмжлэгдээгүй байна."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "Таны нууц үгс түгжээтэй байна."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "Энэ бүртгэлд хадгалсан нууц үг алга."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "Энэ имэйлийг зөөж байна."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "Энэ имэйл сервер дээр байхгүй болсон."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "“{name}” хавтсыг сервер дээр үүсгэж чадсангүй: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(Гарчиггүй)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "“{subject}” имэйлийг татаж байна"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Өөрчлөлтийг сервер дээр хийж чадсангүй"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} шинэ мессеж"
+msgstr[1] "{count} шинэ мессеж"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "Хариулах"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "Имэйлийг архивлаж чадсангүй"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "“{subject}” имэйлийг илгээж байна"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "Серверийн нэр буруу байна."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "Порт буруу байна."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "Шифрлэлтгүйгээр зөвхөн энэ компьютер дээрх серверийг ашиглах боломжтой."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "Сервер хэрэглэгчийн нэр эсвэл нууц үгийг хүлээж авсангүй: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "{server} серверийн сертификат итгэмжлэгдээгүй байна: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "Серверийн хариу: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "Сервер гэнэтийн хариу илгээлээ: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "Сервер хариу өгөхгүй байна."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "Сервер холболтоос татгалзсан."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "хугацаа нь дууссан эсвэл энэ компьютерийн цаг буруу байна"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "хараахан хүчин төгөлдөр болоогүй эсвэл энэ компьютерийн цаг буруу байна"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "өөр серверт зориулсан байна"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "хүчингүй болгосон байна"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "энэ компьютерийн итгэдэг байгууллага гарын үсэг зураагүй байна. Хэн нэгэн холболтыг таслан барьж байж магадгүй"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "хүчингүй байна"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server} сервер олдсонгүй."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} сервер {port} порт дээр шифрлэсэн холболт санал болгодоггүй."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "Энэ имэйл хэт том байна. Сервер {limit} МБ хүртэлх имэйл хүлээн авдаг."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "Сервер хаяг дахь тусгай тэмдэгтийг дэмждэггүй."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "Хаягуудын нэг нь буруу байна."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "Ирсэн имэйл"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "Ноорог"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Sent"
+msgstr "Илгээсэн"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Архив"
+
+#. The folder for unwanted messages
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "Спам"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "Бүх имэйл"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "Хавтас сервер дээр өөрчлөгдсөн байна."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "Энэ ноорог байхгүй болсон."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "Илгээх бүртгэл алга."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "Энэ имэйлийг аль хэдийн илгээж байна."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "Энэ имэйлийг илгээж байна."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "“{name}” файлыг хавсаргаж чадсангүй: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "Энэ имэйлийг аль хэдийн илгээсэн."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "“{subject}” имэйлийг илгээж чадсангүй"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "Үүнийг бичсэн бүртгэл байхгүй болсон."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "Имэйлийг илгээсэн боловч “Илгээсэн” хавтаст нэмж чадсангүй: {reason}"

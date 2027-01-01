@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr "BYO/OS цуглуулга"
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr "Танил газрууд"
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr "Калифорни"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr "Жишээ зураг"
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr "Цөл"
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr "Сансар"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr "Тэнгэр ба цаг агаар"
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr "Нам гүм байгаль"
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr "Онцгой төрхтэй амьтад"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "Тодорхойгүй зохиогч"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "Өдрийн онцлох зураг"
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "Байгалийн зураг"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "Ус"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "Тэнгэр ба сансар"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "Хөхтөн амьтад"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "Шувууд"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "Хотууд"
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr "Архитектур"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "Шөнө"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "{who} сайтад холбогдож чадсангүй"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} завгүй байна. Дараа дахин оролдоно уу."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} хүсэлтээс татгалзлаа. Маргааш дахин оролдоно уу."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} буруу хариу илгээлээ"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} дээр энэ дэлгэцэд тохирох өөр зураг алга"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "Онлайн эх сурвалж сонгоогүй"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "Зураг дэвсгэр зураг байхаа больсон"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "Зургийг хадгалж чадсангүй: {error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr "Эх сурвалж тодорхойгүй байна"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr "Зураг байхгүй болсон"
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr "Өөр зураг сонгосон"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "Зураг"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title}, зохиогч: {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "Нийтийн өмч"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "Тодорхойгүй зураач"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "Цэцэг"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "Амьтад"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "Импрессионизм"

@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "Суулгалтыг цуцаллаа."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "Гарын үсэгт нь таны систем итгэдэггүй тул багцыг суулгасангүй."
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "Энэ багцыг суулгахын тулд лиценз зөвшөөрөх шаардлагатай. Оронд нь терминалаас суулгана уу."
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit тодорхойгүй алдаа мэдээллээ."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "“{name}” багцыг хасахад хүргэх байсан тул багцыг суулгасангүй."
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "Багцын эх сурвалжийг уншиж байна"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "Татаж байна"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "Суулгаж байна"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "Хамаарлыг тодорхойлж байна"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "Гарын үсгийг шалгаж байна"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "Өөр суулгалт дуусахыг хүлээж байна"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "Нууц үгийг хүлээж байна"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} багц"
+msgstr[1] "{count} багц"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} багц, {size}"
+msgstr[1] "{count} багц, {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit хариу өгөхгүй байна: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit гэнэт зогслоо."
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr "“{name}” таны системийн багцын эх сурвалжаас олдсонгүй."
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "Системийн D-Bus-д холбогдож чадсангүй: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "Апп"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "Нууц үг"

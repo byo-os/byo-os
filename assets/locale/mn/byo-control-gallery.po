@@ -1,0 +1,334 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "Асуулт асуух…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "Сүүлийн үйлдлийг харуулах"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "Боломжгүй"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "Алим"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "Банана"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "Интоор"
+
+#. An app that shows buttons, switches, sliders and so on
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "Удирдлагын элементийн галерей"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "Жимс"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "Асаалттай эсвэл унтраалттай"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "Чагтлах нүд"
+
+#. A checkbox that is neither on nor off
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "Холимог"
+
+#. An example of a button or checkbox that can’t be used
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "Идэвхгүй"
+
+#. A control that is on or off
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "Унтраалга"
+
+#. A control that is on or off
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "Эхэндээ асаалттай байна."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "Өөр унтраалга"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "Хэд хэдээс нэг"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "Гарч ирэх цэс"
+
+#. A control with a few choices next to each other
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "Сегмент"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "Радио товч"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "Одоогоор юу ч сонгоогүй"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "Жимс сонгох"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "Тоо"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "Гулсуулагч"
+
+#. A control with a plus and a minus to change a number
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "Нэмэх, хасах товч"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "Явц"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "Хэр удахыг хэн ч мэдэхгүй"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "Энгийн"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "Хамгийн чухал"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "Хүрээгүй"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "Дүрстэй"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "Төрөл"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "Хэмжээ"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "Маш том"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "Байрныхаа хэмжээтэй"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "Бөмбөлөг"
+
+#. Where one enters text
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "Талбар"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "Ямар нэг текст"
+
+#: apps/gallery/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Хоосон"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "Таны нэр"
+
+#. An example of a button or checkbox that can’t be used
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "Хэн ч өөрчилж чадахгүй"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "Олон мөр"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"Нэг мөр\n"
+"Бас нэг мөр"
+
+#: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "Самбартай"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "Өөр хуудас"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "{number}-р зүйл"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "Сэрэмжлүүлэг ба дэд цонх"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "Алдаа гарлаа"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "Нэг товч"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "Аюултай асуулт"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "Устгах ба Цуцлах"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "Хадгалалт"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "Гурван товч"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "Нэр асуух"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "Талбартай"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "Нууц үг асуух"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "Талбар, чагтлах нүдтэй"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "Дэд цонх"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "Өөрийн талбар, товчтой"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "Харуулах…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "Үдийн хоол"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "Өдөржин"
+
+#. Buttons, switches, sliders and so on in windows
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "Удирдлагын элементүүд"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "Товч"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "Жагсаалт"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "Харилцах цонх"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "Файлыг нээж чадсангүй."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "Танд үүнийг унших зөвшөөрөл алга."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "“Төлөвлөгөө” файлыг устгах уу?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "Үүнийг буцаах боломжгүй."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "“Төлөвлөгөө” файлын өөрчлөлтийг хадгалах уу?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "Эс бөгөөс өөрчлөлт устана."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "Шинэ хавтасны нэр"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "“Оффис” сүлжээний нууц үг"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "Энэ сүлжээнд холбогдоход шаардлагатай."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Нууц үгийг санах"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "Шинэ арга хэмжээ"

@@ -1,0 +1,349 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "Хуваалцсан хавтас"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "Хавтасны жагсаалтыг хадгалах боломжгүй: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "Энэ хавтас “{folder}” хавтастай давхцаж байна."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "Энэ хавтсыг өөр үйлчилгээ аль хэдийн синк хийж байна."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "Ийм нэртэй хүн олдсонгүй."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "Энэ бол өөр төхөөрөмжийн хавтасны хуулбар. Эх хавтсыг хуваалцана уу."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing суугаагүй байна."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "Бусадтай хавтас хуваалцахад Syncthing 2.2 эсвэл түүнээс хойших хувилбар шаардлагатай."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Syncthing программыг эхлүүлэх боломжгүй."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "Шифрлэсэн хуулбарын нууц үгийг унших боломжгүй: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "Тэнд шифрлэсэн хуулбарыг хүлээж авахыг хүсээгүй."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "Тэнд шифрлэсэн хуулбарт хүрэлцэх зай алга."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "Тэнд шифрлэсэн хуулбарыг зөвшөөрдөггүй."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing ажиллахгүй байна"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "Хавтас байрандаа алга. Диск нь холбогдсон эсэхийг шалгана уу."
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "Энэ шифрлэсэн хуулбарт зориулсан зай дууссан."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” төхөөрөмжийг хүлээж байна"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "“{device}” энэ хавтсыг хуваалцахаа больсон. Энд байгаа файлууд үлдэнэ."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "Төхөөрөмж энэ хавтсыг хуваалцахаа больсон. Энд байгаа файлууд үлдэнэ."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "Төхөөрөмжийг хүлээж байна"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "Офлайн байгаа “{device}” төхөөрөмжийг хүлээж байна"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "Офлайн байгаа төхөөрөмжийг хүлээж байна"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "Энэ хавтас байхгүй байна."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "Энэ нь хавтас биш байна."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "Таны үндсэн хавтаст аппуудын хувийн файл байгаа. Доторх хавтаснаас нь сонгоно уу."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "Энэ хавтаст аппуудын хувийн файл байна."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "Энэ хавтас системд хамаарна."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "Энэ хавтасны замд дэмжигддэггүй тэмдэгт байна."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "Файлуудыг сэргээлээ"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} файл “{folder}” хавтаст буцаж ирлээ."
+msgstr[1] "{count} файл “{folder}” хавтаст буцаж ирлээ."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "Файлуудыг сэргээж чадсангүй"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "Файлууд “{folder}” хавтасны “.stversions” хавтаст байсаар байна: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "Ийм хавтас алга."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "Шифрлэсэн хуулбар: {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "“{name}” хавтсыг шинэчилж байна"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "Үүнийг хүмүүс хийх боломжгүй."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "Энэ хавтас энэ компьютер дээр алга."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "Энэ хавтсыг хуваалцахаа больсон."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Энэ төхөөрөмж холбоогүй болсон байна."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "Таны өөрийн төхөөрөмжүүд хавтсыг өөрийг нь хадгалж болно."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "Энэ төхөөрөмж дээр шифрлэсэн хуулбар хараахан алга."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "Энэ хавтаст үүнийг хийх боломжгүй."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "Энэ хавтсыг зөвхөн зайнаас нээх боломжтой."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "Энэ хавтас аль хэдийн энэ төхөөрөмж дээр байна."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "Хавтсыг үүсгэх боломжгүй: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "Энэ хавтас хоосон биш байна. Хоосон хавтас сонгоно уу."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} тантай “{folder}” хавтсыг хуваалцлаа"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "Та үүнийг нээж, өөрчилж болно."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "Та үүнийг нээж, файл нэмж болно."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "Та үүнийг нээж болно."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "Энэ төхөөрөмж дээр хадгалах"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} тантай {count} хавтас хуваалцлаа"
+msgstr[1] "{name} тантай {count} хавтас хуваалцлаа"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "“{folder}” хавтаснаас {count} файл устсан"
+msgstr[1] "“{folder}” хавтаснаас {count} файл устсан"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "Хэн нэгэн өөр төхөөрөмж дээр устгасан байна. 30 хоногийн дотор сэргээх боломжтой."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "Сэргээх"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "Хуваалцсан хавтас"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "Хавтсыг түр зогсоож чадсангүй"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "Хавтсыг энд хадгалах боломжгүй"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"“{folder}” хавтасны сэргээх хуудас\n"
+"\n"
+"Энэ хавтасны шифрлэсэн хуулбар “{device}” төхөөрөмж дээр бий. Таны бүх төхөөрөмж алга болбол зөвхөн энэ хуудсаар түүнийг унших боломжтой. Өөр хүн олохооргүй газар, мөн тэр төхөөрөмжөөс өөр газар хадгална уу.\n"
+"\n"
+"Хавтасны ID:  {id}\n"
+"Нууц үг:      {password}\n"
+"\n"
+"Файлаа буцааж авахын тулд шифрлэсэн хавтсыг Syncthing суулгасан компьютер лүү хуулаад терминалд үүнийг ажиллуулна уу. Өөр юу ч асуухгүй. Нууц үгийг хоосон зайгүй бичнэ үү:\n"
+"\n"
+"FOLDER_PASSWORD=<нууц үг> syncthing decrypt --folder-id={id} --to=<шинэ хавтас> <шифрлэсэн хавтас>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "{name} гэдэг хүний шифрлэсэн хуулбарыг хадгалах уу?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "Одоо {size} шаардлагатай бөгөөд хамгийн ихдээ {largest} эзэлнэ. Та үүнийг унших боломжгүй, харин {name} таны юуг ч харахгүй."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "Энэ хавтас өмнө байсан хавтас биш байна. Диск нь холбогдсон эсэхийг шалгана уу."
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "Энэ дискэнд зай хүрэлцэхгүй байна."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Танд энэ хавтсыг өөрчлөх зөвшөөрөл байхгүй."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing үргэлжлүүлэх боломжгүй: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "Мобайл дата ашиглаж байгаа тул түр зогссон"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "Эхлүүлж байна…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "Өөрчлөлт хайж байна"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "{count} зүйлийг шинэчилж чадсангүй"
+msgstr[1] "{count} зүйлийг шинэчилж чадсангүй"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "Бусад төхөөрөмж дээр хараахан алга"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} офлайн байна"
+msgstr[1] "{names} офлайн байна"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "Сүүлд шинэчилсэн: {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "{count} зүйлийг татаж байна"
+msgstr[1] "{count} зүйлийг татаж байна"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} файл хоёр хувилбартай байна"
+msgstr[1] "{count} файл хоёр хувилбартай байна"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "Бүрэн шинэчилсэн"

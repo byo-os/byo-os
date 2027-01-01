@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "Төхөөрөмж нэмэх…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "Хүн нэмэх…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "Төхөөрөмж"
+
+#. The verb: shows the files of another device
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "Файлыг нь нээх"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "Терминал нээх"
+
+#. The verb: shows the apps of another device
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "Аппыг нь нээх"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "Дэлгэцийг харуулах"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "Мэдрэгч самбар, гар болгон ашиглах"
+
+#. Makes the other device play a sound so that it can be found
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "Дуугаргах"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "Алдсан төхөөрөмж…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "Энэ төхөөрөмж"
+
+#. The state of a device
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "Баталгаажаагүй"
+
+#. The state of a device that its owner can’t find
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "Алдсан"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "Миний төхөөрөмжүүд"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "Надтай хуваалцсан"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "Ойролцоо"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "Бүртгэл…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "Төхөөрөмж нэмэх"

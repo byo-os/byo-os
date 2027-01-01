@@ -1,0 +1,798 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "Шинэ дүрэм…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "Өөрчлөлтийг хэрэгжүүлэх"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "Өөрчлөлтийг буцаах"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "Программ хайх"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "Шинэ дүрэм"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Буцаах ба дахин хийх"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "Өмнөх төлөвт буцаах"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "Хариу өгөхгүй байна"
+
+#. What was allowed and blocked recently
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "Үйл ажиллагаа"
+
+#. The name of a page where one can try out which rule applies
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "Туршилт"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "Ирж буй холболт"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "Аппын холболт"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "Аппын дүрэм"
+
+#. The verb: hide a message
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "Нуух"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "Таныг зөвшөөрсний дараа өөрчлөлт хэрэгжинэ."
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "Баталгаажуулахыг хүлээж байна…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "system.toml файлд “log-only” асаалттай байна. Дүрмийг шалгаж, “Үйл ажиллагаа” хэсэгт харуулах боловч мөрдүүлэхгүй."
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "Юу ч блоклоогүй"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "Сессийг --safe горимоор эхлүүлсэн. Дараагийн удаа хэвийн эхлүүлсний дараа таны дүрэм дахин хэрэгжинэ."
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "Таны дүрэм унтраалттай байна"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "Таны зарим дүрмийг уншиж чадаагүй тул ашиглахгүй байна"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "Дүрэм алга"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "Үйл ажиллагаа алга"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "Дүрмээр блоклосон үйлдлүүд энд харагдана."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "“{query}” гэсэн хайлтад илэрц олдсонгүй"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "Таны дүрэм"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "“{name}” профайлд зориулсан таны дүрэм"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "Энэ профайлтай бүх программд хэрэгжинэ"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "Энэ программын дүрэм"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "system.toml файлаас"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "“{name}” профайл"
+
+#. The state of a program
+#: apps/rules/src/draw.rs
+msgid "Running"
+msgstr "Ажиллаж байна"
+
+#. The state of a program
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "Ажиллаагүй"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "system.toml файлд"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "Нэрээр нь оноосон профайл: {names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "Агуулсан профайл: {include}"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "Ямар ч программ ашигладаггүй"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "Ашигладаг программ: {programs}"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "Жагсаалтын дээр байгаа дүрэм давуу эрхтэй."
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "Ажлын талбар энэ программаас хамаардаг тул таны дүрэм үүнд юуг ч хориглож чадахгүй."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Deny"
+msgstr "Татгалзах"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "{name} нэртэй бүх программд"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "Энэ программд нөлөөлөхгүй"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "Бусад"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "{name} нэртэй бүх программын шинэ дүрэм"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "{name} нэртэй бүх программын дүрэм"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "“{name}” программын шинэ дүрэм"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "“{name}” программын дүрэм"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "“{name}” профайлтай бүх программын шинэ дүрэм"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "“{name}” профайлтай бүх программын дүрэм"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "Энэ дүрэм хэрэгжихийн тулд аль хэдийн ажиллаж буй программыг дахин нээх шаардлагатай."
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "Зөвхөн {program} программд хэрэгжинэ"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "Зөвшөөрсөн"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "Зөвхөн логд бичсэн"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "Блоклосон"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "Программ"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "Үйлдэл"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "Үр дүн"
+
+#. Column: how often something has happened
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "Тоо"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "Татгалзах…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "Зөвшөөрөх…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "Дүрэм: {rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "Дүрмүүдийг харуулах"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "Зөвшөөрсөн үйлдлийг оруулах"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "Тухайн үйлдлийг аль дүрэм шийдэхийг харуулна. Хэрэгжүүлээгүй өөрчлөлтийг мөн тооцно."
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "Тухайн үйлдлийг аль дүрэм шийдэхийг харуулна."
+
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr "Турших"
+
+#. The program that gets a message, event or request
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "Хүлээн авагч"
+
+#. In an empty field: objects of any program
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "Дурын"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "Бүгдэд * ашиглана уу"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "Дүрмийг засах"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "Дүрэм"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "Дүрмийн төрөл"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "Галт хана"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "Ажлын талбарын протокол"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr "Ажиллаж байгаа"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "Ажиллаагүй"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "Профайл"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "Дүрмийг уншиж чадсангүй"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "“Галт хана” аппыг апп эхлүүлэгч эсвэл Dock дээрээс нээнэ үү. Терминалаас эхлүүлсэн үед дүрмийг харах зөвшөөрөлгүй байдаг."
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "Orchestrator хариу өгөхгүй байна."
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "Дүрмийг ачаалж чадсангүй"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "Энэ үйлдлийг дүрмээр яг таг илэрхийлэх боломжгүй."
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "Үүнийг зөвхөн system.toml файлаар зөвшөөрч болно."
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "Хаахын өмнө өөрчлөлтийг хэрэгжүүлэх үү?"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "Хэрэгжүүлэхгүй бол дүрэмд хийсэн өөрчлөлт устана."
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "Хэрэгжүүлэхгүй"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "Туршилтыг ажиллуулж чадсангүй"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "Orchestrator дараах алдааг мэдэгдлээ: {error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "Зөвшөөрөл хүснэ"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "Зөвшөөрөөгүй"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "Үйлчилгээ эсвэл порт зөвшөөрөх"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "Сүлжээний галт ханын үйлчилгээ ажиллахгүй байна."
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "“Галт хана” аппыг апп эхлүүлэгч эсвэл Dock дээрээс нээгээд дахин оролдоно уу."
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "Үйлчилгээний нэр эсвэл 8080/tcp мэт порт оруулна уу."
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "SSH-ийн дүрмийг хасах уу?"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "Та өөр компьютерээс энэ компьютерт холбогдож чадахгүй болж магадгүй."
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” гэснийг устгах уу?"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "“{program}” программын дүрмийг устгах уу?"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "Дараагийн удаа шаардлагатай үед танаас дахин асууна."
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "Өөрчлөлтийг хийж чадсангүй"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "{name} суулгаж байна…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "Галт ханыг ашиглах боломжгүй"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "Галт ханын дүрмийг ачаалж чадсангүй"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "Удирдаж буй: {by}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "Бусад ирж буй холболт"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "Өөр бүсэд оноогоогүй сүлжээнд"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "Өгөгдмөл бүс"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "Ирж буй бүх холболтыг блоклох"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "Үл үзэгдэх горим"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "Системийн тохиргоог нээх…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "Аппууд"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "Дүрэм"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "“{zone}” бүсэд зөвшөөрсөн"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "Админы нууц үг шаардлагатай."
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "Апп алга"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "Үйлчилгээ эсвэл порт зөвшөөрөх…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "Бүх сүлжээнд"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "“{zone}” бүсэд"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "Үйлчилгээ эсвэл порт"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "ssh эсвэл 8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "OpenSnitch унтраалттай байна"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "Аппууд юутай холбогдохыг хянахын тулд асаана уу."
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "Холболт, дүрмийг нь эндээс харахын тулд OpenSnitch аппаас гарна уу."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "OpenSnitch нээлттэй байна"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "Үүний тохиргоонд өөр компьютерийн хаяг байна."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "OpenSnitch-ийг алсаас удирдаж байна"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "Холболт алга"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "Аппуудын хийсэн холболт энд харагдана."
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "Холболтын тухай асуултад өгсөн таны хариулт энд харагдана."
+
+#: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "Апп"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "Сервер"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "Үргэлж татгалзах"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "Үргэлж зөвшөөрөх"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "Дүрэмгүй"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "Дурын апп"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app} {details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "Дахин эхлүүлэх хүртэл"
+
+#: apps/rules/src/network_draw.rs
+msgid "Remove the rule for “{app}”"
+msgstr "“{app}” аппын дүрмийг хасах"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "Бусад аппад бичих, дэлгэцийг харах зэрэг бүх зүйлийг зөвшөөрнө."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "Түгжээ нь тайлагдсан үед нууц үгийг уншихыг зөвшөөрнө."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "Таны бичсэн, товшсоныг унших эсвэл дуурайхыг зөвшөөрнө."
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "Дэлгэц дээр байгааг харахыг зөвшөөрнө."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "Таны хуулсан зүйлийг уншихыг зөвшөөрнө."
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "Бусад программыг эхлүүлэх, хаах, өөрчлөхийг зөвшөөрнө."
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "Бусад хүн энэ компьютерийн юунд холбогдож болохыг өөрчлөхийг зөвшөөрнө."
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "Нэгээс олон программд үйлчилнэ."
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "Ажлын талбарын зарим хэсэг ажиллахаа болих магадлалтай."
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "Объект үүсгэх"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "Объектын төрөл"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "Объект харах"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "Объект дүрслэх"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "Үйл явдал илгээх"
+
+#: apps/rules/src/words.rs
+msgctxt "program"
+msgid "Event"
+msgstr "Үйл явдал"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "Үйл явдал унших"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "Хүсэлт илгээх"
+
+#. The kind of request that a program sends to another one
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "Хүсэлт"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "Хүсэлтэд хариулах"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "Программ эхлүүлэх"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "Программ хаах"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "Орчны хувьсагч тохируулах"
+
+#. An environment variable of a program
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "Хувьсагч"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "Бүгд"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {Бүх төрлийн объект үүсгэх} other {{objects} төрлийн объект үүсгэх}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {Бүх төрлийн объектыг харах} other {{objects} төрлийн объектыг харах}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {Бүх төрлийн объектыг дүрслэх} other {{objects} төрлийн объектыг дүрслэх}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {Бүх төрөл} other {{objects} төрөл}} рүү {names, select, all {бүх үйл явдлыг илгээх} other {{names} үйл явдлыг илгээх}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {Бүх төрлийн} other {{objects} төрлийн}} {names, select, all {бүх үйл явдлыг унших} other {{names} үйл явдлыг унших}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {Бүх төрөл} other {{objects} төрөл}} рүү {names, select, all {бүх хүсэлтийг илгээх} other {{names} хүсэлтийг илгээх}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {Бүх төрлийн} other {{objects} төрлийн}} {names, select, all {бүх хүсэлтэд хариулах} other {{names} хүсэлтэд хариулах}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {Бүх программыг эхлүүлэх} other {{objects} программыг эхлүүлэх}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {Бүх программыг хаах} other {{objects} программыг хаах}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {Бүх орчны хувьсагчийг тохируулах} other {{objects} хувьсагчийг тохируулах}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "Бүх программд: {action}"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{programs}: {action}"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "Энэ дүрэм буруу байна: {error}."
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "Өөрчлөлтийг зөвшөөрсөнгүй"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "Өөр өөрчлөлт баталгаажуулахыг хүлээж байна."
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "Энэ хооронд дүрэм өөрчлөгдсөн байна. Өөрчлөлтөө шалгаад дахин хэрэгжүүлнэ үү."
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "Таны дүрмийн файлд бичих боломжгүй."
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "Өөрчлөлтийг баталгаажуулах шаардлагатай боловч byo-permissions ажиллахгүй байна."
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "Өөрчлөлтийг хэрэгжүүлж чадсангүй"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "Программ үүнийг өөрийн объект руу үргэлж илгээж болно."
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "Үүнийг Тохиргоо доторх “{name}” зөвшөөрөл шийднэ."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "Үүнийг system.toml файлд энэ программд заасан “{rule}” дүрэм шийдсэн."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "Үүнийг “{name}” профайлын “{rule}” дүрэм шийдсэн."
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "Үүнийг таны “{rule}” дүрэм шийдсэн."
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "Үүнд хамаарах дүрэм алга."

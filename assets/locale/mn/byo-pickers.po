@@ -1,0 +1,947 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "Сонгох"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "Үзэг"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "Тодруулагч"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "Баллуур"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "Шулуун"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "Сум"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "Тэгш өнцөгт"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "Зууван"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "Текст"
+
+#: services/pickers/src/annotate.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "Тэмдэглэл"
+
+#: services/pickers/src/annotate.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "Дугаар"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "Гарын үсэг"
+
+#. A tool that makes a part of a picture unreadable
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "Бүдгэрүүлэх"
+
+#. A tool that hides a part of a picture under large squares
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "Пикселжүүлэх"
+
+#. The verb: a tool that covers a part of a picture with black
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "Хараар халхлах"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "Маш нарийн"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "Нарийн"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Дунд"
+
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "Бүдүүн"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "Маш бүдүүн"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "Энэ файлыг нээх боломжгүй: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "Зургийг зөвхөн PNG, JPEG эсвэл WebP форматаар хадгалах боломжтой"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "Хөдөлгөөнт зургийг зөвхөн хуулбар болгож хадгалах боломжтой"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "Файлыг хадгалах боломжгүй: {error}"
+
+#. The activity, not a picture: a group of tools
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "Зурах"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "Дүрс"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "Халхлалт"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "Зураасны өргөн"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "Дүүргэсэн дүрс"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "Шинэ гарын үсэг…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "Энд гарын үсгээ зурна уу"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "Нээлттэй файл алга"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "Зам нь үнэмлэхүй байх шаардлагатай"
+
+#. A circle with all colors to choose from
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "Өнгөний хүрд"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "Гулсуулагч"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "Палитр"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "Зураг"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "Лаван харандаа"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgctxt "color model"
+msgid "Gray"
+msgstr "Саарал"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "Бусад"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "Өнгөний аяс ба ханалт"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "Спектр"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "Зураг нээх…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "Нээх боломжгүй"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "Лаван харандаа сонгох"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "Шинэ хайрцаг лаван харандаа эхлэх үү?"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "Бүх аппад бүх лаван харандаа анхны уртаараа болно."
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "Шинэ хайрцаг"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "Палитрт өнгө нэмэх"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "Өнгө"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "Өнгө алга"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "Дэлгэцээс өнгө авах"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "Өмнөх өнгө"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "Өнгийг хадгалах"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "Шинэ палитр"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "Палитрын нэрийг өөрчлөх"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "Палитрыг устгах"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "Шинэ хайрцаг лаван харандаа…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "Миний өнгө"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "Зураг сонгох"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "Сонгох"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "Өнгө сонгох"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "Өнгийг харуулах…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "Галын машин"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "Паприка"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "Түүдэг гал"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "Гүйлсний чанамал"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "Хилэн цэцэг"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "Такси"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "Нимбэгний хальс"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "Лийрийн хальс"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "Эмээгийн алим"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "Теннисний талбай"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "Нохойн хошуу"
+
+#. The name of a color, a strong pink like the berry
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "Бөөрөлзгөнө"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "Фламинго"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "Салмон загас"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "Тоорын үслэг хальс"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "Өндөгний крем"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "Лаймтай ундаа"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "Хаврын навч"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "Гаатай цай"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "Нарсны шилмүүс"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "Улаан манжин"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "Фуксийн хашлага"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "Бохь"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "Орхидей"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "Глицини"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "Лавандын талбай"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "Нил ягаан бүрий"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "Усан үзмийн ундаа"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "Баклажан"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "Чавгатай бялуу"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "Шөнийн галт тэрэг"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "Сурагчийн дүрэмт хувцас"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "Хөх зураг төсөл"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "Хээрийн хөх цэцэг"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "Усан бассейн"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "Цэлмэг тэнгэр"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "Мөсөн гол"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "Боомтын манан"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "Далайн булан"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "Тогос"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "Ирис чихэр"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "Терракот"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "Шанцайны савх"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "Какао нунтаг"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "Кофены үр"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "Жигнэмэг"
+
+#. The name of a color, light yellow like sand
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "Элсэн цайз"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "Сүрлэн малгай"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "Хаки майхан"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "Шилтэй чидун"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "Ангийн самбар"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "Нүүрсний зоорь"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "Нойтон занар"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "Харандааны бал"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "Борооны үүл"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "Цагаан тугалган лааз"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "Хайрга"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "Шаазан"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "Шинэ цас"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "Лааны тос"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "Чөлөөт"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Эх хэлбэр"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "Квадрат"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "Хавтас"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "Саяхны зураг алга"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "Хэвтээ толин эргүүлэх"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "Босоо толин эргүүлэх"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "Тэгшлэх"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "Томруулалт"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "Нээж байна…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "Хадгалж байна…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "Өөрийг сонгох…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "Зургийг хадгалах боломжгүй: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "Хэвлэх зүйл алга"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "Файлыг нээх боломжгүй: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "Ийм хуудас байхгүй"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "Ийм зураг байхгүй"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "Цуцалсан"
+
+#: services/pickers/src/lib.rs
+msgid "Images"
+msgstr "Зураг"
+
+#: services/pickers/src/lib.rs
+msgid "All files"
+msgstr "Бүх файл"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Basic"
+msgstr "Үндсэн"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "Пастель"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr "Бараан"
+
+#. Colors that were used lately
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "Хадгалсан"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "Хуудсыг бэлтгэх боломжгүй: {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "Энэ хуудсыг харуулах боломжгүй"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "PDF файлыг харуулахад Poppler-ийн бүрэлдэхүүнд багтдаг “pdftoppm” шаардлагатай"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "Энэ документыг нээх боломжгүй"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "Энэ нь зөв PDF файл биш байна"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "Энэ документ нууц үгээр хамгаалагдсан"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "Энэ документад {number}-р хуудас байхгүй"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "Санах ой хүрэлцэхгүй байна"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "Энэ документ дэмждэггүй боломж ашигладаг"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "Энэ документ гэмтсэн байна"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "Ийм файл байхгүй"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "Энэ файл зураг биш эсвэл хэт том байна"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "Зургийг нээх боломжгүй: {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "Энэ зургийн форматыг дэмждэггүй"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "Хуудасны дугаар оруулна уу, жишээ нь 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "{count, number} хуудас цааснаас {number, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "Өмнөх цаас"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "Дараагийн цаас"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "Хэвлэгч"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "PDF болгож хадгалах"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "Хэвлэгч олдсонгүй"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "Бэлэн тохиргоо"
+
+#. How many copies to print
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "Хувь"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "Хувь бүрийг дараалуулж хэвлэх"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "Хуудас"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "{number, number}-р хуудас"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "Хүрээ"
+
+#. Whether to print on one or both sides of the paper
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "Тал"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "Нэг талтай"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "Хоёр талтай, урт ирмэгээр"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "Хоёр талтай, богино ирмэгээр"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "Цаас"
+
+#: services/pickers/src/print.rs
+msgctxt "paper"
+msgid "Orientation"
+msgstr "Чиглэл"
+
+#. The paper is higher than wide
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "Босоо"
+
+#. The paper is wider than high
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "Хэвтээ"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "Нэг цаасанд"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} хуудас"
+msgstr[1] "{count} хуудас"
+
+#. How large the page is printed, in percent
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "Масштаб"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "Цаасанд багтаах"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "Хар цагаан"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "Бэлэн тохиргооны нэр"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "Бэлэн тохиргоо болгож хадгалах…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "Бэлэн тохиргоог устгах"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "PDF болгож хадгалах…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "Документ"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "Хэвлэх ажлыг бэлтгэх боломжгүй: {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "“{name}” документыг хэвлэж байна"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "“{name}” файлыг хадгалж байна"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "Бусад төхөөрөмжийн хэвлэгчийг одоо ашиглах боломжгүй"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "Хэвлэгч рүү илгээсэн"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "Хэвлэх үйлчилгээ хариу өгөхгүй байна"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "Хэвлэх үйлчилгээ ажлыг хүлээж авсангүй"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "Камер олдсонгүй."
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "Код сканер"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "Дараагийн камер"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#. A size of paper (11 × 17 inches)
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#. A paper size
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "10 дугаартай дугтуй"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "“{part}” нь хуудас эсвэл хуудасны хүрээ биш байна"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "Ердөө {count} хуудас байна"
+msgstr[1] "Ердөө {count} хуудас байна"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "Хүрээнд хэт олон хуудас байна"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "Хүрээнд хуудас алга"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "Улаан"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "Ногоон"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "Цэнхэр"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "Өнгөний аяс"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "Ханалт"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "Гэрэлтүүлэг"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "Циан"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "Мажента"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "Шар"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "Хар"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "Тунгалаг бус байдал"

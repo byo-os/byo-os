@@ -1,0 +1,1104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "Тайлан хадгалах…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "Нэр, хаяг, серийн дугаартай тайлан хадгалах…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "Хэсгийг хуулах"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "Өмнөх хэсэг"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "Дараагийн хэсэг"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "Төхөөрөмжийн мэдээлэл"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "Хайлтын үр дүн"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} илэрц"
+msgstr[1] "{count} илэрц"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "Хэсэг"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "Мэдээлэл цуглуулж байна…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "Мэдээлэл алга"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "Энэ компьютер"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "Туслах программ хангамж"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "Виртуал машин"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "Зөөврийн компьютер"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "Таблет"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "Моноблок компьютер"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "Сервер"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "Суурин компьютер"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "Нэг хавтант компьютер"
+
+#. The model of a computer or a part, such as a product name
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "Загвар"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "Процессор"
+
+#. The graphics card of the computer
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "График"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "Эх хавтан"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "Фирмвэр"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "Серийн дугаар"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "Систем"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "Үйлдлийн систем"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "Цөм"
+
+#. How long the computer has been running since it was started
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "Ажилласан хугацаа"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "Бүл {family}, модель {model}, хувилбар {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "Үйлдвэрлэгч"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "Архитектур"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "Микрокод"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "Процессор"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "Цөм"
+
+#. How many things a processor can do at once
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "Урсгал"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "Дээд давтамж"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "Доод давтамж"
+
+#. What decides how fast the processor runs (Linux cpufreq)
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "Давтамжийн удирдлага"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "Боломжууд"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "Дэмждэг"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level} өгөгдөл"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level} заавар"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "Кэш"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "Кэшлэсэн файл"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "Бичигдэхийг хүлээж буй"
+
+#. Memory that several programs use together
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "Дундын"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "memory"
+msgid "Installed"
+msgstr "Суулгасан"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "Модуль {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "Хурд"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "Эд ангийн дугаар"
+
+#. Software for hardware, not a person
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "Драйвер"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "Драйверын хувилбар"
+
+#. The share that is used, in percent
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgctxt "usage"
+msgid "In use"
+msgstr "Ашиглалт"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "Ашиглаж буй санах ой"
+
+#. What connects the hardware in a computer
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "Шин"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "Суурилагдсан дэлгэц"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} инч ({width} × {height} см)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "Үндсэн нягтрал"
+
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "Үйлдвэрлэсэн"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "Юунд холбогдсон"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "Систем"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "Хэрэглэгчийн хавтас"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "Ачаалалт"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "Санах ойн карт"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "Оптик драйв"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "Виртуал диск"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "Зөөврийн диск"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "Хатуу диск"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "Хуваалт {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#. A kind of network connection
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "Гүүр"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN эсвэл виртуал машин"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "Виртуал"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "Хаяг"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "Чиглүүлэгч"
+
+#. How strong the Wi-Fi signal is
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "Дохио"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "Хүлээн авсан"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "Илгээсэн"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "MAC хаяг"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "DNS сервер"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "Адаптер {name}"
+
+#. A network interface, such as eth0
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "Интерфейс"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "Чип"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "Тодорхойгүй төхөөрөмж"
+
+#. Electrical power, such as in watts
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "Чадал"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "USB хувилбар"
+
+#. Where a USB device is plugged in
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "Порт"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "Картын үйлдвэрлэгч"
+
+#: apps/device-info/src/linux.rs
+msgctxt "connection"
+msgid "Link"
+msgstr "Холболт"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "Мэдрэгч самбар"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "Мэдрэгчтэй дэлгэц"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "Тоглоомын удирдлага"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "Хулгана"
+
+#. An input device with a few buttons, such as the power button
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "Товч"
+
+#. How a device is connected
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "Суурилагдсан"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "Суурилагдсан (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "Суурилагдсан (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "Холболт"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "Тэжээлийн блок ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "Залгаатай, цэнэглэхгүй байна"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "Цэнэглэж байна"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "Цэнэг зарцуулж байна"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "Дүүрэн"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "Батарей ({name})"
+
+#. How full a battery is
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "Цэнэгийн түвшин"
+
+#. Whether a disk works as it should
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "Ажиллагааны байдал"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "Бүрэн цэнэглэх багтаамж"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "Цэнэглэлтийн мөчлөгийн тоо"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "Хүчдэл"
+
+#. The chemistry of a battery, such as lithium-ion
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "Технологи"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "Температур {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} эрг/мин"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "Сэнс {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "Чадал {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "Хүчдэл {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "Гүйдэл {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "Температур"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "Цөмийн бүтээлт"
+
+#. How many software packages are installed
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "Багц"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "Процессор ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "График ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "Диск ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "Эх хавтан ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} байт"
+msgstr[1] "{count} байт"
+
+#. How busy the processor is
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "Үйл ажиллагаа"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "Дундаж ачаалал (1, 5, 15 мин)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "Цөмийн ашиглалт"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "Цөм {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "Ашиглалт"
+
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "Ашигласан"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "Сул"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "Ашигласан своп"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "Зөөврийн, зөвхөн унших"
+
+#. About a disk, such as a USB stick
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "Зөөврийн"
+
+#. About a disk
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "Зөвхөн унших"
+
+#: apps/device-info/src/live.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "Формат"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "Залгах цэг"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "Моделийн таних тэмдэг"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "Моделийн дугаар"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "Техник хангамжийн UUID"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "Өндөр гүйцэтгэлтэй"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "Хэмнэлттэй"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "Түвшин {number}"
+
+#. How fast the processor runs
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "Давтамж"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "{name} цөм"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1 заавар"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1 өгөгдөл"
+
+#. A memory module
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "Модуль"
+
+#. Apple’s software for graphics. Don’t translate it
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "Асаалттай, үндсэн дэлгэц"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "Нягтрал"
+
+#. A label before the size that everything looks like, such as 1440 × 900
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "Харагдах хэмжээ"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "Дотоод"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "Гадаад"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "Байршил"
+
+#. The channel of a Wi-Fi network
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "Суваг"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "Дохио ба шуугиан"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "Аюулгүй байдал"
+
+#. The Bluetooth hardware of the computer
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "Адаптер"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "Чип"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "зүүн {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "баруун {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "хайрцаг {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "Гаралт ба оролт"
+
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "Гаралт"
+
+#. For sound, such as a microphone
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "Оролт"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "Юунд өгөгдмөл"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "Гаралтын суваг"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "Оролтын суваг"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "Дискретчлэлийн давтамж"
+
+#. Where a card is plugged in
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "Үүр"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "Холболтын хурд"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "Холболтын өргөн"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "Хулгана эсвэл мэдрэгч самбар"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "Хуруу эсвэл үзэг"
+
+#. How worn the battery is
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "Төлөв байдал"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "Тэжээлийн блок"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "Эхлүүлэх диск"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "Системийн бүрэн бүтэн байдлын хамгаалалт"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "Хэрэглэгч"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} үлдсэн"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "Энэ компьютерийн мэдээллийг цуглуулж байна"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "Тайлан хадгалах"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "Тайланг хадгалж чадсангүй"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "Тойм"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "Дэлгэц"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "Оролтын төхөөрөмж"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "Мэдрэгч"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "Программ хангамж"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} кБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} МБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} ГБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} ТБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} ПБ"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used} / {total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} хоног"
+msgstr[1] "{count} хоног"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} цаг"
+msgstr[1] "{count} цаг"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} минут"
+msgstr[1] "{count} минут"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "Нэг минутаас бага"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "Төхөөрөмжийн мэдээлэл, {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "Хувилбар {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (Санал болгосон)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "Масштаб"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "Дууг хаасан"
+
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "Ашиглаж байгаа"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "Дууны түвшин"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "Wi-Fi холболт"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "Ethernet холболт"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "VPN холболт"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "{name} холболт"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "Дохионы хүч"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "Шифрлэсэн"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "Одоогийн төлөв"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "Дүүртэл үлдсэн хугацаа"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "Үлдсэн хугацаа"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "Тэжээл хэмнэх"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Тэнцвэртэй"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "Өндөр гүйцэтгэл"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "Тэжээлийн горим"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "Ажлын талбарын бүрэлдэхүүн хэсэг"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "Хариу өгөхгүй байна"
+
+#. The state of a program
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "Ажиллаж байна"

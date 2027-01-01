@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "Үүний файлуудад хандах боломжгүй."
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "“{title}” зүйлийг энэ төхөөрөмж дээр нээх боломжгүй."
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "Үүнийг энэ төхөөрөмж дээр нээх боломжгүй."
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "“{device}” төхөөрөмжөөс үргэлжлүүлж чадсангүй"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "Төхөөрөмж хариу өгсөнгүй, эсвэл энэ нь тэнд нээлттэй байхаа больсон."
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "Өөр төхөөрөмж"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "Документ"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "Шинэ мессеж"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "Шинэ мэдэгдэл"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "Документ илгээхэд хэт том байна"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "Документ PDF биш байна"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "“{device}” энэ хэвлэгчгүй болсон"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "“{device}” хэвлэгчээ хуваалцахаа больсон"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "“{device}” дахин эхэлсэн. Хэвлэгдсэн байж магадгүй"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "Документыг унших боломжгүй"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "“{device}” үүнийг хэвлэж чадсангүй"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "Хэвлэгч тэнд байхгүй болсон"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "Документыг ингэж хэвлэх боломжгүй"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "Хэт олон документ хэвлэхийг хүлээж байна"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "Хэвлэсэнгүй: “{title}”"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "“{title}” хэвлэгдээгүй байж магадгүй"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” төхөөрөмжийг хүлээж байна"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "“{device}” төхөөрөмж дээр хэвлэж байна"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "“{device}” төхөөрөмж рүү илгээж байна"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "Хэвлэж байна: “{title}”"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "“{name}” доторх “{key}” байнга буцаж өөрчлөгдөж байгаа тул одоогоор бүх төхөөрөмж дээр ижил биш байна."
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "Нэг тохиргоо синк хийгдээгүй байна"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "Энэ компьютерийн тохиргоог нөөцөлж чадаагүй тул юу ч өөрчлөөгүй."
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "Өөр төхөөрөмжийн тохиргоог ашиглаж чадсангүй"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "Энэ компьютерийн цаг буруу байна"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "“{device}” төхөөрөмжийн цаг энэ компьютерийнхээс түрүүлж байна"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "“{device}” төхөөрөмжийн цаг энэ компьютерийнхээс хоцорч байна"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "“{from}” төхөөрөмжийн тохиргоог авч байна"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "“{from}” төхөөрөмжийг хүлээж байна"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "Том зургууд дата хязгааргүй сүлжээ хүлээж байна"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "Бусад төхөөрөмжийн зургийг авч байна"

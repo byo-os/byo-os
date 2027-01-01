@@ -1,0 +1,342 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "New Note"
+msgstr "Шинэ тэмдэглэл"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "Markdown болгож экспортлох…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "Текст болгож экспортлох…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "Устгасныг буцаах"
+
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr "Гарчиг"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "Дэд гарчиг"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "Жижиг гарчиг"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "Үндсэн текст"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "Эшлэл"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "Кодын хэсэг"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "Тэмдэгтэй жагсаалт"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "Дугаарласан жагсаалт"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "Тод"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "Налуу"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "Доогуур зураас"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "Дундуур зураас"
+
+#: apps/notes/src/draw.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Код"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "Холбоос нэмэх…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "Тэмдэглэл"
+
+#. A menu item with a check mark: whether the note stays at the top
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "Бэхэлсэн"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "Зөөх газар"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "Байранд нь буцаах"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "Зассан огноогоор эрэмбэлэх"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "Гарчгаар эрэмбэлэх"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "Бүрмөсөн устгах"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
+msgid "Notes"
+msgstr "Тэмдэглэл"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "Хавтас"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "Хэв маяг"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "Текстийн хэв маяг"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "Жагсаалт"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "Холбоос нэмэх"
+
+#. The list of deleted notes
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "Саяхан устгасан"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "Үр дүн"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "Бүх тэмдэглэл"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "Бүгдийг устгах"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "Харуулах боломжгүй"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "Нэмэлт текст алга"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "Тэмдэглэл сонгоогүй байна"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "Энэ файл текст биш эсвэл нээхэд хэт том байна"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "Энэ тэмдэглэлийг энд зөөснөөс хойш 30 хоногийн дараа бүрмөсөн устгана."
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "Бичиж эхлэх"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "Холбоосын хаяг"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "Холбоосыг хасах"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "Үүнийг буцаах боломжгүй."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "Тэмдэглэлийг нээж чадсангүй"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "Тэмдэглэлийг хадгалж чадсангүй"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "Энэ тэмдэглэлийг өөр газар бас өөрчилсөн"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "Хоёр хувилбарыг тусдаа тэмдэглэл болгож үлдээсэн."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "Тэмдэглэл үүсгэж чадсангүй"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Үйлдлийг гүйцэтгэж чадсангүй"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "Энэ тэмдэглэлийг бүрмөсөн устгах уу?"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "Зарим тэмдэглэлийг устгаж чадсангүй"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "Тэмдэглэлийг буцааж тавьж чадсангүй"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "Хавтас үүсгэж чадсангүй"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "Хавтасны нэрийг өөрчилж чадсангүй"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "Хавтсыг устгаж чадсангүй"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” гэснийг нээж чадсангүй"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "Энэ нь текст файл биш байна."
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "Тэмдэглэл экспортлох"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "Экспортлох"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "Тэмдэглэлийг экспортолж чадсангүй"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "Тэмдэглэл импортлох"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "“Саяхан устгасан” доторх бүх тэмдэглэлийг бүрмөсөн устгах уу?"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "Зассан огноо"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "Эрэмбэлэх"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "Шинэ тэмдэглэл"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "Өгөгдмөл хавтас"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "Хавтас сонгоогүй үед"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "Эхлэх хэв маяг"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "Энэ нь тэмдэглэл биш байна."
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "Зөвхөн устгасан тэмдэглэлийг бүрмөсөн устгах боломжтой."
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "Энэ хавтсыг устгах боломжгүй."
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Тэмдэглэл алга"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr "Хамгийн шинэ тэмдэглэл"
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "Тэмдэглэл"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "Тэмдэглэл алга"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} тэмдэглэл"
+msgstr[1] "{count} тэмдэглэл"

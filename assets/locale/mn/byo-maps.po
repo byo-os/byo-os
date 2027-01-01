@@ -1,0 +1,962 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "Зөвшөөрсөн"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "Тохиргоонд үүнд зориулсан сервер заагаагүй байна"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "Чиглэл авч байна…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "Юу ч илгээгээгүй"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}, OpenStreetMap сангийн ажиллуулдаг сервер"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}, Германы OpenStreetMap холбоо FOSSGIS-ийн ажиллуулдаг сервер. Хүсэлтийг логт бичдэг"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "Онлайнаар хайх уу?"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "Чиглэлийг онлайнаар авах уу?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” гэснийг дараах сервер рүү илгээнэ: {server}. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” гэснийг болон таны харж буй газрын зургийн ойролцоо хэсгийг дараах сервер рүү илгээнэ: {server}. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "Энэ яг байршлыг дараах сервер рүү илгээнэ: {server}. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "Эхлэх болон очих газрын яг байршлыг дараах сервер рүү илгээнэ: {server}. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "{count} газрын яг байршлыг дараах сервер рүү илгээнэ: {server}. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+msgstr[1] "Бүх {count} газрын яг байршлыг дараах сервер рүү илгээнэ: {server}. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "Хэрэв зөвшөөрвөл дараагийн хайлтыг мөн энэ сервер рүү илгээх бөгөөд “Энд юу байна?” үйлдэлд яг байршлыг илгээнэ. Хүсэлт бүрд таны хэл, газрын зургийн хэсэг (бүхэл градусаар), энэ аппын нэр болон таны компьютерийн IP хаяг орно. Таныг бичиж байх үед юу ч илгээхгүй."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "Хэрэв зөвшөөрвөл дараагийн чиглэлийн газруудыг мөн энэ сервер рүү илгээнэ. Хүсэлт бүрд таны зорчих хэлбэр, энэ аппын нэр болон таны компьютерийн IP хаяг орно. Газрын нэрийг илгээхгүй."
+
+#: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Хайх"
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "Чиглэл авах"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Дуртай зүйлст нэмэх"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "Саяхны газрыг арилгах"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "Холбоосыг хуулах"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "Координатыг хуулах"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "Бүх дэлхийг харуулах"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "Илүү хазайлгах"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "Бага хазайлгах"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "Эргүүлэлт ба хазайлтыг анхны байдалд оруулах"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "Газрын зургийн загвар"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "Сонирхолтой газар"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "Бараан газрын зураг"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "Барилга"
+
+#. Names of places on the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "Газрын нэр"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "Маршрутын чиглэлийг солих"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "Зогсоол нэмэх"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "Навигацыг эхлүүлэх"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "Дараагийн алхам"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "Өмнөх алхам"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "Одоогийн байршил"
+
+#. The ordinary look of the map, next to “Quiet”
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Standard"
+msgstr "Стандарт"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Quiet"
+msgstr "Намуун"
+
+#. A style of the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "Сонгодог"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "Цөөн"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "Автомат"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "Газрын зураг"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "Хажуугийн самбар"
+
+#. Adds this to the favorites, or removes it
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "Дуртай зүйл"
+
+#. How to get to a place, a route
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "Чиглэл"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "Газар эсвэл хаяг хайх"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "Таны дуртай газрууд энд харагдана"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "Таны хайсан газрууд энд харагдана"
+
+#: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr "Саяхны"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Дуртай зүйлсээс хасах"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "From"
+msgstr "Эхлэх газар"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "To"
+msgstr "Очих газар"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "Зогсоол"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "Дайрах зам: {roads}"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "Чиглэлийг OSRM гаргасан"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "Газрын зургийн алдааг мэдэгдэх"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "Эхлэх"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "Одоо"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "{distance} дараа"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "{distance} явсны дараа"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "Дараа нь: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "Алхам {number}/{count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "Дараах"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "Эндээс маршрутыг шинэчлэх"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "Навигацыг дуусгах"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "Луужин"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "Энд юу байна?"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "Эндээс явах чиглэл"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "Энд зогсоол нэмэх"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "Энд хүрэх чиглэл"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "Таны байршлыг тодорхойлох боломжгүй байна. “Дараах” болон “Буцах” товчоор алхмуудыг үзнэ үү."
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "Таны байршил зөвхөн ойролцоо"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "Та маршрутаас гарсан байна"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "Сервер буруу хариу илгээлээ"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "Таны газруудыг хадгалах боломжгүй"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} фут"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} м"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} миль"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} км"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} мин"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} ц"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ц {minutes} мин"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "Газрын зургийн серверт холбогдох боломжгүй байна"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "Газрын зургийн сервер ачаалалтай байна"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "Газрын зургийн сервер энэ аппын хандалтаас татгалзсан"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "Энэ систем дээр таны байршлыг энэ аппад ашиглах боломжгүй"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "Таны байршлыг тодорхойлох боломжгүй"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "Энэ аппад таны байршлыг ашиглах зөвшөөрөл алга"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "Таны байршлыг олоход GeoClue шаардлагатай боловч суулгаагүй эсвэл ажиллахгүй байна"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "Стандарт газрын зургийг харуулах боломжгүй тул сонгодог газрын зургийг харуулсан"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "Дараа нь {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "Таны байршлыг олж байна…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "Самбарын хэмжээг өөрчлөх"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "Хүсэлтийг илгээх боломжгүй"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "Километр"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "Миль"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "Газрын зургийг зөөх"
+
+#. What the mouse wheel does: “Move the map” or “Zoom”
+#: apps/maps/src/settings.rs
+msgctxt "button"
+msgid "Zoom"
+msgstr "Томруулах, жижигрүүлэх"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "Эхлээд асуух"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "Газрын зураг"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "Газрын зургийн загвар"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "Таны үзсэн газрыг OpenFreeMap харж чадна. “Сонгодог” загварт OpenStreetMap сан харж чадна."
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "Бараан газрын зураг"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "Сонирхолтой газар"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "“Цөөн” нь буудал, эмнэлэг болон үзвэрийн газрыг харуулна"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "Томруулсан үед харуулна"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "Зай"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "Гүйлгэх хүрд"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "Ctrl дарж гүйлгэхэд үргэлж томруулж, жижигрүүлнэ"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "Кэшийн хэмжээ"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "Өмнө нь үзсэн газар илүү хурдан ачаалагдана"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "Онлайн хайлт"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "Таны хайлтыг сервер рүү илгээнэ"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "Онлайн чиглэл"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "Яг байршлыг сервер рүү илгээнэ"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "Нисэх онгоцны буудал"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "Нисэх талбай"
+
+#. A railway or bus station on the map
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "Буудал"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "Автобусны буудал"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "Гатлага онгоц"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "Эмнэлэг"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "Музей"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "Цайз"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "Хөшөө"
+
+#. A sight for tourists, on a map
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "Үзвэрийн газар"
+
+#. A place on the map with a nice view
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "Үзэмжийн цэг"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "Цэнгэлдэх хүрээлэн"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "Театр"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "Уул"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "Автобусны зогсоол"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "Трамвайн зогсоол"
+
+#: apps/maps/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "Номын сан"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "Засгийн газрын барилга"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "Шүтлэгийн газар"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "Сургууль"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "Цагдаа"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "Гал командын анги"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "Эмийн сан"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "Эмч"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "Кино театр"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "Урлагийн галерей"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "Зочид буудал"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "Ресторан"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "Кафе"
+
+#. A place where people drink, on a map
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "Баар"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "Хүнсний дэлгүүр"
+
+#. A kind of place on the map
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "Дэлгүүр"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "Шуудангийн салбар"
+
+#. A bank for money, on a map
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "Банк"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "Шатахуун түгээх станц"
+
+#. A kind of place on the map: where cars can park
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "Машины зогсоол"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "Спорт"
+
+#. A swimming pool on the map
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "Усан бассейн"
+
+#. A swimming pool on the map
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "Тоглоомын талбай"
+
+#. The verb: go by car
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "Машинаар явах"
+
+#. The verb: go by bicycle
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "Дугуйгаар явах"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "Явган явах"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction}, {places} чиглэлд"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "{stop}-р зогсоолд ирнэ"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "Хүрэх газартаа ирнэ"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "Хүрэх газар зүүн талд байна"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "Хүрэх газар баруун талд байна"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "Гатлага онгоцонд сууна уу"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "“{road}” гатлага онгоцонд сууна уу"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "Гатлага онгоцноос бууна уу"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "Гатлага онгоцноос бууж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "Дугуйгаа хөтөлж явна уу"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "{road} замаар дугуйгаа хөтөлж явна уу"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "Буцаж эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "Буцаж эргээд {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "Чигээрээ явна уу"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "{road} замаар чигээрээ явна уу"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "Зүүн тийш бага зэрэг эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "Зүүн тийш бага зэрэг эргэж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "Баруун тийш бага зэрэг эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "Баруун тийш бага зэрэг эргэж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "Зүүн тийш огцом эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "Зүүн тийш огцом эргэж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "Баруун тийш огцом эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "Баруун тийш огцом эргэж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "Зүүн тийш эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "Зүүн тийш эргэж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "Баруун тийш эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "Баруун тийш эргэж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "{road} замаас эхэлнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "Тойрог дээр"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "{name} тойрог дээр"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "Тойргийн {exit}-р гарцаар гарна уу"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "Тойргийн {exit}-р гарцаар гарч, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "{name} тойргийн {exit}-р гарцаар гарна уу"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "{name} тойргийн {exit}-р гарцаар гарч, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "Тойргоос гарна уу"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "Тойргоос гарч, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "Тойрог дээр зүүн тийш эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "Тойрог дээр зүүн тийш эргэж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "Тойрог дээр баруун тийш эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "Тойрог дээр баруун тийш эргэж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "Тойрог дээр буцаж эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "Тойрог дээр буцаж эргээд {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "Тойрог дээр чигээрээ явна уу"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "Тойрог дээр чигээрээ явж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgctxt "road"
+msgid "Merge"
+msgstr "Урсгалд нийлнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "{road} замын урсгалд нийлнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "Холбогч замаар явна уу"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "Холбогч замаар {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "Гарцаар гарна уу"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "Гарцаар гарч, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "{number} дугаартай гарцаар гарна уу"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "{number} дугаартай гарцаар гарч, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "Зүүн талаа барина уу"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "Зүүн талаа барьж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "Баруун талаа барина уу"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "Баруун талаа барьж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "Үргэлжлүүлэн явна уу"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "{road} замаар үргэлжлүүлэн явна уу"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "Замын төгсгөлд зүүн тийш эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "Замын төгсгөлд зүүн тийш эргэж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "Замын төгсгөлд баруун тийш эргэнэ үү"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "Замын төгсгөлд баруун тийш эргэж, {road} зам руу орно уу"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "Маршрут олдсонгүй"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "Маршрут серверийн хувьд хэт урт байна"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "Серверийн хаяг шифрлэгдээгүй байна"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "Серверт холбогдох боломжгүй"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "Сервер энэ хаягт байхаа больсон"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "Сервер энэ аппад хандахыг зөвшөөрсөнгүй"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "Сервер завгүй байна. Дараа дахин оролдоно уу."
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "Сервер алдаа мэдээллээ ({status})"

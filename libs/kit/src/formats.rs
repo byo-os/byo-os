@@ -699,6 +699,7 @@ pub(crate) fn bytes_in(language: &str, numbers: &Numbers, number: u64) -> String
         "fr" => ["Ko", "Mo", "Go", "To", "Po"][unit],
         "ru" => ["КБ", "МБ", "ГБ", "ТБ", "ПБ"][unit],
         "uk" => ["КБ", "МБ", "ГБ", "ТБ", "ПБ"][unit],
+        "mn" => ["кБ", "МБ", "ГБ", "ТБ", "ПБ"][unit],
         "he" => ["ק״ב", "מ״ב", "ג״ב", "ט״ב", "פ״ב"][unit],
         _ => UNITS[unit],
     };

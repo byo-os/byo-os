@@ -1,0 +1,522 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent…"
+msgstr "Торрент нээх…"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link…"
+msgstr "Холбоос нэмэх…"
+
+#: apps/torrents/src/draw.rs
+msgid "Pause All"
+msgstr "Бүгдийг түр зогсоох"
+
+#: apps/torrents/src/draw.rs
+msgid "Resume All"
+msgstr "Бүгдийг үргэлжлүүлэх"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Torrent"
+msgstr "Торрент"
+
+#: apps/torrents/src/draw.rs
+msgid "Start Now"
+msgstr "Одоо эхлүүлэх"
+
+#: apps/torrents/src/draw.rs
+msgid "Copy Link"
+msgstr "Холбоосыг хуулах"
+
+#: apps/torrents/src/draw.rs
+msgid "Verify Files"
+msgstr "Файлуудыг шалгах"
+
+#: apps/torrents/src/draw.rs
+msgid "Ask Trackers for More Peers"
+msgstr "Трекерээс нэмэлт оролцогч асуух"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Queue"
+msgstr "Дараалал"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Top"
+msgstr "Хамгийн дээр зөөх"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Bottom"
+msgstr "Хамгийн доор зөөх"
+
+#. Computers of others that share the same torrent
+#: apps/torrents/src/draw.rs
+msgid "Peers"
+msgstr "Пир"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers"
+msgstr "Трекер"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/main.rs
+msgid "Torrents"
+msgstr "Торрент"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent"
+msgstr "Торрент нээх"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link"
+msgstr "Холбоос нэмэх"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down} · Up {up}"
+msgstr "Татах {down} · Байршуулах {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link."
+msgstr "Торрент файл эсвэл холбоос нээнэ үү."
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link, or drop files here."
+msgstr "Торрент файл эсвэл холбоос нээх, эсвэл файлаа энд тавина уу."
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrents"
+msgstr "Торрент алга"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running"
+msgstr "Transmission ажиллахгүй байна"
+
+#: apps/torrents/src/draw.rs
+msgid "Starting Transmission…"
+msgstr "Transmission эхлүүлж байна…"
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrent Selected"
+msgstr "Торрент сонгоогүй"
+
+#: apps/torrents/src/draw.rs
+msgid "The file list will appear once a peer has sent it."
+msgstr "Оролцогч илгээмэгц файлын жагсаалт харагдана."
+
+#: apps/torrents/src/draw.rs
+msgid "{number} of {count} file, {size}"
+msgid_plural "{number} of {count} files, {size}"
+msgstr[0] "{count} файлаас {number}, {size}"
+msgstr[1] "{count} файлаас {number}, {size}"
+
+#: apps/torrents/src/draw.rs
+msgctxt "bytes"
+msgid "Downloaded"
+msgstr "Татсан"
+
+#. A label before how much was sent to others
+#: apps/torrents/src/draw.rs
+msgid "Uploaded"
+msgstr "Байршуулсан"
+
+#. A label before how much was sent to others
+#: apps/torrents/src/draw.rs
+msgid "{size}, ratio {ratio}"
+msgstr "{size}, харьцаа {ratio}"
+
+#: apps/torrents/src/draw.rs
+msgid "Speed"
+msgstr "Хурд"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down}, up {up}"
+msgstr "Татах {down}, байршуулах {up}"
+
+#. Computers of others that share the same torrent
+#: apps/torrents/src/draw.rs
+msgid "{connected} connected, {sending} sending, {receiving} receiving"
+msgstr "{connected} холбогдсон, {sending} илгээж байна, {receiving} хүлээн авч байна"
+
+#: apps/torrents/src/draw.rs
+msgid "{size} of {total}"
+msgstr "{size} / {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Yes, peers are only found through its trackers"
+msgstr "Тийм, оролцогчийг зөвхөн трекерээр нь олно"
+
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
+#: apps/torrents/src/draw.rs
+msgctxt "torrent"
+msgid "Private"
+msgstr "Хувийн"
+
+#: apps/torrents/src/draw.rs
+msgid "Comment"
+msgstr "Тайлбар"
+
+#: apps/torrents/src/draw.rs
+msgid "{count} piece of {size}"
+msgid_plural "{count} pieces of {size}"
+msgstr[0] "{count} хэсэг, тус бүр {size}"
+msgstr[1] "{count} хэсэг, тус бүр {size}"
+
+#. a program for torrents
+#: apps/torrents/src/draw.rs
+msgid "Client"
+msgstr "Клиент"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "share"
+msgid "Done"
+msgstr "Татсан хувь"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Down"
+msgstr "Татах"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Up"
+msgstr "Байршуулах"
+
+#: apps/torrents/src/draw.rs
+msgid "This torrent has no trackers. Peers are found through other peers instead."
+msgstr "Энэ торрентод трекер алга. Оронд нь бусад оролцогчоор дамжуулан олно."
+
+#: apps/torrents/src/draw.rs
+msgid "No information yet"
+msgstr "Мэдээлэл хараахан алга"
+
+#: apps/torrents/src/draw.rs
+msgid "Complete: {seeds} · Downloading: {others}"
+msgstr "Бүрэн: {seeds} · Татаж байна: {others}"
+
+#: apps/torrents/src/draw.rs
+msgid "{progress} of {total}"
+msgstr "{progress} / {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Torrent"
+msgstr "Торрент нэмэх"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/settings.rs
+msgid "Save to"
+msgstr "Хадгалах байршил"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers: {names}"
+msgstr "Трекер: {names}"
+
+#: apps/torrents/src/draw.rs
+msgid "The size and file list are only available once other peers have sent them. You can then choose files. Others can see your IP address while you download or share."
+msgstr "Хэмжээ болон файлын жагсаалтыг бусад оролцогч илгээсний дараа л харах боломжтой. Дараа нь та файл сонгож болно. Татах эсвэл түгээх үед бусад хүн таны IP хаягийг харж чадна."
+
+#: apps/torrents/src/draw.rs
+msgid "Others can see your IP address while you download or share."
+msgstr "Татах эсвэл түгээх үед бусад хүн таны IP хаягийг харж чадна."
+
+#: apps/torrents/src/draw.rs
+msgid "Start immediately"
+msgstr "Шууд эхлүүлэх"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running yet. The torrent will be added once it starts."
+msgstr "Transmission хараахан ажиллаагүй байна. Эхэлмэгц торрентыг нэмнэ."
+
+#: apps/torrents/src/draw.rs
+msgid "Download this torrent?"
+msgstr "Энэ торрентыг татах уу?"
+
+#: apps/torrents/src/draw.rs
+msgid "This isn’t a magnet link. Magnet links start with “magnet:”."
+msgstr "Энэ нь magnet холбоос биш. Magnet холбоос “magnet:” гэж эхэлдэг."
+
+#: apps/torrents/src/draw.rs
+msgid "Enter a link that starts with “magnet:”. To add a torrent file, download it first, then open it here."
+msgstr "“magnet:” гэж эхэлсэн холбоос оруулна уу. Торрент файл нэмэх бол эхлээд татаад дараа нь энд нээнэ үү."
+
+#: apps/torrents/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” гэснийг хасах уу?"
+
+#: apps/torrents/src/draw.rs
+msgid "The torrent will be removed from the list."
+msgstr "Торрентыг жагсаалтаас хасна."
+
+#: apps/torrents/src/draw.rs
+msgid "Move downloaded files to the trash"
+msgstr "Татсан файлуудыг хогийн саванд хийх"
+
+#: apps/torrents/src/engine.rs
+msgid "No reason was given."
+msgstr "Шалтгааныг заагаагүй."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t start Transmission: {error}"
+msgstr "Transmission эхлүүлж чадсангүй: {error}"
+
+#: apps/torrents/src/engine.rs
+msgid "Transmission quit unexpectedly."
+msgstr "Transmission гэнэт зогслоо."
+
+#: apps/torrents/src/engine.rs
+msgid "“{name}” was stopped because it contains file names that point outside its folder."
+msgstr "“{name}” өөрийн хавтаснаас гадагш заасан файлын нэр агуулсан тул зогсоолоо."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t move “{path}” to the trash: {error}"
+msgstr "“{path}” файлыг хогийн саванд хийж чадсангүй: {error}"
+
+#: apps/torrents/src/main.rs
+msgid "“{name}” is already in the list."
+msgstr "“{name}” аль хэдийн жагсаалтад байна."
+
+#: apps/torrents/src/main.rs
+msgid "Torrent error"
+msgstr "Торрентын алдаа"
+
+#: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "Татсан"
+
+#: apps/torrents/src/main.rs
+msgid "From {count} peer"
+msgid_plural "From {count} peers"
+msgstr[0] "{count} оролцогчоос"
+msgstr[1] "{count} оролцогчоос"
+
+#: apps/torrents/src/main.rs
+msgid "Too many torrents are being added at once."
+msgstr "Хэт олон торрентыг зэрэг нэмж байна."
+
+#: apps/torrents/src/main.rs
+msgid "This isn’t a magnet link."
+msgstr "Энэ нь magnet холбоос биш."
+
+#: apps/torrents/src/main.rs
+msgid "Open Torrents"
+msgstr "“Торрент” аппыг нээх"
+
+#: apps/torrents/src/main.rs
+msgid "All files"
+msgstr "Бүх файл"
+
+#: apps/torrents/src/main.rs
+msgid "Choose Folder"
+msgstr "Хавтас сонгох"
+
+#: apps/torrents/src/main.rs
+msgid "Couldn’t open the file: {error}"
+msgstr "Файлыг нээж чадсангүй: {error}"
+
+#: apps/torrents/src/model.rs
+msgid "Verifying, {progress}"
+msgstr "Шалгаж байна, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Completed, {size}"
+msgstr "Дууссан, {size}"
+
+#. {progress} is such as “1.2 of 3 GB”
+#: apps/torrents/src/model.rs
+msgid "Paused, {progress}"
+msgstr "Түр зогссон, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting to seed"
+msgstr "Түгээхээр хүлээж байна"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting in queue"
+msgstr "Дараалалд хүлээж байна"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, ratio {ratio}"
+msgstr "Түгээж байна, харьцаа {ratio}"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, {speed} to {count} peer"
+msgid_plural "Seeding, {speed} to {count} peers"
+msgstr[0] "{count} оролцогч руу түгээж байна, {speed}"
+msgstr[1] "{count} оролцогч руу түгээж байна, {speed}"
+
+#: apps/torrents/src/model.rs
+msgid "Getting the file list from {count} peer"
+msgid_plural "Getting the file list from {count} peers"
+msgstr[0] "{count} оролцогчоос файлын жагсаалтыг авч байна"
+msgstr[1] "{count} оролцогчоос файлын жагсаалтыг авч байна"
+
+#: apps/torrents/src/model.rs
+msgid "No peers available"
+msgstr "Холбогдох оролцогч алга"
+
+#: apps/torrents/src/model.rs
+msgctxt "state"
+msgid "Downloading"
+msgstr "Татаж байна"
+
+#. The state of a torrent that is complete and uploaded to others
+#: apps/torrents/src/model.rs
+msgid "Seeding"
+msgstr "Түгээж байна"
+
+#: apps/torrents/src/model.rs
+msgctxt "torrent"
+msgid "Completed"
+msgstr "Дууссан"
+
+#. Torrents that have failed
+#: apps/torrents/src/model.rs
+msgid "Errors"
+msgstr "Алдаатай"
+
+#: apps/torrents/src/model.rs
+msgid "{size}/s"
+msgstr "{size}/сек"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission isn’t responding: {error}"
+msgstr "Transmission хариу өгөхгүй байна: {error}"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission returned error {number}."
+msgstr "Transmission {number} дугаартай алдаа буцаалаа."
+
+#: apps/torrents/src/settings.rs
+msgid "No limit"
+msgstr "Хязгааргүй"
+
+#: apps/torrents/src/settings.rs
+msgid "100 KB/s"
+msgstr "100 кБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 кБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 МБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 МБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 МБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "10 MB/s"
+msgstr "10 МБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "Half the size"
+msgstr "Хэмжээний тал"
+
+#: apps/torrents/src/settings.rs
+msgid "The same size"
+msgstr "Ижил хэмжээ"
+
+#: apps/torrents/src/settings.rs
+msgid "Twice the size"
+msgstr "2 дахин их"
+
+#: apps/torrents/src/settings.rs
+msgid "5 times the size"
+msgstr "5 дахин их"
+
+#: apps/torrents/src/settings.rs
+msgid "Downloads folder"
+msgstr "Татсан файлуудын хавтас"
+
+#: apps/torrents/src/settings.rs
+msgid "Notify when a download finishes"
+msgstr "Таталт дуусахад мэдэгдэх"
+
+#: apps/torrents/src/settings.rs
+msgid "Limits"
+msgstr "Хязгаар"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum download speed"
+msgstr "Татах дээд хурд"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum upload speed"
+msgstr "Байршуулах дээд хурд"
+
+#: apps/torrents/src/settings.rs
+msgid "Stop seeding after uploading"
+msgstr "Байршуулсны дараа түгээхээ зогсоох"
+
+#: apps/torrents/src/settings.rs
+msgid "Compared to the download size"
+msgstr "Татсан хэмжээтэй харьцуулахад"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous downloads"
+msgstr "Зэрэг татах тоо"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous uploads"
+msgstr "Зэрэг байршуулах тоо"
+
+#: apps/torrents/src/settings.rs
+msgid "Open a port automatically"
+msgstr "Портыг автоматаар нээх"
+
+#: apps/torrents/src/settings.rs
+msgid "Asks your router to allow incoming connections for faster transfers"
+msgstr "Дамжуулалтыг хурдасгахын тулд чиглүүлэгчээс ирж буй холболтыг зөвшөөрөхийг хүснэ"
+
+#: apps/torrents/src/settings.rs
+msgid "Find peers without trackers"
+msgstr "Трекергүйгээр оролцогч хайх"
+
+#: apps/torrents/src/settings.rs
+msgid "Uses DHT and similar methods. Most magnet links require it."
+msgstr "DHT болон төстэй аргыг ашиглана. Ихэнх magnet холбоост шаардлагатай."
+
+#: apps/torrents/src/settings.rs
+msgid "Require encryption"
+msgstr "Шифрлэлт шаардах"
+
+#: apps/torrents/src/settings.rs
+msgid "Helps if your provider slows down BitTorrent. It hides nothing from other peers."
+msgstr "Интернэт үйлчилгээ үзүүлэгч тань BitTorrent-ийг удаашруулдаг бол тусална. Бусад оролцогчоос юуг ч нуухгүй."
+
+#: apps/torrents/src/source.rs
+msgid "Couldn’t open “{name}”: {error}"
+msgstr "“{name}” файлыг нээж чадсангүй: {error}"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent."
+msgstr "“{name}” торрент биш байна."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent or is damaged."
+msgstr "“{name}” торрент биш эсвэл гэмтсэн байна."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” contains file names that point outside its folder, so it can’t be used."
+msgstr "“{name}” өөрийн хавтаснаас гадагш заасан файлын нэр агуулсан тул ашиглах боломжгүй."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” uses only BitTorrent v2, which Transmission doesn’t support."
+msgstr "“{name}” зөвхөн BitTorrent v2 ашигладаг бөгөөд Transmission үүнийг дэмждэггүй."
+
+#: apps/torrents/src/source.rs
+msgid "Torrent {number}"
+msgstr "Торрент {number}"

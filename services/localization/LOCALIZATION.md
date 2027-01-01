@@ -194,7 +194,7 @@ its own forms, and gets those of Taiwan if there is no such font. The language a
 
 ## What is there
 
-Steps 1 to 5, and 7. All of our texts are translated into 24 other languages, and CI checks that nothing is missing. `$t(…)` in `byo!`, the macro in Rust, isn’t there yet: use `Prop::refer`.
+Steps 1 to 5, and 7. All of our texts are translated into 25 other languages, and CI checks that nothing is missing. `$t(…)` in `byo!`, the macro in Rust, isn’t there yet: use `Prop::refer`.
 
 [The example](example/example.sh) was tried in all of these languages, which were changed while it ran. What that has shown:
 
