@@ -411,6 +411,17 @@ def two_cards(machine):
     machine.until("pointer", lambda p: max(p.pixels) > 200, device="b")
 
 
+def two_depths(machine):
+    """16 bits on one screen, and 32 on the other"""
+    machine.wait_for("byo-test:")
+    machine.until("first", lambda p: shows_app(p, 40))
+    machine.until("second", lambda p: close(p.mean(0.5, 0.5), BACKGROUND), device="b")
+    at = machine.length()
+    machine.keys("f11")
+    machine.wait_for(r"screen compositor:vga-1 .* depth=32 ", 20, at)
+    machine.until("both-32", shows_app)
+
+
 def plugged(machine):
     """A second screen is plugged in and out while it runs."""
     machine.wait_for("byo-test:")
@@ -542,6 +553,9 @@ TESTS = {
     "modes-flips": (["-device", "VGA"], ["--kms"], "bochs psmouse", modes, "byo.env=BYO_KMS_COPIES=0"),
     "two-cards": (
         ["-device", "VGA,id=a", "-device", "secondary-vga,id=b"], ["--kms"], "bochs psmouse", two_cards,
+    ),
+    "two-depths": (
+        ["-device", "cirrus-vga,id=a", "-device", "secondary-vga,id=b"], ["--kms"], "cirrus bochs psmouse", two_depths,
     ),
     "plugged": (["-device", "virtio-vga,id=a,max_outputs=2"], ["--kms"], "virtio-gpu psmouse", plugged),
     "unplugged": (["-device", "virtio-vga"], ["--kms"], "virtio-gpu psmouse", unplugged),

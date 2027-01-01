@@ -33,7 +33,7 @@ while read -r line; do
       echo "key $key" >&2
       case $key in
         ?) typed=$typed$key && send "@text typed content=\"$typed\"" ;;
-        # What settings would say. The screen is the last one that was heard of.
+        # What settings would say about the main screen
         F5) send "+screen-settings s name=$screen mode=640x480" ;;
         F6) send "+screen-settings s name=$screen depth=16" ;;
         F7) send "+screen-settings s name=$screen mode=800x600 depth=8" ;;
@@ -54,8 +54,12 @@ while read -r line; do
   esac
   case $line in
     *'+screen '*)
-      screen=${line#*'+screen compositor:'}
-      screen=${screen%% *}
+      case $line in
+        *' main '*)
+          screen=${line#*'+screen compositor:'}
+          screen=${screen%% *}
+          ;;
+      esac
       echo "screen ${line#*'+screen '}" >&2
       ;;
   esac
