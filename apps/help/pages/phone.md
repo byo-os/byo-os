@@ -34,6 +34,8 @@ To start over, open [Home Screen](byo-settings:home) in Settings and choose Rese
 
 Swipe up on the clock, and enter your password. For large keys with only digits, press 123.
 
+You can also use a PIN, a pattern, your fingerprint, a security key or your face. See [Unlock without your password](help:privacy#unlock-without-your-password).
+
 ## Use apps
 
 - To open a context menu, touch and hold an item.

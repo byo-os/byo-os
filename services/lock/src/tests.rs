@@ -1,3 +1,5 @@
+mod ways;
+
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::mpsc::{Receiver, channel};

@@ -24,3 +24,15 @@ A green dot at the top of the screen means that an app of BYO/OS uses a camera. 
 ## Lock the screen
 
 Press ⌃⌘Q. To choose when the screen locks by itself, open [Lock Screen](byo-settings:lock). [Passwords](help:keyring) locks together with the screen.
+
+## Unlock without your password
+
+Open [Lock Screen](byo-settings:lock), and set up one or more of these. You need your password for that, and it always works, too.
+
+- **PIN:** 4 to 16 digits.
+- **Pattern:** a line that connects at least 4 of 9 dots. Others can easily see it while you draw it.
+- **Fingerprint:** if your computer has a fingerprint reader that Linux supports.
+- **Security key:** such as a YubiKey. Connect it, and touch it once it blinks. Whoever has the key can unlock the screen.
+- **Face recognition:** with the camera of your computer. This is the least safe one: a good photo of you, or someone who looks like you, may unlock the screen.
+
+After 5 wrong attempts, only your password works. To log in after a restart, you always need your password.

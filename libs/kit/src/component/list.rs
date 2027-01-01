@@ -18,14 +18,17 @@ macro_rules! files {
 /// The name of each is the ID of what is in it, unless there are several.
 const FILES: &[(&str, &str)] = files![
     "espeak-ng",
+    "face-models",
     "ffmpeg",
     "firewalld",
+    "fprintd",
     "git",
     "go-fonts",
     "input-dictionaries",
     "jujutsu",
     "ladybird",
     "lexicon",
+    "libfido2",
     "man",
     "mercurial",
     "mpv",
@@ -91,7 +94,7 @@ pub const KINDS: [(&str, &str); 5] = [
     ("program", "Programs"),
     ("dictionary", "Dictionaries"),
     ("voice", "Voices"),
-    ("model", "Speech Models"),
+    ("model", "Models"),
     ("font", "Fonts"),
 ];
 

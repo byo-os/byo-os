@@ -1,0 +1,16 @@
+name = "fprintd"
+to = "read fingerprints"
+from = "fprint.freedesktop.org"
+license = "GPL 2 or later"
+used-by = ["Lock Screen"]
+systems = ["linux"]
+# A part of the system. Others use it without saying so.
+keep = true
+programs = ["fprintd-enroll"]
+
+[packages]
+apt = "fprintd"
+dnf = "fprintd"
+pacman = "fprintd"
+zypper = "fprintd"
+apk = "fprintd"

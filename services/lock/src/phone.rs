@@ -4,10 +4,11 @@
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 
-use crate::draw::{avatar, end, note_card, people};
+use crate::draw::{asked, avatar, end, message, note_card, other_ways, pattern, people};
 use crate::layouts::{self, LAYOUTS, Layout, large};
 use crate::people::Person;
 use crate::talk::Secret;
+use crate::ways::Way;
 use crate::{Mode, Screen};
 
 /// How far a finger has to go up, or not at all, which is a tap
@@ -61,6 +62,8 @@ pub enum Act {
     To(Board),
     /// The next language
     Globe,
+    /// There is no key, only space.
+    Nothing,
 }
 
 /// How wide a key is, compared with a letter, and what it does
@@ -70,6 +73,8 @@ type Key = (f64, Act);
 pub struct Keys {
     pub typed: Secret,
     pub board: Board,
+    /// It is for a PIN, which has nothing but digits.
+    pub is_pin: bool,
     is_large: bool,
     layouts: Vec<&'static Layout>,
     layout: usize,
@@ -80,6 +85,7 @@ impl Default for Keys {
         Self {
             typed: empty(),
             board: Board::Letters,
+            is_pin: false,
             is_large: false,
             layouts: vec![&LAYOUTS[0]],
             layout: 0,
@@ -128,7 +134,7 @@ impl Keys {
             Act::Backspace => drop(self.typed.pop()),
             Act::To(board) => (self.board, self.is_large) = (board, false),
             Act::Globe => self.layout = (self.layout + 1) % self.layouts.len(),
-            Act::Enter => {}
+            Act::Enter | Act::Nothing => {}
         }
     }
 
@@ -147,8 +153,12 @@ impl Keys {
         let mut rows = match board {
             Board::Digits => {
                 let mut rows: Vec<_> = ["123", "456", "789"].map(signs).into();
+                let other = match self.is_pin {
+                    true => Act::Nothing,
+                    false => Act::To(Board::Letters),
+                };
                 rows.push(vec![
-                    (1.0, Act::To(Board::Letters)),
+                    (1.0, other),
                     (1.0, Act::Type('0')),
                     (1.0, Act::Backspace),
                 ]);
@@ -201,6 +211,7 @@ impl Keys {
             Act::To(Board::Signs) => "#+=".to_owned(),
             Act::To(Board::Digits) => "123".to_owned(),
             Act::Globe => "🌐".to_owned(),
+            Act::Nothing => String::new(),
         }
     }
 }
@@ -258,7 +269,8 @@ pub fn all(screen: &Screen) -> Vec<Part> {
         return vec![clock(screen, n, true, &ink), space(n), hint, lift];
     }
     let mut parts = Vec::new();
-    let has_keys = screen.asks_who() || screen.person.is_some() && !screen.is_ready;
+    let has_keys = screen.asks_who()
+        || screen.person.is_some() && !screen.is_ready && screen.way != Way::Pattern;
     let is_greeter = matches!(screen.mode, Mode::Greeter);
     let buttons = |class: &'static str| {
         Part::new("view", format!("end-{n}"), move |id, page| {
@@ -372,19 +384,15 @@ fn one(screen: &Screen, person: &Person, is_low: bool, ink: &Ink, page: &mut Pag
         };
         let props = [val("label", label), val("variant", "primary")];
         page.put("button", &format!("ready-{}", screen.field), &props);
+    } else if screen.way == Way::Pattern {
+        pattern(screen, page);
     } else {
-        let (hint, is_secret) = match &screen.ask {
-            Some((text, is_secret)) => (text.trim().trim_end_matches(':'), *is_secret),
-            None => ("Password", true),
-        };
+        let (hint, is_secret) = asked(screen);
         field(screen, hint, is_secret, ink, page);
     }
     let class = "min-h-6 px-6 flex-row items-center justify-center";
-    page.view("message-row", class, |page| {
-        let (text, is_wrong) = &screen.message;
-        let color = if *is_wrong { ink.text } else { ink.faint };
-        page.text("message", text, &format!("text-sm text-center {color}"));
-    });
+    message(screen, class, (ink.text, ink.faint), page);
+    other_ways(screen, page);
 }
 
 /// What was typed. Of a password, others only get to know how long it is.
@@ -500,6 +508,9 @@ fn key(
         ),
         val("events", "pointerdown"),
     ];
+    if act == Act::Nothing {
+        return page.view(id, &format!("w-[{wide:.1}px] h-[{high:.0}px]"), |_| ());
+    }
     let is_plain = matches!(act, Act::Type(_));
     let (color, text) = match act {
         Act::Enter => ("bg-accent", "text-on-accent"),

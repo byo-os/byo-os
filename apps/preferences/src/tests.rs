@@ -840,6 +840,7 @@ fn all_pages() {
     );
     t.send("!change 3 set-appearance-app-icon-shape value=circle");
     t.send(ACCOUNT);
+    t.send("+locker lock:screen ways=\"pin=none\\npattern=none\\nfingerprint=none\\nkey=none\\nface=none\" keys=\"\"");
     for &(page, row, label, _) in &pages::SETTINGS {
         // Only a phone has it.
         device::set(WINDOW, page == home::NAME);
@@ -1501,6 +1502,33 @@ fn speech() {
         &t.send("!change 0 opt-dictation-engine value=live"),
         "+select opt-dictation-live-model",
     );
+}
+
+#[test]
+fn ways_to_unlock() {
+    let mut t = Test::with_settings();
+    t.send("!activate 0 to-lock");
+    let ways = "pin=set\\npattern=none\\nfingerprint=unavailable\\nkey=set\\nface=missing";
+    let out = t.send(&format!(
+        "+locker lock:screen ways=\"{ways}\" keys=\"01ff=YubiKey 5\""
+    ));
+    has(&out, "+button unlock-off-pin");
+    has(&out, "No fingerprint reader was found");
+    has_not(&out, "unlock-set-fingerprint");
+    has(&out, "YubiKey 5");
+    let out = t.send("!press 0 unlock-set-face seat=c:s");
+    has(&out, ".set-up lock:screen way=face");
+    has(&out, ":settings");
+    has(
+        &t.send("!press 0 unlock-off-pin"),
+        ".forget lock:screen way=pin",
+    );
+    has(
+        &t.send("!press 0 unlock-gone-01ff"),
+        ".forget lock:screen way=key key=01ff",
+    );
+    let out = t.send("@locker lock:screen ways=\"pin=none\" keys=\"\"");
+    has_not(&out, "+button unlock-off-pin");
 }
 
 #[test]

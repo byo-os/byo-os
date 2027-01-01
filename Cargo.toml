@@ -79,6 +79,7 @@ members = [
     "libs/byo-macros",
     "libs/cameras",
     "libs/codes",
+    "libs/faces",
     "libs/kit",
     "libs/conversion",
     "libs/feeds",
@@ -152,6 +153,7 @@ byo = { path = "libs/byo" }
 byo-acp = { path = "libs/acp" }
 byo-cameras = { path = "libs/cameras" }
 byo-codes = { path = "libs/codes" }
+byo-faces = { path = "libs/faces" }
 byo-kit = { path = "libs/kit" }
 byo-feeds = { path = "libs/feeds" }
 byo-buffer-feeds = { path = "services/feeds" }
