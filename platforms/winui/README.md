@@ -19,7 +19,8 @@ It needs the Windows App Runtime 2, which isn't a part of Windows. If it is miss
 | `writer.rs`, `draft.rs` | Input methods |
 | `ask.rs`, `draft.rs`, `order.rs`, `plan.rs`, `tiles.rs`, `typing.rs`, `values.rs` | What can be tested without Windows |
 
-- **XAML calls back** in the middle of calls. So what listens only puts something on a list, and a step takes it from there.
+- **XAML calls back** in the middle of calls. So what listens only puts something on a list, and a step takes it from there. Nothing else may be done while XAML lays out or
+  draws (`Loaded`, `Rendering`): as soon as something there has an event for others, it ends the program with 0xc000027b.
 - **Drawing**: controls are elements of XAML. All that we draw between two of them shares one element with tiles, so things are in the right order, and only tiles with something new are drawn again. The color of the window is left out, so one
   sees Mica there, as also behind the title bar, of which Windows only draws the buttons.
 - **The focus** is the engine's. XAML gets it on the same control, or else on the content.
