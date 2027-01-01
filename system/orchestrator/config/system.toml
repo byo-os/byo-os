@@ -218,7 +218,14 @@ profile = "input"
 [[process]]
 name = "keyboard"
 command = "cargo run -p byo-keyboard"
-rules = ["allow make ime,keyboard", "allow ask view,text,layer,tty?text,focus,text-context,move,reveal"]
+rules = [
+  "allow make   ime,keyboard",
+  "allow ask    view,text,layer,tty?text,compose,focus,text-context,move,select,reveal,paste",
+  # Its trackpad is the mouse of this computer.
+  "allow ask    pointer?point,press,release,scroll to compositor",
+  "allow ask    writing-tools?write",
+  "allow ask    dictation?start,stop",
+]
 
 # Reads text aloud
 [[process]]

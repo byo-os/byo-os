@@ -333,7 +333,7 @@ the apps. It makes an `ime`, and gets the events for it:
   ```
 
   With `around=200`, `before` and `after` have at most so many characters, as a text can be long. The flag `multiline` says that there can be
-  several lines, and `enter` and `capitals` are those of the field. If nothing can be typed there, the answer has `error`. It can still have
+  several lines, and `enter`, `capitals` and `spelling` are those of the field. If nothing can be typed there, the answer has `error`. It can still have
   `selected` and `caret`, which dictionaries use.
 
 - It draws its own candidates. `?measure` of the caret says where, with `index` if there is a

@@ -692,7 +692,7 @@ impl Daemon {
         ];
         // For the return key and capital letters of a keyboard on the screen
         answer.extend(field.editor.is_multiline.then(|| Prop::flag("multiline")));
-        for name in ["enter", "capitals"] {
+        for name in ["enter", "capitals", "spelling"] {
             answer.extend(field.said(name).map(|v| Prop::val(name, v)));
         }
         em.frame(|em| em.response("text-context", seq, &answer))

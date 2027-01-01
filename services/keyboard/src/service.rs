@@ -3,6 +3,7 @@
 //! Its keys work like those of any other: they go through the input methods, to whatever has the focus. Pressing them
 //! doesn't change that.
 
+use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
@@ -14,25 +15,27 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page as Out, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
 
-use crate::board::{Act, Board, CANDIDATES, Key, Page, Purpose, Sign, Wants};
+use crate::board::{Above, Act, Board, CANDIDATES, Key, Page, Purpose, Sign, Spot, Wants};
 use crate::desk::{self, Around, Desk};
 use crate::draw::{self, Look, Popup, ShiftLook};
 use crate::field::{Capitals, Field};
+use crate::full;
 use crate::layouts::{self, Layout};
+use crate::mods::{Held, Mod, Mods};
+use crate::pads::{self, Pad};
+use crate::stickers;
+use crate::settings::{self, Modifiers, Options, SETTINGS, Show};
+use crate::track::Track;
+use crate::words::{self, Library};
 
-/// The settings, in the domain `keyboard`, and what they are by default
-pub const SETTINGS: [(&str, &str); 9] = [
-    ("show", "auto"),
-    ("layouts", "auto"),
-    ("size", "normal"),
-    ("capitals", "true"),
-    ("full-stops", "true"),
-    ("previews", "true"),
-    // The panel on a desktop: whether it is there, how wide it is, and whether it has F1 and so on
-    ("panel", "false"),
-    ("panel-width", ""),
-    ("function-keys", "false"),
-];
+mod helping;
+mod touching;
+mod typing;
+mod writing;
+
+use helping::Change;
+use touching::{Choices, Selecting};
+use writing::{Nine, Offer, Word};
 
 /// How long a key is held until it does something else
 const HOLD: Duration = Duration::from_millis(380);
@@ -55,6 +58,9 @@ const SETTLED: Duration = Duration::from_millis(90);
 /// How often someone looks whether the caret is elsewhere, as nobody says so
 const LOOKS_AGAIN: Duration = Duration::from_millis(1000);
 
+/// How long the same key goes on to its next letter
+const TURNS: Duration = Duration::from_millis(900);
+
 /// How long a window takes to get to another screen
 const HANDED_OVER: Duration = Duration::from_millis(600);
 
@@ -66,6 +72,7 @@ pub const KEYS: &str = "screen-keys";
 const IME: &str = "screen-ime";
 const SPACE: &str = "space";
 const TRAY: &str = "tray";
+const STICKER: &str = "sticker";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Shift {
@@ -76,15 +83,6 @@ enum Shift {
     Locked,
 }
 
-/// When it is there
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Show {
-    /// On a phone, and if someone has touched the field
-    Auto,
-    Always,
-    Never,
-}
-
 #[derive(Debug, Clone, PartialEq)]
 enum Doing {
     /// It is on a key, which counts once it is released. If it is held until then, that means something else.
@@ -92,18 +90,32 @@ enum Doing {
         key: Option<Key>,
         held_at: Option<Instant>,
     },
-    /// Backspace, which counts at once
-    Repeating { next: Instant, count: u32 },
+    /// A key that counts at once, and again while it is held
+    Repeating {
+        name: &'static str,
+        next: Instant,
+        count: u32,
+    },
+    /// It draws a word.
+    Drawing { path: Vec<(f64, f64)> },
     /// Shift is held. Whether something was typed since
     Shifting { is_used: bool },
     /// It has pressed the key for other keys, and can go on to one of them. Those before it are back then.
     Paging,
     /// The caret follows it.
     Moving { last: (f64, f64) },
+    /// It selects, while another one moves the caret.
+    Selecting,
+    /// All of it follows it.
+    Carrying {
+        /// On the screen
+        from: (f64, f64),
+        start: (f64, f64),
+    },
     /// It chooses one of what is above it.
     Choosing {
         popup: Popup,
-        signs: Vec<Sign>,
+        choices: Choices,
         key: Key,
     },
     /// Whatever it does means nothing any more.
@@ -119,6 +131,22 @@ struct Finger {
     doing: Doing,
     /// The keys that come back once it has typed something
     back_to: Option<Page>,
+}
+
+/// A key that goes through its letters
+#[derive(Debug, Clone)]
+struct Turn {
+    all: String,
+    index: usize,
+    is_large: bool,
+    until: Instant,
+}
+
+/// What an app offers for one of its fields, and what the text there is an answer to
+#[derive(Debug, Clone, Default)]
+struct Hints {
+    words: Vec<String>,
+    phrases: Vec<String>,
 }
 
 /// The source of `byo-input` with accents for real keyboards. Here, letters are held for those.
@@ -164,12 +192,10 @@ pub struct Service {
     /// The one that is used now, which can be known before the others
     source: Option<String>,
     // The settings
-    show: Show,
+    options: Options,
     layouts: Option<Vec<&'static Layout>>,
-    scale: f64,
-    has_capitals: bool,
-    has_full_stops: bool,
-    has_previews: bool,
+    /// Words that someone doesn't want to see again, one per line
+    never: String,
     // What someone does
     /// What has the focus, the last one on top
     fields: Vec<Field>,
@@ -192,6 +218,39 @@ pub struct Service {
     /// The one that was used before a field that wants Latin letters
     left: Option<usize>,
     fingers: Vec<Finger>,
+    /// Ctrl and so on
+    mods: Mods,
+    /// One that waits for its letter
+    accent: Option<char>,
+    selecting: Selecting,
+    /// Where someone is moving it to
+    carried: Option<(f64, f64)>,
+    track: Track,
+    // Words
+    library: Library,
+    word: Word,
+    nine: Nine,
+    offers: Vec<Offer>,
+    /// The letters that can come after the word before them
+    likely: Option<(String, HashMap<char, f64>)>,
+    /// By the field that they are for, and which object it was
+    hints: HashMap<String, Hints>,
+    hints_of: HashMap<String, String>,
+    emoji: String,
+    turning: Option<Turn>,
+    /// The last one that was typed with a few keys
+    kana: Option<char>,
+    /// Others can write what someone says, or change the text.
+    can_dictate: bool,
+    is_dictating: bool,
+    has_tools: bool,
+    /// A text that someone has chosen to have changed
+    change: Option<Change>,
+    /// Paths of images, and the one that was used last
+    stickers: Vec<String>,
+    stuck: Option<String>,
+    /// A list that stays until something in it is chosen
+    opened: Option<(Popup, Choices)>,
     /// The last key was a space, at that time.
     spaced_at: Option<Instant>,
     /// Letters above keys that aren't pressed any more
@@ -205,16 +264,17 @@ pub struct Service {
     now: Instant,
     // What others know
     has_frame: bool,
-    has_pad: bool,
+    has_board: bool,
     seat: String,
     /// It has come to another screen since it was last seen.
     has_jumped: bool,
     /// The screen that it is on, unless that is the main one
     placed_on: Option<String>,
     placed: Vec<Prop>,
-    padded: Vec<Prop>,
+    panes: Parts,
     reserved: Option<Vec<Prop>>,
-    keys: Parts,
+    /// For each of the parts that it can have
+    keys: [Parts; 2],
     grid: Parts,
     above: Parts,
     pub desk: Desk,
@@ -264,7 +324,7 @@ fn choices(sources: &[String], layouts: &[&'static Layout]) -> Vec<Choice> {
 
 impl Service {
     /// `xkb` is what the keyboards of the computer have, and `language` its own one, until someone says more.
-    pub fn new(out: SharedOut, xkb: String, language: String) -> Self {
+    pub fn new(out: SharedOut, xkb: String, language: String, library: Library) -> Self {
         let layouts = layouts::with_latin(layouts::guess(&xkb, &language));
         let choices = choices(&[], &layouts);
         Self {
@@ -280,12 +340,9 @@ impl Service {
             language,
             sources: Vec::new(),
             source: None,
-            show: Show::Auto,
+            options: Options::default(),
             layouts: None,
-            scale: 1.0,
-            has_capitals: true,
-            has_full_stops: true,
-            has_previews: true,
+            never: String::new(),
             fields: Vec::new(),
             was_touched: false,
             has_keys: false,
@@ -301,6 +358,28 @@ impl Service {
             choice: 0,
             left: None,
             fingers: Vec::new(),
+            mods: Mods::default(),
+            accent: None,
+            selecting: Selecting::default(),
+            carried: None,
+            track: Track::default(),
+            library,
+            word: Word::default(),
+            nine: Nine::default(),
+            offers: Vec::new(),
+            likely: None,
+            hints: HashMap::new(),
+            hints_of: HashMap::new(),
+            emoji: String::new(),
+            turning: None,
+            kana: None,
+            can_dictate: false,
+            is_dictating: false,
+            has_tools: false,
+            change: None,
+            stickers: Vec::new(),
+            stuck: None,
+            opened: None,
             spaced_at: None,
             lingering: Vec::new(),
             asks_at: None,
@@ -309,14 +388,14 @@ impl Service {
             seq: 0,
             now: Instant::now(),
             has_frame: false,
-            has_pad: false,
+            has_board: false,
             seat: String::new(),
             placed_on: None,
             has_jumped: false,
             placed: Vec::new(),
-            padded: Vec::new(),
+            panes: Parts::default(),
             reserved: None,
-            keys: Parts::default(),
+            keys: Default::default(),
             grid: Parts::default(),
             above: Parts::default(),
             desk: Desk::default(),
@@ -334,6 +413,9 @@ impl Service {
                 "screen",
                 "window-info",
                 "key-bindings",
+                "typing-hints",
+                "dictation",
+                "writing-tools",
             ])?;
             for (key, default) in SETTINGS {
                 let props = [
@@ -350,7 +432,7 @@ impl Service {
 
     /// Learn what has the focus, and have keys, but only if it can ever be there.
     fn update_frame(&mut self) {
-        let is_wanted = self.show != Show::Never || self.desk.is_open;
+        let is_wanted = self.options.show != Show::Never || self.desk.is_open;
         if is_wanted == self.has_frame {
             return;
         }
@@ -367,11 +449,12 @@ impl Service {
         self.fields.clear();
         self.fingers.clear();
         self.is_shown = false;
-        self.has_pad = false;
-        self.keys.clear();
+        self.has_board = false;
+        self.keys.iter_mut().for_each(Parts::clear);
+        self.panes.clear();
         self.grid.clear();
         self.above.clear();
-        (self.placed, self.padded) = (Vec::new(), Vec::new());
+        self.placed = Vec::new();
         self.seat.clear();
         self.placed_on = None;
         self.out.batch(|em| {
@@ -386,33 +469,24 @@ impl Service {
     }
 
     fn set(&mut self, key: &str, value: &str) {
-        let is_on = value != "false";
-        match key {
-            "show" => {
-                self.show = match value {
-                    "always" => Show::Always,
-                    "never" => Show::Never,
-                    _ => Show::Auto,
-                };
-                self.update_frame();
+        if self.options.set(key, value) {
+            match key {
+                "show" => self.update_frame(),
+                "capitals" => self.update_shift(),
+                "function-keys" => self.desk.has_functions = value == "true",
+                _ => {}
             }
+            self.update_words();
+        }
+        match key {
             "layouts" => {
                 self.layouts = layouts::parse(value);
                 self.update_choices();
             }
-            "size" => {
-                self.scale = match value {
-                    "small" => 0.88,
-                    "large" => 1.14,
-                    _ => 1.0,
-                }
+            "never" => {
+                self.never = value.to_owned();
+                self.library.learned.set_never(value);
             }
-            "capitals" => {
-                self.has_capitals = is_on;
-                self.update_shift();
-            }
-            "full-stops" => self.has_full_stops = is_on,
-            "previews" => self.has_previews = is_on,
             "panel" => {
                 self.desk.is_open = value == "true";
                 if !self.desk.is_open {
@@ -421,9 +495,19 @@ impl Service {
                 self.update_frame();
             }
             "panel-width" => self.desk.width = value.parse().ok().filter(|w: &f64| w.is_finite()),
-            "function-keys" => self.desk.has_functions = value == "true",
+            "panel-place" => self.desk.spot = desk::Spot::parse(value),
+            "panel-trackpad" => self.desk.has_track = value == "true",
+            "panel-keys" => self.desk.extra = settings::extra(value),
             _ => {}
         }
+        self.update_languages();
+    }
+
+    /// Something was chosen here, not in the settings.
+    fn choose_setting(&self, key: &str, value: &str) {
+        let props = [val("value", value)];
+        let id = format!("set-{key}");
+        self.out.batch(|em| em.message("set", &id, &props));
     }
 
     // -- Languages ---------------------------------------------------------------
@@ -618,8 +702,12 @@ impl Service {
         if self.measured.is_some() && !self.is_shown {
             return false;
         }
-        let may = match self.show {
-            Show::Never => false,
+        // It is there for its trackpad and its shortcuts, too.
+        if self.options.show == Show::Pinned && self.screen.0 > 0.0 {
+            return !self.is_dismissed;
+        }
+        let may = match self.options.show {
+            Show::Never | Show::Pinned => false,
             Show::Always => true,
             Show::Auto => self.was_touched || (self.is_phone() && !self.has_keys),
         };
@@ -653,6 +741,8 @@ impl Service {
         self.lingering.clear();
         self.page = Page::Letters;
         self.shift = Shift::Off;
+        self.mods.release_all(&self.out);
+        self.accent = None;
     }
 
     fn focus(&mut self, props: &[Prop]) {
@@ -693,6 +783,12 @@ impl Service {
     fn changed_field(&mut self) {
         self.drop_fingers();
         self.find_letters();
+        self.update_languages();
+        self.mods.release_all(&self.out);
+        // The compositor has made text of what wasn't finished.
+        (self.nine, self.turning, self.accent) = (Nine::default(), None, None);
+        self.word.clear();
+        self.offers.clear();
         self.page = Page::Letters;
         self.shift = Shift::Off;
         self.has_declined = false;
@@ -727,126 +823,6 @@ impl Service {
     }
 
     // -- Text ----------------------------------------------------------------------
-
-    /// The field hears of this before anything that is typed next.
-    fn return_focus(&self) {
-        // Someone who scrolls through the emoji has given them the keys.
-        if self.page == Page::Emoji
-            && let Some(field) = self.field()
-        {
-            let seat = [val("seat", &*field.seat)];
-            self.out
-                .batch(|em| em.message("focus", &field.target, &seat));
-        }
-    }
-
-    fn press(&self, key: &str, sign: &Sign, repeats: bool, releases: bool) {
-        self.return_focus();
-        let mut props = vec![val("key", key)];
-        if !sign.code.is_empty() {
-            props.push(val("code", &*sign.code));
-        }
-        flag_if(&mut props, "mod-shift", sign.has_shift);
-        let mut down = props.clone();
-        if !sign.text.is_empty() {
-            down.push(val("text", &*sign.text));
-        }
-        flag_if(&mut down, "repeat", repeats);
-        self.out.batch(|em| {
-            em.message("keydown", KEYS, &down)?;
-            match releases {
-                true => em.message("keyup", KEYS, &props),
-                false => Ok(()),
-            }
-        });
-    }
-
-    /// A key that types nothing itself
-    fn press_named(&self, key: &str) {
-        let sign = Sign {
-            code: key.to_owned(),
-            ..Sign::default()
-        };
-        self.press(key, &sign, false, true);
-    }
-
-    fn type_sign(&mut self, sign: &Sign) {
-        let mut chars = sign.text.chars();
-        // What isn't a single character has no name as a key.
-        let key = match (chars.next(), chars.next()) {
-            (Some(_), None) => sign.text.as_str(),
-            _ => "Unidentified",
-        };
-        self.press(key, sign, false, true);
-        self.typed(&sign.text);
-        if self.page == Page::Numbers && sign.text == "'" && self.layout().is_plain() {
-            // It is in the middle of a word.
-            self.page = Page::Letters;
-        }
-    }
-
-    fn typed(&mut self, text: &str) {
-        self.has_declined = false;
-        self.spaced_at = None;
-        let is_plain = self.choice().is_plain();
-        if let Some(field) = self.fields.last_mut() {
-            match is_plain {
-                true => field.typed(text),
-                // An input method makes something else of it.
-                false => field.before = None,
-            }
-        }
-        self.look_later();
-        // Whoever holds Shift gets more capital letters.
-        let mut is_held = false;
-        for finger in &mut self.fingers {
-            if let Doing::Shifting { is_used } = &mut finger.doing {
-                (*is_used, is_held) = (true, true);
-            }
-        }
-        if !is_held && self.shift == Shift::Once {
-            self.shift = Shift::Off;
-        }
-        self.update_shift();
-    }
-
-    fn type_space(&mut self) {
-        let is_plain = self.choice().is_plain();
-        let is_second = self.spaced_at.is_some_and(|at| self.now - at < TWICE);
-        let can_end = self.field().is_some_and(Field::can_end);
-        let has_stop = self.has_full_stops && !self.layout().stop.is_empty();
-        if is_second && can_end && is_plain && has_stop {
-            // As keys, so that it can't overtake the first space.
-            self.press_named("Backspace");
-            if let Some(field) = self.fields.last_mut() {
-                field.deleted();
-            }
-            let stop = self.layout().stop;
-            self.type_sign(&Sign::of_text(stop));
-        }
-        let space = Sign {
-            text: " ".to_owned(),
-            code: "Space".to_owned(),
-            ..Sign::default()
-        };
-        self.press(" ", &space, false, true);
-        self.typed(" ");
-        self.spaced_at = Some(self.now);
-        if matches!(self.page, Page::Numbers | Page::Symbols) {
-            self.page = Page::Letters;
-        }
-    }
-
-    /// Begin a sentence with a capital letter, unless someone wants something else.
-    fn update_shift(&mut self) {
-        if matches!(self.shift, Shift::Once | Shift::Locked) {
-            return;
-        }
-        let is_start = self.field().is_some_and(Field::is_at_start);
-        let is_wanted =
-            self.has_capitals && is_start && !self.has_declined && self.layout().has_capitals();
-        self.shift = if is_wanted { Shift::Auto } else { Shift::Off };
-    }
 
     fn look_later(&mut self) {
         // What someone says until then is about the text before that.
@@ -902,6 +878,7 @@ impl Service {
         field.has_lines = has(props, "multiline");
         field.enter = get(props, "enter").and_then(crate::board::Enter::parse);
         field.capitals = Capitals::parse(get(props, "capitals").unwrap_or_default());
+        field.spells = get(props, "spelling") != Some("off");
         field.hear(get(props, "before").unwrap_or_default());
         if !is_plain {
             field.before = None;
@@ -919,372 +896,7 @@ impl Service {
                 .batch(|em| em.message("reveal", caret, index.as_slice()));
         }
         self.update_shift();
-    }
-
-    /// Move the caret by so many characters and lines.
-    fn move_caret(&mut self, across: i32, down: i32) {
-        let Some(field) = self.field() else {
-            return;
-        };
-        let has_verbs = field.has_text && self.choice().is_plain();
-        let (target, seat) = (field.target.clone(), field.seat.clone());
-        // Without lines, up and down could mean anything.
-        let down = if field.has_lines { down } else { 0 };
-        let steps = [
-            (across, "character", ["ArrowLeft", "ArrowRight"]),
-            (down, "row", ["ArrowUp", "ArrowDown"]),
-        ];
-        for (count, by, keys) in steps {
-            let to = usize::from(count > 0);
-            for _ in 0..count.unsigned_abs() {
-                match has_verbs {
-                    true => {
-                        let props = [
-                            val("by", by),
-                            val("to", ["backward", "forward"][to]),
-                            val("seat", &*seat),
-                        ];
-                        self.out.batch(|em| em.message("move", &target, &props));
-                    }
-                    // An input method may have something there that isn't finished.
-                    false => self.press_named(keys[to]),
-                }
-            }
-        }
-        if let Some(field) = self.fields.last_mut() {
-            field.before = None;
-        }
-    }
-
-    // -- Fingers -------------------------------------------------------------------
-
-    fn wants(&self) -> Wants {
-        let source = self.choice().source;
-        let has_candidates = source.is_some_and(layouts::has_candidates);
-        let is_secret = self.field().is_some_and(Field::is_secret);
-        Wants {
-            screen: self.screen,
-            is_phone: self.is_phone(),
-            scale: self.scale,
-            layout: self.layout(),
-            page: self.page,
-            purpose: self.field().map(|f| f.purpose).unwrap_or_default(),
-            is_shifted: self.shift != Shift::Off,
-            has_globe: self.choices.len() > 1,
-            has_candidates: has_candidates && !is_secret,
-        }
-    }
-
-    /// A finger can already mean the new keys.
-    fn update_board(&mut self) {
-        if self.screen.0 > 0.0 {
-            self.board = Board::new(&self.wants());
-        }
-    }
-
-    /// Do what a key is for, once it is released.
-    fn act(&mut self, act: &Act) {
-        match act {
-            Act::Type(sign) => self.type_sign(sign),
-            Act::Space => self.type_space(),
-            Act::Return => {
-                self.press_named("Enter");
-                self.typed("\n");
-                self.page = Page::Letters;
-            }
-            Act::Page(page) => self.page = *page,
-            Act::Globe => self.choose((self.choice + 1) % self.choices.len().max(1)),
-            Act::Hide => self.is_dismissed = true,
-            Act::Category(index) => self.category = *index,
-            // These counted when they were pressed.
-            Act::Shift | Act::Backspace => {}
-        }
-        self.update_board();
-    }
-
-    /// What a finger is on counts now, as it is released, or as the next one is already there: whoever types with two
-    /// thumbs means the first key first.
-    fn finish(&mut self, index: usize) {
-        let finger = &mut self.fingers[index];
-        let back_to = finger.back_to.take();
-        let doing = std::mem::replace(&mut finger.doing, Doing::Done);
-        let has_typed = match doing {
-            Doing::Pressing { key: Some(key), .. } => {
-                self.linger(&key);
-                self.act(&key.act);
-                matches!(key.act, Act::Type(_))
-            }
-            Doing::Choosing { popup, signs, .. } => {
-                match popup.chosen {
-                    Some(index) if popup.is_list => self.choose(index),
-                    Some(index) => {
-                        if let Some(sign) = signs.get(index) {
-                            self.type_sign(sign);
-                        }
-                    }
-                    None => {}
-                }
-                !popup.is_list
-            }
-            Doing::Repeating { .. } => {
-                self.release_backspace();
-                false
-            }
-            Doing::Shifting { is_used } => {
-                if is_used && self.shift != Shift::Locked {
-                    self.shift = Shift::Off;
-                    self.update_shift();
-                }
-                false
-            }
-            Doing::Moving { .. } => {
-                self.look_later();
-                false
-            }
-            Doing::Pressing { key: None, .. } | Doing::Paging | Doing::Done => false,
-        };
-        if let Some(page) = back_to.filter(|_| has_typed) {
-            self.page = page;
-        }
-        self.update_board();
-    }
-
-    fn release_backspace(&self) {
-        let props = [val("key", "Backspace"), val("code", "Backspace")];
-        self.out.batch(|em| em.message("keyup", KEYS, &props));
-    }
-
-    /// None of them mean anything any more.
-    fn drop_fingers(&mut self) {
-        let is_held = |f: &Finger| matches!(f.doing, Doing::Repeating { .. });
-        if self.fingers.iter().any(is_held) {
-            self.release_backspace();
-        }
-        for finger in &mut self.fingers {
-            finger.doing = Doing::Done;
-        }
-    }
-
-    fn linger(&mut self, key: &Key) {
-        if let Some(label) = self.preview_of(key) {
-            self.lingering.retain(|(old, ..)| old.id != key.id);
-            self.lingering
-                .push((key.clone(), label, self.now + LINGERS));
-        }
-    }
-
-    /// What is shown above a finger on a key
-    fn preview_of(&self, key: &Key) -> Option<String> {
-        let is_secret = self.field().is_some_and(Field::is_secret);
-        // Where keys are large, one sees them next to the finger.
-        let is_small = self.screen.0 < 600.0;
-        match &key.act {
-            Act::Type(sign) if self.has_previews && !is_secret && is_small => {
-                Some(sign.label.clone())
-            }
-            _ => None,
-        }
-    }
-
-    fn press_shift(&mut self) {
-        let is_second = self.shifted_at.is_some_and(|at| self.now - at < TWICE);
-        self.shifted_at = (!is_second).then_some(self.now);
-        self.shift = match self.shift {
-            Shift::Locked => Shift::Off,
-            _ if is_second => Shift::Locked,
-            Shift::Off => Shift::Once,
-            Shift::Auto | Shift::Once => {
-                self.has_declined = true;
-                Shift::Off
-            }
-        };
-    }
-
-    fn backspace(&mut self, repeats: bool) {
-        let sign = Sign {
-            code: "Backspace".to_owned(),
-            ..Sign::default()
-        };
-        self.press("Backspace", &sign, repeats, false);
-        self.has_declined = false;
-        self.spaced_at = None;
-        if let Some(field) = self.fields.last_mut() {
-            field.deleted();
-        }
-        self.look_later();
-        self.update_shift();
-    }
-
-    fn touch(&mut self, id: String, at: (f64, f64)) {
-        for index in 0..self.fingers.len() {
-            let doing = &self.fingers[index].doing;
-            if matches!(doing, Doing::Pressing { .. } | Doing::Choosing { .. }) {
-                self.finish(index);
-            }
-        }
-        self.fingers.retain(|f| f.id != id);
-        let key = self.board.at(at.0, at.1).cloned();
-        let mut back_to = None;
-        let doing = match key.as_ref().map(|k| &k.act) {
-            Some(Act::Shift) => {
-                self.press_shift();
-                Doing::Shifting { is_used: false }
-            }
-            // Emoji come once it is released, as their view would be below the finger.
-            Some(Act::Page(page)) if !key.as_ref().is_some_and(|k| k.is_quiet) => {
-                back_to = Some(std::mem::replace(&mut self.page, *page));
-                Doing::Paging
-            }
-            Some(Act::Backspace) => {
-                self.backspace(false);
-                Doing::Repeating {
-                    next: self.now + REPEATS_AFTER,
-                    count: 0,
-                }
-            }
-            _ => Doing::Pressing {
-                key,
-                held_at: Some(self.now + HOLD),
-            },
-        };
-        self.update_board();
-        self.fingers.push(Finger {
-            id,
-            at,
-            from: at,
-            doing,
-            back_to,
-        });
-    }
-
-    fn slide(&mut self, id: &str, at: (f64, f64)) {
-        let Some(index) = self.fingers.iter().position(|f| f.id == id) else {
-            return;
-        };
-        let place = (
-            at.0 + self.board.x,
-            at.1 + self.screen.1 - self.board.height,
-        );
-        let below = self.board.at(at.0, at.1).cloned();
-        let now = self.now;
-        let finger = &mut self.fingers[index];
-        finger.at = at;
-        let has_moved = (at.0 - finger.from.0).hypot(at.1 - finger.from.1) > 12.0;
-        match &mut finger.doing {
-            Doing::Pressing { key, held_at } => {
-                if key.as_ref().map(|k| &k.id) != below.as_ref().map(|k| &k.id) {
-                    // Those that count when they are pressed weren't.
-                    *key = below.filter(|k| !matches!(k.act, Act::Shift | Act::Backspace));
-                    *held_at = Some(now + HOLD);
-                }
-            }
-            // From Shift or the key for other keys to a letter: it is only for that one.
-            Doing::Shifting { is_used: false } | Doing::Paging => {
-                let is_letter = |k: &Key| matches!(k.act, Act::Type(_));
-                if let Some(key) = below.filter(is_letter).filter(|_| has_moved) {
-                    finger.doing = Doing::Pressing {
-                        key: Some(key),
-                        held_at: Some(now + HOLD),
-                    };
-                }
-            }
-            Doing::Moving { last } => {
-                let steps = |to: f64, from: f64, step: f64| ((to - from) / step).trunc() as i32;
-                let across = steps(at.0, last.0, STEP.0);
-                let down = steps(at.1, last.1, STEP.1);
-                last.0 += f64::from(across) * STEP.0;
-                last.1 += f64::from(down) * STEP.1;
-                self.move_caret(across, down);
-            }
-            Doing::Choosing { popup, .. } => popup.choose(place.0, place.1),
-            _ => {}
-        }
-    }
-
-    fn lift(&mut self, id: &str) {
-        if let Some(index) = self.fingers.iter().position(|f| f.id == id) {
-            self.finish(index);
-            self.fingers.retain(|f| f.id != id);
-        }
-    }
-
-    /// Something else has taken the finger away.
-    fn cancel(&mut self, id: &str) {
-        let Some(index) = self.fingers.iter().position(|f| f.id == id) else {
-            return;
-        };
-        let finger = self.fingers.remove(index);
-        match finger.doing {
-            Doing::Repeating { .. } => self.release_backspace(),
-            Doing::Moving { .. } => self.look_later(),
-            _ => {}
-        }
-        if let Some(page) = finger.back_to {
-            self.page = page;
-        }
-        self.update_board();
-    }
-
-    /// A key was held for a while.
-    fn hold(&mut self, index: usize) {
-        let (key, at) = match &self.fingers[index] {
-            Finger {
-                doing: Doing::Pressing { key: Some(key), .. },
-                at,
-                ..
-            } => (key.clone(), *at),
-            _ => return,
-        };
-        let doing = match &key.act {
-            Act::Space => {
-                // Without a field that says what is in it, arrows do that.
-                Doing::Moving { last: at }
-            }
-            Act::Globe if self.choices.len() > 1 => {
-                let names = self.choices.iter().map(|c| c.layout.name.to_owned());
-                let popup = Popup::new(&key, names.collect(), true, &self.board, self.screen);
-                Doing::Choosing {
-                    popup,
-                    signs: Vec::new(),
-                    key,
-                }
-            }
-            Act::Type(sign) => {
-                let Some(mut signs) = self.variants(sign) else {
-                    return;
-                };
-                let labels = signs.iter().map(|s| s.label.clone()).collect();
-                let mut popup = Popup::new(&key, labels, false, &self.board, self.screen);
-                // The key itself is below the finger, also at the sides of the screen, where the others move on.
-                if let Some(index) = popup.chosen {
-                    signs[..=index].rotate_left(1);
-                    popup.items[..=index].rotate_left(1);
-                }
-                Doing::Choosing { popup, signs, key }
-            }
-            _ => return,
-        };
-        self.fingers[index].doing = doing;
-    }
-
-    /// A key and what is similar to it, if there is anything
-    fn variants(&self, sign: &Sign) -> Option<Vec<Sign>> {
-        let layout = self.layout();
-        if sign.text == ".com" {
-            let own = [layout.domain].into_iter().filter(|d| !d.is_empty());
-            let all = [".com"].into_iter().chain(own).chain([".org", ".net"]);
-            return Some(all.map(Sign::of_text).collect());
-        }
-        let mut chars = sign.text.chars();
-        let one = chars.next().filter(|_| chars.next().is_none())?;
-        // What input methods make of a key has no variants.
-        if self.page == Page::Letters && !layout.is_plain() {
-            return None;
-        }
-        let others = layout.variants(one);
-        let all = others.into_iter().map(Sign::of);
-        let all: Vec<Sign> = [sign.clone()].into_iter().chain(all).collect();
-        (all.len() > 1).then_some(all)
+        self.update_words();
     }
 
     // -- What others say ---------------------------------------------------------------
@@ -1300,6 +912,7 @@ impl Service {
             has_globe: self.choices.len() > 1,
             is_secret: self.field().is_some_and(Field::is_secret),
             screen: main.map_or(place, |s| s.place),
+            screen_id: main.filter(|s| !s.is_main).map(|s| s.id.clone()),
             is_one_of_many: has_others,
         }
     }
@@ -1308,8 +921,7 @@ impl Service {
     fn show_desk(&mut self, is_open: bool) {
         let value = is_open.to_string();
         self.set("panel", &value);
-        let props = [val("value", value)];
-        self.out.batch(|em| em.message("set", "set-panel", &props));
+        self.choose_setting("panel", &value);
     }
 
     /// What happens to the panel. Returns whether it was handled, and whether it goes on with that pointer. `None` if it is
@@ -1330,9 +942,7 @@ impl Service {
             self.choose((self.choice + 1) % self.choices.len().max(1));
         }
         if let Some(width) = done.width {
-            let props = [val("value", width.to_string())];
-            self.out
-                .batch(|em| em.message("set", "set-panel-width", &props));
+            self.choose_setting("panel-width", &width.to_string());
         }
         if done.is_closed {
             self.show_desk(false);
@@ -1347,6 +957,32 @@ impl Service {
             let side = |name| number(props, name).unwrap_or(0.0);
             (side("x"), side("y"))
         };
+        let on_screen = || {
+            let side = |name| number(props, name).unwrap_or(0.0);
+            (side("client-x"), side("client-y"))
+        };
+        // Each part has the keys that are in it.
+        if let Some(index) = (0..2).find(|i| draw::pane_id(*i) == id) {
+            let pane = self.board.panes.get(index).map_or((0.0, 0.0), |p| (p.at.x, p.at.y));
+            let (x, y) = place();
+            let at = (x + pane.0, y + pane.1);
+            match kind {
+                "pointerdown" => {
+                    if get(props, "button").is_none_or(|b| b == "0") {
+                        self.touch(finger(), at, on_screen());
+                    }
+                }
+                "pointermove" => self.slide(&finger(), at, on_screen()),
+                "pointerup" => {
+                    // It can have gone on since the last movement.
+                    self.slide(&finger(), at, on_screen());
+                    self.lift(&finger());
+                }
+                "pointercancel" | "lostpointercapture" => self.cancel(&finger()),
+                _ => {}
+            }
+            return true;
+        }
         match (id, kind) {
             (IME, "focus") => self.focus(props),
             (IME, "blur") => self.blur(props),
@@ -1368,20 +1004,14 @@ impl Service {
                 self.screen = (side("width"), side("height"));
                 self.drop_fingers();
             }
-            ("pad", "pointerdown") => {
-                if get(props, "button").is_none_or(|b| b == "0") {
-                    self.touch(finger(), place());
+            ("track", _) => {
+                self.track.event(kind, props, &self.out, self.now);
+            }
+            (_, "click" | "pointerdown") if id.starts_with("sticker-") => {
+                if kind == "click" {
+                    self.stick(id);
                 }
-                return true;
             }
-            ("pad", "pointermove") => self.slide(&finger(), place()),
-            ("pad", "pointerup") => {
-                // It can have gone on since the last movement.
-                self.slide(&finger(), place());
-                self.lift(&finger());
-            }
-            ("pad", "pointercancel" | "lostpointercapture") => self.cancel(&finger()),
-            ("board", _) => {}
             ("characters", "open") => {
                 let text = get(props, "text").filter(|t| !t.is_empty());
                 if let (Some(text), Some(field)) = (text, self.field()) {
@@ -1392,6 +1022,7 @@ impl Service {
                     self.typed(text);
                 }
             }
+            (_, "click") if id.starts_with("popup-") => self.choose_opened(id),
             (_, "change") => {
                 if let Some(key) = id.strip_prefix("set-") {
                     self.set(key, get(props, "value").unwrap_or_default());
@@ -1438,6 +1069,31 @@ impl Service {
                     self.hear_source(source);
                 }
             }
+            "typing-hints" => {
+                let of = |name| get(props, name).map(|all| all.lines().map(str::to_owned).collect());
+                if let Some(target) = get(props, "for") {
+                    self.hints_of.insert(id.to_owned(), target.to_owned());
+                }
+                let Some(target) = self.hints_of.get(id).cloned() else {
+                    return;
+                };
+                let hints = self.hints.entry(target).or_default();
+                if is_new {
+                    *hints = Hints::default();
+                }
+                hints.words = of("words").unwrap_or(std::mem::take(&mut hints.words));
+                hints.phrases = of("phrases").unwrap_or(std::mem::take(&mut hints.phrases));
+                self.update_words();
+            }
+            "dictation" => {
+                self.can_dictate = true;
+                let old = self.is_dictating.then(String::new);
+                self.is_dictating = has(props, "listening") || !is_new && old.is_some();
+            }
+            "writing-tools" => {
+                let old = self.has_tools.then(String::new);
+                self.has_tools = has(props, "available") || !is_new && old.is_some();
+            }
             _ => {}
         }
     }
@@ -1463,7 +1119,7 @@ impl Service {
                         Some(done) => done,
                         None => (
                             self.event(kind, &id, &props),
-                            (&*id, kind) == ("pad", "pointerdown"),
+                            kind == "pointerdown" && matches!(&*id, "pad" | "pad-2" | "track"),
                         ),
                     };
                     let mut answer = vec![val("handled", is_handled.to_string())];
@@ -1473,10 +1129,20 @@ impl Service {
                 }
                 Command::Response {
                     kind, seq, props, ..
+                } if self.hear_change(kind.as_str(), seq, &props) => {}
+                Command::Response {
+                    kind, seq, props, ..
                 } if kind.as_str() == "text-context" => self.answer(seq, &props),
                 Command::Response {
                     kind, seq, props, ..
                 } if kind.as_str() == "measure" => self.hear_place(seq, &props),
+                Command::Request { kind, seq, .. } if kind.as_str() == "paste" => {
+                    let answer = match &self.stuck {
+                        Some(path) => vec![val("type", stickers::type_of(path)), val("path", &**path)],
+                        None => vec![val("error", "gone")],
+                    };
+                    self.out.batch(|em| em.response("paste", seq, &answer));
+                }
                 Command::Request { kind, seq, .. } => {
                     let error = [val("error", "unhandled")];
                     self.out.batch(|em| em.response(kind.as_str(), seq, &error));
@@ -1489,13 +1155,43 @@ impl Service {
                         self.update_choices();
                     }
                     "appearance" => self.is_main_phone = false,
+                    "typing-hints" => {
+                        if let Some(target) = self.hints_of.remove(&*id) {
+                            self.hints.remove(&target);
+                            self.update_words();
+                        }
+                    }
+                    "dictation" => self.can_dictate = false,
+                    "writing-tools" => self.has_tools = false,
                     _ => {}
                 },
                 _ => {}
             }
             self.update_board();
         }
+        self.update_likely();
         self.update_shown();
+    }
+
+    /// The words of a language were read.
+    pub fn loaded(&mut self, language: &str, words: Option<byo_words::Words>) {
+        self.library.loaded(language, words);
+        self.update_words();
+        self.update_likely();
+        self.update_board();
+    }
+
+    pub fn set_emoji(&mut self, emoji: String) {
+        self.emoji = emoji;
+    }
+
+    pub fn set_stickers(&mut self, stickers: Vec<String>) {
+        self.stickers = stickers;
+    }
+
+    /// What should be kept, before it ends
+    pub fn end(&mut self) {
+        self.library.save();
     }
 
     // -- Time --------------------------------------------------------------------------
@@ -1516,6 +1212,8 @@ impl Service {
             self.asks_at,
             self.measures_at,
             self.desk.next(),
+            self.track.next(),
+            self.library.next(),
         ]
         .into_iter()
         .flatten();
@@ -1526,6 +1224,10 @@ impl Service {
     pub fn wait(&mut self, now: Instant) {
         self.now = now;
         self.desk.wait(&self.out, now);
+        self.track.wait(&self.out, now);
+        if self.library.next().is_some_and(|at| at <= now) {
+            self.library.save();
+        }
         self.lingering.retain(|(.., until)| *until > now);
         for index in 0..self.fingers.len() {
             match self.fingers[index].doing.clone() {
@@ -1537,11 +1239,19 @@ impl Service {
                     self.fingers[index].doing = Doing::Pressing { key, held_at: None };
                     self.hold(index);
                 }
-                Doing::Repeating { next, count } if next <= now => {
-                    self.backspace(true);
+                Doing::Repeating { name, next, count } if next <= now => {
+                    let name = match name {
+                        "Backspace" => self.backspace(true),
+                        "Delete" if !self.board.is_large => self.backspace(true),
+                        name => {
+                            self.press_other(name, true);
+                            name
+                        }
+                    };
                     let (slow, fast) = REPEATS;
                     let wait = slow.saturating_sub(u64::from(count) * 6).max(fast);
                     self.fingers[index].doing = Doing::Repeating {
+                        name,
                         next: now + Duration::from_millis(wait),
                         count: count + 1,
                     };
@@ -1561,7 +1271,7 @@ impl Service {
 
     // -- Showing it --------------------------------------------------------------------
 
-    fn look(&self) -> Look<'_> {
+    fn look<'a>(&'a self, words: &'a [(String, bool)]) -> Look<'a> {
         let field = self.field();
         let is_secret = field.is_some_and(Field::is_secret);
         let pressed = self.fingers.iter().filter_map(|f| match &f.doing {
@@ -1571,7 +1281,14 @@ impl Service {
                 is_known.then_some(key.id.as_str())
             }
             Doing::Choosing { key, .. } => Some(key.id.as_str()),
-            Doing::Repeating { .. } => Some("backspace"),
+            Doing::Repeating { name, .. } => {
+                let is_it = |k: &&Key| match k.act {
+                    Act::Named(other) => other == *name,
+                    Act::Backspace => matches!(*name, "Backspace" | "Delete"),
+                    _ => false,
+                };
+                self.board.keys.iter().find(is_it).map(|k| k.id.as_str())
+            }
             _ => None,
         });
         let layout = self.layout();
@@ -1588,7 +1305,12 @@ impl Service {
             } else {
                 ""
             },
+            page: self.page,
             category: self.category,
+            mods: self.mods,
+            is_mac: self.desk.is_mac,
+            is_forward: self.is_forward(),
+            words,
             is_moving: self
                 .fingers
                 .iter()
@@ -1606,7 +1328,7 @@ impl Service {
         let mut shown: Vec<&str> = Vec::new();
         for finger in &self.fingers {
             if let Doing::Pressing { key: Some(key), .. } = &finger.doing
-                && let Some(label) = self.preview_of(key)
+                && let Some(label) = self.preview_of(key, finger.at, finger.from)
                 && !shown.contains(&key.id.as_str())
             {
                 shown.push(&key.id);
@@ -1619,9 +1341,14 @@ impl Service {
                 add(key, label);
             }
         }
+        if let Some((popup, _)) = &self.opened {
+            parts.push(popup.part("popup", true));
+        }
         for finger in &self.fingers {
-            if let Doing::Choosing { popup, .. } = &finger.doing {
-                parts.push(popup.part("popup"));
+            match &finger.doing {
+                Doing::Choosing { popup, .. } => parts.push(popup.part("popup", false)),
+                Doing::Drawing { path } => parts.push(draw::trail(path, &self.board)),
+                _ => {}
             }
         }
         parts
@@ -1630,12 +1357,22 @@ impl Service {
     fn reserve(&mut self) {
         let new = self.is_shown.then(|| {
             // Windows keep their size, and have that much less of it that isn't covered.
-            let mut props = vec![
-                val("bottom", format!("{:.0}", self.board.height)),
-                flag("keyboard"),
-            ];
+            let takes = self.board.takes;
+            let mut props = vec![val("bottom", format!("{:.0}", takes.bottom)), flag("keyboard")];
+            for (name, size) in [("left", takes.left), ("right", takes.right)] {
+                if size > 0.0 {
+                    props.push(val(name, format!("{size:.0}")));
+                }
+            }
+            // Windows on a phone have that much space at their sides, as next to a camera.
+            flag_if(&mut props, "safe", takes.left + takes.right > 0.0);
             if self.board.has_candidates {
                 props.push(val("candidates", format!("{CANDIDATES:.0}")));
+                // It isn't always as wide as the screen.
+                let width = self.board.panes.first().map_or(self.board.width, |p| p.at.w);
+                let (x, y) = (self.board.x, self.board.y);
+                let at = format!("{x:.0} {y:.0} {width:.0}");
+                props.push(val("candidates-at", at));
             }
             props.extend(self.on.as_deref().map(|id| val("screen", id)));
             props
@@ -1695,39 +1432,42 @@ impl Service {
             self.placed_on = self.on.clone();
             self.has_jumped = true;
         }
-        if !self.has_pad {
-            self.has_pad = true;
+        if !self.has_board {
+            self.has_board = true;
             // Below the screen, so it can come from there. It has no keys before someone needs them.
-            let start = draw::place(&self.board, false, false);
-            let padded = draw::pad(&self.board);
+            let start = draw::place(&self.board, self.screen.1, false, false);
             page.patch_with("view", "all", |page| {
-                page.put_with("view", "board", &start, |page| {
-                    page.put("view", "pad", &padded);
-                });
+                page.put("view", "board", &start);
                 let class = "absolute inset-0 pointer-events-none";
                 page.view("above", class, |_| ());
             });
             page.send(&self.out);
             page = Out::new(());
-            (self.placed, self.padded) = (start, padded.into());
+            self.placed = start;
         }
         // One that isn't needed on another screen doesn't leave there either, it never was there.
         self.has_jumped &= !self.is_shown;
-        let place = draw::place(&self.board, self.is_shown, !self.has_jumped);
+        let place = draw::place(&self.board, self.screen.1, self.is_shown, !self.has_jumped);
         if place != self.placed {
             page.patch("view", "board", &place);
             self.placed = place;
         }
         // While it leaves, it looks as before.
         if self.is_shown {
-            let padded = draw::pad(&self.board);
-            if self.padded != padded {
-                page.patch("view", "pad", &padded);
-                self.padded = padded.into();
+            let words = self.offers.iter();
+            let words = words.map(|o| (o.text.clone(), o.kind == writing::Kind::Correction));
+            let words: Vec<(String, bool)> = words.collect();
+            let look = self.look(&words);
+            let keys = [0, 1].map(|i| draw::keys(&self.board, i, &look));
+            let count = self.board.panes.len();
+            self.panes.update("board", draw::panes(&self.board), &mut page);
+            for (i, keys) in keys.into_iter().enumerate() {
+                match i < count {
+                    true => self.keys[i].update(&draw::pane_id(i), keys, &mut page),
+                    false => self.keys[i].clear(),
+                }
             }
-            let keys = draw::keys(&self.board, &self.look());
-            self.keys.update("pad", keys, &mut page);
-            let grid = draw::emoji(&self.board, self.category);
+            let grid = draw::grid(&self.board, self.page, self.category, &self.stickers);
             self.grid
                 .update("board", grid.into_iter().collect(), &mut page);
         }
@@ -1746,7 +1486,8 @@ impl Service {
         let mut keys = self.board.keys.iter();
         keys.find(|k| match &k.act {
             Act::Type(sign) => sign.label == name,
-            Act::Category(i) => crate::board::CATEGORIES[*i].1 == name,
+            Act::Category(i) => self.page.categories()[*i].1 == name,
+            Act::Pad(pad) => pad.label(false) == name || k.id == name,
             _ => k.id == name,
         })
     }

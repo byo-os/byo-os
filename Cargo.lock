@@ -3277,6 +3277,7 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "byo-kit",
+ "byo-words",
  "tracing",
  "tracing-subscriber",
 ]
@@ -4269,6 +4270,13 @@ dependencies = [
  "byo-kit",
  "tracing",
  "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-words"
+version = "0.1.0"
+dependencies = [
+ "unicode-normalization",
 ]
 
 [[package]]

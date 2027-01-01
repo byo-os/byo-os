@@ -1,7 +1,6 @@
 //! The surface, keyboard and keys for another device. `byo-reach` gets everything there, see `services/reach/REACH.md`.
 
 mod draw;
-mod gestures;
 mod keys;
 
 use std::collections::BTreeMap;
@@ -17,10 +16,11 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::gestures::{Do, Gestures, Phase};
 use byo_kit::scrolls::Scroll;
 use byo_kit::{device, menus};
 
-use gestures::{Do, Gestures, Phase};
+
 use keys::{Mods, Said};
 
 pub const APP: &str = "org.byo.Trackpad";

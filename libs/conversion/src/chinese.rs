@@ -65,6 +65,8 @@ const INITIALS: [&str; 23] = [
 /// Two that mean the same
 const ALIASES: [(&str, &str); 2] = [("lve", "lue"), ("nve", "nue")];
 const LONGEST_SYLLABLE: usize = 6;
+/// Keys with several letters, as on old phones: from `②` for a, b and c to `⑨`. Plain digits are tones.
+const NINE: [&str; 8] = ["abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"];
 const LONGEST_WORD: usize = 16;
 
 /// What it costs if only the beginning of a syllable was typed, and if nothing follows, as it may not be finished
@@ -252,6 +254,13 @@ impl Chinese {
     /// The syllables of what was typed, as it was typed: `xianshi` is `xian` and `shi`, and `nh` is `n` and `h`. Apostrophes
     /// divide them and are left out. What comes out depends on which words there are.
     pub fn split(&self, typed: &str) -> Vec<String> {
+        // Keys with several letters are shown as what comes first was said.
+        if typed.contains(|c| nine(c).is_some())
+            && let Some(first) = self.candidates(typed, 1).first()
+            && let Some(reading) = self.reading(typed, &first.text)
+        {
+            return reading.split(' ').map(str::to_owned).collect();
+        }
         let typed = self.parse(typed);
         let nodes = self.nodes(&typed);
         let mut start = typed.begin;
@@ -368,6 +377,8 @@ impl Chinese {
                     self.latin(&chars, start, begin, &mut edges);
                 } else if zhuyin::place(chars[start]).is_some() {
                     self.zhuyin(&chars, start, &mut edges);
+                } else if nine(chars[start]).is_some() {
+                    self.nine(&chars, start, &mut edges);
                 }
                 edges
             })
@@ -376,6 +387,31 @@ impl Chinese {
             chars,
             begin,
             edges,
+        }
+    }
+
+    /// All syllables that some keys with several letters can stand for
+    fn nine(&self, chars: &[char], start: usize, edges: &mut Vec<Edge>) {
+        let keys: Vec<&str> = chars[start..].iter().map_while(|c| nine(*c)).collect();
+        for (index, name) in self.syllables.iter().enumerate() {
+            let fits = name.chars().zip(&keys).all(|(c, key)| key.contains(c));
+            let (length, count) = (name.len(), keys.len());
+            let is_last = start + count == chars.len();
+            if !fits || (length > count && !is_last) {
+                continue;
+            }
+            let index = index as u16;
+            if length <= count {
+                self.whole(chars, start + length, index, 0, edges);
+            } else {
+                edges.push(Edge {
+                    end: chars.len(),
+                    syllables: index..=index,
+                    tone: 0,
+                    cost: UNFINISHED,
+                    inner: false,
+                });
+            }
         }
     }
 
@@ -982,6 +1018,11 @@ fn follow(typed: &Typed, at: usize, syllables: &[u16], ends: &mut Vec<usize>) ->
         ends.pop();
     }
     None
+}
+
+fn nine(key: char) -> Option<&'static str> {
+    let index = u32::from(key).checked_sub(u32::from('②'))?;
+    NINE.get(index as usize).copied()
 }
 
 fn after_apostrophes(chars: &[char], at: usize) -> usize {

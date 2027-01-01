@@ -6,7 +6,7 @@ use crate::board::{Enter, Purpose};
 const MOST: usize = 200;
 
 /// Something that takes text and has the focus
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct Field {
     pub target: String,
     pub seat: String,
@@ -20,6 +20,9 @@ pub struct Field {
     pub enter: Option<Enter>,
     /// What begins with a capital letter by itself
     pub capitals: Capitals,
+    /// Its words can be wrong, so they can be suggested and corrected. That of a name can't.
+    pub spells: bool,
+    pub corrects: bool,
 }
 
 /// What begins with a capital letter, as the field says it with `capitals`
@@ -52,7 +55,13 @@ impl Field {
             target: target.to_owned(),
             seat: seat.to_owned(),
             purpose,
-            ..Self::default()
+            before: None,
+            has_text: false,
+            has_lines: false,
+            enter: None,
+            capitals: Capitals::default(),
+            spells: true,
+            corrects: !matches!(purpose, Purpose::Search),
         }
     }
 

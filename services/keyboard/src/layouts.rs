@@ -258,7 +258,7 @@ const FOUR_ROWS: &[&str] = &["1234567890", "qwertyuiop", "asdfghjkl;'", "zxcvbnm
 
 /// Those of the sources of `byo-input`, by their names there
 #[rustfmt::skip]
-static SOURCES: [Layout; 6] = [
+pub static SOURCES: [Layout; 6] = [
     Layout { table: "korean", ..places("korean", "한국어", QWERTY, two_sets, true, "₩", ".kr") },
     Layout { table: "korean", ..places("korean-3", "한국어 (세벌식)", FOUR_ROWS, three_sets, true, "₩", ".kr") },
     Layout { table: "japanese", ..places("japanese", "日本語", &["qwertyuiop", "asdfghjkl-", "zxcvbnm"], romaji, true, "¥", ".jp") },
@@ -341,6 +341,17 @@ const VARIANTS: [(char, &str); 40] = [
 ];
 
 impl Layout {
+    /// Those that the language itself uses
+    pub fn own_variants(&self, of: char) -> Vec<char> {
+        let small = of.to_lowercase().next().unwrap_or(of);
+        let own = self.own.iter().find(|(c, _)| *c == small);
+        let own = own.into_iter().flat_map(|(_, all)| all.chars());
+        match of.is_uppercase() {
+            true => own.filter_map(|c| self.large(c)).collect(),
+            false => own.collect(),
+        }
+    }
+
     /// What holding a letter offers, those of the language first. The letter itself isn't among them.
     pub fn variants(&self, of: char) -> Vec<char> {
         let digit = self.digits.chars().position(|d| d == of);
@@ -383,6 +394,16 @@ impl Layout {
     /// Whether sentences begin with another letter
     pub fn has_capitals(&self) -> bool {
         self.is_plain() && self.has_shift && self.shifted.is_empty()
+    }
+
+    /// What separates whole numbers from the rest
+    pub fn decimal(&self) -> char {
+        let language = self.id.split('+').next().unwrap_or_default();
+        match language {
+            "en" | "en-gb" | "es-419" | "de-ch" | "fr-ch" | "he" | "ar" | "fa" | "ur" | "hi" | "th" => '.',
+            _ if !self.is_plain() => '.',
+            _ => ',',
+        }
     }
 
     fn is_turkish(&self) -> bool {
