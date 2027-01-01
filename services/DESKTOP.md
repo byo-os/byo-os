@@ -73,6 +73,7 @@ There is no type for these, as they exist already:
 | `category` | Such as `email.arrived` or `device.added`                             |
 | `transient`| It isn't worth keeping in a list of old ones                          |
 | `default`  | Something happens if one clicks on it                                 |
+| `ui`       | What it draws itself below the text, see [`WIDGETS.md`](widgets/WIDGETS.md#live-activities) |
 
 To change it, change the object. Those who show it should show it anew then only if it was
 replaced with `+`.
@@ -117,6 +118,7 @@ it. The dock shows how far an app is.
 | `app-id`    | The app that it is of                                                |
 | `icon`      | Names for [`byo-icons`](icons/ICONS.md), if there is no such app     |
 | `default`   | A flag: something happens if someone clicks it                       |
+| `ui`, `ui-leading`, `ui-trailing`, `ui-minimal` | What it draws itself, in its row and in the bar, see [Live activities](widgets/WIDGETS.md#live-activities) |
 
 | Event                | Meaning                                                     |
 |----------------------|-------------------------------------------------------------|
@@ -144,6 +146,7 @@ A program that runs without a window, or has something to say about its state:
 - `icon` has names of an [icon](icons/ICONS.md), such as `sf:doc.on.clipboard`, or is a picture, such as `$img(1)`. One with a name looks as
   people have chosen in the settings.
 - `status` is `passive` if it can be hidden, `active`, or `attention`.
+- `ui` is drawn instead of the icon, and can be wider, see [`WIDGETS.md`](widgets/WIDGETS.md#live-activities).
 - `empty` says that there is nothing in it, such as in the clipboard. It can still be clicked, and says so then.
 - `menu-only` means that a click opens the menu, too.
 

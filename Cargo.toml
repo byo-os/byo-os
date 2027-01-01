@@ -144,6 +144,9 @@ members = [
     "services/text",
     "services/toolkits",
     "services/wayland",
+    "services/widgets",
+    "services/widgets/standard",
+    "services/widgets/tiny",
     "services/windows",
 ]
 
@@ -158,6 +161,7 @@ byo-cameras = { path = "libs/cameras" }
 byo-codes = { path = "libs/codes" }
 byo-faces = { path = "libs/faces" }
 byo-kit = { path = "libs/kit" }
+byo-widgets = { path = "services/widgets" }
 byo-feeds = { path = "libs/feeds" }
 byo-buffer-feeds = { path = "services/feeds" }
 byo-link = { path = "libs/link" }

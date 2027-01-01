@@ -1,0 +1,15 @@
+command = "byo-widgets-standard battery"
+
+[[widget]]
+id = "battery"
+name = "Battery"
+about = "How full the battery is, and how long it lasts."
+icon = "sf:battery.100 fd:battery-good"
+sizes = ["small", "mini"]
+
+[[widget]]
+id = "devices"
+name = "Batteries"
+about = "The batteries of this computer, headphones, mice and keyboards."
+icon = "sf:headphones fd:battery-good"
+sizes = ["medium", "small"]

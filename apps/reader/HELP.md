@@ -56,6 +56,10 @@ Choose *Text Appearance* in the toolbar to change the size and colors, and wheth
 
 To have text read aloud, choose *Speak Text* in the menu Article or Go.
 
+## Go on reading from Control Center
+
+The [widget](help:widgets) Continue Reading has the book that you read last, and how far you are.
+
 ## What is sent to servers
 
 The websites you follow are asked for new articles regularly while Reader is open, and see your IP address. Nobody else learns what you follow, read or highlight. To check only when you press ⌘R, open the settings, and choose *Manually*.

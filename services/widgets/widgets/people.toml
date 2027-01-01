@@ -1,0 +1,8 @@
+command = "byo-widgets-standard people"
+
+[[widget]]
+id = "birthdays"
+name = "Birthdays"
+about = "Who in your contacts has a birthday soon."
+icon = "sf:gift.fill fd:x-office-calendar"
+sizes = ["small", "medium"]

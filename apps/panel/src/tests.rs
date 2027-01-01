@@ -749,7 +749,8 @@ fn icons_without_anything_in_them() {
     assert!(out.contains("sf:battery.0 "), "{out}");
 }
 
-/// Three icons of programs, each 30 pixels wide with the space after it, next to a clock with 92 pixels
+/// Three icons of programs, each 30 pixels wide with the space after it, as is the button for the controls, next to a
+/// clock with 92 pixels
 fn three_icons() -> (Panel<Vec<u8>>, Instant) {
     let (mut panel, now) = (panel(), Instant::now());
     let hidden = "!change 0 tray-icons value=\"tasks=hide\\nnotifications=hide\"";
@@ -757,7 +758,8 @@ fn three_icons() -> (Panel<Vec<u8>>, Instant) {
     let items = "+tray-item x:a app-id=a +tray-item x:b app-id=b +tray-item x:c app-id=c";
     feed(&mut panel, items, now);
     let sizes = "!resize 0 slot-t1 width=26 !resize 1 slot-t2 width=26 !resize 2 slot-t3 width=26
-        !resize 3 time width=92 !resize 4 bar width=1000 !resize 5 menus width=200";
+        !resize 3 time width=92 !resize 4 bar width=1030 !resize 5 menus width=200
+        !resize 50 slot-controls width=26";
     feed(&mut panel, sizes, now);
     (panel, now)
 }
@@ -774,7 +776,7 @@ fn icons_that_there_is_no_space_for() {
         !resize 6 slot-t4 width=26 !resize 7 slot-t5 width=26";
     feed(&mut panel, more, now);
     assert_eq!(rest(&panel), 0);
-    // The bar has 892 pixels without the clock. The icons take 150, and the space before them 12.
+    // The bar has 892 pixels without the clock and the controls. The icons take 150, and the space before them 12.
     let menus = |panel: &mut Panel<Vec<u8>>, width: u32| {
         let out = feed(panel, &format!("!resize 0 menus width={width}"), now);
         (rest(panel), out)
@@ -791,8 +793,8 @@ fn icons_that_there_is_no_space_for() {
     let (count, out) = menus(&mut panel, 714);
     assert_eq!(count, 0, "{out}");
     assert!(out.contains("-view slot-more") && !out.contains("-view tray-"));
-    // Menus don't get everything.
-    assert_eq!(menus(&mut panel, 3000).0, 2);
+    // Menus don't get everything. The button for the controls has to fit, too.
+    assert_eq!(menus(&mut panel, 3000).0, 3);
 
     let out = feed(&mut panel, "!click 0 more", now);
     assert!(out.contains("@view rest class=\"absolute"), "{out}");
@@ -1623,4 +1625,102 @@ fn tiles_look_pressed() {
     // Others don't have that.
     let out = feed(&mut panel, "!pointerdown 0 phone-behind", now);
     assert!(!out.contains("phone-behind-back"), "{out}");
+}
+
+const TIMER: &str = "+task w:timer title=Tea state=running ui='+text a content=x' ui-leading='+icon i name=sf:timer'
+    ui-trailing='+text t content=5' ui-minimal='+text m content=5'";
+
+#[test]
+fn what_goes_on_is_in_the_bar() {
+    let now = Instant::now();
+    let mut panel = panel();
+    let screen = "+screen c:one main x=0 y=0 width=1440 height=900";
+    feed(&mut panel, screen, now);
+    let out = feed(&mut panel, TIMER, now);
+    assert!(out.contains("@view slot-live { +view live "), "{out}");
+    assert!(
+        out.contains("+widget-view live-leading of=w:timer part=ui-leading dark"),
+        "{out}"
+    );
+    assert!(
+        out.contains("+widget-view live-trailing of=w:timer part=ui-trailing dark"),
+        "{out}"
+    );
+    // Its row has only our buttons besides.
+    let out = feed(&mut panel, "!click 0 live", now);
+    assert!(panel.are_tasks_open);
+    assert!(out.contains("-ui of=w:timer part=ui "), "{out}");
+    assert!(!out.contains("-status "), "{out}");
+    // With two, each has one side.
+    let out = feed(
+        &mut panel,
+        "+task w:other state=running ui-minimal='+text m content=1'",
+        now,
+    );
+    assert!(
+        out.contains("live-leading of=w:other part=ui-minimal"),
+        "{out}"
+    );
+    assert!(
+        out.contains("live-trailing of=w:timer part=ui-minimal"),
+        "{out}"
+    );
+    feed(&mut panel, "-task w:other", now);
+    // Around a camera, it isn't next to the icons any more.
+    let out = feed(
+        &mut panel,
+        &format!("{screen} cutout=\"620 0 200 32\""),
+        now,
+    );
+    assert!(out.contains("-view slot-live"), "{out}");
+    assert!(
+        out.contains("@view live-place { +view live ")
+            && out.contains("left-[556px] top-0 h-[35px]"),
+        "{out}"
+    );
+    let out = feed(&mut panel, "-task w:timer", now);
+    assert!(out.contains("-view live"), "{out}");
+}
+
+#[test]
+fn what_goes_on_is_around_the_camera_of_a_phone() {
+    let now = Instant::now();
+    let mut panel = phone(now);
+    let screen =
+        "+screen c:one main device=phone x=0 y=0 width=390 height=844 cutout=\"150 8 90 30\"";
+    feed(&mut panel, screen, now);
+    let out = feed(&mut panel, TIMER, now);
+    assert!(out.contains("@view phone-gap class=\"w-[174px]"), "{out}");
+    assert!(
+        out.contains("@view phone-gap { +view live ")
+            && out.contains("absolute top-[5px] h-[36px]"),
+        "{out}"
+    );
+    let out = feed(&mut panel, "!click 0 live", now);
+    assert!(out.contains("task-") && out.contains("part=ui "), "{out}");
+    let out = feed(&mut panel, "-task w:timer", now);
+    assert!(out.contains("@view phone-gap class=\"w-[90px]"), "{out}");
+}
+
+#[test]
+fn others_draw_widgets_and_parts_of_ours() {
+    let now = Instant::now();
+    let mut panel = panel();
+    let out = feed(&mut panel, "!click 0 controls", now);
+    assert!(
+        out.contains("+widget-board ctl-widgets place=control-center"),
+        "{out}"
+    );
+    let out = feed(
+        &mut panel,
+        "+tray-item a:t title=cloud ui='+text t content=3'",
+        now,
+    );
+    assert!(out.contains("+widget-view ui-1 of=a:t part=ui"), "{out}");
+    let out = feed(
+        &mut panel,
+        "+notification a:n summary=Hi ui='+text t content=3'",
+        now,
+    );
+    assert!(out.contains("of=a:n part=ui"), "{out}");
 }

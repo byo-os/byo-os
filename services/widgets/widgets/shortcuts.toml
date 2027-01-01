@@ -1,0 +1,9 @@
+command = "byo-widgets-standard shortcuts"
+
+[[widget]]
+id = "apps"
+name = "Apps"
+about = "The apps that you choose."
+icon = "sf:square.grid.2x2.fill fd:view-grid"
+sizes = ["medium", "small"]
+settings = true

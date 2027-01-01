@@ -1,0 +1,8 @@
+command = "byo-widgets-standard backup"
+
+[[widget]]
+id = "status"
+name = "Backup"
+about = "When files were backed up the last time."
+icon = "sf:clock.arrow.circlepath fd:document-revert"
+sizes = ["small"]

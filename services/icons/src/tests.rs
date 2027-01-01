@@ -249,3 +249,39 @@ fn one_can_be_from_another_theme() {
     assert!(other.contains("background-image-color"), "{other}");
     assert_ne!(icons::chosen_symbols(), "NudgeMonochrome");
 }
+
+#[test]
+fn some_are_drawn_by_others() {
+    let (out, written) = test_out();
+    let mut icons = Icons::new(out);
+    say(
+        &mut icons,
+        "+app-icon apps:app-icon-clock name='fd:clock' ?expand 0 a:x kind=icon name=app:clock size=32",
+    );
+    assert!(written().contains("+view i1-in"));
+    say(&mut icons, "+live-icon widgets:live-clock for=clock");
+    let live = written();
+    assert!(live.contains("-view i1-in"), "{live}");
+    assert!(
+        live.contains("+widget-view i1-in icon=clock size=32"),
+        "{live}"
+    );
+    // Another theme shows what it has itself.
+    say(
+        &mut icons,
+        "?expand 1 a:y kind=icon name=app:clock size=32 icon-theme=Nudge",
+    );
+    assert!(!written().contains("widget-view"));
+    say(&mut icons, "+appearance x:look app-icon-shape=circle");
+    let round = written();
+    assert!(
+        round.contains("-widget-view i1-in") && round.contains("shape=circle"),
+        "{round}"
+    );
+    say(&mut icons, "-live-icon widgets:live-clock");
+    let usual = written();
+    assert!(
+        usual.contains("-widget-view i1-in") && usual.contains("+view i1-in"),
+        "{usual}"
+    );
+}

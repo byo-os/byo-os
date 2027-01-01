@@ -1,0 +1,8 @@
+command = "byo-widgets-standard tasks"
+
+[[widget]]
+id = "tasks"
+name = "Tasks"
+about = "What takes a while, such as copying files, and how far it is."
+icon = "sf:list.bullet.rectangle fd:view-list"
+sizes = ["medium", "large"]

@@ -17,6 +17,7 @@ mod pictures;
 mod reading;
 mod settings;
 mod text;
+mod widgets;
 mod words;
 mod work;
 
@@ -1591,6 +1592,10 @@ fn now() -> i64 {
 
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
+    if std::env::args().nth(1).is_some_and(|a| a == "--widgets") {
+        let io = byo::pipes::Io::of_process("reader");
+        std::process::exit(byo_kit::widgets::run(io, "reader", widgets::Widgets));
+    }
     let (sender, inputs) = mpsc::channel();
     let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "reader".into());
     let answers = sender.clone();

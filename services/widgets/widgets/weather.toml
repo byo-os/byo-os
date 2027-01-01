@@ -1,0 +1,21 @@
+command = "byo-widgets-standard weather"
+
+[[widget]]
+id = "forecast"
+name = "Weather"
+about = "The weather now, and during the next hours and days."
+icon = "sf:cloud.sun.fill fd:weather-few-clouds"
+sizes = ["medium", "small", "large", "mini"]
+settings = true
+
+[[widget]]
+id = "sun"
+name = "Sunrise and Sunset"
+about = "When the sun rises and sets, and where it is now."
+icon = "sf:sunset.fill fd:weather-clear"
+sizes = ["small"]
+settings = true
+
+[[icon]]
+app = "byo-forecast"
+widget = "icon"

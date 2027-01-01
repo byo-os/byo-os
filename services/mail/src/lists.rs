@@ -175,9 +175,15 @@ impl Mailer {
             }));
         }
         answer.push(val("count", all.len().to_string()));
-        answer.push(lines("ids", &all, |(account, m, _)| {
+        let limit = get(props, "limit").and_then(|l| l.parse().ok());
+        all.truncate(limit.unwrap_or(usize::MAX));
+        let ids = lines("ids", &all, |(account, m, _)| {
             format!("{account}-{}", m.key)
-        }));
+        });
+        match has(props, "summaries") {
+            true => answer.extend(self.summaries(&[ids])),
+            false => answer.push(ids),
+        }
         Ok(answer)
     }
 

@@ -6,6 +6,7 @@ mod apart;
 mod calendar;
 mod controls;
 mod draw;
+mod live;
 mod menus;
 mod parts;
 mod phone;
@@ -467,6 +468,9 @@ impl<W: Write> Panel<W> {
             return;
         }
         if self.windows_event(kind, view, props, now) || self.floating_event(kind, view, props) {
+            return;
+        }
+        if self.live_event(kind, view) {
             return;
         }
         if self.calendar_event(kind, view, props) {

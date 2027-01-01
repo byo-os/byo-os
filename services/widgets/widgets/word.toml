@@ -1,0 +1,8 @@
+command = "byo-widget-word"
+
+[[widget]]
+id = "day"
+name = "Word of the Day"
+about = "A word worth knowing, every day."
+icon = "sf:character.book.closed.fill fd:accessories-dictionary"
+sizes = ["medium", "small", "large"]

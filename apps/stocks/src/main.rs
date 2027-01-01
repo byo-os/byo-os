@@ -13,6 +13,7 @@ mod sheets;
 mod sources;
 mod store;
 mod web;
+mod widgets;
 mod words;
 
 use std::collections::{HashMap, VecDeque};
@@ -1352,26 +1353,27 @@ fn now() -> i64 {
     Timestamp::now().as_second()
 }
 
-fn main() {
-    tracing_subscriber::fmt().with_writer(io::stderr).init();
-    let (sender, inputs) = mpsc::channel();
-    let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "stocks".into());
-    let answers = sender.clone();
-    let web = web::Curl(move |answer| drop(answers.send(Input::Answer(answer))));
+/// With the files of the user
+fn app(out: SharedOut, client: String, web: Box<dyn Web>) -> App {
     let data = files::data();
     let kept = (
         Lists::load(data.join("lists.json")),
         Store::open(files::cache()),
         Key::load(data.join("alpha-vantage.key")),
     );
-    let out = SharedOut::new(io::stdout());
-    let mut app = App::new(
-        out,
-        client,
-        Box::new(web),
-        kept,
-        (TimeZone::system(), now()),
-    );
+    App::new(out, client, web, kept, (TimeZone::system(), now()))
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    if std::env::args().nth(1).is_some_and(|a| a == "--widgets") {
+        std::process::exit(widgets::run(byo::pipes::Io::of_process("stocks")));
+    }
+    let (sender, inputs) = mpsc::channel();
+    let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "stocks".into());
+    let answers = sender.clone();
+    let web = web::Curl(move |answer| drop(answers.send(Input::Answer(answer))));
+    let mut app = app(SharedOut::new(io::stdout()), client, Box::new(web));
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         drop(sender.send(Input::End));
