@@ -211,9 +211,10 @@ impl Look {
                 "relative w-full max-w-[{width}px] h-[{height}px] shrink min-h-[104px] flex-row items-center justify-center bg-black \
                  rounded-xl overflow-clip"
             );
-            page.view("stage", &class, |page| {
+            let props = [val("class", class), val("clip-corners", "true")];
+            page.put_with("layer", "stage", &props, |page| {
                 // It keeps its shape where there is less space.
-                let class = "absolute inset-0 rounded-xl bg-cover bg-center";
+                let class = format!("absolute left-0 top-0 w-[{width}px] h-[{height}px]");
                 let props = [val("class", class), self.stage.prop("background-image")];
                 page.put("view", "stage-back", &props);
                 page.view("stage-icons", "relative flex-row", |_| ());
