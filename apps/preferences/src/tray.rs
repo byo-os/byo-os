@@ -9,6 +9,7 @@ use byo_kit::order;
 use byo_kit::out::SharedOut;
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
+use byo_kit::{tr, trc};
 
 use crate::parts::{button, row, select};
 use crate::settings::Settings;
@@ -76,7 +77,7 @@ impl Lists {
             return;
         }
         let order = self.ids("kept", &all);
-        card_in_order("kept-apps", "Apps in the dock", &order, page, |page| {
+        card_in_order("kept-apps", tr!("Apps in the dock"), &order, page, |page| {
             for app in &all {
                 let icon = format!("app:{} {UNKNOWN}", text(app, "name"));
                 self.entry("kept", app, None, &icon, page, |_, _| ());
@@ -90,10 +91,11 @@ impl Lists {
             return;
         }
         let order = self.ids("tray", &all);
-        card_in_order("tray-icons", "Menu bar icons", &order, page, |page| {
-            let note = "If there isn’t enough space, icons at the top are hidden first";
-            row("tray-r", "Order", note, page, |page| {
-                button("tray-usual", "Restore Defaults", "default", page);
+        card_in_order("tray-icons", tr!("Menu bar icons"), &order, page, |page| {
+            let note = tr!("If there isn’t enough space, icons at the top are hidden first");
+            // Translators: Which icon comes after which
+            row("tray-r", tr!("Order"), note, page, |page| {
+                button("tray-usual", tr!("Restore Defaults"), "default", page);
             });
             for entry in &all {
                 let of = all.iter().find(|e| text(e, "name") == text(entry, "of"));
@@ -105,9 +107,11 @@ impl Lists {
                 self.entry("tray", entry, of.copied(), icon, page, |id, page| {
                     let modes = text(entry, "modes").split(' ').filter_map(|mode| {
                         let label = match mode {
-                            "show" => "Show",
-                            "needed" => "Only when needed",
-                            "hide" => "Hide",
+                            // Translators: A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+                            "show" => trc!("state", "Show"),
+                            "needed" => tr!("Only when needed"),
+                            // Translators: A choice for an icon in the menu bar: it is never shown
+                            "hide" => trc!("state", "Hide"),
                             _ => return None,
                         };
                         Some(format!("{mode}={label}"))
@@ -150,7 +154,9 @@ impl Lists {
             label => label,
         };
         let label = cut(label, 60);
-        let note = of.map_or(String::new(), |o| format!("In “{}”", text(o, "label")));
+        let note = of.map_or(String::new(), |o| {
+            tr!("In “{name}”", name = text(o, "label"))
+        });
         let of = of.and_then(|of| self.id(start, of));
         let moves = of.as_deref().map_or(Moves::Yes, Moves::With);
         movable_row(&id, moves, (icon, &label, &note), page, |page| {

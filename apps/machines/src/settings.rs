@@ -4,6 +4,7 @@ use std::sync::LazyLock;
 
 use byo_kit::component::{Component, list};
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 pub const DOMAIN: &str = "machines";
 
@@ -13,29 +14,31 @@ pub static CARDS: [Card; 1] = [Card {
         setting(
             "folder",
             "",
-            "Machines folder",
+            tr_later!("Machines folder"),
             "",
-            Control::Folder("Usual folder"),
+            Control::Folder(tr_later!("Default folder for new machines")),
         ),
         setting(
             "when-closed",
             "ask",
-            "Closing the window with running machines",
+            tr_later!("Closing the window with running machines"),
             "",
             Control::Select(&[
-                ("ask", "Ask"),
-                ("keep", "Keeps them running"),
-                ("shut-down", "Shuts them down"),
+                // Translators: An option in the settings: ask each time
+                ("ask", tr_later!("Ask")),
+                ("keep", tr_later!("Keeps them running")),
+                ("shut-down", tr_later!("Shuts them down")),
             ]),
         ),
         setting(
             "command-key",
             "command",
-            "Send ⌘ to machines as",
+            tr_later!("Send ⌘ to machines as"),
             "",
             Control::Select(&[
-                ("command", "Command or Windows key"),
-                ("control", "Control"),
+                ("command", tr_later!("Command or Windows key")),
+                // Translators: The key Ctrl on a keyboard
+                ("control", tr_later!("Control")),
             ]),
         ),
     ],

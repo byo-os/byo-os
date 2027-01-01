@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "Umpan Balik Baru"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "Simpan ke File…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "Laporan Masalah"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "Asisten Umpan Balik"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "Terkait dengan"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "Disertakan dalam laporan. Anda dapat mengubah atau menghapus apa pun di sini."
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "Apa yang sedang Anda lakukan saat itu terjadi"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "Apa yang Anda lakukan, apa yang Anda harapkan, dan apa yang justru terjadi"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "Apa yang ingin Anda lakukan, dan apa yang dapat ditingkatkan"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "Masalah"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "Saran"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "Mengumpulkan detail…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "Layanan “{name}” berhenti tiba-tiba"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "“{app}” ditutup tiba-tiba"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "Jelaskan apa yang terjadi untuk membantu memperbaiki masalah ini."
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "Hanya disertakan jika Anda menyimpan laporan ke file"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "Tangkapan Layar"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "Hapus Tangkapan Layar"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "Laporan ini terlalu panjang untuk GitHub. Persingkat sekitar {count} karakter, atau simpan ke file."
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "Tidak ada yang dikirim sebelum Anda mengonfirmasi."
+
+#. A button that opens the app again that has crashed
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "Buka Lagi"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "Laporkan di GitHub"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "Buang laporan ini?"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "Perubahan Anda akan hilang."
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "Buang"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "Aplikasi tidak dapat dibuka."
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "Halaman tidak dapat dibuka. Simpan laporan ke file sebagai gantinya."
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "Dibuka di browser Anda. Kirimkan laporan di sana."
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "Disimpan sebagai “{name}”."
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "Judul, deskripsi, dan detail dikirim ke GitHub saat halaman dibuka di browser Anda. Laporan menjadi publik saat Anda mengirimkannya di sana, yang memerlukan akun GitHub."
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "Tangkapan layar tidak disertakan."
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "Buka laporan ini di GitHub?"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "Tidak ada aplikasi yang dapat membuka situs web. Simpan laporan ke file sebagai gantinya."
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "Simpan Laporan"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "Tambah Tangkapan Layar"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "Gambar"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "Hanya gambar yang dapat ditambahkan."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "Tangkapan layar bukan gambar."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "Tangkapan layar tidak ada lagi."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "Tangkapan layar terlalu besar."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "Tangkapan layar tidak dapat dibuka."
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "Anda tidak memiliki izin untuk menyimpan di folder ini."
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "Ruang tidak cukup untuk menyimpan laporan."
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "Laporan tidak dapat disimpan: {error}"

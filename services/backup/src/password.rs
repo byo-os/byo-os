@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use std::{fmt, fs, io};
 
 use byo_kit::folders;
+use byo_kit::tr;
 
 /// How the text in a QR code begins
 const START: &str = "byo1:backup:";
@@ -107,7 +108,7 @@ impl Passwords {
             return Ok(password);
         }
         if fs::symlink_metadata(self.path("")).is_ok() {
-            return Err(io::Error::other("the password can’t be read"));
+            return Err(io::Error::other(tr!("the password can’t be read")));
         }
         let password = Password::new()?;
         self.save("", &password)?;

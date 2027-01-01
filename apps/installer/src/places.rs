@@ -27,7 +27,7 @@ const fn language(
     }
 }
 
-/// How dates, numbers and so on are written. Our apps speak English so far, but others have these languages.
+/// How dates, numbers and so on are written. Not all of our apps have all of these, but others do.
 pub const LANGUAGES: [Language; 42] = [
     language("en_US", "English (United States)", "us", "America/New_York"),
     language("en_GB", "English (United Kingdom)", "gb", "Europe/London"),

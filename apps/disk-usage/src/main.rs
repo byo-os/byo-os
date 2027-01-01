@@ -32,6 +32,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::tr;
 use byo_kit::trash;
 use byo_kit::{context, titles};
 
@@ -197,7 +198,14 @@ impl App {
             em.observe_many(&["appearance", "opener"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Disk Usage", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Disk Usage"),
+            &settings::CARDS,
+        );
+        byo_kit::formats::observe(&out);
         settings.start(&out);
         Self {
             out,
@@ -443,7 +451,7 @@ impl App {
         let mut props = vec![
             val(
                 "title",
-                format!("Scanning “{}”", self.title_of(&state.tree, ROOT)),
+                tr!("Scanning “{name}”", name = self.title_of(&state.tree, ROOT)),
             ),
             val("status", words::files(sums.files)),
             val("app-id", APP),
@@ -785,10 +793,10 @@ impl App {
             Some(text) if !text.contains('\n') => Some(text.to_owned()),
             _ => {
                 let name = path.file_name().unwrap_or_default().to_string_lossy();
-                let title = format!("“{}” can’t be opened", draw::plain(&name));
+                let title = tr!("“{name}” can’t be opened", name = draw::plain(&name));
                 self.complain(
                     &title,
-                    "Its name contains characters that aren’t supported.",
+                    tr!("Its name contains characters that aren’t supported."),
                 );
                 None
             }
@@ -836,8 +844,9 @@ impl App {
     fn ask_for_folder(&self) {
         let props = [
             val("mode", "folder"),
-            val("title", "Choose Folder"),
-            val("accept", "Scan"),
+            val("title", tr!("Choose Folder")),
+            // Translators: A button that finds out what takes space in a folder or on a disk
+            val("accept", tr!("Scan")),
             val("folder", byo_kit::folders::home().to_string_lossy()),
             val("parent", "w"),
         ];
@@ -987,9 +996,9 @@ impl App {
             self.choose(choice, true);
         }
         if !step.is_back {
-            self.notice = format!(
-                "Moved “{}” to the Trash. Empty the Trash to free up its space.",
-                draw::plain(&step.name)
+            self.notice = tr!(
+                "Moved “{name}” to the Trash. Empty the Trash to free up its space.",
+                name = draw::plain(&step.name)
             );
         }
         self.renew();
@@ -1421,10 +1430,10 @@ impl App {
                 if let ("open" | "launch", Some(error)) = (kind.as_str(), get(&props, "error")) {
                     tracing::warn!("?{} didn't work: {error}", kind.as_str());
                     let text = match error {
-                        "no-app" => "There’s no app for this kind of file.",
+                        "no-app" => tr!("There’s no app for this kind of file."),
                         _ => "",
                     };
-                    self.complain("Couldn’t open the item", text);
+                    self.complain(tr!("Couldn’t open the item"), text);
                 }
             }
             Command::Message { kind, props, .. } if kind.as_str() == "release" => {
@@ -1452,6 +1461,9 @@ impl App {
     fn input(&mut self, input: Input) -> bool {
         match input {
             Input::Commands(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    self.draw();
+                }
                 return commands.into_iter().all(|c| self.command(c));
             }
             Input::Volumes(volumes) => {

@@ -5,6 +5,7 @@ use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
+use byo_kit::tr;
 use byo_kit::{files, icons};
 use image::codecs::bmp::BmpEncoder;
 use image::codecs::jpeg::JpegEncoder;
@@ -141,29 +142,33 @@ pub fn name_of(path: &Path) -> String {
 
 fn explain(e: &io::Error) -> String {
     match e.kind() {
-        io::ErrorKind::NotFound => "The file no longer exists.".into(),
-        io::ErrorKind::PermissionDenied => "You don’t have permission to access this file.".into(),
-        io::ErrorKind::StorageFull => "The disk is full.".into(),
-        io::ErrorKind::ReadOnlyFilesystem => "The disk is read-only.".into(),
+        io::ErrorKind::NotFound => tr!("The file no longer exists.").into(),
+        io::ErrorKind::PermissionDenied => {
+            tr!("You don’t have permission to access this file.").into()
+        }
+        io::ErrorKind::StorageFull => tr!("The disk is full.").into(),
+        io::ErrorKind::ReadOnlyFilesystem => tr!("The disk is read-only.").into(),
         _ => format!("{e}."),
     }
 }
 
 /// What is in a file, or on the clipboard
 pub fn decode(data: &[u8]) -> Result<Image, String> {
-    let unknown = || "It isn’t an image that Paint can open.".to_owned();
+    let unknown = || tr!("It isn’t an image that Paint can open.").to_owned();
     let (width, height) = icons::dimensions(data).ok_or_else(unknown)?;
     if Format::of_data(data).is_none() && is_drawing(data) {
         return Err(unknown());
     }
     if !can_be(width, height) {
-        return Err(format!(
-            "The image is too large: {width} × {height} pixels."
+        return Err(tr!(
+            "The image is too large: {width} × {height} pixels.",
+            width,
+            height
         ));
     }
-    let picture = icons::decode(data, u32::MAX).ok_or("The image is damaged.")?;
+    let picture = icons::decode(data, u32::MAX).ok_or(tr!("The image is damaged."))?;
     let image = Image::from_bytes(picture.width, picture.height, &picture.rgba);
-    image.ok_or_else(|| "The image is damaged.".to_owned())
+    image.ok_or_else(|| tr!("The image is damaged.").to_owned())
 }
 
 /// SVG has no pixels.
@@ -194,10 +199,10 @@ pub fn open(path: &Path) -> Result<Opened, String> {
     let data = fs::metadata(path).map_err(other)?;
     // Others could have no end.
     if !data.is_file() {
-        return Err("It isn’t a file.".into());
+        return Err(tr!("It isn’t a file.").into());
     }
     if data.len() > LARGEST {
-        return Err("The file is too large.".into());
+        return Err(tr!("The file is too large.").into());
     }
     let mut file = File::open(path).map_err(other)?;
     let stamp = Stamp::new(&file.metadata().map_err(other)?);
@@ -247,9 +252,10 @@ pub fn encode(
         )
     };
     result.map_err(|e| {
-        format!(
-            "The image couldn’t be converted to {}: {e}.",
-            format.label()
+        tr!(
+            "The image couldn’t be converted to {format}: {error}.",
+            format = format.label(),
+            error = e
         )
     })?;
     Ok(out)

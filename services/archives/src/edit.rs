@@ -16,6 +16,7 @@ use crate::formats::{What, list_zip, open_zip, zip_names};
 use crate::job::Job;
 use crate::store::Stamp;
 use crate::trouble::{Result, Trouble};
+use byo_kit::tr;
 
 type Parts = Vec<String>;
 
@@ -110,7 +111,7 @@ pub fn edit(path: &Path, edit: &Edit, job: &mut Job) -> Result<u64> {
         set_quarantine(&unfinished.0, &quarantine);
     }
     if Stamp::of(path)? != stamp {
-        let text = "Another program changed the archive at the same time";
+        let text = tr!("Another program changed the archive at the same time");
         return Err(Trouble::with("failed", text));
     }
     fs::rename(&unfinished.0, path)?;
@@ -184,7 +185,7 @@ fn apply(old: &mut Vec<Old>, edit: &Edit) -> Result<Vec<Parts>> {
             for (from, to) in all {
                 must_exist(old, from)?;
                 if to.starts_with(from) {
-                    let text = "A folder can’t be placed inside itself";
+                    let text = tr!("A folder can’t be placed inside itself");
                     return Err(Trouble::unsupported(text));
                 }
                 must_be_free(old, to)?;

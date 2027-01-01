@@ -1,0 +1,596 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/translations/src/doc.rs
+msgid "The file doesn’t exist."
+msgstr "Het bestand bestaat niet."
+
+#: apps/translations/src/doc.rs
+msgid "You don’t have permission."
+msgstr "Je hebt hier geen toestemming voor."
+
+#: apps/translations/src/doc.rs
+msgid "The disk is full."
+msgstr "De schijf is vol."
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "Dit is geen gewoon bestand."
+
+#: apps/translations/src/doc.rs
+msgid "The file is too large."
+msgstr "Het bestand is te groot."
+
+#: apps/translations/src/doc.rs
+msgid "The file isn’t UTF-8 text. Convert it with msgconv first."
+msgstr "Het bestand is geen UTF-8-tekst. Converteer het eerst met msgconv."
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a file with translations."
+msgstr "Dit is geen bestand met vertalingen."
+
+#: apps/translations/src/draw.rs
+msgid "New from Template…"
+msgstr "Nieuw van sjabloon…"
+
+#: apps/translations/src/draw.rs
+msgid "Open Recent"
+msgstr "Open recente"
+
+#: apps/translations/src/draw.rs
+msgid "Revert to Saved"
+msgstr "Zet terug naar bewaarde versie"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Template…"
+msgstr "Werk bij vanuit sjabloon…"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Source Code…"
+msgstr "Werk bij vanuit broncode…"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms…"
+msgstr "Taal en meervoudsvormen…"
+
+#: apps/translations/src/draw.rs
+msgid "Choose Glossary…"
+msgstr "Kies woordenlijst…"
+
+#: apps/translations/src/draw.rs
+msgid "Copy Original"
+msgstr "Kopieer origineel"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Translation"
+msgstr "Wis vertaling"
+
+#: apps/translations/src/draw.rs
+msgid "Needs Work"
+msgstr "Moet worden nagekeken"
+
+#. Shows only texts without a translation
+#: apps/translations/src/draw.rs
+msgctxt "filter"
+msgid "Untranslated"
+msgstr "Onvertaald"
+
+#: apps/translations/src/draw.rs
+msgid "With Problems"
+msgstr "Met problemen"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Order in File"
+msgstr "Sorteer op volgorde in bestand"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Untranslated First"
+msgstr "Sorteer onvertaald eerst"
+
+#: apps/translations/src/draw.rs
+msgid "Sort Alphabetically"
+msgstr "Sorteer alfabetisch"
+
+#: apps/translations/src/draw.rs
+msgid "Full Screen"
+msgstr "Schermvullende weergave"
+
+#: apps/translations/src/draw.rs
+msgid "Approve and Continue"
+msgstr "Keur goed en ga door"
+
+#: apps/translations/src/draw.rs
+msgid "Next Unfinished"
+msgstr "Volgende onvoltooide"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Unfinished"
+msgstr "Vorige onvoltooide"
+
+#: apps/translations/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "Vertaling"
+
+#: apps/translations/src/draw.rs
+msgid "Use First Suggestion"
+msgstr "Gebruik eerste suggestie"
+
+#: apps/translations/src/draw.rs
+msgid "Use Second Suggestion"
+msgstr "Gebruik tweede suggestie"
+
+#: apps/translations/src/draw.rs
+msgid "Use Third Suggestion"
+msgstr "Gebruik derde suggestie"
+
+#: apps/translations/src/draw.rs
+msgid "Suggest Translation"
+msgstr "Stel vertaling voor"
+
+#. The verb: has mistakes in a text corrected
+#: apps/translations/src/draw.rs
+msgid "Proofread"
+msgstr "Proeflees"
+
+#: apps/translations/src/draw.rs
+msgid "Translate Untranslated"
+msgstr "Vertaal onvertaalde teksten"
+
+#: apps/translations/src/draw.rs
+msgid "Stop Translating"
+msgstr "Stop met vertalen"
+
+#: apps/translations/src/draw.rs
+msgid "Hand Over to Agent…"
+msgstr "Draag over aan agent…"
+
+#: apps/translations/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "Instellingen van Schrijfhulp…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/lib.rs
+msgid "Translations"
+msgstr "Vertalingen"
+
+#: apps/translations/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — gewijzigd"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Menu"
+msgstr "Wis menu"
+
+#: apps/translations/src/draw.rs
+msgid "No Translation Open"
+msgstr "Geen vertaling open"
+
+#: apps/translations/src/draw.rs
+msgid "Open a PO file, or start a translation from a template."
+msgstr "Open een PO-bestand of begin een vertaling van een sjabloon."
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count}"
+msgstr "{number} van {count}"
+
+#. A label for which texts are shown
+#: apps/translations/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Toon"
+
+#: apps/translations/src/draw.rs
+msgid "Order in File"
+msgstr "Volgorde in bestand"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated First"
+msgstr "Onvertaald eerst"
+
+#. How texts are sorted
+#: apps/translations/src/draw.rs
+msgid "Alphabetical"
+msgstr "Alfabetisch"
+
+#. A label for the order of the texts
+#: apps/translations/src/draw.rs
+msgid "Sort"
+msgstr "Sorteer"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Onvertaald"
+
+#. The state of a text
+#: apps/translations/src/draw.rs
+msgid "Translated"
+msgstr "Vertaald"
+
+#: apps/translations/src/draw.rs
+msgid "Texts"
+msgstr "Teksten"
+
+#: apps/translations/src/draw.rs
+msgid "Translating {number} of {count}…"
+msgstr "{number} van {count} vertalen…"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count} translated"
+msgstr "{number} van {count} vertaald"
+
+#: apps/translations/src/draw.rs
+msgid "No Text Selected"
+msgstr "Geen tekst geselecteerd"
+
+#: apps/translations/src/draw.rs
+msgid "This is a template. Create a translation from it to translate its texts."
+msgstr "Dit is een sjabloon. Maak er een vertaling van om de teksten te vertalen."
+
+#: apps/translations/src/draw.rs
+msgid "New Translation…"
+msgstr "Nieuwe vertaling…"
+
+#. The text that gets translated. A noun
+#: apps/translations/src/draw.rs
+msgctxt "text"
+msgid "Original"
+msgstr "Origineel"
+
+#: apps/translations/src/draw.rs
+msgid "Plural"
+msgstr "Meervoud"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Original"
+msgstr "Vorig origineel"
+
+#: apps/translations/src/draw.rs
+msgid "Context: {context}"
+msgstr "Context: {context}"
+
+#. Places in the source where a text is used
+#: apps/translations/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "nog {count}"
+msgstr[1] "nog {count}"
+
+#: apps/translations/src/draw.rs
+msgid "Insert into the translation"
+msgstr "Voeg in vertaling in"
+
+#: apps/translations/src/draw.rs
+msgid "Translation for {numbers}"
+msgstr "Vertaling voor {numbers}"
+
+#: apps/translations/src/draw.rs
+msgid "Translation"
+msgstr "Vertaling"
+
+#: apps/translations/src/draw.rs
+msgid "The glossary has “{translation}” for “{term}”."
+msgstr "De woordenlijst geeft ‘{translation}’ voor ‘{term}’."
+
+#: apps/translations/src/draw.rs
+msgid "Translating…"
+msgstr "Vertalen…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/settings.rs
+msgid "Suggestions"
+msgstr "Suggesties"
+
+#: apps/translations/src/draw.rs
+msgid "This file"
+msgstr "Dit bestand"
+
+#: apps/translations/src/draw.rs
+msgid "The translation can’t be shown."
+msgstr "De vertaling kan niet worden getoond."
+
+#: apps/translations/src/draw.rs
+msgid "Not translated yet"
+msgstr "Nog niet vertaald"
+
+#: apps/translations/src/draw.rs
+msgid "Translator’s Comment"
+msgstr "Opmerking van vertaler"
+
+#: apps/translations/src/draw.rs
+msgid "A comment for other translators"
+msgstr "Een opmerking voor andere vertalers"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation"
+msgstr "Nieuwe vertaling"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms"
+msgstr "Taal en meervoudsvormen"
+
+#: apps/translations/src/draw.rs
+msgid "Which plural form each number has, as Gettext writes it"
+msgstr "Welke meervoudsvorm elk getal heeft, in de schrijfwijze van Gettext"
+
+#: apps/translations/src/draw.rs
+msgid "Plural Forms"
+msgstr "Meervoudsvormen"
+
+#: apps/translations/src/lib.rs
+msgid "All files"
+msgstr "Alle bestanden"
+
+#: apps/translations/src/lib.rs
+msgid "Templates"
+msgstr "Sjablonen"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "‘{name}’ kan niet worden geopend"
+
+#: apps/translations/src/lib.rs
+msgid "The file can’t be saved"
+msgstr "Het bestand kan niet worden bewaard"
+
+#: apps/translations/src/lib.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "Wil je de wijzigingen in ‘{name}’ bewaren?"
+
+#: apps/translations/src/lib.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Je wijzigingen gaan verloren als je ze niet bewaart."
+
+#: apps/translations/src/lib.rs
+msgid "You have unsaved changes, and another program has changed the file, too."
+msgstr "Je hebt niet-bewaarde wijzigingen en een ander programma heeft het bestand ook gewijzigd."
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” has been changed"
+msgstr "‘{name}’ is gewijzigd"
+
+#: apps/translations/src/lib.rs
+msgid "Discard My Changes"
+msgstr "Gooi mijn wijzigingen weg"
+
+#: apps/translations/src/lib.rs
+msgid "Keep My Changes"
+msgstr "Houd mijn wijzigingen"
+
+#: apps/translations/src/lib.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "‘{name}’ terugzetten naar de bewaarde versie?"
+
+#: apps/translations/src/lib.rs
+msgid "All changes since then will be lost."
+msgstr "Alle wijzigingen sindsdien gaan verloren."
+
+#: apps/translations/src/lib.rs
+msgid "Revert"
+msgstr "Herstel"
+
+#: apps/translations/src/lib.rs
+msgid "Writing Tools aren’t available"
+msgstr "Schrijfhulp is niet beschikbaar"
+
+#: apps/translations/src/lib.rs
+msgid "Check the Writing Tools settings."
+msgstr "Controleer de instellingen van Schrijfhulp."
+
+#: apps/translations/src/lib.rs
+msgid "Open Settings"
+msgstr "Open Instellingen"
+
+#: apps/translations/src/lib.rs
+msgid "Open Translation"
+msgstr "Open vertaling"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Template"
+msgstr "Kies een sjabloon"
+
+#: apps/translations/src/lib.rs
+msgid "Save Translation"
+msgstr "Bewaar vertaling"
+
+#: apps/translations/src/lib.rs
+msgid "Choose the Folder of the Program"
+msgstr "Kies de map van het programma"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Glossary"
+msgstr "Kies een woordenlijst"
+
+#: apps/translations/src/lib.rs
+msgid "Glossaries"
+msgstr "Woordenlijsten"
+
+#: apps/translations/src/lib.rs
+msgid "The glossary can’t be read"
+msgstr "De woordenlijst kan niet worden gelezen"
+
+#: apps/translations/src/lib.rs
+msgid "A glossary is a TOML file with a list of terms."
+msgstr "Een woordenlijst is een TOML-bestand met een lijst van termen."
+
+#: apps/translations/src/lib.rs
+msgid "No texts found"
+msgstr "Geen teksten gevonden"
+
+#: apps/translations/src/lib.rs
+msgid "The folder has to be that of a Rust program with texts in tr!."
+msgstr "De map moet die van een Rust-programma met teksten in tr! zijn."
+
+#: apps/translations/src/lib.rs
+msgid "The folder can’t be read"
+msgstr "De map kan niet worden gelezen"
+
+#: apps/translations/src/lib.rs
+msgid "{count} new text"
+msgid_plural "{count} new texts"
+msgstr[0] "{count} nieuwe tekst"
+msgstr[1] "{count} nieuwe teksten"
+
+#: apps/translations/src/lib.rs
+msgid "{count} similar text, which needs work"
+msgid_plural "{count} similar texts, which need work"
+msgstr[0] "{count} vergelijkbare tekst die moet worden nagekeken"
+msgstr[1] "{count} vergelijkbare teksten die moeten worden nagekeken"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text removed"
+msgid_plural "{count} texts removed"
+msgstr[0] "{count} tekst verwijderd"
+msgstr[1] "{count} teksten verwijderd"
+
+#: apps/translations/src/lib.rs
+msgid "The translation is up to date"
+msgstr "De vertaling is actueel"
+
+#: apps/translations/src/lib.rs
+msgid "The translation has been updated"
+msgstr "De vertaling is bijgewerkt"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text is untranslated"
+msgid_plural "{count} texts are untranslated"
+msgstr[0] "{count} tekst is onvertaald"
+msgstr[1] "{count} teksten zijn onvertaald"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a language"
+msgstr "Kies een taal"
+
+#: apps/translations/src/lib.rs
+msgid "The plural forms aren’t valid"
+msgstr "De meervoudsvormen zijn ongeldig"
+
+#. A heading above the name and email of the person who translates
+#: apps/translations/src/settings.rs
+msgctxt "person"
+msgid "Translator"
+msgstr "Vertaler"
+
+#: apps/translations/src/settings.rs
+msgid "Your name and email are saved in files that have a field for the last translator"
+msgstr "Je naam en e-mailadres worden bewaard in bestanden met een veld voor de laatste vertaler"
+
+#: apps/translations/src/settings.rs
+msgid "Suggest from other files"
+msgstr "Doe suggesties uit andere bestanden"
+
+#: apps/translations/src/settings.rs
+msgid "Looks for similar texts in files of the same language near the open one"
+msgstr "Zoekt naar vergelijkbare teksten in bestanden van dezelfde taal in de buurt van het geopende bestand"
+
+#: apps/translations/src/tools.rs
+msgid "Translating “{name}”"
+msgstr "‘{name}’ vertalen"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text couldn’t be translated"
+msgid_plural "{count} texts couldn’t be translated"
+msgstr[0] "{count} tekst kon niet worden vertaald"
+msgstr[1] "{count} teksten konden niet worden vertaald"
+
+#: apps/translations/src/tools.rs
+msgid "The answers didn’t keep what the program puts into the text."
+msgstr "In de antwoorden ontbrak wat het programma in de tekst invult."
+
+#: apps/translations/src/tools.rs
+msgid "The text couldn’t be translated"
+msgstr "De tekst kon niet worden vertaald"
+
+#: apps/translations/src/tools.rs
+msgid "Translate the file {path} into {language}."
+msgstr "Vertaal het bestand {path} in het {language}."
+
+#: apps/translations/src/tools.rs
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
+msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+msgstr[0] "{count} tekst erin is nog niet klaar: die heeft geen vertaling of is als onzeker gemarkeerd."
+msgstr[1] "{count} teksten erin zijn nog niet klaar: teksten zonder vertaling en teksten die als onzeker zijn gemarkeerd."
+
+#: apps/translations/src/tools.rs
+msgid "Keep arguments in braces and all other texts as they are."
+msgstr "Laat argumenten tussen accolades en alle andere teksten zoals ze zijn."
+
+#: apps/translations/src/tools.rs
+msgid "Use the terms and the style of the glossary {path}."
+msgstr "Gebruik de termen en de stijl van de woordenlijst {path}."
+
+#: apps/translations/src/tools.rs
+msgid "Check the result with this command: {command}"
+msgstr "Controleer het resultaat met dit commando: {command}"
+
+#: apps/translations/src/tools.rs
+msgid "Mark what you aren’t sure about as fuzzy."
+msgstr "Markeer wat je niet zeker weet als onzeker (fuzzy)."
+
+#: apps/translations/src/tools.rs
+msgid "Agents can’t be opened"
+msgstr "Agents kan niet worden geopend"
+
+#: apps/translations/src/tools.rs
+msgid "Make sure that the app Agents is installed."
+msgstr "Controleer of de app Agents is geïnstalleerd."
+
+#: apps/translations/src/words.rs
+msgid "The number of plural forms is {found} instead of {expected}."
+msgstr "Het aantal meervoudsvormen is {found} in plaats van {expected}."
+
+#: apps/translations/src/words.rs
+msgid "The braces don’t match."
+msgstr "De accolades komen niet overeen."
+
+#: apps/translations/src/words.rs
+msgid "{name} isn’t in the original."
+msgstr "{name} staat niet in het origineel."
+
+#: apps/translations/src/words.rs
+msgid "{name} is missing."
+msgstr "{name} ontbreekt."
+
+#: apps/translations/src/words.rs
+msgid "There’s an extra space at the start or end."
+msgstr "Er staat een extra spatie aan het begin of einde."
+
+#: apps/translations/src/words.rs
+msgid "The original has a space at the start or end."
+msgstr "Het origineel heeft een spatie aan het begin of einde."
+
+#: apps/translations/src/words.rs
+msgid "“…” at the end doesn’t match the original."
+msgstr "‘…’ aan het einde komt niet overeen met het origineel."
+
+#: apps/translations/src/words.rs
+msgid "Use “…” instead of three periods."
+msgstr "Gebruik ‘…’ in plaats van drie punten."
+
+#: apps/translations/src/words.rs
+msgid "The original doesn’t end with a period."
+msgstr "Het origineel eindigt niet met een punt."
+
+#: apps/translations/src/words.rs
+msgid "The number of lines doesn’t match the original."
+msgstr "Het aantal regels komt niet overeen met het origineel."
+
+#: apps/translations/src/words.rs
+msgid "There’s an invisible character."
+msgstr "Er staat een onzichtbaar teken in."
+
+#~ msgid "Original"
+#~ msgstr "Origineel"
+
+#~ msgid "Translator"
+#~ msgstr "Vertaler"
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "{count} tekst erin is nog niet klaar: teksten zonder vertaling en teksten die als onzeker zijn gemarkeerd."
+#~ msgstr[1] "{count} teksten erin zijn nog niet klaar: teksten zonder vertaling en teksten die als onzeker zijn gemarkeerd."

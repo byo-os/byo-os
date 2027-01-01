@@ -1,0 +1,984 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "許可済み"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "設定でサーバーが指定されていません"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "経路を取得中…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "何も送信されませんでした"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}（OpenStreetMap Foundationが運営するサーバー）"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}（ドイツのOpenStreetMap団体FOSSGISが運営するサーバー）。リクエストは記録されます"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "オンラインで検索しますか？"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "経路をオンラインで取得しますか？"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "「{text}」が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "「{text}」と、表示中の地図のおおよその範囲が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "この正確な位置が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "正確な出発地と目的地が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "{count}か所の正確な位置が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "同意すると、今後の検索と、「この場所について」で調べる正確な位置もこのサーバーに送信されます。各リクエストには、使用言語、地図の範囲（1度単位）、このアプリの名前、コンピューターのIPアドレスが含まれます。入力中は何も送信されません。"
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "同意すると、今後調べる経路の地点もこのサーバーに送信されます。各リクエストには、移動手段、このアプリの名前、コンピューターのIPアドレスが含まれます。地点の名前は送信されません。"
+
+#: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "検索"
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "経路を調べる"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "お気に入りに追加"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "最近の場所を消去"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "リンクをコピー"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "座標をコピー"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "世界全体を表示"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "傾きを大きく"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "傾きを小さく"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "回転と傾きをリセット"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "地図のスタイル"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "スポット"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "ダークな地図"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "建物"
+
+#. Names of places on the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "ラベル"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "経路を逆にする"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "経由地を追加"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "ナビを開始"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "次のステップ"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "前のステップ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "現在地"
+
+#. The ordinary look of the map, next to “Quiet”
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Standard"
+msgstr "標準"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Quiet"
+msgstr "シンプル"
+
+#. A style of the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "クラシック"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "少なめ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "自動"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "地図"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "サイドバー"
+
+#. Adds this to the favorites, or removes it
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "お気に入り"
+
+#. How to get to a place, a route
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "経路"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "場所や住所を検索"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "お気に入りの場所がここに表示されます"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "検索した場所がここに表示されます"
+
+#: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr "最近使った場所"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "お気に入りから取り除く"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "From"
+msgstr "出発地"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "To"
+msgstr "目的地"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "経由地"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "{roads}経由"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "経路提供：OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "地図の問題を報告"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "開始"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "現在"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "{distance}先"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "{distance}後"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "次：{instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "ステップ{number} / {count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "次へ"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "ここから再検索"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "ナビを終了"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "コンパス"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "この場所について"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "ここからの経路"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "ここを経由地に追加"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "ここへの経路"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "現在地を利用できません。「次へ」と「戻る」でステップを移動してください。"
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "現在地はおおよその位置です"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "経路から外れています"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "サーバーから正しくない応答がありました"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "場所を保存できません"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length}フィート"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length}マイル"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes}分"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours}時間"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours}時間{minutes}分"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "地図サーバーに接続できません"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "地図サーバーが混み合っています"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "地図サーバーがこのアプリのアクセスを拒否しました"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "このシステムでは、このアプリで位置情報を利用できません"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "現在地を特定できません"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "このアプリには位置情報の使用が許可されていません"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "現在地の検出にはGeoClueが必要ですが、インストールされていないか、動作していません"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "標準の地図を利用できないため、クラシックの地図を表示しています"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "その後{distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "現在地を検出中…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "パネルのサイズを変更"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "リクエストを送信できません"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "キロメートル"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "マイル"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "地図を移動"
+
+#. What the mouse wheel does: “Move the map” or “Zoom”
+#: apps/maps/src/settings.rs
+msgctxt "button"
+msgid "Zoom"
+msgstr "拡大/縮小"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "事前に確認"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "地図"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "地図のスタイル"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMapには、表示した場所がわかります。「クラシック」では、OpenStreetMap Foundationにわかります。"
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "ダークな地図"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "スポット"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "「少なめ」では、駅、病院、観光名所が表示されます"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "拡大すると表示されます"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "距離"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "スクロールホイール"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "Ctrlキーを押しながらスクロールすると、常に拡大/縮小します"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "キャッシュのサイズ"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "以前に表示した場所がすばやく読み込まれます"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "オンライン検索"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "検索内容をサーバーに送信します"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "オンラインの経路"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "正確な位置をサーバーに送信します"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "空港"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "飛行場"
+
+#. A railway or bus station on the map
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "駅"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "バスターミナル"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "フェリー"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "病院"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "博物館"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "城"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "記念碑"
+
+#. A sight for tourists, on a map
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "観光名所"
+
+#. A place on the map with a nice view
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "展望スポット"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "スタジアム"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "劇場"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "山"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "バス停"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "路面電車の停留所"
+
+#: apps/maps/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "図書館"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "官公庁"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "宗教施設"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "学校"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "警察署"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "消防署"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "薬局"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "医院"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "映画館"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "ギャラリー"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "ホテル"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "レストラン"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "カフェ"
+
+#. A place where people drink, on a map
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "バー"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "食料品店"
+
+#. A kind of place on the map
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "店舗"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "郵便局"
+
+#. A bank for money, on a map
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "銀行"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "ガソリンスタンド"
+
+#. A kind of place on the map: where cars can park
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "駐車場"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "スポーツ"
+
+#. A swimming pool on the map
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "プール"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "遊び場"
+
+#. The verb: go by car
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "車"
+
+#. The verb: go by bicycle
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "自転車"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "徒歩"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction}（{places}方面）"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "経由地{stop}に到着"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "目的地に到着"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "目的地に到着（左側）"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "目的地に到着（右側）"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "フェリーに乗る"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "フェリー「{road}」に乗る"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "フェリーを降りる"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "フェリーを降りて{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "自転車を押して歩く"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "{road}で自転車を押して歩く"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "Uターン"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "Uターンして{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "直進"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "{road}を直進"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "斜め左へ"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "斜め左の{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "斜め右へ"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "斜め右の{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "大きく左折"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "大きく左折して{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "大きく右折"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "大きく右折して{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "左折"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "左折して{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "右折"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "右折して{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "{road}から出発"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "環状交差点"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "環状交差点{name}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "環状交差点で{exit}番目の出口"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "環状交差点で{exit}番目の出口から{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "環状交差点{name}で{exit}番目の出口"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "環状交差点{name}で{exit}番目の出口から{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "環状交差点を出る"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "環状交差点を出て{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "環状交差点を左折"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "環状交差点を左折して{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "環状交差点を右折"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "環状交差点を右折して{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "環状交差点でUターン"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "環状交差点でUターンして{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "環状交差点を直進"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "環状交差点を直進して{road}へ"
+
+#: apps/maps/src/web.rs
+msgctxt "road"
+msgid "Merge"
+msgstr "合流"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "{road}に合流"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "ランプに入る"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "ランプから{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "出口を出る"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "出口から{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "出口{number}を出る"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "出口{number}から{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "左側を進む"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "左側を進んで{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "右側を進む"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "右側を進んで{road}へ"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "道なりに進む"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "{road}を道なりに進む"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "突き当たりを左折"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "突き当たりを左折して{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "突き当たりを右折"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "突き当たりを右折して{road}へ"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "経路が見つかりません"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "経路が長すぎるため、サーバーが対応していません"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "サーバーのアドレスが暗号化に対応していません"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "サーバーに接続できません"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "サーバーはこのアドレスから移動しました"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "サーバーがこのアプリのアクセスを拒否しました"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "サーバーが混み合っています。後でもう一度試してください。"
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "サーバーがエラーを報告しました（{status}）"
+
+#~ msgid "Standard"
+#~ msgstr "標準"
+
+#~ msgid "From"
+#~ msgstr "出発地"
+
+#~ msgid "Zoom"
+#~ msgstr "拡大/縮小"
+
+#~ msgid "Library"
+#~ msgstr "図書館"
+
+#~ msgid "Quiet"
+#~ msgstr "シンプル"
+
+#~ msgid "To"
+#~ msgstr "宛先"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMapには、表示した場所がわかります。「クラシック」では、OpenStreetMap Foundationにわかります"
+
+#~ msgid "Merge"
+#~ msgstr "統合"

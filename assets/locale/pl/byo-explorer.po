@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "Otwórz w nowej karcie"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "Skompresuj"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "Skompresuj jako tar.gz"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "Usuń natychmiast"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "Zamknij wszystkie okna"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "Przywróć zamkniętą kartę"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "Kopiuj jako ścieżkę"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "Przenieś element tutaj"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "Ikony"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "Drzewo"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "Kolumny"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Zwiększ rozmiar ikon"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Zmniejsz rozmiar ikon"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "Stosy"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Pokaż ukryte pliki"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "W górę"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "Folder domowy"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "Idź do folderu…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "Data ostatniego otwarcia"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "Data dodania"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "Data modyfikacji"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "Data utworzenia"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "Tagi"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "Aplikacja"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "To jest plik, a nie folder."
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "Nie masz uprawnień do jego otwarcia."
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "Nie ma folderu o tej ścieżce."
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "Idź do folderu"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "Żadna aplikacja nie może otworzyć tego pliku"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "Nie można otworzyć pliku"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} lub {other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "Idź"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "Nie można otworzyć pliku, ponieważ byo-apps nie działa"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "Rozpakuj je"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "Pokaż zawartość"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "Nowe okna otwierają"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "Folder domowy"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "Przy otwieraniu archiwów"

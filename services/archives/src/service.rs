@@ -12,6 +12,7 @@ use byo::Prop;
 use byo::memory::{self, Stash};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 use byo_kit::uri;
 
 use crate::create;
@@ -214,9 +215,9 @@ impl Service {
     fn list(&self, place: &str, job: &mut Job) -> Result<Vec<Prop>> {
         let found = self.store.find(place, true, job)?;
         if !found.is_folder() {
-            return Err(Trouble::unsupported(
-                "This item is only a link to another item",
-            ));
+            return Err(Trouble::unsupported(tr!(
+                "This item is only a link to another item"
+            )));
         }
         let tree = &found.archive.tree;
         let text = |number: Option<u64>| number.map_or("-".to_owned(), |n| n.to_string());
@@ -413,7 +414,7 @@ fn must_change(found: &Found) -> Result {
         return Ok(());
     }
     let name = &found.archive.name;
-    let text = format!("“{name}” can’t be modified");
+    let text = tr!("“{name}” can’t be modified", name);
     Err(Trouble::with("read-only", text))
 }
 
@@ -440,9 +441,9 @@ fn with_names<T>(all: Vec<T>, props: &[Prop]) -> Result<Vec<(T, String)>> {
 fn good_name(name: &str) -> Result<String> {
     match parts_of(name, true).as_deref() {
         Some([one]) if one == name => Ok(name.to_owned()),
-        _ => Err(Trouble::unsupported(
-            "This name can’t be used in an archive",
-        )),
+        _ => Err(Trouble::unsupported(tr!(
+            "This name can’t be used in an archive"
+        ))),
     }
 }
 

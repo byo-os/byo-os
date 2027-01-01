@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Black"
+msgstr "Siyah"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Nothing at all. It uses the least energy."
+msgstr "Hiçbir şey. En az enerjiyi bu harcar."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Clock"
+msgstr "Saat"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The time and the day, which wander around slowly."
+msgstr "Ortalıkta ağır ağır dolaşan saat ve gün."
+
+#. The text that a screen saver shows. A noun
+#: libs/scenes/src/savers/basics.rs
+msgid "Message"
+msgstr "Mesaj"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Your own words, as letters that wave."
+msgstr "Kendi sözleriniz, dalgalanan harflerle."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The pictures of a folder, or our wallpapers."
+msgstr "Bir klasörün resimleri veya bizim duvar kâğıtlarımız."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Into the Corner"
+msgstr "Tam Köşeye"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Our logo goes from edge to edge. Will it hit the corner?"
+msgstr "Logomuz bir kenardan ötekine gider. Köşeyi tutturacak mı?"
+
+#. The northern lights, a screen saver
+#: libs/scenes/src/savers/calm.rs
+msgid "Aurora"
+msgstr "Kutup Işığı"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Northern lights above quiet mountains."
+msgstr "Sessiz dağların üzerinde kuzey ışıkları."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drift"
+msgstr "Sürükleniş"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of soft strokes that turn with a wind nobody feels."
+msgstr "Kimsenin hissetmediği bir rüzgârla dönen binlerce yumuşak çizgi."
+
+#. The name of a screen saver that writes this word
+#: libs/scenes/src/savers/calm.rs
+msgid "Hello"
+msgstr "Merhaba"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A friendly word in many languages, written by hand."
+msgstr "Birçok dilde, el yazısıyla dostça bir sözcük."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Aquarium"
+msgstr "Akvaryum"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Fish that never need to be fed."
+msgstr "Hiç yem istemeyen balıklar."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lava Lamp"
+msgstr "Lav Lambası"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Warm wax that goes up and comes down again."
+msgstr "Yükselen ve yeniden inen sıcak mum."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City Night"
+msgstr "Şehirde Gece"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights go on and off behind windows, and sometimes a star falls."
+msgstr "Pencerelerin ardında ışıklar yanıp söner, bazen de bir yıldız kayar."
+
+#. Driving a car into the sunset
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/walls/fun.rs
+msgid "Sunset Drive"
+msgstr "Gün Batımında Yolculuk"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A road that never ends, in a summer that never was."
+msgstr "Hiç yaşanmamış bir yazda, hiç bitmeyen bir yol."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Rainy Window"
+msgstr "Yağmurlu Pencere"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drops run down in front of your wallpaper."
+msgstr "Damlalar duvar kâğıdınızın önünden süzülür."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Slime Mold"
+msgstr "Cıvık Mantar"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of tiny ones that look for each other, and build roads."
+msgstr "Birbirini arayan ve yollar yapan binlerce minik canlı."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Starfield"
+msgstr "Yıldız Tarlası"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Through space, with more and more speed."
+msgstr "Uzayın içinden, gittikçe daha hızlı."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Tangled Lines"
+msgstr "Dolaşık Çizgiler"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes of a few lines that leave echoes behind."
+msgstr "Arkalarında yankılar bırakan birkaç çizgilik şekiller."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Curves"
+msgstr "Eğriler"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The same with bends instead of corners."
+msgstr "Aynısı, ama köşeler yerine kıvrımlarla."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Flying Logos"
+msgstr "Uçan Logolar"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Our letters come out of the dark and fly past."
+msgstr "Harflerimiz karanlıktan çıkıp yanınızdan uçar gider."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Soap Bubbles"
+msgstr "Sabun Köpükleri"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bubbles float in front of your wallpaper."
+msgstr "Duvar kâğıdınızın önünde baloncuklar süzülür."
+
+#. The name of a screen saver
+#: libs/scenes/src/savers/classics.rs
+msgid "Flurry"
+msgstr "Savruluş"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams of light that turn around each other."
+msgstr "Birbirinin çevresinde dönen ışık akıntıları."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Glyph Rain"
+msgstr "Karakter Yağmuru"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Green characters fall. You know the movie."
+msgstr "Yeşil karakterler yağar. Filmi biliyorsunuz."
+
+#. The name of a screen saver: Conway’s Game of Life
+#: libs/scenes/src/savers/classics.rs
+msgid "Life"
+msgstr "Yaşam"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Cells that are born and die, after three simple rules."
+msgstr "Üç basit kurala göre doğan ve ölen hücreler."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Strange Attractor"
+msgstr "Garip Çekici"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Chaos with a shape, made of millions of points."
+msgstr "Milyonlarca noktadan oluşan, biçimi olan bir kaos."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Fireworks"
+msgstr "Havai Fişekler"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Above a lake, without the noise."
+msgstr "Bir gölün üzerinde, gürültüsü olmadan."
+
+#. A screen saver with jumping cards, as at the end of a card game
+#: libs/scenes/src/savers/classics.rs
+msgid "You Won"
+msgstr "Kazandınız"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The best part of a card game, without having to play it."
+msgstr "Bir kart oyununun en güzel yanı, üstelik oynamadan."
+
+#. The name of a screen saver with pipes
+#: libs/scenes/src/savers/depth.rs
+msgid "Plumbing"
+msgstr "Su Tesisatı"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Pipes that grow until there is no space left."
+msgstr "Hiç yer kalmayana kadar büyüyen borular."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick Maze"
+msgstr "Tuğla Labirent"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Somebody looks for the way out. Don’t touch the gray stones."
+msgstr "Biri çıkışı arıyor. Gri taşlara dokunmayın."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Flower Box"
+msgstr "Çiçek Kutusu"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "A cube that would rather be a ball, or a flower."
+msgstr "Aslında top ya da çiçek olmayı tercih eden bir küp."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Solid Logo"
+msgstr "Som Logo"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Our letters in shiny metal."
+msgstr "Harflerimiz, parlak metalden."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Checkered Ball"
+msgstr "Damalı Top"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "The ball that once showed what a home computer could do."
+msgstr "Bir zamanlar ev bilgisayarlarının neler yapabildiğini gösteren top."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons"
+msgstr "Kurdeleler"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons of colored silk that fly through the dark."
+msgstr "Karanlıkta uçuşan renkli ipek kurdeleler."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Painted Wings"
+msgstr "Boyalı Kanatlar"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turning sheets of color, as on the workstations of the nineties."
+msgstr "Doksanların iş istasyonlarındaki gibi dönen renk yaprakları."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Winged Breakfast"
+msgstr "Kanatlı Kahvaltı"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "It is the most important meal of the day, and it is leaving."
+msgstr "Günün en önemli öğünü, uçup gidiyor."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Counting Sheep"
+msgstr "Koyun Saymak"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your computer tries to fall asleep."
+msgstr "Bilgisayarınız uyumaya çalışıyor."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Museum of Crashes"
+msgstr "Çökmeler Müzesi"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "How computers of all times said sorry. Nothing is broken, really."
+msgstr "Her dönemin bilgisayarları nasıl özür diledi? Merak etmeyin, bozulan bir şey yok."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand Clock"
+msgstr "Kum Saati"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand falls, and becomes the time."
+msgstr "Kum dökülür ve saat olur."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Black Hole"
+msgstr "Kara Delik"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Bends light, and eats an office chair from time to time."
+msgstr "Işığı büker, arada bir de ofis koltuğu yer."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Melting Screen"
+msgstr "Eriyen Ekran"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your wallpaper gets too warm."
+msgstr "Duvar kâğıdınız fazla ısındı."
+
+#: libs/scenes/src/savers.rs
+msgctxt "screen savers"
+msgid "Basic"
+msgstr "Temel"
+
+#. A group of screen savers as they were in the past
+#: libs/scenes/src/savers.rs
+msgid "Classics"
+msgstr "Klasikler"
+
+#: libs/scenes/src/savers.rs
+msgctxt "mood"
+msgid "Calm"
+msgstr "Sakin"
+
+#: libs/scenes/src/savers.rs
+#: libs/scenes/src/walls.rs
+msgid "Playful"
+msgstr "Eğlenceli"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Stacked Letters"
+msgstr "Üst Üste Harfler"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Neon Sign"
+msgstr "Neon Tabela"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Blueprint"
+msgstr "Mavi kopya"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Echo"
+msgstr "Yankı"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Glass Letters"
+msgstr "Cam Harfler"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Terminal Prompt"
+msgstr "Terminal Komut İstemi"
+
+#. The name of an abstract wallpaper
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom"
+msgstr "Çiçeklenme"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom, Rose"
+msgstr "Çiçeklenme, Gül"
+
+#. A wallpaper with long, smooth waves like those of the sea
+#: libs/scenes/src/walls/art.rs
+msgid "Swell"
+msgstr "Ölü Dalga"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Swell, Sea"
+msgstr "Ölü Dalga, Deniz"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin"
+msgstr "Saten"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin, Graphite"
+msgstr "Saten, Grafit"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Soft Colors"
+msgstr "Yumuşak Renkler"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets"
+msgstr "Fasetler"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets, Ice"
+msgstr "Fasetler, Buz"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Contour Lines"
+msgstr "Eş Yükselti Eğrileri"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Marbled Ink"
+msgstr "Ebru"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Halftone"
+msgstr "Yarım Ton"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper"
+msgstr "Kesme Kâğıt"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper, Sage"
+msgstr "Kesme Kâğıt, Ada Çayı"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua"
+msgstr "Su"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua, Graphite"
+msgstr "Su, Grafit"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Afterglow"
+msgstr "Akşam Kızıllığı"
+
+#. A wallpaper that looks like glazed ceramics
+#: libs/scenes/src/walls/art.rs
+msgid "Glazed"
+msgstr "Sırlı"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Orbits"
+msgstr "Yörüngeler"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Green Hill"
+msgstr "Yeşil Tepe"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Clouds"
+msgstr "Bulutlar"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Mirror Spheres"
+msgstr "Ayna Küreler"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Misty Ridges"
+msgstr "Sisli Sırtlar"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Dunes"
+msgstr "Kumullar"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Northern Lights"
+msgstr "Kuzey Işıkları"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Ringed Planet"
+msgstr "Halkalı Gezegen"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Good Grazing"
+msgstr "Bereketli Otlak"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sky Whale"
+msgstr "Gökyüzü Balinası"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Night Shift"
+msgstr "Gece Vardiyası"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Arcade Carpet"
+msgstr "Oyun Salonu Halısı"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Cup"
+msgstr "Kâğıt Bardak"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Saturday Morning"
+msgstr "Cumartesi Sabahı"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Bath Time"
+msgstr "Banyo Vakti"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Cat Among the Stars"
+msgstr "Yıldızların Arasında Bir Kedi"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Somewhere Beyond Mars"
+msgstr "Mars’ın Ötesinde Bir Yer"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Everything Is Fine"
+msgstr "Her Şey Yolunda"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Planes"
+msgstr "Kâğıt Uçaklar"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "No Connection"
+msgstr "Bağlantı Yok"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Windows All the Way Down"
+msgstr "Sonsuza Kadar Pencere"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sleepy Moon"
+msgstr "Uykulu Ay"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Desktop Gray"
+msgstr "Masaüstü Grisi"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Fish Scales"
+msgstr "Balık Pulları"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Small Bricks"
+msgstr "Küçük Tuğlalar"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Clover"
+msgstr "Yoncalar"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Happy Machines"
+msgstr "Mutlu Makineler"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Confetti"
+msgstr "Konfeti"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Poppies"
+msgstr "Gelincikler"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Flannel"
+msgstr "Pazen"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tartan"
+msgstr "Tartan"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Castle Wall"
+msgstr "Kale Duvarı"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Zigzag"
+msgstr "Zikzak"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Argyle"
+msgstr "Baklava Deseni"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Thatch"
+msgstr "Saz Örgü"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Houndstooth"
+msgstr "Kazayağı"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Rivets"
+msgstr "Mavi Perçinler"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tumbling Blocks"
+msgstr "Yuvarlanan Küpler"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Pool Water"
+msgstr "Havuz Suyu"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Carved Stone"
+msgstr "Oyma Taş"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lattice"
+msgstr "Kafes"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Root Weave"
+msgstr "Kök Dokuma"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Corduroy"
+msgstr "Fitilli Kadife"
+
+#. A wallpaper that looks like wool
+#: libs/scenes/src/walls/tiles.rs
+msgid "Knitted"
+msgstr "Örgü"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Water Drops"
+msgstr "Su Damlaları"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Rice Paper"
+msgstr "Pirinç Kâğıdı"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Granite"
+msgstr "Granit"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Brushed Slate"
+msgstr "Fırçalanmış Arduvaz"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Yellow Tabs"
+msgstr "Sarı Sekmeler"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Terrazzo"
+msgstr "Terrazzo"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Waves"
+msgstr "Mavi Dalgalar"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Ten Print"
+msgstr "10 PRINT"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Round Tracks"
+msgstr "Yuvarlak Yollar"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tiny Letters"
+msgstr "Minik Harfler"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lost Pointers"
+msgstr "Kayıp İmleçler"
+
+#. An adjective: abstract wallpapers
+#: libs/scenes/src/walls.rs
+msgid "Abstract"
+msgstr "Soyut"
+
+#: libs/scenes/src/walls.rs
+msgid "Scenes"
+msgstr "Sahneler"
+
+#: libs/scenes/src/walls.rs
+msgid "Patterns"
+msgstr "Desenler"
+
+#~ msgid "Basic"
+#~ msgstr "Temel"
+
+#~ msgid "Calm"
+#~ msgstr "Sakin"

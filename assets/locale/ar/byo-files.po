@@ -1,0 +1,989 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/files/src/banner.rs
+msgid "{size} free"
+msgstr "{size} متاحة"
+
+#. About the disk or folder that is shown
+#: services/files/src/banner.rs
+msgid "read-only"
+msgstr "للقراءة فقط"
+
+#: services/files/src/banner.rs
+msgid "Extract…"
+msgstr "استخراج…"
+
+#: services/files/src/banner.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "فارغ"
+
+#: services/files/src/banner.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "لا توجد عناصر، {size}"
+msgstr[1] "عنصر واحد، {size}"
+msgstr[2] "عنصران، {size}"
+msgstr[3] "{count} عناصر، {size}"
+msgstr[4] "{count} عنصرًا، {size}"
+msgstr[5] "{count} عنصر، {size}"
+
+#. below the first items of a list
+#: services/files/src/banner.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ولا شيء غير ذلك"
+msgstr[1] "وعنصر آخر"
+msgstr[2] "وعنصران آخران"
+msgstr[3] "و{count} عناصر أخرى"
+msgstr[4] "و{count} عنصرًا آخر"
+msgstr[5] "و{count} عنصر آخر"
+
+#. Files in a stack below the one that is shown
+#: services/files/src/desk.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "لا يوجد المزيد"
+msgstr[1] "واحد آخر"
+msgstr[2] "اثنان آخران"
+msgstr[3] "{count} أخرى"
+msgstr[4] "{count} آخر"
+msgstr[5] "{count} آخر"
+
+#: services/files/src/devices.rs
+msgid "Open Terminal"
+msgstr "فتح طرفية"
+
+#: services/files/src/devices.rs
+msgid "Show Screen"
+msgstr "إظهار الشاشة"
+
+#: services/files/src/devices.rs
+msgid "Device Settings…"
+msgstr "إعدادات الجهاز…"
+
+#: services/files/src/devices.rs
+msgid "The service for sending files isn’t running."
+msgstr "خدمة إرسال الملفات لا تعمل."
+
+#: services/files/src/devices.rs
+msgid "The files couldn’t be sent"
+msgstr "تعذر إرسال الملفات"
+
+#: services/files/src/devices.rs
+msgid "Not connected to “{name}”."
+msgstr "غير متصل بالجهاز \"{name}\"."
+
+#: services/files/src/devices.rs
+msgid "This device is no longer linked with this one."
+msgstr "لم يعد هذا الجهاز مرتبطًا بجهازك الحالي."
+
+#: services/files/src/devices.rs
+msgid "this device"
+msgstr "هذا الجهاز"
+
+#: services/files/src/devices.rs
+msgid "Connecting to “{name}”…"
+msgstr "جارٍ الاتصال بالجهاز \"{name}\"…"
+
+#: services/files/src/devices.rs
+msgid "The files on “{name}” aren’t available."
+msgstr "الملفات الموجودة على \"{name}\" غير متوفرة."
+
+#: services/files/src/devices.rs
+msgid "Waiting for the passphrase…"
+msgstr "في انتظار عبارة السر…"
+
+#: services/files/src/devices.rs
+msgid ""
+"Waiting for “{name}”\n"
+"Allow access on “{name}” to see its files."
+msgstr ""
+"في انتظار \"{name}\"\n"
+"اسمح بالوصول على \"{name}\" لرؤية ملفاته."
+
+#: services/files/src/devices.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "تعذر الاتصال بالجهاز \"{name}\"."
+
+#: services/files/src/dialog.rs
+msgid "Choose a Folder"
+msgstr "اختيار مجلد"
+
+#: services/files/src/dialog.rs
+msgid "Choose"
+msgstr "اختيار"
+
+#. Files and folders
+#: services/files/src/dialog.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "لم يُحدد شيء"
+msgstr[1] "عنصر واحد محدد"
+msgstr[2] "عنصران محددان"
+msgstr[3] "{count} عناصر محددة"
+msgstr[4] "{count} عنصرًا محددًا"
+msgstr[5] "{count} عنصر محدد"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "يوجد عنصر باسم \"{name}\" بالفعل. هل تريد استبداله؟"
+
+#: services/files/src/dialog.rs
+msgid "Folder name"
+msgstr "اسم المجلد"
+
+#: services/files/src/dialog.rs
+msgid "This name can’t be used for a folder"
+msgstr "لا يمكن استخدام هذا الاسم لمجلد"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists"
+msgstr "يوجد عنصر باسم \"{name}\" بالفعل"
+
+#: services/files/src/dialog.rs
+msgid "You don’t have permission to create folders here"
+msgstr "ليس لديك إذن بإنشاء مجلدات هنا"
+
+#: services/files/src/dialog.rs
+msgid "Can’t create the folder: {error}"
+msgstr "تعذر إنشاء المجلد: {error}"
+
+#: services/files/src/edit.rs
+msgid "Open in New Tab"
+msgstr "فتح في علامة تبويب جديدة"
+
+#: services/files/src/edit.rs
+msgid "Show Contents"
+msgstr "إظهار المحتويات"
+
+#: services/files/src/edit.rs
+msgid "Extract Here"
+msgstr "استخراج هنا"
+
+#: services/files/src/edit.rs
+msgid "Extract To…"
+msgstr "استخراج إلى…"
+
+#: services/files/src/edit.rs
+msgid "Copy as Path"
+msgstr "نسخ كمسار"
+
+#: services/files/src/edit.rs
+msgid "Compress"
+msgstr "ضغط"
+
+#: services/files/src/edit.rs
+msgid "Compress as tar.gz"
+msgstr "ضغط بتنسيق tar.gz"
+
+#: services/files/src/edit.rs
+msgid "Send To"
+msgstr "إرسال إلى"
+
+#: services/files/src/edit.rs
+msgid "Delete Immediately"
+msgstr "حذف فورًا"
+
+#: services/files/src/edit.rs
+msgid "Browse Versions"
+msgstr "تصفح الإصدارات"
+
+#: services/files/src/edit.rs
+msgid "Add to Sidebar"
+msgstr "إضافة إلى الشريط الجانبي"
+
+#: services/files/src/edit.rs
+msgid "Move Item Here"
+msgstr "نقل العنصر إلى هنا"
+
+#. Shows files of the same kind as one pile
+#: services/files/src/edit.rs
+msgid "Stacks"
+msgstr "المجموعات"
+
+#: services/files/src/edit.rs
+msgid "Icon Size"
+msgstr "حجم الأيقونات"
+
+#: services/files/src/edit.rs
+msgid "Show Columns"
+msgstr "إظهار الأعمدة"
+
+#: services/files/src/edit.rs
+#: services/files/src/view/drawing.rs
+msgid "Show Hidden Files"
+msgstr "إظهار الملفات المخفية"
+
+#: services/files/src/edit.rs
+msgid "Show Changes"
+msgstr "إظهار التغييرات"
+
+#: services/files/src/edit.rs
+msgid "Copy To…"
+msgstr "نسخ إلى…"
+
+#: services/files/src/edit.rs
+msgid "Put Back"
+msgstr "إعادة إلى مكانه"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "تفريغ سلة المهملات"
+
+#: services/files/src/edit.rs
+#: services/files/src/groups.rs
+msgid "Date Modified"
+msgstr "تاريخ التعديل"
+
+#: services/files/src/edit.rs
+#: services/files/src/sources.rs
+msgid "This location is read-only"
+msgstr "هذا الموقع للقراءة فقط"
+
+#: services/files/src/edit.rs
+msgid "Unlock “{name}”"
+msgstr "فتح قفل \"{name}\""
+
+#: services/files/src/edit.rs
+msgid "Unlock"
+msgstr "فتح القفل"
+
+#: services/files/src/edit.rs
+msgid "You can’t undo this action."
+msgstr "لا يمكنك التراجع عن هذا الإجراء."
+
+#: services/files/src/edit.rs
+msgid "Delete “{name}”?"
+msgstr "هل تريد حذف \"{name}\"؟"
+
+#: services/files/src/edit.rs
+msgid "Delete {count} item?"
+msgid_plural "Delete {count} items?"
+msgstr[0] "لا توجد عناصر للحذف"
+msgstr[1] "هل تريد حذف عنصر واحد؟"
+msgstr[2] "هل تريد حذف عنصرين؟"
+msgstr[3] "هل تريد حذف {count} عناصر؟"
+msgstr[4] "هل تريد حذف {count} عنصرًا؟"
+msgstr[5] "هل تريد حذف {count} عنصر؟"
+
+#. Files are sorted by hand
+#: services/files/src/edit.rs
+msgid "Manual"
+msgstr "يدوي"
+
+#: services/files/src/edit.rs
+msgid "No Apps Available"
+msgstr "لا توجد تطبيقات متوفرة"
+
+#: services/files/src/folder.rs
+msgid "This folder doesn’t exist"
+msgstr "هذا المجلد غير موجود"
+
+#: services/files/src/folder.rs
+msgid "You don’t have permission to open this folder"
+msgstr "ليس لديك إذن بفتح هذا المجلد"
+
+#: services/files/src/folder.rs
+msgid "This isn’t a folder"
+msgstr "هذا ليس مجلدًا"
+
+#: services/files/src/folder.rs
+msgid "This folder can’t be opened: {error}"
+msgstr "لا يمكن فتح هذا المجلد: {error}"
+
+#: services/files/src/folder.rs
+msgid "Plain text"
+msgstr "نص عادي"
+
+#: services/files/src/folder.rs
+msgid "PDF document"
+msgstr "مستند PDF"
+
+#: services/files/src/folder.rs
+msgid "Executable file"
+msgstr "ملف تنفيذي"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Application"
+msgstr "التطبيق"
+
+#: services/files/src/folder.rs
+msgid "Text document"
+msgstr "مستند نصي"
+
+#: services/files/src/folder.rs
+msgid "Spreadsheet"
+msgstr "جدول بيانات"
+
+#: services/files/src/folder.rs
+msgid "Presentation"
+msgstr "عرض تقديمي"
+
+#: services/files/src/folder.rs
+#: services/files/src/transfer.rs
+msgctxt "file"
+msgid "Archive"
+msgstr "أرشيف"
+
+#. {format} is something like PNG or MP4
+#: services/files/src/folder.rs
+msgid "{format} image"
+msgstr "صورة {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} video"
+msgstr "فيديو {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} audio"
+msgstr "صوت {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} font"
+msgstr "خط {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} text file"
+msgstr "ملف نصي {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} file"
+msgstr "ملف {format}"
+
+#: services/files/src/folder.rs
+msgid "Image"
+msgstr "صورة"
+
+#: services/files/src/folder.rs
+msgid "Video"
+msgstr "فيديو"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Audio"
+msgstr "الصوت"
+
+#: services/files/src/folder.rs
+msgid "Text file"
+msgstr "ملف نصي"
+
+#: services/files/src/folder.rs
+msgid "Today at {time}"
+msgstr "اليوم في {time}"
+
+#: services/files/src/folder.rs
+msgid "Yesterday at {time}"
+msgstr "أمس في {time}"
+
+#. The folder with all files of a person
+#: services/files/src/folder.rs
+#: services/files/src/place.rs
+#: services/files/src/view.rs
+msgid "Home"
+msgstr "المجلد الرئيسي"
+
+#: services/files/src/groups.rs
+msgid "Date Last Opened"
+msgstr "تاريخ آخر فتح"
+
+#: services/files/src/groups.rs
+msgid "Date Added"
+msgstr "تاريخ الإضافة"
+
+#: services/files/src/groups.rs
+msgid "Date Created"
+msgstr "تاريخ الإنشاء"
+
+#: services/files/src/groups.rs
+msgid "Tags"
+msgstr "العلامات"
+
+#: services/files/src/groups.rs
+msgid "Images"
+msgstr "الصور"
+
+#: services/files/src/groups.rs
+msgid "Fonts"
+msgstr "الخطوط"
+
+#: services/files/src/groups.rs
+msgid "Archives"
+msgstr "الأرشيفات"
+
+#: services/files/src/groups.rs
+msgid "Up to 1 KB"
+msgstr "حتى 1 KB"
+
+#: services/files/src/groups.rs
+msgid "1 KB to 1 MB"
+msgstr "من 1 KB إلى 1 MB"
+
+#: services/files/src/groups.rs
+msgid "1 to 100 MB"
+msgstr "من 1 إلى 100 MB"
+
+#: services/files/src/groups.rs
+msgid "100 MB to 1 GB"
+msgstr "من 100 MB إلى 1 GB"
+
+#: services/files/src/groups.rs
+msgid "More than 1 GB"
+msgstr "أكثر من 1 GB"
+
+#: services/files/src/groups.rs
+msgid "No date"
+msgstr "بدون تاريخ"
+
+#: services/files/src/groups.rs
+msgid "Previous 7 days"
+msgstr "آخر 7 أيام"
+
+#: services/files/src/groups.rs
+msgid "Previous 30 days"
+msgstr "آخر 30 يومًا"
+
+#: services/files/src/groups.rs
+msgid "No tags"
+msgstr "بدون علامات"
+
+#: services/files/src/groups.rs
+msgid "Unknown app"
+msgstr "تطبيق غير معروف"
+
+#: services/files/src/lib.rs
+msgid "Only folders on this computer can be searched"
+msgstr "لا يمكن البحث إلا في المجلدات الموجودة على هذا الكمبيوتر"
+
+#: services/files/src/lib.rs
+msgid "Search isn’t available. The search service isn’t running."
+msgstr "البحث غير متوفر. خدمة البحث لا تعمل."
+
+#: services/files/src/lib.rs
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Untitled Folder"
+msgstr "مجلد بدون عنوان"
+
+#. {name} is the folder in which one searches
+#: services/files/src/lib.rs
+#: services/files/src/view/drawing.rs
+msgid "Search “{name}”"
+msgstr "البحث في \"{name}\""
+
+#. what was searched for, and the name of the folder
+#: services/files/src/lib.rs
+msgid "“{text}” in {name}"
+msgstr "\"{text}\" في {name}"
+
+#: services/files/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "لا يمكن فتح \"{name}\""
+
+#: services/files/src/ops.rs
+msgid "Copying"
+msgstr "جارٍ النسخ"
+
+#: services/files/src/ops.rs
+msgid "Moving"
+msgstr "جارٍ النقل"
+
+#: services/files/src/ops.rs
+msgid "Deleting"
+msgstr "جارٍ الحذف"
+
+#: services/files/src/ops.rs
+msgid "Extracting"
+msgstr "جارٍ الاستخراج"
+
+#: services/files/src/ops.rs
+msgid "Compressing"
+msgstr "جارٍ الضغط"
+
+#: services/files/src/ops.rs
+msgid "Creating a folder"
+msgstr "جارٍ إنشاء مجلد"
+
+#: services/files/src/ops.rs
+msgid "In “{folder}”"
+msgstr "في \"{folder}\""
+
+#: services/files/src/ops.rs
+msgid "To Home"
+msgstr "إلى المجلد الرئيسي"
+
+#: services/files/src/ops.rs
+msgid "To “{folder}”"
+msgstr "إلى \"{folder}\""
+
+#: services/files/src/ops.rs
+msgid "Copying “{name}”"
+msgstr "جارٍ نسخ \"{name}\""
+
+#: services/files/src/ops.rs
+msgid "Moving “{name}”"
+msgstr "جارٍ نقل \"{name}\""
+
+#: services/files/src/ops.rs
+msgid "Deleting “{name}”"
+msgstr "جارٍ حذف \"{name}\""
+
+#: services/files/src/ops.rs
+msgid "Extracting “{name}”"
+msgstr "جارٍ استخراج \"{name}\""
+
+#: services/files/src/ops.rs
+msgid "Compressing “{name}”"
+msgstr "جارٍ ضغط \"{name}\""
+
+#: services/files/src/ops.rs
+msgid "Copying {count} item"
+msgid_plural "Copying {count} items"
+msgstr[0] "لا توجد عناصر للنسخ"
+msgstr[1] "جارٍ نسخ عنصر واحد"
+msgstr[2] "جارٍ نسخ عنصرين"
+msgstr[3] "جارٍ نسخ {count} عناصر"
+msgstr[4] "جارٍ نسخ {count} عنصرًا"
+msgstr[5] "جارٍ نسخ {count} عنصر"
+
+#: services/files/src/ops.rs
+msgid "Moving {count} item"
+msgid_plural "Moving {count} items"
+msgstr[0] "لا توجد عناصر للنقل"
+msgstr[1] "جارٍ نقل عنصر واحد"
+msgstr[2] "جارٍ نقل عنصرين"
+msgstr[3] "جارٍ نقل {count} عناصر"
+msgstr[4] "جارٍ نقل {count} عنصرًا"
+msgstr[5] "جارٍ نقل {count} عنصر"
+
+#: services/files/src/ops.rs
+msgid "Deleting {count} item"
+msgid_plural "Deleting {count} items"
+msgstr[0] "لا توجد عناصر للحذف"
+msgstr[1] "جارٍ حذف عنصر واحد"
+msgstr[2] "جارٍ حذف عنصرين"
+msgstr[3] "جارٍ حذف {count} عناصر"
+msgstr[4] "جارٍ حذف {count} عنصرًا"
+msgstr[5] "جارٍ حذف {count} عنصر"
+
+#: services/files/src/ops.rs
+msgid "Extracting {count} item"
+msgid_plural "Extracting {count} items"
+msgstr[0] "لا توجد عناصر للاستخراج"
+msgstr[1] "جارٍ استخراج عنصر واحد"
+msgstr[2] "جارٍ استخراج عنصرين"
+msgstr[3] "جارٍ استخراج {count} عناصر"
+msgstr[4] "جارٍ استخراج {count} عنصرًا"
+msgstr[5] "جارٍ استخراج {count} عنصر"
+
+#: services/files/src/ops.rs
+msgid "Compressing {count} item"
+msgid_plural "Compressing {count} items"
+msgstr[0] "لا توجد عناصر للضغط"
+msgstr[1] "جارٍ ضغط عنصر واحد"
+msgstr[2] "جارٍ ضغط عنصرين"
+msgstr[3] "جارٍ ضغط {count} عناصر"
+msgstr[4] "جارٍ ضغط {count} عنصرًا"
+msgstr[5] "جارٍ ضغط {count} عنصر"
+
+#. {what} is “Copying”, “Moving 3 items” and so on
+#: services/files/src/ops.rs
+msgid "{what}…"
+msgstr "{what}…"
+
+#: services/files/src/ops.rs
+msgid "{what}, {size} so far…"
+msgstr "{what}، {size} حتى الآن…"
+
+#: services/files/src/ops.rs
+msgid "Can’t move “{name}”: {error}"
+msgstr "تعذر نقل \"{name}\": {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t rename “{name}”: {error}"
+msgstr "تعذرت إعادة تسمية \"{name}\": {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t delete “{name}”: {error}"
+msgstr "تعذر حذف \"{name}\": {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t copy “{name}”: {error}"
+msgstr "تعذر نسخ \"{name}\": {error}"
+
+#: services/files/src/ops.rs
+msgid "you don’t have permission"
+msgstr "ليس لديك إذن"
+
+#: services/files/src/ops.rs
+msgid "the item no longer exists"
+msgstr "لم يعد العنصر موجودًا"
+
+#: services/files/src/ops.rs
+msgid "there isn’t enough disk space"
+msgstr "لا توجد مساحة كافية على القرص"
+
+#: services/files/src/ops.rs
+msgid "the disk is read-only"
+msgstr "القرص للقراءة فقط"
+
+#: services/files/src/ops.rs
+msgid "an item with this name already exists"
+msgstr "يوجد عنصر بهذا الاسم بالفعل"
+
+#: services/files/src/ops.rs
+msgid "this name isn’t allowed"
+msgstr "هذا الاسم غير مسموح به"
+
+#: services/files/src/ops.rs
+msgid "its name isn’t valid"
+msgstr "اسمه غير صالح"
+
+#: services/files/src/ops.rs
+msgid "a folder can’t be placed inside itself"
+msgstr "لا يمكن وضع مجلد داخل نفسه"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied"
+msgstr "تغيّر أثناء نسخه"
+
+#: services/files/src/ops.rs
+msgid "it isn’t a regular file"
+msgstr "ليس ملفًا عاديًا"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied, so the original was kept"
+msgstr "تغيّر أثناء نسخه، لذا احتُفظ بالأصل"
+
+#: services/files/src/panel.rs
+msgid "Extra Small"
+msgstr "صغير جدًا"
+
+#: services/files/src/panel.rs
+msgid "Extra Large"
+msgstr "كبير جدًا"
+
+#: services/files/src/panel.rs
+msgid "Huge"
+msgstr "ضخم"
+
+#: services/files/src/panel.rs
+#: services/files/src/work.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "لا توجد ملفات"
+msgstr[1] "ملف واحد"
+msgstr[2] "ملفان"
+msgstr[3] "{count} ملفات"
+msgstr[4] "{count} ملفًا"
+msgstr[5] "{count} ملف"
+
+#. When a file was changed last
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgctxt "date"
+msgid "Modified"
+msgstr "تاريخ التعديل"
+
+#: services/files/src/panel.rs
+msgctxt "date"
+msgid "Created"
+msgstr "تاريخ الإنشاء"
+
+#. the folder that a file is in
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Where"
+msgstr "الموقع"
+
+#. the file that an alias leads to
+#: services/files/src/panel.rs
+msgctxt "file"
+msgid "Original"
+msgstr "الأصل"
+
+#: services/files/src/panel.rs
+msgid "Can’t change this file: {error}"
+msgstr "تعذر تغيير هذا الملف: {error}"
+
+#: services/files/src/panel.rs
+msgid "Remove from Sidebar"
+msgstr "إزالة من الشريط الجانبي"
+
+#: services/files/src/panel.rs
+msgid "Restore Default Folders"
+msgstr "استعادة المجلدات الافتراضية"
+
+#: services/files/src/panel.rs
+msgid "Locations"
+msgstr "المواقع"
+
+#: services/files/src/panel.rs
+msgid "{size}, {count} file"
+msgid_plural "{size}, {count} files"
+msgstr[0] "{size}، لا توجد ملفات"
+msgstr[1] "{size}، ملف واحد"
+msgstr[2] "{size}، ملفان"
+msgstr[3] "{size}، {count} ملفات"
+msgstr[4] "{size}، {count} ملفًا"
+msgstr[5] "{size}، {count} ملف"
+
+#. more files are still being counted
+#: services/files/src/panel.rs
+msgid "{size}, {count} file…"
+msgid_plural "{size}, {count} files…"
+msgstr[0] "{size}، لا توجد ملفات…"
+msgstr[1] "{size}، ملف واحد…"
+msgstr[2] "{size}، ملفان…"
+msgstr[3] "{size}، {count} ملفات…"
+msgstr[4] "{size}، {count} ملفًا…"
+msgstr[5] "{size}، {count} ملف…"
+
+#: services/files/src/sources.rs
+msgid "A name and password are required"
+msgstr "يلزم إدخال اسم وكلمة سر"
+
+#: services/files/src/sources.rs
+msgid "A password is required"
+msgstr "يلزم إدخال كلمة سر"
+
+#: services/files/src/sources.rs
+msgid "This action might not be safe"
+msgstr "قد لا يكون هذا الإجراء آمنًا"
+
+#: services/files/src/sources.rs
+msgid "The item no longer exists"
+msgstr "لم يعد العنصر موجودًا"
+
+#: services/files/src/sources.rs
+msgid "You don’t have permission to do this"
+msgstr "ليس لديك إذن للقيام بذلك"
+
+#: services/files/src/sources.rs
+msgid "No connection"
+msgstr "لا يوجد اتصال"
+
+#: services/files/src/sources.rs
+msgid "An item with this name already exists"
+msgstr "يوجد عنصر بهذا الاسم بالفعل"
+
+#: services/files/src/sources.rs
+msgid "Not enough disk space"
+msgstr "لا توجد مساحة كافية على القرص"
+
+#: services/files/src/sources.rs
+msgid "This location doesn’t support this action"
+msgstr "لا يدعم هذا الموقع هذا الإجراء"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "أُلغيت العملية"
+
+#: services/files/src/sources.rs
+msgid "The file is damaged"
+msgstr "الملف تالف"
+
+#: services/files/src/sources.rs
+msgid "The service that provides these files quit"
+msgstr "توقفت الخدمة التي توفر هذه الملفات"
+
+#: services/files/src/sources.rs
+msgid "The operation couldn’t be completed"
+msgstr "تعذر إكمال العملية"
+
+#: services/files/src/sources.rs
+msgid "The service for this location isn’t running"
+msgstr "خدمة هذا الموقع لا تعمل"
+
+#: services/files/src/sources.rs
+msgid "Incorrect password"
+msgstr "كلمة السر غير صحيحة"
+
+#: services/files/src/sources.rs
+msgid "The service that creates archives isn’t running"
+msgstr "خدمة إنشاء الأرشيفات لا تعمل"
+
+#: services/files/src/system.rs
+msgctxt "file"
+msgid "Locked"
+msgstr "مقفل"
+
+#: services/files/src/system.rs
+msgctxt "state"
+msgid "Executable"
+msgstr "قابل للتنفيذ"
+
+#: services/files/src/system.rs
+msgid "Windows only allows links to be created in Developer Mode"
+msgstr "لا يسمح Windows بإنشاء الروابط إلا في نمط المطور"
+
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Pasting"
+msgstr "جارٍ اللصق"
+
+#: services/files/src/transfer.rs
+msgid "{count} item skipped: special files, or files that belong outside this folder"
+msgid_plural "{count} items skipped: special files, or files that belong outside this folder"
+msgstr[0] "لم يُتخطَّ أي عنصر"
+msgstr[1] "تُخطي عنصر واحد: ملف خاص، أو ملف مكانه خارج هذا المجلد"
+msgstr[2] "تُخطي عنصران: ملفات خاصة، أو ملفات مكانها خارج هذا المجلد"
+msgstr[3] "تُخطيت {count} عناصر: ملفات خاصة، أو ملفات مكانها خارج هذا المجلد"
+msgstr[4] "تُخطي {count} عنصرًا: ملفات خاصة، أو ملفات مكانها خارج هذا المجلد"
+msgstr[5] "تُخطي {count} عنصر: ملفات خاصة، أو ملفات مكانها خارج هذا المجلد"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "لا توجد سلة مهملات في هذا الموقع"
+
+#: services/files/src/transfer.rs
+msgid "“{name}” can’t be modified"
+msgstr "لا يمكن تعديل \"{name}\""
+
+#: services/files/src/transfer.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "لا يمكن وضع مجلد داخل نفسه"
+
+#: services/files/src/transfer.rs
+msgid "Some items couldn’t be copied, so the originals were kept"
+msgstr "تعذر نسخ بعض العناصر، لذا احتُفظ بالأصول"
+
+#: services/files/src/transfer.rs
+msgid "Items can’t be moved between these locations"
+msgstr "لا يمكن نقل العناصر بين هذين الموقعين"
+
+#: services/files/src/transfer.rs
+msgid "It contains items that can’t be copied"
+msgstr "يحتوي على عناصر لا يمكن نسخها"
+
+#: services/files/src/transfer.rs
+msgid "This type of archive isn’t supported"
+msgstr "هذا النوع من الأرشيفات غير مدعوم"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be extracted to a folder on this computer"
+msgstr "لا يمكن استخراج الأرشيفات إلا إلى مجلد على هذا الكمبيوتر"
+
+#: services/files/src/transfer.rs
+msgid "This archive is empty"
+msgstr "هذا الأرشيف فارغ"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be created on this computer"
+msgstr "لا يمكن إنشاء الأرشيفات إلا على هذا الكمبيوتر"
+
+#: services/files/src/transfer.rs
+msgid "Copy these items to this computer first"
+msgstr "انسخ هذه العناصر إلى هذا الكمبيوتر أولاً"
+
+#: services/files/src/view/drawing.rs
+msgid "Sidebar"
+msgstr "الشريط الجانبي"
+
+#: services/files/src/view/drawing.rs
+msgid "Back and Forward"
+msgstr "رجوع وتقدم"
+
+#. a button that goes to the folder that this one is in
+#: services/files/src/view/drawing.rs
+msgid "Enclosing Folder"
+msgstr "المجلد الحاوي"
+
+#: services/files/src/view/drawing.rs
+msgid "Path"
+msgstr "المسار"
+
+#. as icons, a list and so on
+#: services/files/src/view/drawing.rs
+msgctxt "noun"
+msgid "View"
+msgstr "العرض"
+
+#: services/files/src/view/drawing.rs
+msgid "Icons"
+msgstr "أيقونات"
+
+#. Shows folders in a list that can be opened in place
+#: services/files/src/view/drawing.rs
+msgid "Tree"
+msgstr "شجرة"
+
+#. A view of files with one column for each folder
+#: services/files/src/view/drawing.rs
+msgid "Columns"
+msgstr "أعمدة"
+
+#: services/files/src/view.rs
+msgid "Type to search"
+msgstr "اكتب للبحث"
+
+#: services/files/src/view.rs
+msgid "No matching items"
+msgstr "لا توجد عناصر مطابقة"
+
+#: services/files/src/view.rs
+msgid "This folder is empty"
+msgstr "هذا المجلد فارغ"
+
+#: services/files/src/work.rs
+msgid "This is a copy. Changes aren’t saved to “{root}”."
+msgstr "هذه نسخة. لن تُحفظ التغييرات في \"{root}\"."
+
+#: services/files/src/work.rs
+msgid "No new folder: {error}"
+msgstr "تعذر إنشاء مجلد جديد: {error}"
+
+#: services/files/src/work.rs
+msgid "The original location is unknown. Copy the item to a folder instead."
+msgstr "الموقع الأصلي غير معروف. انسخ العنصر إلى مجلد بدلاً من ذلك."
+
+#: services/files/src/work.rs
+msgid "Extract To"
+msgstr "الاستخراج إلى"
+
+#: services/files/src/work.rs
+msgid "Extract"
+msgstr "استخراج"
+
+#: services/files/src/work.rs
+msgid "Can’t change the sidebar: {error}"
+msgstr "تعذر تغيير الشريط الجانبي: {error}"
+
+#: services/files/src/work.rs
+msgid "Can’t paste: {error}"
+msgstr "تعذر اللصق: {error}"
+
+#: services/files/src/work.rs
+msgid "it is empty"
+msgstr "فارغ"
+
+#: services/files/src/work.rs
+msgid "it contains no files"
+msgstr "لا يحتوي على ملفات"
+
+#: services/files/src/work.rs
+msgid "Can’t create “{name}”: {error}"
+msgstr "تعذر إنشاء \"{name}\": {error}"
+
+#~ msgid "Modified"
+#~ msgstr "التعديل"
+
+#~ msgid "Created"
+#~ msgstr "الإنشاء"
+
+#~ msgid "Original"
+#~ msgstr "الأصل"
+
+#~ msgid "Locked"
+#~ msgstr "مقفل"
+
+#~ msgid "Executable"
+#~ msgstr "قابل للتنفيذ"

@@ -1,0 +1,368 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "符号"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "图标主题"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "文件类型"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "应用"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "箭头"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "通信"
+
+#. A group of symbols, such as a pencil and scissors
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "编辑"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "文件和文件夹"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
+msgid "Health"
+msgstr "健康"
+
+#. A category of symbols: houses, furniture and so on
+#: apps/icon-browser/src/catalog.rs
+msgctxt "house"
+msgid "Home"
+msgstr "家居"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "媒体"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "金钱与购物"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "自然"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
+msgid "People"
+msgstr "人物"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "文本"
+
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr "时间"
+
+#. A category of icons, such as cars and trains
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "交通"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "天气"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "字母与数字"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "形状"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "单色"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "界面元素"
+
+#. Icons of faces, such as smileys
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "表情"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "图像"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "字体"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "3D 模型"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "应用文稿"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "文件夹与设备"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "特殊文件夹"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "磁盘与存储卡"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "所有图标"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "{theme} 中缺少"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "打开文件夹…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "打开图像…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "保存图像…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "复制名称"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "复制为命令"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "复制图像"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "增大图标"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "减小图标"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "图标"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} 个图标"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "打开文件夹"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "显示 {count} 个图标"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "图标服务 (byo-icons) 不可用。"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "无图标"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "未选择图标"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "常用大小"
+
+#. A heading above the names with which programs use this icon
+#: apps/icon-browser/src/draw.rs
+msgctxt "icon"
+msgid "Usage"
+msgstr "用法"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "来源"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "等效图标"
+
+#: apps/icon-browser/src/draw.rs
+msgctxt "noun"
+msgid "Export"
+msgstr "导出"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "图像文件"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "“{theme}”中没有，显示的是“{other}”中的图标"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "“{theme}”中没有，显示的是其他主题中的图标"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "强调色背景上的强调色"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "强调色"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "路径"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "命令"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "任意"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "由应用提供"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "所有主题中均没有，由系统绘制"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "图标"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "大小（像素）"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "包含于"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "缺少于"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "其他名称"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "不可用"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} 像素"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "图标浏览器"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "保存图像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "打开图像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "无法打开文件夹"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "未找到图像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "此文件夹非常大"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "仅显示 {count} 张图像。"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "无法显示文件"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "没有可以打开文件夹的应用。"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "无法保存图像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "无法共享图像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "无法创建图像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "图标服务未提供图像。"
+
+#~ msgid "People"
+#~ msgstr "联系人"
+
+#~ msgid "Usage"
+#~ msgstr "使用情况"
+
+#~ msgid "Export"
+#~ msgstr "导出"
+
+#~ msgid "Health"
+#~ msgstr "健康状况"
+
+#~ msgid "Home"
+#~ msgstr "个人文件夹"

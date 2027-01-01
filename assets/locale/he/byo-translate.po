@@ -1,0 +1,335 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "היסטוריה"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "ביטויים"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "תרגום"
+
+#: apps/translate/src/draw.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "תרגום"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "החלפה בין השפות"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "העתקת התרגום"
+
+#. Adds this to the favorites, or removes it
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "מועדף"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "מחיקה מההיסטוריה"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "ניקוי ההיסטוריה…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "הגדרות כלי הכתיבה…"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "תרגום"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "תרגומים"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "הצגה"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language} (זוהתה)"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "זיהוי השפה"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "תרגום משפת"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "תרגום לשפת"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "הזינו טקסט"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "טקסט"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "תרגום"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "עצירת ההקראה"
+
+#. A button that reads the text aloud
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "הקראה"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "הסרה מהמועדפים"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "הוספה למועדפים"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "בתרגום…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "כדי לתרגם, בחרו ספק לכלי הכתיבה."
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "הטקסט שאתם מתרגמים נשלח אל {who}."
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "המודל הזה לא נמצא במחשב הזה."
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "פתיחת ההגדרות…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "התרגום לא זמין."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "הפריט אינו קובץ."
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "הוא גדול מ-1 MB."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "הוא אינו טקסט רגיל."
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "לא ניתן לפתוח את ״{name}״: {reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "לנקות את ההיסטוריה?"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "המועדפים יישמרו."
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "ניקוי ההיסטוריה"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: apps/translate/src/words.rs
+msgctxt "phrases"
+msgid "Basics"
+msgstr "ביטויים בסיסיים"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "שלום."
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "להתראות."
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "בבקשה."
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "תודה רבה."
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "סליחה."
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "צר לי."
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "לא הבנתי."
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "מדברים כאן עברית?"
+
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "אפשר לחזור על זה לאט יותר, בבקשה?"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "התמצאות בדרך"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "איפה תחנת הרכבת?"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "איך מגיעים לשדה התעופה?"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "אפשר לקבל כרטיס למרכז העיר?"
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "מתי יוצא האוטובוס הבא?"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "לכתובת הזו, בבקשה."
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "הלכתי לאיבוד. אפשר לקבל עזרה?"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "אוכל ושתייה"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "שולחן לשניים, בבקשה."
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "אפשר לראות את התפריט, בבקשה?"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "יש לי אלרגיה לאגוזים."
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "אפשר מנה בלי בשר, בבקשה?"
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "כוס מים, בבקשה."
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "חשבון, בבקשה."
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "קניות"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "כמה זה עולה?"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "אפשר לשלם בכרטיס?"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "יש את זה במידה גדולה יותר?"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "זה רק להסתכל, תודה."
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "לינה"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "יש לי הזמנה."
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "יש חדר פנוי להלילה?"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "באיזו שעה ארוחת הבוקר?"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "מה הסיסמה של ה-Wi-Fi?"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "מצבי חירום"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "הצילו!"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "אפשר להזמין אמבולנס, בבקשה?"
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "נדרש לי רופא."
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "איפה בית המרקחת הקרוב?"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "גנבו לי את התיק."
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "אפשר להזמין משטרה, בבקשה?"
+
+#~ msgid "Basics"
+#~ msgstr "יסודות"

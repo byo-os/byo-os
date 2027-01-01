@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "‘{name}’의 변경 사항을 저장하겠습니까?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "저장하지 않으면 주석이 손실됩니다."
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "‘{name}’ 항목을 바꾸겠습니까?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "자르기 영역 밖의 모든 내용이 삭제됩니다. 이 동작은 실행 취소할 수 없습니다."
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "사본 저장…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "탐색"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "{count, number}페이지 중 {number, number}페이지"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{count, number} 중 {number, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "확대/축소 비율"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "확대/축소"
+
+#. Drawing and writing on a picture or PDF
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "마크업"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "사이드바"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "자르기…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "이미지 및 문서"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "모든 파일"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "주석 삭제"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "투명도 격자"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "채워진 도형"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "새 서명…"
+
+#. Goes to the first page
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "처음"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "마지막"
+
+#. The name of the app for pictures and PDFs, not a person
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "뷰어"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "그림이나 문서를 열어서 볼 수 있습니다"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "사본 저장"
+
+#. The name of a copy of a file
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} 사본"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "사본은 ‘{name}’ 파일과 같은 유형이어야 합니다."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "사본을 저장할 수 없습니다"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "마크업 서비스가 실행 중이 아닙니다."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "파일을 저장할 수 없습니다"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "자르기"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "이미지를 저장할 수 없습니다"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "크기에 맞추기"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "실제 크기"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "기본 확대/축소"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "사이드바에 문서 페이지 표시"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "투명한 이미지 뒤에 격자 표시"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "선택"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "펜"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "형광펜"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "지우개"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "선"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "화살표"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "사각형"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "타원"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "텍스트"
+
+#: apps/viewer/src/tools.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "메모"
+
+#: apps/viewer/src/tools.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "번호"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "서명"
+
+#. A tool that makes a part of a page unreadable
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "흐리게"
+
+#. A tool that hides a part of a picture under large squares
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "픽셀화"
+
+#. The verb: a tool that covers a part of a page with black
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "검게 가리기"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "아주 가늘게"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "가늘게"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "중간"
+
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "굵게"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "아주 굵게"
+
+#. The activity, not a picture: a group of tools
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "그리기"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "도형"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "가리기"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "선 두께"
+
+#~ msgid "Note"
+#~ msgstr "메모"
+
+#~ msgid "Number"
+#~ msgstr "숫자"

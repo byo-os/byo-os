@@ -30,6 +30,7 @@ simpler there, not only smaller. They are shown on light and dark backgrounds.
 | `org.byo.DeviceInfo` | **Device Info.** A computer chip or an open computer with a magnifying glass | The same as any computer (🖥) |
 | `org.byo.Passwords` | **Passwords.** Several keys on a ring, or a key in front of a safe | The same as any password (🔑) |
 | `org.byo.CharacterMap` | **Character Map.** Keys or tiles with letters of several scripts and a symbol, such as Ω, あ, é and ★ | 🔣 |
+| `org.byo.Translations` | **Translations.** A page with two lines of text in different scripts, such as “A” and “あ”, and a pencil | The same as Translate |
 | `x-office-calendar-blank` | The calendar of 📅 without a month and a day, so that we can write today's on it | It always is 17 July |
 
 ## 3. Licenses

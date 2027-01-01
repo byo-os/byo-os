@@ -1,0 +1,349 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "Gedeelde mappen"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "De lijst met mappen kan niet worden bewaard: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "Deze map overlapt met ‘{folder}’."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "Deze map wordt al door een andere service gesynchroniseerd."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "Er is niemand bekend met die naam."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "Dit is een kopie van een map van een ander apparaat. Deel het origineel."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing is niet geïnstalleerd."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "Voor mappen met anderen is Syncthing 2.2 of nieuwer nodig."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Syncthing kan niet worden gestart."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "Het wachtwoord van de versleutelde kopie kan niet worden gelezen: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "De versleutelde kopie is daar niet gewenst."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "Er is daar niet genoeg ruimte voor de versleutelde kopie."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "De versleutelde kopie is daar niet toegestaan."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing is niet actief"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "De map is er niet. Is de schijf ervan aangesloten?"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "De ruimte voor deze versleutelde kopie is op."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "Wachten op ‘{device}’"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "‘{device}’ deelt deze map niet meer. De bestanden hier blijven behouden."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "Het apparaat deelt deze map niet meer. De bestanden hier blijven behouden."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "Wachten op het apparaat"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "Wachten op ‘{device}’, dat offline is"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "Wachten op het apparaat, dat offline is"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "Deze map bestaat niet."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "Dit is geen map."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "Je thuismap bevat privébestanden van apps. Kies een map daarin."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "Deze map bevat privébestanden van apps."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "Deze map is van het systeem."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "Het pad van deze map bevat tekens die niet worden ondersteund."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "Bestanden hersteld"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} bestand is teruggezet in ‘{folder}’."
+msgstr[1] "{count} bestanden zijn teruggezet in ‘{folder}’."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "De bestanden konden niet worden hersteld"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "Ze staan nog in de map ‘.stversions’ in ‘{folder}’: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "Die map bestaat niet."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "Versleutelde kopie voor {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "‘{name}’ bijwerken"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "Dit is niet iets wat mensen mogen doen."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "Deze map staat niet op deze computer."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "Deze map wordt niet meer gedeeld."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Dit apparaat is niet meer gekoppeld."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "Je eigen apparaten kunnen de map zelf bewaren."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "Er staat nog geen versleutelde kopie op dit apparaat."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "Dit is niet mogelijk met deze map."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "Deze map kan alleen op afstand worden geopend."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "Deze map staat al op dit apparaat."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "De map kan niet worden aangemaakt: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "Deze map is niet leeg. Kies een lege map."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} heeft ‘{folder}’ met je gedeeld"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "Je kunt deze openen en wijzigen."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "Je kunt deze openen en bestanden toevoegen."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "Je kunt deze openen."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "Bewaar op dit apparaat"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} heeft {count} map met je gedeeld"
+msgstr[1] "{name} heeft {count} mappen met je gedeeld"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "{count} bestand is verwijderd uit ‘{folder}’"
+msgstr[1] "{count} bestanden zijn verwijderd uit ‘{folder}’"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "Iemand heeft ze op een ander apparaat verwijderd. Ze kunnen 30 dagen lang worden hersteld."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "Zet terug"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "Gedeelde mappen"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "De map kon niet worden gepauzeerd"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "De map kan hier niet worden bewaard"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"Herstelblad voor ‘{folder}’\n"
+"\n"
+"Er staat een versleutelde kopie van deze map op ‘{device}’. Dit blad is de enige manier om die te lezen als je al je apparaten kwijt bent. Bewaar het op een plek waar niemand anders het vindt, en niet op hetzelfde apparaat.\n"
+"\n"
+"Map-ID:      {id}\n"
+"Wachtwoord:  {password}\n"
+"\n"
+"Om je bestanden terug te krijgen, kopieer je de versleutelde map naar een computer met Syncthing en voer je dit uit in een terminal. Er wordt verder nergens om gevraagd. Schrijf het wachtwoord zonder spaties:\n"
+"\n"
+"FOLDER_PASSWORD=<wachtwoord> syncthing decrypt --folder-id={id} --to=<new folder> <versleutelde map>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "Een versleutelde kopie voor {name} bewaren?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "Deze heeft nu {size} nodig en krijgt hoogstens {largest}. Je kunt de kopie niet lezen, en {name} kan niets van jou zien."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "Dit is niet de map die er stond. Is de schijf ervan aangesloten?"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "Er is niet genoeg ruimte op deze schijf."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Je hebt geen toestemming om deze map te wijzigen."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing kan niet verdergaan: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "Gepauzeerd bij mobiele data"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "Starten…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "Zoeken naar wijzigingen"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "{count} onderdeel kon niet worden bijgewerkt"
+msgstr[1] "{count} onderdelen konden niet worden bijgewerkt"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "Nog niet op andere apparaten"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "‘{name}’"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} is offline"
+msgstr[1] "{names} zijn offline"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "Laatst bijgewerkt: {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "{count} onderdeel downloaden"
+msgstr[1] "{count} onderdelen downloaden"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} bestand heeft twee versies"
+msgstr[1] "{count} bestanden hebben twee versies"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "Bijgewerkt"

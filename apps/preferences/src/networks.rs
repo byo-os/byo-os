@@ -4,6 +4,7 @@ use byo_kit::find::simplify;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
+use byo_kit::tr;
 
 use crate::hardware::{Hardware, local};
 use crate::parts::{button, card, icon, label, plain_row, row, row_with_icon, switch};
@@ -42,7 +43,7 @@ impl Hardware {
         card("wifi", "", page, |page| {
             let names = "sf:wifi fd:network-wireless";
             let note = match (is_on, used.is_empty()) {
-                (true, true) => "Not connected",
+                (true, true) => tr!("Not connected"),
                 _ => "",
             };
             row_with_icon("wifi-main", names, "Wi-Fi", note, page, |page| {
@@ -57,9 +58,9 @@ impl Hardware {
         }
         if has_many {
             let props = [
-                val("placeholder", "Search networks"),
+                val("placeholder", tr!("Search networks")),
                 val("purpose", "search"),
-                val("aria-label", "Search networks"),
+                val("aria-label", tr!("Search networks")),
                 val("spelling", "off"),
                 val("events", "input"),
                 val("class", "w-full mb-3"),
@@ -67,7 +68,7 @@ impl Hardware {
             page.put("text-field", "wifi-find", &props);
         }
         if !(known.is_empty() && away.is_empty()) {
-            card("known", "Known networks", page, |page| {
+            card("known", tr!("Known networks"), page, |page| {
                 for network in &known {
                     self.draw_network(network, page);
                 }
@@ -77,10 +78,10 @@ impl Hardware {
                         self.draw_network(network, page);
                     }
                 } else if !away.is_empty() {
-                    let label = "Networks out of range";
+                    let label = tr!("Networks out of range");
                     let count = away.len().to_string();
                     row("wifi-away", label, &count, page, |page| {
-                        button("wifi-all", "Show", "default", page);
+                        button("wifi-all", tr!("Show"), "default", page);
                     });
                 }
             });
@@ -89,13 +90,13 @@ impl Hardware {
         if new.is_empty() && !can_join {
             return;
         }
-        card("others", "Other networks", page, |page| {
+        card("others", tr!("Other networks"), page, |page| {
             for network in &new {
                 self.draw_network(network, page);
             }
             if can_join {
-                row("wifi-other", "Hidden network", "", page, |page| {
-                    button("join-hidden", "Join Other Network…", "default", page);
+                row("wifi-other", tr!("Hidden network"), "", page, |page| {
+                    button("join-hidden", tr!("Join Other Network…"), "default", page);
                 });
             }
         });
@@ -104,7 +105,7 @@ impl Hardware {
     pub fn draw_networks(&self, page: &mut Page) {
         let wired = self.of_kind("wired");
         if !wired.is_empty() {
-            card("wired", "Ethernet", page, |page| {
+            card("wired", tr!("Ethernet"), page, |page| {
                 for network in wired {
                     self.draw_network(network, page);
                 }
@@ -120,11 +121,11 @@ impl Hardware {
                 if can_import {
                     let error = self.errors.get("vpn").map_or("", |e| explain_import(e));
                     let note = match error {
-                        "" => "WireGuard or OpenVPN",
+                        "" => tr!("WireGuard or OpenVPN"),
                         error => error,
                     };
-                    row("vpn-import-r", "Add from file", note, page, |page| {
-                        button("vpn-import", "Import…", "default", page);
+                    row("vpn-import-r", tr!("Add from file"), note, page, |page| {
+                        button("vpn-import", tr!("Import…"), "default", page);
                     });
                 }
             });
@@ -136,13 +137,13 @@ impl Hardware {
         let state = text(network, "state");
         let is_wifi = text(network, "kind") == "wifi";
         let note = match state {
-            "connected" => "Connected",
-            "connecting" => "Connecting…",
-            "away" => "Not in range",
-            "unplugged" => "Cable unplugged",
+            "connected" => tr!("Connected"),
+            "connecting" => tr!("Connecting…"),
+            "away" => tr!("Not in range"),
+            "unplugged" => tr!("Cable unplugged"),
             _ if !is_wifi || is(network, "secure") => "",
             _ if text(network, "security") == "open" => "",
-            _ => "Unsecured: others can see unencrypted data",
+            _ => tr!("Unsecured: others can see unencrypted data"),
         };
         let strength: f64 = text(network, "strength").parse().unwrap_or(100.0);
         let names = match text(network, "kind") {
@@ -180,13 +181,20 @@ impl Hardware {
                         page.put("icon", &format!("{id}-lock"), &props);
                     }
                     if has_details {
-                        button(&format!("details-{id}"), "Details…", "default", page);
+                        button(&format!("details-{id}"), tr!("Details…"), "default", page);
                     }
                     match state {
                         _ if !can_connect => {}
-                        "available" => button(&format!("connect-{id}"), "Connect", "default", page),
+                        "available" => {
+                            button(&format!("connect-{id}"), tr!("Connect"), "default", page)
+                        }
                         "connected" | "connecting" => {
-                            button(&format!("disconnect-{id}"), "Disconnect", "default", page);
+                            button(
+                                &format!("disconnect-{id}"),
+                                tr!("Disconnect"),
+                                "default",
+                                page,
+                            );
                         }
                         _ => {}
                     }
@@ -196,15 +204,15 @@ impl Hardware {
                     let class = "w-full flex flex-row items-center gap-2 pt-3";
                     page.view(&format!("{id}-ask"), class, |page| {
                         let props = [
-                            val("placeholder", "Password"),
+                            val("placeholder", tr!("Password")),
                             val("purpose", "password"),
                             val("class", "flex-1"),
                             val("events", "input,change"),
                             flag("autofocus"),
                         ];
                         page.put("text-field", &format!("password-{id}"), &props);
-                        button(&format!("cancel-{id}"), "Cancel", "default", page);
-                        button(&format!("join-{id}"), "Connect", "primary", page);
+                        button(&format!("cancel-{id}"), tr!("Cancel"), "default", page);
+                        button(&format!("join-{id}"), tr!("Connect"), "primary", page);
                     });
                 }
             });
@@ -215,12 +223,12 @@ impl Hardware {
 /// Why a file for a VPN can't be used
 fn explain_import(error: &str) -> &'static str {
     match error {
-        "file" => "This isn’t a WireGuard or OpenVPN file",
+        "file" => tr!("This isn’t a WireGuard or OpenVPN file"),
         "file-name" => {
-            "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+            tr!("Rename the file first: up to 15 letters, digits and dashes, followed by .conf")
         }
-        "plugin" => "Support for this type of VPN isn’t installed",
-        "not-supported" => "VPN files can’t be imported on this computer",
-        _ => "Couldn’t import the file",
+        "plugin" => tr!("Support for this type of VPN isn’t installed"),
+        "not-supported" => tr!("VPN files can’t be imported on this computer"),
+        _ => tr!("Couldn’t import the file"),
     }
 }

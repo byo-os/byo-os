@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "تصغير"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "تكبير"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#. The state of a window, with a check mark
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "مكبّرة"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "النصف الأيسر"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "النصف الأيمن"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "النصف العلوي"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "النصف السفلي"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "نقل إلى مساحة العمل السابقة"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "نقل إلى مساحة العمل التالية"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "نقل إلى مساحة عمل جديدة"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "إظهار جميع النوافذ"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "شريط القوائم"
+
+#: services/windows/src/proxy.rs
+msgctxt "document"
+msgid "Edited"
+msgstr "مُحرَّر"
+
+#. Stands in for the name of another computer
+#: services/windows/src/remote.rs
+msgctxt "computer"
+msgid "Remote"
+msgstr "كمبيوتر بعيد"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "جارٍ إعادة الاتصال…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "لا يزال التطبيق يعمل على ذلك الكمبيوتر."
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "إعادة الاتصال"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "انقطع الاتصال بالجهاز \"{name}\""
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "الفتح مرة أخرى"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "لم يعد التطبيق يعمل على \"{name}\""
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "نقل إلى {screen}"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "سطح المكتب {number}"
+
+#~ msgid "Edited"
+#~ msgstr "حُررت"
+
+#~ msgid "Remote"
+#~ msgstr "عن بُعد"
+
+#~ msgid "Zoom"
+#~ msgstr "التكبير"

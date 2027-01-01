@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "登录"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "解锁"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/setup.rs
+msgid "PIN"
+msgstr "PIN 码"
+
+#: services/lock/src/draw.rs
+msgid "Use PIN"
+msgstr "使用 PIN 码"
+
+#: services/lock/src/draw.rs
+msgid "Use Pattern"
+msgstr "使用图案"
+
+#: services/lock/src/draw.rs
+msgid "Use Password"
+msgstr "使用密码"
+
+#: services/lock/src/draw.rs
+msgid "Use Face"
+msgstr "使用面容"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "用户名"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "选择用户"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "切换用户"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "其他用户…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "隐藏键盘"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "显示键盘"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "睡眠"
+
+#: services/lock/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "重新启动"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "关机"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "No camera was found."
+msgstr "未找到相机。"
+
+#: services/lock/src/face.rs
+msgid "The face models aren’t installed."
+msgstr "未安装面容模型。"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "Look at the camera."
+msgstr "看向相机。"
+
+#: services/lock/src/face.rs
+msgid "Only one person should be in front of the camera."
+msgstr "相机前只能有一个人。"
+
+#: services/lock/src/face.rs
+msgid "Move closer to the camera."
+msgstr "靠近相机一些。"
+
+#: services/lock/src/face.rs
+msgid "It’s hard to see you. Try more light in front of you, and less behind you."
+msgstr "看不清你的脸。试着让前方更亮，后方更暗。"
+
+#: services/lock/src/face.rs
+msgid "Turn your head slowly."
+msgstr "慢慢转动头部。"
+
+#: services/lock/src/face.rs
+msgid "Your face couldn’t be recorded. Try again with more light."
+msgstr "无法录入你的面容。请在更明亮的地方重试。"
+
+#: services/lock/src/fingers.rs
+msgid "Right Index Finger"
+msgstr "右手食指"
+
+#: services/lock/src/fingers.rs
+msgid "Right Thumb"
+msgstr "右手拇指"
+
+#: services/lock/src/fingers.rs
+msgid "Right Middle Finger"
+msgstr "右手中指"
+
+#: services/lock/src/fingers.rs
+msgid "Right Ring Finger"
+msgstr "右手无名指"
+
+#: services/lock/src/fingers.rs
+msgid "Right Little Finger"
+msgstr "右手小指"
+
+#: services/lock/src/fingers.rs
+msgid "Left Index Finger"
+msgstr "左手食指"
+
+#: services/lock/src/fingers.rs
+msgid "Left Thumb"
+msgstr "左手拇指"
+
+#: services/lock/src/fingers.rs
+msgid "Left Middle Finger"
+msgstr "左手中指"
+
+#: services/lock/src/fingers.rs
+msgid "Left Ring Finger"
+msgstr "左手无名指"
+
+#: services/lock/src/fingers.rs
+msgid "Left Little Finger"
+msgstr "左手小指"
+
+#: services/lock/src/fingers.rs
+#: services/lock/src/setup.rs
+msgid "No fingerprint reader was found."
+msgstr "未找到指纹读取器。"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t know any fingers."
+msgstr "指纹读取器中没有已录入的手指。"
+
+#: services/lock/src/fingers.rs
+msgid "You aren’t allowed to use the fingerprint reader."
+msgstr "你无权使用指纹读取器。"
+
+#: services/lock/src/fingers.rs
+msgid "Another program is using the fingerprint reader."
+msgstr "其他程序正在使用指纹读取器。"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t work."
+msgstr "指纹读取器无法工作。"
+
+#: services/lock/src/fingers.rs
+msgid "Try again."
+msgstr "请重试。"
+
+#: services/lock/src/fingers.rs
+msgid "Swipe your finger a bit longer."
+msgstr "手指滑动的距离再长一些。"
+
+#: services/lock/src/fingers.rs
+msgid "Put your finger on the middle of the reader."
+msgstr "将手指放在读取器中央。"
+
+#: services/lock/src/fingers.rs
+msgid "Lift your finger, then try again."
+msgstr "抬起手指，然后重试。"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader knows this finger already."
+msgstr "指纹读取器中已有此手指。"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader has no space for another finger."
+msgstr "指纹读取器没有空间录入更多手指。"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader was disconnected."
+msgstr "指纹读取器已断开连接。"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "登录失败"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "无法启动会话"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "无法锁定屏幕"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "这台电脑无法验证密码。"
+
+#. The name of the program that locks the screen
+#: services/lock/src/main.rs
+msgctxt "noun"
+msgid "Lock"
+msgstr "锁定屏幕"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect password"
+msgstr "密码不正确"
+
+#: services/lock/src/main.rs
+msgid "A PIN has only digits"
+msgstr "PIN 码只能包含数字"
+
+#: services/lock/src/main.rs
+msgid "Incorrect pattern"
+msgstr "图案不正确"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect PIN"
+msgstr "PIN 码不正确"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your password."
+msgstr "尝试次数过多。请输入密码。"
+
+#. What is shown while the screen is locked. A noun
+#: services/lock/src/main.rs
+msgid "Lock Screen"
+msgstr "锁定屏幕"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your PIN."
+msgstr "尝试次数过多。请输入 PIN 码。"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Draw your pattern."
+msgstr "尝试次数过多。请绘制图案。"
+
+#: services/lock/src/main.rs
+msgid "Face not recognized"
+msgstr "无法识别面容"
+
+#: services/lock/src/main.rs
+msgid "Fingerprint not recognized"
+msgstr "无法识别指纹"
+
+#: services/lock/src/main.rs
+msgid "Looking for your face…"
+msgstr "正在查找你的面容…"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader or your security key"
+msgstr "触摸指纹读取器或安全密钥"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader"
+msgstr "触摸指纹读取器"
+
+#: services/lock/src/main.rs
+msgid "Touch your security key"
+msgstr "触摸安全密钥"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "这台电脑无法验证密码"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "这台电脑无法验证密码（{result}）"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "尝试次数过多。请稍后再试。"
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "认证失败（{result}）"
+
+#. What someone draws with a finger to unlock the screen
+#: services/lock/src/pattern.rs
+msgid "Pattern"
+msgstr "图案"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "向上轻扫以解锁"
+
+#: services/lock/src/setup.rs
+msgid "Set PIN"
+msgstr "设定 PIN 码"
+
+#: services/lock/src/setup.rs
+msgid "Set Pattern"
+msgstr "设定图案"
+
+#: services/lock/src/setup.rs
+msgid "Add Fingerprint"
+msgstr "添加指纹"
+
+#: services/lock/src/setup.rs
+msgid "Add Security Key"
+msgstr "添加安全密钥"
+
+#: services/lock/src/setup.rs
+msgid "Set Up Face Recognition"
+msgstr "设置面容识别"
+
+#: services/lock/src/setup.rs
+msgid "It doesn’t work on this computer."
+msgstr "它在这台电脑上无法工作。"
+
+#: services/lock/src/setup.rs
+msgid "This couldn’t be saved ({reason})."
+msgstr "无法保存（{reason}）。"
+
+#: services/lock/src/setup.rs
+msgid "Your account has no password. Set one first."
+msgstr "你的账户没有密码。请先设定密码。"
+
+#: services/lock/src/setup.rs
+msgid "The PINs don’t match. Try again."
+msgstr "PIN 码不一致。请重试。"
+
+#: services/lock/src/setup.rs
+msgid "Connect at least 4 dots."
+msgstr "至少连接 4 个点。"
+
+#: services/lock/src/setup.rs
+msgid "The patterns don’t match. Try again."
+msgstr "图案不一致。请重试。"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Finger…"
+msgstr "添加其他手指…"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Key…"
+msgstr "添加其他密钥…"
+
+#: services/lock/src/setup.rs
+msgid "Add Finger"
+msgstr "添加手指"
+
+#: services/lock/src/setup.rs
+msgid "Use Known Fingers"
+msgstr "使用已录入的手指"
+
+#: services/lock/src/setup.rs
+msgid "Start"
+msgstr "开始"
+
+#: services/lock/src/setup.rs
+msgid "Enter your password to change how the screen is unlocked."
+msgstr "输入密码以更改屏幕的解锁方式。"
+
+#: services/lock/src/setup.rs
+msgid "Checking this computer…"
+msgstr "正在检查这台电脑…"
+
+#: services/lock/src/setup.rs
+msgid "Choose a PIN of 4 to 16 digits."
+msgstr "选择一个 4 到 16 位数字的 PIN 码。"
+
+#: services/lock/src/setup.rs
+msgid "New PIN"
+msgstr "新 PIN 码"
+
+#: services/lock/src/setup.rs
+msgid "After 5 wrong attempts, only your password unlocks the screen."
+msgstr "错误尝试 5 次后，只能使用密码解锁屏幕。"
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN again."
+msgstr "再次输入 PIN 码。"
+
+#: services/lock/src/setup.rs
+msgid "Draw a pattern that connects at least 4 dots."
+msgstr "绘制一个至少连接 4 个点的图案。"
+
+#: services/lock/src/setup.rs
+msgid "Draw the pattern again."
+msgstr "再次绘制图案。"
+
+#: services/lock/src/setup.rs
+msgid "Others can easily see a pattern while you draw it. A PIN is safer."
+msgstr "绘制图案时，他人很容易看到。PIN 码更安全。"
+
+#: services/lock/src/setup.rs
+msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
+msgstr "{finger}：触摸指纹读取器，然后抬起，重复操作直到完成。"
+
+#: services/lock/src/setup.rs
+msgid "The reader knows these already: {names}"
+msgstr "读取器中已有：{names}"
+
+#: services/lock/src/setup.rs
+msgid "Finger"
+msgstr "手指"
+
+#: services/lock/src/setup.rs
+msgid "All fingers that the reader knows unlock the screen."
+msgstr "读取器中已录入的所有手指都可以解锁屏幕。"
+
+#: services/lock/src/setup.rs
+msgid "Connect your security key, and touch it once it blinks."
+msgstr "连接安全密钥，并在它闪烁时触摸它。"
+
+#: services/lock/src/setup.rs
+msgid "Whoever has this key can unlock the screen with it."
+msgstr "持有此密钥的任何人都可以用它解锁屏幕。"
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN of your security key."
+msgstr "输入安全密钥的 PIN 码。"
+
+#: services/lock/src/setup.rs
+msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+msgstr "相机会查看你的面容，并将其转换为数字保留在这台电脑上。不会保留任何图片。"
+
+#: services/lock/src/setup.rs
+msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+msgstr "这不如 PIN 码安全：与你长相相似的人或你的清晰照片可能会解锁屏幕。"
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your fingerprint now."
+msgstr "现在可以使用指纹解锁屏幕了。"
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your security key now."
+msgstr "现在可以使用安全密钥解锁屏幕了。"
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your face now."
+msgstr "现在可以使用面容解锁屏幕了。"
+
+#. A small device to log in with, such as a YubiKey
+#: services/lock/src/tokens.rs
+msgid "Security key"
+msgstr "安全密钥"
+
+#: services/lock/src/tokens.rs
+msgid "Connect only the security key that you want to add."
+msgstr "只连接你要添加的安全密钥。"
+
+#: services/lock/src/tokens.rs
+msgid "This security key was added already."
+msgstr "此安全密钥已添加过。"
+
+#: services/lock/src/tokens.rs
+msgid "This security key is blocked, as its PIN was wrong too often."
+msgstr "此安全密钥已锁定，因为 PIN 码错误次数过多。"
+
+#: services/lock/src/tokens.rs
+msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
+msgstr "PIN 码错误次数过多。断开安全密钥，然后重新连接。"
+
+#: services/lock/src/tokens.rs
+msgid "The security key doesn’t work."
+msgstr "安全密钥无法工作。"
+
+#: services/lock/src/ways.rs
+msgid "Use only digits."
+msgstr "只能使用数字。"
+
+#: services/lock/src/ways.rs
+msgid "Use at least 4 digits."
+msgstr "至少使用 4 位数字。"
+
+#: services/lock/src/ways.rs
+msgid "Use at most 16 digits."
+msgstr "最多使用 16 位数字。"
+
+#: services/lock/src/ways.rs
+msgid "This PIN is too easy to guess."
+msgstr "此 PIN 码太容易猜到。"
+
+#~ msgid "Restart"
+#~ msgstr "重新启动"
+
+#~ msgid "Lock"
+#~ msgstr "锁定"

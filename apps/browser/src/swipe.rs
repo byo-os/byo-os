@@ -486,10 +486,15 @@ impl Swipe {
                 at(PICTURE, &place, &transition),
             ];
         }
-        let look = match &self.slide {
+        let mut look = match &self.slide {
             Some(slide) => slide.look(is_still),
             None => Look::of(self.part((self.far() / self.width).min(1.0)), false),
         };
+        // The pages follow the fingers in every language, as websites aren't turned around.
+        let on_screen = |text: &mut String| *text = text.replace("translate-start", "translate-x");
+        on_screen(&mut look.below);
+        on_screen(&mut look.above);
+        look.moves.iter_mut().flatten().for_each(on_screen);
         let [below, shade, above] = [&look.moves[0], &look.moves[2], &look.moves[1]];
         let paper = if self.has_shot {
             "bg-white"

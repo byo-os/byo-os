@@ -1,5 +1,8 @@
 //! Names of languages, and which one the system has. Codes are such as `en-US`, whoever they are from.
 
+use crate::formats::capital;
+use crate::localized::names;
+
 /// Those that voices and dictation know, by what they are called
 pub const LANGUAGES: [(&str, &str); 54] = [
     ("af", "Afrikaans"),
@@ -80,6 +83,41 @@ pub fn name(code: &str) -> String {
     }
 }
 
+/// The name of a language for a list, in the language of whoever reads it: `Alemão (Áustria)` for `de-AT`. What nobody
+/// knows is its code.
+pub fn shown(code: &str) -> String {
+    let code = plain(code);
+    let of = |code: &str| names::of(names::Kind::Language, code);
+    if let Some(name) = of(&code).or_else(|| of(&main_part(&code)).filter(|_| !code.contains('-')))
+    {
+        return capital(name);
+    }
+    let (main, rest) = code.split_once('-').unwrap_or((&code, ""));
+    let Some(name) = of(main) else {
+        return code.clone();
+    };
+    let part = |part: &str| country(&part.to_uppercase());
+    let rest: Vec<_> = rest.split('-').map(part).collect();
+    format!("{} ({})", capital(name), rest.join(", "))
+}
+
+/// What a language is called by those who speak it, such as `Português (Brasil)`
+pub fn own_name(code: &str) -> String {
+    crate::localized::within(code, || shown(code))
+}
+
+/// The name of a country such as `BR`, in the language of whoever reads it
+pub fn country(code: &str) -> String {
+    let name = names::of(names::Kind::Country, code);
+    name.map_or_else(|| code.to_owned(), str::to_owned)
+}
+
+/// The name of a currency such as `EUR`, in the same way
+pub fn currency(code: &str) -> String {
+    let name = names::of(names::Kind::Currency, code);
+    name.map_or_else(|| code.to_owned(), capital)
+}
+
 /// `en-US` for `en_US.UTF-8`
 pub fn plain(code: &str) -> String {
     let code = code.split(['.', '@']).next().unwrap_or(code);
@@ -90,6 +128,42 @@ pub fn plain(code: &str) -> String {
 pub fn system() -> String {
     let vars = ["LC_ALL", "LC_MESSAGES", "LANG"];
     of_environment(vars.iter().filter_map(|v| std::env::var(v).ok()))
+}
+
+/// The languages that someone wants, with the best first: what they have `chosen`, such as `pt-BR en`, or else those of
+/// the system
+pub fn wanted(chosen: &str) -> Vec<String> {
+    let chosen = if chosen == "auto" { "" } else { chosen };
+    let mut all: Vec<String> = Vec::new();
+    for code in chosen.split([' ', ',']).map(plain) {
+        let is_fine = |c: char| c.is_ascii_alphanumeric() || c == '-';
+        if !code.is_empty() && code.chars().all(is_fine) && !all.contains(&code) {
+            all.push(code);
+        }
+    }
+    if !all.is_empty() {
+        return all;
+    }
+    let several = std::env::var("LANGUAGE").unwrap_or_default();
+    let several = several.split(':').filter(|l| !l.is_empty()).map(plain);
+    let mut all = vec![system()];
+    for code in several {
+        if !all.contains(&code) {
+            all.push(code);
+        }
+    }
+    all
+}
+
+/// Whether it is written from right to left
+pub fn is_rtl(code: &str) -> bool {
+    let main = main_part(code);
+    let of_language = [
+        "ar", "he", "iw", "fa", "ur", "yi", "ps", "sd", "ug", "dv", "ckb", "syr",
+    ];
+    // Some have several scripts.
+    let script = |names: &[&str]| code.split('-').any(|part| names.contains(&part));
+    (of_language.contains(&&*main) && !script(&["Latn", "Deva"])) || script(&["Arab", "Hebr"])
 }
 
 fn of_environment(values: impl Iterator<Item = String>) -> String {
@@ -112,6 +186,15 @@ mod tests {
         let of = |all: &[&str]| of_environment(all.iter().map(|v| (*v).to_owned()));
         assert_eq!(of(&["", "C.UTF-8", "fr_CA.UTF-8"]), "fr-CA");
         assert_eq!(of(&[]), "en-US");
+    }
+
+    #[test]
+    fn several() {
+        assert_eq!(wanted("pt_BR.UTF-8 en pt-BR"), ["pt-BR", "en"]);
+        assert_eq!(wanted("ja, \"x{"), ["ja"]);
+        assert!(!wanted("auto").is_empty());
+        assert!(is_rtl("he-IL") && is_rtl("ar") && is_rtl("pa-Arab"));
+        assert!(!is_rtl("en") && !is_rtl("ar-Latn"));
     }
 
     #[test]

@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "Não é possível atualizar a app"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "Não é possível eliminar os dados da app: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "Não é possível abrir isto na app"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "Contém demasiado texto."
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "Abrir no navegador"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "Remover app…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgctxt "page"
+msgid "Home"
+msgstr "Página inicial"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "Recarregar página"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "Mostrar botões de navegação"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "Ocultar barra de título"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "Abrir outros sites aqui"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "Ecrã completo"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "Retroceder e avançar"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "Procurar na página"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "Não encontrado"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} de {total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site} não faz parte de {name}, pelo que foi aberto no navegador."
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} continua em {site}, possivelmente para iniciar sessão."
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "Abrir aqui"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "{site} recebe uma cópia do que abrir com esta app."
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Não perguntar novamente"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "Mudar o nome de “{name}” para “{new}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "Alterar o ícone de “{name}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host} pretende alterar o nome e o ícone desta app."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host} pretende alterar o nome desta app."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host} tem um novo ícone para esta app."
+
+#. The verb, on a button
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "Alterar"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "Não alterar"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "O site não é afetado e pode voltar a instalar a app a partir do navegador. Os respetivos dados incluem, por exemplo, a sessão iniciada."
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Remover “{name}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "Eliminar também os dados da app"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "A ligação ao site não está encriptada."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "Não é possível contactar o site."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "O site demorou demasiado tempo a responder."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "O site não enviou os dados pedidos."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "O site enviou uma resposta inválida."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "Só é possível instalar sites como apps."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "Só é possível instalar como apps sites encriptados (https)."
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "Abrir “{file}” em “{app}”?"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "Abrir {count} item em “{app}”?"
+msgstr[1] "Abrir {count} itens em “{app}”?"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "Não é possível abrir “{file}”"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "Não é possível abrir {count} item"
+msgstr[1] "Não é possível abrir {count} itens"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "Pode abrir, no máximo, {count} ficheiro de cada vez."
+msgstr[1] "Pode abrir, no máximo, {count} ficheiros de cada vez."
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "Não é possível ler “{name}”: {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "As apps web podem abrir, no máximo, {most} MB de cada vez."
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "De {site}"
+
+#~ msgid "Home"
+#~ msgstr "Pasta pessoal"

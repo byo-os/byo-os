@@ -1,0 +1,252 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "ดิสก์"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "ไม่ได้ติดตั้ง restic"
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "restic เวอร์ชันที่ติดตั้งไว้เก่าเกินไป ต้องใช้เวอร์ชัน 0.17 ขึ้นไป"
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "ไม่มีข้อมูลสำรองที่ตำแหน่งนี้"
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "โปรแกรมอื่นกำลังใช้ข้อมูลสำรองอยู่"
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "รหัสผ่านไม่ตรงกับข้อมูลสำรองนี้"
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "พื้นที่ไม่พอ"
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "การทำงานถูกหยุด"
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "ไม่มีรายการนี้ในข้อมูลสำรอง"
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic ล้มเหลว"
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic ล้มเหลว: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "อ่านรหัสผ่านไม่ได้"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "ข้อมูลสำรอง"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "กำลังหยุด…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "กำลังรอ “{name}”…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "กำลังเตรียม…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "กำลังสำรองข้อมูล (ขั้นตอนที่ {number} จาก {total})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "กำลังสำรองข้อมูล…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "กำลังลบข้อมูลสำรองเก่า…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "กำลังตรวจสอบข้อมูลสำรอง…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "กำลังรอ “{name}”"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}” ไม่ได้เชื่อมต่ออยู่"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "กำลังรอเครือข่าย"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "กำลังรอเครือข่ายที่ไม่คิดค่าบริการตามปริมาณข้อมูล"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "กำลังรออะแดปเตอร์แปลงไฟ"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "การสำรองข้อมูลอัตโนมัติปิดอยู่"
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "การสำรองข้อมูลพักอยู่"
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "รายการอื่นๆ"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "กำลังสำรองข้อมูลไปยัง “{name}”"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "อุปกรณ์ของฉัน"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "อ่านรหัสผ่านของข้อมูลสำรองไม่ได้"
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "ไม่ได้สำรองข้อมูลไปยัง “{name}” มา {count} วันแล้ว"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "สำรองข้อมูลไปยัง “{name}” ไม่ได้"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "ข้อมูลสำรองก่อนหน้าบน “{name}” หายไป {count} รายการ"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "ข้อมูลสำรองถูกลบที่นั่น คุณกู้คืนได้ภายใน 30 วันบนอุปกรณ์ที่จัดเก็บ"
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "ข้อมูลเหล่านี้ถูกลบโดยสิ่งอื่นที่ไม่ใช่แอปข้อมูลสำรอง"
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "ไม่มีอุปกรณ์นี้แล้ว"
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "เลือกรหัสผ่านได้เฉพาะก่อนตั้งค่าการสำรองข้อมูลครั้งแรกเท่านั้น"
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "บันทึกรหัสผ่านไม่ได้: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "ไม่มีโฟลเดอร์นี้"
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "มีการสำรองข้อมูลไปยัง “{name}” อยู่แล้ว"
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "ไม่มีรายการนี้ในข้อมูลสำรอง"
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "กำลังกู้คืนไฟล์"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "กำลังกู้คืนไฟล์ของคุณ"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "กำลังกู้คืน “{name}”"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "บุคคลนี้ไม่ได้เชื่อมต่อกับคุณ"
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "มีพื้นที่จัดเก็บข้อมูลสำหรับ “{name}” อยู่แล้ว"
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "พื้นที่จัดเก็บข้อมูลต้องมีอย่างน้อย 1 GB"
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "การสำรองข้อมูล"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "แคช"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "ไฟล์บิลด์และแพ็กเกจ"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "ส่วนประกอบที่ดาวน์โหลด"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "เกมจาก Steam"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "คอนเทนเนอร์"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "เครื่องเสมือน"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "“{name}” ไม่ได้ให้พื้นที่จัดเก็บข้อมูลกับอุปกรณ์เครื่องนี้"
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "“{name}” มีข้อมูลสำรองชุดอื่นที่ไม่ตรงกับที่คาดไว้"
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "ข้อมูลสำรองบน “{name}” เสียหาย"
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "รหัสผ่านต้องมีอย่างน้อย {least} อักขระ"
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "ที่จัดเก็บตอบกลับด้วยสถานะ {status}"

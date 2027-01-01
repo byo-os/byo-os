@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Unknown device"
+msgstr "دستگاه ناشناخته"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Make sure that the device shows the code {code}."
+msgstr "مطمئن شوید که دستگاه کد {code} را نمایش می‌دهد."
+
+#. The verb: connects a Bluetooth device for the first time
+#: services/hardware/src/bluetooth.rs
+msgid "Pair"
+msgstr "جفت‌سازی"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”?"
+msgstr "با «{name}» جفت شود؟"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Allow “{name}” to connect?"
+msgstr "به «{name}» اجازهٔ اتصال داده شود؟"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Type {code} on the device, then press Enter."
+msgstr "روی دستگاه {code} را تایپ کنید و سپس Enter را بزنید."
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”"
+msgstr "جفت‌سازی با «{name}»"
+
+#: services/hardware/src/host.rs
+msgid "Wi-Fi network"
+msgstr "شبکهٔ وای‌فای"
+
+#: services/hardware/src/host.rs
+msgid "System Settings"
+msgstr "تنظیمات سامانه"
+
+#: services/hardware/src/host.rs
+#: services/hardware/src/main.rs
+msgid "Wi-Fi"
+msgstr "وای‌فای"
+
+#: services/hardware/src/mac.rs
+msgid "Web Content"
+msgstr "محتوای وب"
+
+#: services/hardware/src/network.rs
+msgid "Ethernet"
+msgstr "اترنت"
+
+#. The disk with the system on it
+#: services/hardware/src/storage.rs
+msgctxt "disk"
+msgid "System"
+msgstr "سامانه"

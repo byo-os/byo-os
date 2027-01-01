@@ -1,0 +1,338 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "सवाल पूछें…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "पिछली कार्रवाई दिखाएँ"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "उपलब्ध नहीं"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "सेब"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "केला"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "चेरी"
+
+#. An app that shows buttons, switches, sliders and so on
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "कंट्रोल गैलरी"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "फल"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "चालू या बंद"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "चेकबॉक्स"
+
+#. A checkbox that is neither on nor off
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "मिश्रित"
+
+#. An example of a button or checkbox that can’t be used
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "अक्षम"
+
+#. A control that is on or off
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "स्विच"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "यह शुरुआत में चालू होता है।"
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "एक और स्विच"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "कई में से एक"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "पॉप-अप मेन्यू"
+
+#. A control with a few choices next to each other
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "सेगमेंट"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "रेडियो बटन"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "अभी कुछ नहीं चुना गया"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "कोई फल चुनें"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "संख्याएँ"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "स्लाइडर"
+
+#. A control with a plus and a minus to change a number
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "स्टेपर"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "प्रगति"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "किसी को नहीं पता कितनी देर"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "साधारण"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "सबसे ज़रूरी"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "बिना बॉर्डर"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "आइकन के साथ"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "प्रकार"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "आकार"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "बहुत बड़ा"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "अपनी जगह जितना बड़ा"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "बबल"
+
+#. Where one enters text
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "फ़ील्ड"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "कुछ टेक्स्ट"
+
+#: apps/gallery/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "ख़ाली"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "आपका नाम"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "इसे कोई नहीं बदल सकता"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "कई पंक्तियाँ"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"एक पंक्ति\n"
+"और एक और"
+
+#: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "पैनल के साथ"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "दूसरा पेज"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "आइटम {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "चेतावनियाँ और शीट"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "कुछ गड़बड़ हो गई"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "एक बटन"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "एक ख़तरनाक सवाल"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "डिलीट करें और रद्द करें"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "सेव करना"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "तीन बटन"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "नाम पूछने वाला सवाल"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "फ़ील्ड के साथ"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "पासवर्ड के लिए सवाल"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "फ़ील्ड और चेकबॉक्स के साथ"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "शीट"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "अपने फ़ील्ड और बटन के साथ"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "दिखाएँ…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "दोपहर का खाना"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "पूरा दिन"
+
+#. Buttons, switches, sliders and so on in windows
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "कंट्रोल"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "बटन"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "सूचियाँ"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "डायलॉग"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "फ़ाइल नहीं खोली जा सकी।"
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "आपको इसे पढ़ने की अनुमति नहीं है।"
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "“योजना” को डिलीट करें?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "“योजना” में किए गए बदलाव सेव करें?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "नहीं तो वे खो जाएँगे।"
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "नए फ़ोल्डर का नाम"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "“ऑफ़िस” का पासवर्ड"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "इस नेटवर्क से कनेक्ट करने के लिए यह ज़रूरी है।"
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "पासवर्ड याद रखें"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "नया इवेंट"
+
+#~ msgid "Go"
+#~ msgstr "जाएँ"
+
+#~ msgid "Empty"
+#~ msgstr "ख़ाली"

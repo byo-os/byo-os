@@ -1,0 +1,507 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing Playing"
+msgstr "Ничего не воспроизводится"
+
+#: services/widgets/standard/src/apps.rs
+msgid "No Tasks"
+msgstr "Нет задач"
+
+#: services/widgets/standard/src/apps.rs
+msgid "{count} task"
+msgid_plural "{count} tasks"
+msgstr[0] "{count} задача"
+msgstr[1] "{count} задачи"
+msgstr[2] "{count} задач"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Failed"
+msgstr "Ошибка"
+
+#: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Готово"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing copied yet"
+msgstr "Пока ничего не скопировано"
+
+#: services/widgets/standard/src/apps.rs
+msgid "App {number, number}"
+msgstr "Приложение {number, number}"
+
+#. Takes a picture of the whole screen
+#: services/widgets/standard/src/apps.rs
+msgid "Screen"
+msgstr "Экран"
+
+#. Takes a picture of a selected part of the screen
+#: services/widgets/standard/src/apps.rs
+msgctxt "area"
+msgid "Selection"
+msgstr "Выбранная область"
+
+#. Takes a picture of one window
+#: services/widgets/standard/src/apps.rs
+msgid "Window"
+msgstr "Окно"
+
+#. A button that starts recording a video of the screen
+#: services/widgets/standard/src/apps.rs
+msgid "Record"
+msgstr "Записать"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Recording…"
+msgstr "Идет запись…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backups aren’t set up"
+msgstr "Резервное копирование не настроено"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backing Up…"
+msgstr "Резервное копирование…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Failed"
+msgstr "Сбой резервного копирования"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Is Old"
+msgstr "Резервная копия устарела"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backed Up"
+msgstr "Резервная копия создана"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Back Up Now"
+msgstr "Создать резервную копию сейчас"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Choose a source for wallpapers in Settings"
+msgstr "Выберите источник обоев в настройках"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "New Event"
+msgstr "Новое событие"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All day"
+msgstr "Весь день"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "No Upcoming Events"
+msgstr "Нет предстоящих событий"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Reminders"
+msgstr "Напоминания"
+
+#. The state of one reminder
+#: services/widgets/standard/src/calendar.rs
+msgid "Overdue"
+msgstr "Просрочено"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All Done"
+msgstr "Все выполнено"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Week starts on"
+msgstr "Первый день недели"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Monday"
+msgstr "Понедельник"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Sunday"
+msgstr "Воскресенье"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Saturday"
+msgstr "Суббота"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Anchorage"
+msgstr "Анкоридж"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Los Angeles"
+msgstr "Лос-Анджелес"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Denver"
+msgstr "Денвер"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Mexico City"
+msgstr "Мехико"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Chicago"
+msgstr "Чикаго"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New York"
+msgstr "Нью-Йорк"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Toronto"
+msgstr "Торонто"
+
+#: services/widgets/standard/src/clock.rs
+msgid "São Paulo"
+msgstr "Сан-Паулу"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Buenos Aires"
+msgstr "Буэнос-Айрес"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Reykjavík"
+msgstr "Рейкьявик"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lisbon"
+msgstr "Лиссабон"
+
+#: services/widgets/standard/src/clock.rs
+msgid "London"
+msgstr "Лондон"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lagos"
+msgstr "Лагос"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Paris"
+msgstr "Париж"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Berlin"
+msgstr "Берлин"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Kyiv"
+msgstr "Киев"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Cairo"
+msgstr "Каир"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Nairobi"
+msgstr "Найроби"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Istanbul"
+msgstr "Стамбул"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dubai"
+msgstr "Дубай"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Delhi"
+msgstr "Дели"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dhaka"
+msgstr "Дакка"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Bangkok"
+msgstr "Бангкок"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Shanghai"
+msgstr "Шанхай"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Singapore"
+msgstr "Сингапур"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Seoul"
+msgstr "Сеул"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Tokyo"
+msgstr "Токио"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Sydney"
+msgstr "Сидней"
+
+#: services/widgets/standard/src/clock.rs
+msgid "The Day"
+msgstr "Этот день"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New Year"
+msgstr "Новый год"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count} day left"
+msgid_plural "{count} days left"
+msgstr[0] "Остался {count} день"
+msgstr[1] "Осталось {count} дня"
+msgstr[2] "Осталось {count} дней"
+
+#: services/widgets/standard/src/clock.rs
+msgid "is today"
+msgstr "сегодня"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day since} other {days since}}"
+msgstr "{count, plural, one {день после события} few {дня после события} many {дней после события} other {дня после события}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day until} other {days until}}"
+msgstr "{count, plural, one {день до события} few {дня до события} many {дней до события} other {дня до события}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Local Time"
+msgstr "Местное время"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Show seconds"
+msgstr "Показывать секунды"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City {number, number}"
+msgstr "Город {number, number}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Such as 2027-06-21"
+msgstr "Например, 2027-06-21"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Orange"
+msgstr "Оранжевый"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Blue"
+msgstr "Синий"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Green"
+msgstr "Зеленый"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Pink"
+msgstr "Розовый"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City"
+msgstr "Город"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Clock face"
+msgstr "Циферблат"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Не беспокоить"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Dark Mode"
+msgstr "Темный режим"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Microphone"
+msgstr "Микрофон"
+
+#: services/widgets/standard/src/controls.rs
+msgid "No sound output"
+msgstr "Нет устройства вывода звука"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Volume"
+msgstr "Громкость"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Brightness"
+msgstr "Яркость"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Not Connected"
+msgstr "Не подключено"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: services/widgets/standard/src/files.rs
+msgid "The folder doesn’t exist"
+msgstr "Папка не существует"
+
+#: services/widgets/standard/src/files.rs
+msgid "{name} is empty"
+msgstr "Папка «{name}» пуста"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Fully charged"
+msgstr "Полностью заряжен"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "Подключен, не заряжается"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} until full"
+msgstr "До полной зарядки: {time}"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Charging"
+msgstr "Заряжается"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} remaining"
+msgstr "Осталось {time}"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "On battery"
+msgstr "От аккумулятора"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "This computer has no battery"
+msgstr "У этого компьютера нет аккумулятора"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "No batteries found"
+msgstr "Аккумуляторы не найдены"
+
+#: services/widgets/standard/src/people.rs
+msgid "Add an account in Mail"
+msgstr "Добавьте учетную запись в приложении «Почта»"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread email} other {Unread emails}}"
+msgstr "{count, plural, one {Непрочитанное письмо} few {Непрочитанных письма} many {Непрочитанных писем} other {Непрочитанных письма}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox"
+msgstr "Входящие"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox · {count, number} unread"
+msgstr "Входящие · непрочитанных: {count, number}"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Mail"
+msgstr "Нет писем"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread message} other {Unread messages}}"
+msgstr "{count, plural, one {Непрочитанное сообщение} few {Непрочитанных сообщения} many {Непрочитанных сообщений} other {Непрочитанных сообщения}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Messages"
+msgstr "Нет сообщений"
+
+#: services/widgets/standard/src/people.rs
+msgid "In {count} day"
+msgid_plural "In {count} days"
+msgstr[0] "Через {count} день"
+msgstr[1] "Через {count} дня"
+msgstr[2] "Через {count} дней"
+
+#: services/widgets/standard/src/people.rs
+msgid "No birthdays soon"
+msgstr "В ближайшее время дней рождения нет"
+
+#: services/widgets/standard/src/people.rs
+msgid "{day} · turns {age}"
+msgstr "{day} · исполняется {age}"
+
+#: services/widgets/standard/src/people.rs
+msgid "Birthdays"
+msgstr "Дни рождения"
+
+#: services/widgets/standard/src/people.rs
+msgid "Turns {age}"
+msgstr "Исполняется {age}"
+
+#: services/widgets/standard/src/system.rs
+msgid "{used} of {total}"
+msgstr "{used} из {total}"
+
+#: services/widgets/standard/src/system.rs
+msgid "{size}/s"
+msgstr "{size}/с"
+
+#: services/widgets/standard/src/system.rs
+msgid "No disks found"
+msgstr "Диски не найдены"
+
+#: services/widgets/standard/src/system.rs
+msgid "free on {name}"
+msgstr "свободно на «{name}»"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/widgets/standard/src/system.rs
+msgid "{size} free"
+msgstr "свободно {size}"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t set today"
+msgstr "Сегодня солнце не заходит"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t rise today"
+msgstr "Сегодня солнце не восходит"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Nobody knows when the sun sets here"
+msgstr "Время заката здесь неизвестно"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunrise"
+msgstr "Восход"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset was at"
+msgstr "Закат был в"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset"
+msgstr "Закат"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Open Weather to turn on forecasts"
+msgstr "Откройте приложение «Погода», чтобы включить прогнозы"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The weather isn’t available"
+msgstr "Погода недоступна"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Add a place in Weather"
+msgstr "Добавьте место в приложении «Погода»"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Same as in the Menu Bar"
+msgstr "Как в строке меню"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Location"
+msgstr "Место"
+
+#~ msgid "Selection"
+#~ msgstr "Выделение"

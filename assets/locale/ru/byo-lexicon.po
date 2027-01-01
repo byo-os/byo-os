@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr "Доступные"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "Показать меньше"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "Показать все"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "Другие загрузки"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "Управление компонентами…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "Другие языки"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "Словари"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "Словарь"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "Назад и вперед"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "Служба словарей не запущена"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "Чтобы найти слово, введите его"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "По запросу «{text}» ничего не найдено"
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr "Установленные"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Убрать «{name}»?"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "Его файлы будут удалены."
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "Не удалось удалить «{name}»: {error}"
+
+#~ msgid "Available"
+#~ msgstr "Доступно"
+
+#~ msgid "Installed"
+#~ msgstr "Установлено"

@@ -1,0 +1,504 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing Playing"
+msgstr "कुछ नहीं चल रहा"
+
+#: services/widgets/standard/src/apps.rs
+msgid "No Tasks"
+msgstr "कोई कार्य नहीं"
+
+#: services/widgets/standard/src/apps.rs
+msgid "{count} task"
+msgid_plural "{count} tasks"
+msgstr[0] "{count} कार्य"
+msgstr[1] "{count} कार्य"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Failed"
+msgstr "विफल"
+
+#: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr "पूरा हुआ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing copied yet"
+msgstr "अभी तक कुछ कॉपी नहीं किया गया"
+
+#: services/widgets/standard/src/apps.rs
+msgid "App {number, number}"
+msgstr "ऐप {number, number}"
+
+#. Takes a picture of the whole screen
+#: services/widgets/standard/src/apps.rs
+msgid "Screen"
+msgstr "स्क्रीन"
+
+#. Takes a picture of a selected part of the screen
+#: services/widgets/standard/src/apps.rs
+msgctxt "area"
+msgid "Selection"
+msgstr "चुना गया हिस्सा"
+
+#. Takes a picture of one window
+#: services/widgets/standard/src/apps.rs
+msgid "Window"
+msgstr "विंडो"
+
+#. A button that starts recording a video of the screen
+#: services/widgets/standard/src/apps.rs
+msgid "Record"
+msgstr "रिकॉर्ड करें"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Recording…"
+msgstr "रिकॉर्ड हो रहा है…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backups aren’t set up"
+msgstr "बैकअप सेटअप नहीं है"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backing Up…"
+msgstr "बैकअप लिया जा रहा है…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Failed"
+msgstr "बैकअप विफल"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Is Old"
+msgstr "बैकअप पुराना है"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backed Up"
+msgstr "बैकअप ले लिया गया"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Back Up Now"
+msgstr "अभी बैकअप लें"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Choose a source for wallpapers in Settings"
+msgstr "सेटिंग्ज़ में वॉलपेपर का स्रोत चुनें"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "New Event"
+msgstr "नया इवेंट"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All day"
+msgstr "पूरा दिन"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "No Upcoming Events"
+msgstr "कोई आगामी इवेंट नहीं"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Reminders"
+msgstr "रिमाइंडर"
+
+#. The state of one reminder
+#: services/widgets/standard/src/calendar.rs
+msgid "Overdue"
+msgstr "समय बीत गया"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All Done"
+msgstr "सब हो गया"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Week starts on"
+msgstr "सप्ताह की शुरुआत"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Monday"
+msgstr "सोमवार"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Sunday"
+msgstr "रविवार"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Saturday"
+msgstr "शनिवार"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Anchorage"
+msgstr "एंकरेज"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Los Angeles"
+msgstr "लॉस एंजेलिस"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Denver"
+msgstr "डेनवर"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Mexico City"
+msgstr "मेक्सिको सिटी"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Chicago"
+msgstr "शिकागो"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New York"
+msgstr "न्यूयॉर्क"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Toronto"
+msgstr "टोरंटो"
+
+#: services/widgets/standard/src/clock.rs
+msgid "São Paulo"
+msgstr "साओ पाउलो"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Buenos Aires"
+msgstr "ब्यूनस आयर्स"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Reykjavík"
+msgstr "रेक्याविक"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lisbon"
+msgstr "लिस्बन"
+
+#: services/widgets/standard/src/clock.rs
+msgid "London"
+msgstr "लंदन"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lagos"
+msgstr "लागोस"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Paris"
+msgstr "पेरिस"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Berlin"
+msgstr "बर्लिन"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Kyiv"
+msgstr "कीव"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Cairo"
+msgstr "काहिरा"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Nairobi"
+msgstr "नैरोबी"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Istanbul"
+msgstr "इस्तांबुल"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dubai"
+msgstr "दुबई"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Delhi"
+msgstr "दिल्ली"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dhaka"
+msgstr "ढाका"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Bangkok"
+msgstr "बैंकॉक"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Shanghai"
+msgstr "शंघाई"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Singapore"
+msgstr "सिंगापुर"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Seoul"
+msgstr "सियोल"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Tokyo"
+msgstr "टोक्यो"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Sydney"
+msgstr "सिडनी"
+
+#: services/widgets/standard/src/clock.rs
+msgid "The Day"
+msgstr "वह ख़ास दिन"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New Year"
+msgstr "नया साल"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count} day left"
+msgid_plural "{count} days left"
+msgstr[0] "{count} दिन बाक़ी"
+msgstr[1] "{count} दिन बाक़ी"
+
+#: services/widgets/standard/src/clock.rs
+msgid "is today"
+msgstr "आज है"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day since} other {days since}}"
+msgstr "{count, plural, one {दिन बीते} other {दिन बीते}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day until} other {days until}}"
+msgstr "{count, plural, one {दिन बाक़ी} other {दिन बाक़ी}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Local Time"
+msgstr "स्थानीय समय"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Show seconds"
+msgstr "सेकंड दिखाएँ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City {number, number}"
+msgstr "शहर {number, number}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Such as 2027-06-21"
+msgstr "जैसे 2027-06-21"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Orange"
+msgstr "नारंगी"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Blue"
+msgstr "नीला"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Green"
+msgstr "हरा"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Pink"
+msgstr "गुलाबी"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City"
+msgstr "शहर"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Clock face"
+msgstr "घड़ी का डायल"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "परेशान न करें"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Dark Mode"
+msgstr "गहरा मोड"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Microphone"
+msgstr "माइक्रोफ़ोन"
+
+#: services/widgets/standard/src/controls.rs
+msgid "No sound output"
+msgstr "कोई ध्वनि आउटपुट नहीं"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Brightness"
+msgstr "ब्राइटनेस"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Not Connected"
+msgstr "कनेक्टेड नहीं"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Ethernet"
+msgstr "ईथरनेट"
+
+#: services/widgets/standard/src/files.rs
+msgid "The folder doesn’t exist"
+msgstr "फ़ोल्डर मौजूद नहीं है"
+
+#: services/widgets/standard/src/files.rs
+msgid "{name} is empty"
+msgstr "{name} ख़ाली है"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Fully charged"
+msgstr "पूरी तरह चार्ज"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "प्लग इन है, चार्ज नहीं हो रही"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} until full"
+msgstr "पूरा चार्ज होने में {time}"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Charging"
+msgstr "चार्ज हो रही है"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} बाक़ी"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "On battery"
+msgstr "बैटरी पर"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "This computer has no battery"
+msgstr "इस कंप्यूटर में बैटरी नहीं है"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "No batteries found"
+msgstr "कोई बैटरी नहीं मिली"
+
+#: services/widgets/standard/src/people.rs
+msgid "Add an account in Mail"
+msgstr "मेल में खाता जोड़ें"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread email} other {Unread emails}}"
+msgstr "{count, plural, one {बिना पढ़ा ईमेल} other {बिना पढ़े ईमेल}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox"
+msgstr "इनबॉक्स"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox · {count, number} unread"
+msgstr "इनबॉक्स · {count, number} बिना पढ़े"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Mail"
+msgstr "कोई मेल नहीं"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread message} other {Unread messages}}"
+msgstr "{count, plural, one {बिना पढ़ा संदेश} other {बिना पढ़े संदेश}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Messages"
+msgstr "कोई संदेश नहीं"
+
+#: services/widgets/standard/src/people.rs
+msgid "In {count} day"
+msgid_plural "In {count} days"
+msgstr[0] "{count} दिन में"
+msgstr[1] "{count} दिन में"
+
+#: services/widgets/standard/src/people.rs
+msgid "No birthdays soon"
+msgstr "जल्द कोई जन्मदिन नहीं"
+
+#: services/widgets/standard/src/people.rs
+msgid "{day} · turns {age}"
+msgstr "{day} · {age} साल पूरे होंगे"
+
+#: services/widgets/standard/src/people.rs
+msgid "Birthdays"
+msgstr "जन्मदिन"
+
+#: services/widgets/standard/src/people.rs
+msgid "Turns {age}"
+msgstr "{age} साल पूरे होंगे"
+
+#: services/widgets/standard/src/system.rs
+msgid "{used} of {total}"
+msgstr "{total} में से {used}"
+
+#: services/widgets/standard/src/system.rs
+msgid "{size}/s"
+msgstr "{size}/से॰"
+
+#: services/widgets/standard/src/system.rs
+msgid "No disks found"
+msgstr "कोई डिस्क नहीं मिली"
+
+#: services/widgets/standard/src/system.rs
+msgid "free on {name}"
+msgstr "{name} पर ख़ाली"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/widgets/standard/src/system.rs
+msgid "{size} free"
+msgstr "{size} ख़ाली"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t set today"
+msgstr "आज सूरज नहीं डूबता"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t rise today"
+msgstr "आज सूरज नहीं उगता"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Nobody knows when the sun sets here"
+msgstr "कोई नहीं जानता कि यहाँ सूरज कब डूबता है"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunrise"
+msgstr "सूर्योदय"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset was at"
+msgstr "सूर्यास्त हुआ था"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset"
+msgstr "सूर्यास्त"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Open Weather to turn on forecasts"
+msgstr "पूर्वानुमान चालू करने के लिए मौसम खोलें"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The weather isn’t available"
+msgstr "मौसम उपलब्ध नहीं है"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Add a place in Weather"
+msgstr "मौसम में कोई जगह जोड़ें"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Same as in the Menu Bar"
+msgstr "मेन्यू बार जैसा ही"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Location"
+msgstr "स्थान"
+
+#~ msgid "Selection"
+#~ msgstr "चयन"

@@ -1,0 +1,745 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "Thiếu đĩa “{name}”."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "Không thể mở đĩa “{name}”: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "“{name}” không phải là ảnh đĩa ở định dạng QCOW2."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "Đĩa “{name}” phụ thuộc vào một tệp khác, điều này không được hỗ trợ."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "Định dạng đĩa không xác định"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "Có nhiều ảnh chụp nhanh trùng tên này. Hãy khởi động máy để xóa một trong số đó."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "Ảnh đĩa này phụ thuộc vào các tệp trong thư mục khác, điều này không được hỗ trợ."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "Ảnh đĩa ở định dạng “{format}” không được hỗ trợ."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "Không có lý do nào được đưa ra."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "Ảnh đĩa quang"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "Ảnh đĩa"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "Máy mới…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "Chuyển vào Thùng rác…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "Máy"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "Bắt đầu"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "Tắt máy"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "Khởi động lại…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "Buộc dừng…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "Chọn ảnh đĩa quang…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "Đẩy ảnh đĩa quang ra"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "Tạo ảnh chụp nhanh…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "Gửi Ctrl+Alt+Delete"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "Hiển thị cài đặt máy"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "Máy ảo"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "Hiển thị màn hình"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "Cài đặt máy"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "Máy mới"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "Đang tìm máy…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "Chưa chọn máy"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "Không có máy"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "Tạo máy hoặc thả ảnh đĩa vào đây."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "Đang khởi động…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "Không thể mở máy này"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "Nhấn {keys} để giải phóng bàn phím"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "Chọn màn hình để sử dụng máy"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "Máy này có loại bộ xử lý khác với máy tính này nên sẽ chạy chậm."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "Máy này sẽ chạy chậm. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "Cài đặt QEMU cho {arch} để chạy máy này."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "Các thay đổi có hiệu lực trong lần khởi động tiếp theo."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "Chọn các thiết bị mà hệ thống có sẵn trình điều khiển"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "Hệ thống"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "Phần cứng"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "Kiến trúc"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "Bộ xử lý"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "Hệ thống đã cài đặt thường chỉ khởi động được với lựa chọn đã dùng khi cài đặt."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "Firmware"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "Sắc nét hơn trên màn hình độ phân giải cao nhưng chậm hơn"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "Độ phân giải đầy đủ"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}, đã dùng {used}"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "Đĩa"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "Mở rộng…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "Ảnh đĩa quang"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "Đẩy ra"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "Khởi động từ ảnh đĩa quang"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "Ảnh chụp nhanh chứa đĩa, nhưng không chứa nội dung đang mở trong bộ nhớ."
+
+#. Saved states of a virtual machine; not photos
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "Ảnh chụp nhanh"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "Khôi phục…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "Cổng trên máy tính này, sau đó là cổng trong máy ảo. Chỉ máy tính này mới có thể sử dụng."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "Cổng được chuyển tiếp"
+
+#. What a virtual machine shares with this computer: the clipboard and a folder
+#: apps/machines/src/draw.rs
+msgctxt "machine"
+msgid "Sharing"
+msgstr "Chia sẻ"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "Cần có “spice-vdagent” trong máy ảo"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "Phiên bản QEMU này không hỗ trợ."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "Chia sẻ bảng nhớ tạm"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "Thư mục được chia sẻ"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "Cho phép thay đổi"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "Chạy lệnh này trong máy ảo để mở thư mục tại “/mnt”: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "Lệnh"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "Ảnh đĩa quang"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "Ảnh đĩa"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "Đĩa trống"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "Cài đặt hệ thống từ tệp ISO."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "Sao chép một đĩa đã có hệ thống. Bản gốc được giữ nguyên."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "Tạo máy không có hệ thống."
+
+#: apps/machines/src/draw.rs
+msgctxt "disc"
+msgid "Image"
+msgstr "Ảnh đĩa"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "Chỉ chiếm dung lượng trên máy tính này khi được sử dụng"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "Kích cỡ đĩa"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11 yêu cầu TPM, các máy ảo này không có TPM."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "Máy ảo mới"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "Đang tạo “{name}”…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "Tạo ảnh chụp nhanh"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "Bạn có thể khôi phục đĩa về trạng thái này sau. Tốt nhất là tắt máy trước."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "Khôi phục “{name}”?"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "Mọi thứ trên đĩa của “{name}” sẽ trở lại như lúc đó. Các thay đổi sau đó sẽ bị mất."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "Khôi phục"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "Xóa ảnh chụp nhanh “{name}”?"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "“{name}” được giữ nguyên. Bạn không thể hoàn tác tác vụ này."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "Mở rộng đĩa"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "Nhập kích cỡ mới theo GB. Sau này không thể giảm kích cỡ. Hệ thống trong máy phải tự mở rộng các phân vùng."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "Kích cỡ theo GB"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "Mở rộng"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "Buộc “{name}” dừng?"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "Việc này giống như rút phích cắm điện. Nội dung chưa lưu sẽ bị mất."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "Buộc dừng"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "Khởi động lại “{name}” mà không tắt máy trước?"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "Nội dung chưa lưu sẽ bị mất."
+
+#: apps/machines/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Khởi động lại"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "Chuyển “{name}” vào Thùng rác?"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "Bao gồm đĩa của máy và tất cả ảnh chụp nhanh."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "Để “{name}” tiếp tục chạy?"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "Để {count} máy tiếp tục chạy?"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "Các máy tiếp tục chạy sẽ có ở đây khi bạn mở lại Máy ảo."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Không hỏi lại"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "Tiếp tục chạy"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "Không thể chuyển “{name}” vào Thùng rác: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "Không thể tạo thư mục: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "Máy đang chạy."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "Không thể thiết lập firmware: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "Không thể khởi động QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU không phản hồi."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "Không thể kết nối với QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "Cổng {port} trên máy tính này đang được sử dụng."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "Một chương trình khác đang sử dụng đĩa của máy."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "Không đủ bộ nhớ trống."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "Không thể tạo ảnh chụp nhanh: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "Không thể khôi phục ảnh chụp nhanh: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "Không thể xóa ảnh chụp nhanh: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "Không thể mở rộng đĩa: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel hoặc AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "“{key}” trong “{file}” không hợp lệ. Các giá trị có thể dùng: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "“{key}” trong “{file}” phải là tên của một tệp trong cùng thư mục."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "“{key}” trong “{file}” phải là một danh sách, chẳng hạn {list}."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "Không thể đọc “{file}”: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "Không thể lưu “{file}”: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "“{key}” trong “{file}” phải là văn bản."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "“{key}” trong “{file}” phải là true hoặc false."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "“{key}” trong “{file}” phải là một số từ {least} đến {most}."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "“{key}” trong “{file}” phải là một đường dẫn đầy đủ."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "“{file}” không hợp lệ: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "Máy"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "Không thể mở"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "Đang tắt máy…"
+
+#. The state of a virtual machine
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "Đang chạy"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "“{name}” chưa tắt. Nếu máy không phản hồi, hãy chọn Máy > Buộc dừng."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "Một số máy chưa tắt."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "Không thể khởi động “{name}”: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "“{name}” đã dừng đột ngột: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "“{name}” không thể thay đổi các ảnh chụp nhanh: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "“{name}” không thể nạp ảnh đĩa quang: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "“{name}” không thể đẩy ảnh đĩa quang ra: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "“{name}” không thể tạm dừng: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "“{name}” không thể tắt: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "Cài đặt QEMU để tạo máy."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "Đang tạo máy ảo"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "Không thể tạo máy: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "“{name}” không phải là ảnh đĩa."
+
+#. The name of a saved state of a virtual machine; not a photo
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "Ảnh chụp nhanh"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "Kích cỡ mới phải lớn hơn kích cỡ hiện tại."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "Chọn ảnh đĩa quang"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "Chọn thư mục được chia sẻ"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "Mỗi cổng của máy tính này chỉ có thể được dùng một lần."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "“{text}” không hợp lệ. Nhập cổng theo dạng “2222:22” hoặc “5353:53/udp”."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "Không thể hiển thị thư mục: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "Phiên bản QEMU này không hỗ trợ ảo hóa phần cứng."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "Không thể dùng “{path}” vì tên của mục này."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "Chưa cài đặt firmware UEFI cho kiến trúc này."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "Thiếu ảnh đĩa quang “{name}”. Hãy đẩy ra hoặc chọn ảnh khác."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "Thiếu thư mục được chia sẻ “{path}”."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "Thư mục máy ảo"
+
+#: apps/machines/src/settings.rs
+msgid "Default folder for new machines"
+msgstr "Thư mục mặc định cho máy mới"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "Khi đóng cửa sổ có máy đang chạy"
+
+#. An option in the settings: ask each time
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "Hỏi"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "Để máy tiếp tục chạy"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "Tắt máy"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "Gửi ⌘ đến máy dưới dạng"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "Phím Command hoặc Windows"
+
+#. The key Ctrl on a keyboard
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "Người khác có thể mở “{path}”"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "Máy Mac này không hỗ trợ ảo hóa phần cứng."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "Bạn không có quyền dùng KVM. Hãy thêm tài khoản của bạn vào nhóm “kvm” rồi đăng nhập lại."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM không khả dụng. Có thể ảo hóa phần cứng đã bị tắt trong cài đặt firmware của máy tính này."
+
+#~ msgid "Restart"
+#~ msgstr "Khởi động lại"
+
+#~ msgid "Sharing"
+#~ msgstr "Chia sẻ"
+
+#~ msgid "Image"
+#~ msgstr "Hình ảnh"
+
+#~ msgid "Choose Image"
+#~ msgstr "Chọn ảnh đĩa"
+
+#~ msgid "Usual folder"
+#~ msgstr "Thư mục thông thường"

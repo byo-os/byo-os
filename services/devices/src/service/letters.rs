@@ -3,6 +3,7 @@
 
 use std::time::{Duration, Instant};
 
+use byo_kit::tr;
 use byo_kit::uri;
 use byo_kit::web::{Fetch, Request as Page};
 use byo_link::account::{Log, Server, Sync, is_relay, url_of};
@@ -688,8 +689,8 @@ impl Service {
         let name = byo_link::plain_name(&request.name);
         self.notify_about(
             &super::questions::settings_of("person", &account),
-            &format!("“{name}” wants to connect with you"),
-            "Accept or decline the request.",
+            &tr!("“{name}” wants to connect with you", name),
+            tr!("Accept or decline the request."),
         );
     }
 
@@ -768,7 +769,7 @@ impl Service {
                     self.look_at_recovered(&asked.account);
                     self.notify_about(
                         &super::questions::settings_of("person", &asked.account),
-                        &format!("You’re now connected with “{name}”"),
+                        &tr!("You’re now connected with “{name}”", name),
                         "",
                     );
                 }

@@ -1,0 +1,677 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "Thêm mã"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "Danh sách mới…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "Khóa Alpha Vantage…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "Gỡ bỏ mã"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Danh sách"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "Đổi tên danh sách…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "Xóa danh sách"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "Di chuyển mã lên"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "Di chuyển mã xuống"
+
+#. Shares of companies, not goods in a warehouse
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "Chứng khoán"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "Thêm khóa Alpha Vantage để xem giá cổ phiếu"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "Nhập khóa…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "Không có giá"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "Giá được lấy từ một máy chủ trực tuyến. Trước tiên, bạn phải cho phép việc này."
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "Lấy giá…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "Thay đổi khóa…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "Cập nhật giá đã tắt."
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "Cho phép…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "Cập nhật giá cần có khóa Alpha Vantage."
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change}, 24 giờ qua"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change}, tuần qua"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change}, tháng qua"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change}, 3 tháng qua"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change}, năm qua"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change}, 5 năm qua"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change}, từ {start}"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "Khoảng thời gian"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "Không có biểu đồ"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "Biểu đồ này đã được điều chỉnh theo chia tách cổ phiếu và cổ tức."
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "Chỉ để tham khảo, không dùng để giao dịch."
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "Thêm một mã để xem giá"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "Thêm một mã"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "Nhập một loại tiền tệ hoặc một cặp, chẳng hạn USD/EUR."
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "Nhập tên hoặc mã. Không có gì được gửi cho đến khi bạn nhấn Enter."
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "Tên hoặc mã"
+
+#: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "Kết quả"
+
+#. On a button, if the stock is in the list already
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "Đã thêm"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "Cổ phiếu và quỹ"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "Tiền tệ"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "Tiền mã hóa"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "1 ngày"
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "1 tuần"
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "1 tháng"
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3 tháng"
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "1 năm"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5 năm"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "Danh sách theo dõi"
+
+#: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
+msgid "Allowed"
+msgstr "Được cho phép"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Không thể hoàn tất tác vụ"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "Không thể lưu các thay đổi của bạn vào đĩa."
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "Lần thử tiếp theo lúc {time}."
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "Giá đã được cập nhật."
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "Không có kết quả cho “{text}”"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "Nhập các chữ cái và chữ số của khóa bạn đã nhận."
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "Không có gì được gửi."
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "Xóa “{name}”?"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "Danh sách này có {count} mã."
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "Danh sách mới"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "Đổi tên danh sách"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "Đô la Mỹ"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "Euro"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "Bảng Anh"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "Yên Nhật"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "Franc Thụy Sĩ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "Đô la Úc"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "Real Brazil"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "Đô la Canada"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "Nhân dân tệ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "Koruna Séc"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "Krone Đan Mạch"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "Rupee Ấn Độ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "Won Hàn Quốc"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "Peso Mexico"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "Krone Na Uy"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "Złoty Ba Lan"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "Krona Thụy Điển"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "Xanh lá"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "Đỏ"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "Hỏi trước"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "Cho tiền mã hóa và tỷ giá"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "Màu cho mức tăng"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "Lấy giá cổ phiếu trực tuyến"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "Gửi các mã bạn theo dõi đến Alpha Vantage"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "Lấy tỷ giá trực tuyến"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "Không gửi thông tin về các loại tiền tệ bạn theo dõi"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "Lấy giá tiền mã hóa trực tuyến"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "Gửi các đồng tiền mã hóa bạn theo dõi đến CoinGecko"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "Nhập khóa Alpha Vantage của bạn"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "Alpha Vantage yêu cầu một khóa miễn phí cho mục đích cá nhân, phi thương mại. Khóa cho phép 25 yêu cầu mỗi ngày."
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "Khóa được lưu trong một tệp trên máy tính này mà chỉ bạn mới có thể đọc."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "Lấy giá cổ phiếu trực tuyến?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "Nếu bạn đồng ý, giá được yêu cầu từ máy chủ này trong khi Chứng khoán đang mở, tối đa một lần mỗi ngày cho mỗi mã. Yêu cầu có kèm tên của ứng dụng này. Số cổ phiếu bạn sở hữu không bao giờ được hỏi hoặc gửi đi."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "Lấy giá"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "Lấy tỷ giá trực tuyến?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "Nếu bạn đồng ý, một tệp chứa tỷ giá của mọi loại tiền tệ được tải về từ máy chủ này trong khi Chứng khoán đang mở, thường là một lần mỗi ngày. Yêu cầu có kèm tên của ứng dụng này."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "Lấy tỷ giá"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "Lấy giá tiền mã hóa trực tuyến?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "Nếu bạn đồng ý, giá được yêu cầu từ máy chủ này khi bạn mở hoặc sử dụng Chứng khoán, nhiều nhất là vài phút một lần. Yêu cầu có kèm tên của ứng dụng này và loại tiền tệ bạn đã chọn."
+
+#. Something like a password for a server
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "Khóa"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "Khóa Alpha Vantage"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "Gỡ bỏ khóa"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "Lấy khóa miễn phí"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "Các mã bạn theo dõi hoặc tìm kiếm, khóa và địa chỉ IP của bạn được gửi đến {host}, máy chủ của Alpha Vantage. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "Dữ liệu từ Alpha Vantage"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr "Mở cửa"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "Cao nhất"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Low"
+msgstr "Thấp nhất"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "Giá đóng cửa trước"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "shares"
+msgid "Volume"
+msgstr "Khối lượng"
+
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "từ {day}"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "Các đồng tiền mã hóa bạn theo dõi hoặc tìm kiếm và địa chỉ IP của bạn được gửi đến {host}, máy chủ của CoinGecko. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "Dữ liệu do CoinGecko cung cấp"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "Cao nhất 24 giờ"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "Thấp nhất 24 giờ"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "Khối lượng 24 giờ"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "Vốn hóa thị trường"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "Cao nhất mọi thời đại"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "euro"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "Đô la Hồng Kông"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr "Forint Hungary"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "Rupiah Indonesia"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "Shekel Israel"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "Króna Iceland"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "Ringgit Malaysia"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "Đô la New Zealand"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "Peso Philippines"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "Leu Romania"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "Đô la Singapore"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "Baht Thái"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "Lira Thổ Nhĩ Kỳ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "Rand Nam Phi"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from} sang {to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "Ngân hàng Trung ương Châu Âu"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "Địa chỉ IP của bạn, nhưng không phải các loại tiền tệ bạn theo dõi, được gửi đến {host}, máy chủ của Ngân hàng Trung ương Châu Âu. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "Nguồn: Ngân hàng Trung ương Châu Âu"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "Tỷ giá nghịch đảo"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "Cao nhất 90 ngày"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "Thấp nhất 90 ngày"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "Tỷ giá trước"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr "Thêm mã trong Chứng khoán"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr "{number} NT"
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr "{number} tỷ"
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number} tr"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "Tính đến {time}"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "Giá đóng cửa ngày {day}"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "Tỷ giá tham chiếu ngày {day}"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "Không thể liên lạc với {label}."
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label} hiện đang giới hạn yêu cầu."
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "Bạn đã đạt giới hạn yêu cầu của {label} cho hôm nay."
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label} không chấp nhận khóa của bạn."
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label} đã từ chối yêu cầu."
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "{label} không có giá cho mã này."
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "{label} đã gửi một phản hồi không thể đọc được."
+
+#~ msgid "Volume"
+#~ msgstr "Khối lượng"
+
+#~ msgid "High"
+#~ msgstr "Cao"
+
+#~ msgid "Low"
+#~ msgstr "Thấp"

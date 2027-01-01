@@ -279,9 +279,7 @@ impl Environment {
                         object.clear();
                     }
                     for prop in props {
-                        let (Prop::Value { key, .. }
-                        | Prop::Boolean { key }
-                        | Prop::Remove { key }) = prop;
+                        let key = prop.key();
                         if !may(client, key) {
                             continue;
                         }
@@ -289,8 +287,8 @@ impl Environment {
                             Prop::Value { key, value } => {
                                 object.insert(key.to_string(), value.to_string());
                             }
-                            Prop::Boolean { key } | Prop::Remove { key } => {
-                                object.remove(key.as_ref());
+                            _ => {
+                                object.remove(key);
                             }
                         }
                     }

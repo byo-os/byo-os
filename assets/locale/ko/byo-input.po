@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "미국 인터내셔널"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "히라가나"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "가타카나"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "반각 가타카나"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "전각 영문"
+
+#. The mode of an input method that types Latin letters
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "라틴 문자"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "한글"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "중국어"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "영어"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "사전 다운로드 중"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "사전 다운로드"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "키보드 가리기"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "키보드 보기"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "{name} 사전 다운로드 중: {percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "{name} 사전 다운로드 중"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "{name} 사전을 다운로드할 수 없습니다: {trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "{name} 사전이 설치되어 있지 않습니다"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "일본어"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr "한국어(두벌식)"
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr "한국어(세벌식)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "중국어 간체(병음)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "중국어 번체(병음)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "중국어 번체(주음)"

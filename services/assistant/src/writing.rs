@@ -13,6 +13,7 @@ use byo_kit::floating::Rect;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 
 use crate::engines::Engine;
 use crate::local::Model;
@@ -369,7 +370,7 @@ impl Writing {
         let who = provider.as_ref().and_then(Provider::who);
         let may = who.as_ref().is_none_or(|who| self.may_have(&who.id));
         match (provider, who) {
-            (None, _) => self.fail(number, "Writing Tools are turned off."),
+            (None, _) => self.fail(number, tr!("Writing Tools are turned off.")),
             (_, Some(who)) if !may => self.look_here(number, who),
             (Some(provider), _) => self.run(number, provider),
         }
@@ -438,30 +439,38 @@ impl Writing {
     // -- Consent ----------------------------------------------------------------------
 
     fn ask(&self, id: &str, who: &Who, here: Option<&Engine>, seat: &str) {
-        let mut text = match id.starts_with("translate-") {
-            true => format!(
-                "The text you translate is sent to {}. {}\n\
-                 This also allows Writing Tools to send text when you choose one of them.",
-                who.name, who.how
+        let (what, when) = match id.starts_with("translate-") {
+            true => (
+                tr!("The text you translate is sent to {name}.", name = who.name),
+                tr!("This also allows Writing Tools to send text when you choose one of them."),
             ),
-            false => format!(
-                "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {}. {}\n\
-                 Text is only sent when you choose a writing tool or translate something.",
-                who.name, who.how
+            false => (
+                tr!(
+                    "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}.",
+                    name = who.name
+                ),
+                tr!("Text is only sent when you choose a writing tool or translate something."),
             ),
         };
+        let mut text = format!("{what} {}\n{when}", who.how);
         if here.is_none() {
-            text += " To keep it on this computer, choose a model in an app such as Ollama or LM Studio.";
+            text.push(' ');
+            text += tr!(
+                "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+            );
         }
-        let mut alert = Alert::new(&format!("Send text to {}?", who.name))
+        let mut alert = Alert::new(&tr!("Send text to {name}?", name = who.name))
             .text(&text)
-            .button("send", "Send Text")
+            .button("send", tr!("Send Text"))
             .cancel()
             // Nobody else can agree.
             .with("only-people", "true")
             .with("icon", "sf:hand.raised fd:security-high");
         if let Some(here) = here {
-            alert = alert.button("here", &format!("Use {} on This Computer", here.name));
+            alert = alert.button(
+                "here",
+                &tr!("Use {name} on This Computer", name = here.name),
+            );
         }
         if !seat.is_empty() {
             alert = alert.with("seat", seat);
@@ -552,7 +561,7 @@ impl Writing {
                 let text = clean(&text, &request.mark);
                 request.state = State::Over;
                 match text.is_empty() {
-                    true => request.show(Shown::Failed("The answer was empty.".to_owned())),
+                    true => request.show(Shown::Failed(tr!("The answer was empty.").to_owned())),
                     false => request.show(Shown::Done(text)),
                 }
             }

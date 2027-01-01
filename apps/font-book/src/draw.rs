@@ -8,6 +8,7 @@ use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use super::fonts::{Details, Family, Style, quoted, script_name, scripts_of};
 use super::texts::{self, Reading, sample};
@@ -24,76 +25,86 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("add", "Install Fonts…", "Ctrl+O"),
-            ("install", "Install Opened Fonts", "Ctrl+I"),
+            ("add", tr_later!("Install Fonts…"), "Ctrl+O"),
+            ("install", tr_later!("Install Opened Fonts"), "Ctrl+I"),
             LINE,
-            ("show", "Show in Files", "Ctrl+Shift+R"),
+            ("show", tr_later!("Show in Files"), "Ctrl+Shift+R"),
             ("share", share::LABEL, ""),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("copy", "Copy Character", "Ctrl+C"),
+            ("copy", tr_later!("Copy Character"), "Ctrl+C"),
             LINE,
-            ("toggle", "Disable or Enable", "Ctrl+Shift+D"),
-            ("remove", "Move to Trash", "Ctrl+Backspace"),
+            ("toggle", tr_later!("Disable or Enable"), "Ctrl+Shift+D"),
+            ("remove", tr_later!("Move to Trash"), "Ctrl+Backspace"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("list", "List", "Ctrl+1"),
-            ("grid", "Grid", "Ctrl+2"),
+            ("list", tr_later!("List"), "Ctrl+1"),
+            ("grid", tr_later!("Grid"), "Ctrl+2"),
             LINE,
-            ("specimen", "Specimen", "Ctrl+3"),
-            ("pangrams", "Pangrams", "Ctrl+4"),
-            ("characters", "Characters", "Ctrl+5"),
-            ("about", "Font Info", "Ctrl+6"),
+            // Translators: A page that shows all letters of a font
+            ("specimen", tr_later!("Specimen"), "Ctrl+3"),
+            ("pangrams", tr_later!("Pangrams"), "Ctrl+4"),
+            ("characters", tr_later!("Characters"), "Ctrl+5"),
+            ("about", tr_later!("Font Info"), "Ctrl+6"),
             LINE,
-            ("next", "Next Pangram", "Ctrl+Shift+N"),
+            ("next", tr_later!("Next Pangram"), "Ctrl+Shift+N"),
             LINE,
-            ("larger", "Zoom In", "Ctrl++"),
-            ("smaller", "Zoom Out", "Ctrl+-"),
-            ("normal", "Actual Size", "Ctrl+0"),
+            ("larger", tr_later!("Zoom In"), "Ctrl++"),
+            ("smaller", tr_later!("Zoom Out"), "Ctrl+-"),
+            ("normal", tr_later!("Actual Size"), "Ctrl+0"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
 ];
 
 /// The lists of the sidebar: what it is, what it is called, and an icon
 pub const KINDS: [(&str, &str, &str); 9] = [
-    ("all", "All Fonts", "sf:textformat"),
-    ("mine", "My Fonts", "sf:person"),
-    ("recent", "Recently Added", "sf:clock"),
-    ("sans-serif", "Sans Serif", "sf:character"),
-    ("serif", "Serif", "sf:character.book.closed"),
-    ("monospace", "Monospaced", "sf:terminal"),
-    ("handwriting", "Handwriting", "sf:signature"),
-    ("display", "Display", "sf:sparkles"),
-    ("symbols", "Symbols", "sf:star"),
+    ("all", tr_later!("All Fonts"), "sf:textformat"),
+    ("mine", tr_later!("My Fonts"), "sf:person"),
+    ("recent", tr_later!("Recently Added"), "sf:clock"),
+    ("sans-serif", tr_later!("Sans Serif"), "sf:character"),
+    ("serif", tr_later!("Serif"), "sf:character.book.closed"),
+    ("monospace", tr_later!("Monospaced"), "sf:terminal"),
+    ("handwriting", tr_later!("Handwriting"), "sf:signature"),
+    ("display", tr_later!("font", "Display"), "sf:sparkles"),
+    ("symbols", tr_later!("Symbols"), "sf:star"),
 ];
 
 /// What the list and the grid can show of each font
 pub const SHOWS: [(&str, &str); 5] = [
-    ("name", "Name"),
-    ("letters", "Aa"),
-    ("pangram", "Pangram"),
-    ("alphabet", "Alphabet"),
-    ("own", "Custom text"),
+    ("name", tr_later!("Name")),
+    ("letters", tr_later!("Aa")),
+    ("pangram", tr_later!("Pangram")),
+    ("alphabet", tr_later!("Alphabet")),
+    ("own", tr_later!("Custom text")),
 ];
 
-const TABS: &str = "specimen=Specimen\npangrams=Pangrams\ncharacters=Characters\nabout=Info";
+fn tabs() -> String {
+    let all = [
+        ("specimen", tr!("Specimen")),
+        ("pangrams", tr!("Pangrams")),
+        ("characters", tr!("Characters")),
+        ("about", tr!("Info")),
+    ];
+    all.map(|(name, label)| format!("{name}={label}"))
+        .join("\n")
+}
 
 /// The sizes in a specimen
 const STEPS: [u32; 6] = [48, 36, 24, 18, 14, 12];
@@ -108,7 +119,7 @@ const MAX_ABOUT: usize = 3000;
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Font Book"),
+        val("title", tr!("Font Book")),
         val("app-id", APP),
         val("width", "1040"),
         val("height", "680"),
@@ -140,7 +151,7 @@ pub fn window(page: &mut Page) {
                             val("events", "pointerdown"),
                         ];
                         page.put_with("view", "left", &left, |page| {
-                            split::phone_bar(page, "w", "Font Book");
+                            split::phone_bar(page, "w", tr!("Font Book"));
                             page.view("left-top", split::ABOVE_LIST, |_| ());
                         });
                     });
@@ -166,8 +177,11 @@ pub fn file_dialog(page: &mut Page) {
     let props = [
         val("mode", "open"),
         flag("multiple"),
-        val("title", "Install Fonts"),
-        val("filters", "Fonts:*.ttf *.otf *.ttc *.otc"),
+        val("title", tr!("Install Fonts")),
+        val(
+            "filters",
+            format!("{}:*.ttf *.otf *.ttc *.otc", tr!("Fonts")),
+        ),
         val("parent", "w"),
     ];
     page.put("file-dialog", "ask", &props);
@@ -175,9 +189,11 @@ pub fn file_dialog(page: &mut Page) {
 
 /// Whether a font should really go
 pub fn question(name: &str, seat: &str, page: &mut Page) {
-    Alert::new(&format!("Move “{}” to the Trash?", cut(name, 40)))
-        .text("All of its styles will be moved to the Trash, and apps can’t use this font anymore.")
-        .button("remove", "Move to Trash")
+    Alert::new(&tr!("Move “{font}” to the Trash?", font = cut(name, 40)))
+        .text(tr!(
+            "All of its styles will be moved to the Trash, and apps can’t use this font anymore."
+        ))
+        .button("remove", tr!("Move to Trash"))
         .cancel()
         .with("app-id", APP)
         .with("seat", seat)
@@ -232,7 +248,7 @@ pub fn all(book: &mut Book, page: &mut Page) {
     let class = match (is_narrow, has_side) {
         (true, _) => "w-full h-full flex-col skin-sidebar-back rounded-concentric",
         (_, true) => "w-full h-full flex-col",
-        _ => "w-full h-full flex-col skin-sidebar-back rounded-l-concentric",
+        _ => "w-full h-full flex-col skin-sidebar-back rounded-s-concentric",
     };
     page.patch("view", "left", &[val("class", class)]);
     // The grid takes all the space that what is next to it leaves.
@@ -322,39 +338,48 @@ fn bar(book: &Book) -> Vec<Part> {
     let title = titles::item("w", book.file(), family, "");
     let mut all = Vec::new();
     if !book.has_list() {
-        all.push(icon("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(icon("back", "sf:chevron.left fd:go-previous", tr!("Back")));
     }
     if !book.is_narrow() {
         all.push(Part::new("button-group", "views", |id, page| {
-            page.put_with("button-group", id, &[val("label", "View")], |page| {
-                let image = "sf:list.bullet fd:view-list";
-                views(page, "list", image, "List", !book.is_grid);
-                let image = "sf:square.grid.2x2 fd:view-grid";
-                views(page, "grid", image, "Grid", book.is_grid);
-            });
+            page.put_with(
+                "button-group",
+                id,
+                &[val("label", trc!("noun", "View"))],
+                |page| {
+                    let image = "sf:list.bullet fd:view-list";
+                    views(page, "list", image, tr!("List"), !book.is_grid);
+                    let image = "sf:square.grid.2x2 fd:view-grid";
+                    views(page, "grid", image, tr!("Grid"), book.is_grid);
+                },
+            );
         }));
     }
     if book.is_beside_grid() {
         all.push(Part::new("button-group", "sizes", |id, page| {
-            let props = [val("label", "Size"), flag("separators")];
+            let props = [val("label", tr!("Size")), flag("separators")];
             page.put_with("button-group", id, &props, |page| {
                 let image = "sf:minus.magnifyingglass fd:zoom-out";
-                icon("smaller", image, "Smaller").draw(page);
+                icon("smaller", image, tr!("Smaller")).draw(page);
                 let image = "sf:plus.magnifyingglass fd:zoom-in";
-                icon("larger", image, "Larger").draw(page);
+                icon("larger", image, tr!("Larger")).draw(page);
             });
         }));
     }
     all.push(title);
     let is_disabled = book.details.as_ref().is_some_and(|d| d.is_disabled);
     all.push(match is_disabled {
-        true => icon("toggle", "sf:eye fd:view-visible", "Enable"),
-        false => icon("toggle", "sf:eye.slash fd:view-hidden", "Disable"),
+        true => icon("toggle", "sf:eye fd:view-visible", tr!("Enable")),
+        false => icon("toggle", "sf:eye.slash fd:view-hidden", tr!("Disable")),
     });
-    all.push(icon("remove", "sf:trash fd:edit-delete", "Move to Trash"));
-    all.push(icon("show", "sf:folder fd:folder", "Show in Files"));
+    all.push(icon(
+        "remove",
+        "sf:trash fd:edit-delete",
+        tr!("Move to Trash"),
+    ));
+    all.push(icon("show", "sf:folder fd:folder", tr!("Show in Files")));
     all.push(share::button("do-share", is_possible(book, "share")));
-    all.push(icon("add", "sf:plus fd:list-add", "Install Fonts"));
+    all.push(icon("add", "sf:plus fd:list-add", tr!("Install Fonts")));
     all
 }
 
@@ -380,14 +405,16 @@ fn side(book: &mut Book, page: &mut Page) {
     let chosen = rows.iter().position(|r| r.as_ref() == Some(&book.kind));
     let kinds = KINDS.iter().enumerate();
     let mut items: Vec<_> = kinds
-        .map(|(i, (name, label, icon))| row(format!("kind-{name}"), i, Some(*icon), label, None))
+        .map(|(i, (name, label, icon))| {
+            row(format!("kind-{name}"), i, Some(*icon), tr_now!(label), None)
+        })
         .collect();
     if rows.len() > items.len() {
         let index = items.len();
         items.push(Part::new("source-item", "scripts-title", |id, page| {
             let props = [
                 val("index", index.to_string()),
-                val("label", "Languages"),
+                val("label", tr!("Languages")),
                 flag("heading"),
                 flag("collapsible"),
             ];
@@ -419,7 +446,7 @@ fn select(id: &str, options: &str, value: &str, page: &mut Page) {
 fn top(book: &Book) -> Vec<Part> {
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
-            val("placeholder", "Search"),
+            val("placeholder", tr!("Search")),
             val("purpose", "search"),
             val("variant", "bubble"),
             val("spelling", "off"),
@@ -438,7 +465,7 @@ fn top(book: &Book) -> Vec<Part> {
         // Instead of the sidebar
         let kinds = KINDS
             .iter()
-            .map(|(name, label, _)| format!("{name}={label}"));
+            .map(|(name, label, _)| format!("{name}={}", tr_now!(label)));
         let scripts = scripts_of(&book.families).into_iter();
         let scripts = scripts.map(|(code, _)| format!("in {code}={}", script_name(code)));
         let options: Vec<_> = kinds.chain(scripts).collect();
@@ -448,11 +475,16 @@ fn top(book: &Book) -> Vec<Part> {
     }
     all.push(Part::new("view", "shows-row", |id, page| {
         page.view(id, "w-full flex-row items-center gap-2", |page| {
-            page.text("shows-label", "Sample", "shrink-0 text-xs text-fg-muted");
+            page.text(
+                "shows-label",
+                // Translators: The text that shows what the fonts look like
+                tr!("Sample"),
+                "shrink-0 text-xs text-fg-muted",
+            );
             page.view("shows-box", "flex-1 min-w-0", |page| {
                 let options: Vec<_> = SHOWS
                     .iter()
-                    .map(|(n, label)| format!("{n}={label}"))
+                    .map(|(n, label)| format!("{n}={}", tr_now!(label)))
                     .collect();
                 select("shows", &options.join("\n"), shows(book), page);
             });
@@ -462,7 +494,7 @@ fn top(book: &Book) -> Vec<Part> {
         all.push(own_text("own-list", &book.own_shown[0]));
     }
     if book.is_narrow() {
-        all.push(button("add-too", "Install Fonts…", "default", false));
+        all.push(button("add-too", tr!("Install Fonts…"), "default", false));
     }
     all
 }
@@ -475,7 +507,7 @@ fn shows(book: &Book) -> &str {
 fn own_text(id: &str, value: &str) -> Part {
     Part::new("text-field", id, |id, page| {
         let props = [
-            val("placeholder", "Enter sample text"),
+            val("placeholder", tr!("Enter sample text")),
             val("value", value),
             val("spelling", "off"),
             val("events", "input"),
@@ -483,14 +515,6 @@ fn own_text(id: &str, value: &str) -> Part {
         ];
         page.put("text-field", id, &props);
     })
-}
-
-/// `18 styles`
-fn count(number: usize, one: &str, many: &str) -> String {
-    match number {
-        1 => format!("1 {one}"),
-        _ => format!("{number} {many}"),
-    }
 }
 
 /// The items from `range` that there are, for a list of so many
@@ -573,8 +597,9 @@ fn row(book: &Book, i: usize, family: &Family) -> Part {
             name.extend(font.map(|f| val("font-family", f)));
             page.put("text", &format!("{id}-name"), &name);
             let note = match family.is_disabled {
-                true => "Disabled".to_owned(),
-                false => count(family.styles, "style", "styles"),
+                // Translators: The state of a font
+                true => tr!("Disabled").to_owned(),
+                false => trn!("{count} style", "{count} styles", family.styles),
             };
             let note = match shows(book) {
                 "name" => note,
@@ -623,8 +648,9 @@ fn card(book: &Book, i: usize, family: &Family, size: u32, height: u32) -> Part 
             let class = "text-xs text-fg truncate max-w-full text-center";
             page.text(&format!("{id}-name"), &family.name, class);
             let note = match family.is_disabled {
-                true => "Disabled".to_owned(),
-                false => count(family.styles, "style", "styles"),
+                // Translators: The state of a font
+                true => tr!("Disabled").to_owned(),
+                false => trn!("{count} style", "{count} styles", family.styles),
             };
             page.text(&format!("{id}-note"), &note, NOTE);
         });
@@ -633,7 +659,7 @@ fn card(book: &Book, i: usize, family: &Family, size: u32, height: u32) -> Part 
 
 fn category_name(category: &str) -> &str {
     let known = KINDS.iter().find(|k| k.0 == category);
-    known.map_or("Emoji", |k| k.1)
+    known.map_or(tr!("Emoji"), |k| tr_now!(k.1))
 }
 
 /// Name, what it is, and what one can look at
@@ -656,13 +682,13 @@ fn head(book: &Book) -> Vec<Part> {
         // There isn't enough space for all of them next to the grid.
         if book.is_beside_grid() {
             all.push(Part::new("select", "tab", |id, page| {
-                select(id, TABS, &book.tab, page);
+                select(id, &tabs(), &book.tab, page);
             }));
             return all;
         }
         all.push(Part::new("segmented", "tab", |id, page| {
             let props = [
-                val("options", TABS),
+                val("options", tabs()),
                 val("value", book.tab.as_str()),
                 val("class", "self-start max-w-full phone:w-full"),
             ];
@@ -685,12 +711,17 @@ fn titles(book: &Book, details: &Details) -> Vec<Part> {
         page.put("text", id, &props);
     });
     let mut facts = vec![category_name(&details.category).to_owned()];
-    facts.push(count(details.styles.len(), "style", "styles"));
+    facts.push(trn!(
+        "{count} style",
+        "{count} styles",
+        details.styles.len()
+    ));
     if !details.axes.is_empty() {
-        facts.push("variable".to_owned());
+        // Translators: A font whose weight and so on can be changed freely
+        facts.push(tr!("variable").to_owned());
     }
     if details.is_disabled {
-        facts.push("disabled in all apps".to_owned());
+        facts.push(tr!("disabled in all apps").to_owned());
     }
     let note = Part::new("text", "note", |id, page| {
         page.text(id, &facts.join(" · "), "w-full text-sm text-fg-muted");
@@ -719,16 +750,16 @@ fn new_files(book: &Book, details: &Details, id: &str, page: &mut Page) {
             });
         } else {
             let text = match details.is_installed {
-                true => "This font is installed",
-                false => "This font isn’t installed",
+                true => tr!("This font is installed"),
+                false => tr!("This font isn’t installed"),
             };
             page.text("new-note", text, "flex-1 min-w-0 text-sm text-fg");
         }
         if is_new(book) {
             let label = match (book.is_installing, book.files.len()) {
-                (true, _) => "Installing…".to_owned(),
-                (_, 1) => "Install".to_owned(),
-                (_, files) => format!("Install {files} Files"),
+                (true, _) => tr!("Installing…").to_owned(),
+                (_, 1) => tr!("Install").to_owned(),
+                (_, files) => trn!("Install {count} File", "Install {count} Files", files),
             };
             button("install", &label, "primary", book.is_installing).draw(page);
         }
@@ -784,12 +815,12 @@ fn empty(book: &Book) -> Vec<Part> {
         return Vec::new();
     }
     let title = match book.families.is_empty() {
-        true => "No Fonts",
-        false => "Select a font to preview it",
+        true => tr!("No Fonts"),
+        false => tr!("Select a font to preview it"),
     };
     let empty = Empty::new(title)
         .icon("sf:textformat fd:preferences-desktop-font")
-        .button("do-add-too-2", "Install Fonts…", "primary");
+        .button("do-add-too-2", tr!("Install Fonts…"), "primary");
     vec![empty.part("nothing")]
 }
 
@@ -915,13 +946,13 @@ fn specimen(book: &Book, details: &Details) -> Vec<Part> {
         all.push(sheet(
             book,
             "digits",
-            "Digits and punctuation",
+            tr!("Digits and punctuation"),
             &lines,
             medium,
         ));
     }
     let (_, text) = reading(book, details);
-    all.push(heading("sizes-title", "Sizes"));
+    all.push(heading("sizes-title", tr!("Sizes")));
     all.extend(STEPS.iter().map(|size| {
         Part::new("view", format!("step-{size}"), |id, page| {
             let class = "w-full shrink-0 flex-row items-baseline gap-3";
@@ -935,7 +966,7 @@ fn specimen(book: &Book, details: &Details) -> Vec<Part> {
         })
     }));
     if details.styles.len() > 1 {
-        all.push(heading("styles-title", "Styles"));
+        all.push(heading("styles-title", tr!("Styles")));
         all.extend(one_line_each(book, details, text));
     }
     all
@@ -1035,24 +1066,30 @@ fn readings(book: &Book, details: &Details) -> Vec<Part> {
     let mut options: Vec<_> = texts::pangrams()
         .enumerate()
         .filter(|(i, _)| readable.contains(i))
-        .map(|(i, p)| format!("{i}={}", p.0))
+        .map(|(i, p)| format!("{i}={}", tr_now!(p.0)))
         .collect();
     if has_usual(details, &readable) {
-        options.push("usual=Default sample".to_owned());
+        options.push(format!("usual={}", tr!("Default sample")));
     }
-    options.extend(["-".to_owned(), "own=Custom text".to_owned()]);
+    options.extend(["-".to_owned(), format!("own={}", tr!("Custom text"))]);
     let mut all = vec![Part::new("view", "reading-row", |id, page| {
         page.view(id, "w-full shrink-0 flex-row items-center gap-2", |page| {
             page.view("reading-box", "flex-1 min-w-0", |page| {
                 select("reading", &options.join("\n"), &value, page);
             });
-            button("next", "Next", "default", readable.len() < 2).draw(page);
+            button("next", tr!("Next"), "default", readable.len() < 2).draw(page);
         });
     })];
     if book.reading == Reading::Own {
         all.push(own_text("own", &book.own_shown[1]));
     }
-    all.push(slider("size".into(), "Size", SIZES, 1.0, book.size_shown));
+    all.push(slider(
+        "size".into(),
+        tr!("Size"),
+        SIZES,
+        1.0,
+        book.size_shown,
+    ));
     let styles = details.styles.iter().take(MAX_STYLES).enumerate();
     all.extend(styles.map(|(i, style)| {
         Part::new("view", format!("read-{i}"), |id, page| {
@@ -1071,7 +1108,7 @@ fn characters(book: &Book) -> Vec<Part> {
     let find = Part::new("view", "find-row", |id, page| {
         page.view(id, "w-full shrink-0 flex-col px-6", |page| {
             let props = [
-                val("placeholder", "Search by name, code or character"),
+                val("placeholder", tr!("Search by name, code or character")),
                 val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
@@ -1102,8 +1139,12 @@ fn characters(book: &Book) -> Vec<Part> {
 fn about_glyph(book: &Book, page: &mut Page) {
     let Some(glyph) = book.shown_glyph() else {
         let text = match &book.glyphs {
-            None => "Loading characters…".to_owned(),
-            Some(_) => count(book.glyphs_shown.len(), "character", "characters"),
+            None => tr!("Loading characters…").to_owned(),
+            Some(_) => trn!(
+                "{count} character",
+                "{count} characters",
+                book.glyphs_shown.len()
+            ),
         };
         return page.text("glyph-note", &text, "text-sm text-fg-muted");
     };
@@ -1118,15 +1159,15 @@ fn about_glyph(book: &Book, page: &mut Page) {
     );
     page.view("glyph-texts", "flex-1 min-w-0 flex-col gap-0.5", |page| {
         let name = match glyph.name.as_str() {
-            "" => "Unnamed character",
+            "" => tr!("Unnamed character"),
             name => name,
         };
         page.text("glyph-name", name, "w-full text-sm text-fg truncate");
         page.text("glyph-code", &glyph.code(), NOTE);
     });
     let label = match book.copied == Some(glyph.text) {
-        true => "Copied",
-        false => "Copy",
+        true => tr!("Copied"),
+        false => tr!("Copy"),
     };
     button("copy", label, "default", false).draw(page);
 }
@@ -1155,11 +1196,15 @@ fn glyph_cells(book: &Book) -> Vec<Part> {
 fn about(details: &Details) -> Vec<Part> {
     let scripts: Vec<_> = details.scripts.iter().map(|s| script_name(s)).collect();
     let mut facts = vec![
-        ("Languages", scripts.join(", ")),
-        ("Glyphs", details.glyphs.to_string()),
+        (tr!("Languages"), byo_kit::formats::list(&scripts)),
+        (
+            tr!("Glyphs"),
+            byo_kit::formats::number(details.glyphs as f64, 0),
+        ),
     ];
-    facts.extend(details.texts.iter().cloned());
-    facts.push(("File", details.file.clone()));
+    let texts = details.texts.iter();
+    facts.extend(texts.map(|(label, text)| (tr_now!(label), text.clone())));
+    facts.push((tr!("File"), details.file.clone()));
     let facts = facts.into_iter().filter(|(_, text)| !text.is_empty());
     let rows = facts.enumerate().map(|(i, (label, text))| {
         Part::new("view", format!("fact-{i}"), |id, page| {
@@ -1175,21 +1220,21 @@ fn about(details: &Details) -> Vec<Part> {
     let mut rows: Vec<_> = rows.collect();
     rows.push(Part::new("view", "about-row", |id, page| {
         page.view(id, "shrink-0 flex-row", |page| {
-            button("show-too", "Show in Files", "default", false).draw(page);
+            button("show-too", tr!("Show in Files"), "default", false).draw(page);
         });
     }));
     rows
 }
 
 fn menus(book: &Book) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         let is_disabled = book.details.as_ref().is_some_and(|d| d.is_disabled);
         item.label = match (name, is_disabled) {
-            ("toggle", true) => "Enable",
-            ("toggle", false) => "Disable",
-            ("undo", _) if !book.undo.is_empty() => "Undo Move to Trash",
-            ("redo", _) if !book.redo.is_empty() => "Redo Move to Trash",
+            ("toggle", true) => tr!("Enable"),
+            ("toggle", false) => tr!("Disable"),
+            ("undo", _) if !book.undo.is_empty() => tr!("Undo Move to Trash"),
+            ("redo", _) if !book.redo.is_empty() => tr!("Redo Move to Trash"),
             _ => item.label,
         };
         item.standard = match name {

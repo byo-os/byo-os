@@ -1,0 +1,450 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/forecast/src/consent.rs
+msgid "Search online?"
+msgstr "Cari secara daring?"
+
+#: apps/forecast/src/consent.rs
+msgid "Get forecasts online?"
+msgstr "Dapatkan prakiraan secara daring?"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap Foundation. Nothing is sent until you agree."
+msgstr "Teks pencarian Anda “{text}” dan alamat IP Anda dikirim ke {host}, server milik OpenStreetMap Foundation. Tidak ada yang dikirim sebelum Anda setuju."
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "Teks pencarian Anda “{text}” dan alamat IP Anda dikirim ke {host}. Tidak ada yang dikirim sebelum Anda setuju."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a server of the Norwegian Meteorological Institute. Nothing is sent until you agree."
+msgstr "Lokasi {place}, dibulatkan hingga sekitar satu kilometer, dan alamat IP Anda dikirim ke {host}, server milik Institut Meteorologi Norwegia. Tidak ada yang dikirim sebelum Anda setuju."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "Lokasi {place}, dibulatkan hingga sekitar satu kilometer, dan alamat IP Anda dikirim ke {host}. Tidak ada yang dikirim sebelum Anda setuju."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Each request includes the languages you read and the name of this app. Nothing is sent while you type."
+msgstr "Jika Anda setuju, server ini juga menerima pencarian Anda berikutnya. Setiap permintaan menyertakan bahasa yang Anda baca dan nama aplikasi ini. Tidak ada yang dikirim saat Anda mengetik."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, forecasts are requested from this server for each place while it’s shown here or in the menu bar, at most every half hour. Requests include the name of this app. The names of your places aren’t sent, and your own location isn’t looked up."
+msgstr "Jika Anda setuju, prakiraan diminta dari server ini untuk setiap tempat selama ditampilkan di sini atau di bar menu, paling sering setiap setengah jam. Permintaan menyertakan nama aplikasi ini. Nama tempat Anda tidak dikirim, dan lokasi Anda sendiri tidak dicari."
+
+#: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Cari"
+
+#: apps/forecast/src/consent.rs
+msgid "Get Forecast"
+msgstr "Dapatkan Prakiraan"
+
+#: apps/forecast/src/draw.rs
+msgid "Add Place"
+msgstr "Tambah Tempat"
+
+#: apps/forecast/src/draw.rs
+msgid "Remove Place"
+msgstr "Hapus Tempat"
+
+#: apps/forecast/src/draw.rs
+msgctxt "menu"
+msgid "Place"
+msgstr "Tempat"
+
+#: apps/forecast/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/forecast/src/draw.rs
+msgid "Show in Menu Bar"
+msgstr "Tampilkan di Bar Menu"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/main.rs
+msgid "Weather"
+msgstr "Cuaca"
+
+#: apps/forecast/src/draw.rs
+msgid "The weather service isn’t running"
+msgstr "Layanan cuaca tidak berjalan"
+
+#: apps/forecast/src/draw.rs
+msgid "No Forecast"
+msgstr "Tidak Ada Prakiraan"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecasts come from an online server. You have to allow this first."
+msgstr "Prakiraan berasal dari server daring. Anda harus mengizinkannya terlebih dahulu."
+
+#: apps/forecast/src/draw.rs
+msgid "Get Forecast…"
+msgstr "Dapatkan Prakiraan…"
+
+#: apps/forecast/src/draw.rs
+msgid "Loading forecast…"
+msgstr "Memuat prakiraan…"
+
+#: apps/forecast/src/draw.rs
+msgid "Feels like {temperature}"
+msgstr "Terasa seperti {temperature}"
+
+#: apps/forecast/src/draw.rs
+msgid "Low {low}, high {high}"
+msgstr "Terendah {low}, tertinggi {high}"
+
+#: apps/forecast/src/draw.rs
+msgid "{trouble} This is the forecast from {since}."
+msgstr "{trouble} Ini adalah prakiraan dari {since}."
+
+#: apps/forecast/src/draw.rs
+msgid "Forecast updates are turned off."
+msgstr "Pembaruan prakiraan dimatikan."
+
+#: apps/forecast/src/draw.rs
+msgid "Allow…"
+msgstr "Izinkan…"
+
+#: apps/forecast/src/draw.rs
+msgid "Hourly forecast"
+msgstr "Prakiraan per jam"
+
+#: apps/forecast/src/draw.rs
+msgid "Now"
+msgstr "Sekarang"
+
+#: apps/forecast/src/draw.rs
+msgid "Daily forecast"
+msgstr "Prakiraan harian"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/settings.rs
+msgid "Wind"
+msgstr "Angin"
+
+#: apps/forecast/src/draw.rs
+msgctxt "amount"
+msgid "Rain"
+msgstr "Hujan"
+
+#: apps/forecast/src/draw.rs
+msgid "Humidity"
+msgstr "Kelembapan"
+
+#. The pressure of the air
+#: apps/forecast/src/draw.rs
+msgid "Pressure"
+msgstr "Tekanan"
+
+#: apps/forecast/src/draw.rs
+msgid "Clear-sky UV index"
+msgstr "Indeks UV langit cerah"
+
+#: apps/forecast/src/draw.rs
+msgid "Current conditions"
+msgstr "Kondisi saat ini"
+
+#: apps/forecast/src/draw.rs
+msgid "As of {since}. Values are rounded and summarized by day."
+msgstr "Per {since}. Nilai dibulatkan dan diringkas per hari."
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place to see its weather"
+msgstr "Tambahkan tempat untuk melihat cuacanya"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place"
+msgstr "Tambah tempat"
+
+#: apps/forecast/src/draw.rs
+msgid "Enter the name of a town and press Enter. Nothing is sent while you type."
+msgstr "Masukkan nama kota lalu tekan Enter. Tidak ada yang dikirim saat Anda mengetik."
+
+#: apps/forecast/src/draw.rs
+msgid "Lisbon"
+msgstr "Lisbon"
+
+#: apps/forecast/src/draw.rs
+msgid "Place"
+msgstr "Tempat"
+
+#: apps/forecast/src/draw.rs
+msgid "Results"
+msgstr "Hasil"
+
+#: apps/forecast/src/main.rs
+msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
+msgstr "Layanan cuaca tidak berjalan, atau Cuaca tidak diizinkan menggunakannya."
+
+#: apps/forecast/src/main.rs
+msgid "This is no longer allowed in Settings."
+msgstr "Ini tidak lagi diizinkan di Pengaturan."
+
+#: apps/forecast/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Tindakan tidak dapat diselesaikan"
+
+#: apps/forecast/src/main.rs
+msgid "Next update at {time}."
+msgstr "Pembaruan berikutnya pukul {time}."
+
+#: apps/forecast/src/main.rs
+msgid "Allowed"
+msgstr "Diizinkan"
+
+#: apps/forecast/src/main.rs
+msgid "The forecast is up to date. {next}"
+msgstr "Prakiraan sudah yang terbaru. {next}"
+
+#: apps/forecast/src/main.rs
+msgid "No results for “{text}”"
+msgstr "Tidak ada hasil untuk “{text}”"
+
+#: apps/forecast/src/main.rs
+msgid "No server is configured for this."
+msgstr "Tidak ada server yang dikonfigurasi untuk ini."
+
+#: apps/forecast/src/main.rs
+msgid "Nothing was sent."
+msgstr "Tidak ada yang dikirim."
+
+#: apps/forecast/src/main.rs
+msgid "Weather in {place}"
+msgstr "Cuaca di {place}"
+
+#: apps/forecast/src/settings.rs
+msgid "Celsius"
+msgstr "Celsius"
+
+#: apps/forecast/src/settings.rs
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+#. The unit of speed, for wind
+#: apps/forecast/src/settings.rs
+msgid "Knots"
+msgstr "Knot"
+
+#: apps/forecast/src/settings.rs
+msgid "Ask first"
+msgstr "Tanya dahulu"
+
+#: apps/forecast/src/settings.rs
+msgid "Units"
+msgstr "Satuan"
+
+#: apps/forecast/src/settings.rs
+msgctxt "weather"
+msgid "Temperature"
+msgstr "Suhu"
+
+#: apps/forecast/src/settings.rs
+msgid "Show weather in the menu bar"
+msgstr "Tampilkan cuaca di bar menu"
+
+#: apps/forecast/src/settings.rs
+msgid "After you’ve added a place"
+msgstr "Setelah Anda menambahkan tempat"
+
+#: apps/forecast/src/settings.rs
+msgid "Forecast provider"
+msgstr "Penyedia prakiraan"
+
+#: apps/forecast/src/settings.rs
+msgid "Get forecasts online"
+msgstr "Dapatkan prakiraan secara daring"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends the approximate location of your places to a server"
+msgstr "Mengirim perkiraan lokasi tempat Anda ke server"
+
+#: apps/forecast/src/settings.rs
+msgid "Search for places online"
+msgstr "Cari tempat secara daring"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends your search text to a server"
+msgstr "Mengirim teks pencarian Anda ke server"
+
+#: apps/forecast/src/words.rs
+msgid "yesterday at {time}"
+msgstr "kemarin pukul {time}"
+
+#: apps/forecast/src/words.rs
+msgid "The server can’t be reached."
+msgstr "Server tidak dapat dijangkau."
+
+#: apps/forecast/src/words.rs
+msgid "The server is busy."
+msgstr "Server sedang sibuk."
+
+#: apps/forecast/src/words.rs
+msgid "The server rejected the request."
+msgstr "Server menolak permintaan."
+
+#: apps/forecast/src/words.rs
+msgid "The server sent an invalid response."
+msgstr "Server mengirim respons yang tidak valid."
+
+#: apps/forecast/src/words.rs
+msgid "No new forecast is available."
+msgstr "Tidak ada prakiraan baru yang tersedia."
+
+#: apps/forecast/src/words.rs
+msgid "km/h"
+msgstr "km/jam"
+
+#: apps/forecast/src/words.rs
+msgid "mph"
+msgstr "mil/jam"
+
+#: apps/forecast/src/words.rs
+msgid "m/s"
+msgstr "m/dtk"
+
+#. Knots
+#: apps/forecast/src/words.rs
+msgid "kn"
+msgstr "kn"
+
+#: apps/forecast/src/words.rs
+msgid "mm"
+msgstr "mm"
+
+#. Inches
+#: apps/forecast/src/words.rs
+msgid "in"
+msgstr "in"
+
+#: apps/forecast/src/words.rs
+msgid "hPa"
+msgstr "hPa"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "N"
+msgstr "U"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NE"
+msgstr "TL"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "E"
+msgstr "T"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SE"
+msgstr "TG"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "S"
+msgstr "S"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SW"
+msgstr "BD"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "W"
+msgstr "B"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NW"
+msgstr "BL"
+
+#: apps/forecast/src/words.rs
+msgctxt "wind"
+msgid "Calm"
+msgstr "Tenang"
+
+#. {wind} is a speed, and {from} a direction such as SW.
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}, gusts of {gust}"
+msgstr "{wind} dari {from}, embusan {gust}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}"
+msgstr "{wind} dari {from}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind}, gusts of {gust}"
+msgstr "{wind}, embusan {gust}"
+
+#: apps/forecast/src/words.rs
+msgctxt "rain"
+msgid "None"
+msgstr "Tidak Ada"
+
+#: apps/forecast/src/words.rs
+msgid "{chance} likely"
+msgstr "Kemungkinan {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "{amount}, {chance} likely"
+msgstr "{amount}, kemungkinan {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "Sunrise"
+msgstr "Matahari terbit"
+
+#: apps/forecast/src/words.rs
+msgid "Sunset"
+msgstr "Matahari terbenam"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Sun"
+msgstr "Matahari"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Up all day"
+msgstr "Terbit sepanjang hari"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Down all day"
+msgstr "Terbenam sepanjang hari"
+
+#: apps/forecast/src/words.rs
+msgid "Times are in this computer’s time zone, because the time zone of {place} is unknown."
+msgstr "Waktu menggunakan zona waktu komputer ini, karena zona waktu {place} tidak diketahui."
+
+#: apps/forecast/src/words.rs
+msgid "Times are local to {place}."
+msgstr "Waktu adalah waktu setempat di {place}."
+
+#: apps/forecast/src/words.rs
+msgid "Today between {low} and {high}"
+msgstr "Hari ini antara {low} dan {high}"
+
+#: apps/forecast/src/words.rs
+msgid "Tomorrow between {low} and {high}, {text}"
+msgstr "Besok antara {low} dan {high}, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "Hujan"
+
+#~ msgid "Temperature"
+#~ msgstr "Suhu"
+
+#~ msgid "Calm"
+#~ msgstr "Tenang"

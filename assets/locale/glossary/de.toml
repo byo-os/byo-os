@@ -1,0 +1,1596 @@
+# Glossary: Deutsch
+# Sources used:
+# - Apple user guides, de-de: support.apple.com/de-de/guide/mac-help/ (deleting files, appearance, Desktop & Dock,
+#   windows), support.apple.com/de-de/102650 (keyboard shortcuts), Passwords guide (passkeys)
+# - GNOME translations (gtk, nautilus, gnome-control-center, epiphany), gitlab.gnome.org/GNOME/*/-/raw/main/po/de.po
+# Terms follow macOS; where its word is unusual for everyone else, the common one is used (see the notes).
+
+language = "de"
+name = "Deutsch"
+
+[style]
+address = "“du” (lowercase), as Apple does today; never mix with “Sie”. Avoid addressing at all where a noun or infinitive works"
+buttons = "Infinitive, object first: “Speichern”, “Datei löschen”, “In den Papierkorb legen”. Not imperative (“Speichere”). Sentences that ask something of people use the du-imperative: “Gib dein Passwort ein.”"
+capitals = "German rules only, never English Title Case: nouns and the first word capitalized (“Neues privates Fenster”)"
+quotes = "„ “, with ‚ ‘ inside"
+punctuation = "… with a space before it when it follows a whole word (“Speichern unter …”), none for a cut-off word. Apostrophe ’, and none before a genitive s. No exclamation marks"
+numbers = "1.234,5; 50 % (space); 12 MB; 24-hour times; dates come from the system"
+gender = "Prefer neutral wording (“Alle Personen”, “Wer …”, passive or infinitive) to “Benutzer:in” or “*”. Where unavoidable, use the plain form of the glossary"
+compounds = "Write compounds as one word or hyphenate with names and abbreviations: “API-Schlüssel”, “E-Mail-Adresse”, “„Notizen“-App”. No spaces inside compounds (Deppenleerzeichen)"
+other = "Common mistakes: “macht Sinn”, “realisieren” for realize, “kontrollieren” for control (use “steuern”), “Aktion” for every action, “für” where German needs a compound. German is about 30% longer: keep labels short. Mind gender and case around placeholders"
+plural_forms = "nplurals=2; plural=(n != 1);"
+
+[[term]]
+en = "File"
+to = "Datei"
+avoid = ["Ablage"]
+note = "feminine; Apple’s menu says “Ablage”; everyone else says “Datei”"
+
+[[term]]
+en = "Edit"
+to = "Bearbeiten"
+
+[[term]]
+en = "View"
+to = "Darstellung"
+avoid = ["Sicht"]
+note = "Windows and GNOME say “Ansicht”"
+
+[[term]]
+en = "Window"
+to = "Fenster"
+note = "neuter"
+
+[[term]]
+en = "Help"
+to = "Hilfe"
+note = "feminine"
+
+[[term]]
+en = "Go"
+to = "Gehe zu"
+
+[[term]]
+en = "Folder"
+to = "Ordner"
+note = "masculine"
+
+[[term]]
+en = "Document"
+to = "Dokument"
+note = "neuter"
+
+[[term]]
+en = "Desktop"
+to = "Schreibtisch"
+avoid = ["Arbeitsfläche"]
+note = "masculine"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+note = "neuter"
+
+[[term]]
+en = "Taskbar"
+to = "Taskleiste"
+note = "feminine"
+
+[[term]]
+en = "Menu"
+to = "Menü"
+note = "neuter"
+
+[[term]]
+en = "Menu bar"
+to = "Menüleiste"
+note = "feminine"
+
+[[term]]
+en = "Toolbar"
+to = "Symbolleiste"
+avoid = ["Werkzeugleiste"]
+note = "feminine"
+
+[[term]]
+en = "Sidebar"
+to = "Seitenleiste"
+note = "feminine"
+
+[[term]]
+en = "Tab"
+to = "Tab"
+avoid = ["Reiter", "Registerkarte"]
+note = "masculine"
+
+[[term]]
+en = "Button"
+to = "Schaltfläche"
+avoid = ["Knopf", "Taste"]
+note = "feminine; Apple says “Taste”, which is also a key of the keyboard"
+
+[[term]]
+en = "Checkbox"
+to = "Ankreuzfeld"
+avoid = ["Checkbox"]
+note = "neuter"
+
+[[term]]
+en = "Slider"
+to = "Schieberegler"
+note = "masculine"
+
+[[term]]
+en = "Field"
+to = "Feld"
+note = "neuter"
+
+[[term]]
+en = "Dialog"
+to = "Dialogfenster"
+avoid = ["Dialogbox"]
+note = "neuter"
+
+[[term]]
+en = "Notification"
+to = "Mitteilung"
+avoid = ["Notifikation"]
+note = "feminine; as Apple; Windows and GNOME say “Benachrichtigung”, which is fine in running text about them"
+
+[[term]]
+en = "Alert"
+to = "Warnung"
+note = "feminine"
+
+[[term]]
+en = "Shortcut"
+to = "Tastaturkurzbefehl"
+note = "masculine"
+
+[[term]]
+en = "Setting"
+to = "Einstellung"
+note = "feminine"
+
+[[term]]
+en = "Settings"
+to = "Einstellungen"
+note = "plural"
+
+[[term]]
+en = "Defaults"
+to = "Standardwerte"
+note = "plural"
+
+[[term]]
+en = "Preferences"
+to = "Einstellungen"
+avoid = ["Präferenzen"]
+note = "plural"
+
+[[term]]
+en = "Appearance"
+to = "Erscheinungsbild"
+note = "neuter"
+
+[[term]]
+en = "Theme"
+to = "Thema"
+avoid = ["Theme"]
+note = "neuter"
+
+[[term]]
+en = "Accent color"
+to = "Akzentfarbe"
+note = "feminine"
+
+[[term]]
+en = "Wallpaper"
+to = "Hintergrundbild"
+avoid = ["Wallpaper"]
+note = "neuter"
+
+[[term]]
+en = "Icon"
+to = "Symbol"
+avoid = ["Icon"]
+note = "neuter"
+
+[[term]]
+en = "Font"
+to = "Schrift"
+note = "feminine"
+
+[[term]]
+en = "Typeface"
+to = "Schriftschnitt"
+note = "masculine"
+
+[[term]]
+en = "Bold"
+to = "Fett"
+
+[[term]]
+en = "Italic"
+to = "Kursiv"
+
+[[term]]
+en = "Underline"
+to = "Unterstreichen"
+
+[[term]]
+en = "Clipboard"
+to = "Zwischenablage"
+note = "feminine"
+
+[[term]]
+en = "Cut"
+to = "Ausschneiden"
+
+[[term]]
+en = "Copy"
+to = "Kopieren"
+
+[[term]]
+en = "Paste"
+to = "Einfügen"
+avoid = ["Einsetzen"]
+note = "Apple says “Einsetzen”"
+
+[[term]]
+en = "Undo"
+to = "Rückgängig"
+avoid = ["Widerrufen"]
+note = "Apple says “Widerrufen”; “Rückgängig” is understood by all"
+
+[[term]]
+en = "Redo"
+to = "Wiederholen"
+
+[[term]]
+en = "Select"
+to = "Auswählen"
+avoid = ["Selektieren"]
+
+[[term]]
+en = "Select All"
+to = "Alles auswählen"
+
+[[term]]
+en = "Find"
+to = "Suchen"
+
+[[term]]
+en = "Replace"
+to = "Ersetzen"
+
+[[term]]
+en = "Search"
+to = "Suchen"
+
+[[term]]
+en = "Filter"
+to = "Filter"
+note = "masculine"
+
+[[term]]
+en = "Sort"
+to = "Sortieren"
+
+[[term]]
+en = "Delete"
+to = "Löschen"
+
+[[term]]
+en = "Remove"
+to = "Entfernen"
+
+[[term]]
+en = "Move to Trash"
+to = "In den Papierkorb legen"
+
+[[term]]
+en = "Trash"
+to = "Papierkorb"
+note = "masculine"
+
+[[term]]
+en = "Empty Trash"
+to = "Papierkorb entleeren"
+
+[[term]]
+en = "Restore"
+to = "Wiederherstellen"
+
+[[term]]
+en = "Rename"
+to = "Umbenennen"
+
+[[term]]
+en = "Duplicate"
+to = "Duplizieren"
+
+[[term]]
+en = "New"
+to = "Neu"
+
+[[term]]
+en = "Open"
+to = "Öffnen"
+
+[[term]]
+en = "Open With"
+to = "Öffnen mit"
+
+[[term]]
+en = "Close"
+to = "Schließen"
+
+[[term]]
+en = "Save"
+to = "Speichern"
+avoid = ["Sichern"]
+note = "Apple says “Sichern”; everyone else “Speichern”"
+
+[[term]]
+en = "Save As…"
+to = "Speichern unter …"
+
+[[term]]
+en = "Don't Save"
+to = "Nicht speichern"
+
+[[term]]
+en = "Cancel"
+to = "Abbrechen"
+
+[[term]]
+en = "OK"
+to = "OK"
+
+[[term]]
+en = "Done"
+to = "Fertig"
+
+[[term]]
+en = "Apply"
+to = "Anwenden"
+
+[[term]]
+en = "Add"
+to = "Hinzufügen"
+
+[[term]]
+en = "Create"
+to = "Erstellen"
+avoid = ["Kreieren"]
+
+[[term]]
+en = "Continue"
+to = "Fortfahren"
+
+[[term]]
+en = "Skip"
+to = "Überspringen"
+
+[[term]]
+en = "Back"
+to = "Zurück"
+
+[[term]]
+en = "Next"
+to = "Weiter"
+
+[[term]]
+en = "Previous"
+to = "Vorherige"
+
+[[term]]
+en = "Quit"
+to = "Beenden"
+
+[[term]]
+en = "Force Quit"
+to = "Sofort beenden"
+
+[[term]]
+en = "Restart"
+to = "Neustart"
+
+[[term]]
+en = "Shut Down"
+to = "Ausschalten"
+avoid = ["Herunterfahren"]
+
+[[term]]
+en = "Sleep"
+to = "Ruhezustand"
+avoid = ["Schlafen"]
+note = "masculine"
+
+[[term]]
+en = "Lock Screen"
+to = "Bildschirm sperren"
+
+[[term]]
+en = "Log In"
+to = "Anmelden"
+avoid = ["Einloggen"]
+
+[[term]]
+en = "Log Out"
+to = "Abmelden"
+avoid = ["Ausloggen"]
+
+[[term]]
+en = "User"
+to = "Benutzer"
+avoid = ["Nutzer"]
+note = "masculine"
+
+[[term]]
+en = "Account"
+to = "Konto"
+avoid = ["Account"]
+note = "neuter; Apple says “Account”"
+
+[[term]]
+en = "Administrator"
+to = "Administrator"
+note = "masculine"
+
+[[term]]
+en = "Guest"
+to = "Gast"
+note = "masculine"
+
+[[term]]
+en = "Password"
+to = "Passwort"
+avoid = ["Kennwort"]
+note = "neuter"
+
+[[term]]
+en = "Passkey"
+to = "Passkey"
+note = "masculine"
+
+[[term]]
+en = "Username"
+to = "Benutzername"
+note = "masculine"
+
+[[term]]
+en = "Email"
+to = "E-Mail"
+avoid = ["Email"]
+note = "feminine"
+
+[[term]]
+en = "Email address"
+to = "E-Mail-Adresse"
+note = "feminine"
+
+[[term]]
+en = "Mailbox"
+to = "Postfach"
+note = "neuter"
+
+[[term]]
+en = "Inbox"
+to = "Eingang"
+avoid = ["Posteingang"]
+note = "masculine"
+
+[[term]]
+en = "Drafts"
+to = "Entwürfe"
+note = "plural"
+
+[[term]]
+en = "Sent"
+to = "Gesendet"
+
+[[term]]
+en = "Junk"
+to = "Spam"
+avoid = ["Junk", "Werbung"]
+note = "masculine; Apple Mail says “Werbung”"
+
+[[term]]
+en = "Attachment"
+to = "Anhang"
+note = "masculine"
+
+[[term]]
+en = "Reply"
+to = "Antworten"
+
+[[term]]
+en = "Forward"
+to = "Weiterleiten"
+
+[[term]]
+en = "Message"
+to = "Nachricht"
+note = "feminine"
+
+[[term]]
+en = "Chat"
+to = "Chat"
+note = "masculine"
+
+[[term]]
+en = "Contact"
+to = "Kontakt"
+note = "masculine"
+
+[[term]]
+en = "Group"
+to = "Gruppe"
+note = "feminine"
+
+[[term]]
+en = "Invite"
+to = "Einladen"
+
+[[term]]
+en = "Share"
+to = "Teilen"
+
+[[term]]
+en = "Shared"
+to = "Geteilt"
+avoid = ["Freigegeben"]
+
+[[term]]
+en = "Link"
+to = "Link"
+avoid = ["Verknüpfung"]
+note = "address; masculine"
+
+[[term]]
+en = "Link"
+to = "Koppeln"
+avoid = ["Verlinken"]
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "Gerät"
+note = "neuter"
+
+[[term]]
+en = "Computer"
+to = "Computer"
+avoid = ["Rechner"]
+note = "masculine"
+
+[[term]]
+en = "Phone"
+to = "Telefon"
+note = "neuter"
+
+[[term]]
+en = "Tablet"
+to = "Tablet"
+note = "neuter"
+
+[[term]]
+en = "Display"
+to = "Display"
+avoid = ["Anzeige"]
+note = "neuter"
+
+[[term]]
+en = "Screen"
+to = "Bildschirm"
+note = "masculine"
+
+[[term]]
+en = "Resolution"
+to = "Auflösung"
+note = "feminine"
+
+[[term]]
+en = "Brightness"
+to = "Helligkeit"
+note = "feminine"
+
+[[term]]
+en = "Battery"
+to = "Batterie"
+note = "feminine"
+
+[[term]]
+en = "Charging"
+to = "Wird geladen"
+
+[[term]]
+en = "Power"
+to = "Energie"
+note = "feminine"
+
+[[term]]
+en = "Network"
+to = "Netzwerk"
+note = "neuter"
+
+[[term]]
+en = "Wi-Fi"
+to = "WLAN"
+avoid = ["Wi-Fi"]
+note = "neuter"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "Verbinden"
+
+[[term]]
+en = "Disconnect"
+to = "Trennen"
+
+[[term]]
+en = "Connected"
+to = "Verbunden"
+
+[[term]]
+en = "Offline"
+to = "Offline"
+
+[[term]]
+en = "Airplane mode"
+to = "Flugmodus"
+avoid = ["Flugzeugmodus"]
+note = "masculine"
+
+[[term]]
+en = "Hotspot"
+to = "Hotspot"
+note = "masculine"
+
+[[term]]
+en = "Router"
+to = "Router"
+note = "masculine"
+
+[[term]]
+en = "Server"
+to = "Server"
+note = "masculine"
+
+[[term]]
+en = "Address"
+to = "Adresse"
+note = "feminine"
+
+[[term]]
+en = "Port"
+to = "Port"
+note = "masculine"
+
+[[term]]
+en = "Proxy"
+to = "Proxy"
+note = "masculine"
+
+[[term]]
+en = "Firewall"
+to = "Firewall"
+note = "feminine"
+
+[[term]]
+en = "Permission"
+to = "Berechtigung"
+avoid = ["Erlaubnis"]
+note = "feminine"
+
+[[term]]
+en = "Allow"
+to = "Erlauben"
+
+[[term]]
+en = "Don't Allow"
+to = "Nicht erlauben"
+
+[[term]]
+en = "Allow Once"
+to = "Einmal erlauben"
+
+[[term]]
+en = "Block"
+to = "Blockieren"
+
+[[term]]
+en = "Privacy"
+to = "Datenschutz"
+avoid = ["Privatsphäre"]
+note = "masculine"
+
+[[term]]
+en = "Security"
+to = "Sicherheit"
+note = "feminine"
+
+[[term]]
+en = "Encryption"
+to = "Verschlüsselung"
+note = "feminine"
+
+[[term]]
+en = "Encrypted"
+to = "Verschlüsselt"
+
+[[term]]
+en = "Certificate"
+to = "Zertifikat"
+note = "neuter"
+
+[[term]]
+en = "Key"
+to = "Schlüssel"
+note = "masculine"
+
+[[term]]
+en = "Fingerprint"
+to = "Fingerabdruck"
+note = "masculine"
+
+[[term]]
+en = "Update"
+to = "Update"
+avoid = ["Aktualisierung"]
+note = "noun; neuter"
+
+[[term]]
+en = "Update"
+to = "Aktualisieren"
+avoid = ["Updaten"]
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "Installieren"
+
+[[term]]
+en = "Uninstall"
+to = "Deinstallieren"
+
+[[term]]
+en = "Version"
+to = "Version"
+note = "feminine"
+
+[[term]]
+en = "Download"
+to = "Download"
+note = "noun; masculine"
+
+[[term]]
+en = "Download"
+to = "Laden"
+avoid = ["Downloaden"]
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "Hochladen"
+
+[[term]]
+en = "Downloads"
+to = "Downloads"
+note = "plural"
+
+[[term]]
+en = "Sync"
+to = "Synchronisieren"
+
+[[term]]
+en = "Backup"
+to = "Backup"
+avoid = ["Sicherheitskopie"]
+note = "neuter"
+
+[[term]]
+en = "Back Up"
+to = "Backup erstellen"
+avoid = ["Sichern"]
+
+[[term]]
+en = "Disk"
+to = "Festplatte"
+note = "feminine"
+
+[[term]]
+en = "Drive"
+to = "Laufwerk"
+note = "neuter"
+
+[[term]]
+en = "Volume"
+to = "Volume"
+note = "on a disk; neuter"
+
+[[term]]
+en = "Volume"
+to = "Lautstärke"
+note = "of sound; feminine"
+
+[[term]]
+en = "Partition"
+to = "Partition"
+note = "feminine"
+
+[[term]]
+en = "Format"
+to = "Formatieren"
+
+[[term]]
+en = "Erase"
+to = "Löschen"
+
+[[term]]
+en = "Mount"
+to = "Einhängen"
+avoid = ["Mounten"]
+note = "of disks; Apple says “Aktivieren”, which reads as Enable"
+
+[[term]]
+en = "Eject"
+to = "Auswerfen"
+
+[[term]]
+en = "Storage"
+to = "Speicherplatz"
+note = "masculine"
+
+[[term]]
+en = "Memory"
+to = "Arbeitsspeicher"
+avoid = ["Speicher"]
+note = "masculine"
+
+[[term]]
+en = "Processor"
+to = "Prozessor"
+note = "masculine"
+
+[[term]]
+en = "Graphics"
+to = "Grafik"
+note = "feminine"
+
+[[term]]
+en = "Process"
+to = "Prozess"
+note = "masculine"
+
+[[term]]
+en = "Task"
+to = "Aufgabe"
+avoid = ["Task"]
+note = "feminine"
+
+[[term]]
+en = "App"
+to = "App"
+note = "feminine"
+
+[[term]]
+en = "Application"
+to = "Programm"
+avoid = ["Applikation"]
+note = "neuter"
+
+[[term]]
+en = "Service"
+to = "Dienst"
+avoid = ["Service"]
+note = "masculine"
+
+[[term]]
+en = "Component"
+to = "Komponente"
+note = "feminine"
+
+[[term]]
+en = "Extension"
+to = "Erweiterung"
+note = "feminine"
+
+[[term]]
+en = "Browser"
+to = "Browser"
+note = "masculine"
+
+[[term]]
+en = "Website"
+to = "Website"
+avoid = ["Webseite"]
+note = "feminine"
+
+[[term]]
+en = "Web page"
+to = "Webseite"
+note = "feminine"
+
+[[term]]
+en = "Bookmark"
+to = "Lesezeichen"
+note = "neuter"
+
+[[term]]
+en = "History"
+to = "Verlauf"
+avoid = ["Chronik"]
+note = "masculine"
+
+[[term]]
+en = "Private window"
+to = "Privates Fenster"
+note = "neuter"
+
+[[term]]
+en = "Cookie"
+to = "Cookie"
+note = "neuter"
+
+[[term]]
+en = "Reload"
+to = "Neu laden"
+
+[[term]]
+en = "Home page"
+to = "Startseite"
+note = "feminine"
+
+[[term]]
+en = "Address bar"
+to = "Adressfeld"
+avoid = ["Adressleiste"]
+note = "neuter"
+
+[[term]]
+en = "Terminal"
+to = "Terminal"
+note = "neuter"
+
+[[term]]
+en = "Command"
+to = "Befehl"
+avoid = ["Kommando"]
+note = "masculine"
+
+[[term]]
+en = "Console"
+to = "Konsole"
+note = "feminine"
+
+[[term]]
+en = "Log"
+to = "Protokoll"
+avoid = ["Log"]
+note = "neuter"
+
+[[term]]
+en = "Error"
+to = "Fehler"
+note = "masculine"
+
+[[term]]
+en = "Warning"
+to = "Warnung"
+note = "feminine"
+
+[[term]]
+en = "Crash"
+to = "Absturz"
+avoid = ["Crash"]
+note = "masculine"
+
+[[term]]
+en = "Report"
+to = "Bericht"
+avoid = ["Report"]
+note = "masculine"
+
+[[term]]
+en = "Feedback"
+to = "Feedback"
+note = "neuter"
+
+[[term]]
+en = "License"
+to = "Lizenz"
+note = "feminine"
+
+[[term]]
+en = "Source code"
+to = "Quellcode"
+note = "masculine"
+
+[[term]]
+en = "Repository"
+to = "Repository"
+note = "neuter"
+
+[[term]]
+en = "Branch"
+to = "Branch"
+avoid = ["Zweig"]
+note = "masculine"
+
+[[term]]
+en = "Commit"
+to = "Commit"
+note = "masculine"
+
+[[term]]
+en = "Merge"
+to = "Zusammenführen"
+avoid = ["Mergen"]
+
+[[term]]
+en = "Conflict"
+to = "Konflikt"
+note = "masculine"
+
+[[term]]
+en = "Container"
+to = "Container"
+note = "masculine"
+
+[[term]]
+en = "Virtual machine"
+to = "Virtuelle Maschine"
+note = "feminine"
+
+[[term]]
+en = "Image"
+to = "Image"
+avoid = ["Abbild"]
+note = "of a container or disk; neuter"
+
+[[term]]
+en = "Snapshot"
+to = "Snapshot"
+avoid = ["Schnappschuss"]
+note = "masculine"
+
+[[term]]
+en = "Photo"
+to = "Foto"
+note = "neuter"
+
+[[term]]
+en = "Picture"
+to = "Bild"
+note = "neuter"
+
+[[term]]
+en = "Image"
+to = "Bild"
+avoid = ["Image"]
+note = "picture; neuter"
+
+[[term]]
+en = "Video"
+to = "Video"
+note = "neuter"
+
+[[term]]
+en = "Album"
+to = "Album"
+note = "neuter"
+
+[[term]]
+en = "Camera"
+to = "Kamera"
+note = "feminine"
+
+[[term]]
+en = "Microphone"
+to = "Mikrofon"
+note = "neuter"
+
+[[term]]
+en = "Screenshot"
+to = "Bildschirmfoto"
+avoid = ["Screenshot"]
+note = "neuter"
+
+[[term]]
+en = "Screen recording"
+to = "Bildschirmaufnahme"
+note = "feminine"
+
+[[term]]
+en = "Record"
+to = "Aufnehmen"
+
+[[term]]
+en = "Recording"
+to = "Aufnahme"
+note = "feminine"
+
+[[term]]
+en = "Crop"
+to = "Zuschneiden"
+
+[[term]]
+en = "Rotate"
+to = "Drehen"
+
+[[term]]
+en = "Flip"
+to = "Spiegeln"
+
+[[term]]
+en = "Zoom In"
+to = "Vergrößern"
+avoid = ["Hineinzoomen"]
+
+[[term]]
+en = "Zoom Out"
+to = "Verkleinern"
+avoid = ["Herauszoomen"]
+
+[[term]]
+en = "Full Screen"
+to = "Vollbild"
+note = "neuter"
+
+[[term]]
+en = "Play"
+to = "Wiedergeben"
+avoid = ["Abspielen"]
+
+[[term]]
+en = "Pause"
+to = "Pause"
+note = "feminine"
+
+[[term]]
+en = "Stop"
+to = "Stoppen"
+
+[[term]]
+en = "Mute"
+to = "Stummschalten"
+
+[[term]]
+en = "Playlist"
+to = "Playlist"
+avoid = ["Wiedergabeliste"]
+note = "feminine"
+
+[[term]]
+en = "Episode"
+to = "Folge"
+avoid = ["Episode"]
+note = "feminine"
+
+[[term]]
+en = "Podcast"
+to = "Podcast"
+note = "masculine"
+
+[[term]]
+en = "Audiobook"
+to = "Hörbuch"
+note = "neuter"
+
+[[term]]
+en = "Chapter"
+to = "Kapitel"
+note = "neuter"
+
+[[term]]
+en = "Feed"
+to = "Feed"
+note = "masculine"
+
+[[term]]
+en = "Article"
+to = "Artikel"
+note = "masculine"
+
+[[term]]
+en = "Book"
+to = "Buch"
+note = "neuter"
+
+[[term]]
+en = "Dictionary"
+to = "Wörterbuch"
+avoid = ["Lexikon"]
+note = "neuter"
+
+[[term]]
+en = "Translation"
+to = "Übersetzung"
+note = "feminine"
+
+[[term]]
+en = "Calendar"
+to = "Kalender"
+note = "masculine"
+
+[[term]]
+en = "Event"
+to = "Termin"
+avoid = ["Ereignis", "Event"]
+note = "masculine"
+
+[[term]]
+en = "Reminder"
+to = "Erinnerung"
+note = "feminine"
+
+[[term]]
+en = "Due date"
+to = "Fälligkeitsdatum"
+note = "neuter"
+
+[[term]]
+en = "List"
+to = "Liste"
+note = "feminine"
+
+[[term]]
+en = "Note"
+to = "Notiz"
+note = "feminine"
+
+[[term]]
+en = "Spreadsheet"
+to = "Tabellenkalkulation"
+avoid = ["Spreadsheet"]
+note = "feminine"
+
+[[term]]
+en = "Table"
+to = "Tabelle"
+note = "feminine"
+
+[[term]]
+en = "Row"
+to = "Zeile"
+avoid = ["Reihe"]
+note = "feminine"
+
+[[term]]
+en = "Column"
+to = "Spalte"
+note = "feminine"
+
+[[term]]
+en = "Cell"
+to = "Zelle"
+note = "feminine"
+
+[[term]]
+en = "Page"
+to = "Seite"
+note = "feminine"
+
+[[term]]
+en = "Print"
+to = "Drucken"
+
+[[term]]
+en = "Printer"
+to = "Drucker"
+note = "masculine"
+
+[[term]]
+en = "Scanner"
+to = "Scanner"
+note = "masculine"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+note = "neuter"
+
+[[term]]
+en = "Location"
+to = "Standort"
+avoid = ["Lokation"]
+note = "masculine"
+
+[[term]]
+en = "Map"
+to = "Karte"
+note = "feminine"
+
+[[term]]
+en = "Directions"
+to = "Wegbeschreibung"
+avoid = ["Richtungen"]
+note = "feminine"
+
+[[term]]
+en = "Weather"
+to = "Wetter"
+note = "neuter"
+
+[[term]]
+en = "Forecast"
+to = "Vorhersage"
+note = "feminine"
+
+[[term]]
+en = "Temperature"
+to = "Temperatur"
+note = "feminine"
+
+[[term]]
+en = "Language"
+to = "Sprache"
+note = "feminine"
+
+[[term]]
+en = "Region"
+to = "Region"
+note = "feminine"
+
+[[term]]
+en = "Time zone"
+to = "Zeitzone"
+note = "feminine"
+
+[[term]]
+en = "Keyboard"
+to = "Tastatur"
+note = "feminine"
+
+[[term]]
+en = "Keyboard layout"
+to = "Tastaturbelegung"
+avoid = ["Tastaturlayout"]
+note = "feminine"
+
+[[term]]
+en = "Input method"
+to = "Eingabemethode"
+note = "feminine"
+
+[[term]]
+en = "Mouse"
+to = "Maus"
+note = "feminine"
+
+[[term]]
+en = "Trackpad"
+to = "Trackpad"
+avoid = ["Touchpad"]
+note = "neuter"
+
+[[term]]
+en = "Pointer"
+to = "Zeiger"
+avoid = ["Mauszeiger", "Cursor"]
+note = "masculine"
+
+[[term]]
+en = "Scroll"
+to = "Scrollen"
+avoid = ["Blättern"]
+
+[[term]]
+en = "Scroll bar"
+to = "Scrollbalken"
+avoid = ["Rollbalken"]
+note = "masculine"
+
+[[term]]
+en = "Click"
+to = "Klicken"
+
+[[term]]
+en = "Double-click"
+to = "Doppelklicken"
+
+[[term]]
+en = "Drag"
+to = "Ziehen"
+
+[[term]]
+en = "Drop"
+to = "Loslassen"
+avoid = ["Ablegen", "Droppen"]
+
+[[term]]
+en = "Accessibility"
+to = "Bedienungshilfen"
+avoid = ["Barrierefreiheit"]
+note = "plural"
+
+[[term]]
+en = "Contrast"
+to = "Kontrast"
+note = "masculine"
+
+[[term]]
+en = "Dark"
+to = "Dunkel"
+
+[[term]]
+en = "Light"
+to = "Hell"
+
+[[term]]
+en = "Automatic"
+to = "Automatisch"
+
+[[term]]
+en = "On"
+to = "Ein"
+avoid = ["An"]
+
+[[term]]
+en = "Off"
+to = "Aus"
+
+[[term]]
+en = "Enabled"
+to = "Aktiviert"
+
+[[term]]
+en = "Disabled"
+to = "Deaktiviert"
+
+[[term]]
+en = "None"
+to = "Ohne"
+avoid = ["Nichts"]
+note = "in menus of choices; “Keine” or “Kein” before a noun"
+
+[[term]]
+en = "All"
+to = "Alle"
+
+[[term]]
+en = "Other"
+to = "Andere"
+
+[[term]]
+en = "Unknown"
+to = "Unbekannt"
+
+[[term]]
+en = "Untitled"
+to = "Ohne Titel"
+avoid = ["Unbenannt"]
+
+[[term]]
+en = "Loading…"
+to = "Laden …"
+
+[[term]]
+en = "Waiting…"
+to = "Warten …"
+
+[[term]]
+en = "Progress"
+to = "Fortschritt"
+note = "masculine"
+
+[[term]]
+en = "Agent"
+to = "Agent"
+note = "masculine"
+
+[[term]]
+en = "Assistant"
+to = "Assistent"
+note = "masculine"
+
+[[term]]
+en = "Model"
+to = "Modell"
+note = "neuter"
+
+[[term]]
+en = "Prompt"
+to = "Prompt"
+avoid = ["Eingabeaufforderung"]
+note = "masculine"
+
+[[term]]
+en = "Provider"
+to = "Anbieter"
+avoid = ["Provider"]
+note = "masculine"
+
+[[term]]
+en = "API key"
+to = "API-Schlüssel"
+note = "masculine"
+
+[[term]]
+en = "Plug-in"
+to = "Plug-in"
+note = "neuter"
+
+[[term]]
+en = "Pin"
+to = "Anheften"
+avoid = ["Pinnen"]
+
+[[term]]
+en = "Archive"
+to = "Archiv"
+note = "neuter"
+
+[[term]]
+en = "Extract"
+to = "Entpacken"
+avoid = ["Extrahieren"]
+
+[[term]]
+en = "Compress"
+to = "Komprimieren"
+
+[[term]]
+en = "Torrent"
+to = "Torrent"
+note = "masculine"
+
+[[term]]
+en = "Seed"
+to = "Seeden"
+
+[[term]]
+en = "Peer"
+to = "Peer"
+note = "masculine"
+
+[[term]]
+en = "Shelf"
+to = "Ablage"
+avoid = ["Regal"]
+note = "feminine"
+
+[[term]]
+en = "Workspace"
+to = "Arbeitsbereich"
+avoid = ["Space"]
+note = "masculine"
+
+[[term]]
+en = "Gallery"
+to = "Galerie"
+note = "feminine"
+
+[[term]]
+en = "Draft"
+to = "Entwurf"
+note = "masculine"
+
+[[term]]
+en = "Template"
+to = "Vorlage"
+avoid = ["Template"]
+note = "feminine"
+
+[[term]]
+en = "Glossary"
+to = "Glossar"
+note = "neuter"
+
+[[term]]
+en = "String"
+to = "Zeichenfolge"
+avoid = ["String", "Saite"]
+note = "feminine"
+
+[[term]]
+en = "Fuzzy"
+to = "Unscharf"
+avoid = ["Fuzzy"]

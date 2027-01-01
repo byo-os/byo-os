@@ -1,0 +1,596 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/translations/src/doc.rs
+msgid "The file doesn’t exist."
+msgstr "Dosya yok."
+
+#: apps/translations/src/doc.rs
+msgid "You don’t have permission."
+msgstr "İzniniz yok."
+
+#: apps/translations/src/doc.rs
+msgid "The disk is full."
+msgstr "Disk dolu."
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "Bu normal bir dosya değil."
+
+#: apps/translations/src/doc.rs
+msgid "The file is too large."
+msgstr "Dosya çok büyük."
+
+#: apps/translations/src/doc.rs
+msgid "The file isn’t UTF-8 text. Convert it with msgconv first."
+msgstr "Dosya UTF-8 metni değil. Önce msgconv ile dönüştürün."
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a file with translations."
+msgstr "Bu, çeviri içeren bir dosya değil."
+
+#: apps/translations/src/draw.rs
+msgid "New from Template…"
+msgstr "Şablondan Yeni…"
+
+#: apps/translations/src/draw.rs
+msgid "Open Recent"
+msgstr "Son Kullanılanı Aç"
+
+#: apps/translations/src/draw.rs
+msgid "Revert to Saved"
+msgstr "Kaydedilene Döndür"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Template…"
+msgstr "Şablondan Güncelle…"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Source Code…"
+msgstr "Kaynak Kodundan Güncelle…"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms…"
+msgstr "Dil ve Çoğul Biçimler…"
+
+#: apps/translations/src/draw.rs
+msgid "Choose Glossary…"
+msgstr "Terim Sözlüğü Seç…"
+
+#: apps/translations/src/draw.rs
+msgid "Copy Original"
+msgstr "Özgün Metni Kopyala"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Translation"
+msgstr "Çeviriyi Temizle"
+
+#: apps/translations/src/draw.rs
+msgid "Needs Work"
+msgstr "Üzerinde Çalışılmalı"
+
+#. Shows only texts without a translation
+#: apps/translations/src/draw.rs
+msgctxt "filter"
+msgid "Untranslated"
+msgstr "Çevrilmemiş"
+
+#: apps/translations/src/draw.rs
+msgid "With Problems"
+msgstr "Sorunlu"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Order in File"
+msgstr "Dosyadaki Sıraya Göre Sırala"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Untranslated First"
+msgstr "Çevrilmemişlere Göre Sırala"
+
+#: apps/translations/src/draw.rs
+msgid "Sort Alphabetically"
+msgstr "Alfabetik Sırala"
+
+#: apps/translations/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/translations/src/draw.rs
+msgid "Approve and Continue"
+msgstr "Onayla ve Devam Et"
+
+#: apps/translations/src/draw.rs
+msgid "Next Unfinished"
+msgstr "Sonraki Bitmemiş Metin"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Unfinished"
+msgstr "Önceki Bitmemiş Metin"
+
+#: apps/translations/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "Çeviri"
+
+#: apps/translations/src/draw.rs
+msgid "Use First Suggestion"
+msgstr "Birinci Öneriyi Kullan"
+
+#: apps/translations/src/draw.rs
+msgid "Use Second Suggestion"
+msgstr "İkinci Öneriyi Kullan"
+
+#: apps/translations/src/draw.rs
+msgid "Use Third Suggestion"
+msgstr "Üçüncü Öneriyi Kullan"
+
+#: apps/translations/src/draw.rs
+msgid "Suggest Translation"
+msgstr "Çeviri Öner"
+
+#. The verb: has mistakes in a text corrected
+#: apps/translations/src/draw.rs
+msgid "Proofread"
+msgstr "Yazımı Düzelt"
+
+#: apps/translations/src/draw.rs
+msgid "Translate Untranslated"
+msgstr "Çevrilmemişleri Çevir"
+
+#: apps/translations/src/draw.rs
+msgid "Stop Translating"
+msgstr "Çevirmeyi Durdur"
+
+#: apps/translations/src/draw.rs
+msgid "Hand Over to Agent…"
+msgstr "Aracıya Devret…"
+
+#: apps/translations/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "Yazma Araçları Ayarları…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/lib.rs
+msgid "Translations"
+msgstr "Çeviriler"
+
+#: apps/translations/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — Düzenlendi"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Menu"
+msgstr "Menüyü Temizle"
+
+#: apps/translations/src/draw.rs
+msgid "No Translation Open"
+msgstr "Açık Çeviri Yok"
+
+#: apps/translations/src/draw.rs
+msgid "Open a PO file, or start a translation from a template."
+msgstr "Bir PO dosyası açın veya bir şablondan çeviri başlatın."
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count}"
+msgstr "{number}/{count}"
+
+#. A label for which texts are shown
+#: apps/translations/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Göster"
+
+#: apps/translations/src/draw.rs
+msgid "Order in File"
+msgstr "Dosyadaki Sıra"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated First"
+msgstr "Önce Çevrilmemişler"
+
+#. How texts are sorted
+#: apps/translations/src/draw.rs
+msgid "Alphabetical"
+msgstr "Alfabetik"
+
+#. A label for the order of the texts
+#: apps/translations/src/draw.rs
+msgid "Sort"
+msgstr "Sıralama"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Çevrilmemiş"
+
+#. The state of a text
+#: apps/translations/src/draw.rs
+msgid "Translated"
+msgstr "Çevrilmiş"
+
+#: apps/translations/src/draw.rs
+msgid "Texts"
+msgstr "Metinler"
+
+#: apps/translations/src/draw.rs
+msgid "Translating {number} of {count}…"
+msgstr "Çevriliyor: {number}/{count}…"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count} translated"
+msgstr "{number}/{count} çevrildi"
+
+#: apps/translations/src/draw.rs
+msgid "No Text Selected"
+msgstr "Metin Seçilmedi"
+
+#: apps/translations/src/draw.rs
+msgid "This is a template. Create a translation from it to translate its texts."
+msgstr "Bu bir şablon. Metinlerini çevirmek için ondan bir çeviri oluşturun."
+
+#: apps/translations/src/draw.rs
+msgid "New Translation…"
+msgstr "Yeni Çeviri…"
+
+#. The text that gets translated. A noun
+#: apps/translations/src/draw.rs
+msgctxt "text"
+msgid "Original"
+msgstr "Özgün metin"
+
+#: apps/translations/src/draw.rs
+msgid "Plural"
+msgstr "Çoğul"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Original"
+msgstr "Önceki Özgün Metin"
+
+#: apps/translations/src/draw.rs
+msgid "Context: {context}"
+msgstr "Bağlam: {context}"
+
+#. Places in the source where a text is used
+#: apps/translations/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} tane daha"
+msgstr[1] "{count} tane daha"
+
+#: apps/translations/src/draw.rs
+msgid "Insert into the translation"
+msgstr "Çeviriye ekle"
+
+#: apps/translations/src/draw.rs
+msgid "Translation for {numbers}"
+msgstr "{numbers} için çeviri"
+
+#: apps/translations/src/draw.rs
+msgid "Translation"
+msgstr "Çeviri"
+
+#: apps/translations/src/draw.rs
+msgid "The glossary has “{translation}” for “{term}”."
+msgstr "Terim sözlüğünde “{term}” için “{translation}” yazıyor."
+
+#: apps/translations/src/draw.rs
+msgid "Translating…"
+msgstr "Çevriliyor…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/settings.rs
+msgid "Suggestions"
+msgstr "Öneriler"
+
+#: apps/translations/src/draw.rs
+msgid "This file"
+msgstr "Bu dosya"
+
+#: apps/translations/src/draw.rs
+msgid "The translation can’t be shown."
+msgstr "Çeviri gösterilemiyor."
+
+#: apps/translations/src/draw.rs
+msgid "Not translated yet"
+msgstr "Henüz çevrilmedi"
+
+#: apps/translations/src/draw.rs
+msgid "Translator’s Comment"
+msgstr "Çevirmenin Yorumu"
+
+#: apps/translations/src/draw.rs
+msgid "A comment for other translators"
+msgstr "Diğer çevirmenler için yorum"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation"
+msgstr "Yeni Çeviri"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms"
+msgstr "Dil ve Çoğul Biçimler"
+
+#: apps/translations/src/draw.rs
+msgid "Which plural form each number has, as Gettext writes it"
+msgstr "Gettext’in yazdığı şekilde, her sayının hangi çoğul biçimi aldığı"
+
+#: apps/translations/src/draw.rs
+msgid "Plural Forms"
+msgstr "Çoğul Biçimler"
+
+#: apps/translations/src/lib.rs
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: apps/translations/src/lib.rs
+msgid "Templates"
+msgstr "Şablonlar"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "“{name}” açılamıyor"
+
+#: apps/translations/src/lib.rs
+msgid "The file can’t be saved"
+msgstr "Dosya kaydedilemiyor"
+
+#: apps/translations/src/lib.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "“{name}” dosyasındaki değişiklikler kaydedilsin mi?"
+
+#: apps/translations/src/lib.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Kaydetmezseniz değişiklikleriniz kaybolur."
+
+#: apps/translations/src/lib.rs
+msgid "You have unsaved changes, and another program has changed the file, too."
+msgstr "Kaydedilmemiş değişiklikleriniz var ve dosyayı başka bir program da değiştirdi."
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” has been changed"
+msgstr "“{name}” değiştirildi"
+
+#: apps/translations/src/lib.rs
+msgid "Discard My Changes"
+msgstr "Değişikliklerimi At"
+
+#: apps/translations/src/lib.rs
+msgid "Keep My Changes"
+msgstr "Değişikliklerimi Koru"
+
+#: apps/translations/src/lib.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "“{name}” kaydedilen sürüme döndürülsün mü?"
+
+#: apps/translations/src/lib.rs
+msgid "All changes since then will be lost."
+msgstr "O zamandan beri yapılan tüm değişiklikler kaybolacak."
+
+#: apps/translations/src/lib.rs
+msgid "Revert"
+msgstr "Eski Hâline Döndür"
+
+#: apps/translations/src/lib.rs
+msgid "Writing Tools aren’t available"
+msgstr "Yazma Araçları kullanılamıyor"
+
+#: apps/translations/src/lib.rs
+msgid "Check the Writing Tools settings."
+msgstr "Yazma Araçları ayarlarını denetleyin."
+
+#: apps/translations/src/lib.rs
+msgid "Open Settings"
+msgstr "Ayarları Aç"
+
+#: apps/translations/src/lib.rs
+msgid "Open Translation"
+msgstr "Çeviri Aç"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Template"
+msgstr "Şablon Seçin"
+
+#: apps/translations/src/lib.rs
+msgid "Save Translation"
+msgstr "Çeviriyi Kaydet"
+
+#: apps/translations/src/lib.rs
+msgid "Choose the Folder of the Program"
+msgstr "Programın Klasörünü Seçin"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Glossary"
+msgstr "Terim Sözlüğü Seçin"
+
+#: apps/translations/src/lib.rs
+msgid "Glossaries"
+msgstr "Terim sözlükleri"
+
+#: apps/translations/src/lib.rs
+msgid "The glossary can’t be read"
+msgstr "Terim sözlüğü okunamıyor"
+
+#: apps/translations/src/lib.rs
+msgid "A glossary is a TOML file with a list of terms."
+msgstr "Terim sözlüğü, terim listesi içeren bir TOML dosyasıdır."
+
+#: apps/translations/src/lib.rs
+msgid "No texts found"
+msgstr "Metin bulunamadı"
+
+#: apps/translations/src/lib.rs
+msgid "The folder has to be that of a Rust program with texts in tr!."
+msgstr "Klasör, tr! içinde metinleri olan bir Rust programının klasörü olmalıdır."
+
+#: apps/translations/src/lib.rs
+msgid "The folder can’t be read"
+msgstr "Klasör okunamıyor"
+
+#: apps/translations/src/lib.rs
+msgid "{count} new text"
+msgid_plural "{count} new texts"
+msgstr[0] "{count} yeni metin"
+msgstr[1] "{count} yeni metin"
+
+#: apps/translations/src/lib.rs
+msgid "{count} similar text, which needs work"
+msgid_plural "{count} similar texts, which need work"
+msgstr[0] "{count} benzer metin, üzerinde çalışılmalı"
+msgstr[1] "{count} benzer metin, üzerlerinde çalışılmalı"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text removed"
+msgid_plural "{count} texts removed"
+msgstr[0] "{count} metin kaldırıldı"
+msgstr[1] "{count} metin kaldırıldı"
+
+#: apps/translations/src/lib.rs
+msgid "The translation is up to date"
+msgstr "Çeviri güncel"
+
+#: apps/translations/src/lib.rs
+msgid "The translation has been updated"
+msgstr "Çeviri güncellendi"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text is untranslated"
+msgid_plural "{count} texts are untranslated"
+msgstr[0] "{count} metin çevrilmemiş"
+msgstr[1] "{count} metin çevrilmemiş"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a language"
+msgstr "Dil seçin"
+
+#: apps/translations/src/lib.rs
+msgid "The plural forms aren’t valid"
+msgstr "Çoğul biçimler geçerli değil"
+
+#. A heading above the name and email of the person who translates
+#: apps/translations/src/settings.rs
+msgctxt "person"
+msgid "Translator"
+msgstr "Çevirmen"
+
+#: apps/translations/src/settings.rs
+msgid "Your name and email are saved in files that have a field for the last translator"
+msgstr "Adınız ve e-posta adresiniz, son çevirmen için alanı olan dosyalara kaydedilir"
+
+#: apps/translations/src/settings.rs
+msgid "Suggest from other files"
+msgstr "Diğer dosyalardan öner"
+
+#: apps/translations/src/settings.rs
+msgid "Looks for similar texts in files of the same language near the open one"
+msgstr "Açık dosyanın yakınındaki aynı dilde dosyalarda benzer metinleri arar"
+
+#: apps/translations/src/tools.rs
+msgid "Translating “{name}”"
+msgstr "“{name}” çevriliyor"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text couldn’t be translated"
+msgid_plural "{count} texts couldn’t be translated"
+msgstr[0] "{count} metin çevrilemedi"
+msgstr[1] "{count} metin çevrilemedi"
+
+#: apps/translations/src/tools.rs
+msgid "The answers didn’t keep what the program puts into the text."
+msgstr "Yanıtlar, programın metne yerleştirdiği ögeleri korumadı."
+
+#: apps/translations/src/tools.rs
+msgid "The text couldn’t be translated"
+msgstr "Metin çevrilemedi"
+
+#: apps/translations/src/tools.rs
+msgid "Translate the file {path} into {language}."
+msgstr "{path} dosyasını şu dile çevir: {language}."
+
+#: apps/translations/src/tools.rs
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
+msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+msgstr[0] "İçindeki {count} metin henüz bitmedi: çevirisi yok veya bulanık olarak işaretli."
+msgstr[1] "İçindeki {count} metin henüz bitmedi: çevirisi olmayanlar ve bulanık olarak işaretlenenler."
+
+#: apps/translations/src/tools.rs
+msgid "Keep arguments in braces and all other texts as they are."
+msgstr "Süslü ayraçlar içindeki bağımsız değişkenleri ve diğer tüm metinleri olduğu gibi bırak."
+
+#: apps/translations/src/tools.rs
+msgid "Use the terms and the style of the glossary {path}."
+msgstr "{path} terim sözlüğünün terimlerini ve üslubunu kullan."
+
+#: apps/translations/src/tools.rs
+msgid "Check the result with this command: {command}"
+msgstr "Sonucu şu komutla denetle: {command}"
+
+#: apps/translations/src/tools.rs
+msgid "Mark what you aren’t sure about as fuzzy."
+msgstr "Emin olmadıklarını bulanık olarak işaretle."
+
+#: apps/translations/src/tools.rs
+msgid "Agents can’t be opened"
+msgstr "Aracılar açılamıyor"
+
+#: apps/translations/src/tools.rs
+msgid "Make sure that the app Agents is installed."
+msgstr "Aracılar uygulamasının yüklü olduğundan emin olun."
+
+#: apps/translations/src/words.rs
+msgid "The number of plural forms is {found} instead of {expected}."
+msgstr "Çoğul biçim sayısı {expected} yerine {found}."
+
+#: apps/translations/src/words.rs
+msgid "The braces don’t match."
+msgstr "Süslü ayraçlar eşleşmiyor."
+
+#: apps/translations/src/words.rs
+msgid "{name} isn’t in the original."
+msgstr "{name} özgün metinde yok."
+
+#: apps/translations/src/words.rs
+msgid "{name} is missing."
+msgstr "{name} eksik."
+
+#: apps/translations/src/words.rs
+msgid "There’s an extra space at the start or end."
+msgstr "Başta veya sonda fazladan bir boşluk var."
+
+#: apps/translations/src/words.rs
+msgid "The original has a space at the start or end."
+msgstr "Özgün metnin başında veya sonunda bir boşluk var."
+
+#: apps/translations/src/words.rs
+msgid "“…” at the end doesn’t match the original."
+msgstr "Sondaki “…” özgün metinle eşleşmiyor."
+
+#: apps/translations/src/words.rs
+msgid "Use “…” instead of three periods."
+msgstr "Üç nokta karakteri yerine tek karakter olan “…” kullanın."
+
+#: apps/translations/src/words.rs
+msgid "The original doesn’t end with a period."
+msgstr "Özgün metin nokta ile bitmiyor."
+
+#: apps/translations/src/words.rs
+msgid "The number of lines doesn’t match the original."
+msgstr "Satır sayısı özgün metinle eşleşmiyor."
+
+#: apps/translations/src/words.rs
+msgid "There’s an invisible character."
+msgstr "Görünmez bir karakter var."
+
+#~ msgid "Original"
+#~ msgstr "Özgün Öge"
+
+#~ msgid "Translator"
+#~ msgstr "Çevirmen"
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "İçindeki {count} metin henüz bitmedi: çevirisi olmayanlar ve bulanık olarak işaretlenenler."
+#~ msgstr[1] "İçindeki {count} metin henüz bitmedi: çevirisi olmayanlar ve bulanık olarak işaretlenenler."

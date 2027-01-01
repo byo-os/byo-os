@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Space"
+msgstr "간격"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Flexible Space"
+msgstr "유동적 간격"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Separator"
+msgstr "구분선"
+
+#: services/controls/src/bars.rs
+#: services/controls/src/bottom.rs
+msgid "More"
+msgstr "더 보기"
+
+#: services/controls/src/bars.rs
+msgid "Icon and Text"
+msgstr "아이콘 및 텍스트"
+
+#: services/controls/src/bars.rs
+msgid "Icon Only"
+msgstr "아이콘만"
+
+#: services/controls/src/customize.rs
+msgid "Customize Toolbar"
+msgstr "도구 막대 사용자화"
+
+#: services/controls/src/customize.rs
+msgid "Drag items into the toolbar to add them, or out of it to remove them."
+msgstr "항목을 도구 막대로 드래그하여 추가하거나 밖으로 드래그하여 제거하세요."
+
+#: services/controls/src/customize.rs
+msgid "Hidden because the toolbar is too narrow"
+msgstr "도구 막대가 너무 좁아서 가려짐"
+
+#: services/controls/src/letters.rs
+msgid "Section index"
+msgstr "섹션 색인"
+
+#: services/controls/src/reorder.rs
+msgid "Reorder {name}"
+msgstr "{name} 순서 변경"
+
+#: services/controls/src/tabs/drawing.rs
+msgid "Search tabs"
+msgstr "탭 검색"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs Below"
+msgstr "아래쪽 탭 닫기"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs to the Right"
+msgstr "오른쪽 탭 닫기"
+
+#: services/controls/src/tabs.rs
+msgid "Unpin Tab"
+msgstr "탭 고정 해제"
+
+#: services/controls/src/tabs.rs
+msgid "Pin Tab"
+msgstr "탭 고정"
+
+#: services/controls/src/tabs.rs
+msgid "Unmute Tab"
+msgstr "탭 음소거 해제"
+
+#: services/controls/src/tabs.rs
+msgid "Mute Tab"
+msgstr "탭 음소거"
+
+#: services/controls/src/tabs.rs
+msgid "Move Tab to New Window"
+msgstr "탭을 새 창으로 이동"
+
+#: services/controls/src/tabs.rs
+msgid "Show All Tabs"
+msgstr "모든 탭 보기"
+
+#: services/controls/src/tabs.rs
+msgid "Close Other Tabs"
+msgstr "다른 탭 닫기"

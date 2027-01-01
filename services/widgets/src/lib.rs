@@ -9,6 +9,7 @@ mod store;
 mod surface;
 mod ui;
 
+use byo_kit::tr;
 use std::collections::hash_map::{self, DefaultHasher};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::hash::{Hash, Hasher};
@@ -19,6 +20,7 @@ use byo::pipes::Io;
 use byo::protocol::RequestKind;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::formats::{self, Since};
 use byo_kit::objects::{is, local, owner, text};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -205,6 +207,8 @@ struct Widgets {
     changed: HashSet<String>,
     /// What a menu is open for: the board, and the widget
     menu: Option<(String, String)>,
+    /// The language and formats that everything was asked for with, once that is known
+    language: Option<Since>,
     now: i64,
 }
 
@@ -262,8 +266,10 @@ impl Widgets {
             events: 0,
             changed: HashSet::new(),
             menu: None,
+            language: None,
             now,
         };
+        formats::observe(&this.out);
         this.out.batch(|em| {
             em.claim_many(&[VIEW, BOARD])?;
             em.observe_many(&OBSERVED)
@@ -340,8 +346,38 @@ impl Widgets {
 
     fn commands(&mut self, commands: Vec<Command>) {
         self.tree.apply(&commands, str::to_owned, |_, _| ());
+        if formats::is_new(&commands) {
+            self.hear_language();
+        }
         for command in commands {
             self.command(command);
+        }
+    }
+
+    /// Everything is asked for again if there is another language, or another way to write times and numbers.
+    fn hear_language(&mut self) {
+        let Some(since) = &mut self.language else {
+            // What was kept is as they were the last time.
+            self.language = Some(Since::now());
+            return;
+        };
+        if !since.has_changed() {
+            return;
+        }
+        self.changed.extend(self.roots.keys().cloned());
+        self.ask_again(|_| true);
+    }
+
+    /// Something else is in all widgets of these providers. What nobody sees now is only asked for once someone does.
+    fn ask_again(&mut self, is_of: impl Fn(&str) -> bool) {
+        let all: Vec<Key> = self.known.keys().cloned().collect();
+        for key in all {
+            if self.kind_of(&key).is_some_and(|(m, _)| is_of(&m)) {
+                match self.seen.contains(&key) || matches!(key, Key::Badge(_)) {
+                    true => self.want(&key),
+                    false => self.known.entry(key).or_default().reload = Some(self.now),
+                }
+            }
         }
     }
 
@@ -418,16 +454,7 @@ impl Widgets {
                     self.send_events(&name);
                 } else if provider.version != version {
                     provider.version = version;
-                    // Something has changed, so what one sees does, too. All else is asked for once someone sees it.
-                    let all: Vec<Key> = self.known.keys().cloned().collect();
-                    for key in all {
-                        if self.kind_of(&key).is_some_and(|(m, _)| m == name) {
-                            match self.seen.contains(&key) || matches!(key, Key::Badge(_)) {
-                                true => self.want(&key),
-                                false => self.known.entry(key).or_default().reload = Some(now),
-                            }
-                        }
-                    }
+                    self.ask_again(|m| m == name);
                 }
             }
             "widget-watcher" => {
@@ -1297,10 +1324,12 @@ impl Widgets {
         let class = frame_class(size);
         let Some(entry) = entry else {
             let widget = self.manifests.widget(&placed.kind).map(|(_, w)| w);
-            let (title, sign) = widget.map_or((&*placed.kind, ""), |w| (&*w.name, &*w.icon));
+            let (title, sign) = widget.map_or((&*placed.kind, ""), |w| {
+                (manifest::TEXTS.of(&w.name), &*w.icon)
+            });
             let trouble = match (widget.is_some(), has_failed) {
-                (false, _) => "Not Available",
-                (_, true) => "No Data",
+                (false, _) => tr!("Not Available"),
+                (_, true) => tr!("No Data"),
                 _ => "",
             };
             let inside = vec![
@@ -1637,7 +1666,7 @@ impl Widgets {
     fn settings(&mut self, id: &str, props: &[Prop]) {
         let key = Key::Placed(id.to_owned());
         let widget = self.placed(id).and_then(|p| self.manifests.widget(&p.kind));
-        let Some(title) = widget.map(|(_, w)| w.name.clone()) else {
+        let Some(title) = widget.map(|(_, w)| manifest::TEXTS.of(&w.name).to_owned()) else {
             return;
         };
         let mut more = vec![val("title", title)];
@@ -1654,7 +1683,7 @@ impl Widgets {
         self.out.page(|page| {
             context::open_with("menu", props, page, |page| {
                 if let Some(widget) = known.filter(|w| w.settings) {
-                    let label = format!("Edit “{}”…", widget.name);
+                    let label = tr!("Edit “{name}”…", name = manifest::TEXTS.of(&widget.name));
                     page.put("menu-item", "pop-settings", &[val("label", label)]);
                     page.put("menu-item", "pop-line", &[val("type", "separator")]);
                 }
@@ -1662,15 +1691,23 @@ impl Widgets {
                 sizes.sort();
                 if sizes.len() > 1 {
                     for one in sizes {
-                        let label = byo_kit::formats::capital(one.name());
+                        let label = one.label();
                         let mut item = vec![val("label", label), val("type", "radio")];
                         item.extend((Some(one) == size).then(|| flag("checked")));
                         page.put("menu-item", &format!("pop-size-{}", one.name()), &item);
                     }
                     page.put("menu-item", "pop-line2", &[val("type", "separator")]);
                 }
-                page.put("menu-item", "pop-remove", &[val("label", "Remove Widget")]);
-                page.put("menu-item", "pop-edit", &[val("label", "Edit Widgets")]);
+                page.put(
+                    "menu-item",
+                    "pop-remove",
+                    &[val("label", tr!("Remove Widget"))],
+                );
+                page.put(
+                    "menu-item",
+                    "pop-edit",
+                    &[val("label", tr!("Edit Widgets"))],
+                );
             });
         });
         self.menu = Some((root.to_owned(), id.to_owned()));

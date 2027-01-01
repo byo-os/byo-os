@@ -156,7 +156,7 @@ fn local(id: &str) -> &str {
 fn props_of(object: &Object) -> Vec<Prop> {
     let props = object.props.iter().map(|(key, value)| match value {
         PropValue::Str(value) => val(key, value.as_str()),
-        PropValue::Flag => flag(key),
+        PropValue::Flag | PropValue::Refer(_) => flag(key),
     });
     props.collect()
 }

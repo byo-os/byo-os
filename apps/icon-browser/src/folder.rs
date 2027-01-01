@@ -7,7 +7,7 @@ use crate::catalog::Icon;
 /// What `byo-preview` can show, and icons are usually made as
 const ENDS: [&str; 7] = ["svg", "svgz", "png", "ico", "webp", "gif", "bmp"];
 
-pub const FILTERS: &str = "Images:*.svg *.svgz *.png *.ico *.webp *.gif *.bmp";
+pub const FILTERS: &str = "*.svg *.svgz *.png *.ico *.webp *.gif *.bmp";
 
 /// Themes have two folders inside of each other, and there can be others around.
 const DEEPEST: usize = 5;

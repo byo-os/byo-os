@@ -1,0 +1,227 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "打開訪客通行證"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "在「設定」中加入此裝置"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "文字"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "複製文字"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 秒"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 秒"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "打開上一張圖片"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "相機"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "拍照"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "照片"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "影片"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "下一部相機"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "預覽鏡像"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "顯示格線"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "計時器"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "相機"
+
+#. The light of a camera
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "閃光燈"
+
+#. Waits some seconds before the photo is taken
+#: apps/camera/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "計時器"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr "格線"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "效果"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "正在儲存…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "正在啟動…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "無法使用相機"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS 還無法使用此裝置的相機。"
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "連接相機即可拍攝照片和影片。"
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "找不到相機"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "錄製"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "取消計時器"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "停止錄製"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "錄影"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "無法開始錄影：{error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "無法打開連結：{error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "無法打開「設定」：{error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "無法打開檔案：{error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "無法打開「檔案」：{error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "無法儲存照片。{error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "有影片曾中斷，現已復原。"
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "無法寫入「{folder}」：{error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "預設麥克風"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "儲存位置"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "解析度"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "麥克風"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "以鏡像顯示預覽"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "背面的相機絕不會鏡像。"
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "以預覽的樣子儲存"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "照片和影片也會鏡像。"
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "顯示格線"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "無法儲存影片：{error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "錄影提早結束。{error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "已停止錄製聲音。{why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "影片正在錄製，但沒有聲音。{error}"
+
+#~ msgid "Timer"
+#~ msgstr "計時器"

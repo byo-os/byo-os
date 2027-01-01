@@ -22,6 +22,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::tr;
 use byo_kit::weather::{SERVICE, Weather};
 use jiff::Zoned;
 use jiff::civil::{Date, DateTime};
@@ -129,20 +130,29 @@ fn index_of(id: &str, start: &str) -> Option<usize> {
 /// What an error means to people
 fn in_words(error: &str) -> &str {
     match error {
-        "unhandled" => "The weather service isn’t running, or Weather isn’t allowed to use it.",
-        "not-allowed" => "This is no longer allowed in Settings.",
+        "unhandled" => {
+            tr!("The weather service isn’t running, or Weather isn’t allowed to use it.")
+        }
+        "not-allowed" => tr!("This is no longer allowed in Settings."),
         error => error,
     }
 }
 
 impl App {
     fn new(out: SharedOut, client: String, now: DateTime) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["weather", "weather-place", "opener"])?;
-            em.observe(byo_kit::formats::OBSERVED)?;
+
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Weather", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Weather"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         Self {
             out,
@@ -220,9 +230,9 @@ impl App {
 
     fn tell(&self, body: &str) {
         let note = [
-            val("app", "Weather"),
+            val("app", tr!("Weather")),
             val("app-id", APP),
-            val("summary", "The action couldn’t be completed"),
+            val("summary", tr!("The action couldn’t be completed")),
             val("body", in_words(body)),
             flag("transient"),
         ];
@@ -271,9 +281,9 @@ impl App {
     fn next_try(&self, weather: &Weather) -> String {
         match weather.next {
             Some(next) if next > self.now => {
-                format!(
-                    "Next update at {}.",
-                    next.strftime(&byo_kit::formats::shown("%H:%M"))
+                tr!(
+                    "Next update at {time}.",
+                    time = byo_kit::formats::time(next, "%H:%M")
                 )
             }
             _ => String::new(),
@@ -346,7 +356,7 @@ impl App {
             ("search-allowed", "search-host"),
         ] {
             let host = self.about(host).to_owned();
-            let host = (!host.is_empty()).then_some((&*host, "Allowed"));
+            let host = (!host.is_empty()).then_some((&*host, tr!("Allowed")));
             self.settings.offer(key, host, &self.out);
         }
         if self.at().is_none() {
@@ -389,7 +399,7 @@ impl App {
                 let weather = Weather::read(props);
                 self.note = match self.next_try(&weather) {
                     next if next.is_empty() => String::new(),
-                    next => format!("The forecast is up to date. {next}"),
+                    next => tr!("The forecast is up to date. {next}", next),
                 };
                 self.weather = Some(weather);
             }
@@ -397,7 +407,7 @@ impl App {
                 self.is_searching = false;
                 self.found = read_found(props);
                 self.note = match self.found.is_empty() {
-                    true => format!("No results for “{}”", self.looked_for),
+                    true => tr!("No results for “{text}”", text = self.looked_for),
                     false => String::new(),
                 };
             }
@@ -433,7 +443,7 @@ impl App {
         self.about(&format!("{}-host", consent.what()))
             .clone_into(&mut consent.host);
         if consent.host.is_empty() {
-            self.note = "No server is configured for this.".into();
+            self.note = tr!("No server is configured for this.").into();
             return self.draw();
         }
         if self.is_allowed(consent.what()) {
@@ -453,7 +463,7 @@ impl App {
     fn send(&mut self, about: About) {
         match about {
             About::Search(text) => {
-                self.note = "Searching…".into();
+                self.note = tr!("Searching…").into();
                 self.found.clear();
                 let props = [val("text", &*text)];
                 self.looked_for = text;
@@ -482,7 +492,7 @@ impl App {
         }
         self.close_consent();
         if self.is_adding || self.places.is_empty() {
-            self.note = "Nothing was sent.".into();
+            self.note = tr!("Nothing was sent.").into();
         }
         self.draw();
     }
@@ -732,7 +742,7 @@ impl App {
         let (Some(text), Some(at)) = (shared, self.at()) else {
             return false;
         };
-        let title = format!("Weather in {}", self.places[at].label);
+        let title = tr!("Weather in {place}", place = self.places[at].label);
         let what = vec![val("title", title), val("text", text)];
         self.page(|page| byo_kit::share::ask("share", "w", what, seat, page));
         true

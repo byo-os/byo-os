@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/components/src/look.rs
+msgid "It’s part of your system."
+msgstr "Den är en del av systemet."
+
+#: services/components/src/look.rs
+msgid "It isn’t installed."
+msgstr "Den är inte installerad."
+
+#: services/components/src/look.rs
+msgid "It wasn’t installed by a known package manager."
+msgstr "Den installerades inte av en känd pakethanterare."
+
+#: services/components/src/look.rs
+msgid "Other software requires it: {name}."
+msgstr "Annan programvara kräver den: {name}."
+
+#: services/components/src/look.rs
+#: services/components/src/main.rs
+msgid "Run this command in a terminal: {command}"
+msgstr "Kör det här kommandot i en terminal: {command}"
+
+#: services/components/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} till"
+msgstr[1] "{count} till"
+
+#: services/components/src/main.rs
+msgid "The package manager can’t be found."
+msgstr "Pakethanteraren kan inte hittas."
+
+#: services/components/src/main.rs
+msgid "Removing…"
+msgstr "Tar bort …"
+
+#: services/components/src/main.rs
+msgid "There is no version for this computer."
+msgstr "Det finns ingen version för den här datorn."
+
+#: services/components/src/main.rs
+msgid "It’s used by {app} to {purpose}. You can install it again at any time."
+msgstr "Den används av {app} för att {purpose}. Du kan installera den igen när som helst."
+
+#: services/components/src/main.rs
+msgid "This also removes {name}."
+msgstr "Detta tar också bort {name}."
+
+#: services/components/src/main.rs
+msgid "Packages that were installed with it aren’t removed."
+msgstr "Paket som installerades tillsammans med den tas inte bort."
+
+#: services/components/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "Vill du ta bort ”{name}”?"
+
+#: services/components/src/main.rs
+msgid "It isn’t one of the components that can be installed here, so you can’t get it back here."
+msgstr "Den är inte en av komponenterna som kan installeras här, så du kan inte få tillbaka den här."
+
+#: services/components/src/main.rs
+msgid "Couldn’t install “{name}”"
+msgstr "Det gick inte att installera ”{name}”"
+
+#: services/components/src/main.rs
+msgid "Couldn’t remove “{name}”"
+msgstr "Det gick inte att ta bort ”{name}”"
+
+#: services/components/src/main.rs
+msgid "Wait until the current installation has finished."
+msgstr "Vänta tills den pågående installationen är klar."
+
+#: services/components/src/main.rs
+msgid "Removing {name}"
+msgstr "Tar bort {name}"
+
+#: services/components/src/main.rs
+msgid "The program that uses it isn’t running."
+msgstr "Programmet som använder den körs inte."
+
+#: services/components/src/managers.rs
+msgid "Couldn’t check whether other software requires it: {manager} isn’t responding."
+msgstr "Det gick inte att kontrollera om annan programvara kräver den: {manager} svarar inte."

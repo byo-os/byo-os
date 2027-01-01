@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/text/src/menu.rs
+msgid "No Guesses Found"
+msgstr "پیشنهادی یافت نشد"
+
+#: services/text/src/menu.rs
+msgid "Learn Spelling"
+msgstr "یادگیری املا"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Normal"
+msgstr "عادی"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Insert"
+msgstr "درج"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Replace"
+msgstr "جایگزینی"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual"
+msgstr "دیداری"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual line"
+msgstr "دیداری خطی"
+
+#: services/text/src/writing.rs
+msgid "Copy New Text"
+msgstr "رونوشت متن جدید"

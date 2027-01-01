@@ -1,0 +1,1324 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. The name of an app
+#: apps/about/app.toml
+msgid "About This Computer"
+msgstr "이 컴퓨터에 관하여"
+
+#. What an app is for
+#: apps/about/app.toml
+msgid "Show details about this computer and its version of BYO/OS"
+msgstr "이 컴퓨터와 BYO/OS 버전에 대한 정보 보기"
+
+#. The name of an app
+#: apps/contacts/app.toml
+msgid "Contacts"
+msgstr "연락처"
+
+#. What kind of app it is
+#: apps/contacts/app.toml
+msgid "Address Book"
+msgstr "주소록"
+
+#. What an app is for
+#: apps/contacts/app.toml
+msgid "Addresses, phone numbers, and birthdays"
+msgstr "주소, 전화번호 및 생일"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/contacts/app.toml
+msgid "contact;address;phone;mail;people;vcard;birthday"
+msgstr "연락처;주소록;주소;전화번호;전화;메일;사람;생일;vcard;contact"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/agenda/app.toml
+msgid "Calendar"
+msgstr "캘린더"
+
+#. What an app is for
+#: apps/agenda/app.toml
+msgid "Events, birthdays, and schedules"
+msgstr "이벤트, 생일 및 일정"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/agenda/app.toml
+msgid "calendar;events;birthday;agenda;appointment;event;date;schedule"
+msgstr "캘린더;달력;일정;약속;생일;이벤트;날짜;스케줄;calendar"
+
+#. The name of an app
+#: apps/agents/app.toml
+msgid "Agents"
+msgstr "에이전트"
+
+#. What kind of app it is
+#: apps/agents/app.toml
+msgid "Coding Agents"
+msgstr "코딩 에이전트"
+
+#. What an app is for
+#: apps/agents/app.toml
+msgid "Work with Claude Code, Codex, Antigravity, Grok Build, OpenCode and other coding agents"
+msgstr "Claude Code, Codex, Antigravity, Grok Build, OpenCode 등의 코딩 에이전트로 작업"
+
+#. An item in the menu of an app’s icon
+#: apps/agents/app.toml
+msgid "New Session"
+msgstr "새 세션"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/agents/app.toml
+msgid "ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;opencode"
+msgstr "ai;인공지능;어시스턴트;에이전트;acp;코드;코딩;채팅;클로드;claude;codex;antigravity;agy;gemini;grok;opencode"
+
+#. The name of an app
+#: apps/audio-recorder/app.toml
+msgid "Audio Recorder"
+msgstr "오디오 녹음기"
+
+#. What kind of app it is
+#: apps/audio-recorder/app.toml
+msgid "Voice and Sound Recorder"
+msgstr "음성 및 소리 녹음기"
+
+#. What an app is for
+#: apps/audio-recorder/app.toml
+msgid "Record with a microphone, and play and trim your recordings"
+msgstr "마이크로 녹음하고 녹음 파일을 재생하고 다듬기"
+
+#. An item in the menu of an app’s icon
+#: apps/audio-recorder/app.toml
+msgid "New Recording"
+msgstr "새로운 녹음"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/audio-recorder/app.toml
+msgid "voice;memo;microphone;record;recording;sound;audio;dictaphone;wav"
+msgstr "음성;메모;마이크;녹음;녹음기;소리;오디오;보이스;wav;recorder"
+
+#. The name of an app
+#: apps/backup/app.toml
+msgid "Backups"
+msgstr "백업"
+
+#. What kind of app it is
+#: apps/backup/app.toml
+msgid "Backup"
+msgstr "백업"
+
+#. What an app is for
+#: apps/backup/app.toml
+msgid "Back up your files, and restore earlier versions"
+msgstr "파일을 백업하고 이전 버전을 복원"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/backup/app.toml
+msgid "backup;restore;history;version;snapshot;recovery;disk;restic"
+msgstr "백업;복원;복구;기록;버전;스냅샷;디스크;backup;restic"
+
+#. The name of an app
+#: apps/browser/app.toml
+msgid "Browser"
+msgstr "브라우저"
+
+#. What kind of app it is
+#: apps/browser/app.toml
+msgid "Web Browser"
+msgstr "웹 브라우저"
+
+#. What an app is for
+#: apps/browser/app.toml
+msgid "Browse the web with the Ladybird engine"
+msgstr "Ladybird 엔진으로 웹 탐색"
+
+#. An item in the menu of an app’s icon
+#: apps/browser/app.toml
+msgid "New Private Window"
+msgstr "새 비공개 창"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/browser/app.toml
+msgid "web;internet;www;website;ladybird;html"
+msgstr "웹;인터넷;브라우저;웹 사이트;홈페이지;www;web;ladybird;html"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/calculator/app.toml
+msgid "Calculator"
+msgstr "계산기"
+
+#. What an app is for
+#: apps/calculator/app.toml
+msgid "Basic, scientific and programmer calculations"
+msgstr "기본, 공학용 및 프로그래머용 계산"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Basic"
+msgstr "기본"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Scientific"
+msgstr "공학용"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Programmer"
+msgstr "프로그래머용"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/calculator/app.toml
+msgid "math;arithmetic;scientific;hexadecimal;binary;octal;sum"
+msgstr "계산;계산기;수학;산수;공학용;16진수;2진수;8진수;합계;calculator"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/camera/app.toml
+msgid "Camera"
+msgstr "카메라"
+
+#. What an app is for
+#: apps/camera/app.toml
+msgid "Take photos and videos"
+msgstr "사진 및 동영상 촬영"
+
+#. An item in the menu of an app’s icon
+#: apps/camera/app.toml
+msgid "Take Photo"
+msgstr "사진 찍기"
+
+#. An item in the menu of an app’s icon
+#: apps/camera/app.toml
+msgid "Record Video"
+msgstr "동영상 녹화"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/camera/app.toml
+msgid "photo;picture;video;webcam;selfie;booth;record"
+msgstr "사진;그림;동영상;비디오;웹캠;셀카;셀피;카메라;녹화;촬영;camera"
+
+#. The name of an app
+#: apps/character-map/app.toml
+msgid "Character Map"
+msgstr "문자표"
+
+#. What kind of app it is
+#: apps/character-map/app.toml
+msgid "Characters and Emoji"
+msgstr "문자 및 이모티콘"
+
+#. What an app is for
+#: apps/character-map/app.toml
+msgid "Find and copy emoji, symbols and letters"
+msgstr "이모티콘, 기호 및 글자를 찾아 복사"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/character-map/app.toml
+msgid "emoji;symbol;unicode;character;letter;arrow;accent;font;smiley"
+msgstr "이모티콘;이모지;기호;특수 문자;유니코드;문자;글자;화살표;악센트;글꼴;emoji"
+
+#. The name of an app
+#: apps/chat/app.toml
+msgid "Chat"
+msgstr "채팅"
+
+#. What kind of app it is
+#: apps/chat/app.toml
+msgid "Messages"
+msgstr "메시지"
+
+#. What an app is for
+#: apps/chat/app.toml
+msgid "Write to family, friends and groups"
+msgstr "가족, 친구 및 그룹과 메시지 주고받기"
+
+#. An item in the menu of an app’s icon
+#: apps/chat/app.toml
+msgid "New Conversation…"
+msgstr "새 대화…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/chat/app.toml
+msgid "chat;message;messages;messenger;conversation;group;family;friends;write;text"
+msgstr "채팅;메시지;메신저;대화;그룹;단체;가족;친구;문자;톡;chat"
+
+#. The name of an app
+#: apps/clipboard-history/app.toml
+msgid "Clipboard"
+msgstr "클립보드"
+
+#. What kind of app it is
+#: apps/clipboard-history/app.toml
+msgid "Clipboard Manager"
+msgstr "클립보드 관리자"
+
+#. What an app is for
+#: apps/clipboard-history/app.toml
+msgid "Find and reuse copied items"
+msgstr "복사한 항목을 찾아 다시 사용"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/clipboard-history/app.toml
+msgid "clipboard;copy;paste;history;snippets"
+msgstr "클립보드;복사;붙여넣기;기록;스니펫;clipboard"
+
+#. The name of an app
+#: apps/color-meter/app.toml
+msgid "Color Meter"
+msgstr "색상 측정기"
+
+#. What kind of app it is
+#: apps/color-meter/app.toml
+msgid "Screen Color Picker"
+msgstr "화면 색상 추출기"
+
+#. What an app is for
+#: apps/color-meter/app.toml
+msgid "View and copy the color of anything on the screen"
+msgstr "화면에 있는 모든 색상을 확인하고 복사"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/color-meter/app.toml
+msgid "color;colour;hex;rgb;eyedropper;pixel;magnifier;contrast"
+msgstr "색상;색;컬러;hex;rgb;스포이트;픽셀;돋보기;대비;color"
+
+#. The name of an app
+#: apps/commands/app.toml
+msgid "Commands"
+msgstr "명령"
+
+#. What an app is for
+#: apps/commands/app.toml
+msgid "Finds what the active app can do"
+msgstr "현재 앱에서 할 수 있는 작업 찾기"
+
+#. The name of an app
+#. An item in the menu of an app’s icon
+#: apps/config-editor/app.toml
+#: apps/preferences/app.toml
+msgid "Config Editor"
+msgstr "구성 편집기"
+
+#. What kind of app it is
+#: apps/config-editor/app.toml
+msgid "Settings Editor"
+msgstr "설정 편집기"
+
+#. What an app is for
+#: apps/config-editor/app.toml
+msgid "View and edit the settings of all apps"
+msgstr "모든 앱의 설정을 보고 편집"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/config-editor/app.toml
+msgid "settings;registry;defaults;preferences;config;toml"
+msgstr "설정;레지스트리;기본값;환경설정;구성;config;toml;registry"
+
+#. The name of an app
+#: apps/containers/app.toml
+msgid "Containers"
+msgstr "컨테이너"
+
+#. What kind of app it is
+#: apps/containers/app.toml
+msgid "Container Manager"
+msgstr "컨테이너 관리자"
+
+#. What an app is for
+#: apps/containers/app.toml
+msgid "Run and manage containers, images and volumes"
+msgstr "컨테이너, 이미지 및 볼륨 실행 및 관리"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/containers/app.toml
+msgid "docker;podman;compose;container;image;volume;orbstack;colima"
+msgstr "docker;도커;podman;compose;컨테이너;이미지;볼륨;container;orbstack;colima"
+
+#. The name of an app
+#: apps/gallery/app.toml
+msgid "Control Gallery"
+msgstr "컨트롤 갤러리"
+
+#. What kind of app it is
+#: apps/gallery/app.toml
+msgid "Controls"
+msgstr "컨트롤"
+
+#. What an app is for
+#: apps/gallery/app.toml
+msgid "See and try all controls, lists and dialogs"
+msgstr "모든 컨트롤, 목록 및 대화상자를 살펴보고 사용해 보기"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/gallery/app.toml
+msgid "button;widget;theme;design;developer"
+msgstr "버튼;위젯;테마;디자인;개발자;컨트롤;widget"
+
+#. What an app is for
+#: apps/desktop/app.toml
+msgid "The wallpaper, and the files on it"
+msgstr "배경화면과 그 위의 파일"
+
+#. What kind of app it is
+#: apps/devices/app.toml
+msgid "Connected Devices"
+msgstr "연결된 기기"
+
+#. What an app is for
+#: apps/devices/app.toml
+msgid "Use your other devices from this one"
+msgstr "이 기기에서 다른 기기 사용"
+
+#. An item in the menu of an app’s icon
+#: apps/devices/app.toml
+msgid "Add Device…"
+msgstr "기기 추가…"
+
+#. An item in the menu of an app’s icon
+#: apps/devices/app.toml
+msgid "Add Person…"
+msgstr "사람 추가…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/devices/app.toml
+msgid "devices;pair;phone;laptop;tablet;sharing;send;remote;screen;lost"
+msgstr "기기;장치;페어링;휴대폰;휴대전화;노트북;태블릿;공유;보내기;원격;화면;분실"
+
+#. The name of an app
+#: apps/device-info/app.toml
+msgid "Device Info"
+msgstr "기기 정보"
+
+#. What kind of app it is
+#: apps/device-info/app.toml
+msgid "System Information"
+msgstr "시스템 정보"
+
+#. What an app is for
+#: apps/device-info/app.toml
+msgid "View details about this computer’s hardware and software"
+msgstr "이 컴퓨터의 하드웨어 및 소프트웨어 세부사항 보기"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/device-info/app.toml
+msgid "system;info;specs;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report"
+msgstr "시스템;정보;사양;스펙;하드웨어;프로세서;cpu;메모리;그래픽;gpu;디스크;배터리;온도;usb;pci;보고서"
+
+#. The name of an app
+#: apps/disk-usage/app.toml
+msgid "Disk Usage"
+msgstr "디스크 사용량"
+
+#. What kind of app it is
+#: apps/disk-usage/app.toml
+msgid "Disk Space Analyzer"
+msgstr "디스크 공간 분석기"
+
+#. What an app is for
+#: apps/disk-usage/app.toml
+msgid "See which files and folders take up space"
+msgstr "어떤 파일과 폴더가 공간을 차지하는지 보기"
+
+#. An item in the menu of an app’s icon
+#: apps/disk-usage/app.toml
+msgid "New Scan"
+msgstr "새로운 스캔"
+
+#. An item in the menu of an app’s icon
+#: apps/disk-usage/app.toml
+msgid "Scan Home Folder"
+msgstr "홈 폴더 스캔"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/disk-usage/app.toml
+msgid "disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective"
+msgstr "디스크;사용량;공간;저장 공간;용량;크기;부족;정리;청소;큰 파일;파일;폴더;트리맵;분석;windirstat;baobab;grandperspective"
+
+#. The name of an app
+#: apps/disk-utility/app.toml
+msgid "Disk Utility"
+msgstr "디스크 유틸리티"
+
+#. What kind of app it is
+#: apps/disk-utility/app.toml
+msgid "Partition Manager"
+msgstr "파티션 관리자"
+
+#. What an app is for
+#: apps/disk-utility/app.toml
+msgid "Erase, partition and repair disks"
+msgstr "디스크 지우기, 파티션 나누기 및 복구"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/disk-utility/app.toml
+msgid "disk;drive;partition;format;erase;mount;eject;usb;image;iso;smart;repair"
+msgstr "디스크;드라이브;파티션;포맷;지우기;마운트;추출;usb;이미지;iso;smart;복구;disk"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/editor/app.toml
+msgid "Text Editor"
+msgstr "텍스트 편집기"
+
+#. What an app is for
+#: apps/editor/app.toml
+msgid "Edit text files and rich text documents"
+msgstr "텍스트 파일 및 서식 있는 문서 편집"
+
+#. An item in the menu of an app’s icon
+#: apps/editor/app.toml
+msgid "New Text Document"
+msgstr "새 텍스트 문서"
+
+#. An item in the menu of an app’s icon
+#: apps/editor/app.toml
+msgid "New Rich Text Document"
+msgstr "새 서식 있는 텍스트 문서"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/editor/app.toml
+msgid "text;edit;write;document;rtf;note;code"
+msgstr "텍스트;편집;쓰기;문서;rtf;메모;메모장;코드;editor"
+
+#. What kind of app it is
+#: apps/explorer/app.toml
+msgid "File Manager"
+msgstr "파일 관리자"
+
+#. What an app is for
+#: apps/explorer/app.toml
+msgid "Browse and organize your files"
+msgstr "파일 탐색 및 정리"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/explorer/app.toml
+msgid "folder;explorer;finder;directory;browse;copy;move;delete;trash"
+msgstr "폴더;탐색기;파인더;디렉터리;탐색;복사;이동;삭제;휴지통;explorer;finder"
+
+#. The name of an app
+#: apps/feedback/app.toml
+msgid "Feedback Assistant"
+msgstr "피드백 지원"
+
+#. What kind of app it is
+#: apps/feedback/app.toml
+msgid "Problem Reports"
+msgstr "문제 보고서"
+
+#. What an app is for
+#: apps/feedback/app.toml
+msgid "Report a problem or suggest an improvement"
+msgstr "문제를 신고하거나 개선 사항 제안"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/feedback/app.toml
+msgid "feedback;bug;crash;report;issue;problem;suggestion"
+msgstr "피드백;버그;비정상 종료;오류;신고;문제;제안;의견;bug"
+
+#. The name of an app
+#: apps/font-book/app.toml
+msgid "Font Book"
+msgstr "서체 관리자"
+
+#. What kind of app it is
+#: apps/font-book/app.toml
+msgid "Fonts"
+msgstr "글꼴"
+
+#. What an app is for
+#: apps/font-book/app.toml
+msgid "View and install fonts"
+msgstr "글꼴 보기 및 설치"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/font-book/app.toml
+msgid "font;typeface;character;glyph;symbol;install"
+msgstr "글꼴;서체;폰트;문자;글리프;기호;설치;font"
+
+#. The name of an app
+#: apps/forecast/app.toml
+msgid "Weather"
+msgstr "날씨"
+
+#. What kind of app it is
+#: apps/forecast/app.toml
+msgid "Weather Forecast"
+msgstr "일기 예보"
+
+#. What an app is for
+#: apps/forecast/app.toml
+msgid "Forecasts for your places"
+msgstr "원하는 장소의 예보"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/forecast/app.toml
+msgid "weather;forecast;rain;sun;temperature;wind"
+msgstr "날씨;예보;일기 예보;비;해;기온;온도;바람;weather"
+
+#. What kind of app it is
+#: apps/help/app.toml
+msgid "Help and Manuals"
+msgstr "도움말 및 설명서"
+
+#. What an app is for
+#: apps/help/app.toml
+msgid "Learn how to use this computer and its apps, and read manual pages"
+msgstr "이 컴퓨터와 앱의 사용법을 알아보고 매뉴얼 페이지 읽기"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/help/app.toml
+msgid "help;manual;man;guide;documentation;how to;support;learn;handbook;instructions;tips"
+msgstr "도움말;설명서;매뉴얼;man;가이드;문서;사용법;방법;지원;배우기;안내;팁;help"
+
+#. The name of an app
+#: apps/icon-browser/app.toml
+msgid "Icon Browser"
+msgstr "아이콘 브라우저"
+
+#. What kind of app it is
+#: apps/icon-browser/app.toml
+msgid "Icons and Symbols"
+msgstr "아이콘 및 기호"
+
+#. What an app is for
+#: apps/icon-browser/app.toml
+msgid "Browse the icons and symbols that apps can use, and find their names"
+msgstr "앱에서 사용할 수 있는 아이콘과 기호를 탐색하고 이름 찾기"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/icon-browser/app.toml
+msgid "icons;symbols;pictograms;theme;names;design"
+msgstr "아이콘;기호;심볼;픽토그램;테마;이름;디자인;icon"
+
+#. The name of an app
+#: apps/installer/app.toml
+msgid "Install System"
+msgstr "시스템 설치"
+
+#. What kind of app it is
+#: apps/installer/app.toml
+msgid "System Installer"
+msgstr "시스템 설치 프로그램"
+
+#. What an app is for
+#: apps/installer/app.toml
+msgid "Install this system on a disk"
+msgstr "이 시스템을 디스크에 설치"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/installer/app.toml
+msgid "install;setup;disk;live;linux"
+msgstr "설치;설정;디스크;라이브;인스톨;install;linux;리눅스"
+
+#. The name of an app
+#: apps/keyring/app.toml
+msgid "Passwords"
+msgstr "암호"
+
+#. What kind of app it is
+#: apps/keyring/app.toml
+msgid "Password Manager"
+msgstr "암호 관리자"
+
+#. What an app is for
+#: apps/keyring/app.toml
+msgid "Store passwords and verification codes securely"
+msgstr "암호와 인증 코드를 안전하게 저장"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/keyring/app.toml
+msgid "password;login;account;security;code;otp;2fa;keepass;keyring"
+msgstr "암호;비밀번호;패스워드;로그인;계정;보안;코드;인증;otp;2fa;keepass;키링"
+
+#. The name of an app
+#: apps/launcher/app.toml
+msgid "Launcher"
+msgstr "실행기"
+
+#. What an app is for
+#: apps/launcher/app.toml
+msgid "The dock and the menu with all apps"
+msgstr "Dock 및 모든 앱이 있는 메뉴"
+
+#. The name of an app
+#: apps/lexicon/app.toml
+msgid "Dictionary"
+msgstr "사전"
+
+#. What kind of app it is
+#: apps/lexicon/app.toml
+msgid "Dictionary and Thesaurus"
+msgstr "사전 및 유의어 사전"
+
+#. What an app is for
+#: apps/lexicon/app.toml
+msgid "Look up definitions, synonyms and translations"
+msgstr "정의, 동의어 및 번역 찾아보기"
+
+#. An item in the menu of an app’s icon
+#: apps/lexicon/app.toml
+msgid "Dictionaries"
+msgstr "사전"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/lexicon/app.toml
+msgid "dictionary;thesaurus;word;definition;synonym;antonym;meaning;translate;translation;lexicon"
+msgstr "사전;유의어;단어;정의;동의어;반의어;뜻;의미;번역;어휘;국어사전;영어사전;dictionary"
+
+#. The name of an app
+#: apps/licenses/app.toml
+msgid "Licenses"
+msgstr "라이선스"
+
+#. What kind of app it is
+#: apps/licenses/app.toml
+msgid "Open Source Credits"
+msgstr "오픈 소스 저작자 표시"
+
+#. What an app is for
+#: apps/licenses/app.toml
+msgid "See who made the software and fonts on this computer, and their licenses"
+msgstr "이 컴퓨터에 있는 소프트웨어와 글꼴의 제작자 및 라이선스 보기"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/licenses/app.toml
+msgid "license;licence;copyright;credits;open source;free software;legal;about;attribution"
+msgstr "라이선스;저작권;크레딧;오픈 소스;자유 소프트웨어;법적 고지;정보;저작자 표시;license"
+
+#. The name of an app
+#: apps/machines/app.toml
+msgid "Virtual Machines"
+msgstr "가상 머신"
+
+#. What kind of app it is
+#: apps/machines/app.toml
+msgid "Virtual Machine Manager"
+msgstr "가상 머신 관리자"
+
+#. What an app is for
+#: apps/machines/app.toml
+msgid "Run other operating systems in windows"
+msgstr "창에서 다른 운영체제 실행"
+
+#. An item in the menu of an app’s icon
+#: apps/machines/app.toml
+msgid "New Virtual Machine…"
+msgstr "새 가상 머신…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/machines/app.toml
+msgid "vm;virtual;machine;qemu;kvm;emulator;boxes;linux;windows;iso"
+msgstr "vm;가상;머신;가상 컴퓨터;qemu;kvm;에뮬레이터;boxes;리눅스;linux;윈도우;windows;iso"
+
+#. The name of an app
+#: apps/mail/app.toml
+msgid "Mail"
+msgstr "메일"
+
+#. What kind of app it is
+#: apps/mail/app.toml
+msgid "Mail Client"
+msgstr "메일 클라이언트"
+
+#. What an app is for
+#: apps/mail/app.toml
+msgid "Send and receive email"
+msgstr "이메일 보내기 및 받기"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/mail/app.toml
+msgid "mail;email;message;inbox;imap;newsletter"
+msgstr "메일;이메일;메시지;받은 편지함;편지;imap;뉴스레터;mail"
+
+#. The name of an app
+#: apps/maps/app.toml
+msgid "Maps"
+msgstr "지도"
+
+#. What kind of app it is
+#: apps/maps/app.toml
+msgid "Map"
+msgstr "지도"
+
+#. What an app is for
+#: apps/maps/app.toml
+msgid "Find places and get directions with OpenStreetMap"
+msgstr "OpenStreetMap으로 장소를 찾고 길찾기"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/maps/app.toml
+msgid "map;route;directions;place;address;navigation;osm;openstreetmap"
+msgstr "지도;경로;길찾기;장소;주소;내비게이션;네비;osm;openstreetmap;map"
+
+#. The name of an app
+#: apps/minefield/app.toml
+msgid "Minefield"
+msgstr "지뢰밭"
+
+#. What kind of app it is
+#: apps/minefield/app.toml
+msgid "Logic Game"
+msgstr "논리 게임"
+
+#. What an app is for
+#: apps/minefield/app.toml
+msgid "Find all the mines without hitting one"
+msgstr "지뢰를 밟지 않고 모든 지뢰 찾기"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Beginner"
+msgstr "초급"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Intermediate"
+msgstr "중급"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Expert"
+msgstr "고급"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/minefield/app.toml
+msgid "game;mines;bombs;puzzle;logic"
+msgstr "게임;지뢰;지뢰찾기;폭탄;퍼즐;논리"
+
+#. The name of an app
+#: apps/mixer/app.toml
+msgid "Audio Mixer"
+msgstr "오디오 믹서"
+
+#. What kind of app it is
+#: apps/mixer/app.toml
+msgid "Volume Control"
+msgstr "음량 제어"
+
+#. What an app is for
+#: apps/mixer/app.toml
+msgid "Volume, input and output for each app"
+msgstr "앱별 음량, 입력 및 출력"
+
+#. An item in the menu of an app’s icon
+#: apps/mixer/app.toml
+msgid "Switchboard"
+msgstr "배선반"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/mixer/app.toml
+msgid "sound;audio;volume;mixer;mute;output;input;loudspeaker;microphone;headphones;patchbay;pipewire"
+msgstr "사운드;소리;오디오;음량;볼륨;믹서;음소거;출력;입력;스피커;마이크;헤드폰;패치베이;pipewire"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/notes/app.toml
+msgid "Notes"
+msgstr "메모"
+
+#. What an app is for
+#: apps/notes/app.toml
+msgid "Write and organize notes"
+msgstr "메모 작성 및 정리"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/notes/app.toml
+msgid "note;text;write;list;markdown;memo"
+msgstr "메모;노트;텍스트;쓰기;목록;markdown;마크다운;note"
+
+#. The name of an app
+#: apps/paint/app.toml
+msgid "Paint"
+msgstr "그림판"
+
+#. What kind of app it is
+#: apps/paint/app.toml
+msgid "Image Editor"
+msgstr "이미지 편집기"
+
+#. What an app is for
+#: apps/paint/app.toml
+msgid "Draw, and edit images"
+msgstr "그림을 그리고 이미지 편집"
+
+#. An item in the menu of an app’s icon
+#: apps/paint/app.toml
+msgid "New Image"
+msgstr "새 이미지"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/paint/app.toml
+msgid "draw;paint;picture;image;bitmap;brush;pencil;color;crop;resize;canvas;pixel;png;jpeg;bmp;webp"
+msgstr "그리기;그림판;그림;이미지;비트맵;붓;브러시;연필;색상;자르기;크기 조절;캔버스;픽셀;png;jpeg;bmp;webp;paint"
+
+#. The name of an app
+#: apps/panel/app.toml
+msgid "Panel"
+msgstr "패널"
+
+#. What an app is for
+#: apps/panel/app.toml
+msgid "The clock, notifications, and what the computer is doing"
+msgstr "시계, 알림 및 컴퓨터가 수행 중인 작업"
+
+#. The name of an app
+#: apps/photos/app.toml
+msgid "Photos"
+msgstr "사진"
+
+#. What kind of app it is
+#: apps/photos/app.toml
+msgid "Photo Library"
+msgstr "사진 보관함"
+
+#. What an app is for
+#: apps/photos/app.toml
+msgid "Your photos and videos by date, album and place"
+msgstr "날짜, 앨범 및 장소별 사진과 동영상"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/photos/app.toml
+msgid "photo;picture;image;gallery;album;camera;import;slideshow;video"
+msgstr "사진;그림;이미지;갤러리;앨범;카메라;가져오기;슬라이드쇼;동영상;photo"
+
+#. The name of an app
+#: apps/player/app.toml
+msgid "Player"
+msgstr "플레이어"
+
+#. What kind of app it is
+#: apps/player/app.toml
+msgid "Video and Music Player"
+msgstr "동영상 및 음악 플레이어"
+
+#. What an app is for
+#: apps/player/app.toml
+msgid "Watch videos and listen to music"
+msgstr "동영상을 보고 음악 듣기"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/player/app.toml
+msgid "video;music;audio;movie;film;song;sound"
+msgstr "동영상;비디오;음악;오디오;영화;노래;소리;재생;player"
+
+#. The name of an app
+#: apps/podcasts/app.toml
+msgid "Podcasts"
+msgstr "팟캐스트"
+
+#. What kind of app it is
+#: apps/podcasts/app.toml
+msgid "Podcasts and Audiobooks"
+msgstr "팟캐스트 및 오디오북"
+
+#. What an app is for
+#: apps/podcasts/app.toml
+msgid "Listen to podcasts and audiobooks"
+msgstr "팟캐스트와 오디오북 듣기"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/podcasts/app.toml
+msgid "podcast;episode;audiobook;book;listen;audio;radio;show"
+msgstr "팟캐스트;에피소드;오디오북;책;듣기;오디오;라디오;방송;podcast"
+
+#. What kind of app it is
+#: apps/preferences/app.toml
+msgid "System Settings"
+msgstr "시스템 설정"
+
+#. What an app is for
+#: apps/preferences/app.toml
+msgid "Customize your system"
+msgstr "시스템 사용자화"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/preferences/app.toml
+msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
+msgstr "환경설정;계정;가족;사람;그룹;동기화;테마;다크;라이트;강조 색상;대비;동작;키보드;단축키;배경화면;dock;포인터;네트워크;bluetooth;블루투스;사운드;배터리;스크린샷;화면 보호기;잠자기"
+
+#. The name of an app
+#: apps/reader/app.toml
+msgid "Reader"
+msgstr "리더"
+
+#. What kind of app it is
+#: apps/reader/app.toml
+msgid "Feeds and Books"
+msgstr "피드 및 책"
+
+#. What an app is for
+#: apps/reader/app.toml
+msgid "Articles of websites you follow, and books"
+msgstr "팔로우하는 웹 사이트의 기사와 책"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/reader/app.toml
+msgid "reader;rss;atom;feeds;news;articles;blogs;opml;books;ebooks;epub;library;reading"
+msgstr "리더;rss;atom;피드;뉴스;기사;블로그;opml;책;전자책;이북;epub;도서관;서재;읽기;독서"
+
+#. The name of an app
+#: apps/reminders/app.toml
+msgid "Reminders"
+msgstr "미리 알림"
+
+#. What kind of app it is
+#: apps/reminders/app.toml
+msgid "To-Do Lists"
+msgstr "할 일 목록"
+
+#. What an app is for
+#: apps/reminders/app.toml
+msgid "To-do lists with due dates"
+msgstr "마감일이 있는 할 일 목록"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/reminders/app.toml
+msgid "reminder;task;todo;to-do;list;shopping;due"
+msgstr "미리 알림;할 일;작업;투두;todo;목록;장보기;쇼핑;마감;reminder"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/remote-apps/app.toml
+msgid "Remote Apps"
+msgstr "원격 앱"
+
+#. What an app is for
+#: apps/remote-apps/app.toml
+msgid "Apps and files on other computers"
+msgstr "다른 컴퓨터의 앱 및 파일"
+
+#. An item in the menu of an app’s icon
+#: apps/remote-apps/app.toml
+msgid "Add Computer…"
+msgstr "컴퓨터 추가…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/remote-apps/app.toml
+msgid "remote;ssh;server;computer;sftp;network"
+msgstr "원격;ssh;서버;컴퓨터;sftp;네트워크;remote"
+
+#. The name of an app
+#: apps/remote-desktop/app.toml
+msgid "Remote Desktop"
+msgstr "원격 데스크톱"
+
+#. What kind of app it is
+#: apps/remote-desktop/app.toml
+msgid "Remote Desktop Viewer"
+msgstr "원격 데스크톱 뷰어"
+
+#. What an app is for
+#: apps/remote-desktop/app.toml
+msgid "View and control the screens of other computers"
+msgstr "다른 컴퓨터의 화면 보기 및 제어"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/remote-desktop/app.toml
+msgid "remote;desktop;screen;sharing;vnc;ssh;control;viewer"
+msgstr "원격;데스크톱;화면;공유;vnc;ssh;제어;뷰어;remote desktop"
+
+#. The name of an app
+#: apps/rules/app.toml
+msgid "Firewall"
+msgstr "방화벽"
+
+#. What kind of app it is
+#: apps/rules/app.toml
+msgid "Security"
+msgstr "보안"
+
+#. What an app is for
+#: apps/rules/app.toml
+msgid "Control network connections, and what apps may do to each other"
+msgstr "네트워크 연결 및 앱이 서로에게 할 수 있는 작업 제어"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/rules/app.toml
+msgid "firewall;network;connections;ports;firewalld;ufw;opensnitch;rules;security;permissions;protocol;profiles;allow;deny;block"
+msgstr "방화벽;네트워크;연결;포트;firewalld;ufw;opensnitch;규칙;보안;권한;프로토콜;프로필;허용;거부;차단;firewall"
+
+#. The name of an app
+#: apps/screenshot/app.toml
+msgid "Screenshot"
+msgstr "스크린샷"
+
+#. What kind of app it is
+#: apps/screenshot/app.toml
+msgid "Screenshots and Screen Recording"
+msgstr "스크린샷 및 화면 기록"
+
+#. What an app is for
+#: apps/screenshot/app.toml
+msgid "Take screenshots and record the screen"
+msgstr "스크린샷을 찍고 화면 기록"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Entire Screen"
+msgstr "전체 화면 캡처"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Selected Window"
+msgstr "선택한 창 캡처"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Selected Portion"
+msgstr "선택 부분 캡처"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Record Entire Screen"
+msgstr "전체 화면 기록"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Record Selected Portion"
+msgstr "선택 부분 기록"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/screenshot/app.toml
+msgid "screenshot;screen;capture;record;recorder;recording;video;snapshot;picture"
+msgstr "스크린샷;화면;캡처;캡쳐;녹화;기록;화면 녹화;동영상;스냅샷;그림"
+
+#. The name of an app
+#: apps/solitaire/app.toml
+msgid "Solitaire"
+msgstr "솔리테어"
+
+#. What kind of app it is
+#: apps/solitaire/app.toml
+msgid "Card Game"
+msgstr "카드 게임"
+
+#. What an app is for
+#: apps/solitaire/app.toml
+msgid "The classic Klondike card game"
+msgstr "클래식 클론다이크 카드 게임"
+
+#. An item in the menu of an app’s icon
+#: apps/solitaire/app.toml
+msgid "New Game"
+msgstr "새 게임"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/solitaire/app.toml
+msgid "game;cards;klondike;patience;vegas"
+msgstr "게임;카드;카드놀이;클론다이크;페이션스;라스베이거스;solitaire"
+
+#. The name of an app
+#: apps/stocks/app.toml
+msgid "Stocks"
+msgstr "주식"
+
+#. What kind of app it is
+#: apps/stocks/app.toml
+msgid "Stock Prices"
+msgstr "주가"
+
+#. What an app is for
+#: apps/stocks/app.toml
+msgid "Prices of shares, funds, currencies and crypto"
+msgstr "주식, 펀드, 통화 및 암호화폐 가격"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/stocks/app.toml
+msgid "stocks;shares;funds;etf;currency;exchange rate;crypto;bitcoin;market;prices;finance"
+msgstr "주식;증권;펀드;etf;통화;환율;암호화폐;코인;비트코인;시장;시세;가격;금융;stock"
+
+#. The name of an app
+#: apps/task-manager/app.toml
+msgid "Task Manager"
+msgstr "작업 관리자"
+
+#. What kind of app it is
+#: apps/task-manager/app.toml
+msgid "System Monitor"
+msgstr "시스템 모니터"
+
+#. What an app is for
+#: apps/task-manager/app.toml
+msgid "View running apps and processes, and quit them"
+msgstr "실행 중인 앱과 프로세스를 보고 종료"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Processes"
+msgstr "프로세스"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Performance"
+msgstr "성능"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Energy"
+msgstr "에너지"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Tasks"
+msgstr "작업"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/task-manager/app.toml
+msgid "process;cpu;memory;gpu;energy;battery;network;disk;kill;quit;force quit;end;activity;monitor;performance"
+msgstr "프로세스;cpu;메모리;gpu;에너지;배터리;네트워크;디스크;죽이기;종료;강제 종료;끝내기;활성 상태;모니터;성능;task manager"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/terminal/app.toml
+msgid "Terminal"
+msgstr "터미널"
+
+#. What an app is for
+#: apps/terminal/app.toml
+msgid "Use the command line"
+msgstr "명령어 라인 사용"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/terminal/app.toml
+msgid "shell;prompt;command;commandline;console;run;programs"
+msgstr "셸;쉘;shell;프롬프트;명령;명령줄;명령어;콘솔;실행;프로그램;terminal"
+
+#. The name of an app
+#: apps/torrents/app.toml
+msgid "Torrents"
+msgstr "토렌트"
+
+#. What kind of app it is
+#: apps/torrents/app.toml
+msgid "BitTorrent Client"
+msgstr "BitTorrent 클라이언트"
+
+#. What an app is for
+#: apps/torrents/app.toml
+msgid "Download and share files over BitTorrent"
+msgstr "BitTorrent로 파일 다운로드 및 공유"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/torrents/app.toml
+msgid "torrent;bittorrent;magnet;download;p2p;share"
+msgstr "토렌트;torrent;비트토렌트;bittorrent;마그넷;magnet;다운로드;p2p;공유"
+
+#. The name of an app
+#: apps/trackpad/app.toml
+msgid "Trackpad"
+msgstr "트랙패드"
+
+#. What kind of app it is
+#: apps/trackpad/app.toml
+msgid "Remote Trackpad and Keyboard"
+msgstr "원격 트랙패드 및 키보드"
+
+#. What an app is for
+#: apps/trackpad/app.toml
+msgid "Control the pointer and keyboard of your other devices"
+msgstr "다른 기기의 포인터와 키보드 제어"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/trackpad/app.toml
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+msgstr "터치패드;트랙패드;마우스;포인터;키보드;원격;제어;리모컨;프레젠테이션;음량"
+
+#. The name of an app
+#: apps/translate/app.toml
+msgid "Translate"
+msgstr "번역"
+
+#. What kind of app it is
+#: apps/translate/app.toml
+msgid "Translator"
+msgstr "번역기"
+
+#. What an app is for
+#: apps/translate/app.toml
+msgid "Translate text into another language"
+msgstr "텍스트를 다른 언어로 번역"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translate/app.toml
+msgid "translate;translation;translator;language;foreign;phrases;interpreter"
+msgstr "번역;번역기;통역;언어;외국어;회화;translate"
+
+#. The name of an app
+#: apps/translations/app.toml
+msgid "Translations"
+msgstr "번역 편집기"
+
+#. What kind of app it is
+#: apps/translations/app.toml
+msgid "Translation Editor"
+msgstr "번역 편집기"
+
+#. What an app is for
+#: apps/translations/app.toml
+msgid "Translate the texts of apps in PO files"
+msgstr "PO 파일에 있는 앱의 텍스트 번역"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translations/app.toml
+msgid "translation;translate;localization;gettext;po;pot;catalog;language;strings"
+msgstr "번역;현지화;지역화;gettext;po;pot;카탈로그;언어;문자열;translation"
+
+#. The name of an app
+#: apps/video-editor/app.toml
+msgid "Video Editor"
+msgstr "동영상 편집기"
+
+#. What kind of app it is
+#: apps/video-editor/app.toml
+msgid "Cut and Convert Videos"
+msgstr "동영상 자르기 및 변환"
+
+#. What an app is for
+#: apps/video-editor/app.toml
+msgid "Cut, crop, combine and convert videos, and extract their audio"
+msgstr "동영상을 자르고 결합하고 변환하며 오디오 추출"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/video-editor/app.toml
+msgid "video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg"
+msgstr "동영상;비디오;영상;자르기;다듬기;분할;결합;합치기;병합;변환;인코딩;압축;추출;소리;오디오;gif;움짤;ffmpeg"
+
+#. The name of an app
+#: apps/viewer/app.toml
+msgid "Viewer"
+msgstr "뷰어"
+
+#. What kind of app it is
+#: apps/viewer/app.toml
+msgid "Image and Document Viewer"
+msgstr "이미지 및 문서 뷰어"
+
+#. What an app is for
+#: apps/viewer/app.toml
+msgid "View images and PDF files"
+msgstr "이미지 및 PDF 파일 보기"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/viewer/app.toml
+msgid "image;picture;photo;pdf;preview;document"
+msgstr "이미지;그림;사진;pdf;미리보기;문서;뷰어"
+
+#. The name of an app
+#: apps/web-app/app.toml
+msgid "Web App"
+msgstr "웹 앱"
+
+#. What an app is for
+#: apps/web-app/app.toml
+msgid "Runs websites that were installed as apps"
+msgstr "앱으로 설치된 웹 사이트 실행"
+
+#~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+#~ msgstr "환경설정;설정;계정;가족;사람;그룹;동기화;테마;다크;라이트;강조 색상;대비;동작;키보드;단축키;배경화면;dock;포인터;네트워크;와이파이;블루투스;사운드;배터리;스크린샷"

@@ -10,6 +10,7 @@ use byo_network_firewall::Incoming;
 use crate::firewalld::Firewalld;
 use crate::mac;
 use crate::ufw::{self, Ufw};
+use byo_kit::tr;
 
 /// Where the system has its own programs
 const FOLDERS: [&str; 4] = ["/usr/sbin", "/usr/bin", "/sbin", "/bin"];
@@ -72,7 +73,7 @@ fn has_unit(name: &str) -> bool {
 /// Turn a service on or off, now and for the next start. The system asks for the password.
 fn systemctl(is_on: bool, unit: &str) -> Result<(), String> {
     let systemctl = system_program("systemctl");
-    let systemctl = systemctl.ok_or("This system doesn’t use systemd.")?;
+    let systemctl = systemctl.ok_or(tr!("This system doesn’t use systemd."))?;
     let what = if is_on { "enable" } else { "disable" };
     let output = Command::new(systemctl)
         .args([what, "--now", "--", unit])
@@ -94,11 +95,11 @@ fn explain(errors: &str) -> String {
         .iter()
         .any(|text| errors.contains(text));
     if is_denied {
-        return "An administrator password is required.".to_owned();
+        return tr!("An administrator password is required.").to_owned();
     }
     let mut lines = errors.lines().map(str::trim);
     let line = lines.rfind(|l| !l.is_empty());
-    line.unwrap_or("Unknown error").to_owned()
+    line.unwrap_or(tr!("Unknown error")).to_owned()
 }
 
 /// Who is there on this computer
@@ -147,12 +148,12 @@ impl System {
         if cfg!(target_os = "macos") {
             return match change {
                 Change::Settings => mac::open_settings(),
-                _ => Err("Use System Settings to change the firewall.".to_owned()),
+                _ => Err(tr!("Use System Settings to change the firewall.").to_owned()),
             };
         }
         if *change == Change::StartApps {
             let unit = OPENSNITCH.into_iter().find(|u| has_unit(u));
-            return systemctl(true, unit.ok_or("OpenSnitch isn’t installed.")?);
+            return systemctl(true, unit.ok_or(tr!("OpenSnitch isn’t installed."))?);
         }
         match self.firewalld() {
             Some(firewalld) => match change {

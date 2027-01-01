@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/components/src/look.rs
+msgid "It’s part of your system."
+msgstr "Це частина вашої системи."
+
+#: services/components/src/look.rs
+msgid "It isn’t installed."
+msgstr "Це не встановлено."
+
+#: services/components/src/look.rs
+msgid "It wasn’t installed by a known package manager."
+msgstr "Це встановлено не відомим менеджером пакетів."
+
+#: services/components/src/look.rs
+msgid "Other software requires it: {name}."
+msgstr "Це потрібно іншим програмам: {name}."
+
+#: services/components/src/look.rs
+#: services/components/src/main.rs
+msgid "Run this command in a terminal: {command}"
+msgstr "Виконайте цю команду в терміналі: {command}"
+
+#: services/components/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "Ще {count}"
+msgstr[1] "Ще {count}"
+msgstr[2] "Ще {count}"
+
+#: services/components/src/main.rs
+msgid "The package manager can’t be found."
+msgstr "Менеджер пакетів не знайдено."
+
+#: services/components/src/main.rs
+msgid "Removing…"
+msgstr "Видалення…"
+
+#: services/components/src/main.rs
+msgid "There is no version for this computer."
+msgstr "Для цього комп’ютера немає версії."
+
+#: services/components/src/main.rs
+msgid "It’s used by {app} to {purpose}. You can install it again at any time."
+msgstr "Це використовує програма «{app}», щоб {purpose}. Ви зможете будь-коли встановити це знову."
+
+#: services/components/src/main.rs
+msgid "This also removes {name}."
+msgstr "Також буде прибрано: {name}."
+
+#: services/components/src/main.rs
+msgid "Packages that were installed with it aren’t removed."
+msgstr "Пакети, установлені разом із цим, не буде прибрано."
+
+#: services/components/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "Прибрати «{name}»?"
+
+#: services/components/src/main.rs
+msgid "It isn’t one of the components that can be installed here, so you can’t get it back here."
+msgstr "Це не один із компонентів, які можна встановити тут, тож повернути його звідси не вийде."
+
+#: services/components/src/main.rs
+msgid "Couldn’t install “{name}”"
+msgstr "Не вдалося встановити «{name}»"
+
+#: services/components/src/main.rs
+msgid "Couldn’t remove “{name}”"
+msgstr "Не вдалося прибрати «{name}»"
+
+#: services/components/src/main.rs
+msgid "Wait until the current installation has finished."
+msgstr "Зачекайте, доки завершиться поточне встановлення."
+
+#: services/components/src/main.rs
+msgid "Removing {name}"
+msgstr "Прибирання «{name}»"
+
+#: services/components/src/main.rs
+msgid "The program that uses it isn’t running."
+msgstr "Програма, яка це використовує, не працює."
+
+#: services/components/src/managers.rs
+msgid "Couldn’t check whether other software requires it: {manager} isn’t responding."
+msgstr "Не вдалося перевірити, чи це потрібно іншим програмам: {manager} не відповідає."

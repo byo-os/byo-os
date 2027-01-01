@@ -12,6 +12,7 @@ use byo_kit::empty::Empty;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::{form, formats};
+use byo_kit::{tr, tr_later};
 
 use crate::actions::ACTIONS;
 use crate::features::{self, Allow, End, Feature, Grant, SECTIONS};
@@ -30,10 +31,10 @@ pub const SERVER: &str = "sf:server.rack fd:network-server";
 
 /// When the passphrase for remote access is asked for
 pub const WHEN: [(&str, &str); 4] = [
-    ("once", "Once for each device"),
-    ("month", "After 30 days"),
-    ("always", "Every time"),
-    ("here", "Only at the computer itself"),
+    ("once", tr_later!("Once for each device")),
+    ("month", tr_later!("After 30 days")),
+    ("always", tr_later!("Every time")),
+    ("here", tr_later!("Only at the computer itself")),
 ];
 
 const MUTED: &str = "text-sm text-fg-muted shrink-0";
@@ -44,7 +45,7 @@ impl Pages {
         let model = &self.model;
         let Some(account) = &model.account else {
             let nothing =
-                Empty::new("The service for connected devices isn’t running").icon(DEVICES);
+                Empty::new(tr!("The service for connected devices isn’t running")).icon(DEVICES);
             return vec![nothing.part("dp-nothing")];
         };
         if account.state != "ready" {
@@ -76,8 +77,8 @@ impl Pages {
 
     /// The switch that pauses everything between this device and others. For a card of the app
     pub fn pause_row(&self, page: &mut Page) {
-        let label = "Pause sharing with this device";
-        let note = "It appears offline to all others, which can still share with each other";
+        let label = tr!("Pause sharing with this device");
+        let note = tr!("It appears offline to all others, which can still share with each other");
         form::row("dp-pause", label, note, page, |page| {
             form::switch("dp-pause", self.is_paused(), page);
         });
@@ -105,14 +106,14 @@ impl Pages {
             return;
         };
         let (note, label) = match left(self, account.receiving) {
-            Some(left) => (formats::left(left as f64).unwrap_or_default(), "Stop"),
+            Some(left) => (formats::left(left as f64).unwrap_or_default(), tr!("Stop")),
             None => (
-                "For files from someone who isn’t one of your contacts. You’re always asked."
+                tr!("For files from someone who isn’t one of your contacts. You’re always asked.")
                     .to_owned(),
-                "Allow for 10 Minutes",
+                tr!("Allow for 10 Minutes"),
             ),
         };
-        let title = "Receive from anyone nearby";
+        let title = tr!("Receive from anyone nearby");
         form::wide_row("dp-receive", title, &note, page, |page| {
             small(self, "receive", label, page);
         });
@@ -174,9 +175,13 @@ pub fn chevron(id: &str, page: &mut Page) {
         &format!("{id}-more"),
         "relative flex-none w-3 h-3",
         |page| {
-            let class = "absolute left-0 top-[2px] w-2 h-2 border-t-[1.5px] border-r-[1.5px] \
-                     border-fg-faint rotate-45";
-            page.view(&format!("{id}-more-line"), class, |_| ());
+            let sides = match byo_kit::localized::is_mirrored() {
+                true => "right-0 border-l-[1.5px] -rotate-45",
+                false => "left-0 border-r-[1.5px] rotate-45",
+            };
+            let class =
+                format!("absolute top-[2px] w-2 h-2 border-t-[1.5px] border-fg-faint {sides}");
+            page.view(&format!("{id}-more-line"), &class, |_| ());
         },
     );
 }

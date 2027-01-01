@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "文字欄位"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "按鍵"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "慢速指標"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "一般指標"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "快速指標"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "觸控板"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "選擇裝置"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "沒有裝置"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "加入裝置即可從這裡控制。"
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "正在重新連接…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "連線速度慢"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "輸入或聽寫文字"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "向左"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "向下"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "向上"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "向右"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "上一個"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "播放或暫停"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "下一個"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "靜音"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "調低音量"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "調高音量"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "選擇裝置"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "正在等待「{device}」的許可"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "「{device}」已鎖定"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "請將它解鎖來繼續。"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "「{device}」不允許此操作"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "請在該裝置的設定中允許這部裝置控制它。"
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "已在「{device}」上停止"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "另一部裝置正在控制「{device}」"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "正在等待「{device}」"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "無法連接「{device}」"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "正在連接「{device}」…"

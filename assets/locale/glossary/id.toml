@@ -1,0 +1,1403 @@
+# Sources used:
+# - https://support.apple.com/id-id/guide/mac-help/mchlp2919/mac (Mac User Guide, contents)
+# - https://support.apple.com/id-id/102650 (Mac keyboard shortcuts)
+# - Microsoft Indonesian Style Guide, https://download.microsoft.com/download/c/2/8/c2804555-f6ed-4db9-9e3b-ddf754159bd3/ind-idn-StyleGuide.pdf
+# - https://gitlab.gnome.org/GNOME/{nautilus,gtk,gnome-control-center,gnome-text-editor,gnome-software} (po/id.po)
+
+language = "id"
+name = "Bahasa Indonesia"
+
+[style]
+address = "“Anda”, always capitalized, and not more often than needed. Buttons and menu items are bare verbs: “Simpan”, “Batal”, not “Menyimpan”"
+capitals = "Title Case for menus, buttons and titles, as on macOS (“Simpan Sebagai…”), but “di”, “ke”, “dari”, “dan”, “atau”, “untuk”, “dengan” in lower case inside; sentence case elsewhere"
+quotes = "“ ”, with ‘ ’ inside"
+punctuation = "As in English. “…” without a space before it. A period only after whole sentences"
+numbers = "1.234,5; 50%; 12 MB"
+latin = "Brand and protocol names stay as they are. Prefixes on a foreign word take a hyphen (“di-zip”)"
+plurals = "One form. Don’t double a noun after a number or to mean several unless it would be unclear: “{n} file”, not “{n} file-file”"
+gender = "No grammatical gender; “dia” or “mereka” for people"
+other = "Standard spelling (KBBI, EYD), but prefer the word people know over a rare coinage. “di” is separate as a preposition (“di sini”) and attached as a passive prefix (“disimpan”). Don’t translate “your” each time"
+plural_forms = "nplurals=1; plural=0;"
+
+[[term]]
+en = "File"
+to = "File"
+avoid = ["Berkas"]
+note = "Apple, Google and Windows say File"
+
+[[term]]
+en = "Edit"
+to = "Edit"
+avoid = ["Sunting"]
+
+[[term]]
+en = "View"
+to = "Lihat"
+avoid = ["Tilik", "Tampilan"]
+note = "Apple’s menu is “Tampilan”"
+
+[[term]]
+en = "Window"
+to = "Jendela"
+
+[[term]]
+en = "Help"
+to = "Bantuan"
+
+[[term]]
+en = "Go"
+to = "Buka"
+avoid = ["Pergi"]
+
+[[term]]
+en = "Folder"
+to = "Folder"
+
+[[term]]
+en = "Document"
+to = "Dokumen"
+
+[[term]]
+en = "Desktop"
+to = "Desktop"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+
+[[term]]
+en = "Taskbar"
+to = "Bilah Tugas"
+
+[[term]]
+en = "Menu"
+to = "Menu"
+
+[[term]]
+en = "Menu bar"
+to = "Bar Menu"
+avoid = ["Bilah menu"]
+note = "Apple’s “bar”, also in Bar Alat and Bar Samping"
+
+[[term]]
+en = "Toolbar"
+to = "Bar Alat"
+avoid = ["Bilah alat"]
+
+[[term]]
+en = "Sidebar"
+to = "Bar Samping"
+avoid = ["Bilah sisi"]
+
+[[term]]
+en = "Tab"
+to = "Tab"
+
+[[term]]
+en = "Button"
+to = "Tombol"
+
+[[term]]
+en = "Checkbox"
+to = "Kotak Centang"
+
+[[term]]
+en = "Slider"
+to = "Penggeser"
+
+[[term]]
+en = "Field"
+to = "Bidang"
+avoid = ["Ruas"]
+
+[[term]]
+en = "Dialog"
+to = "Dialog"
+
+[[term]]
+en = "Notification"
+to = "Pemberitahuan"
+avoid = ["Notifikasi"]
+note = "Apple writes both; we say Pemberitahuan"
+
+[[term]]
+en = "Alert"
+to = "Peringatan"
+
+[[term]]
+en = "Shortcut"
+to = "Pintasan"
+
+[[term]]
+en = "Setting"
+to = "Pengaturan"
+
+[[term]]
+en = "Settings"
+to = "Pengaturan"
+
+[[term]]
+en = "Defaults"
+to = "Default"
+avoid = ["Bawaan", "Baku"]
+note = "Restore Defaults: “Pulihkan Default”"
+
+[[term]]
+en = "Preferences"
+to = "Preferensi"
+
+[[term]]
+en = "Appearance"
+to = "Penampilan"
+avoid = ["Tampilan"]
+note = "“Tampilan” is the View menu and Display"
+
+[[term]]
+en = "Theme"
+to = "Tema"
+
+[[term]]
+en = "Accent color"
+to = "Warna Aksen"
+
+[[term]]
+en = "Wallpaper"
+to = "Gambar Desktop"
+avoid = ["Kertas dinding"]
+note = "Apple says “gambar desktop”; “wallpaper” is also understood"
+
+[[term]]
+en = "Icon"
+to = "Ikon"
+
+[[term]]
+en = "Font"
+to = "Font"
+avoid = ["Fonta", "Fon"]
+
+[[term]]
+en = "Typeface"
+to = "Jenis Huruf"
+
+[[term]]
+en = "Bold"
+to = "Tebal"
+
+[[term]]
+en = "Italic"
+to = "Miring"
+
+[[term]]
+en = "Underline"
+to = "Garis Bawah"
+
+[[term]]
+en = "Clipboard"
+to = "Papan Klip"
+
+[[term]]
+en = "Cut"
+to = "Potong"
+
+[[term]]
+en = "Copy"
+to = "Salin"
+
+[[term]]
+en = "Paste"
+to = "Tempel"
+
+[[term]]
+en = "Undo"
+to = "Urungkan"
+avoid = ["Batalkan", "Tak Jadi"]
+
+[[term]]
+en = "Redo"
+to = "Ulangi"
+avoid = ["Jadi Lagi"]
+
+[[term]]
+en = "Select"
+to = "Pilih"
+
+[[term]]
+en = "Select All"
+to = "Pilih Semua"
+
+[[term]]
+en = "Find"
+to = "Cari"
+avoid = ["Temukan"]
+
+[[term]]
+en = "Replace"
+to = "Ganti"
+avoid = ["Timpa"]
+
+[[term]]
+en = "Search"
+to = "Cari"
+
+[[term]]
+en = "Filter"
+to = "Filter"
+avoid = ["Penyaring", "Saring"]
+
+[[term]]
+en = "Sort"
+to = "Urutkan"
+
+[[term]]
+en = "Delete"
+to = "Hapus"
+
+[[term]]
+en = "Remove"
+to = "Buang"
+avoid = ["Hapus"]
+note = "from a list; the item stays. Where “Buang” would sound like throwing away, “Hapus dari Daftar”"
+
+[[term]]
+en = "Move to Trash"
+to = "Pindahkan ke Tong Sampah"
+
+[[term]]
+en = "Trash"
+to = "Tong Sampah"
+avoid = ["Tempat Sampah", "Keranjang Sampah"]
+
+[[term]]
+en = "Empty Trash"
+to = "Kosongkan Tong Sampah"
+
+[[term]]
+en = "Restore"
+to = "Pulihkan"
+
+[[term]]
+en = "Rename"
+to = "Ganti Nama"
+avoid = ["Ubah Nama"]
+
+[[term]]
+en = "Duplicate"
+to = "Duplikat"
+avoid = ["Gandakan"]
+
+[[term]]
+en = "New"
+to = "Baru"
+
+[[term]]
+en = "Open"
+to = "Buka"
+
+[[term]]
+en = "Open With"
+to = "Buka Dengan"
+
+[[term]]
+en = "Close"
+to = "Tutup"
+
+[[term]]
+en = "Save"
+to = "Simpan"
+
+[[term]]
+en = "Save As…"
+to = "Simpan Sebagai…"
+
+[[term]]
+en = "Don't Save"
+to = "Jangan Simpan"
+
+[[term]]
+en = "Cancel"
+to = "Batal"
+avoid = ["Batalkan"]
+
+[[term]]
+en = "OK"
+to = "OK"
+avoid = ["Oke"]
+
+[[term]]
+en = "Done"
+to = "Selesai"
+
+[[term]]
+en = "Apply"
+to = "Terapkan"
+
+[[term]]
+en = "Add"
+to = "Tambah"
+
+[[term]]
+en = "Create"
+to = "Buat"
+
+[[term]]
+en = "Continue"
+to = "Lanjutkan"
+
+[[term]]
+en = "Skip"
+to = "Lewati"
+
+[[term]]
+en = "Back"
+to = "Kembali"
+
+[[term]]
+en = "Next"
+to = "Berikutnya"
+avoid = ["Selanjutnya"]
+
+[[term]]
+en = "Previous"
+to = "Sebelumnya"
+
+[[term]]
+en = "Quit"
+to = "Keluar"
+
+[[term]]
+en = "Force Quit"
+to = "Paksa Keluar"
+avoid = ["Tutup Paksa"]
+
+[[term]]
+en = "Restart"
+to = "Mulai Ulang"
+avoid = ["Nyalakan Ulang"]
+
+[[term]]
+en = "Shut Down"
+to = "Matikan"
+
+[[term]]
+en = "Sleep"
+to = "Tidur"
+note = "“Mode Tidur” as a noun"
+
+[[term]]
+en = "Lock Screen"
+to = "Kunci Layar"
+
+[[term]]
+en = "Log In"
+to = "Masuk"
+
+[[term]]
+en = "Log Out"
+to = "Keluar"
+note = "Log Out; “Keluar” is also Quit: add “dari Akun” where both occur"
+
+[[term]]
+en = "User"
+to = "Pengguna"
+
+[[term]]
+en = "Account"
+to = "Akun"
+
+[[term]]
+en = "Administrator"
+to = "Administrator"
+
+[[term]]
+en = "Guest"
+to = "Tamu"
+
+[[term]]
+en = "Password"
+to = "Kata Sandi"
+avoid = ["Password"]
+
+[[term]]
+en = "Passkey"
+to = "Kunci Sandi"
+avoid = ["Passkey"]
+
+[[term]]
+en = "Username"
+to = "Nama Pengguna"
+
+[[term]]
+en = "Email"
+to = "Email"
+avoid = ["Surel"]
+
+[[term]]
+en = "Email address"
+to = "Alamat Email"
+
+[[term]]
+en = "Mailbox"
+to = "Kotak Surat"
+
+[[term]]
+en = "Inbox"
+to = "Kotak Masuk"
+
+[[term]]
+en = "Drafts"
+to = "Draf"
+
+[[term]]
+en = "Sent"
+to = "Terkirim"
+
+[[term]]
+en = "Junk"
+to = "Sampah"
+avoid = ["Spam"]
+note = "junk mail; “Tong Sampah” is the Trash"
+
+[[term]]
+en = "Attachment"
+to = "Lampiran"
+
+[[term]]
+en = "Reply"
+to = "Balas"
+
+[[term]]
+en = "Forward"
+to = "Teruskan"
+
+[[term]]
+en = "Message"
+to = "Pesan"
+
+[[term]]
+en = "Chat"
+to = "Obrolan"
+avoid = ["Chat"]
+
+[[term]]
+en = "Contact"
+to = "Kontak"
+
+[[term]]
+en = "Group"
+to = "Grup"
+avoid = ["Kelompok"]
+
+[[term]]
+en = "Invite"
+to = "Undang"
+
+[[term]]
+en = "Share"
+to = "Bagikan"
+
+[[term]]
+en = "Shared"
+to = "Dibagikan"
+
+[[term]]
+en = "Link"
+to = "Tautan"
+avoid = ["Link"]
+note = "address"
+
+[[term]]
+en = "Link"
+to = "Tautkan"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "Perangkat"
+avoid = ["Peranti"]
+
+[[term]]
+en = "Computer"
+to = "Komputer"
+
+[[term]]
+en = "Phone"
+to = "Telepon"
+avoid = ["Ponsel"]
+note = "“ponsel” for a mobile phone is fine in sentences"
+
+[[term]]
+en = "Tablet"
+to = "Tablet"
+
+[[term]]
+en = "Display"
+to = "Layar"
+note = "the monitor: “monitor” where it differs from Screen"
+
+[[term]]
+en = "Screen"
+to = "Layar"
+
+[[term]]
+en = "Resolution"
+to = "Resolusi"
+
+[[term]]
+en = "Brightness"
+to = "Kecerahan"
+
+[[term]]
+en = "Battery"
+to = "Baterai"
+
+[[term]]
+en = "Charging"
+to = "Mengisi Daya"
+
+[[term]]
+en = "Power"
+to = "Daya"
+
+[[term]]
+en = "Network"
+to = "Jaringan"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "Sambungkan"
+avoid = ["Hubungkan"]
+
+[[term]]
+en = "Disconnect"
+to = "Putuskan Sambungan"
+
+[[term]]
+en = "Connected"
+to = "Tersambung"
+avoid = ["Terhubung"]
+
+[[term]]
+en = "Offline"
+to = "Luring"
+avoid = ["Offline"]
+
+[[term]]
+en = "Airplane mode"
+to = "Mode Pesawat"
+
+[[term]]
+en = "Hotspot"
+to = "Hotspot"
+
+[[term]]
+en = "Router"
+to = "Router"
+avoid = ["Perute"]
+
+[[term]]
+en = "Server"
+to = "Server"
+avoid = ["Peladen"]
+
+[[term]]
+en = "Address"
+to = "Alamat"
+
+[[term]]
+en = "Port"
+to = "Port"
+avoid = ["Porta"]
+
+[[term]]
+en = "Proxy"
+to = "Proxy"
+avoid = ["Proksi"]
+
+[[term]]
+en = "Firewall"
+to = "Firewall"
+avoid = ["Tembok api"]
+
+[[term]]
+en = "Permission"
+to = "Izin"
+
+[[term]]
+en = "Allow"
+to = "Izinkan"
+
+[[term]]
+en = "Don't Allow"
+to = "Jangan Izinkan"
+
+[[term]]
+en = "Allow Once"
+to = "Izinkan Sekali"
+
+[[term]]
+en = "Block"
+to = "Blokir"
+
+[[term]]
+en = "Privacy"
+to = "Privasi"
+
+[[term]]
+en = "Security"
+to = "Keamanan"
+
+[[term]]
+en = "Encryption"
+to = "Enkripsi"
+
+[[term]]
+en = "Encrypted"
+to = "Terenkripsi"
+
+[[term]]
+en = "Certificate"
+to = "Sertifikat"
+
+[[term]]
+en = "Key"
+to = "Kunci"
+
+[[term]]
+en = "Fingerprint"
+to = "Sidik Jari"
+
+[[term]]
+en = "Update"
+to = "Pembaruan"
+avoid = ["Pemutakhiran"]
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "Perbarui"
+avoid = ["Mutakhirkan"]
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "Instal"
+avoid = ["Pasang"]
+
+[[term]]
+en = "Uninstall"
+to = "Copot"
+avoid = ["Hapus pemasangan"]
+note = "uninstall; Apple’s “copot”"
+
+[[term]]
+en = "Version"
+to = "Versi"
+
+[[term]]
+en = "Download"
+to = "Unduhan"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "Unduh"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "Unggah"
+
+[[term]]
+en = "Downloads"
+to = "Unduhan"
+
+[[term]]
+en = "Sync"
+to = "Selaraskan"
+avoid = ["Sinkronkan"]
+note = "noun: Penyelarasan"
+
+[[term]]
+en = "Backup"
+to = "Cadangan"
+
+[[term]]
+en = "Back Up"
+to = "Cadangkan"
+
+[[term]]
+en = "Disk"
+to = "Disk"
+avoid = ["Cakram"]
+
+[[term]]
+en = "Drive"
+to = "Drive"
+
+[[term]]
+en = "Volume"
+to = "Volume"
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "Volume"
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "Partisi"
+
+[[term]]
+en = "Format"
+to = "Format"
+
+[[term]]
+en = "Erase"
+to = "Hapus"
+note = "erase a disk"
+
+[[term]]
+en = "Mount"
+to = "Pasang"
+avoid = ["Kait"]
+note = "mount a volume"
+
+[[term]]
+en = "Eject"
+to = "Keluarkan"
+
+[[term]]
+en = "Storage"
+to = "Penyimpanan"
+
+[[term]]
+en = "Memory"
+to = "Memori"
+
+[[term]]
+en = "Processor"
+to = "Prosesor"
+
+[[term]]
+en = "Graphics"
+to = "Grafis"
+avoid = ["Grafik"]
+
+[[term]]
+en = "Process"
+to = "Proses"
+
+[[term]]
+en = "Task"
+to = "Tugas"
+
+[[term]]
+en = "App"
+to = "Aplikasi"
+note = "Apple writes “app”; we say aplikasi, as Windows, Android and people do"
+
+[[term]]
+en = "Application"
+to = "Aplikasi"
+
+[[term]]
+en = "Service"
+to = "Layanan"
+
+[[term]]
+en = "Component"
+to = "Komponen"
+
+[[term]]
+en = "Extension"
+to = "Ekstensi"
+
+[[term]]
+en = "Browser"
+to = "Browser"
+avoid = ["Peramban"]
+
+[[term]]
+en = "Website"
+to = "Situs Web"
+
+[[term]]
+en = "Web page"
+to = "Halaman Web"
+
+[[term]]
+en = "Bookmark"
+to = "Markah"
+avoid = ["Penanda"]
+
+[[term]]
+en = "History"
+to = "Riwayat"
+avoid = ["Sejarah"]
+
+[[term]]
+en = "Private window"
+to = "Jendela Pribadi"
+
+[[term]]
+en = "Cookie"
+to = "Cookie"
+
+[[term]]
+en = "Reload"
+to = "Muat Ulang"
+
+[[term]]
+en = "Home page"
+to = "Halaman Utama"
+avoid = ["Beranda"]
+
+[[term]]
+en = "Address bar"
+to = "Bar Alamat"
+
+[[term]]
+en = "Terminal"
+to = "Terminal"
+
+[[term]]
+en = "Command"
+to = "Perintah"
+
+[[term]]
+en = "Console"
+to = "Konsol"
+
+[[term]]
+en = "Log"
+to = "Log"
+
+[[term]]
+en = "Error"
+to = "Kesalahan"
+avoid = ["Galat"]
+note = "Apple’s and Windows’ word"
+
+[[term]]
+en = "Warning"
+to = "Peringatan"
+
+[[term]]
+en = "Crash"
+to = "Kerusakan"
+note = "a crash: “ditutup tiba-tiba” reads best in sentences"
+
+[[term]]
+en = "Report"
+to = "Laporan"
+
+[[term]]
+en = "Feedback"
+to = "Umpan Balik"
+
+[[term]]
+en = "License"
+to = "Lisensi"
+
+[[term]]
+en = "Source code"
+to = "Kode Sumber"
+
+[[term]]
+en = "Repository"
+to = "Repositori"
+
+[[term]]
+en = "Branch"
+to = "Cabang"
+
+[[term]]
+en = "Commit"
+to = "Commit"
+
+[[term]]
+en = "Merge"
+to = "Gabungkan"
+
+[[term]]
+en = "Conflict"
+to = "Konflik"
+
+[[term]]
+en = "Container"
+to = "Kontainer"
+
+[[term]]
+en = "Virtual machine"
+to = "Mesin Virtual"
+
+[[term]]
+en = "Image"
+to = "Image"
+avoid = ["Gambar", "Citra"]
+note = "of a container or disk. image of a disk or container"
+
+[[term]]
+en = "Snapshot"
+to = "Snapshot"
+
+[[term]]
+en = "Photo"
+to = "Foto"
+
+[[term]]
+en = "Picture"
+to = "Gambar"
+
+[[term]]
+en = "Image"
+to = "Gambar"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "Video"
+
+[[term]]
+en = "Album"
+to = "Album"
+
+[[term]]
+en = "Camera"
+to = "Kamera"
+
+[[term]]
+en = "Microphone"
+to = "Mikrofon"
+
+[[term]]
+en = "Screenshot"
+to = "Tangkapan Layar"
+avoid = ["Cuplikan layar"]
+
+[[term]]
+en = "Screen recording"
+to = "Rekaman Layar"
+
+[[term]]
+en = "Record"
+to = "Rekam"
+
+[[term]]
+en = "Recording"
+to = "Rekaman"
+
+[[term]]
+en = "Crop"
+to = "Pangkas"
+avoid = ["Potong"]
+note = "“Potong” is Cut"
+
+[[term]]
+en = "Rotate"
+to = "Putar"
+
+[[term]]
+en = "Flip"
+to = "Balik"
+
+[[term]]
+en = "Zoom In"
+to = "Perbesar"
+
+[[term]]
+en = "Zoom Out"
+to = "Perkecil"
+
+[[term]]
+en = "Full Screen"
+to = "Layar Penuh"
+
+[[term]]
+en = "Play"
+to = "Putar"
+avoid = ["Mainkan"]
+
+[[term]]
+en = "Pause"
+to = "Jeda"
+
+[[term]]
+en = "Stop"
+to = "Hentikan"
+
+[[term]]
+en = "Mute"
+to = "Bisukan"
+
+[[term]]
+en = "Playlist"
+to = "Daftar Putar"
+
+[[term]]
+en = "Episode"
+to = "Episode"
+
+[[term]]
+en = "Podcast"
+to = "Podcast"
+avoid = ["Siniar"]
+
+[[term]]
+en = "Audiobook"
+to = "Buku Audio"
+
+[[term]]
+en = "Chapter"
+to = "Bab"
+
+[[term]]
+en = "Feed"
+to = "Umpan"
+avoid = ["Asupan"]
+
+[[term]]
+en = "Article"
+to = "Artikel"
+
+[[term]]
+en = "Book"
+to = "Buku"
+
+[[term]]
+en = "Dictionary"
+to = "Kamus"
+
+[[term]]
+en = "Translation"
+to = "Terjemahan"
+
+[[term]]
+en = "Calendar"
+to = "Kalender"
+
+[[term]]
+en = "Event"
+to = "Acara"
+avoid = ["Peristiwa"]
+
+[[term]]
+en = "Reminder"
+to = "Pengingat"
+
+[[term]]
+en = "Due date"
+to = "Tenggat"
+
+[[term]]
+en = "List"
+to = "Daftar"
+
+[[term]]
+en = "Note"
+to = "Catatan"
+
+[[term]]
+en = "Spreadsheet"
+to = "Spreadsheet"
+avoid = ["Lembar sebar"]
+
+[[term]]
+en = "Table"
+to = "Tabel"
+
+[[term]]
+en = "Row"
+to = "Baris"
+
+[[term]]
+en = "Column"
+to = "Kolom"
+
+[[term]]
+en = "Cell"
+to = "Sel"
+
+[[term]]
+en = "Page"
+to = "Halaman"
+
+[[term]]
+en = "Print"
+to = "Cetak"
+
+[[term]]
+en = "Printer"
+to = "Printer"
+avoid = ["Pencetak"]
+
+[[term]]
+en = "Scanner"
+to = "Pemindai"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "Lokasi"
+
+[[term]]
+en = "Map"
+to = "Peta"
+
+[[term]]
+en = "Directions"
+to = "Petunjuk Arah"
+
+[[term]]
+en = "Weather"
+to = "Cuaca"
+
+[[term]]
+en = "Forecast"
+to = "Prakiraan"
+
+[[term]]
+en = "Temperature"
+to = "Suhu"
+
+[[term]]
+en = "Language"
+to = "Bahasa"
+
+[[term]]
+en = "Region"
+to = "Wilayah"
+
+[[term]]
+en = "Time zone"
+to = "Zona Waktu"
+
+[[term]]
+en = "Keyboard"
+to = "Papan Ketik"
+avoid = ["Keyboard"]
+
+[[term]]
+en = "Keyboard layout"
+to = "Tata Letak Papan Ketik"
+
+[[term]]
+en = "Input method"
+to = "Metode Input"
+avoid = ["Metode Masukan"]
+
+[[term]]
+en = "Mouse"
+to = "Mouse"
+avoid = ["Tetikus"]
+
+[[term]]
+en = "Trackpad"
+to = "Trackpad"
+
+[[term]]
+en = "Pointer"
+to = "Penunjuk"
+
+[[term]]
+en = "Scroll"
+to = "Gulir"
+
+[[term]]
+en = "Scroll bar"
+to = "Bar Gulir"
+avoid = ["Bilah gulir"]
+
+[[term]]
+en = "Click"
+to = "Klik"
+
+[[term]]
+en = "Double-click"
+to = "Klik Dua Kali"
+avoid = ["Klik ganda"]
+
+[[term]]
+en = "Drag"
+to = "Seret"
+
+[[term]]
+en = "Drop"
+to = "Lepaskan"
+avoid = ["Jatuhkan"]
+
+[[term]]
+en = "Accessibility"
+to = "Aksesibilitas"
+
+[[term]]
+en = "Contrast"
+to = "Kontras"
+
+[[term]]
+en = "Dark"
+to = "Gelap"
+
+[[term]]
+en = "Light"
+to = "Terang"
+
+[[term]]
+en = "Automatic"
+to = "Otomatis"
+
+[[term]]
+en = "On"
+to = "Nyala"
+avoid = ["Hidup"]
+
+[[term]]
+en = "Off"
+to = "Mati"
+
+[[term]]
+en = "Enabled"
+to = "Aktif"
+
+[[term]]
+en = "Disabled"
+to = "Nonaktif"
+
+[[term]]
+en = "None"
+to = "Tidak Ada"
+avoid = ["Nihil"]
+
+[[term]]
+en = "All"
+to = "Semua"
+
+[[term]]
+en = "Other"
+to = "Lainnya"
+
+[[term]]
+en = "Unknown"
+to = "Tidak Diketahui"
+
+[[term]]
+en = "Untitled"
+to = "Tanpa Judul"
+
+[[term]]
+en = "Loading…"
+to = "Memuat…"
+
+[[term]]
+en = "Waiting…"
+to = "Menunggu…"
+
+[[term]]
+en = "Progress"
+to = "Kemajuan"
+avoid = ["Progres"]
+
+[[term]]
+en = "Agent"
+to = "Agen"
+
+[[term]]
+en = "Assistant"
+to = "Asisten"
+
+[[term]]
+en = "Model"
+to = "Model"
+
+[[term]]
+en = "Prompt"
+to = "Prompt"
+
+[[term]]
+en = "Provider"
+to = "Penyedia"
+
+[[term]]
+en = "API key"
+to = "Kunci API"
+
+[[term]]
+en = "Plug-in"
+to = "Plug-in"
+avoid = ["Pengaya"]
+
+[[term]]
+en = "Pin"
+to = "Sematkan"
+
+[[term]]
+en = "Archive"
+to = "Arsip"
+
+[[term]]
+en = "Extract"
+to = "Ekstrak"
+
+[[term]]
+en = "Compress"
+to = "Kompres"
+
+[[term]]
+en = "Torrent"
+to = "Torrent"
+
+[[term]]
+en = "Seed"
+to = "Seed"
+avoid = ["Benih"]
+note = "to seed: keep sharing after the download"
+
+[[term]]
+en = "Peer"
+to = "Peer"
+
+[[term]]
+en = "Shelf"
+to = "Rak"
+
+[[term]]
+en = "Workspace"
+to = "Ruang Kerja"
+
+[[term]]
+en = "Gallery"
+to = "Galeri"
+
+[[term]]
+en = "Draft"
+to = "Draf"
+
+[[term]]
+en = "Template"
+to = "Templat"
+
+[[term]]
+en = "Glossary"
+to = "Glosarium"
+
+[[term]]
+en = "String"
+to = "String"
+avoid = ["Untai"]
+
+[[term]]
+en = "Fuzzy"
+to = "Perlu Ditinjau"
+avoid = ["Kabur"]

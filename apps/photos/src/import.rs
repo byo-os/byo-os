@@ -8,6 +8,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use byo_kit::files::names;
+use byo_kit::tr;
 use jiff::civil::DateTime;
 
 use crate::scan::Photo;
@@ -132,8 +133,8 @@ pub fn run(photos: &[Photo], to: &Path, folders: Folders, stop: &AtomicBool, tel
                 let is_full = e.kind() == io::ErrorKind::StorageFull;
                 let why = byo_kit::trash::describe(&e);
                 trouble.get_or_insert(match is_full {
-                    true => "There isn’t enough free space.".to_owned(),
-                    false => format!("“{}” can’t be copied. {why}", photo.name()),
+                    true => tr!("There isn’t enough free space.").to_owned(),
+                    false => tr!("“{name}” can’t be copied. {why}", name = photo.name(), why),
                 });
                 if is_full || !to.is_dir() {
                     break;

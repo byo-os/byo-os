@@ -8,6 +8,7 @@ use serde_json::{Value, json};
 use crate::geometry::{self, Rect, Turn};
 use crate::media::Library;
 use crate::time::{Rate, SECOND, Time};
+use byo_kit::tr;
 
 /// How fast and slow something can be, in percent. What plays videos here can't do more.
 pub const SPEEDS: (i64, i64) = (25, 400);
@@ -457,10 +458,10 @@ impl Project {
             Some(VERSION) => {}
             Some(_) => {
                 return Err(
-                    "This project was created by a newer version of Video Editor.".to_owned(),
+                    tr!("This project was created by a newer version of Video Editor.").to_owned(),
                 );
             }
-            None => return Err("This isn’t a Video Editor project.".to_owned()),
+            None => return Err(tr!("This isn’t a Video Editor project.").to_owned()),
         }
         let unit = all["units-per-second"].as_i64().filter(|u| *u > 0);
         let unit = Rate::new(unit.unwrap_or(SECOND), 1);

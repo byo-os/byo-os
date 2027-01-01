@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/network-firewall/src/ask.rs
+msgid "Sending mail"
+msgstr "Mengirim email"
+
+#: services/network-firewall/src/ask.rs
+msgctxt "port"
+msgid "Time"
+msgstr "Waktu"
+
+#: services/network-firewall/src/ask.rs
+msgid "Encrypted DNS"
+msgstr "DNS terenkripsi"
+
+#: services/network-firewall/src/ask.rs
+msgid "{protocol} port {number}"
+msgstr "{protocol} port {number}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow an unknown program to connect to {to}?"
+msgstr "Izinkan program yang tidak dikenal menyambung ke {to}?"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow “{name}” to connect to {to}?"
+msgstr "Izinkan “{name}” menyambung ke {to}?"
+
+#. How long an answer counts: only this time
+#: services/network-firewall/src/ask.rs
+msgid "Once"
+msgstr "Sekali"
+
+#: services/network-firewall/src/ask.rs
+msgid "Until restart"
+msgstr "Hingga dimulai ulang"
+
+#: services/network-firewall/src/ask.rs
+msgid "Only connections to {to}"
+msgstr "Hanya sambungan ke {to}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allowed if you don’t answer"
+msgstr "Diizinkan jika Anda tidak menjawab"
+
+#: services/network-firewall/src/ask.rs
+msgid "Denied if you don’t answer"
+msgstr "Ditolak jika Anda tidak menjawab"
+
+#: services/network-firewall/src/ask.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "{count} permintaan lagi"
+
+#: services/network-firewall/src/ask.rs
+msgid "Deny"
+msgstr "Tolak"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld isn’t responding."
+msgstr "firewalld tidak merespons."
+
+#: services/network-firewall/src/firewalld.rs
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "An administrator password is required."
+msgstr "Kata sandi administrator diperlukan."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld doesn’t know this service."
+msgstr "firewalld tidak mengenal layanan ini."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "This port isn’t valid."
+msgstr "Port ini tidak valid."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld can’t do this."
+msgstr "firewalld tidak dapat melakukan ini."
+
+#: services/network-firewall/src/incoming.rs
+msgid "This system doesn’t use systemd."
+msgstr "Sistem ini tidak menggunakan systemd."
+
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "Unknown error"
+msgstr "Kesalahan tidak diketahui"
+
+#: services/network-firewall/src/incoming.rs
+msgid "Use System Settings to change the firewall."
+msgstr "Gunakan Pengaturan Sistem untuk mengubah firewall."
+
+#: services/network-firewall/src/incoming.rs
+msgid "OpenSnitch isn’t installed."
+msgstr "OpenSnitch belum diinstal."
+
+#: services/network-firewall/src/mac.rs
+msgid "System Settings couldn’t be opened."
+msgstr "Pengaturan Sistem tidak dapat dibuka."
+
+#: services/network-firewall/src/main.rs
+msgid "This zone doesn’t exist."
+msgstr "Zona ini tidak ada."
+
+#: services/network-firewall/src/main.rs
+msgid "This rule doesn’t exist anymore."
+msgstr "Aturan ini tidak ada lagi."
+
+#: services/network-firewall/src/main.rs
+msgid "“{typed}” isn’t a known service or port."
+msgstr "“{typed}” bukan layanan atau port yang dikenal."
+
+#: services/network-firewall/src/main.rs
+msgid "Another installation is in progress."
+msgstr "Penginstalan lain sedang berlangsung."
+
+#: services/network-firewall/src/main.rs
+msgid "OpenSnitch isn’t running."
+msgstr "OpenSnitch tidak berjalan."
+
+#: services/network-firewall/src/main.rs
+msgid "This connection isn’t in the list anymore."
+msgstr "Sambungan ini tidak ada lagi di daftar."
+
+#: services/network-firewall/src/main.rs
+msgid "The rule “{name}” blocks this. Turn it off first."
+msgstr "Aturan “{name}” memblokir ini. Matikan dahulu."
+
+#. these follow the name of an app in a rule for its connections, such as “curl to example.org, on port 443”
+#: services/network-firewall/src/snitch.rs
+msgid "to {data}"
+msgstr "ke {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to the network {data}"
+msgstr "ke jaringan {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on port {data}"
+msgstr "di port {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "with {protocol}"
+msgstr "dengan {protocol}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the command “{data}”"
+msgstr "untuk perintah “{data}”"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the user {data}"
+msgstr "untuk pengguna {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "over {data}"
+msgstr "melalui {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to hosts that match {data}"
+msgstr "ke host yang cocok dengan {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on the list {data}"
+msgstr "di daftar {data}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Forwarded: {rule}"
+msgstr "Diteruskan: {rule}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw isn’t installed."
+msgstr "ufw belum diinstal."
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw can’t do this."
+msgstr "ufw tidak dapat melakukan ini."
+
+#: services/network-firewall/src/ufw.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "Sistem Anda tidak memiliki cara untuk meminta kata sandi di sini."

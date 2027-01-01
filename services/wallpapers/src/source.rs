@@ -2,6 +2,7 @@
 //!
 //! Whoever adds one has to read its terms, and say in `WALLPAPERS.md` how they are met.
 
+use byo_kit::tr;
 use byo_kit::uri;
 use jiff::civil::Date;
 use serde::{Deserialize, Serialize};
@@ -35,6 +36,31 @@ pub struct Picture {
     /// Nothing of a painting is cut off, so it can have a border.
     #[serde(default)]
     pub is_art: bool,
+}
+
+/// What we call something that has no name is kept in English, and only translated once people see it.
+fn shown(text: &str) -> &str {
+    match text {
+        "Untitled" => tr!("Untitled"),
+        "Unknown artist" => tr!("Unknown artist"),
+        "Unknown author" => tr!("Unknown author"),
+        "Public domain" => tr!("Public domain"),
+        text => text,
+    }
+}
+
+impl Picture {
+    pub fn shown_title(&self) -> &str {
+        shown(&self.title)
+    }
+
+    pub fn shown_by(&self) -> &str {
+        shown(&self.by)
+    }
+
+    pub fn shown_license(&self) -> &str {
+        shown(&self.license)
+    }
 }
 
 /// Something in a list. Some lists only have numbers, and one has to ask for each.

@@ -1,0 +1,400 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "Ny konversation …"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "Bifoga filer …"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "Redigera senaste meddelandet"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "Konversation"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "Visa detaljer"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "Nästa konversation"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "Föregående konversation"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "Rulla till slutet"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "Chatt"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "Ny konversation"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "{count} medlem"
+msgstr[1] "{count} medlemmar"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "Inga konversationer"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Inga resultat för ”{text}”"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "Utkast: {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "Du"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "Meddelanden skickas till alla i den här gruppen."
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "Säg hej till {person}."
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "Inga meddelanden"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "Meddelanden kan inte visas eftersom tjänsten för dem inte körs."
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "Inte tillgängligt"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "Ingen konversation har markerats"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "Skriv till dina personer och grupper."
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "Lägg till person …"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "Lägg till en person för att skriva till hen."
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "Nya"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "Meddelandet har raderats"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "Meddelandet är inte tillgängligt"
+
+#. Shown at a message that was changed after it was sent
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "Redigerat"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "Skickar …"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "Inte sparat"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "Finns inte på den här enheten"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} nytt meddelande"
+msgstr[1] "{count} nya meddelanden"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "Du är inte längre med i gruppen."
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "Du kan inte längre skriva till {person}."
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "Redigera meddelande"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "Svara {person}"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "Skriv till {name}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "Bifoga filer"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "Reaktioner"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "Skicka till"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "Inga personer"
+
+#: apps/chat/src/draw.rs
+msgctxt "conversation"
+msgid "Start"
+msgstr "Starta"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "Ligger kvar överst i listan"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "Stänger av notiser för konversationen"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "Medlemmar"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "Visa grupp i Inställningar"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "Visa i Inställningar"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "Bilder och filer"
+
+#: apps/chat/src/draw.rs
+msgctxt "files"
+msgid "None yet"
+msgstr "Inga än"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "Det gick inte att ändra meddelandet"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "Det gick inte att skicka meddelandet"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "Komprimera en mapp för att skicka den."
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "Ett meddelande kan ha upp till 20 filer."
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "Allt kunde inte bifogas"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "Det gick inte att öppna objektet"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "Det gick inte att öppna Filer"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "Det gick inte att öppna Enheter"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "Det gick inte att spara filen"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "Svara"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "Lägg till reaktion …"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "Skicka igen"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "Enheterna för alla i gruppen ombeds också att radera det. Någon kan redan ha läst det. Du kan inte ångra den här åtgärden."
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "Den andra personens enheter ombeds också att radera det. Det kan redan ha lästs. Du kan inte ångra den här åtgärden."
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "Vill du radera det här meddelandet?"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "Det gick inte att lägga till reaktionen"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "Det gick inte att ändra konversationen"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "Det gick inte att radera meddelandet"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "Slå på ljudet"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "Markera som läst"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "Tjänsten för detta svarar inte."
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "Det gick inte att klistra in bilden"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "Det gick inte att spara: {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "Du: {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}, {second} och {count} till"
+msgstr[1] "{first}, {second} och {count} till"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} skriver …"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} skriver …"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "Väntar på de andra enheterna"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "Väntar på {people}"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "Skickat"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "Inte levererat till {people}"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "Inte levererat"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgctxt "state"
+msgid "Read"
+msgstr "Läst"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "Läst av {people}"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "Levererat"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "Skicka läskvitton"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "Om detta är av ser du inte andras läskvitton"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "Visa för andra när du skriver"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "Om detta är av ser du inte när andra skriver"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "Visa notiser"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "Spara bilder automatiskt"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "Upp till 20 MB vardera"
+
+#~ msgid "Start"
+#~ msgstr "Starta"
+
+#~ msgid "None yet"
+#~ msgstr "Inga än"
+
+#~ msgid "Read"
+#~ msgstr "Läst"

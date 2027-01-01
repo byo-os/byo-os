@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/components/src/look.rs
+msgid "It’s part of your system."
+msgstr "بخشی از سامانهٔ شماست."
+
+#: services/components/src/look.rs
+msgid "It isn’t installed."
+msgstr "نصب نیست."
+
+#: services/components/src/look.rs
+msgid "It wasn’t installed by a known package manager."
+msgstr "با مدیر بستهٔ شناخته‌شده‌ای نصب نشده است."
+
+#: services/components/src/look.rs
+msgid "Other software requires it: {name}."
+msgstr "نرم‌افزار دیگری به آن نیاز دارد: {name}."
+
+#: services/components/src/look.rs
+#: services/components/src/main.rs
+msgid "Run this command in a terminal: {command}"
+msgstr "این فرمان را در پایانه اجرا کنید: {command}"
+
+#: services/components/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} مورد دیگر"
+msgstr[1] "{count} مورد دیگر"
+
+#: services/components/src/main.rs
+msgid "The package manager can’t be found."
+msgstr "مدیر بسته یافت نشد."
+
+#: services/components/src/main.rs
+msgid "Removing…"
+msgstr "در حال برداشتن…"
+
+#: services/components/src/main.rs
+msgid "There is no version for this computer."
+msgstr "نسخه‌ای برای این رایانه وجود ندارد."
+
+#: services/components/src/main.rs
+msgid "It’s used by {app} to {purpose}. You can install it again at any time."
+msgstr "{app} از آن برای {purpose} استفاده می‌کند. هر زمان که بخواهید می‌توانید دوباره آن را نصب کنید."
+
+#: services/components/src/main.rs
+msgid "This also removes {name}."
+msgstr "این کار {name} را هم برمی‌دارد."
+
+#: services/components/src/main.rs
+msgid "Packages that were installed with it aren’t removed."
+msgstr "بسته‌هایی که همراه آن نصب شده‌اند برداشته نمی‌شوند."
+
+#: services/components/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "«{name}» برداشته شود؟"
+
+#: services/components/src/main.rs
+msgid "It isn’t one of the components that can be installed here, so you can’t get it back here."
+msgstr "از مؤلفه‌هایی که در اینجا قابل نصب هستند نیست، بنابراین نمی‌توانید آن را از اینجا دوباره دریافت کنید."
+
+#: services/components/src/main.rs
+msgid "Couldn’t install “{name}”"
+msgstr "«{name}» نصب نشد"
+
+#: services/components/src/main.rs
+msgid "Couldn’t remove “{name}”"
+msgstr "«{name}» برداشته نشد"
+
+#: services/components/src/main.rs
+msgid "Wait until the current installation has finished."
+msgstr "تا پایان نصب کنونی صبر کنید."
+
+#: services/components/src/main.rs
+msgid "Removing {name}"
+msgstr "در حال برداشتن {name}"
+
+#: services/components/src/main.rs
+msgid "The program that uses it isn’t running."
+msgstr "برنامه‌ای که از آن استفاده می‌کند در حال اجرا نیست."
+
+#: services/components/src/managers.rs
+msgid "Couldn’t check whether other software requires it: {manager} isn’t responding."
+msgstr "نیاز نرم‌افزارهای دیگر به آن بررسی نشد: {manager} پاسخ نمی‌دهد."

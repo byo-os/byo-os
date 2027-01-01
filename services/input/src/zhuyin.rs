@@ -10,11 +10,12 @@ use crate::engine::{Choices, Composition, Engine, Item, Key, Kind, Mode, Options
 use crate::pinyin::{ENGLISH, MOST, PAGE};
 use crate::punctuation::on_zhuyin;
 use crate::words::{Candidate, ChineseWords, Words};
+use byo_kit::tr_later;
 
 static MODES: [Mode; 2] = [
     Mode {
         id: "chinese",
-        name: "Chinese",
+        name: tr_later!("Chinese"),
         mark: "注",
     },
     ENGLISH,

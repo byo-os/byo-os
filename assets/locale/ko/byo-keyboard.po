@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "키보드 가리기"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "키보드 보기"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "화면 키보드"
+
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Go"
+msgstr "이동"
+
+#. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Next"
+msgstr "다음"
+
+#. The verb: has mistakes in a text corrected
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "교정"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "재작성"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "간결하게"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "친근하게"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "전문적으로"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr "스티커"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr "다시 제안하지 않기"
+
+#. The keyboard on the screen is as wide as the screen
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr "전체 너비"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr "왼손용"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr "오른손용"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr "분할"
+
+#. The on-screen keyboard floats above everything else
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "떠 있음"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "이동"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "다음"
+
+#~ msgid "Go"
+#~ msgstr "이동"

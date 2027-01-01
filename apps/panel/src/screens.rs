@@ -284,7 +284,7 @@ impl<W: Write> Panel<W> {
         let _ = writeln!(
             out,
             "+view {bar} screen={id} order=540000 events=pointerdown
-                class=\"absolute left-0 top-0 w-full h-[{HEIGHT}px]\" {{
+                class=\"absolute left-0 top-0 w-full h-[{HEIGHT}px] dir-auto\" {{
                 +view {bar}-back class=\"absolute left-0 top-0 w-full h-full pointer-events-none skin-menu-bar\"
                 +view {bar}-in class=\"flex flex-row items-center w-full h-full px-2 opacity-50\" {{
                     {inside}

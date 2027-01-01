@@ -1,6 +1,7 @@
 //! Help with this device, who may manage it, and managing others.
 
 use super::*;
+use byo_kit::{tr, tr_now, trn};
 
 impl Pages {
     /// Ask this person, or have a code for whoever gets it.
@@ -81,12 +82,17 @@ impl Pages {
         let Some(manager) = self.model.managers.get(at) else {
             return false;
         };
-        let title = format!(
-            "Don’t allow “{}” to manage this device any more?",
-            manager.name
+        let title = tr!(
+            "Don’t allow “{name}” to manage this device any more?",
+            name = &*manager.name
         );
-        let text = "What was changed stays as it is.";
-        self.ask_here(Question::Forbid(manager.to.clone()), &title, text, "Remove");
+        let text = tr!("What was changed stays as it is.");
+        self.ask_here(
+            Question::Forbid(manager.to.clone()),
+            &title,
+            text,
+            tr!("Remove"),
+        );
         true
     }
 
@@ -122,24 +128,45 @@ impl Pages {
             return false;
         };
         let devices = self.managed();
-        let who = match &devices[..] {
+        let count = devices.len();
+        // Its name if it is only one
+        let device = match &devices[..] {
             [] => return false,
-            [one] => format!("“{}”", self.model.device(one).map_or("", |d| &*d.name)),
-            all => byo_kit::formats::count(all.len(), "device"),
+            [one] => Some(self.model.device(one).map_or("", |d| &*d.name)),
+            _ => None,
         };
         if task.name == "install" {
-            let title = format!("Install an app on {who}");
+            let title = match device {
+                Some(device) => tr!("Install an app on “{device}”", device),
+                None => trn!(
+                    "Install an app on {count} device",
+                    "Install an app on {count} devices",
+                    count
+                ),
+            };
             let alert = Alert::new(&title)
-                .field("", "Name of the app")
-                .button("yes", "Install");
+                .field("", tr!("Name of the app"))
+                .button("yes", tr!("Install"));
             let alert = alert.cancel().with("only-people", "true");
             self.question(Question::Install(devices), alert);
             return true;
         }
-        match task.question {
-            Some((question, text)) => {
-                let title = format!("{question} {who}?");
-                self.ask_first(Question::Run(task, devices), &title, text, task.label);
+        match task.warning {
+            Some(text) => {
+                let title = match (task.name, device) {
+                    ("restart", Some(device)) => tr!("Restart “{device}”?", device),
+                    ("restart", None) => {
+                        trn!("Restart {count} device?", "Restart {count} devices?", count)
+                    }
+                    (_, Some(device)) => tr!("Install updates on “{device}”?", device),
+                    (_, None) => trn!(
+                        "Install updates on {count} device?",
+                        "Install updates on {count} devices?",
+                        count
+                    ),
+                };
+                let question = Question::Run(task, devices);
+                self.ask_first(question, &title, tr_now!(text), tr_now!(task.label));
             }
             None => self.run(task, devices, ""),
         }

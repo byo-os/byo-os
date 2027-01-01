@@ -14,6 +14,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{here, tr, tr_later};
 use byo_peers::Backoff;
 use byo_remote_helper::{encode, is_token};
 
@@ -251,6 +252,7 @@ impl Service {
         entries: Entries,
         outside: Outside,
     ) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["application", "linked-device"])?;
             em.upsert("remote", "all", &[] as &[Prop])
@@ -284,6 +286,10 @@ impl Service {
     pub fn hear(&mut self, input: Input, now: Instant) {
         match input {
             Input::Commands(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    let all: Vec<String> = self.hosts.keys().cloned().collect();
+                    all.iter().for_each(|id| self.show(id));
+                }
                 for command in commands {
                     self.command(command, now);
                 }
@@ -325,9 +331,9 @@ impl Service {
         let late: Vec<_> = self.opening.extract_if(.., |o| is_late(o)).collect();
         for opening in late {
             let name = self.app_name(&opening.app_id);
-            let alert = Alert::new(&format!("Can’t open “{name}”"));
+            let alert = Alert::new(&tr!("Can’t open “{name}”", name));
             self.ask(
-                alert.text("The app wasn’t added to this computer in time."),
+                alert.text(tr!("The app wasn’t added to this computer in time.")),
                 Question::Note,
             );
         }
@@ -466,7 +472,7 @@ impl Service {
     /// Tell others how it is with a computer, if that is new.
     fn show(&mut self, id: &str) {
         let installing = self.installs.get(id).map(|i| match i.is_asking {
-            true => "Waiting for your answer…".to_owned(),
+            true => tr!("Waiting for your answer…").to_owned(),
             false => i.step.text(),
         });
         let Some(host) = self.hosts.get_mut(id) else {
@@ -494,7 +500,7 @@ impl Service {
             && (host.connection.is_some() || host.next_try.is_some() || host.is_waiting);
         props.extend(is_trying.then(|| flag("trying")));
         if !host.note.is_empty() {
-            props.push(val("note", &*host.note));
+            props.push(val("note", here!().of(&host.note)));
             props.extend((host.note == CONFIRMING).then(|| flag("asking")));
         }
         if host.state == State::Connected {
@@ -656,10 +662,10 @@ impl Service {
                 host.note = match (was_there, why) {
                     // Nobody is asked for a password without having done anything.
                     (true, Why::Rejected | Why::NotTrusted) if !host.by_hand => {
-                        "Reconnect to sign in again.".into()
+                        tr!("Reconnect to sign in again.").into()
                     }
                     _ if was_there && why.can_pass() && is_away => {
-                        format!("Waiting for “{name}” to be online")
+                        tr!("Waiting for “{name}” to be online", name)
                     }
                     _ if was_there && why.can_pass() => String::new(),
                     _ => why.text(name, &host.computer.address),
@@ -679,7 +685,7 @@ impl Service {
                 let is_waited_for = |s: &Session| s.computer == id && s.state == Shown::Waiting;
                 let is_asked = !was_there || host.by_hand;
                 if is_asked && self.sessions.values().any(is_waited_for) {
-                    let (title, text) = (format!("Can’t connect to “{name}”"), host.note.clone());
+                    let (title, text) = (tr!("Can’t connect to “{name}”", name), host.note.clone());
                     let text = if text == title {
                         String::new()
                     } else {
@@ -687,7 +693,7 @@ impl Service {
                     };
                     let alert = Alert::new(&title)
                         .text(&text)
-                        .button("again", "Try Again")
+                        .button("again", tr!("Try Again"))
                         .cancel();
                     self.ask(alert, Question::Failed(id.to_owned()));
                 }
@@ -765,9 +771,11 @@ impl Service {
             Done::Opener(path, None) => {
                 let name = place::above(&path).map_or(&*path, |(_, name)| name);
                 let computer = self.name_of(id);
-                let alert = Alert::new(&format!("Can’t open “{name}”"));
-                let text =
-                    format!("No app on “{computer}” that works with BYO/OS can open this file.");
+                let alert = Alert::new(&tr!("Can’t open “{name}”", name));
+                let text = tr!(
+                    "No app on “{computer}” that works with BYO/OS can open this file.",
+                    computer
+                );
                 self.ask(alert.text(&text), Question::Note);
             }
         }
@@ -817,7 +825,7 @@ impl Service {
 
     /// Have a `task` for it, if it takes long enough.
     fn show_task(&mut self, id: &str, now: Instant) {
-        let title = format!("Installing the helper on “{}”", self.name_of(id));
+        let title = tr!("Installing the helper on “{name}”", name = self.name_of(id));
         let Some(install) = self.installs.get_mut(id) else {
             return;
         };
@@ -933,22 +941,31 @@ impl Service {
         let name = self.name_of(id);
         let alert = match ask {
             Ask::AddTarget(target) => {
-                let text = format!(
-                    "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {} \
-                     from the Rust project.",
-                    target.triple
+                let text = tr!(
+                    "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target \
+                     {target} from the Rust project.",
+                    name,
+                    target = target.triple
                 );
-                let title = format!("Download what Rust needs to build for {}?", target.name);
-                Alert::new(&title).text(&text).button("yes", "Download")
+                let title = tr!(
+                    "Download what Rust needs to build for {system}?",
+                    system = target.shown()
+                );
+                Alert::new(&title)
+                    .text(&text)
+                    .button("yes", tr!("Download"))
             }
             Ask::BuildThere(why) => {
-                let text = format!(
+                let text = tr!(
                     "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that \
-                     computer, and removed afterwards."
+                     computer, and removed afterwards.",
+                    why,
+                    name
                 );
-                Alert::new(&format!("Build the helper on “{name}”?"))
+                Alert::new(&tr!("Build the helper on “{name}”?", name))
                     .text(&text)
-                    .button("yes", "Build")
+                    // Translators: The verb, on a button: build a program from its source code
+                    .button("yes", tr!("Build"))
             }
         };
         self.ask(alert.cancel(), Question::Install(id.to_owned()));
@@ -971,19 +988,22 @@ impl Service {
         match self.run(id, task) {
             true => self.show(id),
             false => {
-                let why = "The connection was lost.".to_owned();
+                let why = tr!("The connection was lost.").to_owned();
                 self.installed(id, Outcome::Failed(why, String::new()));
             }
         }
     }
 
     fn tell_not_installed(&mut self, id: &str, why: &str, log: &str) {
-        let title = format!("Can’t install the helper on “{}”", self.name_of(id));
+        let title = tr!(
+            "Can’t install the helper on “{name}”",
+            name = self.name_of(id)
+        );
         let mut alert = Alert::new(&title).text(why);
         if !log.is_empty() {
             alert = alert
-                .button("ok", "OK")
-                .button("more", "More Info")
+                .button("ok", tr!("OK"))
+                .button("more", tr!("More Info"))
                 .with("cancel", "ok");
         }
         self.ask(alert, Question::Log(log.to_owned()));
@@ -1281,8 +1301,9 @@ impl Service {
                     None => self.store.remove(&computer),
                 };
                 if let Err(e) = removed {
-                    return Some(failed(&format!(
-                        "The list of computers couldn’t be saved: {e}"
+                    return Some(failed(&tr!(
+                        "The list of computers couldn’t be saved: {error}",
+                        error = e
                     )));
                 }
                 self.disconnect(&id);
@@ -1320,7 +1341,7 @@ impl Service {
                 }
             }
             "install" if self.installs.contains_key(&id) => {
-                return Some(failed("The helper is already being installed."));
+                return Some(failed(tr!("The helper is already being installed.")));
             }
             "install" => {
                 return match self.install(&id, Some(seq), now) {
@@ -1345,7 +1366,10 @@ impl Service {
         if !device.is_own
             && let Err(e) = self.store.set_added(&device, &config, true)
         {
-            return failed(&format!("The list of computers couldn’t be saved: {e}"));
+            return failed(&tr!(
+                "The list of computers couldn’t be saved: {error}",
+                error = e
+            ));
         }
         self.look();
         let mut hosts = self.hosts.values().map(|h| &h.computer);
@@ -1356,7 +1380,10 @@ impl Service {
     /// Have `~/.ssh/config` include the file with linked devices, or no longer.
     fn set_terminals(&mut self, is_on: bool) -> Vec<Prop> {
         if let Err(e) = self.outside.links.terminals.set(is_on) {
-            return failed(&format!("~/.ssh/config couldn’t be changed: {e}"));
+            return failed(&tr!(
+                "~/.ssh/config couldn’t be changed: {error}",
+                error = e
+            ));
         }
         self.look();
         Vec::new()
@@ -1366,14 +1393,14 @@ impl Service {
         let text = |name| get(props, name).unwrap_or_default().trim().to_owned();
         let (address, port) = (text("address"), text("port"));
         if !hosts::is_address(&address) {
-            return failed(
-                "Enter an address such as office.example.com or ana@office.example.com.",
-            );
+            return failed(tr!(
+                "Enter an address such as office.example.com or ana@office.example.com."
+            ));
         }
         let port = match port.parse::<u16>() {
             Ok(port) if port > 0 => Some(port),
             _ if port.is_empty() => None,
-            _ => return failed("The port has to be a number from 1 to 65535."),
+            _ => return failed(tr!("The port has to be a number from 1 to 65535.")),
         };
         let new = Added {
             id: String::new(),
@@ -1383,7 +1410,10 @@ impl Service {
         };
         let config = hosts::of_config(&self.outside.home);
         if let Err(e) = self.store.add(new, &config) {
-            return failed(&format!("The list of computers couldn’t be saved: {e}"));
+            return failed(&tr!(
+                "The list of computers couldn’t be saved: {error}",
+                error = e
+            ));
         }
         self.look();
         let mut hosts = self.hosts.values().map(|h| &h.computer);
@@ -1478,8 +1508,8 @@ impl Service {
                 self.show_session(number);
                 if !self.hosts.contains_key(computer) {
                     let name = self.app_name(&entries::app_id(computer, app));
-                    let alert = Alert::new(&format!("Can’t open “{name}”"));
-                    let text = "Its computer was removed from Remote Apps.";
+                    let alert = Alert::new(&tr!("Can’t open “{name}”", name));
+                    let text = tr!("Its computer was removed from Remote Apps.");
                     self.ask(alert.text(text), Question::Note);
                     self.quit(number);
                 } else if line.is_none() {
@@ -1549,11 +1579,11 @@ impl Service {
         let id = session.computer.clone();
         let app = self.app_name(&entries::app_id(&id, &session.app));
         let computer = self.name_of(&id);
-        let alert = Alert::new(&format!("Can’t open “{app}” on “{computer}”"));
+        let alert = Alert::new(&tr!("Can’t open “{app}” on “{computer}”", app, computer));
         let alert = alert.text(&with_period(why));
         let label = match helper {
-            "missing" => "Install Helper",
-            "old" => "Update Helper",
+            "missing" => tr!("Install Helper"),
+            "old" => tr!("Update Helper"),
             _ => return self.ask(alert, Question::Note),
         };
         self.set_helper(
@@ -1647,31 +1677,38 @@ impl Service {
             let alert = Alert::new(&title).text(text).field("", "");
             alert
                 .with("purpose", "password")
-                .button("yes", "Connect")
+                .button("yes", tr!("Connect"))
                 .cancel()
         };
         let alert = match &prompt {
             Prompt::NewKey { kind, fingerprint } => {
-                let text = format!(
+                let text = tr!(
                     "This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the \
-                     same as on “{name}”, or someone could be intercepting the connection.\n\n{fingerprint}"
+                     same as on “{name}”, or someone could be intercepting the connection.\n\n{fingerprint}",
+                    kind,
+                    name,
+                    fingerprint
                 );
-                let alert = Alert::new(&format!("Trust “{name}”?")).text(&text);
+                let alert = Alert::new(&tr!("Trust “{name}”?", name)).text(&text);
                 alert
-                    .button("yes", "Trust")
+                    // Translators: A button that says that the other computer is the right one
+                    .button("yes", tr!("Trust"))
                     .cancel()
                     .with("default", "cancel")
             }
-            Prompt::Password => secret(format!("Enter the password for “{name}”"), address),
+            Prompt::Password => secret(tr!("Enter the password for “{name}”", name), address),
             Prompt::Passphrase(path) => {
                 let file = place::above(path).map_or(&**path, |(_, name)| name);
-                let text = format!("This key on your computer is used to sign in to “{name}”.");
-                secret(format!("Enter the passphrase for “{file}”"), &text)
+                let text = tr!(
+                    "This key on your computer is used to sign in to “{name}”.",
+                    name
+                );
+                secret(tr!("Enter the passphrase for “{file}”", file), &text)
             }
-            Prompt::Other(text) => secret(format!("“{name}” requires more information"), text),
+            Prompt::Other(text) => secret(tr!("“{name}” requires more information", name), text),
             Prompt::Confirm(text) => {
-                let alert = Alert::new(&format!("Allow this for “{name}”?")).text(text);
-                alert.button("yes", "Allow").cancel()
+                let alert = Alert::new(&tr!("Allow this for “{name}”?", name)).text(text);
+                alert.button("yes", tr!("Allow")).cancel()
             }
             // Above
             Prompt::Say(_) => return,
@@ -1690,15 +1727,16 @@ impl Service {
             return;
         };
         let app = self.app_name(&entries::app_id(&session.computer, &session.app));
-        let title = format!(
-            "Open a link from “{app}” on “{}”?",
-            self.name_of(&session.computer)
+        let title = tr!(
+            "Open a link from “{app}” on “{computer}”?",
+            app,
+            computer = self.name_of(&session.computer)
         );
         let shown = byo_kit::out::clean(url, 300).replace('\n', "");
-        let text = format!("It opens in an app on your computer:\n{shown}");
+        let text = tr!("It opens in an app on your computer:\n{link}", link = shown);
         let alert = Alert::new(&title)
             .text(&text)
-            .button("open", "Open")
+            .button("open", tr!("Open"))
             .cancel();
         self.ask(alert, Question::Link(number, url.to_owned()));
     }
@@ -1727,14 +1765,14 @@ impl Service {
             }
             Some(Question::Helper(computer)) if answer.button == "yes" => {
                 if !self.installs.contains_key(&computer) && !self.install(&computer, None, now) {
-                    self.tell_not_installed(&computer, "The connection was lost.", "");
+                    self.tell_not_installed(&computer, tr!("The connection was lost."), "");
                 }
             }
             Some(Question::Log(log)) if answer.button == "more" => {
                 let lines: Vec<&str> = log.lines().collect();
                 let end = lines.len().saturating_sub(LINES);
                 let text = byo_kit::page::cut(&lines[end..].join("\n"), 1500);
-                let alert = Alert::new("What was reported").text(&text);
+                let alert = Alert::new(tr!("What was reported")).text(&text);
                 self.ask(alert, Question::Note);
             }
             Some(Question::Failed(computer)) if answer.button == "again" => {
@@ -1765,7 +1803,7 @@ impl Session {
 }
 
 /// The note while someone has to confirm this device
-const CONFIRMING: &str = "Waiting for confirmation…";
+const CONFIRMING: &str = tr_later!("Waiting for confirmation…");
 
 fn failed(why: &str) -> Vec<Prop> {
     vec![val("error", "failed"), val("message", why)]

@@ -8,6 +8,7 @@ use std::time::Duration;
 
 use byo_kit::out::base64;
 use byo_kit::programs::{self, Done};
+use byo_kit::tr;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -28,7 +29,7 @@ impl Attachment {
     pub fn name(&self) -> String {
         match self {
             Self::File(path) => crate::paths::show(path),
-            Self::Picture(..) => "Pasted image".to_owned(),
+            Self::Picture(..) => tr!("Pasted image").to_owned(),
         }
     }
 }

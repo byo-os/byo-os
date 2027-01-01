@@ -1,0 +1,409 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "می‌تواند ببیند"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "می‌تواند اضافه کند"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "می‌تواند تغییر دهد"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "می‌توانید آن را باز کنید و پرونده اضافه کنید"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "می‌توانید آن را باز کنید و تغییر دهید"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "می‌توانید آن را باز کنید"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "دستگاه‌های شما"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "با {names}"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "روی «{device}»"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "{count} تعارض"
+msgstr[1] "{count} تعارض"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "در حال آماده‌سازی…"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "در انتظار اتصال"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "ناموفق"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "هر کسی که پیوند را داشته باشد می‌تواند پرونده بفرستد"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "هر کسی که پیوند را داشته باشد می‌تواند آن را بارگیری کند"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "{count} پرونده دریافت شد"
+msgstr[1] "{count} پرونده دریافت شدند"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "رونوشت پیوند"
+
+#. Ends a link that others can use to get or send files
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "توقف…"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "خدمت پوشه‌های هم‌رسانده در حال اجرا نیست"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "روی این دستگاه"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "افراد، گروه‌ها و دستگاه‌های دیگرتان می‌توانند آن را باز کنند، یا رونوشتی همیشه به‌روز از آن نگه دارند."
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "هم‌رسانی پوشه"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "روی دستگاه‌های دیگر"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "نمی‌توانید محتوای آن‌ها را بخوانید."
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "نگهداری‌شده برای دیگران"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "برای افرادی که دستگاه متصل ندارند. پیوند در هر مرورگری باز می‌شود."
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "پیوندها"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "دریافت پرونده از دیگران"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "درخواست پرونده…"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "نزدیک"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "تلفن‌ها و رایانه‌های این شبکه که برنامهٔ LocalSend دارند می‌توانند پرونده بفرستند. همیشه از شما پرسیده می‌شود."
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "دریافت از LocalSend"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "همهٔ کسانی که با آن‌ها متصل هستید از قبل این پوشه را دارند."
+
+#: services/folders/page/src/draw.rs
+msgctxt "button"
+msgid "Share"
+msgstr "هم‌رسانی"
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "هنوز هم‌رسانی نشده است"
+
+#. A label for the people and devices that a folder is shared with
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "با"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "همهٔ پوشه‌های هم‌رسانده"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "هم‌رسانده با"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "پرونده‌ها بدون اتصال هم در دسترس هستند و روی این دستگاه فضا می‌گیرند."
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "نگه داشتن روی این دستگاه"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "نگه داشتن روی این دستگاه"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "توقف هم‌رسانی…"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "توقف به‌روزرسانی…"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "مکث به‌روزرسانی"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "استفادهٔ هم‌زمان دو دستگاه از یک مخزن می‌تواند به آن آسیب بزند."
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "همراه با مخزن‌های Git"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "هم‌زمان روی دو دستگاه تغییر کرده‌اند. نسخه‌ای را که می‌خواهید نگه دارید و دیگری را حذف کنید."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "{count} پرونده با دو نسخه"
+msgstr[1] "{count} پرونده با دو نسخه"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "رونوشت گرفتن از مخزن‌ها، پایگاه‌های داده و ماشین‌های مجازی هنگام استفاده به آن‌ها آسیب می‌زند."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "{count} مورد به‌روزرسانی نشد"
+msgstr[1] "{count} مورد به‌روزرسانی نشدند"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "به‌روزرسانی پوشه‌هایی با پرونده‌های بسیار زیاد کند است."
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "پرونده‌های زیاد"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "پرونده‌های دارای دو نسخه"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "به‌روزرسانی‌نشده"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "پرونده‌ای نیست"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "یکی از آشنایانتان می‌تواند رونوشتی را که فقط شما می‌توانید بخوانید نگهداری کند. برگهٔ بازیابی را ذخیره کنید، چون اگر دستگاه‌هایتان را گم کنید، بدون آن کسی نمی‌تواند رونوشت را باز کند."
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "رونوشت‌های رمزنگاری‌شده (آزمایشی)"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "برگهٔ بازیابی…"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "درخواست نگهداری"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "پوشه هم‌رسانی نشد"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "نمی‌توان پوشه را روی این دستگاه نگه داشت"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "نمی‌توان پرونده‌ها را نمایش داد"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "نمی‌توان برگهٔ بازیابی را نمایش داد"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "خدمت پوشه‌های هم‌رسانده در حال اجرا نیست."
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "برگهٔ بازیابی «{name}»"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "پوشه هنوز هم‌رسانده است"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "پوشه هنوز روی این دستگاه نگه داشته می‌شود"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "رونوشت رمزنگاری‌شده برداشته نشد"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "برگهٔ بازیابی {name}.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "ذخیرهٔ برگهٔ بازیابی"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "برگهٔ بازیابی ذخیره نشد"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "پوشه مکث نشد"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "تغییر انجام نشد"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "هم‌رسانی {name} با پیوند متوقف شود؟"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "پیوند دیگر کار نمی‌کند، حتی برای افرادی که آن را دارند."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "توقف هم‌رسانی"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "هم‌رسانی پوشه"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "انتخاب"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "رونوشت رمزنگاری‌شده اضافه نشد"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "رونوشت رمزنگاری‌شدهٔ روی «{device}» برداشته شود؟"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "دیگر نمی‌توان این پوشه را از آنجا بازیابی کرد. پرونده‌های آن روی دستگاه‌های شما می‌مانند."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "هم‌رسانی «{name}» متوقف شود؟"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "پوشه روی این دستگاه می‌ماند. رونوشت‌های روی دستگاه‌های دیگر در آنجا می‌مانند، اما دیگر به‌روزرسانی نمی‌شوند."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "به‌روزرسانی «{name}» روی این دستگاه متوقف شود؟"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "پرونده‌ها روی این دستگاه می‌مانند، اما دیگر به‌روزرسانی نمی‌شوند."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "توقف به‌روزرسانی"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "رونوشت رمزنگاری‌شدهٔ «{name}» حذف شود؟"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "اگر مالک آن رونوشت دیگری نداشته باشد، پرونده‌ها از دست می‌روند. این کار قابل واگرد نیست."
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "پوشه باز نشد"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "دستگاهی برداشته‌شده"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "دستگاه‌های شما"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "دیگر متصل نیست"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group} (کودکان)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group} (بزرگسالان)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group} (سرپرستان)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group} (مدیران)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group} (اعضا)"

@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. What a loudspeaker plays, as a source of sound to record
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "Monitor"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "Geluid"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "Verhoog volume"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "Verlaag volume"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "Mixer"
+
+#. Where people connect apps and devices with cables, as in an old telephone exchange
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "Schakelbord"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "Toon kanalen"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "Audiomixer"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "Modus"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "De geluidsservice reageert niet."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "Voor Audiomixer is PipeWire nodig."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "Geluid is niet beschikbaar"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "Apps die de microfoon gebruiken"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "Zet geluid aan"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "Volume"
+
+#. For sound, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "Uitvoer"
+
+#. For sound, such as a microphone
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "Invoer"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "Geen uitvoerapparaten"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "Geen invoerapparaten"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "Dit apparaat heeft geen volumeregeling"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "Standaard ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "Meerdere apparaten"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "Het volume en apparaat van afzonderlijke apps wijzigen wordt op macOS nog niet ondersteund."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "Er zijn geen apps die geluid afspelen"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} stream"
+msgstr[1] "{count} streams"
+
+#. Where sound comes from: apps and microphones
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "Bronnen"
+
+#. Where sound goes, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "Bestemmingen"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr "Links"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr "Midden"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "Linksachter"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "Rechtsachter"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "Links opzij"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "Rechts opzij"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "Kanaal {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "Toon niveaus"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "Toon het invoerniveau"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "Zet de microfoon aan zolang Audiomixer open is"
+
+#~ msgid "Mono"
+#~ msgstr "Mono"

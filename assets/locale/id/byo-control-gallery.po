@@ -1,0 +1,338 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "Ajukan Pertanyaan…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "Tampilkan Tindakan Terakhir"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "Tidak Tersedia"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "Apel"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "Pisang"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "Ceri"
+
+#. An app that shows buttons, switches, sliders and so on
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "Galeri Kontrol"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "Buah"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "Nyala atau mati"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "Kotak centang"
+
+#. A checkbox that is neither on nor off
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "Campuran"
+
+#. An example of a button or checkbox that can’t be used
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "Nonaktif"
+
+#. A control that is on or off
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "Sakelar"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "Nyala sejak awal."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "Sakelar lain"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "Salah satu dari beberapa"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "Menu pop-up"
+
+#. A control with a few choices next to each other
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "Segmen"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "Tombol radio"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "Belum ada yang dipilih"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "Pilih buah"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "Angka"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "Penggeser"
+
+#. A control with a plus and a minus to change a number
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "Stepper"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "Kemajuan"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "Lamanya tidak diketahui"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "Biasa"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "Paling Penting"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "Tanpa Garis Tepi"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "Dengan Ikon"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "Jenis"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "Ukuran"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "Ekstra Besar"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "Sebesar tempatnya"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "Gelembung"
+
+#. Where one enters text
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "Bidang"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "Teks"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "Teks contoh"
+
+#: apps/gallery/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Kosong"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "Nama Anda"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "Tidak dapat diubah"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "Beberapa baris"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"Satu baris\n"
+"Dan satu lagi"
+
+#: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "Dengan panel"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "Halaman lain"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "Item {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "Peringatan dan lembar"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "Terjadi kesalahan"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "Satu tombol"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "Pertanyaan berbahaya"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "Hapus dan Batal"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "Menyimpan"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "Tiga tombol"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "Pertanyaan untuk nama"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "Dengan bidang"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "Pertanyaan untuk kata sandi"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "Dengan bidang dan kotak centang"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "Lembar"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "Dengan bidang dan tombolnya sendiri"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "Tampilkan…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "Makan Siang"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "Sepanjang hari"
+
+#. Buttons, switches, sliders and so on in windows
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "Kontrol"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "Tombol"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "Daftar"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "Dialog"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "File tidak dapat dibuka."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "Anda tidak memiliki izin untuk membacanya."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "Hapus “Rencana”?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "Anda tidak dapat mengurungkan tindakan ini."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "Simpan perubahan pada “Rencana”?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "Jika tidak, perubahan akan hilang."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "Nama folder baru"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "Kata sandi untuk “Kantor”"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "Diperlukan untuk terhubung ke jaringan ini."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Ingat kata sandi"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "Acara Baru"
+
+#~ msgid "Go"
+#~ msgstr "Mulai"
+
+#~ msgid "Empty"
+#~ msgstr "Kosong"

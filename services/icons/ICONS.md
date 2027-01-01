@@ -33,6 +33,7 @@ The same name means different things in different sets, so there are prefixes:
 | `emoji:` | an emoji | `emoji:🦆` |
 | | without a prefix: `fd:`, and then `sf:` | `edit-copy` |
 
+- Symbols that mean a direction, such as `sf:chevron.left`, are mirrored in views from right to left. Put `dir-ltr` around one that is about a place.
 - Not every computer has all sets, so give an `fd:` name after an `sf:` one.
 - It doesn't matter which of `sf:`, `md:` and `fluent:` a program uses: all work with every theme and on every platform. `libs/symbols` (`byo-symbols`) knows
   which mean the same, from `assets/symbols/material.txt` and `fluent.txt`, and `spelled_out` adds these: `md:arrow_back` becomes

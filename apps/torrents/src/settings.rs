@@ -1,27 +1,28 @@
 //! What the window with the settings has. What it means is in `options.rs`.
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 const SPEEDS: Control = Control::Select(&[
-    ("0", "No limit"),
-    ("100", "100 KB/s"),
-    ("500", "500 KB/s"),
-    ("1000", "1 MB/s"),
-    ("2000", "2 MB/s"),
-    ("5000", "5 MB/s"),
-    ("10000", "10 MB/s"),
+    ("0", tr_later!("No limit")),
+    ("100", tr_later!("100 KB/s")),
+    ("500", tr_later!("500 KB/s")),
+    ("1000", tr_later!("1 MB/s")),
+    ("2000", tr_later!("2 MB/s")),
+    ("5000", tr_later!("5 MB/s")),
+    ("10000", tr_later!("10 MB/s")),
 ]);
 
 const RATIOS: Control = Control::Select(&[
-    ("0", "No limit"),
-    ("0.5", "Half the size"),
-    ("1", "The same size"),
-    ("2", "Twice the size"),
-    ("5", "5 times the size"),
+    ("0", tr_later!("No limit")),
+    ("0.5", tr_later!("Half the size")),
+    ("1", tr_later!("The same size")),
+    ("2", tr_later!("Twice the size")),
+    ("5", tr_later!("5 times the size")),
 ]);
 
 const COUNTS: Control = Control::Select(&[
-    ("0", "No limit"),
+    ("0", tr_later!("No limit")),
     ("1", "1"),
     ("3", "3"),
     ("5", "5"),
@@ -36,57 +37,65 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "folder",
                 "",
-                "Save to",
+                tr_later!("Save to"),
                 "",
-                Control::Folder("Downloads folder"),
+                Control::Folder(tr_later!("Downloads folder")),
             ),
             setting(
                 "notify",
                 "true",
-                "Notify when a download finishes",
+                tr_later!("Notify when a download finishes"),
                 "",
                 Control::Switch,
             ),
         ],
     },
     Card {
-        title: "Limits",
+        title: tr_later!("Limits"),
         settings: &[
-            setting("down", "0", "Maximum download speed", "", SPEEDS),
-            setting("up", "0", "Maximum upload speed", "", SPEEDS),
+            setting("down", "0", tr_later!("Maximum download speed"), "", SPEEDS),
+            setting("up", "0", tr_later!("Maximum upload speed"), "", SPEEDS),
             setting(
                 "ratio",
                 "2",
-                "Stop seeding after uploading",
-                "Compared to the download size",
+                tr_later!("Stop seeding after uploading"),
+                tr_later!("Compared to the download size"),
                 RATIOS,
             ),
-            setting("downloads", "5", "Simultaneous downloads", "", COUNTS),
-            setting("seeds", "10", "Simultaneous uploads", "", COUNTS),
+            setting(
+                "downloads",
+                "5",
+                tr_later!("Simultaneous downloads"),
+                "",
+                COUNTS,
+            ),
+            setting("seeds", "10", tr_later!("Simultaneous uploads"), "", COUNTS),
         ],
     },
     Card {
-        title: "Network",
+        title: tr_later!("Network"),
         settings: &[
             setting(
                 "open-port",
                 "true",
-                "Open a port automatically",
-                "Asks your router to allow incoming connections for faster transfers",
+                tr_later!("Open a port automatically"),
+                tr_later!("Asks your router to allow incoming connections for faster transfers"),
                 Control::Switch,
             ),
             setting(
                 "find-others",
                 "true",
-                "Find peers without trackers",
-                "Uses DHT and similar methods. Most magnet links require it.",
+                tr_later!("Find peers without trackers"),
+                tr_later!("Uses DHT and similar methods. Most magnet links require it."),
                 Control::Switch,
             ),
             setting(
                 "only-encrypted",
                 "false",
-                "Require encryption",
-                "Helps if your provider slows down BitTorrent. It hides nothing from other peers.",
+                tr_later!("Require encryption"),
+                tr_later!(
+                    "Helps if your provider slows down BitTorrent. It hides nothing from other peers."
+                ),
                 Control::Switch,
             ),
         ],

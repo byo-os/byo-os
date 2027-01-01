@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "このデバイスにメッセージを保存できませんでした。"
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "このデバイスはまだアカウントに接続されていません。"
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "このグループにはまだほかの人がいません。"
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "このグループのメンバーではなくなりました。"
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "{person}をブロックしています。"
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person}は連絡先にありません。"
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "この会話はありません。"
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "メッセージが空です。"
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "1件のメッセージに添付できるファイルは{count}個までです。"
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "変更できるのは自分のメッセージだけです。"
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "このメッセージはもうありません。"
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "これはリアクションに使えません。"
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "以前の会話"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "相手をブロックしています。"
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "相手はもう連絡先にありません。"
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "「{device}」が受け付けませんでした。"
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "もう一方のデバイスが受け付けませんでした。"
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "30日以内に配信できませんでした。"
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "メッセージが長すぎます。代わりにファイルとして送信してください。"
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "削除されたメッセージ"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count}個のファイル"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "会話を変更できませんでした：{error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "メッセージを検索できませんでした。"
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "このファイルは「{device}」でもう提供されていません。"
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "このファイルはもう一方のデバイスでもう提供されていません。"
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "以前のメッセージ{count}件"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "チャット"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "返信"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "既読にする"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "「{name}」を読み込めません。"
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "「{name}」はファイルではありません。フォルダーを送信するには、圧縮してください。"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "名称未設定のデバイス"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "名前のない人"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "名前のないグループ"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "以前のメンバー"

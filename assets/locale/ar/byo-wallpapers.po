@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr "مجموعة BYO/OS"
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr "أماكن مألوفة"
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr "كاليفورنيا"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr "صور نموذجية"
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr "صحارى"
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr "الفضاء"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr "السماء والطقس"
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr "مناظر طبيعية هادئة"
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr "حيوانات ذات شخصية"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "مؤلف غير معروف"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "صورة اليوم"
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "مناظر طبيعية"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "الماء"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "السماء والفضاء"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "الثدييات"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "الطيور"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "المدن"
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr "العمارة"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "الليل"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "لا يمكن الوصول إلى {who}"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who}: الخدمة مشغولة. أعد المحاولة لاحقًا."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who}: رُفض الطلب. أعد المحاولة غدًا."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "استجابة غير صالحة من {who}"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "لا توجد لدى {who} صور أخرى تناسب هذه الشاشة"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "لم يُحدد أي مصدر عبر الإنترنت"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "لم تعد الصورة خلفية الشاشة"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "تعذر حفظ الصورة: {error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr "المصدر غير معروف"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr "لم تعد الصورة موجودة"
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr "اختيرت صورة أخرى"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "صورة"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title} – {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "الملكية العامة"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "فنان غير معروف"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "الزهور"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "الحيوانات"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "الانطباعية"
+
+#~ msgid "Space"
+#~ msgstr "الفضاء"
+
+#~ msgid "Architecture"
+#~ msgstr "الهندسة المعمارية"

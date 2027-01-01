@@ -11,6 +11,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
 use byo_kit::props::{get, has, number};
 use byo_kit::types;
+use byo_kit::{tr, trc};
 
 use crate::crop::{self, Crop, Edges};
 use crate::cx::{Answer, Cx, Frame, Item, Pictures, height};
@@ -34,8 +35,16 @@ const REMEMBERED: usize = 40;
 /// How many files of a folder are looked at to find the newest pictures
 const LOOKED_AT: usize = 5000;
 
-const RATIOS: &str = "free=Freeform\noriginal=Original\n1:1=Square\n4:3=4:3\n3:4=3:4\n\
-                      3:2=3:2\n2:3=2:3\n16:9=16:9\n9:16=9:16";
+fn ratios() -> String {
+    format!(
+        "free={}\noriginal={}\n1:1={}\n4:3=4:3\n3:4=3:4\n3:2=3:2\n2:3=2:3\n16:9=16:9\n9:16=9:16",
+        // Translators: A picture can be cut to any shape
+        tr!("Freeform"),
+        // Translators: A picture keeps the shape it has
+        trc!("shape", "Original"),
+        tr!("Square")
+    )
+}
 
 /// The slider for the zoom goes from 0 to 100, which is so much larger.
 const MOST_ZOOM: f64 = 20.0;
@@ -65,8 +74,8 @@ impl Wish {
         };
         let text = |name, or: &str| get(props, name).unwrap_or(or).to_owned();
         Self {
-            title: text("title", "Choose Image"),
-            accept: text("accept", "Choose"),
+            title: text("title", tr!("Choose Image")),
+            accept: text("accept", tr!("Choose")),
             parent: get(props, "parent").map(|p| crate::whole(p, object)),
             ratio: ratio.or(is_round.then_some(1.0)),
             is_round,
@@ -385,8 +394,9 @@ impl ImagePicker {
             (true, false) => "rounded-b-concentric",
         };
         let body = Part::new("view", self.id("body"), |id, page| {
-            let class =
-                format!("w-full h-full flex-col skin-window-content overflow-clip {corners}");
+            let class = format!(
+                "w-full h-full flex-col skin-window-content dir-auto overflow-clip {corners}"
+            );
             let props = [
                 val("class", class),
                 val("events", "keydown"),
@@ -410,7 +420,10 @@ impl ImagePicker {
         let top = Part::new("view", self.id("top"), |id, page| {
             page.view(id, "w-full flex-row justify-center p-3 shrink-0", |page| {
                 let props = [
-                    val("options", "recent=Recent\nfolders=Folders"),
+                    val(
+                        "options",
+                        format!("recent={}\nfolders={}", tr!("Recent"), tr!("Folders")),
+                    ),
                     val("value", source),
                 ];
                 page.put("segmented", &tabs, &props);
@@ -432,7 +445,7 @@ impl ImagePicker {
                 let class = "w-full flex-1 min-h-0 items-center justify-center p-6";
                 page.view(id, class, |page| {
                     let text = match self.has_looked {
-                        true => "No Recent Images",
+                        true => tr!("No Recent Images"),
                         false => "",
                     };
                     page.text(&format!("{id}-text"), text, "text-sm text-fg-muted");
@@ -531,24 +544,24 @@ impl ImagePicker {
                     (
                         "left",
                         "sf:rotate.left fd:object-rotate-left",
-                        "Rotate Left",
+                        tr!("Rotate Left"),
                     ),
                     (
                         "right",
                         "sf:rotate.right fd:object-rotate-right",
-                        "Rotate Right",
+                        tr!("Rotate Right"),
                     ),
                     (
                         "mirror",
                         "sf:arrow.left.and.right.righttriangle.left.righttriangle.right \
                          fd:object-flip-horizontal",
-                        "Flip Horizontal",
+                        tr!("Flip Horizontal"),
                     ),
                     (
                         "upside",
                         "sf:arrow.up.and.down.righttriangle.up.righttriangle.down \
                          fd:object-flip-vertical",
-                        "Flip Vertical",
+                        tr!("Flip Vertical"),
                     ),
                 ];
                 let group = [flag("separators"), val("size", "sm")];
@@ -585,19 +598,19 @@ impl ImagePicker {
                     val("value", tilt.to_string()),
                 ];
                 let text = format!("{tilt}°");
-                slider(page, "tilt", "Straighten", &text, &straighten);
+                slider(page, "tilt", tr!("Straighten"), &text, &straighten);
                 let zoom = [
                     val("min", "0"),
                     val("max", "100"),
                     val("step", "1"),
                     val("value", format!("{zoom:.1}")),
                 ];
-                slider(page, "zoom", "Zoom", &percent, &zoom);
+                slider(page, "zoom", tr!("Zoom"), &percent, &zoom);
                 if has_shape {
-                    let props = [val("options", RATIOS), val("value", &*shape)];
+                    let props = [val("options", ratios()), val("value", &*shape)];
                     page.put("select", &part_id("shape"), &props);
                 }
-                let props = [val("label", "Reset"), val("variant", "ghost")];
+                let props = [val("label", tr!("Reset")), val("variant", "ghost")];
                 page.put("button", &part_id("reset"), &props);
             });
         });
@@ -615,21 +628,21 @@ impl ImagePicker {
         let name = self.selected.as_deref().and_then(Path::file_name);
         let note = match (&self.error, &self.step) {
             (Some(error), _) => error.clone(),
-            (_, Step::Read) => "Opening…".to_owned(),
-            (_, Step::Make(_)) => "Saving…".to_owned(),
+            (_, Step::Read) => tr!("Opening…").to_owned(),
+            (_, Step::Make(_)) => tr!("Saving…").to_owned(),
             _ => name.map_or(String::new(), |n| shorten(&n.to_string_lossy(), 40)),
         };
         let accept = if is_choosing {
-            "Continue"
+            tr!("Continue")
         } else {
             &*self.wish.accept
         };
         Actions::new()
             .when(!is_choosing, |all| {
-                all.extra(&part("back"), "Choose Another…")
+                all.extra(&part("back"), tr!("Choose Another…"))
             })
             .note(&part("note"), &note)
-            .cancel(&part("cancel"), "Cancel")
+            .cancel(&part("cancel"), tr!("Cancel"))
             .confirm(&part("accept"), accept)
             .disabled_if(!can_go_on)
     }
@@ -689,7 +702,7 @@ impl ImagePicker {
                 let data = pixels::encode(&result, format, pixels::about(&path).profile)?;
                 let to = pixels::temporary(format.ending());
                 byo_kit::files::store(&to, &data)
-                    .map_err(|e| format!("The image can’t be saved: {e}"))?;
+                    .map_err(|e| tr!("The image can’t be saved: {error}", error = e))?;
                 Ok((to, size, format))
             });
             if made.is_ok() {
@@ -885,6 +898,10 @@ fn draw_file(id: &str, index: usize, path: &Path, page: &mut Page) {
 }
 
 impl Item for ImagePicker {
+    fn language_changed(&mut self, cx: &mut Cx) {
+        self.redraw(cx);
+    }
+
     fn expand(&mut self, props: &[Prop], cx: &mut Cx) -> Vec<u8> {
         let wish = Wish::parse(props, &self.object);
         if let Step::Adjust(editor) = &mut self.step

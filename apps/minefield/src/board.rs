@@ -1,5 +1,6 @@
 //! Finding mines, with the rules of Minesweeper in Windows.
 
+use byo_kit::tr;
 /// How large a field can be, as one could say in Windows
 pub const WIDTHS: (usize, usize) = (9, 30);
 pub const HEIGHTS: (usize, usize) = (9, 24);
@@ -68,10 +69,11 @@ impl Level {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Beginner => "Beginner",
-            Self::Intermediate => "Intermediate",
-            Self::Expert => "Expert",
-            Self::Custom => "Custom",
+            Self::Beginner => tr!("Beginner"),
+            // Translators: How difficult a game is, between Beginner and Expert
+            Self::Intermediate => tr!("Intermediate"),
+            Self::Expert => tr!("Expert"),
+            Self::Custom => tr!("Custom"),
         }
     }
 

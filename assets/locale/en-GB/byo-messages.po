@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "You aren’t in this group any more."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "This message doesn’t exist any more."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "They aren’t one of your contacts any more."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "“{device}” doesn’t offer this file any more."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "The other device doesn’t offer this file any more."

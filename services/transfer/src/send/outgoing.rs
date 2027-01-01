@@ -13,6 +13,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use byo_kit::files::store;
+use byo_kit::tr;
 use byo_peers::Backoff;
 use serde::{Deserialize, Serialize};
 
@@ -454,7 +455,8 @@ impl Outbox {
             } else {
                 self.change(&outgoing, |state| {
                     state.saved.phase = Phase::Failed;
-                    state.saved.problem = "The other device wasn’t available for a week.".into();
+                    state.saved.problem =
+                        tr!("The other device wasn’t available for a week.").into();
                 });
                 outgoing.stop();
             }
@@ -596,7 +598,7 @@ impl Outbox {
             state.saved.offer.clone()
         };
         if !offer.is_possible() {
-            return End::Failed("There is nothing that can be sent.".into());
+            return End::Failed(tr!("There is nothing that can be sent.").into());
         }
         outgoing.total.store(list.bytes, Ordering::Relaxed);
         self.save(outgoing);
@@ -653,12 +655,15 @@ fn problem_of(error: &io::Error, paths: &[PathBuf]) -> String {
     };
     match (error.kind(), gone) {
         (io::ErrorKind::NotFound, Some(path)) => {
-            format!("“{}” doesn’t exist any more.", name(path))
+            tr!("“{file}” doesn’t exist any more.", file = name(path))
         }
         (io::ErrorKind::PermissionDenied, Some(path)) => {
-            format!("You don’t have permission to read “{}”.", name(path))
+            tr!(
+                "You don’t have permission to read “{file}”.",
+                file = name(path)
+            )
         }
-        _ => format!("The files can’t be read: {error}."),
+        _ => tr!("The files can’t be read: {error}.", error),
     }
 }
 
@@ -740,7 +745,7 @@ impl<'a> Session<'a> {
             Say::Answer(Answer::Refused) => End::Refused,
             Say::Answer(Answer::Full) => End::Full,
             Say::Answer(Answer::Failed) => {
-                End::Failed("The files couldn’t be saved on the other device.".into())
+                End::Failed(tr!("The files couldn’t be saved on the other device.").into())
             }
             Say::Answer(Answer::Paused) => {
                 self.wait_for(Waits::There);

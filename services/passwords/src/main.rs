@@ -17,6 +17,7 @@ use byo_kit::objects::local;
 use byo_kit::out::{SharedOut, flag, lines, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 use byo_kit::uri::{decode, encode};
 use byo_kit::watch::Watch;
 use dialog::{Dialog, Kind};
@@ -107,7 +108,7 @@ fn change(props: &[Prop]) -> Result<Change, String> {
     for name in ["title", "username", "password", "url", "notes", "otp"] {
         if let Some(value) = get(props, name) {
             if name == "otp" && !value.is_empty() && !vault::is_code(value) {
-                return Err("The setup key isn’t valid.".into());
+                return Err(tr!("The setup key isn’t valid.").into());
             }
             let value = Zeroizing::new(value.to_owned());
             change.fields.push((name.to_owned(), Some(value), false));
@@ -152,6 +153,7 @@ impl Passwords {
             em.upsert("setting", "lock-after", &setting)?;
             em.upsert("vaults", ALL, &[val("version", "0")])
         });
+        byo_kit::formats::observe(&self.out);
         self.look();
         self.tell();
     }
@@ -329,10 +331,10 @@ impl Passwords {
             let open = self.files.get_mut(&vault).and_then(|f| f.open.as_mut());
             let done = match open {
                 Some(open) if !open.is_key(&old) => {
-                    Err("The current password is incorrect.".into())
+                    Err(tr!("The current password is incorrect.").into())
                 }
                 Some(open) => open.set_key(new).map_err(show),
-                None => Err("The vault is locked.".into()),
+                None => Err(tr!("The vault is locked.").into()),
             };
             match done {
                 Ok(()) => self.close(Ok(vault)),
@@ -373,7 +375,7 @@ impl Passwords {
                 self.look();
                 let mut files = self.files.iter_mut();
                 let Some((id, file)) = files.find(|(_, f)| f.path == vault.path) else {
-                    return self.fail("The file no longer exists.".into());
+                    return self.fail(tr!("The file no longer exists.").into());
                 };
                 let id = id.clone();
                 // If someone has closed the dialog, it stays locked.
@@ -552,7 +554,7 @@ impl Passwords {
     fn import(&mut self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let path = Path::new(get(props, "path").unwrap_or_default());
         let size = std::fs::metadata(path).map_err(|e| e.to_string())?.len();
-        let none = "No passwords were found in this file.";
+        let none = tr!("No passwords were found in this file.");
         if size > LARGEST {
             return Err(none.into());
         }
@@ -590,7 +592,7 @@ impl Passwords {
         }
         let is_ours = |f: &File| f.path.canonicalize().is_ok_and(|p| p == path);
         let found = self.files.iter().find(|(_, f)| is_ours(f));
-        let (id, _) = found.ok_or("The file name must end with .kdbx.")?;
+        let (id, _) = found.ok_or(tr!("The file name must end with .kdbx."))?;
         Ok(vec![val("vault", &**id)])
     }
 
@@ -599,7 +601,13 @@ impl Passwords {
         let answer = match kind {
             "unlock" => {
                 if self.files.is_empty() {
-                    self.ask(Kind::Create, String::new(), "Passwords", (kind, seq), props);
+                    self.ask(
+                        Kind::Create,
+                        String::new(),
+                        tr!("Passwords"),
+                        (kind, seq),
+                        props,
+                    );
                     return Ok(None);
                 }
                 let id = self.vault_id(props)?;
@@ -612,10 +620,10 @@ impl Passwords {
                 vec![val("vault", id)]
             }
             "create" => {
-                let label = get(props, "label").unwrap_or("Passwords").trim();
+                let label = get(props, "label").unwrap_or(tr!("Passwords")).trim();
                 let label = label.trim_start_matches('.').to_owned();
                 if label.is_empty() {
-                    return Err("Enter a name.".into());
+                    return Err(tr!("Enter a name.").into());
                 }
                 self.ask(Kind::Create, String::new(), &label, (kind, seq), props);
                 return Ok(None);
@@ -847,7 +855,11 @@ fn main() {
         loop {
             match input {
                 Ok(Input::Commands(commands)) => {
+                    let is_new = byo_kit::formats::is_new(&commands);
                     commands.into_iter().for_each(|c| passwords.command(c));
+                    if is_new {
+                        passwords.draw();
+                    }
                 }
                 Ok(Input::Opened(number, result)) => passwords.opened(number, *result),
                 Ok(Input::Changed) => {

@@ -4,6 +4,7 @@ use std::fs::{self, File};
 use std::io;
 use std::path::{Path, PathBuf};
 
+use byo_kit::tr;
 use byo_kit::{files, folders};
 use toml_edit::{Array, DocumentMut, Item, Value};
 
@@ -34,8 +35,8 @@ impl Arch {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::X86 => "Intel or AMD (x86_64)",
-            Self::Arm => "ARM (aarch64)",
+            Self::X86 => tr!("Intel or AMD (x86_64)"),
+            Self::Arm => tr!("ARM (aarch64)"),
         }
     }
 
@@ -72,7 +73,7 @@ impl System {
         match self {
             Self::Linux => "Linux",
             Self::Windows => "Windows",
-            Self::Other => "Other",
+            Self::Other => tr!("Other"),
         }
     }
 
@@ -207,38 +208,60 @@ impl Machine {
     /// What the file says. What isn't in it is as usual, and what makes no sense is an error that says where it is.
     pub fn parse(text: &str) -> Result<Self, String> {
         let document = text.parse::<DocumentMut>();
-        let document = document.map_err(|e| format!("“{FILE}” isn’t valid: {}", e.message()))?;
+        let document = document.map_err(|e| invalid(&e))?;
         let fields = Fields(&document);
-        let word = |key: &str, words: &str| format!("“{key}” in “{FILE}” must be {words}.");
+        // Translators: {key} is the name of a setting in a file
+        let other = |key: &str, values: &str| {
+            tr!(
+                "“{key}” in “{file}” isn’t valid. Possible values: {values}",
+                key,
+                file = FILE,
+                values
+            )
+        };
         let arch = match fields.text("architecture")? {
             None => Arch::of_host().unwrap_or(Arch::X86),
-            Some(name) => Arch::from_name(&name)
-                .ok_or_else(|| word("architecture", "“x86_64” or “aarch64”"))?,
+            Some(name) => {
+                Arch::from_name(&name).ok_or_else(|| other("architecture", "x86_64, aarch64"))?
+            }
         };
         let system = match fields.text("system")? {
             None => System::Other,
-            Some(name) => System::from_name(&name)
-                .ok_or_else(|| word("system", "“linux”, “windows” or “other”"))?,
+            Some(name) => {
+                System::from_name(&name).ok_or_else(|| other("system", "linux, windows, other"))?
+            }
         };
         let usual = Self::new(system, arch, 4, 8192);
         let is_uefi = match fields.text("firmware")?.as_deref() {
             None => usual.is_uefi,
             Some("uefi") => true,
             Some("bios") if arch == Arch::X86 => false,
-            Some(_) if arch == Arch::X86 => return Err(word("firmware", "“uefi” or “bios”")),
-            Some(_) => return Err(word("firmware", "“uefi”")),
+            Some(_) if arch == Arch::X86 => return Err(other("firmware", "uefi, bios")),
+            Some(_) => return Err(other("firmware", "uefi")),
         };
         let disk = fields.text("disk")?.unwrap_or(usual.disk);
         // It is a part of the machine, so that copying the folder copies all of it.
         if disk.is_empty() || disk.starts_with('.') || disk.contains(['/', '\0']) {
-            return Err(word("disk", "the name of a file in the same folder"));
+            return Err(tr!(
+                "“{key}” in “{file}” must be the name of a file in the same folder.",
+                key = "disk",
+                file = FILE
+            ));
         }
         let ports: Vec<Port> = match document.get("ports") {
             None => Vec::new(),
             Some(item) => item
                 .as_array()
                 .and_then(|all| all.iter().map(|p| Port::parse(p.as_str()?)).collect())
-                .ok_or_else(|| word("ports", "a list such as [\"2222:22\"]"))?,
+                .ok_or_else(|| {
+                    let list = r#"["2222:22"]"#;
+                    tr!(
+                        "“{key}” in “{file}” must be a list such as {list}.",
+                        key = "ports",
+                        file = FILE,
+                        list
+                    )
+                })?,
         };
         Ok(Self {
             name: fields.text("name")?.unwrap_or_default(),
@@ -263,8 +286,7 @@ impl Machine {
     /// Change what is different in a file. Comments and what we don't know stay.
     pub fn write_into(&self, text: &str) -> Result<String, String> {
         let document = text.parse::<DocumentMut>();
-        let mut document =
-            document.map_err(|e| format!("“{FILE}” isn’t valid: {}", e.message()))?;
+        let mut document = document.map_err(|e| invalid(&e))?;
         let mut set = |key: &str, value: Option<Value>| match value {
             None => drop(document.remove(key)),
             Some(mut value) => match document.get_mut(key).and_then(Item::as_value_mut) {
@@ -302,7 +324,8 @@ impl Machine {
 
     /// Read that of a folder. One without a name is called like its folder.
     pub fn load(folder: &Path) -> Result<Self, String> {
-        let text = read(&folder.join(FILE)).map_err(|e| format!("Couldn’t read “{FILE}”: {e}"))?;
+        let text = read(&folder.join(FILE))
+            .map_err(|e| tr!("Couldn’t read “{file}”: {error}", file = FILE, error = e))?;
         let mut machine = Self::parse(&text)?;
         if machine.name.trim().is_empty() {
             machine.name = name_of(folder);
@@ -317,9 +340,16 @@ impl Machine {
             Err(e) if e.kind() == io::ErrorKind::NotFound => {
                 format!("{HEADER}{}", self.write_into("")?)
             }
-            Err(e) => return Err(format!("Couldn’t read “{FILE}”: {e}")),
+            Err(e) => {
+                return Err(tr!(
+                    "Couldn’t read “{file}”: {error}",
+                    file = FILE,
+                    error = e
+                ));
+            }
         };
-        files::write(&path, new).map_err(|e| format!("Couldn’t save “{FILE}”: {e}"))
+        files::write(&path, new)
+            .map_err(|e| tr!("Couldn’t save “{file}”: {error}", file = FILE, error = e))
     }
 }
 
@@ -332,22 +362,30 @@ impl Fields<'_> {
     fn get<T>(
         &self,
         key: &str,
-        kind: &str,
+        wrong: impl Fn() -> String,
         read: impl Fn(&Item) -> Option<T>,
     ) -> Result<Option<T>, String> {
         let Some(item) = self.0.get(key) else {
             return Ok(None);
         };
-        let wrong = || format!("“{key}” in “{FILE}” must be {kind}.");
+
         read(item).map(Some).ok_or_else(wrong)
     }
 
     fn text(&self, key: &str) -> Result<Option<String>, String> {
-        self.get(key, "text", |i| i.as_str().map(str::to_owned))
+        let wrong = || tr!("“{key}” in “{file}” must be text.", key, file = FILE);
+        self.get(key, wrong, |i| i.as_str().map(str::to_owned))
     }
 
     fn flag(&self, key: &str, usual: bool) -> Result<bool, String> {
-        let value = self.get(key, "true or false", Item::as_bool)?;
+        let wrong = || {
+            tr!(
+                "“{key}” in “{file}” must be true or false.",
+                key,
+                file = FILE
+            )
+        };
+        let value = self.get(key, wrong, Item::as_bool)?;
         Ok(value.unwrap_or(usual))
     }
 
@@ -357,8 +395,16 @@ impl Fields<'_> {
         usual: u32,
         range: std::ops::RangeInclusive<u32>,
     ) -> Result<u32, String> {
-        let kind = format!("a number from {} to {}", range.start(), range.end());
-        let value = self.get(key, &kind, |i| {
+        let wrong = || {
+            tr!(
+                "“{key}” in “{file}” must be a number from {least} to {most}.",
+                key,
+                file = FILE,
+                least = range.start(),
+                most = range.end()
+            )
+        };
+        let value = self.get(key, wrong, |i| {
             let number = u32::try_from(i.as_integer()?).ok()?;
             range.contains(&number).then_some(number)
         })?;
@@ -367,7 +413,14 @@ impl Fields<'_> {
 
     /// An absolute path, or one in the home folder
     fn path(&self, key: &str) -> Result<Option<PathBuf>, String> {
-        let value = self.get(key, "a whole path", |i| {
+        let wrong = || {
+            tr!(
+                "“{key}” in “{file}” must be a whole path.",
+                key,
+                file = FILE
+            )
+        };
+        let value = self.get(key, wrong, |i| {
             let text = i.as_str()?;
             let path = match text.strip_prefix("~/") {
                 Some(rest) => folders::home().join(rest),
@@ -377,6 +430,14 @@ impl Fields<'_> {
         })?;
         Ok(value.filter(|p| !p.as_os_str().is_empty()))
     }
+}
+
+fn invalid(error: &toml_edit::TomlError) -> String {
+    tr!(
+        "“{file}” isn’t valid: {error}",
+        file = FILE,
+        error = error.message()
+    )
 }
 
 fn read(path: &Path) -> io::Result<String> {
@@ -403,7 +464,8 @@ pub fn new_folder(place: &Path, name: &str) -> io::Result<PathBuf> {
         .take(80)
         .collect();
     let name = match name.trim().trim_start_matches('.') {
-        "" => "Machine",
+        // Translators: the name of a folder for a virtual machine without a name
+        "" => tr!("Machine"),
         name => name,
     };
     for number in 1_u32.. {

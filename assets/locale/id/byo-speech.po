@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "Suara sistem"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "Mesin ucapan tidak lagi diinstal."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "Mesin ucapan tidak mengembalikan audio."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "Mesin ucapan berhenti tiba-tiba."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "Perangkat output suara tidak ditemukan."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "Format audio {other} tidak didukung."
+
+#. The name of the service that reads text aloud
+#: services/speech/src/service.rs
+msgctxt "reading aloud"
+msgid "Speech"
+msgstr "Pembaca Teks"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "Tidak ada suara untuk {language}."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "Teks tidak dapat dibacakan"
+
+#. The title of a small panel while text is read aloud
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "Berbicara"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "Lebih Lambat"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "Lebih Cepat"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "Berhenti Berbicara"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "Instal Suara…"
+
+#~ msgid "Speech"
+#~ msgstr "Ucapan"

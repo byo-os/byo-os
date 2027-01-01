@@ -33,7 +33,7 @@ use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::get;
-use byo_kit::{find, folders, opening};
+use byo_kit::{find, folders, formats, opening, tr};
 
 use home::{FolderDoes, Home};
 use icons::Icons;
@@ -336,6 +336,7 @@ impl Launcher {
             }
             em.upsert("shortcut", "key", &[val("keys", KEYS)])
         });
+        formats::observe(&self.out);
         self.reserve();
         let mut page = Page::new(());
         draw::frame(&mut page);
@@ -681,20 +682,28 @@ impl Launcher {
                     (Some(does), text(action, "label").to_owned(), false)
                 })
                 .collect();
-            let is_new = |label: &str| label.eq_ignore_ascii_case("New window");
+            // Not translated: some apps only say it in English
+            let is_new = |label: &str| {
+                let is = |own: &str| label.to_lowercase() == own.to_lowercase();
+                is("New Window") || is(tr!("New Window"))
+            };
             if windows.is_empty() {
-                all.push((Some(Does::Launch(None, false)), "Open".to_owned(), false));
+                all.push((
+                    Some(Does::Launch(None, false)),
+                    tr!("Open").to_owned(),
+                    false,
+                ));
             } else if !is(known, "native") && !actions.iter().any(|(_, l, _)| is_new(l)) {
                 // Ours say themselves whether they can have more than one.
                 let does = Does::Launch(None, true);
-                all.push((Some(does), "New Window".to_owned(), false));
+                all.push((Some(does), tr!("New Window").to_owned(), false));
             }
             all.append(&mut actions);
             if all.last() != Some(&line) {
                 all.push(line.clone());
             }
             if windows.len() > 1 && !self.home.is_on {
-                let label = "Show All Windows".to_owned();
+                let label = tr!("Show All Windows").to_owned();
                 all.push((Some(Does::AppWindows), label, false));
             }
             if self.home.is_on {
@@ -710,11 +719,15 @@ impl Launcher {
         if let Some(known) = known.filter(|a| is(a, "console")) {
             let consoles = self.tree.objects_of_type("console");
             let is_shown = consoles.iter().any(|c| text(c, "app") == known.id);
-            all.push((Some(Does::Console), "Show Console".to_owned(), is_shown));
+            all.push((
+                Some(Does::Console),
+                tr!("Show Console").to_owned(),
+                is_shown,
+            ));
         }
         if !windows.is_empty() || known.is_some_and(|a| is(a, "running")) {
             all.push(line);
-            all.push((Some(Does::Quit), "Quit".to_owned(), false));
+            all.push((Some(Does::Quit), tr!("Quit").to_owned(), false));
         }
         self.show_menu(app, &all, at, seat);
         self.hovered = None;
@@ -724,11 +737,11 @@ impl Launcher {
         let is_dock = self.place.taskbar.is_none();
         let label = if self.place.has_icons {
             // They are only where someone chooses something else.
-            "Keep in Dock or Taskbar"
+            tr!("Keep in Dock or Taskbar")
         } else if is_dock {
-            "Keep in Dock"
+            tr!("Keep in Dock")
         } else {
-            "Keep in Taskbar"
+            tr!("Keep in Taskbar")
         };
         label.to_owned()
     }
@@ -745,19 +758,23 @@ impl Launcher {
         let has_background = !self.place.is_bare;
         let other = |is_set: bool| if is_set { "false" } else { "true" };
         let mut all = vec![
-            item(Does::Windows("show-windows"), "Show All Windows", false),
+            item(
+                Does::Windows("show-windows"),
+                tr!("Show All Windows"),
+                false,
+            ),
             item(
                 Does::Windows("show-desktop"),
-                "Show Desktop",
+                tr!("Show Desktop"),
                 self.is_desktop_shown(),
             ),
             line.clone(),
         ];
         for (side, label) in [
-            (Side::Left, "Position on Left"),
-            (Side::Bottom, "Position on Bottom"),
-            (Side::Right, "Position on Right"),
-            (Side::Top, "Position on Top"),
+            (Side::Left, tr!("Position on Left")),
+            (Side::Bottom, tr!("Position on Bottom")),
+            (Side::Right, tr!("Position on Right")),
+            (Side::Top, tr!("Position on Top")),
         ] {
             if side == Side::Top && self.place.is_dock() {
                 continue;
@@ -769,19 +786,19 @@ impl Launcher {
             line,
             item(
                 Does::Set("dock-autohide", other(hides)),
-                "Automatically Hide",
+                tr!("Automatically Hide"),
                 hides,
             ),
         ]);
         let own = [
             item(
                 Does::Set("dock-background", other(has_background)),
-                "Show Background",
+                tr!("Show Background"),
                 has_background,
             ),
             item(
                 Does::Set("dock-minimize", other(into_app)),
-                "Minimize into App Icon",
+                tr!("Minimize into App Icon"),
                 into_app,
             ),
         ];
@@ -1059,8 +1076,16 @@ impl Launcher {
                 let window = self.numbers.get(number).filter(|_| button == "2");
                 if let Some(window) = window.cloned() {
                     let all = [
-                        (Some(Does::Show(window.clone())), "Show".to_owned(), false),
-                        (Some(Does::CloseWindow(window)), "Close".to_owned(), false),
+                        (
+                            Some(Does::Show(window.clone())),
+                            tr!("Show").to_owned(),
+                            false,
+                        ),
+                        (
+                            Some(Does::CloseWindow(window)),
+                            tr!("Close").to_owned(),
+                            false,
+                        ),
                     ];
                     self.show_menu("", &all, &[val("at", view)], seat);
                 }
@@ -1126,14 +1151,14 @@ impl Launcher {
                 let all = [
                     (
                         Some(Does::OpenFolder(at)),
-                        "Open in Files".to_owned(),
+                        tr!("Open in Files").to_owned(),
                         false,
                     ),
                     (
                         Some(Does::DropFolder(at)),
                         match self.place.taskbar {
-                            None => "Remove from Dock".to_owned(),
-                            Some(_) => "Remove from Taskbar".to_owned(),
+                            None => tr!("Remove from Dock").to_owned(),
+                            Some(_) => tr!("Remove from Taskbar").to_owned(),
                         },
                         false,
                     ),
@@ -1243,6 +1268,10 @@ impl Launcher {
     }
 
     fn update(&mut self, commands: Vec<Command>) {
+        if formats::is_new(&commands) && self.is_open {
+            // Some of it is only written when it opens.
+            self.open(false, None);
+        }
         let mut objects = Vec::new();
         for command in commands {
             match command {

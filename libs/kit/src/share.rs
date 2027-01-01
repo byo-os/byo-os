@@ -8,13 +8,18 @@ use byo::Prop;
 
 use crate::out::val;
 use crate::page::{Page, Part, flag_if};
+use crate::{tr_later, tr_now};
 
 pub const ICON: &str = "sf:square.and.arrow.up fd:document-send";
-pub const LABEL: &str = "Share…";
+pub const LABEL: &str = tr_later!("Share…");
 
 /// The props of the button in a toolbar. It is always there, but disabled if there is nothing to share now.
 pub fn props(can_share: bool) -> Vec<Prop> {
-    let mut props = vec![val("name", "share"), val("label", LABEL), val("icon", ICON)];
+    let mut props = vec![
+        val("name", "share"),
+        val("label", tr_now!(LABEL)),
+        val("icon", ICON),
+    ];
     flag_if(&mut props, "disabled", !can_share);
     props
 }

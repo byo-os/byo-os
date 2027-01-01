@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "टेक्स्ट फ़ील्ड"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "कुंजियाँ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "धीमा पॉइंटर"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "सामान्य पॉइंटर"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "तेज़ पॉइंटर"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "ट्रैकपैड"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "डिवाइस चुनें"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "कोई डिवाइस नहीं"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "यहाँ से नियंत्रित करने के लिए कोई डिवाइस जोड़ें।"
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "फिर से कनेक्ट हो रहा है…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "धीमा कनेक्शन"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "टेक्स्ट टाइप या डिक्टेट करें"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "बाएँ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "नीचे"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "ऊपर"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "दाएँ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "पिछला"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "चलाएँ या पॉज़ करें"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "अगला"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "म्यूट करें"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "वॉल्यूम घटाएँ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "वॉल्यूम बढ़ाएँ"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "कोई डिवाइस चुनें"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "“{device}” से अनुमति की प्रतीक्षा हो रही है"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "“{device}” लॉक है"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "जारी रखने के लिए उसे अनलॉक करें।"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "“{device}” इसकी अनुमति नहीं देता"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "वहाँ की सेटिंग्ज़ में इस डिवाइस को उसे नियंत्रित करने की अनुमति दें।"
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "“{device}” पर रोका गया"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "कोई दूसरा डिवाइस “{device}” को नियंत्रित कर रहा है"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” की प्रतीक्षा हो रही है"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "“{device}” से कनेक्ट नहीं किया जा सकता"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "“{device}” से कनेक्ट हो रहा है…"

@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "New Moon"
+msgstr "新月"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Crescent"
+msgstr "蛾眉月"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "First Quarter"
+msgstr "上弦月"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Gibbous"
+msgstr "盈凸月"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full Moon"
+msgstr "满月"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Gibbous"
+msgstr "亏凸月"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Last Quarter"
+msgstr "下弦月"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Crescent"
+msgstr "残月"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "{share} illuminated"
+msgstr "照亮 {share}"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full moon in {count} day"
+msgid_plural "Full moon in {count} days"
+msgstr[0] "{count} 天后满月"
+
+#: services/widgets/tiny/src/photo.rs
+msgid "No Photos"
+msgstr "无照片"
+
+#. Counts down a time and then rings
+#: services/widgets/tiny/src/timer.rs
+msgid "Timer"
+msgstr "定时器"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "The timer for {count} minute has ended."
+msgid_plural "The timer for {count} minutes has ended."
+msgstr[0] "{count} 分钟的定时器已结束。"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Time’s Up"
+msgstr "时间到"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Start Again"
+msgstr "重新开始"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Button {number, number}"
+msgstr "按钮 {number, number}"
+
+#: services/widgets/tiny/src/timer.rs
+msgctxt "minutes"
+msgid "min"
+msgstr "分钟"
+
+#: services/widgets/tiny/src/word.rs
+msgid "WORD OF THE DAY"
+msgstr "每日一词"
+
+#: services/widgets/tiny/src/word.rs
+msgid "Get a dictionary in the app Dictionary to see what it means."
+msgstr "在“词典”应用中获取词典，即可查看词义。"

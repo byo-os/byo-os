@@ -7,6 +7,7 @@ use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::{share, split};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use super::{APP, App, Full, Step, Win};
 use crate::feeds::{Choice, Key};
@@ -23,57 +24,57 @@ pub type Entry = (&'static str, &'static str, &'static str);
 const LINE: Entry = ("-", "", "");
 pub const MENUS: [(&str, &[Entry]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("add", "Add Feed…", "Ctrl+N"),
-            ("add-book", "Add Books…", "Ctrl+O"),
+            ("add", tr_later!("Add Feed…"), "Ctrl+N"),
+            ("add-book", tr_later!("Add Books…"), "Ctrl+O"),
             LINE,
-            ("import", "Import Feeds…", ""),
-            ("export", "Export Feeds…", ""),
+            ("import", tr_later!("Import Feeds…"), ""),
+            ("export", tr_later!("Export Feeds…"), ""),
             LINE,
-            ("share", "Share…", ""),
-            ("settings", "Settings…", "Ctrl+,"),
+            ("share", tr_later!("Share…"), ""),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("copy", "Copy", "Ctrl+C"),
-            ("select-all", "Select All", "Ctrl+A"),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
+            ("select-all", tr_later!("Select All"), "Ctrl+A"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "Article",
+        trc_later!("menu", "Article"),
         &[
-            ("next", "Next Article", "Ctrl+Alt+Down"),
-            ("previous", "Previous Article", "Ctrl+Alt+Up"),
+            ("next", tr_later!("Next Article"), "Ctrl+Alt+Down"),
+            ("previous", tr_later!("Previous Article"), "Ctrl+Alt+Up"),
             LINE,
-            ("read", "Mark as Read", "Ctrl+Shift+U"),
-            ("save", "Save Article", "Ctrl+D"),
-            ("mark-all", "Mark All as Read", "Ctrl+Shift+K"),
+            ("read", tr_later!("Mark as Read"), "Ctrl+Shift+U"),
+            ("save", tr_later!("Save Article"), "Ctrl+D"),
+            ("mark-all", tr_later!("Mark All as Read"), "Ctrl+Shift+K"),
             LINE,
-            ("full", "Show Full Text", "Ctrl+Shift+F"),
-            ("browser", "Open in Browser", "Ctrl+Shift+O"),
-            ("copy-link", "Copy Link", ""),
+            ("full", tr_later!("Show Full Text"), "Ctrl+Shift+F"),
+            ("browser", tr_later!("Open in Browser"), "Ctrl+Shift+O"),
+            ("copy-link", tr_later!("Copy Link"), ""),
             LINE,
-            ("speak", "Speak Text", ""),
+            ("speak", tr_later!("Speak Text"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("refresh", "Refresh", "Ctrl+R"),
-            ("unread", "Show Only Unread", ""),
+            ("refresh", tr_later!("Refresh"), "Ctrl+R"),
+            ("unread", tr_later!("Show Only Unread"), ""),
             LINE,
-            ("larger", "Larger Text", "Ctrl+="),
-            ("smaller", "Smaller Text", "Ctrl+-"),
+            ("larger", tr_later!("Larger Text"), "Ctrl+="),
+            ("smaller", tr_later!("Smaller Text"), "Ctrl+-"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("fullscreen", "Enter Full Screen", "Ctrl+Alt+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("fullscreen", tr_later!("Enter Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
@@ -124,7 +125,7 @@ fn navigation(name: &str, titles: (&str, &str), shows_side: bool, width: &str) -
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Reader"),
+        val("title", tr!("Reader")),
         val("app-id", APP),
         val("width", "1120"),
         val("height", "740"),
@@ -145,11 +146,11 @@ pub fn window(page: &mut Page) {
             let bar = [val("name", APP), val("window", "w"), val("class", class)];
             page.put("toolbar", "bar-top", &bar);
             page.put_with("view", "rest", &rest, |page| {
-                let mut nav = navigation(APP, ("Reader", "Unread"), true, "220");
+                let mut nav = navigation(APP, (tr!("Reader"), tr!("Unread")), true, "220");
                 nav.push(val("route", "/"));
                 page.put_with("navigation-view", "nav", &nav, |page| {
                     page.slot("sidebar", |page| {
-                        page.view("side", "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric", |page| {
+                        page.view("side", "w-full h-full flex-col skin-sidebar-back rounded-es-concentric", |page| {
                             let list = [val("class", "w-full flex-1 min-h-0")];
                             page.put("source-list", "places", &list);
                         });
@@ -165,7 +166,7 @@ pub fn window(page: &mut Page) {
 }
 
 fn inner(page: &mut Page) {
-    let mut nav = navigation("org.byo.Reader.Articles", ("Unread", ""), true, "320");
+    let mut nav = navigation("org.byo.Reader.Articles", (tr!("Unread"), ""), true, "320");
     // The one around it has the route.
     nav.push(flag("private"));
     page.put_with("navigation-view", "inner", &nav, |page| {
@@ -176,7 +177,11 @@ fn inner(page: &mut Page) {
             ];
             page.put_with("view", "list-area", &around, |page| {
                 page.view("list-top", split::ABOVE_LIST, |_| ());
-                let swipe = "read=Read,sf:envelope.open fd:mail-mark-read\nsave=Save,sf:bookmark fd:bookmark-new";
+                let swipe = format!(
+                    "read={},sf:envelope.open fd:mail-mark-read\nsave={},sf:bookmark fd:bookmark-new",
+                    trc!("state", "Read"),
+                    tr!("Save")
+                );
                 let list = [
                     val("count", "0"),
                     val("item-height", ROW.to_string()),
@@ -206,17 +211,27 @@ fn places(app: &App) -> Vec<Place> {
         level: 0,
     };
     let mut all = vec![
-        fixed(Choice::Today, "Today", "sf:sun.max fd:view-calendar-day"),
-        fixed(Choice::Unread, "Unread", "sf:tray fd:mail-unread"),
-        fixed(Choice::Saved, "Saved", "sf:bookmark fd:user-bookmarks"),
-        fixed(Choice::Books, "Books", BOOK),
+        fixed(
+            Choice::Today,
+            tr!("Today"),
+            "sf:sun.max fd:view-calendar-day",
+        ),
+        // Translators: The list of articles that weren’t read yet
+        fixed(Choice::Unread, tr!("Unread"), "sf:tray fd:mail-unread"),
+        // Translators: The articles that someone has saved for later
+        fixed(
+            Choice::Saved,
+            trc!("articles", "Saved"),
+            "sf:bookmark fd:user-bookmarks",
+        ),
+        fixed(Choice::Books, tr!("Books"), BOOK),
     ];
     if app.store.subs().is_empty() {
         return all;
     }
     all.push(Place {
         choice: None,
-        label: "Feeds".into(),
+        label: tr!("Feeds").into(),
         icon: "",
         count: 0,
         level: 0,
@@ -310,29 +325,33 @@ fn place(app: &mut App, i: usize, place: &Place) -> Part {
 
 /// The menu of a feed, a folder or one of the lists at the side
 pub fn choice_menu(app: &App, choice: &Choice) -> Vec<Row> {
-    let mut rows = vec![Row::new("mark", "Mark All as Read")];
+    let mut rows = vec![Row::new("mark", tr!("Mark All as Read"))];
     match choice {
-        Choice::Folder(_) => rows.extend([Row::Line, Row::new("rename", "Rename…")]),
+        Choice::Folder(_) => rows.extend([Row::Line, Row::new("rename", tr!("Rename…"))]),
         Choice::Feed(id) => {
             let Some(sub) = app.store.sub(id) else {
                 return rows;
             };
             rows.extend([
                 Row::Line,
-                Row::new("rename", "Rename…"),
-                Row::new("move", "Move to Folder…"),
-                Row::can("take-out", "Remove from Folder", !sub.folder.is_empty()),
-                Row::new("copy-address", "Copy Address"),
+                Row::new("rename", tr!("Rename…")),
+                Row::new("move", tr!("Move to Folder…")),
+                Row::can(
+                    "take-out",
+                    tr!("Remove from Folder"),
+                    !sub.folder.is_empty(),
+                ),
+                Row::new("copy-address", tr!("Copy Address")),
                 Row::Line,
-                Row::check("notify", "Notifications", "checkbox", sub.notifies),
+                Row::check("notify", tr!("Notifications"), "checkbox", sub.notifies),
                 Row::check(
                     "all-images",
-                    "Load All Images",
+                    tr!("Load All Images"),
                     "checkbox",
                     sub.has_all_images,
                 ),
                 Row::Line,
-                Row::new("remove", "Remove Feed…"),
+                Row::new("remove", tr!("Remove Feed…")),
             ]);
         }
         _ => {}
@@ -358,14 +377,14 @@ pub fn article_menu(app: &App) -> Vec<Row> {
 fn label(app: &App, name: &str) -> String {
     let article = app.shown.as_ref().and_then(|k| app.store.get(k));
     let label = match name {
-        "read" if article.is_some_and(|a| a.is_read) => "Mark as Unread",
-        "save" if article.is_some_and(|a| a.is_saved) => "Remove from Saved",
-        "full" if app.full == Full::On => "Show Feed Text",
-        "unread" if app.only_unread => "Show All Articles",
-        "fullscreen" if app.is_full => "Exit Full Screen",
+        "read" if article.is_some_and(|a| a.is_read) => tr!("Mark as Unread"),
+        "save" if article.is_some_and(|a| a.is_saved) => tr!("Remove from Saved"),
+        "full" if app.full == Full::On => tr!("Show Feed Text"),
+        "unread" if app.only_unread => tr!("Show All Articles"),
+        "fullscreen" if app.is_full => tr!("Exit Full Screen"),
         _ => {
             let mut all = MENUS.iter().flat_map(|(_, entries)| entries.iter());
-            all.find(|(n, ..)| *n == name).map_or("", |e| e.1)
+            all.find(|(n, ..)| *n == name).map_or("", |e| tr_now!(e.1))
         }
     };
     label.to_owned()
@@ -375,10 +394,10 @@ fn label(app: &App, name: &str) -> String {
 
 fn title(app: &App) -> String {
     match &app.choice {
-        Choice::Today => "Today".into(),
-        Choice::Unread => "Unread".into(),
-        Choice::Saved => "Saved".into(),
-        Choice::Books => "Books".into(),
+        Choice::Today => tr!("Today").into(),
+        Choice::Unread => tr!("Unread").into(),
+        Choice::Saved => trc!("articles", "Saved").into(),
+        Choice::Books => tr!("Books").into(),
         Choice::Folder(name) => name.clone(),
         Choice::Feed(id) => app
             .store
@@ -393,7 +412,7 @@ impl Drawn {
         let is_books = app.choice == Choice::Books;
         let mut nav = navigation(
             APP,
-            ("Reader", title.as_str()),
+            (tr!("Reader"), title.as_str()),
             app.step == Step::Side,
             "220",
         );
@@ -485,7 +504,7 @@ impl Drawn {
                 // The text goes with the view that it is in.
                 app.article.forget();
             }
-            let hint = Empty::new("No Article Selected").part("choose");
+            let hint = Empty::new(tr!("No Article Selected")).part("choose");
             return self.middle.update("middle", vec![hint], page);
         }
         let around = Part::new("view", "article", |id, page| {
@@ -509,12 +528,12 @@ impl Drawn {
     fn shelf(&mut self, app: &mut App, page: &mut Page) {
         if app.shelf.is_empty() {
             let nothing = if app.is_scanning {
-                Empty::line("Looking for books…")
+                Empty::line(tr!("Looking for books…"))
             } else {
-                let note = "Add EPUB books, or put them into the folder for books.";
-                Empty::new("No Books").note(note)
+                let note = tr!("Add EPUB books, or put them into the folder for books.");
+                Empty::new(tr!("No Books")).note(note)
             };
-            let nothing = nothing.button("now-add-book", "Add Books…", "primary");
+            let nothing = nothing.button("now-add-book", tr!("Add Books…"), "primary");
             return self
                 .shelf
                 .update("books", vec![nothing.part("no-books")], page);
@@ -629,8 +648,8 @@ fn toolbar(app: &App) -> Vec<Part> {
 fn search(app: &App) -> Part {
     let field = Part::new("text-field", format!("find-{}", app.field), |id, page| {
         let props = [
-            val("placeholder", "Search"),
-            val("aria-label", "Search articles"),
+            val("placeholder", tr!("Search")),
+            val("aria-label", tr!("Search articles")),
             val("purpose", "search"),
             val("events", "input,change"),
             val("class", "w-full"),
@@ -650,20 +669,20 @@ fn empty(app: &App) -> Option<Part> {
         _ => "",
     };
     let nothing = if app.store.subs().is_empty() {
-        Empty::new("No Feeds")
-            .note("Follow websites to have their new articles here.")
-            .button("now-add", "Add Feed…", "primary")
+        Empty::new(tr!("No Feeds"))
+            .note(tr!("Follow websites to have their new articles here."))
+            .button("now-add", tr!("Add Feed…"), "primary")
     } else if !app.typed.trim().is_empty() {
-        Empty::new("No Results")
+        Empty::new(tr!("No Results"))
     } else if !app.busy.is_empty() {
-        Empty::line("Loading…")
+        Empty::line(tr!("Loading…"))
     } else {
         match app.choice {
             Choice::Saved => {
-                Empty::new("No Saved Articles").note("Articles you save are kept here.")
+                Empty::new(tr!("No Saved Articles")).note(tr!("Articles you save are kept here."))
             }
-            Choice::Unread => Empty::new("No Unread Articles"),
-            _ => Empty::new("No Articles").note(trouble),
+            Choice::Unread => Empty::new(tr!("No Unread Articles")),
+            _ => Empty::new(tr!("No Articles")).note(trouble),
         }
     };
     Some(Part::new("view", "no-articles", |id, page| {
@@ -784,16 +803,16 @@ fn head(app: &App, has_blocked: bool) -> Part {
             let small = format!("text-sm flex-1 min-w-0 {}", colors.faint);
             let row = "w-full flex-row items-center gap-3";
             match app.full {
-                Full::Loading => page.text("a-title-full", "Loading full text…", &small),
+                Full::Loading => page.text("a-title-full", tr!("Loading full text…"), &small),
                 Full::Failed(problem) => page.text("a-title-full", problem, &small),
                 Full::Off if is_empty && !article.url.is_empty() => {
                     page.view("a-title-none", row, |page| {
                         page.text(
                             "a-title-full",
-                            "The feed has no text for this article.",
+                            tr!("The feed has no text for this article."),
                             &small,
                         );
-                        button("now-full", "Show Full Text", "", page);
+                        button("now-full", tr!("Show Full Text"), "", page);
                     })
                 }
                 _ => {}
@@ -802,10 +821,10 @@ fn head(app: &App, has_blocked: bool) -> Part {
                 page.view("a-title-images", row, |page| {
                     page.text(
                         "a-title-why",
-                        "Images from other servers weren’t loaded.",
+                        tr!("Images from other servers weren’t loaded."),
                         &small,
                     );
-                    button("now-images", "Load Images", "", page);
+                    button("now-images", tr!("Load Images"), "", page);
                 });
             }
         });
@@ -825,9 +844,11 @@ fn book(app: &mut App, i: usize) -> Part {
     };
     let state = app.states.get(&entry.key);
     let note = match state {
-        _ if entry.is_protected => "Protected".to_owned(),
-        _ if entry.is_broken => "Can’t Be Read".to_owned(),
-        Some(state) if state.is_finished => "Finished".to_owned(),
+        // Translators: A book that can’t be read because of copy protection
+        _ if entry.is_protected => tr!("Protected").to_owned(),
+        _ if entry.is_broken => tr!("Can’t Be Read").to_owned(),
+        // Translators: Someone has read the whole book
+        Some(state) if state.is_finished => tr!("Finished").to_owned(),
         Some(state) if state.opened > 0 => words::share(state.share),
         _ => String::new(),
     };
@@ -896,15 +917,20 @@ pub fn entries(
 fn titles(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                entries(
-                    "menu",
-                    title,
-                    all,
-                    &|name| (label(app, name), app.can(name)),
-                    page,
-                );
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    entries(
+                        "menu",
+                        title,
+                        all,
+                        &|name| (label(app, name), app.can(name)),
+                        page,
+                    );
+                },
+            );
         })
     });
     menus.collect()

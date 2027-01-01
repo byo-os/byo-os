@@ -23,6 +23,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use facts::Facts;
 use report::{Kind, Report};
@@ -221,6 +222,7 @@ struct App {
 
 impl App {
     fn new(out: SharedOut, inputs: Sender<Input>) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["crash", "application", "opener"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
@@ -312,6 +314,7 @@ impl App {
             (None, app) => app.to_owned(),
         };
         if form.kind == Kind::Crash && !form.title.is_changed() {
+            // Not translated, as it is a part of the report
             form.title.give(format!("{} quit unexpectedly", form.name));
         }
         form.collect(self.facts.as_ref());
@@ -358,9 +361,9 @@ impl App {
     fn close(&mut self, n: u32) {
         if self.forms.get(&n).is_some_and(Form::is_unsaved) {
             return self.page(|page| {
-                Alert::new("Discard this report?")
-                    .text("Your changes will be lost.")
-                    .danger("discard", "Discard")
+                Alert::new(tr!("Discard this report?"))
+                    .text(tr!("Your changes will be lost."))
+                    .danger("discard", tr!("Discard"))
                     .cancel()
                     .parent(&format!("w-{n}"))
                     .put(&format!("discard-{n}"), page);
@@ -396,13 +399,15 @@ impl App {
                     if let Some(form) = self.forms.get_mut(&n) {
                         form.is_reopened = false;
                     }
-                    self.tell(n, "The app couldn’t be opened.");
+                    self.tell(n, tr!("The app couldn’t be opened."));
                 }
             }
             Asked::Website(n, changes) => {
                 let note = match error {
-                    Some(_) => "The page couldn’t be opened. Save the report to a file instead.",
-                    None => "Opened in your browser. Submit the report there.",
+                    Some(_) => {
+                        tr!("The page couldn’t be opened. Save the report to a file instead.")
+                    }
+                    None => tr!("Opened in your browser. Submit the report there."),
                 };
                 if let Some(form) = self.forms.get_mut(&n) {
                     form.is_kept = error.is_none() && form.changes == changes;
@@ -437,7 +442,7 @@ impl App {
         let note = match &result {
             Ok(path) => {
                 let name = path.file_name().unwrap_or_default().to_string_lossy();
-                format!("Saved as “{name}”.")
+                tr!("Saved as “{name}”.", name)
             }
             Err(e) => e.clone(),
         };
@@ -454,16 +459,17 @@ impl App {
         let Some(form) = self.forms.get(&n) else {
             return;
         };
-        let mut text = "The title, description and details are sent to GitHub when the page opens in your browser. \
-                        The report becomes public when you submit it there, which requires a GitHub account."
+        let mut text = tr!("The title, description and details are sent to GitHub when the page opens in your browser. \
+                        The report becomes public when you submit it there, which requires a GitHub account.")
             .to_owned();
         if form.picture.is_some() {
-            text += "\nThe screenshot isn’t included.";
+            text.push('\n');
+            text += tr!("The screenshot isn’t included.");
         }
         self.page(|page| {
-            Alert::new("Open this report on GitHub?")
+            Alert::new(tr!("Open this report on GitHub?"))
                 .text(&text)
-                .button("open", "Open")
+                .button("open", tr!("Open"))
                 .cancel()
                 .parent(&format!("w-{n}"))
                 .put(&format!("confirm-{n}"), page);
@@ -480,7 +486,7 @@ impl App {
             Some(opener) => self.ask("open", &opener, &url, asked),
             None => self.tell(
                 n,
-                "No app can open websites. Save the report to a file instead.",
+                tr!("No app can open websites. Save the report to a file instead."),
             ),
         }
     }
@@ -493,8 +499,8 @@ impl App {
         let props = [
             val("parent", format!("w-{n}")),
             val("mode", "save"),
-            val("title", "Save Report"),
-            val("accept", "Save"),
+            val("title", tr!("Save Report")),
+            val("accept", tr!("Save")),
             val("name", format!("{}.{end}", form.report().file_name())),
         ];
         self.page(|page| page.put("file-dialog", &format!("to-{n}"), &props));
@@ -519,9 +525,9 @@ impl App {
         let props = [
             val("parent", format!("w-{n}")),
             val("mode", "open"),
-            val("title", "Add Screenshot"),
-            val("accept", "Add"),
-            val("filters", format!("Images:{kinds}")),
+            val("title", tr!("Add Screenshot")),
+            val("accept", tr!("Add")),
+            val("filters", format!("{}:{kinds}", tr!("Images"))),
         ];
         self.page(|page| page.put("file-dialog", &format!("from-{n}"), &props));
     }
@@ -640,7 +646,7 @@ impl App {
 
     fn add_picture(&mut self, n: u32, path: PathBuf) {
         if save::kind_of(&path).is_none() {
-            return self.tell(n, "Only images can be added.");
+            return self.tell(n, tr!("Only images can be added."));
         }
         if let Some(form) = self.forms.get_mut(&n) {
             form.picture = Some(path);

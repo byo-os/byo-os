@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "ติดต่อเซิร์ฟเวอร์ไม่ได้"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "เซิร์ฟเวอร์ใช้เวลาตอบนานเกินไป"
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "ฟีดมีขนาดใหญ่เกินไป"
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "การเชื่อมต่อจะไม่ได้เข้ารหัส"
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "ยกเลิกแล้ว"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "อ่านคำตอบของเซิร์ฟเวอร์ไม่ได้"
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "ไม่มีฟีดนี้แล้ว"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "เซิร์ฟเวอร์ไม่ว่าง ลองอีกครั้งภายหลัง"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "เซิร์ฟเวอร์ไม่อนุญาตให้เข้าถึงสิ่งนี้"
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "ไม่มีสิ่งใดที่ที่อยู่นี้"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "เซิร์ฟเวอร์เกิดปัญหา"
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "ไม่มีฟีดที่ที่อยู่นี้"
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "นี่ไม่ใช่ที่อยู่ของเว็บไซต์"

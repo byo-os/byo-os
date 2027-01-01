@@ -1,0 +1,158 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "Не удалось сохранить сообщение на этом устройстве."
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "Это устройство еще не подключено к учетной записи."
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "В этой группе пока никого, кроме вас, нет."
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "Вы больше не состоите в этой группе."
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "«{person}» в списке заблокированных."
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "«{person}» нет в ваших контактах."
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "Эта беседа не существует."
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "Сообщение пустое."
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "В сообщении может быть до {count} файла."
+msgstr[1] "В сообщении может быть до {count} файлов."
+msgstr[2] "В сообщении может быть до {count} файлов."
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "Изменять можно только свои сообщения."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "Это сообщение больше не существует."
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "Это не может быть реакцией."
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "Бывшая беседа"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "Этот человек заблокирован."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "Этого человека больше нет в ваших контактах."
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "Устройство «{device}» не приняло сообщение."
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "Другое устройство не приняло сообщение."
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "Сообщение не удалось доставить за 30 дней."
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "Сообщение слишком длинное. Отправьте его как файл."
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "Сообщение удалено"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} файл"
+msgstr[1] "{count} файла"
+msgstr[2] "{count} файлов"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "Не удалось изменить беседу: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "Не удалось выполнить поиск в сообщениях."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "Устройство «{device}» больше не предлагает этот файл."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "Другое устройство больше не предлагает этот файл."
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "{count} сообщение ранее"
+msgstr[1] "{count} сообщения ранее"
+msgstr[2] "{count} сообщений ранее"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "Чат"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "Ответить"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "Отметить как прочитанное"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "Не удалось прочитать «{name}»."
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "«{name}» — не файл. Чтобы отправить папку, сожмите ее."
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "Устройство без имени"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "Человек без имени"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "Группа без названия"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "Бывший участник"

@@ -22,6 +22,7 @@ use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::uri::{decode, encode};
 use byo_kit::{context, share};
+use byo_kit::{tr, tr_now, trn};
 use zeroize::Zeroizing;
 
 const APP: &str = "org.byo.Passwords";
@@ -329,10 +330,17 @@ impl Keyring {
     fn new(out: SharedOut, client: String) -> Self {
         out.batch(|em| {
             em.observe_many(&["vaults", "vault", "opener"])?;
+            byo_kit::formats::begin();
             em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Passwords", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Passwords"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         Self {
             out,
@@ -484,9 +492,9 @@ impl Keyring {
         };
         if self.is_removed() {
             self.end_question();
-            let question = Alert::new("Permanently delete this password?")
-                .text("You can’t undo this action.")
-                .danger("delete", "Delete")
+            let question = Alert::new(tr!("Permanently delete this password?"))
+                .text(tr!("You can’t undo this action."))
+                .danger("delete", tr!("Delete"))
                 .cancel()
                 .with("app-id", APP)
                 .parent("w");
@@ -567,8 +575,8 @@ impl Keyring {
         let is_changed = self.form.as_ref().is_some_and(|f| f.is_changed);
         if is_changed {
             self.note(
-                "You have unsaved changes",
-                "Save or cancel your changes first.",
+                tr!("You have unsaved changes"),
+                tr!("Save or cancel your changes first."),
             );
         }
         is_changed
@@ -623,7 +631,7 @@ impl Keyring {
 
     fn note(&self, title: &str, body: &str) {
         let note = [
-            val("app", "Passwords"),
+            val("app", tr!("Passwords")),
             val("app-id", APP),
             val("summary", title),
             val("body", body),
@@ -645,12 +653,12 @@ impl Keyring {
     fn choose_file(&mut self, is_import: bool) {
         self.asks_import = is_import;
         let filter = match is_import {
-            true => "CSV files:*.csv",
-            false => "KeePass:*.kdbx",
+            true => format!("{}:*.csv", tr!("CSV files")),
+            false => "KeePass:*.kdbx".to_owned(),
         };
         let title = match is_import {
-            true => "Import Passwords",
-            false => "Open KeePass File",
+            true => tr!("Import Passwords"),
+            false => tr!("Open KeePass File"),
         };
         let props = [
             val("mode", "open"),
@@ -689,8 +697,8 @@ impl Keyring {
             "vault" => {
                 let count = self.vaults.len();
                 let label = match count {
-                    0 => "Passwords".to_owned(),
-                    n => format!("Passwords {}", n + 1),
+                    0 => tr!("Passwords").to_owned(),
+                    n => tr!("Passwords {number}", number = n + 1),
                 };
                 self.ask("create", &[val("label", label), parent], Asked::Added);
             }
@@ -811,14 +819,16 @@ impl Keyring {
                 (error, _) => {
                     let why = match error {
                         "unhandled" => {
-                            "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+                            tr!(
+                                "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+                            )
                         }
-                        "no-such-entry" => "The item no longer exists.",
-                        "no-such-field" => "The item doesn’t contain this information.",
-                        "no-such-vault" => "The vault no longer exists.",
+                        "no-such-entry" => tr!("The item no longer exists."),
+                        "no-such-field" => tr!("The item doesn’t contain this information."),
+                        "no-such-vault" => tr!("The vault no longer exists."),
                         error => error,
                     };
-                    self.note("The action couldn’t be completed", why);
+                    self.note(tr!("The action couldn’t be completed"), why);
                 }
             }
             return;
@@ -911,12 +921,14 @@ impl Keyring {
                 self.load();
             }
             Asked::Imported => {
-                let count = number(props, "count").unwrap_or(0.0);
-                let title = match count {
-                    1.0 => "Imported 1 password".to_owned(),
-                    count => format!("Imported {count} passwords"),
-                };
-                let body = "Delete the original file. The passwords in it can be read by anyone.";
+                let count = number(props, "count").unwrap_or(0.0) as u64;
+                let title = trn!(
+                    "Imported {count} password",
+                    "Imported {count} passwords",
+                    count
+                );
+                let body =
+                    tr!("Delete the original file. The passwords in it can be read by anyone.");
                 self.note(&title, body);
             }
             Asked::Nothing => {}
@@ -1049,13 +1061,17 @@ impl Keyring {
                 }
                 let has_website = self.website().is_some();
                 let items = [
-                    ("copy-username", "Copy User Name", true),
-                    ("copy-password", "Copy Password", true),
+                    ("copy-username", tr!("Copy User Name"), true),
+                    ("copy-password", tr!("Copy Password"), true),
                     ("-", "", true),
-                    ("open", "Open Website", has_website && self.opener.is_some()),
-                    ("share", draw::SHARE, has_website),
+                    (
+                        "open",
+                        tr!("Open Website"),
+                        has_website && self.opener.is_some(),
+                    ),
+                    ("share", tr_now!(draw::SHARE), has_website),
                     ("-", "", true),
-                    ("delete", "Delete", true),
+                    ("delete", tr!("Delete"), true),
                 ];
                 self.page(|page| context::open("popup", props, &items, page));
             }
@@ -1169,6 +1185,7 @@ impl Keyring {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
+        let is_new = byo_kit::formats::is_new(&commands);
         let is_ours = |c: &Command| match c {
             Command::Upsert { kind, .. }
             | Command::Patch { kind, .. }
@@ -1182,7 +1199,11 @@ impl Keyring {
             self.tree.apply(&objects, str::to_owned, |_, _| ());
             self.learn();
         }
-        commands.into_iter().all(|c| self.command(c))
+        let goes_on = commands.into_iter().all(|c| self.command(c));
+        if is_new {
+            self.draw();
+        }
+        goes_on
     }
 
     /// What changes with time. Returns whether to come back in a second.

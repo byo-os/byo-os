@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "Rak"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "Sembunyikan Rak"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "Letakkan item di sini"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "Hapus “{name}”"
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "Seret Semua"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "Gambar"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "Kontak"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "Teks"
+
+#. Something on the shelf, if nobody knows what kind of thing it is
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "Item"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} item"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} file"

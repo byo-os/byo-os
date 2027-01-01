@@ -186,7 +186,7 @@ fn a_coin() {
     let out = t.send("!pointermove 0 plot x=598 y=5");
     has_all(
         &out,
-        &["$50,000.00, Dec 24, 14:00", "left=100.00%", "~hidden"],
+        &["$50,000.00, 24 Dec, 14:00", "left=100.00%", "~hidden"],
     );
     // The last week is there already.
     let out = t.send("!change 0 range value=week");

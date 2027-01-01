@@ -30,10 +30,11 @@ impl Group {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Basic => "Basic",
-            Self::Classic => "Classics",
-            Self::Calm => "Calm",
-            Self::Fun => "Playful",
+            Self::Basic => tr_later!("screen savers", "Basic"),
+            // Translators: A group of screen savers as they were in the past
+            Self::Classic => tr_later!("Classics"),
+            Self::Calm => tr_later!("mood", "Calm"),
+            Self::Fun => tr_later!("Playful"),
         }
     }
 }

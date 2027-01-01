@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Add to Favourites"
+
+#. Adds this to the favorites, or removes it
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "Favourite"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "Your favourite places appear here"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Remove from Favourites"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "Kilometres"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "Theatre"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "Cinema"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "Petrol station"
+
+#. A kind of place on the map: where cars can park
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "Car park"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction} towards {places}"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "Take the slip road"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "Take the slip road onto {road}"

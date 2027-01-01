@@ -432,7 +432,7 @@ impl Screen {
             let (key, value) = match prop {
                 Prop::Value { key, value } => (key.as_ref(), Some(value.as_ref())),
                 Prop::Boolean { key } => (key.as_ref(), Some("")),
-                Prop::Remove { key } => (key.as_ref(), None),
+                Prop::Remove { key } | Prop::Refer { key, .. } => (key.as_ref(), None),
             };
             let number = || {
                 value

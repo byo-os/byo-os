@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "Удалить незакрепленные объекты"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "Очистить историю…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "Скопировать как простой текст"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "Буфер обмена"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "Все объекты"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "История буфера обмена выключена. Включить ее можно в настройках."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "Приостановлено. Новые объекты не добавляются."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "История буфера обмена недоступна"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard не запущен."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "Ничего не выбрано"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "Здесь появляется то, что вы копируете. Чтобы вставить это в любом приложении, нажмите {keys}."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "Нет объектов"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "Очистить историю буфера обмена?"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "Все объекты будут удалены, включая закрепленные. Отменить это действие нельзя."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "Очистить историю"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "Вести историю буфера обмена"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "При выключении история удаляется, включая закрепленные объекты"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "Сразу вставлять выбранный объект"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "Если выключено, выбранный объект только копируется"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "Сочетание клавиш"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "Пример: Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "Ограничения"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "Максимальное количество"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "Закрепленные объекты не учитываются"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "Срок хранения"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1 день"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7 дней"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30 дней"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1 год"
+
+#. How long what was copied is kept
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "Всегда"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "Максимальный общий размер"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 МБ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 МБ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 МБ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "Максимальный размер объекта"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 МБ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 МБ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "Включать изображения"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "Сохранять историю на диск"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "Файлы не шифруются. Если выключено, история удаляется при завершении сеанса."
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "Пропускаемые приложения"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "Идентификаторы приложений через пробел. Менеджеры паролей пропускаются всегда."

@@ -1,0 +1,402 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "Sin nombre"
+
+#. The street with the number of the house
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "Calle"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "Dirección (línea 2)"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "Código postal"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "Ciudad"
+
+#. The state or province in an address
+#: apps/contacts/src/card.rs
+msgctxt "address"
+msgid "Region"
+msgstr "Provincia"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "País"
+
+#: apps/contacts/src/card.rs
+msgctxt "contact"
+msgid "Phone"
+msgstr "Teléfono"
+
+#: apps/contacts/src/card.rs
+msgctxt "street"
+msgid "Address"
+msgstr "Dirección"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "Sitio web"
+
+#. What comes before a name, such as “Dr.”
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "Tratamiento"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "Nombre"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "Segundo nombre"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "Apellidos"
+
+#. What comes after a name, such as Jr. or PhD
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "Sufijo"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "Apodo"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "Empresa"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "Departamento"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "Cargo"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "Nuevo contacto"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "Nuevo grupo"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "Exportar todo…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "Tarjeta"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "Enviar correo"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "Grupos"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "Fusionar seleccionados"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "Mostrar duplicados"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "Renombrar grupo"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "Eliminar grupo"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "Ordenar por apellidos"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "Ordenar por nombre"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "Pantalla completa"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "Enviar correo a todos"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Contactos"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "Todos los contactos"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "Libreta de direcciones"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "Duplicados"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "Resultados"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "Fusionar todo"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "{count} tarjeta"
+msgstr[1] "{count} tarjetas"
+
+#. Makes one contact out of several
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "Fusionar"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "El servicio de contactos no se está ejecutando"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "Ningún contacto seleccionado"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "No hay contactos"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "{count} contacto"
+msgstr[1] "{count} contactos"
+
+#. The phone number of a mobile phone
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "Móvil"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "Casa"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "Trabajo"
+
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "Móvil del trabajo"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "Principal"
+
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "Fax"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "Fax de casa"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "Fax del trabajo"
+
+#. A small device for messages, and its number
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "Busca"
+
+#. A phone number in a car
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "Coche"
+
+#. The verb, on a button: call this phone number
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "Llamar"
+
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Mail"
+msgstr "Correo"
+
+#. Shows the address on a map
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Map"
+msgstr "Mapa"
+
+#. Writes a message to this person
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Message"
+msgstr "Mensaje"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "{count} año"
+msgstr[1] "{count} años"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "Cumpleaños"
+
+#: apps/contacts/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "Notas"
+
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Email"
+msgstr "Enviar correo"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "Nuevo contacto"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "Editar contacto"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "Más campos"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date} o {short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "Elegir foto…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "Quitar foto"
+
+#. What an address or number of a contact is called, such as “Home” or “Work”
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "Etiqueta"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "El servicio de contactos no se está ejecutando o Contactos no tiene permiso para usarlo."
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "No tienes permiso para hacer este cambio."
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "Libretas de direcciones"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "Limpieza"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "Ninguna app puede abrir enlaces o Contactos no tiene permiso para abrir otras apps."
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "No se ha podido abrir este elemento"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "No se ha podido guardar el contacto"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "No se ha podido renombrar el grupo"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "No se ha podido completar la acción"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "Nuevo grupo {n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "El servicio que abre archivos y enlaces no se está ejecutando."
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "Imágenes"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "Primera libreta de direcciones"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "Ordenar por"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "Libreta de direcciones predeterminada"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "Para contactos nuevos, si no hay ninguna libreta de direcciones seleccionada"
+
+#~ msgid "Notes"
+#~ msgstr "Notas"
+
+#~ msgid "Mail"
+#~ msgstr "Correo"
+
+#~ msgid "Map"
+#~ msgstr "Mapa"
+
+#~ msgid "Message"
+#~ msgstr "Mensaje"

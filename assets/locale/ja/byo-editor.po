@@ -1,0 +1,540 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "これはフォルダーです。"
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "通常のファイルではありません。"
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "ファイルサイズは{size}です。テキストエディターで開けるファイルは{largest}までです。"
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "ドキュメントのテキストが多すぎるため、スタイル付きで表示できません。"
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "テキストファイルではありません。"
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "ファイルはもうありません。"
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "このファイルにアクセスする権限がありません。"
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "ディスクに空き領域がありません。"
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "ディスクは読み出し専用です。"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} — 読み出し専用"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — 編集済み"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "標準テキストにする"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "メニューを消去"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "本文"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "太字"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "斜体"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "下線"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "取り消し線"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "箇条書き"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "番号付きリスト"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "テキストスタイル"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "リスト"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "リンクを追加"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "見つかりません"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{at, number} / {all, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count}件見つかりました"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "大文字/小文字を区別"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "置換後の文字列"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr "置換"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "ドキュメントのフォント"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "標準テキストのフォント"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "ファイルが大きすぎて編集できません。先頭の{count, number}行だけを表示しています。"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "ファイルが大きすぎて編集できません。"
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "{line, number}行、{column, number}列"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "{words, plural, other {#語}}、{characters, plural, other {#文字}}を選択中"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "{count}行"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count}語"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count}文字"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "ファイルはもうありません"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "自分のバージョンを残す"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "新しいバージョンを読み込む"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "強制的に保存"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "UTF-8で保存"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "変換"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "元に戻す"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "リンクを設定"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "リンクを取り除く"
+
+#. The button that goes to the line that was entered
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "移動"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "「{name}」の変更内容を保存しますか？"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "保存しないと、変更内容は失われます。"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "「{name}」がほかのアプリによって変更されました"
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "新しいバージョンを読み込むと、変更内容は失われます。"
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "新しいバージョンを読み込むか、自分のバージョンを残すことができます。"
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "ファイルを開いた後に、ファイルが変更されました。自分のバージョンで置き換えますか？"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "「{name}」には保存できない内容が含まれています"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "テキストエディターで保存できない内容：{things}。オリジナルを残すには、別のファイルとして保存してください。"
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "「{c}」はこのファイルに保存できません"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "ファイルのエンコーディング{encoding}には、この文字が含まれていません。UTF-8はすべての文字に対応しています。"
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "標準テキストに変換しますか？"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "スタイル、リンク、リスト、取り消し履歴は失われます。"
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "「{name}」を保存時の状態に戻しますか？"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "最後に保存してから行った変更は失われます。"
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "リンク"
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "ウェブアドレスまたはメールアドレスを入力してください。"
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "指定行へ移動"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "1から{count, number}までの行番号を入力してください。"
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "リッチテキスト"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "新規テキストドキュメント"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "新規リッチテキストドキュメント"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "最近使った項目を開く"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "保存時の状態に戻す"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "検索と置換…"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "指定行へ移動…"
+
+#: apps/editor/src/lib.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "コード"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "リンクを追加…"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "見出し1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "見出し2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "見出し3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "コードブロック"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "フォント…"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "リッチテキストにする"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "行を折り返す"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "等幅フォント"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "大きく"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "小さく"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "デフォルトのサイズ"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "ファイルをタブで開く"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "テキストエディター"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "名称未設定{count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "「{name}」を開いています"
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "共有テキスト"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "「{name}」を開けませんでした"
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "「{name}」を保存中"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "「{name}」を保存できませんでした"
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "別名で保存"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "ファイルを開けませんでした"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "{name}のコピー"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "深く入れ子になったグループ"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "記号"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "古いエンコーディングの文字"
+
+#. Colors of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "色"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "上付き文字と下付き文字"
+
+#. In a list of what this file has that the app can’t keep
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "画像"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "ヘッダーとフッター"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "脚注"
+
+#. Comments in a document, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "コメント"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "削除済みのテキスト"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "改ページ"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "表"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "サイズの上限を超えた部分"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "リストのレベル"
+
+#. Alignment of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "配置"
+
+#. In a list of what this file has that the app can’t keep. Space before lines
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "インデント"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "フォントと文字サイズ"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "標準テキスト"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "行を折り返す"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "ウィンドウ"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "ファイルをタブで開く"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "別々のウィンドウの代わりにタブを使います"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "読み取れない文字"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "混在した改行コード"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "制御文字"
+
+#~ msgid "Code"
+#~ msgstr "コード"

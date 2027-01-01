@@ -1,0 +1,265 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/permissions/src/draw.rs
+msgid "Allow “{name}” to change your firewall rules?"
+msgstr "Разрешить приложению «{name}» изменить правила брандмауэра?"
+
+#: services/permissions/src/draw.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "Еще {count} запрос"
+msgstr[1] "Еще {count} запроса"
+msgstr[2] "Еще {count} запросов"
+
+#: services/permissions/src/draw.rs
+msgid "Add {count} rule"
+msgid_plural "Add {count} rules"
+msgstr[0] "Добавить {count} правило"
+msgstr[1] "Добавить {count} правила"
+msgstr[2] "Добавить {count} правил"
+
+#: services/permissions/src/draw.rs
+msgid "Remove {count} rule"
+msgid_plural "Remove {count} rules"
+msgstr[0] "Убрать {count} правило"
+msgstr[1] "Убрать {count} правила"
+msgstr[2] "Убрать {count} правил"
+
+#: services/permissions/src/draw.rs
+msgid "Change the order of rules"
+msgstr "Изменить порядок правил"
+
+#: services/permissions/src/helper.rs
+msgid "polkit-agent-helper-1 isn’t installed, which belongs to polkit."
+msgstr "Не установлен polkit-agent-helper-1, входящий в состав polkit."
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: unexpected response from polkit"
+msgstr "Ошибка аутентификации: неожиданный ответ polkit"
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: polkit quit unexpectedly"
+msgstr "Ошибка аутентификации: polkit неожиданно завершил работу"
+
+#: services/permissions/src/login.rs
+msgid "Incorrect password"
+msgstr "Неверный пароль"
+
+#: services/permissions/src/login.rs
+msgid "Authentication failed"
+msgstr "Ошибка аутентификации"
+
+#: services/permissions/src/login.rs
+msgid "Authentication is required"
+msgstr "Требуется аутентификация"
+
+#: services/permissions/src/login.rs
+msgid "Authenticating…"
+msgstr "Аутентификация…"
+
+#: services/permissions/src/login.rs
+msgid "Enter the password for {name}."
+msgstr "Введите пароль пользователя «{name}»."
+
+#: services/permissions/src/login.rs
+msgid "Choose a user and enter their password."
+msgstr "Выберите пользователя и введите его пароль."
+
+#: services/permissions/src/login.rs
+msgid "Authenticate"
+msgstr "Подтвердить"
+
+#: services/permissions/src/login.rs
+msgid "Requested by an unknown program"
+msgstr "Запрошено неизвестной программой"
+
+#: services/permissions/src/login.rs
+msgid "Requested by {program}"
+msgstr "Запрошено программой «{program}»"
+
+#: services/permissions/src/login.rs
+msgid "Command: {command}"
+msgstr "Команда: {command}"
+
+#: services/permissions/src/login.rs
+msgid "{action}, from {vendor}"
+msgstr "{action}, разработчик: {vendor}"
+
+#: services/permissions/src/polkit.rs
+msgid "process {number}, which belongs to someone else or has ended"
+msgstr "процесс {number}, который принадлежит другому пользователю или уже завершен"
+
+#: services/permissions/src/words.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "Оно сможет видеть все на экране, включая другие приложения."
+
+#: services/permissions/src/words.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "Оно сможет вводить текст и нажимать кнопки в других приложениях от вашего имени."
+
+#: services/permissions/src/words.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "Оно сможет включать камеру для чтения QR-кодов. Приложение получит текст кодов, но не изображения."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everyone in your address books."
+msgstr "Оно сможет читать и изменять все контакты в ваших адресных книгах."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "Оно сможет читать всю вашу почту и отправлять письма от вашего имени."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "Оно сможет читать все ваши сообщения и отправлять сообщения от вашего имени."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your reminders."
+msgstr "Оно сможет читать и изменять все ваши напоминания."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your events."
+msgstr "Оно сможет читать и изменять все ваши события."
+
+#: services/permissions/src/words.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "Оно сможет переписывать, переводить и сокращать текст с помощью поставщика, выбранного в настройках."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "Оно сможет читать все ваши пароли, пока они разблокированы."
+
+#: services/permissions/src/words.rs
+msgid "It can show notifications while you use other apps."
+msgstr "Оно сможет показывать уведомления, пока вы работаете в других приложениях."
+
+#: services/permissions/src/words.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "Оно сможет реагировать на некоторые клавиши, пока вы работаете в других приложениях."
+
+#: services/permissions/src/words.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "Оно сможет читать скопированное, даже если вы это не вставляете."
+
+#: services/permissions/src/words.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "Оно сможет видеть их имена, по которым можно определить вашу геопозицию."
+
+#: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "Виджеты могут обновляться, как только вы их видите. Приложение узнает, когда вы на них смотрите."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "Оно сможет читать и изменять все в вашей домашней папке и на других дисках."
+
+#: services/permissions/src/words.rs
+msgid "It can send any data it has access to over the network."
+msgstr "Оно сможет отправлять по сети любые доступные ему данные."
+
+#: services/permissions/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "Разрешает все, включая ввод в других приложениях и просмотр экрана."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "Разрешает читать ваши пароли, пока они разблокированы."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "Разрешает отслеживать или имитировать ввод с клавиатуры и нажатия."
+
+#: services/permissions/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "Разрешает видеть содержимое экрана."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "Разрешает читать скопированное."
+
+#: services/permissions/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "Разрешает запускать, завершать и изменять другие программы."
+
+#: services/permissions/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "Разрешает изменять, к чему на этом компьютере могут подключаться другие."
+
+#: services/permissions/src/words.rs
+msgid "Applies to more than one program."
+msgstr "Действует для нескольких программ."
+
+#: services/permissions/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "Части рабочего стола могут перестать работать."
+
+#. {question} is the rest of the sentence, such as “control other apps”
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to {question}?"
+msgstr "Разрешить приложению «{name}» {question}?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to see and record your screen?"
+msgstr "Разрешить приложению «{name}» видеть и записывать экран?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to control other apps?"
+msgstr "Разрешить приложению «{name}» управлять другими приложениями?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use the camera to scan codes?"
+msgstr "Разрешить приложению «{name}» сканировать коды камерой?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your contacts?"
+msgstr "Разрешить приложению «{name}» доступ к контактам?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your mail?"
+msgstr "Разрешить приложению «{name}» доступ к почте?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your messages?"
+msgstr "Разрешить приложению «{name}» доступ к сообщениям?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your reminders?"
+msgstr "Разрешить приложению «{name}» доступ к напоминаниям?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your calendars?"
+msgstr "Разрешить приложению «{name}» доступ к календарям?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use Writing Tools?"
+msgstr "Разрешить приложению «{name}» использовать инструменты для текста?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your passwords?"
+msgstr "Разрешить приложению «{name}» читать пароли?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to send you notifications?"
+msgstr "Разрешить приложению «{name}» отправлять уведомления?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use global keyboard shortcuts?"
+msgstr "Разрешить приложению «{name}» использовать глобальные сочетания клавиш?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your clipboard?"
+msgstr "Разрешить приложению «{name}» читать буфер обмена?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to find nearby networks and devices?"
+msgstr "Разрешить приложению «{name}» искать сети и устройства поблизости?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "Разрешить приложению «{name}» узнавать, когда вы смотрите на его виджеты?"

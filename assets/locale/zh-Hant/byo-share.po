@@ -1,0 +1,168 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} 個檔案"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "沒有內容"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgctxt "done"
+msgid "Shared"
+msgstr "分享的內容"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "無法讀取檔案"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "發生錯誤：{error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "沒有安裝可以執行此操作的 App。"
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "無法打開 App：{error}"
+
+#. The name of the service, above a message that something couldn’t be shared
+#: services/share/src/give.rs
+msgctxt "noun"
+msgid "Share"
+msgstr "分享"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "儲存 {count} 個檔案"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "儲存在這裡"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "正在儲存「{name}」"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "正在儲存 {count} 個檔案"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "無法儲存「{name}」"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "有 {count} 個檔案無法儲存"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "無法更改背景圖片"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "無法完成「{action}」"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "無法與「{name}」分享"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "附近"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend，未加密"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "編輯動作…"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "拖曳項目來重新排列"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "編輯動作"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "傳送給"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "聯絡人…"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "所有 App…"
+
+#. A heading above apps that can open the file
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "打開檔案的應用程式"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "優先顯示最近使用過的項目"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "App"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "動作"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "若要加入更多，請將檔案放入 ~/.config/byo-os/share"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "名稱或電子郵件地址"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "複製連結"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "分享資料夾…"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "以連結傳送…"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "儲存到檔案…"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "設為背景圖片"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "文字太長。"
+
+#~ msgid "Shared"
+#~ msgstr "共用"

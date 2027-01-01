@@ -9,6 +9,7 @@ use base64::engine::general_purpose::STANDARD as BASE64;
 use byo::Prop;
 use byo_kit::out::{base64, flag, val};
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 use serde::{Deserialize, Serialize};
 
 use crate::cx::{Cx, Device, Feature, Work, line};
@@ -123,13 +124,13 @@ pub struct Printers {
 /// `failed` and so on, for people
 fn text(word: &str, device: &str) -> String {
     match word {
-        "large" => "The document is too large to be sent".into(),
-        "format" => "The document isn’t a PDF".into(),
-        "printer" => format!("“{device}” doesn’t have this printer any more"),
-        "off" => format!("“{device}” doesn’t share its printers any more"),
-        "unsure" => format!("“{device}” was restarted. It may have been printed"),
-        "file" => "The document can’t be read".into(),
-        _ => format!("“{device}” couldn’t print it"),
+        "large" => tr!("The document is too large to be sent").into(),
+        "format" => tr!("The document isn’t a PDF").into(),
+        "printer" => tr!("“{device}” doesn’t have this printer any more", device),
+        "off" => tr!("“{device}” doesn’t share its printers any more", device),
+        "unsure" => tr!("“{device}” was restarted. It may have been printed", device),
+        "file" => tr!("The document can’t be read").into(),
+        _ => tr!("“{device}” couldn’t print it", device),
     }
 }
 
@@ -420,7 +421,7 @@ impl Printers {
             return cx.answer(
                 "print",
                 seq,
-                &[val("error", "The printer isn’t there any more")],
+                &[val("error", tr!("The printer isn’t there any more"))],
             );
         };
         let path = get(props, "path").filter(|p| p.starts_with('/'));
@@ -428,11 +429,11 @@ impl Printers {
             return cx.answer(
                 "print",
                 seq,
-                &[val("error", "The document can’t be printed like this")],
+                &[val("error", tr!("The document can’t be printed like this"))],
             );
         };
         if self.out.len() >= MOST_JOBS {
-            let text = "Too many documents are waiting to be printed";
+            let text = tr!("Too many documents are waiting to be printed");
             return cx.answer("print", seq, &[val("error", text)]);
         }
         let number = cx.number();
@@ -505,7 +506,10 @@ impl Printers {
         let device = cx.name(&out.device);
         out.step = Step::Failed(cx.now + SHOWN);
         out.shown = vec![
-            val("title", format!("“{}” wasn’t printed", out.options.title)),
+            val(
+                "title",
+                tr!("“{title}” wasn’t printed", title = out.options.title),
+            ),
             val("icon", "sf:printer fd:document-print"),
             val("status", text(word, &device)),
             val("state", "failed"),
@@ -514,7 +518,7 @@ impl Printers {
         if word == "unsure" {
             out.shown[0] = val(
                 "title",
-                format!("“{}” may not be printed", out.options.title),
+                tr!("“{title}” may not be printed", title = out.options.title),
             );
         }
         cx.here.put("task", &format!("t{}", out.number), &out.shown);
@@ -611,12 +615,15 @@ impl Printers {
             let device = cx.name(&out.device);
             let is_there = cx.is_open(&out.device, Feature::Print);
             let status = match out.step {
-                _ if !is_there => format!("Waiting for “{device}”"),
-                Step::Printing(_) => format!("Printing on “{device}”"),
-                _ => format!("Sending to “{device}”"),
+                _ if !is_there => tr!("Waiting for “{device}”", device),
+                Step::Printing(_) => tr!("Printing on “{device}”", device),
+                _ => tr!("Sending to “{device}”", device),
             };
             let mut props = vec![
-                val("title", format!("Printing “{}”", out.options.title)),
+                val(
+                    "title",
+                    tr!("Printing “{title}”", title = out.options.title),
+                ),
                 val("icon", "sf:printer fd:document-print"),
                 val("status", status),
                 val("state", if is_there { "running" } else { "waiting" }),

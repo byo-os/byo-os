@@ -44,7 +44,7 @@ impl Status {
 /// about the taskbar.
 pub fn draw(side: Side, page: &mut Page) {
     let class = match side.is_level() {
-        true => "absolute right-0 top-0 h-full flex-row items-stretch",
+        true => "absolute end-0 top-0 h-full flex-row items-stretch",
         false => "absolute left-0 bottom-0 w-full flex-col items-stretch",
     };
     let props = [

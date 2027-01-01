@@ -12,12 +12,13 @@ families = [
   "Nudge Emoji",
   "Noto Color Emoji",
   "Apple Color Emoji",
+  # Before that for formulas, which also has Arabic letters, but can't join them as text needs it
+  "Noto Sans Arabic",
   "Noto Sans Symbols",
   "Noto Sans Symbols 2",
   "Noto Sans Math",
   # A small part of these three, which is always there, as our own programs need it
   "BYO Symbols",
-  "Noto Sans Arabic",
   "Noto Sans Hebrew",
   "Noto Sans Thai",
   "Noto Sans Devanagari",
@@ -39,22 +40,32 @@ families = [
 ]
 
 # Chinese, Japanese and Korean share characters, but write them differently. The
-# language decides which of these comes first. The rest stay in this order.
+# language decides which of these comes first. The rest stay in this order. Those of
+# `fetch.sh` are first, then what Linux distributions, macOS and Windows have.
 [[fallback.han]]
 lang = "zh-Hans"
-family = "Noto Sans SC"
+families = ["Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei"]
+serif = ["Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun"]
 
 [[fallback.han]]
 lang = "ja"
-family = "Noto Sans JP"
+families = ["Noto Sans JP", "Noto Sans CJK JP", "Source Han Sans JP", "Hiragino Sans", "Yu Gothic"]
+serif = ["Noto Serif JP", "Noto Serif CJK JP", "Source Han Serif JP", "Hiragino Mincho ProN", "Yu Mincho"]
 
 [[fallback.han]]
 lang = "zh-Hant"
-family = "Noto Sans TC"
+families = ["Noto Sans TC", "Noto Sans CJK TC", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei"]
+serif = ["Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU"]
+
+[[fallback.han]]
+lang = "zh-Hant-HK"
+families = ["Noto Sans HK", "Noto Sans CJK HK", "Source Han Sans HC", "PingFang HK"]
+serif = ["Noto Serif HK", "Noto Serif CJK HK", "Source Han Serif HC"]
 
 [[fallback.han]]
 lang = "ko"
-family = "Noto Sans KR"
+families = ["Noto Sans KR", "Noto Sans CJK KR", "Source Han Sans KR", "Apple SD Gothic Neo", "Malgun Gothic"]
+serif = ["Noto Serif KR", "Noto Serif CJK KR", "Source Han Serif KR", "AppleMyungjo", "Batang"]
 
 # The names on the left are those of CSS. Comments say what macOS has.
 [presets]

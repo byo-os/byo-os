@@ -1,0 +1,173 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Text"
+msgstr "Kopiuj kolor jako tekst"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Image"
+msgstr "Kopiuj kolor jako obraz"
+
+#: apps/color-meter/src/draw.rs
+msgid "Clear Held Colors"
+msgstr "Wyczyść zatrzymane kolory"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "menu"
+msgid "Color"
+msgstr "Kolor"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold Color"
+msgstr "Zatrzymaj kolor"
+
+#: apps/color-meter/src/draw.rs
+msgid "Show Colors"
+msgstr "Pokaż kolory"
+
+#: apps/color-meter/src/draw.rs
+msgid "Contrast"
+msgstr "Kontrast"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Position"
+msgstr "Zablokuj położenie"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock X"
+msgstr "Zablokuj X"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Y"
+msgstr "Zablokuj Y"
+
+#: apps/color-meter/src/draw.rs
+msgid "Larger Aperture"
+msgstr "Większy obszar"
+
+#: apps/color-meter/src/draw.rs
+msgid "Smaller Aperture"
+msgstr "Mniejszy obszar"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hex"
+msgstr "Hex"
+
+#: apps/color-meter/src/draw.rs
+msgid "0 to 1"
+msgstr "0 do 1"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Color Meter"
+msgstr "Miernik kolorów"
+
+#: apps/color-meter/src/draw.rs
+msgid "Area around the pointer"
+msgstr "Otoczenie wskaźnika"
+
+#. The button that keeps the color that is shown, while the pointer moves on
+#: apps/color-meter/src/draw.rs
+msgid "Hold"
+msgstr "Zatrzymaj"
+
+#: apps/color-meter/src/draw.rs
+msgid "1 pixel"
+msgstr "1 piksel"
+
+#: apps/color-meter/src/draw.rs
+msgid "{side} × {side} pixels"
+msgstr "{side} × {side} pikseli"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "size"
+msgid "Aperture"
+msgstr "Obszar pomiaru"
+
+#: apps/color-meter/src/draw.rs
+msgid "Format"
+msgstr "Format"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Colors"
+msgstr "Kolory"
+
+#: apps/color-meter/src/draw.rs
+msgid "Choose Hold to keep a color"
+msgstr "Wybierz „Zatrzymaj”, aby zachować kolor"
+
+#: apps/color-meter/src/draw.rs
+msgid "Press Space to hold a color"
+msgstr "Naciśnij spację, aby zatrzymać kolor"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color"
+msgstr "Kopiuj kolor"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold two colors to compare their contrast"
+msgstr "Zatrzymaj dwa kolory, aby porównać ich kontrast"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Text"
+msgstr "Tekst"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Background"
+msgstr "Tło"
+
+#: apps/color-meter/src/draw.rs
+msgid "Swap Colors"
+msgstr "Zamień kolory"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen is locked"
+msgstr "Ekran jest zablokowany"
+
+#: apps/color-meter/src/main.rs
+msgid "No permission to view the screen"
+msgstr "Brak uprawnień do wyświetlania ekranu"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen can’t be read"
+msgstr "Nie można odczytać ekranu"
+
+#: apps/color-meter/src/main.rs
+msgid "Screen colors aren’t available"
+msgstr "Kolory ekranu są niedostępne"
+
+#: apps/color-meter/src/main.rs
+msgid "{x}, {y} (locked)"
+msgstr "{x}, {y} (zablokowane)"
+
+#: apps/color-meter/src/main.rs
+msgid "{x} (locked), {y}"
+msgstr "{x} (zablokowane), {y}"
+
+#: apps/color-meter/src/notation.rs
+msgid "Excellent for text"
+msgstr "Doskonały dla tekstu"
+
+#: apps/color-meter/src/notation.rs
+msgid "Good for text"
+msgstr "Dobry dla tekstu"
+
+#: apps/color-meter/src/notation.rs
+msgid "Large text only"
+msgstr "Tylko dla dużego tekstu"
+
+#: apps/color-meter/src/notation.rs
+msgid "Too low for text"
+msgstr "Za słaby dla tekstu"
+
+#~ msgid "Aperture"
+#~ msgstr "Obszar"

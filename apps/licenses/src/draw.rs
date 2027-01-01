@@ -5,10 +5,12 @@ use crate::data;
 use crate::spdx::Kind;
 use byo::Prop;
 use byo_kit::empty::Empty;
+use byo_kit::formats;
 use byo_kit::letters;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
 use byo_kit::split::{self, Panes, Route};
+use byo_kit::{tr, tr_later, trc_later, trn};
 
 use super::rows::What;
 use super::{APP, App, Body, NAME, Own, Pane};
@@ -30,42 +32,42 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("website", "Open Website", "Ctrl+O"),
-            ("file", "Show in Files", "Ctrl+R"),
+            ("website", tr_later!("Open Website"), "Ctrl+O"),
+            ("file", tr_later!("Show in Files"), "Ctrl+R"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("copy", "Copy", "Ctrl+C"),
-            ("copy-text", "Copy License Text", "Ctrl+Shift+C"),
-            ("select-all", "Select All", "Ctrl+A"),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
+            ("copy-text", tr_later!("Copy License Text"), "Ctrl+Shift+C"),
+            ("select-all", tr_later!("Select All"), "Ctrl+A"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("overview", "Overview", "Ctrl+I"),
-            ("clear", "Clear All Filters", "Ctrl+Shift+F"),
+            ("overview", tr_later!("Overview"), "Ctrl+I"),
+            ("clear", tr_later!("Clear All Filters"), "Ctrl+Shift+F"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
 ];
 
 /// Those for the right button, on the text
 const POPUP: [Item; 5] = [
-    ("copy", "Copy", "Ctrl+C"),
-    ("copy-text", "Copy License Text", "Ctrl+Shift+C"),
-    ("select-all", "Select All", "Ctrl+A"),
+    ("copy", tr_later!("Copy"), "Ctrl+C"),
+    ("copy-text", tr_later!("Copy License Text"), "Ctrl+Shift+C"),
+    ("select-all", tr_later!("Select All"), "Ctrl+A"),
     LINE,
-    ("file", "Show in Files", "Ctrl+R"),
+    ("file", tr_later!("Show in Files"), "Ctrl+R"),
 ];
 
 const SMALL: &str = "text-xs text-fg-muted";
@@ -184,25 +186,12 @@ pub fn all(app: &mut App, page: &mut Page) {
     app.parts.titles.update_in("menu", "bar", parts, page);
 }
 
-/// With commas between thousands
 fn thousands(n: usize) -> String {
-    let digits = n.to_string();
-    let mut out = String::new();
-    for (i, digit) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i).is_multiple_of(3) {
-            out.push(',');
-        }
-        out.push(digit);
-    }
-    out
+    formats::number(n as f64, 0)
 }
 
-/// `1 package` or `1,200 packages`
-fn number_of(n: usize, one: &str) -> String {
-    match n {
-        1 => format!("1 {one}"),
-        n => format!("{} {one}s", thousands(n)),
-    }
+fn packages(n: usize) -> String {
+    trn!("{count} package", "{count} packages", n)
 }
 
 /// Whether there may be more in a moment
@@ -212,9 +201,9 @@ fn is_loading(app: &App) -> bool {
 
 fn place_label(app: &App, place: Place) -> &str {
     match place {
-        Place::Everything => "Everything",
+        Place::Everything => tr!("Everything"),
         Place::Shipped => "BYO/OS",
-        Place::Computer => "This Computer",
+        Place::Computer => tr!("This Computer"),
         Place::Source(source) => source.label(),
         Place::Program(at) => app.catalog.programs.get(at).map_or("", |p| &p.label),
     }
@@ -234,18 +223,22 @@ fn bar(app: &App) -> Vec<Part> {
         all.push(button(
             "back",
             "sf:chevron.left fd:go-previous",
-            "Back",
+            tr!("Back"),
             false,
         ));
     }
     let title = place_label(app, app.filter.place);
-    let mut note = number_of(app.shown.len(), "package");
-    if is_loading(app) {
-        note += ", loading…";
-    }
+    let note = match is_loading(app) {
+        true => trn!(
+            "{count} package, loading…",
+            "{count} packages, loading…",
+            app.shown.len()
+        ),
+        false => packages(app.shown.len()),
+    };
     all.push(Part::new("toolbar-item", "title", |id, page| {
         let props = [
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "100"),
             val("class", "flex-col items-start px-1"),
             flag("flexible"),
@@ -258,16 +251,21 @@ fn bar(app: &App) -> Vec<Part> {
         });
     }));
     let icon = "sf:chart.pie fd:office-chart-pie fd:view-statistics";
-    all.push(button("overview", icon, "Overview", false));
+    all.push(button("overview", icon, tr!("Overview"), false));
     all.push(button(
         "website",
         "sf:globe fd:web-browser",
-        "Website",
+        tr!("Website"),
         false,
     ));
     let icon = "sf:doc.on.doc fd:edit-copy";
-    all.push(button("copy-text", icon, "Copy License Text", false));
-    all.push(button("file", "sf:folder fd:folder", "Show in Files", true));
+    all.push(button("copy-text", icon, tr!("Copy License Text"), false));
+    all.push(button(
+        "file",
+        "sf:folder fd:folder",
+        tr!("Show in Files"),
+        true,
+    ));
     all
 }
 
@@ -275,7 +273,7 @@ fn bar(app: &App) -> Vec<Part> {
 fn top(app: &App) -> Vec<Part> {
     let field = Part::new("text-field", app.field(), |id, page| {
         let props = [
-            val("placeholder", "Search"),
+            val("placeholder", tr!("Search")),
             val("purpose", "search"),
             val("variant", "bubble"),
             val("spelling", "off"),
@@ -286,7 +284,11 @@ fn top(app: &App) -> Vec<Part> {
     });
     let mut all = vec![split::search_row(field)];
     if app.is_narrow() {
-        let label = format!("Show {}", number_of(app.shown.len(), "package"));
+        let label = trn!(
+            "Show {count} package",
+            "Show {count} packages",
+            app.shown.len()
+        );
         all.push(Part::new("button", "do-results", |id, page| {
             page.put("button", id, &[val("label", label), val("size", "sm")]);
         }));
@@ -522,7 +524,7 @@ fn chips(app: &App) -> Vec<Part> {
                 }
                 if chips.len() > 1 {
                     let props = [
-                        val("label", "Clear All"),
+                        val("label", tr!("Clear All")),
                         val("size", "sm"),
                         val("variant", "ghost"),
                     ];
@@ -532,9 +534,9 @@ fn chips(app: &App) -> Vec<Part> {
         }));
     }
     let missing = match &app.own {
-        Own::Missing => Some("The list of BYO/OS components is missing.".to_owned()),
-        Own::Making => Some("Creating the list of BYO/OS components…".to_owned()),
-        Own::Failed(error) => Some(format!("Couldn’t create the list: {error}")),
+        Own::Missing => Some(tr!("The list of BYO/OS components is missing.").to_owned()),
+        Own::Making => Some(tr!("Creating the list of BYO/OS components…").to_owned()),
+        Own::Failed(error) => Some(tr!("Couldn’t create the list: {error}", error)),
         _ => None,
     };
     if let Some(text) = missing {
@@ -545,11 +547,11 @@ fn chips(app: &App) -> Vec<Part> {
             page.view(id, class, |page| {
                 page.text("missing-text", &text, "text-sm text-fg w-full break-words");
                 if can_make {
-                    let mut props = vec![val("label", "Create List"), val("size", "sm")];
+                    let mut props = vec![val("label", tr!("Create List")), val("size", "sm")];
                     flag_if(&mut props, "disabled", app.own == Own::Making);
                     page.put("button", "do-make", &props);
                 } else {
-                    let text = "To create it, run byo-licenses-collect in the source folder.";
+                    let text = tr!("To create it, run byo-licenses-collect in the source folder.");
                     page.text("missing-how", text, &format!("{SMALL} w-full"));
                 }
             });
@@ -560,8 +562,8 @@ fn chips(app: &App) -> Vec<Part> {
 
 fn license_label(package: &Package) -> String {
     match (package.license.as_str(), package.is_guess) {
-        ("", _) => "License unknown".to_owned(),
-        (license, true) => format!("Probably {license}"),
+        ("", _) => tr!("License unknown").to_owned(),
+        (license, true) => tr!("Probably {license}", license),
         (license, false) => license.to_owned(),
     }
 }
@@ -569,9 +571,9 @@ fn license_label(package: &Package) -> String {
 fn middle(app: &mut App, page: &mut Page) {
     if app.shown.is_empty() {
         let text = match (is_loading(app), app.catalog.is_empty()) {
-            (true, _) => "Loading…",
-            (_, true) => "No license information was found on this computer.",
-            _ => "No packages match the filters.",
+            (true, _) => tr!("Loading…"),
+            (_, true) => tr!("No license information was found on this computer."),
+            _ => tr!("No packages match the filters."),
         };
         app.parts.items.clear();
         app.range = (0, 0);
@@ -656,8 +658,8 @@ fn details(app: &App, package: &Package) -> Vec<Part> {
     }
     let Some(body) = &app.body else {
         let text = match package.texts.is_empty() {
-            true => "This package doesn’t include a license text.",
-            false => "The license file can’t be read.",
+            true => tr!("This package doesn’t include a license text."),
+            false => tr!("The license file can’t be read."),
         };
         all.push(Empty::line(text).part("no-text"));
         return all;
@@ -668,10 +670,14 @@ fn details(app: &App, package: &Package) -> Vec<Part> {
         .map_or(0, |t| app.catalog.users(t));
     let mut notes = Vec::new();
     if users > 1 {
-        notes.push(format!("{} use this text.", number_of(users, "package")));
+        notes.push(trn!(
+            "{count} package uses this text.",
+            "{count} packages use this text.",
+            users
+        ));
     }
     if body.is_cut {
-        notes.push("Only the beginning is shown because the text is very long.".to_owned());
+        notes.push(tr!("Only the beginning is shown because the text is very long.").to_owned());
     }
     if !notes.is_empty() {
         all.push(Part::new("text", "users", |id, page| {
@@ -739,12 +745,13 @@ fn users(app: &App, package: &Package) -> Option<String> {
     names.sort_unstable();
     match names.len() {
         0 => None,
-        n if n == app.catalog.programs.len() => Some("Used in all BYO/OS programs".to_owned()),
-        1..=4 => Some(format!("Used in {}", names.join(", "))),
-        n => Some(format!(
-            "Used in {} and {} others",
-            names[..3].join(", "),
-            n - 3
+        n if n == app.catalog.programs.len() => Some(tr!("Used in all BYO/OS programs").to_owned()),
+        1..=4 => Some(tr!("Used in {programs}", programs = formats::list(&names))),
+        n => Some(trn!(
+            "Used in {programs} and {count} other",
+            "Used in {programs} and {count} others",
+            n - 3,
+            programs = names[..3].join(", ")
         )),
     }
 }
@@ -784,7 +791,11 @@ fn head(app: &App, package: &Package) -> Part {
                 page.text("head-note", &package.note, class);
             }
             if !package.holders.is_empty() {
-                page.text("head-by", "Copyright", &format!("{SMALL} pt-1 shrink-0"));
+                page.text(
+                    "head-by",
+                    tr!("Copyright"),
+                    &format!("{SMALL} pt-1 shrink-0"),
+                );
                 let class = "w-full flex-row flex-wrap items-center gap-1 shrink-0";
                 page.view("head-holders", class, |page| {
                     for (i, name) in package.holders.iter().take(NAMES).enumerate() {
@@ -792,7 +803,11 @@ fn head(app: &App, package: &Package) -> Part {
                         page.put("button", &format!("by-{i}"), &props);
                     }
                     if package.holders.len() > NAMES {
-                        let more = format!("and {} more", package.holders.len() - NAMES);
+                        let more = trn!(
+                            "and {count} more",
+                            "and {count} more",
+                            package.holders.len() - NAMES
+                        );
                         page.text("by-more", &more, SMALL);
                     }
                 });
@@ -827,9 +842,13 @@ fn overview(app: &App) -> Part {
         page.scroll("overview", "w-full h-full", class, |page| {
             page.view("over-head", "w-full flex-col shrink-0", |page| {
                 let class = "text-2xl font-semibold text-fg";
-                page.text("over-count", &number_of(app.shown.len(), "package"), class);
-                let who = number_of(counts.holders.len(), "copyright holder");
-                page.text("over-note", &format!("by {who}"), "text-sm text-fg-muted");
+                page.text("over-count", &packages(app.shown.len()), class);
+                let who = trn!(
+                    "by {count} copyright holder",
+                    "by {count} copyright holders",
+                    counts.holders.len()
+                );
+                page.text("over-note", &who, "text-sm text-fg-muted");
             });
             if total == 0 {
                 return;
@@ -854,7 +873,7 @@ fn overview(app: &App) -> Part {
                 return;
             };
             let class = "text-sm font-semibold text-fg pt-2 shrink-0";
-            page.text("over-title", "Top copyright holders", class);
+            page.text("over-title", tr!("Top copyright holders"), class);
             page.view("over-holders", "w-full flex-col shrink-0", |page| {
                 for (i, (key, n)) in counts.holders.iter().take(TOP).enumerate() {
                     let is_chosen = app.filter.holder.as_ref() == Some(key);
@@ -895,8 +914,8 @@ fn legend(kind: Kind, n: usize, percent: f64, is_chosen: bool, page: &mut Page) 
         let class = "text-sm text-fg shrink-0";
         page.text(&format!("{id}-count"), &thousands(n), class);
         let percent = match percent {
-            p if p < 1.0 => "< 1%".to_owned(),
-            p => format!("{p:.0}%"),
+            p if p < 1.0 => tr!("< {percent}", percent = formats::percent(0.01)),
+            p => formats::percent(p / 100.0),
         };
         page.view(
             &format!("{id}-share"),
@@ -939,16 +958,21 @@ fn maker(i: usize, name: &str, n: usize, percent: f64, is_chosen: bool, page: &m
 fn menus(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                draw_items(app, "menu", title, items, page);
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    draw_items(app, "menu", title, items, page);
+                },
+            );
         })
     });
     menus.collect()
 }
 
 fn draw_items(app: &App, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         item.disable(!app.can(item.name));
     });
 }
@@ -962,7 +986,8 @@ pub fn popup(app: &App, event: &[Prop], page: &mut Page) {
 
 pub fn about_window(page: &mut Page) {
     let window = [
-        val("title", "About"),
+        // Translators: Title of the window with information about an app
+        val("title", tr!("About")),
         val("app-id", APP),
         val("width", "320"),
         val("buttons", "close"),
@@ -974,7 +999,7 @@ pub fn about_window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "w-full h-full flex-col items-center p-6 skin-window-content rounded-b-concentric",
+            "w-full h-full flex-col items-center p-6 skin-window-content dir-auto rounded-b-concentric",
         ),
         val("events", "keydown"),
         flag("focusable"),
@@ -1002,11 +1027,11 @@ pub fn about(app: &mut App, page: &mut Page) {
     };
     let own = app.catalog.program(&app_id);
     let own = own.and_then(|at| app.catalog.programs.get(at));
-    let version = own.map(|p| format!("Version {}", p.version));
+    let version = own.map(|p| tr!("Version {version}", version = p.version));
     // Only for ours, and only once someone has decided what it says
     let copyright = own.map_or("", |_| &app.catalog.copyright).to_owned();
     let is_ours = app_id.starts_with("org.byo.");
-    let title = [val("title", format!("About {name}"))];
+    let title = [val("title", tr!("About {name}", name))];
     page.patch("app-window", "about", &title);
     let parts = vec![
         Part::new("icon", "about-icon", |id, page| {
@@ -1040,10 +1065,10 @@ pub fn about(app: &mut App, page: &mut Page) {
             let class = "w-full shrink-0 flex-row items-center justify-center gap-2 pt-3";
             page.view(id, class, |page| {
                 if is_ours {
-                    let props = [val("label", "Open Source Credits")];
+                    let props = [val("label", tr!("Open Source Credits"))];
                     page.put("button", "about-credits", &props);
                 }
-                let props = [val("label", "OK"), val("variant", "primary")];
+                let props = [val("label", tr!("OK")), val("variant", "primary")];
                 page.put("button", "about-close", &props);
             });
         }),
@@ -1071,8 +1096,8 @@ mod tests {
 
     #[test]
     fn numbers() {
-        assert_eq!(number_of(0, "package"), "0 packages");
-        assert_eq!(number_of(1, "package"), "1 package");
-        assert_eq!(number_of(1234567, "package"), "1,234,567 packages");
+        assert_eq!(packages(0), "0 packages");
+        assert_eq!(packages(1), "1 package");
+        assert_eq!(packages(1234567), "1,234,567 packages");
     }
 }

@@ -7,6 +7,7 @@ use byo::protocol::Prop;
 
 use crate::bars::Em;
 use crate::forms::{class, text};
+use byo_kit::tr;
 
 /// How many entries have a tab. If there are more, the last tab shows all of them.
 pub const MOST: usize = 5;
@@ -218,7 +219,7 @@ impl Tabs {
 fn more_entry() -> Entry {
     Entry {
         index: 0,
-        label: "More".to_owned(),
+        label: tr!("More").to_owned(),
         icon: "sf:ellipsis.circle fd:view-more-symbolic fd:view-more".to_owned(),
         badge: String::new(),
         count: String::new(),
@@ -268,7 +269,7 @@ fn draw_tab(
                 (badge, _) => (badge, "bg-accent", "text-on-accent"),
             };
             let look = format!(
-                "absolute left-[16px] top-[-4px] h-4 min-w-4 px-1 rounded-full flex items-center \
+                "absolute start-[16px] top-[-4px] h-4 min-w-4 px-1 rounded-full flex items-center \
                  justify-center {look}"
             );
             em.upsert_with("view", &part("-badge"), &[class(look)], |em| {

@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Notes"
+msgstr "Notas"
+
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} nota"
+msgstr[1] "{count} notas"
+
+msgid "{name} shared a note with you"
+msgstr "{name} compartilhou uma nota com você"
+
+msgid "Delete “{title}”?"
+msgstr "Excluir “{title}”?"
+
+msgid "{size, bytes} used"
+msgstr "{size, bytes} em uso"
+
+msgid "New Note"
+msgstr "Nova Nota"

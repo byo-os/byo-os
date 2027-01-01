@@ -1,5 +1,6 @@
 //! What someone wants, as the window tells it to the program that does it. Both check it, as the latter runs as root.
 
+use byo_kit::tr;
 use serde::{Deserialize, Serialize};
 
 use crate::disks::{Disk, Gap};
@@ -44,16 +45,18 @@ const TAKEN: [&str; 14] = [
 pub fn wrong_user(name: &str) -> Option<&'static str> {
     let is_fine = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-' || c == '_';
     if name.is_empty() {
-        return Some("Enter an account name");
+        return Some(tr!("Enter an account name"));
     }
     if !name.starts_with(|c: char| c.is_ascii_lowercase()) || !name.chars().all(is_fine) {
-        return Some("Use only lowercase letters, digits, - and _, beginning with a letter");
+        return Some(tr!(
+            "Use only lowercase letters, digits, - and _, beginning with a letter"
+        ));
     }
     if name.len() > 31 {
-        return Some("The account name is too long");
+        return Some(tr!("The account name is too long"));
     }
     let is_taken = TAKEN.contains(&name) || name.starts_with("systemd-");
-    is_taken.then_some("The system uses this account name")
+    is_taken.then_some(tr!("The system uses this account name"))
 }
 
 pub fn wrong_computer(name: &str) -> Option<&'static str> {
@@ -62,7 +65,7 @@ pub fn wrong_computer(name: &str) -> Option<&'static str> {
         && name.chars().all(is_fine)
         && !name.starts_with('-')
         && !name.ends_with('-');
-    (!is_right).then_some("Use only letters, digits and - in the computer name")
+    (!is_right).then_some(tr!("Use only letters, digits and - in the computer name"))
 }
 
 /// The name of an account for someone, such as `ana` for `Ana Silva`
@@ -102,10 +105,10 @@ impl Plan {
         let is_odd = |text: &str| text.chars().any(char::is_control);
         // A colon would be the next field in `/etc/passwd`, and a comma another one of the same.
         if is_odd(&self.full_name) || self.full_name.contains([':', ',', '=']) {
-            return Err("The name can’t contain “:”, “,” or “=”".to_owned());
+            return Err(tr!("The name can’t contain “:”, “,” or “=”").to_owned());
         }
         if self.password.is_empty() || is_odd(&self.password) || is_odd(&self.encryption) {
-            return Err("Enter a password".to_owned());
+            return Err(tr!("Enter a password").to_owned());
         }
         Ok(())
     }
@@ -113,19 +116,23 @@ impl Plan {
     /// Whether the disk is still the same one, and nothing has changed on it. `now` are all that there are.
     pub fn check_disk(&self, now: &[Disk]) -> Result<(), String> {
         let found = now.iter().find(|d| d.path == self.disk.path);
-        let found = found.ok_or("The disk is no longer connected")?;
+        let found = found.ok_or(tr!("The disk is no longer connected"))?;
         if let Some(why) = found.problem() {
-            return Err(format!("“{}” can’t be used: {why}", found.name()));
+            return Err(tr!(
+                "“{name}” can’t be used: {why}",
+                name = found.name(),
+                why
+            ));
         }
         if *found != self.disk {
-            return Err(format!(
-                "“{}” has changed since you chose it. Nothing was written to it.",
-                found.name()
+            return Err(tr!(
+                "“{name}” has changed since you chose it. Nothing was written to it.",
+                name = found.name()
             ));
         }
         match self.place {
             Place::Free(gap) if found.gap() != Some(gap) => {
-                Err("There is no longer enough free space on the disk".to_owned())
+                Err(tr!("There is no longer enough free space on the disk").to_owned())
             }
             _ => Ok(()),
         }

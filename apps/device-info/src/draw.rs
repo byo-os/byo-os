@@ -4,12 +4,14 @@ use std::collections::HashMap;
 
 use byo::Prop;
 use byo_kit::empty::Empty;
+use byo_kit::localized::source;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
+use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
 
-use crate::model::{Group, Line, SECTIONS, Shown, place_of};
+use crate::model::{Group, Line, SECTIONS, Shown, place_of, title_of};
 use crate::{APP, App};
 
 /// Narrower windows have either the sections or what is in one.
@@ -24,40 +26,40 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("save", "Save Report…", "Ctrl+S"),
+            ("save", tr_later!("Save Report…"), "Ctrl+S"),
             (
                 "save-all",
-                "Save Report with Names, Addresses and Serial Numbers…",
+                tr_later!("Save Report with Names, Addresses and Serial Numbers…"),
                 "Ctrl+Shift+S",
             ),
             ("share", share::LABEL, ""),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("copy", "Copy", "Ctrl+C"),
-            ("copy-section", "Copy Section", "Ctrl+Shift+C"),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
+            ("copy-section", tr_later!("Copy Section"), "Ctrl+Shift+C"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("refresh", "Refresh", "Ctrl+R"),
-            ("toolbar", "Customize Toolbar…", ""),
+            ("refresh", tr_later!("Refresh"), "Ctrl+R"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
     (
-        "Go",
+        trc_later!("menu", "Go"),
         &[
-            ("previous", "Previous Section", "Alt+Left"),
-            ("next", "Next Section", "Alt+Right"),
+            ("previous", tr_later!("Previous Section"), "Alt+Left"),
+            ("next", tr_later!("Next Section"), "Alt+Right"),
         ],
     ),
 ];
@@ -88,7 +90,7 @@ impl Look {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Device Info"),
+        val("title", tr!("Device Info")),
         val("app-id", APP),
         val("width", "860"),
         val("height", "600"),
@@ -101,7 +103,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", "Device Info");
+                split::phone_bar(page, "w", tr!("Device Info"));
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "sections", &list);
@@ -122,7 +124,7 @@ pub fn window(page: &mut Page) {
     });
     page.put_with("menu", "menus", &[val("window", "w")], |page| {
         for (title, items) in MENUS {
-            let props = byo_kit::bar::title(title);
+            let props = byo_kit::bar::title(byo_kit::here!(), title);
             page.put_with("menu-item", &format!("title-{title}"), &props, |page| {
                 for (i, (name, label, keys)) in items.iter().enumerate() {
                     if *name == "-" {
@@ -130,7 +132,7 @@ pub fn window(page: &mut Page) {
                         page.put("menu-item", &format!("line-{title}-{i}"), &line);
                         continue;
                     }
-                    let mut props = vec![val("label", *label)];
+                    let mut props = vec![val("label", tr_now!(*label))];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
                     props.extend(byo_kit::bar::standard(title, name));
                     page.put("menu-item", &format!("menu-{name}"), &props);
@@ -189,20 +191,19 @@ fn bar(app: &App, shown: &[Shown], has_side: bool) -> Vec<Part> {
         })
     };
     let title = match app.is_searching() {
-        true => "Search Results",
-        false => place_of(app.section).map_or("", |i| SECTIONS[i].1),
+        true => tr!("Search Results"),
+        false => title_of(app.section),
     };
     let count: usize = shown.iter().map(|g| g.rows.len()).sum();
     let note = match (app.loading.is_some(), app.is_searching(), count) {
-        (true, ..) => "Loading…".to_owned(),
-        (_, true, 1) => "1 result".to_owned(),
-        (_, true, count) => format!("{count} results"),
+        (true, ..) => tr!("Loading…").to_owned(),
+        (_, true, count) => trn!("{count} result", "{count} results", count),
         _ => String::new(),
     };
     let names = Part::new("toolbar-item", "names", |id, page| {
         let props = [
             val("name", "title"),
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "90"),
             val("class", "flex-col items-start px-1"),
             flag("flexible"),
@@ -220,7 +221,7 @@ fn bar(app: &App, shown: &[Shown], has_side: bool) -> Vec<Part> {
         all.push(button(
             "back",
             "sf:chevron.left fd:go-previous",
-            "Sections",
+            tr!("Sections"),
             false,
         ));
     }
@@ -228,19 +229,19 @@ fn bar(app: &App, shown: &[Shown], has_side: bool) -> Vec<Part> {
     all.push(button(
         "refresh",
         "sf:arrow.clockwise fd:view-refresh",
-        "Refresh",
+        tr!("Refresh"),
         app.loading.is_some(),
     ));
     all.push(button(
         "copy",
         "sf:doc.on.doc fd:edit-copy",
-        "Copy",
+        tr!("Copy"),
         count == 0,
     ));
     all.push(button(
         "save",
         "sf:square.and.arrow.down fd:document-save",
-        "Save Report…",
+        tr!("Save Report…"),
         false,
     ));
     // Not before everything is in it
@@ -251,7 +252,7 @@ fn bar(app: &App, shown: &[Shown], has_side: bool) -> Vec<Part> {
 fn top(app: &App) -> Vec<Part> {
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
-            val("placeholder", "Search"),
+            val("placeholder", tr!("Search")),
             val("purpose", "search"),
             val("value", &*app.text),
             val("spelling", "off"),
@@ -279,7 +280,7 @@ fn side(look: &mut Look, app: &App, sections: &[(&'static str, Vec<Group>)], pag
             let props = [
                 val("index", i.to_string()),
                 val("icon", icon),
-                val("label", title),
+                val("label", tr_now!(title)),
             ];
             page.put("source-item", id, &props);
         })
@@ -301,9 +302,9 @@ fn stage(
     let mut parts = Vec::new();
     if lines.is_empty() {
         let empty = match (app.is_searching(), app.loading.is_some()) {
-            (true, _) => Empty::new("No results"),
-            (_, true) => Empty::line("Gathering information…"),
-            _ => Empty::new("No information available"),
+            (true, _) => Empty::new(tr!("No results")),
+            (_, true) => Empty::line(tr!("Gathering information…")),
+            _ => Empty::new(tr!("No information available")),
         };
         parts.push(empty.part("empty"));
     } else {
@@ -343,7 +344,7 @@ fn stage(
 
 /// What kind of computer it is, and its name
 fn picture(group: &Group) -> Part {
-    let icon = match group.value("Kind").unwrap_or_default() {
+    let icon = match source(group.looks) {
         "Laptop" => "sf:laptopcomputer fd:computer-laptop fd:computer",
         "Tablet" => "sf:ipad fd:tablet fd:computer",
         "Desktop" => "sf:macmini.fill sf:pc fd:computer",
@@ -368,7 +369,11 @@ fn picture(group: &Group) -> Part {
             page.put("icon", "picture-icon", &icon);
             page.view("picture-text", "flex-1 min-w-0 flex-col gap-1", |page| {
                 let class = "text-xl font-semibold text-fg truncate w-full";
-                page.text("picture-title", title.unwrap_or("This computer"), class);
+                page.text(
+                    "picture-title",
+                    title.unwrap_or(tr!("This computer")),
+                    class,
+                );
                 let class = "text-sm text-fg-muted truncate w-full";
                 page.text("picture-note", &note, class);
             });
@@ -390,7 +395,7 @@ fn item(index: usize, line: &Line, shown: &[Shown], list: &str) -> Part {
                 page.text(&format!("{id}-t"), &line.text, class);
                 return;
             };
-            let label = if line.goes_on { "" } else { &*row.label };
+            let label = if line.goes_on { "" } else { row.shown_label() };
             let class = "text-sm text-fg-muted truncate shrink-0 w-28 @lg:w-48";
             page.text(&format!("{id}-l"), label, class);
             let class = "text-sm text-fg truncate flex-1 min-w-0";

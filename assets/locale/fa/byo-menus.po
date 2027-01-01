@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "نیمهٔ چپ"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "نیمهٔ راست"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "نیمهٔ بالا"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "نیمهٔ پایین"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "بالا سمت چپ"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "بالا سمت راست"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "پایین سمت چپ"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "پایین سمت راست"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "یک‌سوم چپ"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "یک‌سوم میانی"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "یک‌سوم راست"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "دوسوم چپ"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "دوسوم راست"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "دربارهٔ {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "کنسول"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "پنهان کردن {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "خروج از {app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "کمینه کردن"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "بیشینه کردن"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr "پر کردن صفحه"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr "بردن به وسط"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "جابه‌جایی و تغییر اندازه"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "بازگشت به اندازهٔ قبلی"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "چسباندن با سبک مقصد"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "یافتن و جایگزینی…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "شروع خواندن"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "توقف خواندن"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "شروع دیکته"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "نمایش زبانهٔ قبلی"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "نمایش زبانهٔ بعدی"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "نمایش همهٔ زبانه‌ها"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "انتقال زبانه به پنجرهٔ جدید"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "ادغام همهٔ پنجره‌ها"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "اموجی و نمادها"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "راهنمای {app}"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "انتقال به فضای کاری"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "فضای کاری جدید"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "انتقال به {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "آوردن همه به جلو"
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "پنجره"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (کمینه‌شده)"
+
+#~ msgid "Zoom"
+#~ msgstr "بزرگ‌نمایی"
+
+#~ msgid "Fill"
+#~ msgstr "پر کردن"

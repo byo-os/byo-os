@@ -1,0 +1,1308 @@
+# Glossary: 日本語
+# Sources used:
+# - https://support.apple.com/ja-jp/guide/mac-help/mchlp1093/mac (macOS UI names)
+# - https://mozilla-l10n.github.io/styleguides/ja/l10nguideline.html
+# - https://mozilla-l10n.github.io/styleguides/ja/editorialguideline.html
+
+language = "ja"
+name = "日本語"
+
+[style]
+address = "敬体（です・ます）in sentences, without あなた. Buttons and menu items are short nouns or the dictionary form: “保存”, “開く”, “削除”, not “保存してください”"
+capitals = "No capitals. Keep the capitals of Latin names (Wi-Fi, Dock)"
+quotes = "「 」, with 『 』 inside"
+punctuation = "。、？！ full width; “…” as one character; no period after labels, buttons and titles. Questions in alerts: “…しますか？”. Parentheses and colons as on macOS: （ ） ："
+numbers = "1,234.5; 50%; 12 MB (a space before units, none before %). Dates 2027年1月1日"
+spacing = "No space between Japanese and Latin letters or digits, as on macOS: “Wi-Fiに接続”, “3項目”"
+katakana = "Keep the long vowel mark, as Windows and Linux do: ユーザー, フォルダー, コンピューター (not macOS’s ユーザ, フォルダ). Exceptions that are usual without it: ブラウザ, メモリ, プロセッサ, ポインタ, コンテナ, プロキシ. No half-width katakana"
+other = "Leave out “your” and “it”. Count with 項目, 個, 件. No plural forms. Don't translate word for word: “Couldn't open” is “開けませんでした”. Names in variables: 「%s」を削除しますか？"
+plural_forms = "nplurals=1; plural=0;"
+
+[[term]]
+en = "File"
+to = "ファイル"
+
+[[term]]
+en = "Edit"
+to = "編集"
+
+[[term]]
+en = "View"
+to = "表示"
+
+[[term]]
+en = "Window"
+to = "ウィンドウ"
+avoid = ["ウインドウ"]
+
+[[term]]
+en = "Help"
+to = "ヘルプ"
+
+[[term]]
+en = "Go"
+to = "移動"
+
+[[term]]
+en = "Folder"
+to = "フォルダー"
+
+[[term]]
+en = "Document"
+to = "ドキュメント"
+avoid = ["書類"]
+
+[[term]]
+en = "Desktop"
+to = "デスクトップ"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+
+[[term]]
+en = "Taskbar"
+to = "タスクバー"
+
+[[term]]
+en = "Menu"
+to = "メニュー"
+
+[[term]]
+en = "Menu bar"
+to = "メニューバー"
+
+[[term]]
+en = "Toolbar"
+to = "ツールバー"
+
+[[term]]
+en = "Sidebar"
+to = "サイドバー"
+
+[[term]]
+en = "Tab"
+to = "タブ"
+
+[[term]]
+en = "Button"
+to = "ボタン"
+
+[[term]]
+en = "Checkbox"
+to = "チェックボックス"
+
+[[term]]
+en = "Slider"
+to = "スライダー"
+
+[[term]]
+en = "Field"
+to = "入力欄"
+
+[[term]]
+en = "Dialog"
+to = "ダイアログ"
+
+[[term]]
+en = "Notification"
+to = "通知"
+
+[[term]]
+en = "Alert"
+to = "警告"
+
+[[term]]
+en = "Shortcut"
+to = "ショートカット"
+
+[[term]]
+en = "Setting"
+to = "設定"
+
+[[term]]
+en = "Settings"
+to = "設定"
+
+[[term]]
+en = "Defaults"
+to = "デフォルト"
+
+[[term]]
+en = "Preferences"
+to = "環境設定"
+
+[[term]]
+en = "Appearance"
+to = "外観"
+
+[[term]]
+en = "Theme"
+to = "テーマ"
+
+[[term]]
+en = "Accent color"
+to = "アクセントカラー"
+
+[[term]]
+en = "Wallpaper"
+to = "壁紙"
+
+[[term]]
+en = "Icon"
+to = "アイコン"
+
+[[term]]
+en = "Font"
+to = "フォント"
+
+[[term]]
+en = "Typeface"
+to = "書体"
+
+[[term]]
+en = "Bold"
+to = "太字"
+
+[[term]]
+en = "Italic"
+to = "斜体"
+
+[[term]]
+en = "Underline"
+to = "下線"
+
+[[term]]
+en = "Clipboard"
+to = "クリップボード"
+
+[[term]]
+en = "Cut"
+to = "カット"
+avoid = ["切り取り"]
+
+[[term]]
+en = "Copy"
+to = "コピー"
+
+[[term]]
+en = "Paste"
+to = "ペースト"
+avoid = ["貼り付け"]
+
+[[term]]
+en = "Undo"
+to = "取り消す"
+
+[[term]]
+en = "Redo"
+to = "やり直す"
+
+[[term]]
+en = "Select"
+to = "選択"
+
+[[term]]
+en = "Select All"
+to = "すべてを選択"
+
+[[term]]
+en = "Find"
+to = "検索"
+
+[[term]]
+en = "Replace"
+to = "置換"
+
+[[term]]
+en = "Search"
+to = "検索"
+
+[[term]]
+en = "Filter"
+to = "フィルター"
+
+[[term]]
+en = "Sort"
+to = "並べ替え"
+
+[[term]]
+en = "Delete"
+to = "削除"
+
+[[term]]
+en = "Remove"
+to = "取り除く"
+
+[[term]]
+en = "Move to Trash"
+to = "ゴミ箱に入れる"
+
+[[term]]
+en = "Trash"
+to = "ゴミ箱"
+
+[[term]]
+en = "Empty Trash"
+to = "ゴミ箱を空にする"
+
+[[term]]
+en = "Restore"
+to = "復元"
+
+[[term]]
+en = "Rename"
+to = "名称変更"
+
+[[term]]
+en = "Duplicate"
+to = "複製"
+
+[[term]]
+en = "New"
+to = "新規"
+
+[[term]]
+en = "Open"
+to = "開く"
+
+[[term]]
+en = "Open With"
+to = "このアプリケーションで開く"
+
+[[term]]
+en = "Close"
+to = "閉じる"
+
+[[term]]
+en = "Save"
+to = "保存"
+
+[[term]]
+en = "Save As…"
+to = "別名で保存…"
+
+[[term]]
+en = "Don't Save"
+to = "保存しない"
+
+[[term]]
+en = "Cancel"
+to = "キャンセル"
+
+[[term]]
+en = "OK"
+to = "OK"
+
+[[term]]
+en = "Done"
+to = "完了"
+
+[[term]]
+en = "Apply"
+to = "適用"
+
+[[term]]
+en = "Add"
+to = "追加"
+
+[[term]]
+en = "Create"
+to = "作成"
+
+[[term]]
+en = "Continue"
+to = "続ける"
+
+[[term]]
+en = "Skip"
+to = "スキップ"
+
+[[term]]
+en = "Back"
+to = "戻る"
+
+[[term]]
+en = "Next"
+to = "次へ"
+
+[[term]]
+en = "Previous"
+to = "前へ"
+
+[[term]]
+en = "Quit"
+to = "終了"
+
+[[term]]
+en = "Force Quit"
+to = "強制終了"
+
+[[term]]
+en = "Restart"
+to = "再起動"
+
+[[term]]
+en = "Shut Down"
+to = "システム終了"
+
+[[term]]
+en = "Sleep"
+to = "スリープ"
+
+[[term]]
+en = "Lock Screen"
+to = "画面をロック"
+
+[[term]]
+en = "Log In"
+to = "ログイン"
+
+[[term]]
+en = "Log Out"
+to = "ログアウト"
+
+[[term]]
+en = "User"
+to = "ユーザー"
+
+[[term]]
+en = "Account"
+to = "アカウント"
+
+[[term]]
+en = "Administrator"
+to = "管理者"
+
+[[term]]
+en = "Guest"
+to = "ゲスト"
+
+[[term]]
+en = "Password"
+to = "パスワード"
+
+[[term]]
+en = "Passkey"
+to = "パスキー"
+
+[[term]]
+en = "Username"
+to = "ユーザー名"
+
+[[term]]
+en = "Email"
+to = "メール"
+
+[[term]]
+en = "Email address"
+to = "メールアドレス"
+
+[[term]]
+en = "Mailbox"
+to = "メールボックス"
+
+[[term]]
+en = "Inbox"
+to = "受信"
+
+[[term]]
+en = "Drafts"
+to = "下書き"
+
+[[term]]
+en = "Sent"
+to = "送信済み"
+
+[[term]]
+en = "Junk"
+to = "迷惑メール"
+
+[[term]]
+en = "Attachment"
+to = "添付ファイル"
+
+[[term]]
+en = "Reply"
+to = "返信"
+
+[[term]]
+en = "Forward"
+to = "転送"
+
+[[term]]
+en = "Message"
+to = "メッセージ"
+
+[[term]]
+en = "Chat"
+to = "チャット"
+
+[[term]]
+en = "Contact"
+to = "連絡先"
+
+[[term]]
+en = "Group"
+to = "グループ"
+
+[[term]]
+en = "Invite"
+to = "招待"
+
+[[term]]
+en = "Share"
+to = "共有"
+
+[[term]]
+en = "Shared"
+to = "共有"
+
+[[term]]
+en = "Link"
+to = "リンク"
+note = "address"
+
+[[term]]
+en = "Link"
+to = "リンク"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "デバイス"
+
+[[term]]
+en = "Computer"
+to = "コンピューター"
+
+[[term]]
+en = "Phone"
+to = "スマートフォン"
+
+[[term]]
+en = "Tablet"
+to = "タブレット"
+
+[[term]]
+en = "Display"
+to = "ディスプレイ"
+
+[[term]]
+en = "Screen"
+to = "画面"
+
+[[term]]
+en = "Resolution"
+to = "解像度"
+
+[[term]]
+en = "Brightness"
+to = "明るさ"
+
+[[term]]
+en = "Battery"
+to = "バッテリー"
+
+[[term]]
+en = "Charging"
+to = "充電中"
+
+[[term]]
+en = "Power"
+to = "電源"
+
+[[term]]
+en = "Network"
+to = "ネットワーク"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "接続"
+
+[[term]]
+en = "Disconnect"
+to = "接続解除"
+
+[[term]]
+en = "Connected"
+to = "接続済み"
+
+[[term]]
+en = "Offline"
+to = "オフライン"
+
+[[term]]
+en = "Airplane mode"
+to = "機内モード"
+
+[[term]]
+en = "Hotspot"
+to = "ホットスポット"
+
+[[term]]
+en = "Router"
+to = "ルーター"
+
+[[term]]
+en = "Server"
+to = "サーバー"
+
+[[term]]
+en = "Address"
+to = "アドレス"
+
+[[term]]
+en = "Port"
+to = "ポート"
+
+[[term]]
+en = "Proxy"
+to = "プロキシ"
+
+[[term]]
+en = "Firewall"
+to = "ファイアウォール"
+
+[[term]]
+en = "Permission"
+to = "権限"
+
+[[term]]
+en = "Allow"
+to = "許可"
+
+[[term]]
+en = "Don't Allow"
+to = "許可しない"
+
+[[term]]
+en = "Allow Once"
+to = "一度だけ許可"
+
+[[term]]
+en = "Block"
+to = "ブロック"
+
+[[term]]
+en = "Privacy"
+to = "プライバシー"
+
+[[term]]
+en = "Security"
+to = "セキュリティ"
+
+[[term]]
+en = "Encryption"
+to = "暗号化"
+
+[[term]]
+en = "Encrypted"
+to = "暗号化済み"
+
+[[term]]
+en = "Certificate"
+to = "証明書"
+
+[[term]]
+en = "Key"
+to = "鍵"
+
+[[term]]
+en = "Fingerprint"
+to = "指紋"
+
+[[term]]
+en = "Update"
+to = "アップデート"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "アップデート"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "インストール"
+
+[[term]]
+en = "Uninstall"
+to = "アンインストール"
+
+[[term]]
+en = "Version"
+to = "バージョン"
+
+[[term]]
+en = "Download"
+to = "ダウンロード"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "ダウンロード"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "アップロード"
+
+[[term]]
+en = "Downloads"
+to = "ダウンロード"
+
+[[term]]
+en = "Sync"
+to = "同期"
+
+[[term]]
+en = "Backup"
+to = "バックアップ"
+
+[[term]]
+en = "Back Up"
+to = "バックアップ"
+
+[[term]]
+en = "Disk"
+to = "ディスク"
+
+[[term]]
+en = "Drive"
+to = "ドライブ"
+
+[[term]]
+en = "Volume"
+to = "ボリューム"
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "音量"
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "パーティション"
+
+[[term]]
+en = "Format"
+to = "フォーマット"
+
+[[term]]
+en = "Erase"
+to = "消去"
+
+[[term]]
+en = "Mount"
+to = "マウント"
+
+[[term]]
+en = "Eject"
+to = "取り出す"
+
+[[term]]
+en = "Storage"
+to = "ストレージ"
+
+[[term]]
+en = "Memory"
+to = "メモリ"
+
+[[term]]
+en = "Processor"
+to = "プロセッサ"
+
+[[term]]
+en = "Graphics"
+to = "グラフィックス"
+
+[[term]]
+en = "Process"
+to = "プロセス"
+
+[[term]]
+en = "Task"
+to = "タスク"
+
+[[term]]
+en = "App"
+to = "アプリ"
+
+[[term]]
+en = "Application"
+to = "アプリケーション"
+
+[[term]]
+en = "Service"
+to = "サービス"
+
+[[term]]
+en = "Component"
+to = "コンポーネント"
+
+[[term]]
+en = "Extension"
+to = "拡張機能"
+
+[[term]]
+en = "Browser"
+to = "ブラウザ"
+
+[[term]]
+en = "Website"
+to = "ウェブサイト"
+
+[[term]]
+en = "Web page"
+to = "ウェブページ"
+
+[[term]]
+en = "Bookmark"
+to = "ブックマーク"
+
+[[term]]
+en = "History"
+to = "履歴"
+
+[[term]]
+en = "Private window"
+to = "プライベートウィンドウ"
+
+[[term]]
+en = "Cookie"
+to = "Cookie"
+
+[[term]]
+en = "Reload"
+to = "再読み込み"
+
+[[term]]
+en = "Home page"
+to = "ホームページ"
+
+[[term]]
+en = "Address bar"
+to = "アドレスバー"
+
+[[term]]
+en = "Terminal"
+to = "ターミナル"
+
+[[term]]
+en = "Command"
+to = "コマンド"
+
+[[term]]
+en = "Console"
+to = "コンソール"
+
+[[term]]
+en = "Log"
+to = "ログ"
+
+[[term]]
+en = "Error"
+to = "エラー"
+
+[[term]]
+en = "Warning"
+to = "警告"
+
+[[term]]
+en = "Crash"
+to = "クラッシュ"
+
+[[term]]
+en = "Report"
+to = "レポート"
+
+[[term]]
+en = "Feedback"
+to = "フィードバック"
+
+[[term]]
+en = "License"
+to = "ライセンス"
+
+[[term]]
+en = "Source code"
+to = "ソースコード"
+
+[[term]]
+en = "Repository"
+to = "リポジトリ"
+
+[[term]]
+en = "Branch"
+to = "ブランチ"
+
+[[term]]
+en = "Commit"
+to = "コミット"
+
+[[term]]
+en = "Merge"
+to = "マージ"
+
+[[term]]
+en = "Conflict"
+to = "競合"
+
+[[term]]
+en = "Container"
+to = "コンテナ"
+
+[[term]]
+en = "Virtual machine"
+to = "仮想マシン"
+
+[[term]]
+en = "Image"
+to = "イメージ"
+note = "of a container or disk"
+
+[[term]]
+en = "Snapshot"
+to = "スナップショット"
+
+[[term]]
+en = "Photo"
+to = "写真"
+
+[[term]]
+en = "Picture"
+to = "ピクチャ"
+
+[[term]]
+en = "Image"
+to = "画像"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "ビデオ"
+
+[[term]]
+en = "Album"
+to = "アルバム"
+
+[[term]]
+en = "Camera"
+to = "カメラ"
+
+[[term]]
+en = "Microphone"
+to = "マイク"
+
+[[term]]
+en = "Screenshot"
+to = "スクリーンショット"
+
+[[term]]
+en = "Screen recording"
+to = "画面収録"
+
+[[term]]
+en = "Record"
+to = "収録"
+note = "for sound only: 録音; for video only: 録画"
+
+[[term]]
+en = "Recording"
+to = "収録"
+note = "for sound only: 録音; for video only: 録画"
+
+[[term]]
+en = "Crop"
+to = "トリミング"
+
+[[term]]
+en = "Rotate"
+to = "回転"
+
+[[term]]
+en = "Flip"
+to = "反転"
+
+[[term]]
+en = "Zoom In"
+to = "拡大"
+
+[[term]]
+en = "Zoom Out"
+to = "縮小"
+
+[[term]]
+en = "Full Screen"
+to = "フルスクリーン"
+
+[[term]]
+en = "Play"
+to = "再生"
+
+[[term]]
+en = "Pause"
+to = "一時停止"
+
+[[term]]
+en = "Stop"
+to = "停止"
+
+[[term]]
+en = "Mute"
+to = "ミュート"
+
+[[term]]
+en = "Playlist"
+to = "プレイリスト"
+
+[[term]]
+en = "Episode"
+to = "エピソード"
+
+[[term]]
+en = "Podcast"
+to = "ポッドキャスト"
+
+[[term]]
+en = "Audiobook"
+to = "オーディオブック"
+
+[[term]]
+en = "Chapter"
+to = "チャプター"
+
+[[term]]
+en = "Feed"
+to = "フィード"
+
+[[term]]
+en = "Article"
+to = "記事"
+
+[[term]]
+en = "Book"
+to = "本"
+
+[[term]]
+en = "Dictionary"
+to = "辞書"
+
+[[term]]
+en = "Translation"
+to = "翻訳"
+
+[[term]]
+en = "Calendar"
+to = "カレンダー"
+
+[[term]]
+en = "Event"
+to = "イベント"
+
+[[term]]
+en = "Reminder"
+to = "リマインダー"
+
+[[term]]
+en = "Due date"
+to = "期限"
+
+[[term]]
+en = "List"
+to = "リスト"
+
+[[term]]
+en = "Note"
+to = "メモ"
+
+[[term]]
+en = "Spreadsheet"
+to = "スプレッドシート"
+
+[[term]]
+en = "Table"
+to = "表"
+
+[[term]]
+en = "Row"
+to = "行"
+
+[[term]]
+en = "Column"
+to = "列"
+
+[[term]]
+en = "Cell"
+to = "セル"
+
+[[term]]
+en = "Page"
+to = "ページ"
+
+[[term]]
+en = "Print"
+to = "印刷"
+
+[[term]]
+en = "Printer"
+to = "プリンター"
+
+[[term]]
+en = "Scanner"
+to = "スキャナー"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "位置情報"
+
+[[term]]
+en = "Map"
+to = "地図"
+
+[[term]]
+en = "Directions"
+to = "経路"
+
+[[term]]
+en = "Weather"
+to = "天気"
+
+[[term]]
+en = "Forecast"
+to = "予報"
+
+[[term]]
+en = "Temperature"
+to = "温度"
+note = "of the weather: 気温"
+
+[[term]]
+en = "Language"
+to = "言語"
+
+[[term]]
+en = "Region"
+to = "地域"
+
+[[term]]
+en = "Time zone"
+to = "タイムゾーン"
+
+[[term]]
+en = "Keyboard"
+to = "キーボード"
+
+[[term]]
+en = "Keyboard layout"
+to = "キーボード配列"
+
+[[term]]
+en = "Input method"
+to = "入力方式"
+
+[[term]]
+en = "Mouse"
+to = "マウス"
+
+[[term]]
+en = "Trackpad"
+to = "トラックパッド"
+
+[[term]]
+en = "Pointer"
+to = "ポインタ"
+
+[[term]]
+en = "Scroll"
+to = "スクロール"
+
+[[term]]
+en = "Scroll bar"
+to = "スクロールバー"
+
+[[term]]
+en = "Click"
+to = "クリック"
+
+[[term]]
+en = "Double-click"
+to = "ダブルクリック"
+
+[[term]]
+en = "Drag"
+to = "ドラッグ"
+
+[[term]]
+en = "Drop"
+to = "ドロップ"
+
+[[term]]
+en = "Accessibility"
+to = "アクセシビリティ"
+
+[[term]]
+en = "Contrast"
+to = "コントラスト"
+
+[[term]]
+en = "Dark"
+to = "ダーク"
+
+[[term]]
+en = "Light"
+to = "ライト"
+
+[[term]]
+en = "Automatic"
+to = "自動"
+
+[[term]]
+en = "On"
+to = "オン"
+
+[[term]]
+en = "Off"
+to = "オフ"
+
+[[term]]
+en = "Enabled"
+to = "有効"
+
+[[term]]
+en = "Disabled"
+to = "無効"
+
+[[term]]
+en = "None"
+to = "なし"
+
+[[term]]
+en = "All"
+to = "すべて"
+
+[[term]]
+en = "Other"
+to = "その他"
+
+[[term]]
+en = "Unknown"
+to = "不明"
+
+[[term]]
+en = "Untitled"
+to = "名称未設定"
+
+[[term]]
+en = "Loading…"
+to = "読み込み中…"
+
+[[term]]
+en = "Waiting…"
+to = "待機中…"
+
+[[term]]
+en = "Progress"
+to = "進行状況"
+
+[[term]]
+en = "Agent"
+to = "エージェント"
+
+[[term]]
+en = "Assistant"
+to = "アシスタント"
+
+[[term]]
+en = "Model"
+to = "モデル"
+
+[[term]]
+en = "Prompt"
+to = "プロンプト"
+
+[[term]]
+en = "Provider"
+to = "プロバイダー"
+
+[[term]]
+en = "API key"
+to = "APIキー"
+
+[[term]]
+en = "Plug-in"
+to = "プラグイン"
+
+[[term]]
+en = "Pin"
+to = "固定"
+
+[[term]]
+en = "Archive"
+to = "アーカイブ"
+
+[[term]]
+en = "Extract"
+to = "展開"
+
+[[term]]
+en = "Compress"
+to = "圧縮"
+
+[[term]]
+en = "Torrent"
+to = "トレント"
+
+[[term]]
+en = "Seed"
+to = "シードする"
+
+[[term]]
+en = "Peer"
+to = "ピア"
+
+[[term]]
+en = "Shelf"
+to = "シェルフ"
+
+[[term]]
+en = "Workspace"
+to = "ワークスペース"
+
+[[term]]
+en = "Gallery"
+to = "ギャラリー"
+
+[[term]]
+en = "Draft"
+to = "下書き"
+
+[[term]]
+en = "Template"
+to = "テンプレート"
+
+[[term]]
+en = "Glossary"
+to = "用語集"
+
+[[term]]
+en = "String"
+to = "文字列"
+
+[[term]]
+en = "Fuzzy"
+to = "要確認"

@@ -1,0 +1,954 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "‘container’의 응답을 읽을 수 없습니다."
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS, 컨테이너마다 가상 머신 하나"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "이 컨테이너는 더 이상 존재하지 않습니다."
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "이 엔진은 컨테이너를 일시 정지할 수 없습니다."
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "이 컨테이너에는 셸이 없습니다."
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "엔진이 응답하지 않습니다."
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "엔진과의 연결이 끊어졌습니다: {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "엔진이 실행 중이 아닙니다."
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "엔진을 사용할 권한이 없습니다."
+
+#. The state of a container that isn’t running
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "중단됨"
+
+#. Docker Compose, which isn’t translated
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "Compose 프로젝트를 사용하려면 ‘docker-compose’ 패키지를 설치하세요."
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "메모리가 부족하여 종료됨"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "엔진에서 {status} 오류를 반환했습니다."
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "이 소켓은 컨테이너 엔진의 소켓이 아닙니다."
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "엔진의 응답을 읽을 수 없습니다."
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "이미지 실행…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "이미지 풀…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "Compose 파일 열기…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "새 볼륨…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "새 네트워크…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "정리…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "이름 복사"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "ID 복사"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "컨테이너"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "시작"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "다시 시작"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "강제 정지"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "로그 보기"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "터미널 열기"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "브라우저에서 열기"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "컨테이너"
+
+#: apps/containers/src/draw.rs
+msgctxt "container"
+msgid "Images"
+msgstr "이미지"
+
+#. Storage of containers, not loudness
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "볼륨"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "네트워크"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "엔진 찾기"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "정보"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "로그"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "터미널"
+
+#. The state of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "실행 중"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "실행 중이 아님"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "사용할 수 없음"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "지원되지 않음"
+
+#. Programs that run containers, such as Docker
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "엔진"
+
+#. A program that runs containers, such as Docker
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "엔진"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "이미지 실행"
+
+#. A button that starts a container from an image
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "실행"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "이미지 풀"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "새 볼륨"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "새 네트워크"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "정리"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "{name} 시작하는 중…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "몇 분 정도 걸릴 수 있습니다."
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "{name} 시작"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "컨테이너 엔진 찾는 중…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "실행 중인 컨테이너 엔진 없음"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "{name}에 연결 중…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} 엔진이 실행 중이 아닙니다"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "{name} 엔진을 사용할 권한이 없습니다"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "관리자와 ‘docker’ 그룹의 구성원만 사용할 수 있습니다. 이 그룹의 구성원은 이 컴퓨터에 대한 전체 접근 권한을 갖습니다. 그룹에 추가된 후 로그아웃했다가 다시 로그인하세요."
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name} 엔진을 사용할 수 없습니다"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "생성일"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "사용 중인 컨테이너"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "상태"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "드라이버"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "서브넷"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgctxt "container"
+msgid "Image"
+msgstr "이미지"
+
+#. Network ports
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "포트"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "이미지 없음"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "이미지를 다운로드하려면 풀하세요."
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "볼륨 없음"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "볼륨에는 컨테이너의 데이터가 보관됩니다."
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "네트워크 없음"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "컨테이너 없음"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "컨테이너를 생성하려면 이미지를 실행하세요."
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "‘{text}’에 대한 결과 없음"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "이름 없음({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}, 내부"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "{total}개 중 {running}개 실행 중"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "작업 중…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "CPU {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "메모리 {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "모두 복사"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "맨 아래로 스크롤"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "컨테이너가 실행 중이 아닙니다."
+
+#. When the container is started again: always, unless someone has stopped it
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "정지하지 않는 한"
+
+#. When a container starts again
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "실패 시"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago}, 코드 {code}"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "명령"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "작업 디렉토리"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "사용자"
+
+#. A label for when the container was started
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "시작 시간"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Ended"
+msgstr "종료 시간"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "다시 시작"
+
+#. A label for how often the container was restarted, such as “3 times”
+#: apps/containers/src/draw.rs
+msgctxt "count"
+msgid "Restarted"
+msgstr "다시 시작한 횟수"
+
+#. How often a container was restarted
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count}회"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "메모리 제한"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "CPU 제한"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "CPU {count}개"
+
+#. A container that may do everything on this computer
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "특권 모드"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "예, 컨테이너가 호스트에 대한 전체 접근 권한을 갖습니다"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "Compose 프로젝트"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "다른 컨테이너에서만"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "이 컴퓨터에서만"
+
+#. Folders that a container can use. A noun
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "마운트"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "이름 없는 볼륨({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "‘{name}’ 볼륨"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "메모리"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}, 읽기 전용"
+
+#: apps/containers/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "비어 있음"
+
+#. The environment variables of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "환경 변수"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "값 가리기"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "값 보기"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "시스템"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "CPU"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "연결"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "데이터"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "실행…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "이 컴퓨터의 주소가 유효하지 않습니다."
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "TLS를 사용하는 연결은 지원되지 않습니다. 대신 ssh를 사용하세요."
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "이 종류의 연결은 지원되지 않습니다."
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "시작할 항목 없음"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "이름은 2자 이상이어야 하며 영문자, 숫자, ‘_’, ‘.’ 및 ‘-’를 사용할 수 있습니다. 영문자나 숫자로 시작해야 합니다."
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "이미지의 이름을 입력하세요."
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "‘{image}’ 항목은 유효한 이미지 이름이 아닙니다."
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "{number}번째 변수가 유효하지 않습니다. 한 줄에 하나씩 NAME=value 형식으로 입력하세요."
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "명령의 따옴표가 닫히지 않았습니다."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "‘{text}’ 항목은 유효한 포트가 아닙니다. 8080:80과 같은 형식으로 입력하세요."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "‘{text}’ 항목은 유효한 볼륨이 아닙니다. data:/data 또는 ~/Sites:/srv와 같은 형식으로 입력하세요."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "연결용 폴더를 생성할 수 없습니다: {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "ssh를 시작할 수 없습니다: {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "연결이 닫혔습니다."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "‘{host}’에 연결할 수 없습니다: {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "‘{host}’에서 응답하지 않습니다."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "‘{name}’ 컨테이너를 시작할 수 없습니다: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "‘{name}’ 컨테이너를 정지할 수 없습니다: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "‘{name}’ 컨테이너를 다시 시작할 수 없습니다: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "‘{name}’ 컨테이너를 일시 정지할 수 없습니다: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "‘{name}’ 컨테이너를 재개할 수 없습니다: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "‘{name}’ 항목을 삭제할 수 없습니다: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "{name} 엔진을 시작할 수 없습니다: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "‘{name}’ 풀하는 중"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "‘{name}’ 실행 중입니다."
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "‘{name}’ 이미지를 풀했습니다."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "‘{name}’ 이미지를 풀할 수 없습니다"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "컨테이너 시작 중…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "‘{name}’ 시작 중"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "‘{name}’ 항목을 시작할 수 없습니다"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "‘{name}’ 항목을 생성할 수 없습니다: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "Compose 파일 열기"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "Compose 파일"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "모든 파일"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "‘{project}’의 Compose 파일을 찾을 수 없습니다."
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "이 엔진은 Compose 파일을 열 수 없습니다."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "브라우저를 열 수 없습니다: {error}"
+
+#. The container says that it has a problem
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "비정상"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "시작 중"
+
+#. The state of a container
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "다시 시작 중"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "생성됨"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "삭제 중…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "실패"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "종료됨({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "태그 없음({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "빌드 캐시"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "로드할 행 수"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "타임스탬프 표시"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "글꼴 크기"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "정지된 컨테이너"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "사용하지 않는 이미지"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "사용하지 않는 볼륨"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "사용하지 않는 네트워크"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "컨테이너 {count}개"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "이미지 {count}개"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "볼륨 {count}개"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "네트워크 {count}개"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "빌드 캐시"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "삭제된 항목이 없습니다."
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "삭제됨: {items}."
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "삭제됨: {items}, 총 {size}."
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "항목 {count}개를 삭제할 수 없습니다. {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "유효한 이미지 이름이 아닙니다."
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "이미지 풀"
+
+#. The verb: downloads an image for containers
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "풀"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "새 볼륨"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "새 네트워크"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "이 동작은 실행 취소할 수 없습니다."
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "컨테이너가 실행 중이며 정지됩니다."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "컨테이너 안에서 변경한 내용이 손실됩니다."
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "다음 볼륨은 유지됩니다: {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "컨테이너의 이름 없는 볼륨 {count}개와 그 안의 데이터도 삭제"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "다음 이름의 이미지도 삭제됩니다: {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "볼륨의 모든 데이터가 삭제됩니다."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "‘{name}’ 항목을 삭제하겠습니까?"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "다음 컨테이너가 정지되고 삭제됩니다: {containers}."
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "다음 컨테이너가 정지되고 삭제됩니다: {containers}. 다음 네트워크도 삭제됩니다: {networks}."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "컨테이너 안에서 변경한 내용이 손실됩니다. 볼륨은 유지됩니다."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "‘{project}’의 컨테이너를 삭제하겠습니까?"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose는 다음 파일에 있는 모든 항목을 생성하고 시작하며, 이에 따라 컨테이너가 컴퓨터에 접근할 수 있습니다:"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "‘{name}’ 프로젝트를 시작하겠습니까?"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "엔진에서 선택"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "이미지의 기본값"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "다른 기기에서의 연결 허용"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "한 줄에 하나씩"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "자동으로 다시 시작"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "사용하지 않는 항목 찾는 중…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "사용하지 않는 항목이 없습니다."
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "외 {count}개"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "로그 항목 없음"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "세션이 종료되었습니다."
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "새 세션을 시작하려면 Enter 키를 누르세요."
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "알 수 없는 오류"
+
+#~ msgid "Ended"
+#~ msgstr "종료됨"
+
+#~ msgid "Restarted"
+#~ msgstr "다시 시작됨"
+
+#~ msgid "Empty"
+#~ msgstr "비어 있음"
+
+#~ msgid "Images"
+#~ msgstr "이미지"
+
+#~ msgid "Image"
+#~ msgstr "이미지"

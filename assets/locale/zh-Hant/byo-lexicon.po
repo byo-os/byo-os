@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr "可下載"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "顯示較少"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "顯示全部"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "其他下載項目"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "管理元件…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "更多語言"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "辭典"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "辭典"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "上一頁和下一頁"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "辭典服務未執行"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "輸入字詞來查詢"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "沒有「{text}」的結果"
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr "已安裝"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "要移除「{name}」嗎？"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "其檔案將會刪除。"
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "無法移除「{name}」：{error}"
+
+#~ msgid "Available"
+#~ msgstr "可用空間"
+
+#~ msgid "Installed"
+#~ msgstr "已安裝"

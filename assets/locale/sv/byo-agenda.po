@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "Ny händelse"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "Ny kalender"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "Radera händelse"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "Dag"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "Vecka"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "Månad"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "Blå"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "Turkos"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "Grön"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "Guld"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "Orange"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "Röd"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "Rosa"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "Lila"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "Kalender"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "Navigering"
+
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Visning"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "Kalendrar"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "Händelse"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "Only this"
+msgstr "Bara den här"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "This and later"
+msgstr "Den här och senare"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "Alla"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "Plats"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "Hela dagen"
+
+#. A label for the date and time when the event begins
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "Börjar"
+
+#. Label of the time when an event ends
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "Slutar"
+
+#. A label for how often the event repeats
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "Upprepning"
+
+#. A label for the date on which an event stops repeating
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "Till"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Datum eller ”{example}”"
+
+#. When to be reminded of an event
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "Notis"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "Samma dag som händelsen"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1 dag före"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1 vecka före"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "När händelsen börjar"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5 minuter före"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10 minuter före"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30 minuter före"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1 timme före"
+
+#. A web address. The noun
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "Länk"
+
+#: apps/agenda/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "Anteckningar"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "Inga händelser"
+
+#. Events of a day that there is no space for
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} till"
+msgstr[1] "{count} till"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "Kalendertjänsten körs inte, eller så har Kalender inte tillåtelse att använda den."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "Du har inte behörighet att ändra den här kalendern."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Åtgärden kunde inte slutföras"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "Måndag"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "Lördag"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "Söndag"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 minuter"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 minuter"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 minuter"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 timme"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1½ timme"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 timmar"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "Förvald visning"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "Veckans första dag"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "Nya händelser"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "Längd"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "Inte för heldagshändelser"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "Varje dag"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "Varje vardag"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "Varje vecka"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Varannan vecka"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "Varje månad"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "Varje år"
+
+#~ msgid "Notes"
+#~ msgstr "Anteckningar"
+
+#~ msgid "View"
+#~ msgstr "Visning"
+
+#~ msgid "Repeat"
+#~ msgstr "Upprepa"
+
+#~ msgid "Only this"
+#~ msgstr "Endast denna"
+
+#~ msgid "Future"
+#~ msgstr "Framtida"

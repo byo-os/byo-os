@@ -1,6 +1,6 @@
 //! Values as people see and type them, and as they are in a TOML file.
 
-pub use byo_kit::formats::count;
+use byo_kit::{tr, tr_later, tr_now, trn};
 use toml_edit::{Array, Datetime, DocumentMut, InlineTable, Item, Value};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -15,12 +15,14 @@ pub enum Kind {
 
 /// Their names in the interface
 pub static KINDS: [(Kind, &str, &str); 6] = [
-    (Kind::Text, "text", "Text"),
-    (Kind::Number, "number", "Number"),
-    (Kind::Switch, "switch", "Boolean"),
-    (Kind::Date, "date", "Date"),
-    (Kind::List, "list", "List"),
-    (Kind::Table, "table", "Table"),
+    (Kind::Text, "text", tr_later!("Text")),
+    // Translators: A kind of value
+    (Kind::Number, "number", tr_later!("Number")),
+    (Kind::Switch, "switch", tr_later!("Boolean")),
+    (Kind::Date, "date", tr_later!("Date")),
+    (Kind::List, "list", tr_later!("List")),
+    // Translators: A kind of value in a file: names with values
+    (Kind::Table, "table", tr_later!("Table")),
 ];
 
 impl Kind {
@@ -50,7 +52,7 @@ impl Kind {
     }
 
     pub fn label(self) -> &'static str {
-        self.entry().2
+        tr_now!(self.entry().2)
     }
 
     /// What a new key of this type has at first. `now` is for dates.
@@ -105,8 +107,8 @@ impl Look {
             Self::Switch => Kind::Switch.label(),
             Self::Date => Kind::Date.label(),
             Self::List => Kind::List.label(),
-            Self::Color(_) => "Color",
-            Self::Path => "Path",
+            Self::Color(_) => tr!("Color"),
+            Self::Path => tr!("Path"),
         }
     }
 }
@@ -209,7 +211,7 @@ impl Shape {
             Self::Switch => match text.trim().to_lowercase().as_str() {
                 "true" | "yes" | "on" | "1" => Ok(true.into()),
                 "false" | "no" | "off" | "0" => Ok(false.into()),
-                _ => Err(format!("“{}” isn’t true or false", text.trim())),
+                _ => Err(tr!("“{text}” isn’t true or false", text = text.trim())),
             },
             Self::Date => date(text).map(Value::from),
             Self::Texts => Ok(Value::Array(lines().collect())),
@@ -218,13 +220,13 @@ impl Shape {
                     let line = line.trim();
                     let found = number(line).or_else(|_| Self::Switch.read(line));
                     let found = found.or_else(|_| Self::Date.read(line));
-                    found.map_err(|_| format!("“{line}” isn’t a number, but the other items are"))
+                    found.map_err(|_| tr!("“{line}” isn’t a number, but the other items are", line))
                 });
                 Ok(Value::Array(all.collect::<Result<_, _>>()?))
             }
             Self::Raw => match text.trim().parse::<Value>() {
                 Ok(value) if value.is_array() => Ok(clean(&value)),
-                Ok(_) => Err("Lists start with [ and end with ]".into()),
+                Ok(_) => Err(tr!("Lists start with [ and end with ]").into()),
                 Err(e) => Err(reason(&e)),
             },
             Self::Table => {
@@ -241,7 +243,7 @@ pub fn reason(error: &toml_edit::TomlError) -> String {
     let message = error.message().trim();
     let line = message.lines().next().unwrap_or_default();
     match line {
-        "" => "The value is incomplete".to_owned(),
+        "" => tr!("The value is incomplete").to_owned(),
         line => line.to_owned(),
     }
 }
@@ -259,7 +261,7 @@ fn number(text: &str) -> Result<Value, String> {
     let number = text.parse::<f64>().ok().filter(|n| n.is_finite());
     number
         .map(Value::from)
-        .ok_or_else(|| format!("“{text}” isn’t a number"))
+        .ok_or_else(|| tr!("“{text}” isn’t a number", text))
 }
 
 /// A whole number that someone has typed, as `0xff` or `255`, if it can be both
@@ -332,6 +334,11 @@ fn plain(value: &Value) -> String {
     }
 }
 
+/// `3 keys`, as in a table or a domain
+pub fn keys(count: usize) -> String {
+    trn!("{count} key", "{count} keys", count)
+}
+
 /// In a single line, for tables and lists of keys
 pub fn short(value: &Value) -> String {
     const MOST: usize = 200;
@@ -340,7 +347,7 @@ pub fn short(value: &Value) -> String {
             let some = all.iter().take(MOST).map(plain);
             some.collect::<Vec<_>>().join(", ")
         }
-        Value::InlineTable(table) => count(table.len(), "key"),
+        Value::InlineTable(table) => keys(table.len()),
         other => plain(other),
     };
     let text = text.replace(['\n', '\r', '\t'], " ");

@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "Setengah Kiri"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "Setengah Kanan"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "Setengah Atas"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "Setengah Bawah"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "Kiri Atas"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "Kanan Atas"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "Kiri Bawah"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "Kanan Bawah"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "Sepertiga Kiri"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "Sepertiga Tengah"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "Sepertiga Kanan"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "Dua Pertiga Kiri"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "Dua Pertiga Kanan"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "Tentang {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "Konsol"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "Sembunyikan {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "Keluar dari {app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "Minimalkan"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "Zoom"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr "Penuhi"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr "Tengahkan"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "Pindahkan & Ubah Ukuran"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "Kembali ke Ukuran Sebelumnya"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "Tempel dan Cocokkan Gaya"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "Cari dan Ganti…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "Mulai Berbicara"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "Berhenti Berbicara"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "Mulai Dikte"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "Tampilkan Tab Sebelumnya"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "Tampilkan Tab Berikutnya"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "Tampilkan Semua Tab"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "Pindahkan Tab ke Jendela Baru"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "Gabungkan Semua Jendela"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "Emoji & Simbol"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "Bantuan {app}"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "Pindahkan ke Ruang Kerja"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "Ruang Kerja Baru"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "Pindahkan ke {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "Bawa Semua ke Depan"
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "Jendela"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (diminimalkan)"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"
+
+#~ msgid "Fill"
+#~ msgstr "Penuhi"

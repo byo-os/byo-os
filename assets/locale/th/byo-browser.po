@@ -1,0 +1,424 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "เบราว์เซอร์"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "ไม่มีรหัสผ่านที่บันทึกไว้สำหรับ {site}"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "เลือกช่องชื่อผู้ใช้หรือรหัสผ่านก่อน"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "เปิดเว็บไซต์"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "ค้นหาด้วย {engine}"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "เอนจินของเบราว์เซอร์หยุดทำงานหลายครั้ง"
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "หน้าเว็บและรูปภาพ"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "ติดตั้ง “{name}” เป็นแอปแล้ว"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "หากต้องการเอาออก ให้เปิดแอปแล้วเลือก ไฟล์ > เอาแอปออก…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "ติดตั้งแอปไม่ได้: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "บริการรหัสผ่านใช้งานไม่ได้"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "หน้าต่างส่วนตัวใหม่"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "เปิดตำแหน่ง…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "เปิดไฟล์…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "เปิดแท็บที่ปิดอีกครั้ง"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "ติดตั้งเป็นแอป…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "วางและทำให้สไตล์ตรงกัน"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "เติมรหัสผ่าน…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "โหลดหน้าใหม่"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "บังคับโหลดใหม่"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "หยุดโหลด"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "แสดงแท็บในแถบด้านข้าง"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "ปิดเสียงแท็บ"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "แสดงซอร์สของหน้า"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "ประวัติ"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "แสดงประวัติทั้งหมด"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "เปิดแท็บจากครั้งล่าสุดอีกครั้ง"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "ล้างประวัติ"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "ที่คั่นหน้า"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "เพิ่มหน้านี้เป็นที่คั่นหน้า"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "แสดงแท็บก่อนหน้า"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "แสดงแท็บถัดไป"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "แสดงแท็บทั้งหมด"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "ปักหมุดแท็บ"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "กลับและไปข้างหน้า"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "เอาที่คั่นหน้าออก"
+
+#. The verb, on a button: bookmark this page
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "ที่คั่นหน้า"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "ส่วนตัว: ค้นหาหรือป้อนที่อยู่"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "ค้นหาหรือป้อนที่อยู่"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "ค้นหาในหน้า"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "ไม่พบ"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} จาก {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "แสดงหน้าเว็บไม่ได้"
+
+#. The title of an empty tab in a private window
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "ส่วนตัว"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "ระบบจะไม่เก็บประวัติและคุกกี้ของคุณ เว็บไซต์ นายจ้าง และผู้ให้บริการอินเทอร์เน็ตยังเห็นได้ว่าคุณเข้าชมอะไร"
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "ที่คั่นหน้าและเว็บไซต์ที่คุณเข้าชมบ่อยจะปรากฏที่นี่"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "ที่คั่นหน้า"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "เข้าชมบ่อย"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "เปิด {count} แท็บจากครั้งล่าสุดอีกครั้ง"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "ประวัติ"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "ไม่พบประวัติ"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "ติดตั้งเป็นแอป"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "กำลังตรวจสอบ {site}…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "แอปนี้ติดตั้งอยู่แล้ว ระบบจะอัปเดตชื่อ ไอคอน และรายละเอียดอื่นๆ"
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "แอปจะมีหน้าต่างและไอคอนของตัวเอง"
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "เว็บไซต์นี้ไม่ได้ออกแบบมาเป็นแอป แต่ยังมีหน้าต่างและไอคอนของตัวเองได้"
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "คุณอาจต้องลงชื่อเข้าอีกครั้ง เนื่องจากแอปไม่ได้ใช้ข้อมูลร่วมกับเบราว์เซอร์"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "เปิดลิงก์ในแท็บใหม่"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "เปิดลิงก์ในหน้าต่างใหม่"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "เปิดลิงก์ในหน้าต่างส่วนตัว"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "คัดลอกลิงก์"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "บันทึกลิงก์เป็น…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "เปิดรูปภาพในแท็บใหม่"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "บันทึกรูปภาพเป็น…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "คัดลอกรูปภาพ"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "เปิดเสียง"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "หยุดเล่นซ้ำ"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "ทำซ้ำ"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "ซ่อนตัวควบคุม"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "แสดงตัวควบคุม"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "เปิดในแท็บใหม่"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "ค้นหา “{words}” บนเว็บ"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "ค้นหาความหมายส่วนที่เลือก"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "เริ่มอ่านออกเสียง"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "หยุดอ่านออกเสียง"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "เริ่มการป้อนตามคำบอก"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "แท็บใหม่"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "แท็บจากครั้งล่าสุด"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "หน้าแรก"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "เหมือนกับเดสก์ท็อป"
+
+#. The ordinary look of the browser, next to “Match the desktop”
+#: apps/browser/src/settings.rs
+msgctxt "look"
+msgid "Standard"
+msgstr "มาตรฐาน"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "เลื่อนหน้า"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "แสดงลูกศร"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "เมื่อเริ่ม ให้เปิด"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "แสดงแท็บในแถบด้านข้าง"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "ปัดเพื่อกลับหรือไปข้างหน้า"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "บันทึกรายการดาวน์โหลดไปที่"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "โฟลเดอร์ดาวน์โหลด"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "การค้นหา"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "เครื่องมือค้นหา"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "แสดงคำแนะนำการค้นหา"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "ส่งสิ่งที่คุณพิมพ์ไปยังเครื่องมือค้นหา"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "เว็บไซต์"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "ปิดกั้นหน้าต่างป๊อปอัป"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "เปิดใช้ JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "เว็บไซต์จำนวนมากไม่ทำงานหากไม่มี JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "ปุ่มและช่องข้อความ"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "ทำให้เว็บไซต์ตรวจพบธีมของคุณได้ ยกเว้นในหน้าต่างส่วนตัว"
+
+#~ msgid "Standard"
+#~ msgstr "มาตรฐาน"

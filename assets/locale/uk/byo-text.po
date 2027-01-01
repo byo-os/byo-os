@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/text/src/menu.rs
+msgid "No Guesses Found"
+msgstr "Варіантів не знайдено"
+
+#: services/text/src/menu.rs
+msgid "Learn Spelling"
+msgstr "Запам’ятати правопис"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Normal"
+msgstr "Звичайний"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Insert"
+msgstr "Вставлення"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Replace"
+msgstr "Заміна"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual"
+msgstr "Візуальний"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual line"
+msgstr "Візуальний рядковий"
+
+#: services/text/src/writing.rs
+msgid "Copy New Text"
+msgstr "Копіювати новий текст"

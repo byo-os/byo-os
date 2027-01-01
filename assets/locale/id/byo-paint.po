@@ -1,0 +1,471 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/paint/src/brush.rs
+#: apps/paint/src/tools.rs
+msgid "Brush"
+msgstr "Kuas"
+
+#: apps/paint/src/brush.rs
+msgid "Calligraphy Pen"
+msgstr "Pena Kaligrafi"
+
+#. A thick pen to draw with
+#: apps/paint/src/brush.rs
+msgid "Marker"
+msgstr "Spidol"
+
+#: apps/paint/src/brush.rs
+msgid "Crayon"
+msgstr "Krayon"
+
+#: apps/paint/src/draw.rs
+msgid "Clear Menu"
+msgstr "Bersihkan Menu"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Resize…"
+msgstr "Ubah Ukuran…"
+
+#: apps/paint/src/draw.rs
+msgid "Zoom"
+msgstr "Zoom"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Crop to Selection"
+msgstr "Pangkas sesuai Pilihan"
+
+#: apps/paint/src/draw.rs
+msgid "Move everything"
+msgstr "Pindahkan semuanya"
+
+#. When moving a selection, its background is moved, too
+#: apps/paint/src/draw.rs
+msgid "Opaque"
+msgstr "Tidak tembus pandang"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "Abaikan Warna 2"
+
+#. Color 2 is left out when drawing
+#: apps/paint/src/draw.rs
+msgid "Transparent"
+msgstr "Transparan"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "Isi hanya warna ini"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "Isi juga warna yang mirip"
+
+#: apps/paint/src/draw.rs
+msgid "Font…"
+msgstr "Font…"
+
+#: apps/paint/src/draw.rs
+msgid "{size, number} px"
+msgstr "{size, number} px"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "Warna {number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "Tukar Warna"
+
+#: apps/paint/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} piksel"
+
+#: apps/paint/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "Simpan perubahan pada “{name}”?"
+
+#: apps/paint/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Perubahan Anda akan hilang jika tidak disimpan."
+
+#: apps/paint/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "“{name}” telah diubah oleh aplikasi lain"
+
+#: apps/paint/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "Jika Anda memuat versi baru, perubahan Anda akan hilang."
+
+#: apps/paint/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "Anda dapat memuat versi baru atau menyimpan versi Anda."
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace the file with your version?"
+msgstr "Apakah Anda ingin mengganti file dengan versi Anda?"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace it?"
+msgstr "Apakah Anda ingin menggantinya?"
+
+#: apps/paint/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "Kembalikan “{name}” ke versi yang disimpan?"
+
+#: apps/paint/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "Perubahan yang Anda buat sejak terakhir menyimpan akan hilang."
+
+#: apps/paint/src/draw.rs
+msgid "Keep My Version"
+msgstr "Simpan Versi Saya"
+
+#: apps/paint/src/draw.rs
+msgid "Load New Version"
+msgstr "Muat Versi Baru"
+
+#: apps/paint/src/draw.rs
+msgid "Revert"
+msgstr "Kembalikan"
+
+#: apps/paint/src/draw.rs
+msgid "Canvas Size"
+msgstr "Ukuran Kanvas"
+
+#: apps/paint/src/draw.rs
+msgid "Resize Image"
+msgstr "Ubah Ukuran Gambar"
+
+#. The verb, on a button: change the size of the canvas
+#: apps/paint/src/draw.rs
+msgid "Change"
+msgstr "Ubah"
+
+#: apps/paint/src/draw.rs
+msgid "Resize"
+msgstr "Ubah Ukuran"
+
+#: apps/paint/src/draw.rs
+msgid "Width"
+msgstr "Lebar"
+
+#: apps/paint/src/draw.rs
+msgid "Height"
+msgstr "Tinggi"
+
+#: apps/paint/src/draw.rs
+msgid "Pixels"
+msgstr "Piksel"
+
+#: apps/paint/src/draw.rs
+msgid "Percent"
+msgstr "Persen"
+
+#: apps/paint/src/draw.rs
+msgid "Keep proportions"
+msgstr "Pertahankan proporsi"
+
+#: apps/paint/src/file.rs
+msgid "The file no longer exists."
+msgstr "File tidak ada lagi."
+
+#: apps/paint/src/file.rs
+msgid "You don’t have permission to access this file."
+msgstr "Anda tidak memiliki izin untuk mengakses file ini."
+
+#: apps/paint/src/file.rs
+msgid "The disk is full."
+msgstr "Disk penuh."
+
+#: apps/paint/src/file.rs
+msgid "The disk is read-only."
+msgstr "Disk hanya dapat dibaca."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t an image that Paint can open."
+msgstr "Ini bukan gambar yang dapat dibuka Lukis."
+
+#: apps/paint/src/file.rs
+msgid "The image is too large: {width} × {height} pixels."
+msgstr "Gambar terlalu besar: {width} × {height} piksel."
+
+#: apps/paint/src/file.rs
+msgid "The image is damaged."
+msgstr "Gambar rusak."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t a file."
+msgstr "Ini bukan file."
+
+#: apps/paint/src/file.rs
+msgid "The file is too large."
+msgstr "File terlalu besar."
+
+#: apps/paint/src/file.rs
+msgid "The image couldn’t be converted to {format}: {error}."
+msgstr "Gambar tidak dapat dikonversi ke {format}: {error}."
+
+#: apps/paint/src/main.rs
+msgid "Images"
+msgstr "Gambar"
+
+#: apps/paint/src/main.rs
+msgid "All files"
+msgstr "Semua file"
+
+#: apps/paint/src/main.rs
+msgid "New from Clipboard"
+msgstr "Baru dari Papan Klip"
+
+#: apps/paint/src/main.rs
+msgid "Open Recent"
+msgstr "Buka yang Terbaru"
+
+#: apps/paint/src/main.rs
+msgid "Revert to Saved"
+msgstr "Kembalikan ke Versi Tersimpan"
+
+#: apps/paint/src/main.rs
+msgid "Deselect"
+msgstr "Batalkan Pilihan"
+
+#: apps/paint/src/main.rs
+msgctxt "menu"
+msgid "Image"
+msgstr "Gambar"
+
+#: apps/paint/src/main.rs
+msgid "Canvas Size…"
+msgstr "Ukuran Kanvas…"
+
+#: apps/paint/src/main.rs
+msgid "Rotate 180°"
+msgstr "Putar 180°"
+
+#: apps/paint/src/main.rs
+msgid "Flip Horizontal"
+msgstr "Balikkan Horizontal"
+
+#: apps/paint/src/main.rs
+msgid "Flip Vertical"
+msgstr "Balikkan Vertikal"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "Balikkan Warna"
+
+#: apps/paint/src/main.rs
+msgid "Transparent Background"
+msgstr "Latar Belakang Transparan"
+
+#: apps/paint/src/main.rs
+msgid "Pixel Grid"
+msgstr "Kisi Piksel"
+
+#: apps/paint/src/main.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/paint/src/main.rs
+msgid "There is no image on the clipboard."
+msgstr "Tidak ada gambar di papan klip."
+
+#: apps/paint/src/main.rs
+msgid "Paint"
+msgstr "Lukis"
+
+#: apps/paint/src/main.rs
+msgid "Untitled {count}"
+msgstr "Tanpa Judul {count}"
+
+#: apps/paint/src/main.rs
+msgid "Opening “{name}”"
+msgstr "Membuka “{name}”"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” tidak dapat dibuka"
+
+#: apps/paint/src/main.rs
+msgid "Saving “{name}”"
+msgstr "Menyimpan “{name}”"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "“{name}” tidak dapat disimpan"
+
+#: apps/paint/src/main.rs
+msgid "Save As"
+msgstr "Simpan Sebagai"
+
+#: apps/paint/src/main.rs
+msgid "Preparing Image"
+msgstr "Menyiapkan Gambar"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be shared"
+msgstr "Gambar tidak dapat dibagikan"
+
+#: apps/paint/src/main.rs
+msgid "Image"
+msgstr "Gambar"
+
+#: apps/paint/src/main.rs
+msgid "Copying Image"
+msgstr "Menyalin Gambar"
+
+#: apps/paint/src/main.rs
+msgid "Pasting Image"
+msgstr "Menempelkan Gambar"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be pasted"
+msgstr "Gambar tidak dapat ditempelkan"
+
+#: apps/paint/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "File tidak dapat dibuka"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr "Sedang"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "High"
+msgstr "Tinggi"
+
+#. The best quality of a saved image
+#: apps/paint/src/settings.rs
+msgid "Maximum"
+msgstr "Maksimum"
+
+#. The activity, not a picture
+#: apps/paint/src/settings.rs
+msgid "Drawing"
+msgstr "Menggambar"
+
+#: apps/paint/src/settings.rs
+msgid "Smooth edges"
+msgstr "Tepi halus"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "Jika mati, setiap piksel memiliki warna yang persis Anda pilih"
+
+#: apps/paint/src/settings.rs
+msgid "Show pixel grid"
+msgstr "Tampilkan kisi piksel"
+
+#: apps/paint/src/settings.rs
+msgid "At 600% and above"
+msgstr "Pada 600% ke atas"
+
+#. A heading above settings for how images are saved
+#: apps/paint/src/settings.rs
+msgid "Saving"
+msgstr "Menyimpan"
+
+#: apps/paint/src/settings.rs
+msgid "JPEG quality"
+msgstr "Kualitas JPEG"
+
+#. Only the edge of a shape is drawn. A noun
+#: apps/paint/src/shapes.rs
+msgid "Outline"
+msgstr "Garis Tepi"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled with Outline"
+msgstr "Berisi dengan Garis Tepi"
+
+#. Shapes are filled and have no outline
+#: apps/paint/src/shapes.rs
+msgid "Filled"
+msgstr "Terisi"
+
+#: apps/paint/src/tools.rs
+msgid "Freeform Selection"
+msgstr "Pilihan Bentuk Bebas"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangular Selection"
+msgstr "Pilihan Persegi Panjang"
+
+#: apps/paint/src/tools.rs
+msgid "Eraser"
+msgstr "Penghapus"
+
+#. The verb: a tool that fills an area with a color
+#: apps/paint/src/tools.rs
+msgid "Fill"
+msgstr "Isi"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "Ambil Warna"
+
+#: apps/paint/src/tools.rs
+msgid "Magnifier"
+msgstr "Kaca Pembesar"
+
+#: apps/paint/src/tools.rs
+msgid "Pencil"
+msgstr "Pensil"
+
+#: apps/paint/src/tools.rs
+msgid "Airbrush"
+msgstr "Airbrush"
+
+#: apps/paint/src/tools.rs
+msgid "Text"
+msgstr "Teks"
+
+#: apps/paint/src/tools.rs
+msgid "Line"
+msgstr "Garis"
+
+#: apps/paint/src/tools.rs
+msgid "Curve"
+msgstr "Kurva"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangle"
+msgstr "Persegi Panjang"
+
+#: apps/paint/src/tools.rs
+msgid "Polygon"
+msgstr "Poligon"
+
+#: apps/paint/src/tools.rs
+msgid "Ellipse"
+msgstr "Elips"
+
+#: apps/paint/src/tools.rs
+msgid "Rounded Rectangle"
+msgstr "Persegi Panjang Bersudut Bulat"
+
+#. Only areas of exactly the same color are filled
+#: apps/paint/src/tools.rs
+msgid "Exact"
+msgstr "Persis"
+
+#: apps/paint/src/tools.rs
+msgctxt "colors"
+msgid "Similar"
+msgstr "Serupa"
+
+#~ msgid "High"
+#~ msgstr "Tinggi"
+
+#~ msgid "Similar"
+#~ msgstr "Serupa"

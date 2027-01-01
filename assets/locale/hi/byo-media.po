@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/media/src/draw.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: services/media/src/draw.rs
+msgid "Playlist"
+msgstr "प्लेलिस्ट"
+
+#: services/media/src/main.rs
+msgid "Media"
+msgstr "मीडिया"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv isn’t supported: {error}"
+msgstr "libmpv का यह संस्करण सपोर्ट नहीं किया जाता: {error}"
+
+#: services/media/src/mpv.rs
+msgid "Couldn’t start libmpv."
+msgstr "libmpv शुरू नहीं किया जा सका।"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv can’t draw into memory."
+msgstr "libmpv का यह संस्करण मेमोरी में ड्रॉ नहीं कर सकता।"
+
+#: services/media/src/view.rs
+msgid "Track {id}"
+msgstr "ट्रैक {id}"
+
+#: services/media/src/view.rs
+msgid "This isn’t a file or a valid address."
+msgstr "यह फ़ाइल या मान्य पता नहीं है।"
+
+#: services/media/src/view.rs
+msgid "This file can’t be played: {error}"
+msgstr "यह फ़ाइल नहीं चलाई जा सकती: {error}"

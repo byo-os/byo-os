@@ -10,6 +10,7 @@ use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo_kit::order;
+use byo_kit::{tr_later, tr_now};
 
 use crate::draw::{self, HEIGHT, LOOK, Look, Part, Places};
 use crate::taskbar::{Area, Side};
@@ -96,56 +97,58 @@ struct Own(&'static str, &'static str, &'static str, Mode);
 
 const MEDIA: Own = Own(
     "media",
-    "Now Playing",
+    tr_later!("Now Playing"),
     "sf:music.note fd:multimedia-player",
     Mode::Needed,
 );
 const TASKS: Own = Own(
     "tasks",
-    "Tasks",
+    // Translators: What takes the computer a while, such as copying files
+    tr_later!("Tasks"),
     "sf:hourglass fd:appointment-soon",
     Mode::Show,
 );
 const NOTIFICATIONS: Own = Own(
     "notifications",
-    "Notifications",
+    tr_later!("Notifications"),
     "sf:bell fd:preferences-system-notifications",
     Mode::Show,
 );
 const SPACES: Own = Own(
     "spaces",
-    "Workspaces",
+    tr_later!("Workspaces"),
     "sf:rectangle.split.3x1 fd:preferences-desktop",
     Mode::Needed,
 );
 const WINDOWS: Own = Own(
     "windows",
-    "Windows",
+    // Translators: Windows on the screen, not the system of Microsoft
+    tr_later!("Windows"),
     "sf:rectangle.3.group fd:preferences-system-windows",
     Mode::Show,
 );
 const CONTROLS: Own = Own(
     "controls",
-    "Quick settings",
+    tr_later!("Quick settings"),
     "sf:slider.horizontal.3 fd:preferences-system",
     Mode::Show,
 );
 const LIVE: Own = Own(
     "live",
-    "Live Activities",
+    tr_later!("Live Activities"),
     "sf:timer fd:appointment-soon",
     Mode::Needed,
 );
 const SCHEME: Own = Own(
     "scheme",
-    "Appearance",
+    tr_later!("Appearance"),
     "sf:circle.lefthalf.filled fd:weather-clear-night",
     Mode::Show,
 );
 
 const WEATHER: Own = Own(
     "weather",
-    "Weather",
+    tr_later!("Weather"),
     "sf:cloud.sun.fill fd:weather-few-clouds",
     Mode::Show,
 );
@@ -154,13 +157,13 @@ const WEATHER: Own = Own(
 const KNOWN: [Own; 2] = [
     Own(
         "org.byo.Clipboard",
-        "Clipboard",
+        tr_later!("Clipboard"),
         "sf:doc.on.clipboard fd:edit-paste",
         Mode::Show,
     ),
     Own(
         "byo-input",
-        "Input method",
+        tr_later!("Input method"),
         "sf:keyboard fd:input-keyboard",
         Mode::Show,
     ),
@@ -251,7 +254,7 @@ impl Tray {
         Entry {
             slot: format!("slot-{name}"),
             name: name.to_owned(),
-            label: label.to_owned(),
+            label: tr_now!(label).to_owned(),
             icon: icon.to_owned(),
             usual,
             mode,
@@ -360,6 +363,22 @@ impl Tray {
         }
     }
 
+    /// Where a pointer is on the screen. In a bar that begins at the right, it is how far from there: everything here is as if it
+    /// began at the left.
+    fn point(&self, props: &[Prop]) -> Option<(f64, f64)> {
+        let side = |name| byo_kit::props::number(props, name);
+        let (x, y) = (
+            side("client-x")? - self.corner.0,
+            side("client-y")? - self.corner.1,
+        );
+        let start = self.area.as_ref().map_or(0.0, |a| a.x);
+        let is_level = self.area.as_ref().is_none_or(|a| a.side.is_level());
+        Some(match is_level && byo_kit::mirror::is_rtl(props) {
+            true => (start + self.right() - x, y),
+            false => (x, y),
+        })
+    }
+
     /// Where the clock begins, or whatever is after the last icon and its gap
     fn end(&self) -> f64 {
         match &self.area {
@@ -436,22 +455,26 @@ impl Tray {
         let (left, right) = self.card(&slots[self.rest.len().min(slots.len())..]);
         let right = (self.right() - right).max(EDGE);
         let at = match &self.area {
-            None => format!("top-[{TOP}px] right-[{right:.0}px]"),
+            None => format!("top-[{TOP}px] end-[{right:.0}px]"),
             Some(area) => match area.side {
                 Side::Top => {
                     let top = self.card_rows().start;
-                    format!("top-[{top:.0}px] right-[{right:.0}px]")
+                    format!("top-[{top:.0}px] end-[{right:.0}px]")
                 }
                 Side::Bottom => {
                     let far = area.height + GAP;
-                    format!("bottom-[{far:.0}px] right-[{right:.0}px]")
+                    format!("bottom-[{far:.0}px] end-[{right:.0}px]")
                 }
                 Side::Left => format!("bottom-[{EDGE}px] left-[{left:.0}px]"),
                 Side::Right => format!("bottom-[{EDGE}px] right-[{right:.0}px]"),
             },
         };
+        let direction = match &self.area {
+            Some(area) if !area.side.is_level() => "dir-ltr",
+            _ => "dir-auto",
+        };
         format!(
-            "absolute {at} h-[{TALL}px] px-1 flex flex-row items-center \
+            "absolute {at} h-[{TALL}px] {direction} px-1 flex flex-row items-center \
              gap-1 pointer-events-auto {}",
             LOOK.card
         )
@@ -547,7 +570,7 @@ impl Tray {
             let shift = shifts.and_then(|s| s.get(id)).copied().unwrap_or(0.0);
             let _ = write!(
                 moves,
-                "translate-x={shift} transition=\"translate-x 150ms ease-out\""
+                "translate-start={shift} transition=\"translate-start 150ms ease-out\""
             );
         }
         let commands = format!(
@@ -978,11 +1001,13 @@ impl<W: Write> Panel<W> {
             return;
         }
         let side = |name| byo_kit::props::number(props, name).unwrap_or(0.0);
-        let (left, top) = self.tray.corner;
+        let Some(from) = self.tray.point(props) else {
+            return;
+        };
         self.tray.carried = Some(Carried {
             slot: slot.to_owned(),
             seat: prop(props, "seat").map(str::to_owned),
-            from: (side("client-x") - left, side("client-y") - top),
+            from,
             inside: (side("x"), side("y")),
             is_moving: false,
             next_to: None,
@@ -991,17 +1016,11 @@ impl<W: Write> Panel<W> {
     }
 
     fn carry_icon(&mut self, props: &[Prop]) {
-        let corner = self.tray.corner;
+        let at = self.tray.point(props);
         let Some(carried) = &mut self.tray.carried else {
             return;
         };
-        let side = |name, start: f64, old| {
-            byo_kit::props::number(props, name).map_or(old, |at| at - start)
-        };
-        let (x, y) = (
-            side("client-x", corner.0, carried.from.0),
-            side("client-y", corner.1, carried.from.1),
-        );
+        let (x, y) = at.unwrap_or(carried.from);
         let far = (x - carried.from.0).hypot(y - carried.from.1);
         if !carried.is_moving && far < order::FAR {
             return;

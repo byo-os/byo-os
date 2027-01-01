@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "Även: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "Smeknamn"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "Företag"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "Avdelning"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "Befattning"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "Födelsedag: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "Födelsedagen måste se ut som 1985-04-12 eller --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "Bilden är för stor."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "Filen är inte en bild som stöds."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Kontakter"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "Kontakten finns inte."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "Kontakten har inget foto."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "Det gick inte att läsa fotot."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "Det finns ingen adressbok som kan ändras."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "Markera minst två kontakter att slå ihop."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "Gruppen finns inte."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "Filen finns inte."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "Adressboken finns inte."

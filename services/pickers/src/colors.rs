@@ -7,6 +7,7 @@ use byo_kit::dialog::{self, Actions};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 
 use crate::chooser::{Chooser, WIDTH};
 use crate::color::Color;
@@ -66,6 +67,10 @@ impl Picker {
 }
 
 impl Item for Picker {
+    fn language_changed(&mut self, cx: &mut Cx) {
+        self.redraw(cx);
+    }
+
     fn eyedropper(&mut self, cx: &mut Cx) {
         self.redraw(cx);
     }
@@ -163,7 +168,7 @@ impl Item for Dialog {
                 number,
                 object: object.clone(),
                 group: self.link.group.clone(),
-                title: get(props, "title").unwrap_or("Colors").to_owned(),
+                title: get(props, "title").unwrap_or(tr!("Colors")).to_owned(),
                 has_alpha: has(props, "alpha"),
                 window,
                 is_dialog: true,
@@ -243,8 +248,8 @@ impl Modal {
         let tabs = self.chooser.tabs();
         let parts: Vec<Part> = tabs.into_iter().chain(self.chooser.body(cx)).collect();
         let actions = Actions::new()
-            .cancel(&self.id("cancel"), "Cancel")
-            .confirm(&self.id("choose"), "Choose");
+            .cancel(&self.id("cancel"), tr!("Cancel"))
+            .confirm(&self.id("choose"), tr!("Choose"));
         // Another window says its title itself, also on a phone.
         let title = if is_sheet { &*self.title } else { "" };
         let dialog = dialog::Dialog::new(&self.id("dialog"), title, actions)
@@ -256,8 +261,9 @@ impl Modal {
                 true => "rounded-concentric",
                 false => "rounded-b-concentric",
             };
-            let class =
-                format!("w-full h-full flex-col skin-window-content overflow-clip {corners}");
+            let class = format!(
+                "w-full h-full flex-col skin-window-content dir-auto overflow-clip {corners}"
+            );
             let props = [
                 val("class", class),
                 val("events", "keydown"),
@@ -283,6 +289,10 @@ impl Modal {
 }
 
 impl Item for Modal {
+    fn language_changed(&mut self, cx: &mut Cx) {
+        self.redraw(cx);
+    }
+
     fn eyedropper(&mut self, cx: &mut Cx) {
         self.redraw(cx);
     }
@@ -294,7 +304,7 @@ impl Item for Modal {
         }
         self.chooser.parent = get(props, "parent").map(|p| crate::whole(p, &self.link.object));
         get(props, "title")
-            .unwrap_or("Colors")
+            .unwrap_or(tr!("Colors"))
             .clone_into(&mut self.title);
         let can_wait = !cx.native.has("no-modal");
         let is_native = can_wait && platform::has(&cx.native, self.chooser.has_alpha);
@@ -488,7 +498,10 @@ impl Well {
         );
         let mut props = vec![
             val("class", class),
-            val("label", get(&self.props, "label").unwrap_or("Choose Color")),
+            val(
+                "label",
+                get(&self.props, "label").unwrap_or(tr!("Choose Color")),
+            ),
         ];
         if !is_disabled {
             props.extend([
@@ -537,7 +550,7 @@ impl Well {
         let mut parts: Vec<Part> = tabs.into_iter().chain(open.chooser.body(cx)).collect();
         parts.push(Part::new("button", show, |id, page| {
             let props = [
-                val("label", "Show Colors…"),
+                val("label", tr!("Show Colors…")),
                 val("size", "sm"),
                 val("variant", "ghost"),
             ];
@@ -592,7 +605,9 @@ impl Well {
             number: self.link.number,
             object: object.clone(),
             group: self.link.group.clone(),
-            title: get(&self.props, "label").unwrap_or("Colors").to_owned(),
+            title: get(&self.props, "label")
+                .unwrap_or(tr!("Colors"))
+                .to_owned(),
             has_alpha: has(&self.props, "alpha"),
             window: cx.windows.of(object).map(str::to_owned),
             is_dialog: false,
@@ -640,6 +655,10 @@ impl Well {
 }
 
 impl Item for Well {
+    fn language_changed(&mut self, cx: &mut Cx) {
+        self.redraw(cx);
+    }
+
     fn eyedropper(&mut self, cx: &mut Cx) {
         self.redraw_open(cx);
     }

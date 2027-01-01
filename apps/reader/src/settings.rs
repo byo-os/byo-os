@@ -1,6 +1,7 @@
 //! What can be set, in the domain `reader`. `READER.md` has a list, too.
 
 use byo_kit::settings::{Card, Control, Settings, setting};
+use byo_kit::tr_later;
 
 use crate::paper::{Colors, Style};
 
@@ -10,29 +11,30 @@ const SMALLEST: f64 = 12.0;
 const LARGEST: f64 = 40.0;
 
 pub const THEMES: [(&str, &str); 4] = [
-    ("system", "Same as System"),
-    ("light", "Light"),
-    ("sepia", "Sepia"),
-    ("dark", "Dark"),
+    ("system", tr_later!("Same as System")),
+    ("light", tr_later!("Light")),
+    ("sepia", tr_later!("Sepia")),
+    ("dark", tr_later!("Dark")),
 ];
 
 const REFRESH: Control = Control::Select(&[
-    ("15", "Every 15 minutes"),
-    ("30", "Every 30 minutes"),
-    ("60", "Every hour"),
-    ("240", "Every 4 hours"),
-    ("1440", "Every day"),
-    ("0", "Manually"),
+    ("15", tr_later!("Every 15 minutes")),
+    ("30", tr_later!("Every 30 minutes")),
+    ("60", tr_later!("Every hour")),
+    ("240", tr_later!("Every 4 hours")),
+    ("1440", tr_later!("Every day")),
+    ("0", tr_later!("Manually")),
 ]);
 
 pub static CARDS: [Card; 3] = [
     Card {
-        title: "Reading",
+        // Translators: A heading above settings for reading articles and books
+        title: tr_later!("Reading"),
         settings: &[
             setting(
                 "font",
                 "",
-                "Font",
+                tr_later!("Font"),
                 "",
                 Control::Font {
                     size: "font-size",
@@ -43,52 +45,79 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "spacing",
                 "normal",
-                "Line spacing",
+                tr_later!("Line spacing"),
                 "",
-                Control::Select(&[("tight", "Tight"), ("normal", "Normal"), ("wide", "Wide")]),
+                Control::Select(&[
+                    // Translators: Little space between lines of text
+                    ("tight", tr_later!("Tight")),
+                    ("normal", tr_later!("spacing", "Normal")),
+                    // Translators: Much space between lines of text
+                    ("wide", tr_later!("Wide")),
+                ]),
             ),
-            setting("theme", "system", "Colors", "", Control::Select(&THEMES)),
-            setting("justify", "false", "Justify text", "", Control::Switch),
+            setting(
+                "theme",
+                "system",
+                tr_later!("Colors"),
+                "",
+                Control::Select(&THEMES),
+            ),
+            setting(
+                "justify",
+                "false",
+                tr_later!("Justify text"),
+                "",
+                Control::Switch,
+            ),
         ],
     },
     Card {
-        title: "Feeds",
+        title: tr_later!("Feeds"),
         settings: &[
-            setting("refresh", "60", "Check for new articles", "", REFRESH),
+            setting(
+                "refresh",
+                "60",
+                tr_later!("Check for new articles"),
+                "",
+                REFRESH,
+            ),
             // The folders at the side whose feeds aren't shown, one per line
             setting("closed", "", "", "", Control::Hidden),
             setting(
                 "mark-scrolled",
                 "false",
-                "Mark articles as read when scrolled past",
+                tr_later!("Mark articles as read when scrolled past"),
                 "",
                 Control::Switch,
             ),
             setting(
                 "images",
                 "true",
-                "Show images in articles",
-                "Images from other servers are only loaded when you ask",
+                tr_later!("Show images in articles"),
+                tr_later!("Images from other servers are only loaded when you ask"),
                 Control::Switch,
             ),
         ],
     },
     Card {
-        title: "Books",
+        title: tr_later!("Books"),
         settings: &[
             setting(
                 "layout",
                 "pages",
-                "Show books as",
+                tr_later!("Show books as"),
                 "",
-                Control::Select(&[("pages", "Pages"), ("scroll", "Continuous scroll")]),
+                Control::Select(&[
+                    ("pages", tr_later!("Pages")),
+                    ("scroll", tr_later!("Continuous scroll")),
+                ]),
             ),
             setting(
                 "folder",
                 "",
-                "Folder",
+                tr_later!("Folder"),
                 "",
-                Control::Folder("Books in your Documents folder"),
+                Control::Folder(tr_later!("Books in your Documents folder")),
             ),
         ],
     },

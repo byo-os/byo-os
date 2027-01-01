@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "Đường dẫn phải là đường dẫn tuyệt đối"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "No font was specified"
+msgstr "Chưa chỉ định phông chữ"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "This font isn’t installed"
+msgstr "Phông chữ này chưa được cài đặt"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "Không chân"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "Có chân"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "Đơn cách"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "Viết tay"
+
+#: services/fonts/src/choice.rs
+msgctxt "font"
+msgid "Display"
+msgstr "Trưng bày"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "Ký hiệu"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "Phông chữ hệ thống"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "Phông chữ đơn cách của hệ thống"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "Tất cả phông chữ"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "Dùng gần đây"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} nghiêng"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "Thường"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "Nghiêng"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "Đậm"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "Đậm nghiêng"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "Không có phông chữ"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "Tệp không đầy đủ"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "Tệp này không phải là phông chữ"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "Tệp không có phông chữ nào hoặc có quá nhiều"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "Không thể cài đặt phông chữ web (WOFF). Hãy dùng phiên bản TTF hoặc OTF của phông chữ này"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "Tệp quá lớn"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "Phông chữ bị hỏng hoặc không được hỗ trợ"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "Phông chữ không có ký tự nào"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "Phông chữ không có ký tự nào có thể gõ được"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "Phông chữ không có tên"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "Một trong các phông chữ trong tệp này bị hỏng"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "Tệp không có phông chữ này"
+
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "Phông chữ vẫn đang được tải"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Quá nhiều yêu cầu cùng lúc. Hãy thử lại sau giây lát"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "Chưa chỉ định tệp nào"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "Các đường dẫn phải là đường dẫn tuyệt đối"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Chỉ có thể cài đặt {count} tệp cùng lúc"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "Đang cài đặt phông chữ"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "Tên tệp có ký tự không được hỗ trợ"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "“{name}” đã tồn tại"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "“{name}” không còn trong Thùng rác"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "Tệp không có tên"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "Không thể cài đặt tệp có tên bắt đầu bằng dấu chấm"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "“{font}” là phông chữ hệ thống và không thể thay đổi"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "“{name}” chưa được chuyển vào Thùng rác"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "“{file}” là liên kết tượng trưng và không thể di chuyển"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "Phông chữ"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "Chọn"

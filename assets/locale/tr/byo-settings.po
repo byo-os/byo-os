@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr "anahtar yok"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr "“{name}” bir tablo değil"
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr "zaten bir “{new}” var"
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr "“{domain}” geçerli bir etki alanı adı değil"
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr "ayarlar için klasör yok"
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr "dosyada bir hata var: {mistake}"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{name}”, “{domain}” içindeki bir anahtar için geçerli bir ad değil"
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{key}”, “{domain}” içindeki bir anahtar için geçerli bir ad değil"

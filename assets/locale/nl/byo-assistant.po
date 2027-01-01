@@ -1,0 +1,210 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "Je bent niet ingelogd bij {name}. Log in bij {name} in Agents."
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name} gebruikt een andere versie van het protocol."
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name} heeft geweigerd dit te doen."
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "Het antwoord is te lang."
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name} is gestopt voordat het klaar was."
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "{name} is niet geïnstalleerd."
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "De agent is gestopt."
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "{name} deed er te lang over."
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "Voeg hieronder in"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "Beschrijf je wijziging"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "Bezig…"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "Geen fouten gevonden"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "Het antwoord is leeg"
+
+#. The verb: has mistakes in a text corrected
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "Proeflees"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "Herschrijf"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "Maak beknopt"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "Maak vriendelijk"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "Maak professioneel"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "Vat samen"
+
+#: services/assistant/src/prompts.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "Vertaal"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "Beschrijf je wijziging"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "Dit model werkt op servers van Ollama (ollama.com), niet op deze computer."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "Het wordt verstuurd met {name}, via je account bij {company} of de aanbieder die je daar hebt ingesteld."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "Het wordt naar de aanbieder gestuurd die in {name} is ingesteld."
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name} werkt op deze computer, maar kan afhankelijk van het model en de instellingen tekst naar andere bedrijven sturen."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "Het wordt via een versleutelde verbinding verstuurd."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "Het wordt zonder versleuteling verstuurd, dus anderen op het netwerk kunnen het lezen."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name} reageert niet."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "{name} is niet actief op deze computer, of de server ervan staat uit."
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "{name} heeft geen modellen op deze computer. Download er eerst een in {name}."
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "Het model ‘{wanted}’ is niet beschikbaar in {name}. Kies een ander in Instellingen."
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "Het kan afhankelijk van de instellingen tekst naar andere bedrijven sturen."
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "Het werkt op deze computer."
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "Het heeft nog geen modellen op deze computer."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "Tekst wordt naar de aanbieder gestuurd die in {name} is ingesteld."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "Tekst wordt naar {name} gestuurd."
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "De server vereist een sleutel. Dat wordt nog niet ondersteund."
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "De server antwoordde met status {status}."
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "Hiervoor is curl nodig, maar dat is niet geïnstalleerd."
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "Het antwoord was leeg."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "Schrijfhulp staat uit."
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "De tekst die je vertaalt, wordt naar {name} gestuurd."
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "Hiermee mag ook Schrijfhulp tekst versturen als je een van de hulpmiddelen kiest."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "Schrijfhulp stuurt de tekst die je selecteert, of alle tekst in het veld als er niets is geselecteerd, naar {name}."
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "Tekst wordt alleen verstuurd als je een hulpmiddel van Schrijfhulp kiest of iets vertaalt."
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "Om de tekst op deze computer te houden, kies je een model in een app zoals Ollama of LM Studio."
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "Tekst naar {name} sturen?"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "Stuur tekst"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "Gebruik {name} op deze computer"
+
+#~ msgid "Translate"
+#~ msgstr "Vertaal"

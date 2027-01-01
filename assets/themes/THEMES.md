@@ -300,7 +300,7 @@ Apps and daemons only say what something is, such as `skin-button`. A skin is th
 in any `class`. It replaces ours completely, so say all that it needs.
 
 - States are more classes after the first one: `skin-button skin-button-hover`. They only have to say what is different.
-- Classes can begin with `light:`, `dark:`, `multicolor:`, `contrast-more:`, `motion-reduce:` and `motion-safe:`.
+- Classes can begin with `light:`, `dark:`, `multicolor:`, `contrast-more:`, `motion-reduce:`, `motion-safe:`, `ltr:` and `rtl:`. Use `ps-3`, `me-2` and `border-s` rather than `pl-3` and so on, as everything is turned around in Arabic and Hebrew.
 - `edge-raised`, `edge-sunken`, `edge-field`, `edge-pressed`, `edge-etched` and `edge-none` are hard edges. Others are
   `edge-[edge-light_edge-dark,#fff_#808080]`: rings from the outside in, each with a color for the top and left, and one for the
   bottom and right.

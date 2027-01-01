@@ -4,6 +4,7 @@ use std::io::Read;
 use std::path::{Path, PathBuf};
 
 use byo_kit::diff::{self, Diff};
+use byo_kit::tr;
 
 use crate::copies;
 use crate::repo::{Repo, Version};
@@ -265,7 +266,7 @@ pub fn restore(run: &dyn Run, of: &Loaded, version: &Version) -> Result<(), Stri
         _ => false,
     };
     if is_other {
-        return Err("The file has changed in the meantime. Try again.".to_owned());
+        return Err(tr!("The file has changed in the meantime. Try again.").to_owned());
     }
     let content = content(run, of, version).map_err(|t| t.text())?;
     copies::replace(&of.path, &content).map_err(|e| describe(&e))
@@ -285,11 +286,11 @@ pub fn restore_copy(
 fn describe(error: &std::io::Error) -> String {
     use std::io::ErrorKind;
     match error.kind() {
-        ErrorKind::PermissionDenied => "You don’t have permission to change this folder.",
-        ErrorKind::ReadOnlyFilesystem => "This disk is read-only.",
-        ErrorKind::StorageFull => "There isn’t enough space on the disk.",
-        ErrorKind::NotFound => "The folder doesn’t exist anymore.",
-        _ => return format!("The file can’t be saved: {error}"),
+        ErrorKind::PermissionDenied => tr!("You don’t have permission to change this folder."),
+        ErrorKind::ReadOnlyFilesystem => tr!("This disk is read-only."),
+        ErrorKind::StorageFull => tr!("There isn’t enough space on the disk."),
+        ErrorKind::NotFound => tr!("The folder doesn’t exist anymore."),
+        _ => return tr!("The file can’t be saved: {error}", error),
     }
     .to_owned()
 }

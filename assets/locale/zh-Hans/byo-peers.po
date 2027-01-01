@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "“{device}”不允许此操作。"
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "另一台设备不允许此操作。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "“{device}”尚未确认此设备。请在“{device}”的“设置”中确认，然后重试。"
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "另一台设备尚未确认此设备。请在另一台设备的“设置”中确认，然后重试。"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "“{device}”上无人回应。"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "另一台设备上无人回应。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "“{device}”不支持此操作。"
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "另一台设备不支持此操作。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "“{device}”已锁定。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "另一台设备已锁定。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "“{device}”正忙。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "另一台设备正忙。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "“{device}”已离线。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "另一台设备已离线。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "“{device}”处于睡眠状态。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "另一台设备处于睡眠状态。"
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "与“{device}”的连接已断开。"
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "与另一台设备的连接已断开。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "“{device}”已被报告丢失，因此不会向其发送任何内容。"
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "另一台设备已被报告丢失，因此不会向其发送任何内容。"
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "此应用未获准使用其他设备。"
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "这台电脑上尚未设置已连接的设备。"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "无法连接到“{device}”：{error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "无法连接到另一台设备：{error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "“{device}”上无人回应。请重试。"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "另一台设备上无人回应。请重试。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "“{device}”已锁定。请将其解锁，然后重试。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "另一台设备已锁定。请将其解锁后重试。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "“{device}”正忙。请稍后重试。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "另一台设备正忙。请稍后重试。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "“{device}”已离线。请确认设备已开机并连接到网络。"
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "另一台设备已离线。请确认设备已开机并连接到网络。"
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "与“{device}”的连接已断开。请重试。"
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "与另一台设备的连接已断开。请重试。"
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "此功能的服务未运行。"
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "此设备尚未准备就绪。请稍后重试。"
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "此内容已不可用。"
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "你的家庭或群组的规则不允许此操作。"
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "代码已过期。请在另一台设备上创建新代码。"
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "此代码已使用过。请在另一台设备上创建新代码。"
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "此代码不正确。请检查后重试。"
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "代码输入错误次数过多。请在另一台设备上创建新代码。"
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "此代码用于其他用途。自己的设备与联系人使用不同的代码。"
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "数字不一致，因此未建立连接。可能有人在此网络中进行干扰。"
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "已在另一台设备上取消。"
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "你已与此设备连接。"
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "此代码来自此设备。请在另一台设备上输入。"
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "两台设备都已设置过。请在其中一台上选择“移除此设备…”，然后重试。"
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "两台设备都尚未设置。请在其中一台上选择“设置此设备…”，然后重试。"
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "没有服务器时，短代码仅在同一网络中有效。请使用二维码或其文本。"
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "内容过大，无法发送。"
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "服务器空间不足，无法容纳此内容。"
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "此名称无法使用。请选择其他名称。"
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "此名称已被他人使用。请选择其他名称。"
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "此服务器需要邀请。请联系服务器的运营者。"
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "没有人使用此地址。请检查后重试。"
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "此地址指向的人与之前不同。请询问对方是否正确。"
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "此人未将你选为信任的人。"
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "请先选择用于远程访问的密码短语。"
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "对方不是那台设备的管理员。"
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "此设备不允许你管理它。"
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "必须先由成人允许。已向其询问。"
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "此密码太容易被猜到。请选择更长的密码。"
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "地址或密码不正确。请检查两者后重试。"
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "此服务器不允许使用密码登录。"
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "你是唯一的组织者。请先让其他人成为组织者。"
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "你的一台设备已拒绝此操作。"
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "没有应用可以打开此内容。"
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "另一台设备的 BYO/OS 版本不同。请更新两台设备后重试。"
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "出现问题。请重试。"
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "另一台设备无响应。"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "“{device}”无响应。"

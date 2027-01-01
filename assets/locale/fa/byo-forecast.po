@@ -1,0 +1,450 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/forecast/src/consent.rs
+msgid "Search online?"
+msgstr "جستجوی آنلاین انجام شود؟"
+
+#: apps/forecast/src/consent.rs
+msgid "Get forecasts online?"
+msgstr "پیش‌بینی به صورت آنلاین دریافت شود؟"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap Foundation. Nothing is sent until you agree."
+msgstr "متن جستجوی «{text}» و نشانی IP شما به {host}، سروری از بنیاد OpenStreetMap، فرستاده می‌شود. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "متن جستجوی «{text}» و نشانی IP شما به {host} فرستاده می‌شود. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a server of the Norwegian Meteorological Institute. Nothing is sent until you agree."
+msgstr "مکان {place}، گردشده به حدود یک کیلومتر، و نشانی IP شما به {host}، سروری از مؤسسهٔ هواشناسی نروژ، فرستاده می‌شود. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "مکان {place}، گردشده به حدود یک کیلومتر، و نشانی IP شما به {host} فرستاده می‌شود. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Each request includes the languages you read and the name of this app. Nothing is sent while you type."
+msgstr "اگر موافقت کنید، این سرور جستجوهای بعدی شما را هم دریافت می‌کند. هر درخواست زبان‌هایی را که می‌خوانید و نام این برنامه را در بر دارد. هنگام تایپ چیزی فرستاده نمی‌شود."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, forecasts are requested from this server for each place while it’s shown here or in the menu bar, at most every half hour. Requests include the name of this app. The names of your places aren’t sent, and your own location isn’t looked up."
+msgstr "اگر موافقت کنید، پیش‌بینی هر مکان تا وقتی در اینجا یا در نوار منو نمایش داده می‌شود، حداکثر هر نیم ساعت از این سرور درخواست می‌شود. درخواست‌ها نام این برنامه را در بر دارند. نام مکان‌های شما فرستاده نمی‌شود و مکان خودتان جستجو نمی‌شود."
+
+#: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "جستجو"
+
+#: apps/forecast/src/consent.rs
+msgid "Get Forecast"
+msgstr "دریافت پیش‌بینی"
+
+#: apps/forecast/src/draw.rs
+msgid "Add Place"
+msgstr "افزودن مکان"
+
+#: apps/forecast/src/draw.rs
+msgid "Remove Place"
+msgstr "برداشتن مکان"
+
+#: apps/forecast/src/draw.rs
+msgctxt "menu"
+msgid "Place"
+msgstr "مکان"
+
+#: apps/forecast/src/draw.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/forecast/src/draw.rs
+msgid "Show in Menu Bar"
+msgstr "نمایش در نوار منو"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/main.rs
+msgid "Weather"
+msgstr "آب‌وهوا"
+
+#: apps/forecast/src/draw.rs
+msgid "The weather service isn’t running"
+msgstr "خدمت آب‌وهوا در حال اجرا نیست"
+
+#: apps/forecast/src/draw.rs
+msgid "No Forecast"
+msgstr "پیش‌بینی‌ای نیست"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecasts come from an online server. You have to allow this first."
+msgstr "پیش‌بینی‌ها از سروری آنلاین می‌آیند. ابتدا باید این را اجازه دهید."
+
+#: apps/forecast/src/draw.rs
+msgid "Get Forecast…"
+msgstr "دریافت پیش‌بینی…"
+
+#: apps/forecast/src/draw.rs
+msgid "Loading forecast…"
+msgstr "در حال بارگیری پیش‌بینی…"
+
+#: apps/forecast/src/draw.rs
+msgid "Feels like {temperature}"
+msgstr "دمای احساسی {temperature}"
+
+#: apps/forecast/src/draw.rs
+msgid "Low {low}, high {high}"
+msgstr "کمینه {low}، بیشینه {high}"
+
+#: apps/forecast/src/draw.rs
+msgid "{trouble} This is the forecast from {since}."
+msgstr "{trouble} این پیش‌بینی مربوط به {since} است."
+
+#: apps/forecast/src/draw.rs
+msgid "Forecast updates are turned off."
+msgstr "به‌روزرسانی پیش‌بینی خاموش است."
+
+#: apps/forecast/src/draw.rs
+msgid "Allow…"
+msgstr "اجازه دادن…"
+
+#: apps/forecast/src/draw.rs
+msgid "Hourly forecast"
+msgstr "پیش‌بینی ساعتی"
+
+#: apps/forecast/src/draw.rs
+msgid "Now"
+msgstr "اکنون"
+
+#: apps/forecast/src/draw.rs
+msgid "Daily forecast"
+msgstr "پیش‌بینی روزانه"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/settings.rs
+msgid "Wind"
+msgstr "باد"
+
+#: apps/forecast/src/draw.rs
+msgctxt "amount"
+msgid "Rain"
+msgstr "باران"
+
+#: apps/forecast/src/draw.rs
+msgid "Humidity"
+msgstr "رطوبت"
+
+#. The pressure of the air
+#: apps/forecast/src/draw.rs
+msgid "Pressure"
+msgstr "فشار"
+
+#: apps/forecast/src/draw.rs
+msgid "Clear-sky UV index"
+msgstr "شاخص فرابنفش آسمان صاف"
+
+#: apps/forecast/src/draw.rs
+msgid "Current conditions"
+msgstr "وضعیت کنونی"
+
+#: apps/forecast/src/draw.rs
+msgid "As of {since}. Values are rounded and summarized by day."
+msgstr "به تاریخ {since}. مقدارها گرد و به صورت روزانه خلاصه شده‌اند."
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place to see its weather"
+msgstr "برای دیدن آب‌وهوا، مکانی اضافه کنید"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place"
+msgstr "افزودن مکان"
+
+#: apps/forecast/src/draw.rs
+msgid "Enter the name of a town and press Enter. Nothing is sent while you type."
+msgstr "نام شهری را وارد کنید و Enter را بزنید. هنگام تایپ چیزی فرستاده نمی‌شود."
+
+#: apps/forecast/src/draw.rs
+msgid "Lisbon"
+msgstr "تهران"
+
+#: apps/forecast/src/draw.rs
+msgid "Place"
+msgstr "مکان"
+
+#: apps/forecast/src/draw.rs
+msgid "Results"
+msgstr "نتایج"
+
+#: apps/forecast/src/main.rs
+msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
+msgstr "خدمت آب‌وهوا در حال اجرا نیست، یا برنامهٔ آب‌وهوا اجازهٔ استفاده از آن را ندارد."
+
+#: apps/forecast/src/main.rs
+msgid "This is no longer allowed in Settings."
+msgstr "این دیگر در تنظیمات مجاز نیست."
+
+#: apps/forecast/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "این کار کامل نشد"
+
+#: apps/forecast/src/main.rs
+msgid "Next update at {time}."
+msgstr "به‌روزرسانی بعدی ساعت {time}."
+
+#: apps/forecast/src/main.rs
+msgid "Allowed"
+msgstr "مجاز"
+
+#: apps/forecast/src/main.rs
+msgid "The forecast is up to date. {next}"
+msgstr "پیش‌بینی به‌روز است. {next}"
+
+#: apps/forecast/src/main.rs
+msgid "No results for “{text}”"
+msgstr "نتیجه‌ای برای «{text}» نیست"
+
+#: apps/forecast/src/main.rs
+msgid "No server is configured for this."
+msgstr "سروری برای این کار پیکربندی نشده است."
+
+#: apps/forecast/src/main.rs
+msgid "Nothing was sent."
+msgstr "چیزی فرستاده نشد."
+
+#: apps/forecast/src/main.rs
+msgid "Weather in {place}"
+msgstr "آب‌وهوای {place}"
+
+#: apps/forecast/src/settings.rs
+msgid "Celsius"
+msgstr "سلسیوس"
+
+#: apps/forecast/src/settings.rs
+msgid "Fahrenheit"
+msgstr "فارنهایت"
+
+#. The unit of speed, for wind
+#: apps/forecast/src/settings.rs
+msgid "Knots"
+msgstr "گره"
+
+#: apps/forecast/src/settings.rs
+msgid "Ask first"
+msgstr "ابتدا پرسیده شود"
+
+#: apps/forecast/src/settings.rs
+msgid "Units"
+msgstr "واحدها"
+
+#: apps/forecast/src/settings.rs
+msgctxt "weather"
+msgid "Temperature"
+msgstr "دما"
+
+#: apps/forecast/src/settings.rs
+msgid "Show weather in the menu bar"
+msgstr "نمایش آب‌وهوا در نوار منو"
+
+#: apps/forecast/src/settings.rs
+msgid "After you’ve added a place"
+msgstr "پس از آنکه مکانی اضافه کرده باشید"
+
+#: apps/forecast/src/settings.rs
+msgid "Forecast provider"
+msgstr "ارائه‌دهندهٔ پیش‌بینی"
+
+#: apps/forecast/src/settings.rs
+msgid "Get forecasts online"
+msgstr "دریافت آنلاین پیش‌بینی"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends the approximate location of your places to a server"
+msgstr "مکان تقریبی مکان‌های شما را به سرور می‌فرستد"
+
+#: apps/forecast/src/settings.rs
+msgid "Search for places online"
+msgstr "جستجوی آنلاین مکان‌ها"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends your search text to a server"
+msgstr "متن جستجوی شما را به سرور می‌فرستد"
+
+#: apps/forecast/src/words.rs
+msgid "yesterday at {time}"
+msgstr "دیروز ساعت {time}"
+
+#: apps/forecast/src/words.rs
+msgid "The server can’t be reached."
+msgstr "سرور در دسترس نیست."
+
+#: apps/forecast/src/words.rs
+msgid "The server is busy."
+msgstr "سرور مشغول است."
+
+#: apps/forecast/src/words.rs
+msgid "The server rejected the request."
+msgstr "سرور درخواست را نپذیرفت."
+
+#: apps/forecast/src/words.rs
+msgid "The server sent an invalid response."
+msgstr "سرور پاسخ نامعتبری فرستاد."
+
+#: apps/forecast/src/words.rs
+msgid "No new forecast is available."
+msgstr "پیش‌بینی جدیدی در دسترس نیست."
+
+#: apps/forecast/src/words.rs
+msgid "km/h"
+msgstr "km/h"
+
+#: apps/forecast/src/words.rs
+msgid "mph"
+msgstr "mph"
+
+#: apps/forecast/src/words.rs
+msgid "m/s"
+msgstr "m/s"
+
+#. Knots
+#: apps/forecast/src/words.rs
+msgid "kn"
+msgstr "kn"
+
+#: apps/forecast/src/words.rs
+msgid "mm"
+msgstr "mm"
+
+#. Inches
+#: apps/forecast/src/words.rs
+msgid "in"
+msgstr "in"
+
+#: apps/forecast/src/words.rs
+msgid "hPa"
+msgstr "hPa"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "N"
+msgstr "شمال"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NE"
+msgstr "شمال شرقی"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "E"
+msgstr "شرق"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SE"
+msgstr "جنوب شرقی"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "S"
+msgstr "جنوب"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SW"
+msgstr "جنوب غربی"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "W"
+msgstr "غرب"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NW"
+msgstr "شمال غربی"
+
+#: apps/forecast/src/words.rs
+msgctxt "wind"
+msgid "Calm"
+msgstr "آرام"
+
+#. {wind} is a speed, and {from} a direction such as SW.
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}, gusts of {gust}"
+msgstr "{wind} از {from}، تندباد تا {gust}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}"
+msgstr "{wind} از {from}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind}, gusts of {gust}"
+msgstr "{wind}، تندباد تا {gust}"
+
+#: apps/forecast/src/words.rs
+msgctxt "rain"
+msgid "None"
+msgstr "بدون بارش"
+
+#: apps/forecast/src/words.rs
+msgid "{chance} likely"
+msgstr "احتمال {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "{amount}, {chance} likely"
+msgstr "{amount}، احتمال {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "Sunrise"
+msgstr "طلوع"
+
+#: apps/forecast/src/words.rs
+msgid "Sunset"
+msgstr "غروب"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Sun"
+msgstr "خورشید"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Up all day"
+msgstr "تمام روز بالای افق"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Down all day"
+msgstr "تمام روز زیر افق"
+
+#: apps/forecast/src/words.rs
+msgid "Times are in this computer’s time zone, because the time zone of {place} is unknown."
+msgstr "زمان‌ها در منطقهٔ زمانی این رایانه هستند، چون منطقهٔ زمانی {place} ناشناخته است."
+
+#: apps/forecast/src/words.rs
+msgid "Times are local to {place}."
+msgstr "زمان‌ها به وقت محلی {place} هستند."
+
+#: apps/forecast/src/words.rs
+msgid "Today between {low} and {high}"
+msgstr "امروز بین {low} و {high}"
+
+#: apps/forecast/src/words.rs
+msgid "Tomorrow between {low} and {high}, {text}"
+msgstr "فردا بین {low} و {high}، {text}"
+
+#~ msgid "Rain"
+#~ msgstr "باران"
+
+#~ msgid "Temperature"
+#~ msgstr "دما"
+
+#~ msgid "Calm"
+#~ msgstr "آرام"

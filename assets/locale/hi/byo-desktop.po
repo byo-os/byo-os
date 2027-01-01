@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "इस तस्वीर के बारे में"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "अगली तस्वीर"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "यही तस्वीर रखें"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "दोबारा न दिखाएँ"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "“फ़ाइलें” की नई विंडो"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "कंप्रेस करें"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "पाथ के रूप में कॉपी करें"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "आइटम यहाँ ले आएँ"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "स्टैक"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "आइकन का आकार बढ़ाएँ"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "आइकन का आकार घटाएँ"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "आइकन का डिफ़ॉल्ट आकार"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "छिपी फ़ाइलें दिखाएँ"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "मैनुअल"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "बदलने की तारीख़"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "पिछली बार खोलने की तारीख़"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "जोड़ने की तारीख़"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "बनाने की तारीख़"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "टैग"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "ऐप्लिकेशन"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "वॉलपेपर बदलें…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "होम"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "वेब पेज दिखाएँ"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "लाइसेंस दिखाएँ"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "फ़ाइलें नहीं खोली जा सकतीं, क्योंकि byo-apps नहीं चल रहा है"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "ऑनलाइन इमेज उपलब्ध नहीं हैं"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "इमेज आपके तस्वीरें फ़ोल्डर में सेव की गई"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "इस फ़ाइल को खोलने वाला कोई ऐप इंस्टॉल नहीं है"

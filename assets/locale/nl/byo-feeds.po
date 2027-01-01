@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "De server is niet bereikbaar."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "De server deed er te lang over om te antwoorden."
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "De feed is te groot."
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "De verbinding zou niet versleuteld zijn."
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "Dit is geannuleerd."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "Het antwoord van de server kon niet worden gelezen."
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "Deze feed bestaat niet meer."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "De server is bezet. Probeer het later opnieuw."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "De server geeft hier geen toegang toe."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "Er is niets op dit adres."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "Er was een probleem met de server."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "Er is geen feed op dit adres."
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "Dit is geen adres van een website."

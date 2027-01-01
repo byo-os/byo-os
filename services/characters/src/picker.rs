@@ -1,5 +1,6 @@
 //! The small one that appears where someone types, over whatever has the focus.
 
+use byo_kit::tr;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
@@ -102,7 +103,7 @@ impl Picker {
     pub fn open(&mut self, used: &Used, page: &mut Page) {
         self.is_open = true;
         let place = Floating {
-            title: "Characters",
+            title: tr!("Characters"),
             width: SIZE.0,
             height: Some(SIZE.1),
             anchor: self.anchor,
@@ -126,7 +127,7 @@ impl Picker {
             |page| {
                 page.view(&self.id("field"), "flex-1 min-w-0", |page| {
                     let props = [
-                        val("placeholder", "Search"),
+                        val("placeholder", tr!("Search")),
                         val("purpose", "search"),
                         val("spelling", "off"),
                         val("events", "input"),
@@ -136,7 +137,7 @@ impl Picker {
                 });
                 let props = [
                     val("icon", "sf:arrow.up.forward.app fd:window-new"),
-                    val("label", "Open in Character Map"),
+                    val("label", tr!("Open in Character Map")),
                     val("variant", "bubble"),
                 ];
                 page.put("button", &self.id("app"), &props);

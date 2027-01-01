@@ -7,7 +7,7 @@ use byo::emitter::Emitter;
 
 /// The class of all that is in a window with a toolbar at the top
 pub const WINDOW: &str =
-    "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
+    "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip dir-auto";
 
 /// The props of what is below that toolbar, which the buttons of the window are no longer on top of
 pub fn below_toolbar() -> [Prop; 3] {
@@ -22,7 +22,7 @@ pub fn below_toolbar() -> [Prop; 3] {
 /// these events
 pub fn window(direction: &str, events: &str) -> [Prop; 3] {
     let class = format!(
-        "relative w-full h-full flex-{direction} skin-window-content rounded-concentric overflow-clip"
+        "relative w-full h-full flex-{direction} skin-window-content rounded-concentric overflow-clip dir-auto"
     );
     [
         val("class", class),
@@ -41,7 +41,7 @@ pub fn sheet(events: &str) -> [Prop; 3] {
 }
 
 /// What is in a sheet or dialog that apps draw themselves: the heading, the text, and the buttons at the end
-pub const SHEET: &str = "w-full h-full flex-col gap-3 p-dialog skin-window-content skin-dialog rounded-concentric overflow-clip";
+pub const SHEET: &str = "w-full h-full flex-col gap-3 p-dialog skin-window-content skin-dialog rounded-concentric overflow-clip dir-auto";
 
 /// The heading of a sheet. If the theme has windows instead, their title says it already, and this isn't there.
 pub const SHEET_TITLE: &str =

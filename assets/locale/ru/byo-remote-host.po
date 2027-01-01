@@ -1,0 +1,109 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. Stands in for the name of a screen that is shown on another computer
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "Удалённый"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "Экран {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "Другое устройство"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "Другой компьютер"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "Другому компьютеру будет видно все на этом экране. С управлением он сможет также использовать все ваши приложения и файлы. Закрыть доступ можно в любой момент в строке меню."
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "Разрешить «{name}» управлять этим экраном?"
+
+#. A button that lets someone see the screen, but not control it
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "Только просмотр"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "Удалённый рабочий стол"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "Доступ администратора открыт"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "Общий доступ к экрану открыт"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "У «{name}» есть доступ администратора"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "«{name}» может видеть этот экран и управлять им"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "«{name}» может видеть этот экран"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "Отключить «{name}»"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "Показ экрана"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "Подключение к «{name}»…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "Ожидание разрешения на «{name}»…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "«{name}» показывает экран этого компьютера"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "Ожидание «{name}»…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "Не показывать на «{name}»"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "Закрыть доступ"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "Экраны показываются на {count} устройстве"
+msgstr[1] "Экраны показываются на {count} устройствах"
+msgstr[2] "Экраны показываются на {count} устройствах"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "Общий доступ к экрану"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "Не удалось показать экран"

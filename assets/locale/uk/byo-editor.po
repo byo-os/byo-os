@@ -1,0 +1,548 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "Це папка."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "Це не звичайний файл."
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "Розмір файлу — {size}. Текстовий редактор може відкривати файли розміром до {largest}."
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "У документі забагато тексту, щоб показати його зі стилями."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "Це не текстовий файл."
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "Файлу більше не існує."
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "У вас немає дозволу на доступ до цього файлу."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "Диск переповнено."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "Диск доступний лише для читання."
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} — лише для читання"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — відредаговано"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "Зробити звичайним текстом"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "Очистити меню"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "Основний текст"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "Жирний"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "Курсив"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "Підкреслений"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "Закреслений"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "Маркований список"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "Нумерований список"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "Стиль тексту"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "Списки"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "Додати посилання"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "Не знайдено"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{at, number} із {all, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "Знайдено {count}"
+msgstr[1] "Знайдено {count}"
+msgstr[2] "Знайдено {count}"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "З урахуванням регістру"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "Замінити на"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr "Замінити"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "Шрифт документа"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "Шрифт звичайного тексту"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "Цей файл завеликий для редагування. Показано лише перші рядки: {count, number}."
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "Цей файл завеликий для редагування."
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "Рядок {line, number}, стовпець {column, number}"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "Вибрано {words, plural, one {# слово} few {# слова} many {# слів} other {# слова}} і {characters, plural, one {# символ} few {# символи} many {# символів} other {# символу}}"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "{count} рядок"
+msgstr[1] "{count} рядки"
+msgstr[2] "{count} рядків"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} слово"
+msgstr[1] "{count} слова"
+msgstr[2] "{count} слів"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} символ"
+msgstr[1] "{count} символи"
+msgstr[2] "{count} символів"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "Файлу більше не існує"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "Залишити мою версію"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "Завантажити нову версію"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "Усе одно зберегти"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "Зберегти як UTF-8"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "Конвертувати"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "Повернути збережене"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "Задати посилання"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "Прибрати посилання"
+
+#. The button that goes to the line that was entered
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "Перейти"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "Зберегти зміни у файлі «{name}»?"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Якщо не зберегти зміни, їх буде втрачено."
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "Файл «{name}» змінила інша програма"
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "Якщо завантажити нову версію, ваші зміни буде втрачено."
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "Можна завантажити нову версію або залишити свою."
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "Файл змінився, відколи його було відкрито. Замінити його вашою версією?"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "«{name}» містить вміст, який не можна зберегти"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "Текстовий редактор не може зберегти: {things}. Щоб не втратити оригінал, збережіть це як інший файл."
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "Символ «{c}» не можна зберегти в цьому файлі"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "Файл використовує кодування {encoding}, у якому немає цього символу. UTF-8 підтримує всі символи."
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "Перетворити на звичайний текст?"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "Стилі, посилання, списки та історію змін буде втрачено."
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "Повернути файл «{name}» до збереженої версії?"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "Зміни, внесені після останнього збереження, буде втрачено."
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "Посилання"
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "Введіть вебадресу або адресу ел. пошти."
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "Перейти до рядка"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "Введіть номер рядка від 1 до {count, number}."
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "Текст із форматуванням"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "Новий текстовий документ"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "Новий документ із форматуванням"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "Відкрити недавні"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "Повернути до збереженого"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "Знайти й замінити…"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "Перейти до рядка…"
+
+#: apps/editor/src/lib.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Код"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "Додати посилання…"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "Заголовок 1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "Заголовок 2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "Заголовок 3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "Блок коду"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "Шрифт…"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "Зробити текстом із форматуванням"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "Переносити рядки"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "Моноширинний шрифт"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "Більший"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "Менший"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "Типовий розмір"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "Відкривати файли у вкладках"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "Текстовий редактор"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "Без назви {count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "Відкриття «{name}»"
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "Поширений текст"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Не вдалося відкрити програму «{name}»"
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "Збереження «{name}»"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "Не вдалося зберегти «{name}»"
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "Зберегти як"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "Не вдалося відкрити файл"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "{name} — копія"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "глибоко вкладені групи"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "символи"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "символи в старому кодуванні"
+
+#. Colors of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "кольори"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "верхній і нижній індекси"
+
+#. In a list of what this file has that the app can’t keep
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "зображення"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "верхні й нижні колонтитули"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "виноски"
+
+#. Comments in a document, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "коментарі"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "видалений текст"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "розриви сторінок"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "таблиці"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "усе, що перевищує обмеження розміру"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "рівні списків"
+
+#. Alignment of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "вирівнювання"
+
+#. In a list of what this file has that the app can’t keep. Space before lines
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "відступи"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "шрифти й розміри"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "Звичайний текст"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "Переносити рядки"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "Вікна"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "Відкривати файли у вкладках"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "Замість окремих вікон"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "нечитабельні символи"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "різні символи кінця рядка"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "керівні символи"
+
+#~ msgid "Code"
+#~ msgstr "Код"

@@ -1,0 +1,814 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "Không thể mở thư nháp"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "Thư này đã được gửi"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "Mail đang thử lại để thêm thư vào thư mục Đã gửi."
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "Không thể lưu thư nháp"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "Dịch vụ thư không chạy. Các thay đổi sẽ được lưu khi dịch vụ khả dụng."
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "Không thể lưu các thay đổi. {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "Nhập ít nhất một người nhận."
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "Đang gửi…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "Đang gửi “{subject}”…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "Hoàn tác gửi"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "Không thể gửi tin nhắn"
+
+#. The verb, on a button: attach files to a message
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "Đính kèm"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "Thư mới"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "Nhận thư mới"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "Lưu tệp đính kèm…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "Thêm tài khoản…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "Tài khoản"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "Dọn sạch thư mục"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "Tìm kiếm trên máy chủ"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "Thư"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "Sửa thư nháp"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "Trả lời"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "Trả lời tất cả"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Chuyển tiếp"
+
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "Đã đọc"
+
+#: apps/mail/src/draw.rs
+msgctxt "message"
+msgid "Flagged"
+msgstr "Đã gắn cờ"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "Tóm tắt"
+
+#. The verb: moves messages to the archive
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "Lưu trữ"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Junk"
+msgstr "Thư rác"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "Không phải thư rác"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "Chuyển đến"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "Sắp xếp theo cuộc hội thoại"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "Chỉ chưa đọc"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "Tải hình ảnh"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "Hiển thị dưới dạng văn bản thuần"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "Hiển thị tất cả người nhận"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "Tải lại thư"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "Thư mục"
+
+#. The verb: mark a message with a flag
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "Gắn cờ"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "Trả lời và chuyển tiếp"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "Lưu trữ và xóa"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "Tất cả hộp thư đến"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "Hộp thư đến"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "Đã gắn cờ"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "Thư nháp"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "Hộp thư đi"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "ngoại tuyến"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "cần đăng nhập"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "Mật khẩu…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "không an toàn"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "Xem lại…"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "đã khóa"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "Mở khóa"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "Kết quả trên máy chủ"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "Kết quả"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "Hiển thị tất cả"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "Dịch vụ thư không chạy hoặc Mail không được phép sử dụng dịch vụ này."
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "Không có tài khoản"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "Không có thư chưa đọc"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "Không có tin nhắn"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "Không có người nhận"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "Đến: {people}"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr "Đánh dấu là đã đọc"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Unread"
+msgstr "Đánh dấu là chưa đọc"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "Không có chủ đề"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "Đang chờ gửi"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "Chưa chọn thư"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} thư"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "Đánh dấu là chưa đọc"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "Đánh dấu là đã đọc"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "Không thể gửi thư này. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "Đang chờ gửi. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "Hủy và sửa"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "Cc: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "Thu gọn"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "Tên người gửi trông giống một địa chỉ email nhưng thư này được gửi từ {address}."
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "Địa chỉ {address} có các ký tự trông giống ký tự khác. Người gửi có thể không phải là người bạn nghĩ."
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "Thư trả lời được gửi đến một tên miền khác với tên miền của người gửi."
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "Thư này đã được mã hóa và không thể hiển thị."
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "{count} hình ảnh từ xa chưa được tải. Việc tải có thể cho người gửi biết rằng bạn đã đọc thư này."
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "Lưu tất cả…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}, có thể chạy như một chương trình"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "Việc này xóa thư khỏi máy tính này và khỏi máy chủ. Bạn không thể hoàn tác tác vụ này."
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "Mở liên kết này?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "Địa chỉ này có các ký tự bất thường. Nó có thể giả mạo một trang web bạn biết."
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "Trang web này không được mã hóa. Người khác trên mạng có thể đọc nội dung bạn nhập."
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "Lưu thư nháp"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "Đính kèm tệp…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "Xóa thư nháp"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "Văn bản có định dạng"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "Đậm"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "Nghiêng"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "Gạch chân"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "Danh sách dấu đầu dòng"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "Danh sách đánh số"
+
+#. A paragraph style for text that someone else has written
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "Trích dẫn"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "Thêm liên kết…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "Gỡ bỏ liên kết"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "Hiển thị Cc và Bcc"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "Đính kèm tệp"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "Thêm liên kết"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "Kiểu văn bản"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "Danh sách"
+
+#. The name of a group of buttons that put something into an email
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "Chèn"
+
+#. The people who get an email
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "Đến"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "Cc"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "Bcc"
+
+#. The subject line of an email
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "Chủ đề"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "Cc, Bcc"
+
+#. Who sends an email, in front of the address
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "Từ"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "Đang đính kèm…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "Địa chỉ liên kết"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "Đã xóa {count} thư"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "Đã lưu trữ {count} thư"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "Đã chuyển {count} thư"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "Đã chuyển {count} thư vào Thư rác"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "Đã chuyển {count} thư vào Hộp thư đến"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "Thư chưa có ở đây"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "Mail trên thiết bị này có thể chưa nhận được thư hoặc không có tài khoản đó."
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "Không thể tìm kiếm trên máy chủ"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "Không có ứng dụng nào mở được mục này hoặc Mail không được phép mở các ứng dụng khác."
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Không thể mở mục này"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "Thư quá dài."
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "Công cụ viết đã bị tắt trong Cài đặt."
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "Dịch vụ cho Công cụ viết không chạy hoặc Mail không được phép sử dụng dịch vụ này."
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "Không thể tóm tắt thư"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "Không thể mở tệp đính kèm"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "Không thể lưu tệp đính kèm"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "Không thể đính kèm tệp"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Không thể hoàn tất tác vụ"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "Xóa {count} thư này?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "Không thể mở liên kết này"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "Liên kết không dẫn đến trang web."
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "Dịch vụ mở tệp và liên kết không chạy."
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "Lưu tại đây"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "Không thể kết nối với máy chủ"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "Xóa toàn bộ {count} thư trong thư mục này?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "Mỗi phút"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "Mỗi 5 phút"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "Mỗi 15 phút"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "Mỗi 30 phút"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "Mỗi giờ"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 giây"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 giây"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 giây"
+
+#. An option in the settings: ask each time
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "Hỏi"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "Kiểm tra thư mới"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "Cho các máy chủ không thông báo thư mới"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "Thông báo khi có thư mới"
+
+#. A heading above settings for reading mail
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "Đọc"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "Sắp xếp theo cuộc hội thoại"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "Tải hình ảnh từ xa"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "Người gửi có thể biết khi nào bạn đọc thư của họ"
+
+#. Settings for writing messages
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "Soạn thư"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "Thời gian chờ hoàn tác gửi"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "Không có (chỉ trên máy tính này)"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "Tài khoản"
+
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "Không thay đổi"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "Mã hóa"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "Thêm tài khoản"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "Kiểm tra máy chủ"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "Không thể xác minh danh tính của máy chủ"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "Gỡ bỏ tài khoản này?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "Nhập mật khẩu của {address}. Mật khẩu được lưu trong Mật khẩu."
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "Đang gỡ bỏ…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "Vẫn tin cậy"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "Mail tra cứu máy chủ bằng phần địa chỉ của bạn sau ký tự “@”. Bạn có thể kiểm tra máy chủ trước khi mật khẩu được gửi."
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "Hiển thị cho người nhận"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "Địa chỉ email"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "Đây là các máy chủ đã biết của nhà cung cấp này."
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "Nhà cung cấp liệt kê các máy chủ này."
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "Tên miền liệt kê các máy chủ này."
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "Không có máy chủ nào được liệt kê cho địa chỉ này. Đây là các máy chủ phỏng đoán, vì vậy hãy kiểm tra kỹ."
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "Hãy hỏi nhà cung cấp của bạn cần nhập máy chủ nào."
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} Mật khẩu của bạn được gửi đến các máy chủ này."
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "Mở {website}"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "Thư đến"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "Thư đi"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "Tên người dùng"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "Nếu không mã hóa, bất kỳ ai trên mạng cũng có thể đọc thư và mật khẩu của bạn. Việc này chỉ được phép với máy chủ trên máy tính này."
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "Chứng chỉ của {server} không được máy tính này tin cậy. Có thể ai đó đang chặn kết nối và sẽ lấy được mật khẩu của bạn. Chỉ tiếp tục nếu đây là máy chủ của chính bạn và đây là vân tay của nó (SHA-256):"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "Trước đây bạn đã tin cậy một chứng chỉ khác. Đừng tiếp tục, trừ khi bạn biết rằng chứng chỉ đó đã được thay thế."
+
+#. The text at the end of each email
+#: apps/mail/src/setup.rs
+msgctxt "mail"
+msgid "Signature"
+msgstr "Chữ ký"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "Tên tài khoản"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "Thư từ {address} sẽ bị xóa khỏi máy tính này, kể cả những thay đổi chưa được gửi đến máy chủ. Thư trên máy chủ được giữ lại."
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "Xóa cả mật khẩu đã lưu"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Đã gắn cờ"
+
+#~ msgid "Junk"
+#~ msgstr "Thư rác"
+
+#~ msgid "Unread"
+#~ msgstr "Chưa đọc"
+
+#~ msgid "Signature"
+#~ msgstr "Chữ ký"

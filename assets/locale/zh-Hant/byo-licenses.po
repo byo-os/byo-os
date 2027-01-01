@@ -1,0 +1,289 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/licenses/src/catalog.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "程式碼"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "字型和影像"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "資料"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "選用軟體"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Debian 套件"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Alpine 套件"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name}（標準文字）"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "用來{to}。"
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "檔案不完整"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "檔案太大"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "打開網站"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "複製授權條款文字"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "概覽"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "清除所有篩選條件"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} 個套件"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "所有項目"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "這部電腦"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} 個套件，正在載入…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "網站"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "顯示 {count} 個套件"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "全部清除"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "缺少 BYO/OS 元件列表。"
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "正在建立 BYO/OS 元件列表…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "無法建立列表：{error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "建立列表"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "若要建立，請在原始碼資料夾中執行 byo-licenses-collect。"
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "授權條款未知"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "可能是 {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "在這部電腦上找不到授權條款資訊。"
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "沒有符合篩選條件的套件。"
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "此套件未包含授權條款文字。"
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "無法讀取授權條款檔案。"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} 個套件使用此文字。"
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "文字很長，因此僅顯示開頭。"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "用於所有 BYO/OS 程式"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "用於 {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "用於 {programs} 和其他 {count} 個程式"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "著作權"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "和其他 {count} 個"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "來自 {count} 位著作權人"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "主要著作權人"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#. Title of the window with information about an app
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "關於"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "版本 {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "關於 {name}"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "開放原始碼致謝"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "授權條款"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "無法啟動 {program}：{error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "未提供原因。"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "沒有可以打開此網站的 App"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "無法顯示檔案"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "沒有可以打開資料夾的 App。"
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "正在建立授權條款列表"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "無法打開項目"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "著作權人"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "更多…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "用於"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "公眾領域"
+
+#. A kind of software licenses that allow almost everything
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "寬鬆"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "弱著佐權"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "強著佐權"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "沒有條件"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "條件很少，例如保留聲明"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "更動必須維持開放原始碼"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "包含它的作品必須維持開放原始碼"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "未知或自訂的條款"
+
+#~ msgid "Code"
+#~ msgstr "代碼"

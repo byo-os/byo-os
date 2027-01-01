@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr "उपलब्ध"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "कम दिखाएँ"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "सभी दिखाएँ"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "अन्य डाउनलोड"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "कॉम्पोनेंट प्रबंधित करें…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "और भाषाएँ"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "शब्दकोश"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "शब्दकोश"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "पीछे और आगे"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "शब्दकोश सेवा नहीं चल रही है"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "देखने के लिए कोई शब्द टाइप करें"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” के लिए कोई नतीजा नहीं"
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr "इंस्टॉल किए गए"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” को हटाएँ?"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "इसकी फ़ाइलें डिलीट हो जाएँगी।"
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "“{name}” को हटाया नहीं जा सका: {error}"
+
+#~ msgid "Available"
+#~ msgstr "उपलब्ध"
+
+#~ msgid "Installed"
+#~ msgstr "इंस्टॉल है"

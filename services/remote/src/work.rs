@@ -14,6 +14,7 @@ use std::time::{Duration, Instant};
 use byo_remote_helper::system;
 
 use crate::target::Target;
+use byo_kit::tr;
 
 /// How much of what programs write is kept. The end says more about what went wrong than the beginning.
 const KEPT: usize = 64 * 1024;
@@ -40,11 +41,16 @@ impl Step {
     /// For people
     pub fn text(self) -> String {
         match self {
-            Self::Looking => "Preparing…".into(),
-            Self::Copying(..) => "Copying…".into(),
-            Self::Adding(target) => format!("Downloading the Rust target for {}…", target.name),
-            Self::Building(target) => format!("Building for {}…", target.name),
-            Self::BuildingThere => "Building on the other computer…".into(),
+            Self::Looking => tr!("Preparing…").into(),
+            Self::Copying(..) => tr!("Copying…").into(),
+            Self::Adding(target) => {
+                tr!(
+                    "Downloading the Rust target for {system}…",
+                    system = target.shown()
+                )
+            }
+            Self::Building(target) => tr!("Building for {system}…", system = target.shown()),
+            Self::BuildingThere => tr!("Building on the other computer…").into(),
         }
     }
 
@@ -180,7 +186,11 @@ impl<'a> Work<'a> {
             .spawn();
         let mut child = child.map_err(|e| {
             let name = command.get_program().to_string_lossy();
-            End::Failed(format!("“{name}” couldn’t be started: {e}."))
+            End::Failed(tr!(
+                "“{name}” couldn’t be started: {error}.",
+                name,
+                error = e
+            ))
         })?;
         let (sender, news) = channel();
         let (mut open, mut total) = (child.stdin.take(), 0);

@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Black"
+msgstr "Hitam"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Nothing at all. It uses the least energy."
+msgstr "Tidak ada apa-apa sama sekali. Paling hemat energi."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Clock"
+msgstr "Jam"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The time and the day, which wander around slowly."
+msgstr "Jam dan hari, yang berjalan-jalan pelan."
+
+#. The text that a screen saver shows. A noun
+#: libs/scenes/src/savers/basics.rs
+msgid "Message"
+msgstr "Pesan"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Your own words, as letters that wave."
+msgstr "Kata-kata Anda sendiri, dengan huruf yang melambai."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The pictures of a folder, or our wallpapers."
+msgstr "Gambar dari sebuah folder, atau gambar desktop kami."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Into the Corner"
+msgstr "Menuju Pojok"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Our logo goes from edge to edge. Will it hit the corner?"
+msgstr "Logo kami bolak-balik dari tepi ke tepi. Akankah kena pojok?"
+
+#. The northern lights, a screen saver
+#: libs/scenes/src/savers/calm.rs
+msgid "Aurora"
+msgstr "Aurora"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Northern lights above quiet mountains."
+msgstr "Cahaya utara di atas pegunungan yang tenang."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drift"
+msgstr "Hanyut"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of soft strokes that turn with a wind nobody feels."
+msgstr "Ribuan goresan lembut yang berputar bersama angin yang tak dirasakan siapa pun."
+
+#. The name of a screen saver that writes this word
+#: libs/scenes/src/savers/calm.rs
+msgid "Hello"
+msgstr "Halo"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A friendly word in many languages, written by hand."
+msgstr "Kata ramah dalam banyak bahasa, ditulis tangan."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Aquarium"
+msgstr "Akuarium"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Fish that never need to be fed."
+msgstr "Ikan yang tak pernah perlu diberi makan."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lava Lamp"
+msgstr "Lampu Lava"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Warm wax that goes up and comes down again."
+msgstr "Lilin hangat yang naik, lalu turun lagi."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City Night"
+msgstr "Malam di Kota"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights go on and off behind windows, and sometimes a star falls."
+msgstr "Lampu menyala dan padam di balik jendela, dan kadang ada bintang jatuh."
+
+#. Driving a car into the sunset
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/walls/fun.rs
+msgid "Sunset Drive"
+msgstr "Menyusuri Senja"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A road that never ends, in a summer that never was."
+msgstr "Jalan yang tak pernah berakhir, di musim panas yang tak pernah ada."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Rainy Window"
+msgstr "Jendela Saat Hujan"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drops run down in front of your wallpaper."
+msgstr "Tetes air mengalir di depan gambar desktop Anda."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Slime Mold"
+msgstr "Jamur Lendir"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of tiny ones that look for each other, and build roads."
+msgstr "Ribuan makhluk mungil yang saling mencari, dan membangun jalan."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Starfield"
+msgstr "Taburan Bintang"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Through space, with more and more speed."
+msgstr "Menembus angkasa, makin lama makin cepat."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Tangled Lines"
+msgstr "Garis Kusut"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes of a few lines that leave echoes behind."
+msgstr "Bentuk dari beberapa garis yang meninggalkan gema."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Curves"
+msgstr "Lengkungan"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The same with bends instead of corners."
+msgstr "Sama saja, tetapi dengan lengkungan, bukan sudut."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Flying Logos"
+msgstr "Logo Terbang"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Our letters come out of the dark and fly past."
+msgstr "Huruf-huruf kami muncul dari kegelapan dan terbang melintas."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Soap Bubbles"
+msgstr "Gelembung Sabun"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bubbles float in front of your wallpaper."
+msgstr "Gelembung melayang di depan gambar desktop Anda."
+
+#. The name of a screen saver
+#: libs/scenes/src/savers/classics.rs
+msgid "Flurry"
+msgstr "Pusaran Cahaya"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams of light that turn around each other."
+msgstr "Aliran cahaya yang saling mengitari."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Glyph Rain"
+msgstr "Hujan Aksara"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Green characters fall. You know the movie."
+msgstr "Karakter hijau berjatuhan. Anda pasti tahu filmnya."
+
+#. The name of a screen saver: Conway’s Game of Life
+#: libs/scenes/src/savers/classics.rs
+msgid "Life"
+msgstr "Kehidupan"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Cells that are born and die, after three simple rules."
+msgstr "Sel yang lahir dan mati, menurut tiga aturan sederhana."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Strange Attractor"
+msgstr "Atraktor Aneh"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Chaos with a shape, made of millions of points."
+msgstr "Kekacauan yang punya bentuk, dari jutaan titik."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Fireworks"
+msgstr "Kembang Api"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Above a lake, without the noise."
+msgstr "Di atas danau, tanpa suara bisingnya."
+
+#. A screen saver with jumping cards, as at the end of a card game
+#: libs/scenes/src/savers/classics.rs
+msgid "You Won"
+msgstr "Anda Menang"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The best part of a card game, without having to play it."
+msgstr "Bagian terbaik dari permainan kartu, tanpa harus memainkannya."
+
+#. The name of a screen saver with pipes
+#: libs/scenes/src/savers/depth.rs
+msgid "Plumbing"
+msgstr "Urusan Pipa"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Pipes that grow until there is no space left."
+msgstr "Pipa yang terus tumbuh sampai tak ada tempat tersisa."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick Maze"
+msgstr "Labirin Bata"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Somebody looks for the way out. Don’t touch the gray stones."
+msgstr "Seseorang mencari jalan keluar. Jangan sentuh batu abu-abunya."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Flower Box"
+msgstr "Kotak Bunga"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "A cube that would rather be a ball, or a flower."
+msgstr "Kubus yang lebih suka menjadi bola, atau bunga."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Solid Logo"
+msgstr "Logo Padat"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Our letters in shiny metal."
+msgstr "Huruf-huruf kami dari logam mengilap."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Checkered Ball"
+msgstr "Bola Kotak-Kotak"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "The ball that once showed what a home computer could do."
+msgstr "Bola yang dahulu menunjukkan kehebatan komputer rumahan."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons"
+msgstr "Pita"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons of colored silk that fly through the dark."
+msgstr "Pita sutra warna-warni yang terbang menembus gelap."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Painted Wings"
+msgstr "Sayap Berwarna"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turning sheets of color, as on the workstations of the nineties."
+msgstr "Lembaran warna yang berputar, seperti di workstation tahun sembilan puluhan."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Winged Breakfast"
+msgstr "Sarapan Bersayap"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "It is the most important meal of the day, and it is leaving."
+msgstr "Inilah makan terpenting hari ini, dan ia terbang pergi."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Counting Sheep"
+msgstr "Menghitung Domba"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your computer tries to fall asleep."
+msgstr "Komputer Anda berusaha tidur."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Museum of Crashes"
+msgstr "Museum Layar Error"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "How computers of all times said sorry. Nothing is broken, really."
+msgstr "Cara komputer sepanjang masa meminta maaf. Tidak ada yang rusak, sungguh."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand Clock"
+msgstr "Jam Pasir"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand falls, and becomes the time."
+msgstr "Pasir jatuh, dan menjadi waktu."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Black Hole"
+msgstr "Lubang Hitam"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Bends light, and eats an office chair from time to time."
+msgstr "Membelokkan cahaya, dan sesekali menelan kursi kantor."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Melting Screen"
+msgstr "Layar Meleleh"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your wallpaper gets too warm."
+msgstr "Gambar desktop Anda kepanasan."
+
+#: libs/scenes/src/savers.rs
+msgctxt "screen savers"
+msgid "Basic"
+msgstr "Dasar"
+
+#. A group of screen savers as they were in the past
+#: libs/scenes/src/savers.rs
+msgid "Classics"
+msgstr "Klasik"
+
+#: libs/scenes/src/savers.rs
+msgctxt "mood"
+msgid "Calm"
+msgstr "Tenang"
+
+#: libs/scenes/src/savers.rs
+#: libs/scenes/src/walls.rs
+msgid "Playful"
+msgstr "Jenaka"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Stacked Letters"
+msgstr "Huruf Bertumpuk"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Neon Sign"
+msgstr "Lampu Neon"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Blueprint"
+msgstr "Cetak biru"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Echo"
+msgstr "Gema"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Glass Letters"
+msgstr "Huruf Kaca"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Terminal Prompt"
+msgstr "Prompt Terminal"
+
+#. The name of an abstract wallpaper
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom"
+msgstr "Mekar"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom, Rose"
+msgstr "Mekar, Merah Muda"
+
+#. A wallpaper with long, smooth waves like those of the sea
+#: libs/scenes/src/walls/art.rs
+msgid "Swell"
+msgstr "Alun"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Swell, Sea"
+msgstr "Alun, Laut"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin"
+msgstr "Satin"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin, Graphite"
+msgstr "Satin, Grafit"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Soft Colors"
+msgstr "Warna Lembut"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets"
+msgstr "Segi"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets, Ice"
+msgstr "Segi, Es"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Contour Lines"
+msgstr "Garis Kontur"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Marbled Ink"
+msgstr "Tinta Marmer"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Halftone"
+msgstr "Halftone"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper"
+msgstr "Guntingan Kertas"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper, Sage"
+msgstr "Guntingan Kertas, Hijau Sage"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua"
+msgstr "Aqua"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua, Graphite"
+msgstr "Aqua, Grafit"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Afterglow"
+msgstr "Semburat Senja"
+
+#. A wallpaper that looks like glazed ceramics
+#: libs/scenes/src/walls/art.rs
+msgid "Glazed"
+msgstr "Berglasir"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Orbits"
+msgstr "Orbit"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Green Hill"
+msgstr "Bukit Hijau"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Clouds"
+msgstr "Awan"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Mirror Spheres"
+msgstr "Bola Cermin"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Misty Ridges"
+msgstr "Punggung Bukit Berkabut"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Dunes"
+msgstr "Bukit Pasir"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Northern Lights"
+msgstr "Cahaya Utara"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Ringed Planet"
+msgstr "Planet Bercincin"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Good Grazing"
+msgstr "Padang Rumput Lezat"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sky Whale"
+msgstr "Paus Langit"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Night Shift"
+msgstr "Sif Malam"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Arcade Carpet"
+msgstr "Karpet Arkade"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Cup"
+msgstr "Gelas Kertas"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Saturday Morning"
+msgstr "Sabtu Pagi"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Bath Time"
+msgstr "Waktunya Mandi"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Cat Among the Stars"
+msgstr "Kucing di Antara Bintang"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Somewhere Beyond Mars"
+msgstr "Di Suatu Tempat Setelah Mars"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Everything Is Fine"
+msgstr "Semua Baik-Baik Saja"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Planes"
+msgstr "Pesawat Kertas"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "No Connection"
+msgstr "Tidak Ada Sambungan"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Windows All the Way Down"
+msgstr "Jendela di Dalam Jendela"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sleepy Moon"
+msgstr "Bulan Mengantuk"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Desktop Gray"
+msgstr "Abu-Abu Desktop"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Fish Scales"
+msgstr "Sisik Ikan"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Small Bricks"
+msgstr "Bata Kecil"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Clover"
+msgstr "Semanggi"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Happy Machines"
+msgstr "Mesin Bahagia"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Confetti"
+msgstr "Konfeti"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Poppies"
+msgstr "Bunga Popi"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Flannel"
+msgstr "Flanel"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tartan"
+msgstr "Tartan"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Castle Wall"
+msgstr "Dinding Kastel"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Zigzag"
+msgstr "Zigzag"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Argyle"
+msgstr "Argyle"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Thatch"
+msgstr "Anyaman Jerami"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Houndstooth"
+msgstr "Houndstooth"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Rivets"
+msgstr "Paku Keling Biru"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tumbling Blocks"
+msgstr "Kubus Bergulir"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Pool Water"
+msgstr "Air Kolam Renang"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Carved Stone"
+msgstr "Batu Pahat"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lattice"
+msgstr "Kisi-Kisi"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Root Weave"
+msgstr "Anyaman Klasik"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Corduroy"
+msgstr "Korduroi"
+
+#. A wallpaper that looks like wool
+#: libs/scenes/src/walls/tiles.rs
+msgid "Knitted"
+msgstr "Rajutan"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Water Drops"
+msgstr "Tetes Air"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Rice Paper"
+msgstr "Kertas Beras"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Granite"
+msgstr "Granit"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Brushed Slate"
+msgstr "Batu Sabak Bergores"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Yellow Tabs"
+msgstr "Tab Kuning"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Terrazzo"
+msgstr "Teraso"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Waves"
+msgstr "Ombak Biru"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Ten Print"
+msgstr "10 PRINT"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Round Tracks"
+msgstr "Alur Melingkar"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tiny Letters"
+msgstr "Huruf Mungil"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lost Pointers"
+msgstr "Penunjuk Tersesat"
+
+#. An adjective: abstract wallpapers
+#: libs/scenes/src/walls.rs
+msgid "Abstract"
+msgstr "Abstrak"
+
+#: libs/scenes/src/walls.rs
+msgid "Scenes"
+msgstr "Pemandangan"
+
+#: libs/scenes/src/walls.rs
+msgid "Patterns"
+msgstr "Pola"
+
+#~ msgid "Basic"
+#~ msgstr "Dasar"
+
+#~ msgid "Calm"
+#~ msgstr "Tenang"

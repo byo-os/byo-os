@@ -1,0 +1,257 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "Желтый"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "Светлый"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "Умеренно светлый"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "Средний"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "Умеренно темный"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "Темный"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "picture"
+msgid "Castle"
+msgstr "Замок"
+
+#. A pattern on the back of playing cards, not the suit
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "Бубны"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "Рыбы"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "Листья"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "Ночь"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "Робот"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "Волны"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Игра"
+
+#. The verb: deal the cards for a new game
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "Сдать"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "Начать эту игру заново"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "Рубашки карт…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "Взять из колоды"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "Переместить все на основания"
+
+#. Shows a move that is possible in the game
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "Подсказка"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "Строка состояния"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "Перетаскивание контуром"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "Как играть"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "Пасьянс"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Отмена и повтор"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "Переместить на основания"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "Рубашки карт"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "Счет: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "Время: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "Рубашки карт"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "Тон кожи"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "Бонус за время: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "Время: {count} секунда"
+msgstr[1] "Время: {count} секунды"
+msgstr[2] "Время: {count} секунд"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "Вы выиграли"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "Сдать снова"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "Переместите все карты на четыре основания вверху справа, каждую масть по порядку от туза до короля."
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "В семи столбцах кладите карту на карту противоположного цвета, которая на одно достоинство старше. Несколько карт, лежащих по порядку, можно перемещать вместе. На пустой столбец можно положить только короля."
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "Чтобы взять карты, нажмите колоду. Чтобы переместить карту на ее основание, нажмите ее дважды, а чтобы переместить все подходящие карты, нажмите правой кнопкой в любом месте."
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "Обычный подсчет: 10 очков за карту, перемещенную на основание, и 5 за перемещение карты из колоды в столбец или за ее открытие. Возврат карты с основания стоит 15, а каждые 10 секунд — 2. Лишние проходы по колоде стоят 100 после первого, если вы берете по одной карте, и 20 после третьего, если берете по три. За выигрыш начисляется бонус за время."
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "Подсчет «Вегас»: игра стоит 52 $, а каждая карта на основании приносит 5 $. Пройти по колоде можно только один раз или три раза, если вы берете по три карты."
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "Клавиатура: выбирайте карты клавишами со стрелками, а стрелкой вверх — больше карт в столбце. Пробел или Enter берет и кладет карты, D берет из колоды, F перемещает карту на ее основание, A перемещает все, а H дает подсказку."
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "Ходов больше нет. Сдайте снова или отмените ход."
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "Эти карты нельзя положить сюда."
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "Со следующей игры"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "Брать из колоды"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "По одной карте"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "По три карты"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "Подсчет очков"
+
+#. The ordinary way to count points, next to “Vegas”
+#: apps/solitaire/src/settings.rs
+msgctxt "scoring"
+msgid "Standard"
+msgstr "Стандартный"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "Вегас"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "Игра на время"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "Накопительный счет «Вегас»"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "Переносится из игры в игру"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "Автоматически переворачивать карты"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "Когда они открываются"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "Показывать строку состояния"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "Перетаскивание контуром"
+
+#~ msgid "Castle"
+#~ msgstr "Замок"
+
+#~ msgid "Standard"
+#~ msgstr "Стандартные"

@@ -3,9 +3,9 @@
 use byo::Prop;
 use byo::protocol::Command;
 use byo::tree::ObjectTree;
-use byo_kit::formats;
 use byo_kit::objects::text;
 use byo_kit::out::SharedOut;
+use byo_kit::{tr, trn};
 
 pub const OBSERVED: &str = "search-index";
 
@@ -33,24 +33,29 @@ impl Index {
         let Some(index) = all.first() else {
             return String::new();
         };
-        let number = |name| text(index, name).parse().unwrap_or(0);
+        let number = |name| text(index, name).parse::<usize>().unwrap_or(0);
         match (text(index, "state"), text(index, "reason")) {
-            (_, "disk-full") => "Paused because the disk is almost full".into(),
+            (_, "disk-full") => tr!("Paused because the disk is almost full").into(),
             (_, "no-sandbox") => {
-                "Only names are searched, as files can’t be opened safely on this system".into()
+                tr!("Only names are searched, as files can’t be opened safely on this system")
+                    .into()
             }
             (_, "budget") => {
-                "The index is full, so only the names of new files are searched".into()
+                tr!("The index is full, so only the names of new files are searched").into()
             }
-            ("ready", _) => formats::count(number("files"), "file"),
-            (_, "busy") => "Continues when your computer is less busy".into(),
+            ("ready", _) => trn!("{count} file", "{count} files", number("files")),
+            (_, "busy") => tr!("Continues when your computer is less busy").into(),
             (_, "low-battery" | "power-saver" | "battery") => {
-                "Continues when your computer is charging".into()
+                tr!("Continues when your computer is charging").into()
             }
-            ("paused", _) => "Paused".into(),
-            ("starting" | "scanning", _) => "Looking for files…".into(),
-            ("indexing", _) => format!("{} remaining", formats::count(number("waiting"), "file")),
-            _ => formats::count(number("files"), "file"),
+            ("paused", _) => tr!("Paused").into(),
+            ("starting" | "scanning", _) => tr!("Looking for files…").into(),
+            ("indexing", _) => trn!(
+                "{count} file remaining",
+                "{count} files remaining",
+                number("waiting")
+            ),
+            _ => trn!("{count} file", "{count} files", number("files")),
         }
     }
 

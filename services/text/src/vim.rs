@@ -10,6 +10,7 @@ use byo::protocol::Prop;
 
 use crate::edit::{Editor, Step};
 use crate::{flag, prop};
+use byo_kit::trc;
 
 /// What stands for one press of Tab, with `>`
 const INDENT: &str = "    ";
@@ -404,11 +405,12 @@ impl Vim {
             return format!("{}{text}", if *forwards { '/' } else { '?' });
         }
         let name = match self.mode {
-            Mode::Normal => "Normal",
-            Mode::Insert => "Insert",
-            Mode::Replace => "Replace",
-            Mode::Visual => "Visual",
-            Mode::VisualLine => "Visual line",
+            // Translators: These are the modes of the editor Vim.
+            Mode::Normal => trc!("vim", "Normal"),
+            Mode::Insert => trc!("vim", "Insert"),
+            Mode::Replace => trc!("vim", "Replace"),
+            Mode::Visual => trc!("vim", "Visual"),
+            Mode::VisualLine => trc!("vim", "Visual line"),
         };
         match self.typed.is_empty() {
             true => name.to_owned(),

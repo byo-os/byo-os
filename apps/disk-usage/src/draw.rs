@@ -7,6 +7,7 @@ use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
 use byo_kit::{device, split, titles, types};
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use crate::kinds::Kind;
 use crate::layout::{Look, Rect};
@@ -24,48 +25,48 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("scan", "New Scan", "Ctrl+N"),
-            ("folder", "Scan Folder…", "Ctrl+O"),
-            ("again", "Scan Again", "Ctrl+R"),
-            ("stop", "Stop Scanning", "Ctrl+."),
+            ("scan", tr_later!("New Scan"), "Ctrl+N"),
+            ("folder", tr_later!("Scan Folder…"), "Ctrl+O"),
+            ("again", tr_later!("Scan Again"), "Ctrl+R"),
+            ("stop", tr_later!("Stop Scanning"), "Ctrl+."),
             LINE,
-            ("open", "Open", "Ctrl+Shift+O"),
-            ("look", "Quick Look", "Space"),
-            ("show", "Show in Files", "Ctrl+Shift+R"),
+            ("open", tr_later!("Open"), "Ctrl+Shift+O"),
+            ("look", tr_later!("Quick Look"), "Space"),
+            ("show", tr_later!("Show in Files"), "Ctrl+Shift+R"),
             LINE,
-            ("refresh", "Scan Selected Folder Again", ""),
-            ("trash", "Move to Trash", "Ctrl+Backspace"),
+            ("refresh", tr_later!("Scan Selected Folder Again"), ""),
+            ("trash", tr_later!("Move to Trash"), "Ctrl+Backspace"),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
-            ("copy", "Copy Path", "Ctrl+C"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
+            ("copy", tr_later!("Copy Path"), "Ctrl+C"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("both", "List and Map", "Ctrl+1"),
-            ("map", "Map Only", "Ctrl+2"),
-            ("list", "List Only", "Ctrl+3"),
+            ("both", tr_later!("List and Map"), "Ctrl+1"),
+            ("map", tr_later!("Map Only"), "Ctrl+2"),
+            ("list", tr_later!("List Only"), "Ctrl+3"),
             LINE,
-            ("in", "Zoom In", "Ctrl++"),
-            ("out", "Zoom Out", "Ctrl+-"),
-            ("all", "Zoom to Fit", "Ctrl+0"),
+            ("in", tr_later!("Zoom In"), "Ctrl++"),
+            ("out", tr_later!("Zoom Out"), "Ctrl+-"),
+            ("all", tr_later!("Zoom to Fit"), "Ctrl+0"),
             LINE,
-            ("enclosing", "Select Enclosing Folder", "Ctrl+Up"),
+            ("enclosing", tr_later!("Select Enclosing Folder"), "Ctrl+Up"),
             LINE,
-            ("sidebar", "Toggle Sidebar", ""),
-            ("toolbar", "Customize Toolbar…", ""),
+            ("sidebar", tr_later!("Toggle Sidebar"), ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
 ];
@@ -85,14 +86,23 @@ pub const POPUP: [&str; 10] = [
 ];
 
 /// Wider than any window. The first column of a list gets what the others leave.
-const COLUMNS: &str = "name=Name 4000\nsize=Size 76 right\nshare=Share 116\nfiles=Files 64 right";
+fn columns() -> String {
+    format!(
+        "name={} 4000\nsize={} 76 right\nshare={} 116\nfiles={} 64 right",
+        tr!("Name"),
+        tr!("Size"),
+        // Translators: how much of a folder something takes, as a bar
+        trc!("part", "Share"),
+        tr!("Files")
+    )
+}
 
 // What can be there or not. The list and the map are next to each other, or below each other if it is narrow.
 const START: &str = "w-full flex-1 min-h-0";
 const RESULT: &str = "w-full flex-1 min-h-0";
 const LIST: &str = "flex-1 min-h-0 min-w-0 flex-col";
 const MAP: &str = "flex-1 min-h-0 min-w-0 p-2 border-line-faint";
-const MAP_NEXT: &str = "border-t @2xl:border-t-0 @2xl:border-l";
+const MAP_NEXT: &str = "border-t @2xl:border-t-0 @2xl:border-s";
 
 const ZOOM_OUT: &str = "sf:minus.magnifyingglass fd:zoom-out";
 const REFRESH: &str = "sf:arrow.clockwise fd:view-refresh";
@@ -114,7 +124,7 @@ pub fn plain(name: &str) -> String {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Disk Usage"),
+        val("title", tr!("Disk Usage")),
         val("app-id", APP),
         val("width", "1120"),
         val("height", "720"),
@@ -158,7 +168,7 @@ pub fn window(page: &mut Page) {
 fn side(page: &mut Page) {
     let props = [
         val("count", "0"),
-        val("aria-label", "Kinds"),
+        val("aria-label", tr!("Kinds")),
         val("class", "w-full flex-1 min-h-0"),
     ];
     page.put("source-list", "kinds", &props);
@@ -179,19 +189,19 @@ fn results(page: &mut Page) {
                         val("count", "0"),
                         val("item-height", "26"),
                         val("selection", "single"),
-                        val("columns", COLUMNS),
+                        val("columns", columns()),
                         val("class", "w-full flex-1 min-h-0"),
                     ];
                     page.put("list-view", "list", &props);
                 });
                 page.view("map-around", &format!("{MAP} {MAP_NEXT}"), |page| {
                     let map = [
-                        val("class", "relative w-full h-full overflow-clip"),
+                        val("class", "relative dir-ltr w-full h-full overflow-clip"),
                         val(
                             "events",
                             "resize,pointermove,pointerleave,pointerdown,dblclick,keydown",
                         ),
-                        val("aria-label", "Map of files"),
+                        val("aria-label", tr!("Map of files")),
                         flag("focusable"),
                     ];
                     page.put_with("view", "map", &map, |page| {
@@ -224,7 +234,7 @@ pub fn show(is_result: bool, view: View, page: &mut Page) {
 // -- Menus and the toolbar --------------------------------------------------------
 
 pub fn menus(app: &App, state: Option<&State>) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = app.label(name).unwrap_or(item.label);
         if let Some(view) = View::parse(name) {
@@ -258,7 +268,7 @@ pub fn bar(app: &App, state: Option<&State>) -> Vec<Part> {
             );
             (app.title_of(tree, app.zoom), detail)
         }
-        None => ("Disk Usage".to_owned(), String::new()),
+        None => (tr!("Disk Usage").to_owned(), String::new()),
     };
     let path = state.map(|state| state.tree.path(app.zoom));
     let title = titles::item("w", path.as_deref(), &title, &detail);
@@ -266,7 +276,7 @@ pub fn bar(app: &App, state: Option<&State>) -> Vec<Part> {
         return vec![title, button("folder", FOLDER, &[])];
     };
     let views = Part::new("button-group", "views", |id, page| {
-        let props = [val("name", "views"), val("label", "View")];
+        let props = [val("name", "views"), val("label", trc!("noun", "View"))];
         page.put_with("button-group", id, &props, |page| {
             let icons = [
                 "sf:rectangle.split.2x1 fd:view-split-left-right",
@@ -302,9 +312,10 @@ pub fn bar(app: &App, state: Option<&State>) -> Vec<Part> {
 pub fn start(volumes: Option<&[Volume]>) -> Vec<Part> {
     let home = byo_kit::folders::home();
     let volumes = Part::new("form-group", "volumes", |id, page| {
-        form::card(id, "Volumes", page, |page| match volumes {
-            None => form::row("no-volumes", "Loading…", "", page, |_| ()),
-            Some([]) => form::row("no-volumes", "No volumes found", "", page, |_| ()),
+        // Translators: Disks and their partitions, not loudness
+        form::card(id, tr!("Volumes"), page, |page| match volumes {
+            None => form::row("no-volumes", tr!("Loading…"), "", page, |_| ()),
+            Some([]) => form::row("no-volumes", tr!("No volumes found"), "", page, |_| ()),
             Some(all) => {
                 for (i, volume) in all.iter().enumerate() {
                     volume_row(i, volume, page);
@@ -313,15 +324,17 @@ pub fn start(volumes: Option<&[Volume]>) -> Vec<Part> {
         });
     });
     let folders = Part::new("form-group", "folders", |id, page| {
-        form::card(id, "Folders", page, |page| {
+        form::card(id, tr!("Folders"), page, |page| {
             let most = if device::is_phone("w") { 26 } else { 60 };
             let note = shorten(&plain(&home.to_string_lossy()), most);
             let icon = "sf:house fd:user-home";
-            form::row_with_icon("home", icon, "Home", &note, page, |page| {
-                page.put("button", "do-home", &[val("label", "Scan")]);
+            // Translators: The folder with all files of a person
+            form::row_with_icon("home", icon, tr!("Home"), &note, page, |page| {
+                // Translators: A button that finds out what takes space in a folder or on a disk
+                page.put("button", "do-home", &[val("label", tr!("Scan"))]);
             });
-            form::row_with_icon("other", FOLDER, "Other folder", "", page, |page| {
-                page.put("button", "do-folder-2", &[val("label", "Choose…")]);
+            form::row_with_icon("other", FOLDER, tr!("Other folder"), "", page, |page| {
+                page.put("button", "do-folder-2", &[val("label", tr!("Choose…"))]);
             });
         });
     });
@@ -330,10 +343,10 @@ pub fn start(volumes: Option<&[Volume]>) -> Vec<Part> {
 
 fn volume_row(index: usize, volume: &Volume, page: &mut Page) {
     let id = format!("volume{index}");
-    let note = format!(
-        "{} available of {}",
-        formats::bytes(volume.available),
-        formats::bytes(volume.total)
+    let note = tr!(
+        "{free} available of {total}",
+        free = formats::bytes(volume.available),
+        total = formats::bytes(volume.total)
     );
     let icon = if volume.is_removable { STICK } else { DISK };
     form::row_with_icon(&id, icon, &plain(&volume.name), &note, page, |page| {
@@ -346,7 +359,7 @@ fn volume_row(index: usize, volume: &Volume, page: &mut Page) {
             ];
             page.put("progress-bar", &format!("{id}-used"), &bar);
         }
-        let button = [val("label", "Scan")];
+        let button = [val("label", tr!("Scan"))];
         page.put("button", &format!("volume-{index}"), &button);
     });
 }
@@ -365,7 +378,7 @@ pub fn top(app: &App, state: &State) -> Vec<Part> {
         );
         let name = app.title_of(&state.tree, ROOT);
         let mut props = vec![
-            val("label", format!("Scanning “{name}”")),
+            val("label", tr!("Scanning “{name}”", name)),
             val("detail", detail),
             val("class", "w-full"),
         ];
@@ -399,16 +412,16 @@ pub fn top(app: &App, state: &State) -> Vec<Part> {
     let warning = "sf:exclamationmark.triangle fd:dialog-warning";
     if state.tree.is(ROOT, UNREADABLE) {
         let name = app.title_of(&state.tree, ROOT);
-        note("unread", warning, &format!("“{name}” couldn’t be read."));
+        note("unread", warning, &tr!("“{name}” couldn’t be read.", name));
     } else if state.tree.has_unreadable(ROOT) {
-        let text = "Some folders couldn’t be read, so their sizes are missing.";
+        let text = tr!("Some folders couldn’t be read, so their sizes are missing.");
         note("unread", warning, text);
     }
     if state.is_partial {
         note(
             "partial",
             warning,
-            "The scan was stopped, so sizes are incomplete.",
+            tr!("The scan was stopped, so sizes are incomplete."),
         );
     }
     if !app.notice.is_empty() {
@@ -424,18 +437,18 @@ pub fn top(app: &App, state: &State) -> Vec<Part> {
 /// Why something has no size, or no content
 fn note(tree: &Tree, id: Id) -> &'static str {
     let notes = [
-        (UNREADABLE, "Can’t be read"),
-        (ELSEWHERE, "Other volume"),
-        (TWICE, "Counted elsewhere"),
-        (CLOUD, "In the cloud"),
-        (WAITING, "Not scanned"),
-        (SYMLINK, "Link"),
+        (UNREADABLE, tr!("Can’t be read")),
+        (ELSEWHERE, tr!("Other volume")),
+        (TWICE, tr!("Counted elsewhere")),
+        (CLOUD, tr!("In the cloud")),
+        (WAITING, tr!("Not scanned")),
+        (SYMLINK, trc!("file", "Link")),
     ];
     let found = notes.iter().find(|(flag, _)| tree.is(id, *flag));
     match found {
         Some((_, text)) => text,
         // Another name of the same file has the size.
-        None if tree.is(id, HARD) && tree.sums(id).length == 0 => "Counted elsewhere",
+        None if tree.is(id, HARD) && tree.sums(id).length == 0 => tr!("Counted elsewhere"),
         None => "",
     }
 }
@@ -514,7 +527,7 @@ pub fn row(app: &App, state: &State, index: usize) -> Option<Part> {
                             page.put("view", &format!("{row}-b"), &props);
                         });
                         let class =
-                            format!("text-xs w-11 shrink-0 text-right whitespace-nowrap {detail}");
+                            format!("text-xs w-11 shrink-0 text-end whitespace-nowrap {detail}");
                         page.text(&format!("{row}-p"), &words::percent(part), &class);
                     });
                 });
@@ -586,7 +599,7 @@ pub fn foot(app: &App, state: &State) -> Vec<Part> {
         Some((id, look)) => {
             let path = shorten(&tree.path(id).to_string_lossy(), 110);
             match look {
-                Look::Rest => (format!("Small files in {path}"), String::new()),
+                Look::Rest => (tr!("Small files in {path}", path), String::new()),
                 _ => (path, formats::bytes(tree.size(id, app.measure()))),
             }
         }
@@ -699,7 +712,7 @@ pub fn look(name: &str, path: &str, is_new: bool, page: &mut Page) {
             let body = [
                 val(
                     "class",
-                    "w-full h-full skin-window-content rounded-b-concentric overflow-clip",
+                    "w-full h-full skin-window-content dir-auto rounded-b-concentric overflow-clip",
                 ),
                 val("events", "keydown"),
                 flag("focusable"),

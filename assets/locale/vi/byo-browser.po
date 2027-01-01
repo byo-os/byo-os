@@ -1,0 +1,424 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "Trình duyệt"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "Chưa lưu mật khẩu nào cho {site}"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "Trước tiên hãy chọn trường tên người dùng hoặc mật khẩu"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "Mở trang web"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "Tìm kiếm bằng {engine}"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "Công cụ trình duyệt đã gặp sự cố nhiều lần."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "Trang web và hình ảnh"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "“{name}” đã được cài đặt làm ứng dụng"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "Để gỡ bỏ, hãy mở ứng dụng rồi chọn Tệp > Gỡ bỏ ứng dụng…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "Không thể cài đặt ứng dụng: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "Dịch vụ mật khẩu không khả dụng"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "Cửa sổ riêng tư mới"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "Mở vị trí…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "Mở tệp…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "Mở lại tab đã đóng"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "Cài đặt làm ứng dụng…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "Dán và khớp kiểu"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "Điền mật khẩu…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "Tải lại trang"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "Buộc tải lại"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "Dừng tải"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "Hiển thị tab trong thanh bên"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "Tắt tiếng tab"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "Hiển thị mã nguồn trang"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Lịch sử"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "Hiển thị toàn bộ lịch sử"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "Mở lại các tab từ lần trước"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "Xóa lịch sử"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "Dấu trang"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "Đánh dấu trang này"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "Hiển thị tab trước"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "Hiển thị tab tiếp theo"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "Hiển thị tất cả tab"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "Ghim tab"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "Quay lại và tiến"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "Gỡ bỏ dấu trang"
+
+#. The verb, on a button: bookmark this page
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "Đánh dấu trang"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "Riêng tư: tìm kiếm hoặc nhập địa chỉ"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "Tìm kiếm hoặc nhập địa chỉ"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "Tìm trong trang"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "Không tìm thấy"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "Không thể hiển thị trang"
+
+#. The title of an empty tab in a private window
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "Riêng tư"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "Lịch sử và cookie của bạn không được lưu. Các trang web, nơi bạn làm việc và nhà cung cấp internet vẫn có thể thấy những trang bạn truy cập."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "Dấu trang và các trang web bạn hay truy cập xuất hiện tại đây"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "Dấu trang"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "Hay truy cập"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "Mở lại {count} tab từ lần trước"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "Lịch sử"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "Không tìm thấy lịch sử"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "Cài đặt làm ứng dụng"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "Đang kiểm tra {site}…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "Ứng dụng này đã được cài đặt. Tên, biểu tượng và các chi tiết khác sẽ được cập nhật."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "Ứng dụng có cửa sổ và biểu tượng riêng."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "Trang web này không được thiết kế làm ứng dụng nhưng vẫn có thể có cửa sổ và biểu tượng riêng."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "Bạn có thể phải đăng nhập lại vì ứng dụng không dùng chung dữ liệu với trình duyệt."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "Mở liên kết trong tab mới"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "Mở liên kết trong cửa sổ mới"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "Mở liên kết trong cửa sổ riêng tư"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "Sao chép liên kết"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "Lưu liên kết thành…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "Mở hình ảnh trong tab mới"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "Lưu hình ảnh thành…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Sao chép hình ảnh"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "Bật tiếng"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "Dừng lặp lại"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "Lặp lại"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "Ẩn điều khiển"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "Hiển thị điều khiển"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "Mở trong tab mới"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "Tìm kiếm “{words}” trên web"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "Tra cứu phần đã chọn"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "Bắt đầu đọc"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Dừng đọc"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "Bắt đầu đọc chính tả"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "Tab mới"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "Các tab từ lần trước"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "Trang chủ"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "Theo màn hình nền"
+
+#. The ordinary look of the browser, next to “Match the desktop”
+#: apps/browser/src/settings.rs
+msgctxt "look"
+msgid "Standard"
+msgstr "Tiêu chuẩn"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "Di chuyển trang"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "Hiển thị mũi tên"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "Khi khởi động, mở"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "Hiển thị tab trong thanh bên"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "Vuốt để quay lại hoặc tiến"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "Lưu tệp tải về vào"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "Thư mục Tải về"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "Công cụ tìm kiếm"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "Hiển thị gợi ý tìm kiếm"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "Gửi nội dung bạn nhập đến công cụ tìm kiếm"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "Trang web"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "Chặn cửa sổ bật lên"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "Bật JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "Nhiều trang web không hoạt động nếu thiếu JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "Nút và trường văn bản"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "Cho phép trang web nhận biết chủ đề của bạn, trừ trong cửa sổ riêng tư"
+
+#~ msgid "Standard"
+#~ msgstr "Tiêu chuẩn"

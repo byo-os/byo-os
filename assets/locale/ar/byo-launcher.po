@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — من {device}"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — من الهاتف"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "جميع التطبيقات"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "الإنترنت"
+
+#. A category of apps, such as for documents and spreadsheets
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "المكتب"
+
+#: apps/launcher/src/draw.rs
+msgctxt "apps"
+msgid "Graphics"
+msgstr "الرسومات"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "الصوت والفيديو"
+
+#. Apps for software development
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "التطوير"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "الألعاب"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "التعليم"
+
+#. A group of apps, such as a calculator and a terminal
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "الأدوات"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgctxt "apps"
+msgid "Pinned"
+msgstr "المثبتة"
+
+#. The folder with all files of a person
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "المجلد الرئيسي"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "فتح في الملفات"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "نافذة مفتوحة من {app}"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "فك التجميع"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "إزالة من شريط الأيقونات"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "إضافة إلى شريط الأيقونات"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "إظهار جميع النوافذ"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "إظهار وحدة التحكم"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "إبقاء في شريط الأيقونات أو شريط المهام"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "إبقاء في شريط الأيقونات"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "إبقاء في شريط المهام"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "إظهار سطح المكتب"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "الموضع على اليسار"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "الموضع في الأسفل"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "الموضع على اليمين"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "الموضع في الأعلى"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "إخفاء تلقائي"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "إظهار الخلفية"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "تصغير إلى أيقونة التطبيق"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "إزالة من شريط المهام"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "إظهار الملفات على سطح المكتب"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "أيقونات"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "المجلدات"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "لا توجد تطبيقات مثبتة في الأعلى"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "تصغير"
+
+#~ msgid "Graphics"
+#~ msgstr "الرسومات"
+
+#~ msgid "Pinned"
+#~ msgstr "المثبتة"

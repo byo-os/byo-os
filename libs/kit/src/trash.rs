@@ -9,6 +9,7 @@ use std::path::{Component, Path, PathBuf};
 
 use crate::files::{names, rename};
 use crate::folders::{self, make_private};
+use crate::tr;
 use crate::{recycle, uri};
 
 /// Returns where it is now.
@@ -44,18 +45,19 @@ pub fn put_with(own: &Path, path: &Path) -> io::Result<PathBuf> {
     // That of the disk that it is on, as moving it to another could take long.
     let is_on_it = |p: &&Path| fs::metadata(p).is_ok_and(|i| i.dev() == info.dev());
     let top = path.ancestors().skip(1).take_while(is_on_it).last();
-    let top = top.ok_or_else(|| io::Error::other("this volume can’t be moved to the Trash"))?;
+    let top =
+        top.ok_or_else(|| io::Error::other(tr!("this volume can’t be moved to the Trash")))?;
     let user = rustix::process::getuid().as_raw();
     let trash = match cfg!(target_os = "macos") {
         true => top.join(".Trashes").join(user.to_string()),
         false => top.join(format!(".Trash-{user}")),
     };
-    make_private(&trash).map_err(|_| io::Error::other("this volume has no Trash"))?;
+    make_private(&trash).map_err(|_| io::Error::other(tr!("this volume has no Trash")))?;
     let made = fs::symlink_metadata(&trash)?;
     if !made.is_dir() || made.uid() != user {
-        return Err(io::Error::other(
-            "you don’t have permission to use the Trash of this volume",
-        ));
+        return Err(io::Error::other(tr!(
+            "you don’t have permission to use the Trash of this volume"
+        )));
     }
     put_into(&trash, path, Some(top))
 }
@@ -173,12 +175,12 @@ pub fn is_in(path: &Path) -> bool {
 /// Why it didn't work, for people
 pub fn describe(error: &io::Error) -> String {
     match error.kind() {
-        io::ErrorKind::PermissionDenied => "You don’t have permission.".to_owned(),
-        io::ErrorKind::NotFound => "The item no longer exists.".to_owned(),
-        io::ErrorKind::ReadOnlyFilesystem => "The volume is read-only.".to_owned(),
-        io::ErrorKind::AlreadyExists => "An item with this name already exists.".to_owned(),
-        io::ErrorKind::ResourceBusy => "The item is in use.".to_owned(),
-        io::ErrorKind::CrossesDevices => "The Trash is on another volume.".to_owned(),
+        io::ErrorKind::PermissionDenied => tr!("You don’t have permission.").to_owned(),
+        io::ErrorKind::NotFound => tr!("The item no longer exists.").to_owned(),
+        io::ErrorKind::ReadOnlyFilesystem => tr!("The volume is read-only.").to_owned(),
+        io::ErrorKind::AlreadyExists => tr!("An item with this name already exists.").to_owned(),
+        io::ErrorKind::ResourceBusy => tr!("The item is in use.").to_owned(),
+        io::ErrorKind::CrossesDevices => tr!("The Trash is on another volume.").to_owned(),
         _ => {
             let text = error.to_string();
             let mut letters = text.chars();

@@ -12,6 +12,7 @@ use byo_kit::floating::{self, Floating};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page as Out, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 
 use crate::board::{Arm, Rect};
 use crate::full::{self, Level};
@@ -621,7 +622,7 @@ impl Desk {
         let (width, height) = (sizes.width, sizes.height);
         if self.spot == Spot::Floating {
             let floating = Floating {
-                title: "Keyboard",
+                title: tr!("Keyboard"),
                 width,
                 height: Some(height),
                 // With a phone next to it, it would be on the one that was used last.
@@ -749,12 +750,12 @@ fn grip() -> [Prop; 4] {
 /// What the menu bar has, for whoever wants it there. It is only shown by itself while the keyboard is.
 pub fn tray(is_open: bool) -> Vec<Prop> {
     let (status, tooltip) = match is_open {
-        true => ("active", "Hide Keyboard"),
-        false => ("passive", "Show Keyboard"),
+        true => ("active", tr!("Hide Keyboard")),
+        false => ("passive", tr!("Show Keyboard")),
     };
     vec![
         val("app-id", "byo-keyboard"),
-        val("title", "On-Screen Keyboard"),
+        val("title", tr!("On-Screen Keyboard")),
         val("status", status),
         val("tooltip", tooltip),
     ]

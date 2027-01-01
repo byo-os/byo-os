@@ -1,0 +1,959 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "選択"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "ペン"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "蛍光ペン"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "消しゴム"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "直線"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "矢印"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "長方形"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "楕円"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "テキスト"
+
+#: services/pickers/src/annotate.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "メモ"
+
+#: services/pickers/src/annotate.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "番号"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "署名"
+
+#. A tool that makes a part of a picture unreadable
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "ぼかし"
+
+#. A tool that hides a part of a picture under large squares
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "モザイク"
+
+#. The verb: a tool that covers a part of a picture with black
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "黒塗り"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "極細"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "細い"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "中"
+
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "太い"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "極太"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "このファイルを開けません：{error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "画像はPNG、JPEG、WebPでのみ保存できます"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "アニメーション画像はコピーとしてのみ保存できます"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "ファイルを保存できません：{error}"
+
+#. The activity, not a picture: a group of tools
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "描画"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "図形"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "墨消し"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "線の太さ"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "塗りつぶした図形"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "新規署名…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "ここに署名"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "開いているファイルはありません"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "絶対パスを指定する必要があります"
+
+#. A circle with all colors to choose from
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "ホイール"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "スライダー"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "パレット"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "画像"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "クレヨン"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgctxt "color model"
+msgid "Gray"
+msgstr "グレイスケール"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "その他"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "色相と彩度"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "スペクトル"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "画像を開く…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "開けません"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "クレヨンを選択"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "新しいクレヨンの箱を使いますか？"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "すべてのアプリで、すべてのクレヨンが元の長さに戻ります。"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "新しい箱"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "カラーをパレットに追加"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "カラー"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "カラーなし"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "画面からカラーを取得"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "前のカラー"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "カラーを保存"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "新規パレット"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "パレットの名称変更"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "パレットを削除"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "新しいクレヨンの箱…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "マイカラー"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "画像を選択"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "選択"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "カラーを選択"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "カラーを表示…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "消防車"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "パプリカ"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "焚き火"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "アプリコットジャム"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "マリーゴールド"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "タクシー"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "レモンピール"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "洋梨の皮"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "おばあちゃんのりんご"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "テニスコート"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "ローズヒップ"
+
+#. The name of a color, a strong pink like the berry
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "ラズベリー"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "フラミンゴ"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "サーモン"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "桃の産毛"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "カスタード"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "ライムソーダ"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "若葉"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "ミントティー"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "松葉"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "ビーツ"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "フクシアの生け垣"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "風船ガム"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "蘭"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "藤"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "ラベンダー畑"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "すみれ色の時間"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "グレープソーダ"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "なす"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "プラムケーキ"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "夜行列車"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "学生服"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "青写真"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "矢車菊"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "プール"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "晴れた空"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "氷河"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "港の霧"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "ラグーン"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "孔雀"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "タフィー"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "テラコッタ"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "シナモンスティック"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "ココアパウダー"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "コーヒー豆"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "ビスケット"
+
+#. The name of a color, light yellow like sand
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "砂の城"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "麦わら帽子"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "カーキのテント"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "オリーブの瓶詰め"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "黒板"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "石炭庫"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "濡れたスレート"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "鉛筆の芯"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "雨雲"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "ブリキ缶"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "小石"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "磁器"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "新雪"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "ろうそくの蝋"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "自由形式"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "オリジナル"
+
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "正方形"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "フォルダー"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "最近使った画像なし"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "左右反転"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "上下反転"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "傾きを補正"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "拡大/縮小"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "開いています…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "保存中…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "別の画像を選択…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "画像を保存できません：{error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "印刷するものがありません"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "ファイルを開けません：{error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "このページは存在しません"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "この画像は存在しません"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "キャンセルしました"
+
+#: services/pickers/src/lib.rs
+msgid "Images"
+msgstr "画像"
+
+#: services/pickers/src/lib.rs
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Basic"
+msgstr "基本色"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "パステル"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr "暗い色"
+
+#. Colors that were used lately
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "保存済み"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "ページを準備できません：{error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "このページを表示できません"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "PDFの表示には、Popplerに含まれる「pdftoppm」が必要です"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "このドキュメントを開けません"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "正しいPDFではありません"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "このドキュメントはパスワードで保護されています"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "このドキュメントに{number}ページはありません"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "メモリが足りません"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "このドキュメントでは対応していない機能が使われています"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "このドキュメントは壊れています"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "ファイルが存在しません"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "このファイルは画像ではないか、大きすぎます"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "画像を開けません：{error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "この画像形式には対応していません"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "1-3, 5のようにページ番号を入力してください"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "用紙{number, number} / {count, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "前の用紙"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "次の用紙"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "プリンター"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "PDFとして保存"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "プリンターが見つかりません"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "プリセット"
+
+#. How many copies to print
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "部数"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "部単位で印刷"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "ページ"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "ページ{number, number}"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "範囲"
+
+#. Whether to print on one or both sides of the paper
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "印刷面"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "片面"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "両面、長辺とじ"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "両面、短辺とじ"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "用紙"
+
+#: services/pickers/src/print.rs
+msgctxt "paper"
+msgid "Orientation"
+msgstr "方向"
+
+#. The paper is higher than wide
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "縦"
+
+#. The paper is wider than high
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "横向き"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "1枚あたりのページ数"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count}ページ"
+
+#. How large the page is printed, in percent
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "拡大率"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "用紙に合わせる"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "白黒"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "プリセット名"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "プリセットとして保存…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "プリセットを削除"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "PDFとして保存…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "ドキュメント"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "プリントジョブを準備できません：{error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "「{name}」を印刷中"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "「{name}」を保存中"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "現在、ほかのデバイスのプリンターは使えません"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "プリンターに送信しました"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "印刷サービスが応答していません"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "印刷サービスがジョブを受け付けませんでした"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "カメラが見つかりませんでした。"
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "コードスキャナー"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "次のカメラ"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "USレター"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "USリーガル"
+
+#. A size of paper (11 × 17 inches)
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "タブロイド"
+
+#. A paper size
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "エグゼクティブ"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "封筒10号"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "「{part}」はページ番号でもページ範囲でもありません"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "{count}ページしかありません"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "範囲のページ数が多すぎます"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "範囲にページがありません"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "レッド"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "グリーン"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "ブルー"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "色相"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "彩度"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "明るさ"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "シアン"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "マゼンタ"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "イエロー"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "ブラック"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "不透明度"
+
+#~ msgid "Note"
+#~ msgstr "メモ"
+
+#~ msgid "Gray"
+#~ msgstr "グレイ"
+
+#~ msgid "Orientation"
+#~ msgstr "方向"
+
+#~ msgid "Basic"
+#~ msgstr "基本"
+
+#~ msgid "Number"
+#~ msgstr "数値"

@@ -1,13 +1,16 @@
 //! Which backs of cards there are to choose from.
 
+use byo_kit::{tr, tr_later, trc};
 /// Skin tones that a picture can have, as in Unicode. Without one, it is yellow.
 pub const TONES: [(&str, &str); 6] = [
-    ("", "Yellow"),
-    ("light", "Light"),
-    ("medium-light", "Medium-light"),
-    ("medium", "Medium"),
-    ("medium-dark", "Medium-dark"),
-    ("dark", "Dark"),
+    ("", tr_later!("Yellow")),
+    ("light", tr_later!("skin tone", "Light")),
+    // Translators: A skin tone
+    ("medium-light", tr_later!("Medium-light")),
+    ("medium", tr_later!("skin tone", "Medium")),
+    // Translators: A skin tone
+    ("medium-dark", tr_later!("Medium-dark")),
+    ("dark", tr_later!("skin tone", "Dark")),
 ];
 
 const START: &str = "back-";
@@ -71,6 +74,21 @@ pub fn picture(name: &str, is_second: bool) -> String {
 
 /// How to say it
 pub fn label(name: &str) -> String {
+    let known = match name {
+        "castle" => trc!("picture", "Castle"),
+        // Translators: A pattern on the back of playing cards, not the suit
+        "diamonds" => tr!("Diamonds"),
+        "fish" => tr!("Fish"),
+        "leaves" => tr!("Leaves"),
+        "night" => tr!("Night"),
+        "robot" => tr!("Robot"),
+        "waves" => tr!("Waves"),
+        _ => "",
+    };
+    if !known.is_empty() {
+        return known.to_owned();
+    }
+    // Others can be from anywhere.
     let name = name.replace(['-', '_'], " ");
     let mut letters = name.chars();
     let first = letters.next().map(|c| c.to_uppercase().to_string());

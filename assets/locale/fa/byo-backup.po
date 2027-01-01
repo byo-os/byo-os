@@ -1,0 +1,254 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "دیسک"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic نصب نیست."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "نسخهٔ نصب‌شدهٔ restic بیش از حد قدیمی است. نسخهٔ 0.17 یا جدیدتر لازم است."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "در این مکان پشتیبانی وجود ندارد."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "برنامهٔ دیگری از پشتیبان استفاده می‌کند."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "گذرواژه با این پشتیبان مطابقت ندارد."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "فضای کافی نیست."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "متوقف شد."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "در پشتیبان نیست."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic ناموفق بود."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic ناموفق بود: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "نمی‌توان گذرواژه را خواند"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "پشتیبان‌ها"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "در حال توقف…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "در انتظار «{name}»…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "در حال آماده‌سازی…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "در حال پشتیبان‌گیری (مرحلهٔ {number} از {total})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "در حال پشتیبان‌گیری…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "در حال برداشتن پشتیبان‌های قدیمی…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "در حال بررسی پشتیبان…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "در انتظار «{name}»"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "«{name}» متصل نیست."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "در انتظار شبکه"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "در انتظار شبکه‌ای که حجمی نباشد"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "در انتظار آداپتور برق"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "پشتیبان‌گیری خودکار خاموش است."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "پشتیبان‌گیری مکث شده است."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "موارد دیگر"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "در حال پشتیبان‌گیری در «{name}»"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "دستگاه‌های من"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "نمی‌توان گذرواژهٔ پشتیبان‌ها را خواند."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "{count} روز است که پشتیبانی در «{name}» ذخیره نشده است"
+msgstr[1] "{count} روز است که پشتیبانی در «{name}» ذخیره نشده است"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "نمی‌توان در «{name}» پشتیبان گرفت"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "{count} پشتیبان پیشین در «{name}» ناپدید شد"
+msgstr[1] "{count} پشتیبان پیشین در «{name}» ناپدید شدند"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "در آنجا حذف شده‌اند. تا ۳۰ روز می‌توان آن‌ها را روی دستگاهی که نگهداری‌شان می‌کند بازیابی کرد."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "چیزی غیر از برنامهٔ پشتیبان‌ها آن‌ها را حذف کرده است."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "این دستگاه دیگر وجود ندارد."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "گذرواژه را فقط پیش از راه‌اندازی نخستین پشتیبان می‌توان انتخاب کرد."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "نمی‌توان گذرواژه را ذخیره کرد: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "این پوشه وجود ندارد."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "پشتیبان‌ها از قبل در «{name}» ذخیره می‌شوند."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "این مورد در پشتیبان نیست."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "بازیابی پرونده‌ها"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "بازیابی پرونده‌های شما"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "بازیابی «{name}»"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "این شخص با شما متصل نیست."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "از قبل فضایی برای «{name}» وجود دارد."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "فضای ذخیره‌سازی باید دست‌کم ۱ GB باشد."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "پشتیبان‌گیری"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "حافظه‌های نهان"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "پرونده‌ها و بسته‌های ساخت"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "مؤلفه‌های بارگیری‌شده"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "بازی‌های Steam"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "دربردارها"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "ماشین‌های مجازی"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "«{name}» به این دستگاه فضای ذخیره‌سازی ارائه نمی‌کند."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "«{name}» پشتیبانی متفاوت با آنچه انتظار می‌رفت دارد."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "پشتیبان روی «{name}» آسیب دیده است."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "گذرواژه باید دست‌کم {least} نویسه داشته باشد."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "مخزن با وضعیت {status} پاسخ داد"

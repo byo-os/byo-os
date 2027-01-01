@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Space"
+msgstr "スペース"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Flexible Space"
+msgstr "伸縮スペース"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Separator"
+msgstr "区切り線"
+
+#: services/controls/src/bars.rs
+#: services/controls/src/bottom.rs
+msgid "More"
+msgstr "その他"
+
+#: services/controls/src/bars.rs
+msgid "Icon and Text"
+msgstr "アイコンとテキスト"
+
+#: services/controls/src/bars.rs
+msgid "Icon Only"
+msgstr "アイコンのみ"
+
+#: services/controls/src/customize.rs
+msgid "Customize Toolbar"
+msgstr "ツールバーをカスタマイズ"
+
+#: services/controls/src/customize.rs
+msgid "Drag items into the toolbar to add them, or out of it to remove them."
+msgstr "項目をツールバーにドラッグすると追加され、外へドラッグすると取り除かれます。"
+
+#: services/controls/src/customize.rs
+msgid "Hidden because the toolbar is too narrow"
+msgstr "ツールバーの幅が足りないため非表示"
+
+#: services/controls/src/letters.rs
+msgid "Section index"
+msgstr "セクション索引"
+
+#: services/controls/src/reorder.rs
+msgid "Reorder {name}"
+msgstr "{name}を並べ替え"
+
+#: services/controls/src/tabs/drawing.rs
+msgid "Search tabs"
+msgstr "タブを検索"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs Below"
+msgstr "下のタブを閉じる"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs to the Right"
+msgstr "右側のタブを閉じる"
+
+#: services/controls/src/tabs.rs
+msgid "Unpin Tab"
+msgstr "タブの固定を解除"
+
+#: services/controls/src/tabs.rs
+msgid "Pin Tab"
+msgstr "タブを固定"
+
+#: services/controls/src/tabs.rs
+msgid "Unmute Tab"
+msgstr "タブのミュートを解除"
+
+#: services/controls/src/tabs.rs
+msgid "Mute Tab"
+msgstr "タブをミュート"
+
+#: services/controls/src/tabs.rs
+msgid "Move Tab to New Window"
+msgstr "タブを新規ウィンドウに移動"
+
+#: services/controls/src/tabs.rs
+msgid "Show All Tabs"
+msgstr "すべてのタブを表示"
+
+#: services/controls/src/tabs.rs
+msgid "Close Other Tabs"
+msgstr "ほかのタブを閉じる"

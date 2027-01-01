@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr "İndirilebilir"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "Daha Az Göster"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "Tümünü Göster"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "Diğer indirmeler"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "Bileşenleri Yönet…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "Daha fazla dil"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "Sözlükler"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "Sözlük"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "Geri ve İleri"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "Sözlük servisi çalışmıyor"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "Anlamına bakmak için bir sözcük yazın"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” için sonuç yok"
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr "Yüklü"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” kaldırılsın mı?"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "Dosyaları silinecek."
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "“{name}” kaldırılamadı: {error}"
+
+#~ msgid "Available"
+#~ msgstr "Kullanılabilir"
+
+#~ msgid "Installed"
+#~ msgstr "Yüklü"

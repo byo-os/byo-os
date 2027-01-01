@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "路径必须为绝对路径"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "No font was specified"
+msgstr "未指定字体"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "This font isn’t installed"
+msgstr "此字体未安装"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "无衬线"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "衬线"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "等宽"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "手写体"
+
+#: services/fonts/src/choice.rs
+msgctxt "font"
+msgid "Display"
+msgstr "展示体"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "符号"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "表情符号"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "系统字体"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "系统等宽字体"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "所有字体"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "最近使用"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} 斜体"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "常规"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "斜体"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "粗体"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "粗斜体"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "无字体"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "文件不完整"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "此文件不是字体"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "文件不包含字体，或字体过多"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "无法安装网页字体 (WOFF)。请使用此字体的 TTF 或 OTF 版本"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "文件过大"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "字体已损坏或不受支持"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "字体不包含字符"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "字体不包含可以键入的字符"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "字体没有名称"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "此文件中的一种字体已损坏"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "文件不包含此字体"
+
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "仍在载入字体"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "同时进行的请求过多。请稍后重试"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "未指定文件"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "路径必须为绝对路径"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "一次只能安装 {count} 个文件"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "正在安装字体"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "文件名称包含不支持的字符"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "“{name}”已存在"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "“{name}”已不在回收站中"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "文件没有名称"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "无法安装名称以点开头的文件"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "“{font}”是系统字体，无法更改"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "“{name}”未移到回收站"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "“{file}”是符号链接，无法移动"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "字体"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "选择"

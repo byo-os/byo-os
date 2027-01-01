@@ -1,5 +1,6 @@
 //! What files are called, and where they are.
 
+use byo_kit::tr;
 use std::io;
 use std::path::{Path, PathBuf};
 
@@ -9,7 +10,13 @@ use jiff::Zoned;
 /// As on a Mac: `Screenshot 2026-05-04 at 14.03.22`
 pub fn title(what: &str, time: &Zoned) -> String {
     // There can't be colons in names on every disk.
-    format!("{what} {}", time.strftime("%Y-%m-%d at %H.%M.%S"))
+    tr!(
+        // Translators: The name of a file. {what} is “Screenshot”, “Photo” and so on.
+        "{what} {date} at {time}",
+        what,
+        date = time.strftime("%Y-%m-%d"),
+        time = time.strftime("%H.%M.%S")
+    )
 }
 
 /// The folder for something, by its name in the settings: `desktop`, `documents`, `pictures`, or

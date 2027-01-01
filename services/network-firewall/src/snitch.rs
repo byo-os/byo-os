@@ -3,6 +3,7 @@
 
 use crate::http2::{Broken, Event as Said, Http, Status};
 use crate::proto::{Client, Connection, Event, Operator, Ping, Rule, Wish, read_reply, wish};
+use byo_kit::tr;
 
 /// Programs that run others. What people allow should only count for the same command.
 const INTERPRETERS: [&str; 14] = [
@@ -235,16 +236,17 @@ pub fn in_words(operator: &Operator) -> (String, String) {
 
 fn part_in_words(part: &Operator) -> String {
     let data = &part.data;
+    // Translators: these follow the name of an app in a rule for its connections, such as “curl to example.org, on port 443”
     match (part.kind.as_str(), part.operand.as_str()) {
-        ("simple", "dest.host" | "dest.ip") => format!("to {data}"),
-        ("network", _) => format!("to the network {data}"),
-        ("simple", "dest.port") => format!("on port {data}"),
-        ("simple", "protocol") => format!("with {}", data.to_uppercase()),
-        ("simple", "process.command") => format!("for the command “{data}”"),
-        ("simple", "user.id") => format!("for the user {data}"),
-        ("simple", "iface.out") => format!("over {data}"),
-        ("regexp", "dest.host") => format!("to hosts that match {data}"),
-        ("lists", _) => format!("on the list {data}"),
+        ("simple", "dest.host" | "dest.ip") => tr!("to {data}", data),
+        ("network", _) => tr!("to the network {data}", data),
+        ("simple", "dest.port") => tr!("on port {data}", data),
+        ("simple", "protocol") => tr!("with {protocol}", protocol = data.to_uppercase()),
+        ("simple", "process.command") => tr!("for the command “{data}”", data),
+        ("simple", "user.id") => tr!("for the user {data}", data),
+        ("simple", "iface.out") => tr!("over {data}", data),
+        ("regexp", "dest.host") => tr!("to hosts that match {data}", data),
+        ("lists", _) => tr!("on the list {data}", data),
         (kind, operand) => format!("{operand} ({kind}) {data}"),
     }
 }

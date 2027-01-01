@@ -7,6 +7,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 use byo_kit::types;
 
 use crate::draw;
@@ -136,10 +137,10 @@ impl Track {
             let get = |name: &str| text(&format!("track-list/{i}/{name}"));
             let (id, title, language) = (get("id"), get("title"), get("lang"));
             let label = match (title.is_empty(), language.is_empty()) {
-                (true, true) => format!("Track {id}"),
-                (true, false) => language,
+                (true, true) => tr!("Track {id}", id),
+                (true, false) => byo_kit::language::shown(&language),
                 (false, true) => title,
-                (false, false) => format!("{title} ({language})"),
+                (false, false) => format!("{title} ({})", byo_kit::language::shown(&language)),
             };
             Self {
                 kind: get("type"),
@@ -485,7 +486,7 @@ impl<E: Engine> View<E> {
         self.is_seeking = false;
         self.moved = Instant::now();
         if !is_allowed(&path) {
-            self.playing.error = Some("This isn’t a file or a valid address.".to_owned());
+            self.playing.error = Some(tr!("This isn’t a file or a valid address.").to_owned());
             return;
         }
         if self.engine.is_none() {
@@ -629,7 +630,7 @@ impl<E: Engine> View<E> {
                 }
             }
             Event::Ended(Some(error)) => {
-                self.playing.error = Some(format!("This file can’t be played: {error}"));
+                self.playing.error = Some(tr!("This file can’t be played: {error}", error));
                 self.playing.video = (0.0, 0.0);
             }
             Event::Ended(None) => {}

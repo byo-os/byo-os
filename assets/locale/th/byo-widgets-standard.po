@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing Playing"
+msgstr "ไม่ได้เล่นอยู่"
+
+#: services/widgets/standard/src/apps.rs
+msgid "No Tasks"
+msgstr "ไม่มีงาน"
+
+#: services/widgets/standard/src/apps.rs
+msgid "{count} task"
+msgid_plural "{count} tasks"
+msgstr[0] "{count} งาน"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Failed"
+msgstr "ล้มเหลว"
+
+#: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr "เสร็จแล้ว"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing copied yet"
+msgstr "ยังไม่ได้คัดลอกสิ่งใด"
+
+#: services/widgets/standard/src/apps.rs
+msgid "App {number, number}"
+msgstr "แอป {number, number}"
+
+#. Takes a picture of the whole screen
+#: services/widgets/standard/src/apps.rs
+msgid "Screen"
+msgstr "หน้าจอ"
+
+#. Takes a picture of a selected part of the screen
+#: services/widgets/standard/src/apps.rs
+msgctxt "area"
+msgid "Selection"
+msgstr "ส่วนที่เลือก"
+
+#. Takes a picture of one window
+#: services/widgets/standard/src/apps.rs
+msgid "Window"
+msgstr "หน้าต่าง"
+
+#. A button that starts recording a video of the screen
+#: services/widgets/standard/src/apps.rs
+msgid "Record"
+msgstr "บันทึกวิดีโอ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Recording…"
+msgstr "กำลังบันทึก…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backups aren’t set up"
+msgstr "ยังไม่ได้ตั้งค่าการสำรองข้อมูล"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backing Up…"
+msgstr "กำลังสำรองข้อมูล…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Failed"
+msgstr "สำรองข้อมูลไม่สำเร็จ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Is Old"
+msgstr "ข้อมูลสำรองเก่าแล้ว"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backed Up"
+msgstr "สำรองข้อมูลแล้ว"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Back Up Now"
+msgstr "สำรองข้อมูลเดี๋ยวนี้"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Choose a source for wallpapers in Settings"
+msgstr "เลือกแหล่งที่มาของภาพพื้นหลังในการตั้งค่า"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "New Event"
+msgstr "กิจกรรมใหม่"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All day"
+msgstr "ทั้งวัน"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "No Upcoming Events"
+msgstr "ไม่มีกิจกรรมที่จะมาถึง"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Reminders"
+msgstr "เตือนความจำ"
+
+#. The state of one reminder
+#: services/widgets/standard/src/calendar.rs
+msgid "Overdue"
+msgstr "เลยกำหนด"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All Done"
+msgstr "เสร็จหมดแล้ว"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Week starts on"
+msgstr "วันแรกของสัปดาห์"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Monday"
+msgstr "วันจันทร์"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Sunday"
+msgstr "วันอาทิตย์"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Saturday"
+msgstr "วันเสาร์"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Anchorage"
+msgstr "แองเคอเรจ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Los Angeles"
+msgstr "ลอสแอนเจลิส"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Denver"
+msgstr "เดนเวอร์"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Mexico City"
+msgstr "เม็กซิโกซิตี"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Chicago"
+msgstr "ชิคาโก"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New York"
+msgstr "นิวยอร์ก"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Toronto"
+msgstr "โทรอนโต"
+
+#: services/widgets/standard/src/clock.rs
+msgid "São Paulo"
+msgstr "เซาเปาลู"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Buenos Aires"
+msgstr "บัวโนสไอเรส"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Reykjavík"
+msgstr "เรคยาวิก"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lisbon"
+msgstr "ลิสบอน"
+
+#: services/widgets/standard/src/clock.rs
+msgid "London"
+msgstr "ลอนดอน"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lagos"
+msgstr "ลากอส"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Paris"
+msgstr "ปารีส"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Berlin"
+msgstr "เบอร์ลิน"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Kyiv"
+msgstr "เคียฟ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Cairo"
+msgstr "ไคโร"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Nairobi"
+msgstr "ไนโรบี"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Istanbul"
+msgstr "อิสตันบูล"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dubai"
+msgstr "ดูไบ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Delhi"
+msgstr "เดลี"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dhaka"
+msgstr "ธากา"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Bangkok"
+msgstr "กรุงเทพฯ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Shanghai"
+msgstr "เซี่ยงไฮ้"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Singapore"
+msgstr "สิงคโปร์"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Seoul"
+msgstr "โซล"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Tokyo"
+msgstr "โตเกียว"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Sydney"
+msgstr "ซิดนีย์"
+
+#: services/widgets/standard/src/clock.rs
+msgid "The Day"
+msgstr "วันนั้น"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New Year"
+msgstr "ปีใหม่"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count} day left"
+msgid_plural "{count} days left"
+msgstr[0] "เหลืออีก {count} วัน"
+
+#: services/widgets/standard/src/clock.rs
+msgid "is today"
+msgstr "คือวันนี้"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day since} other {days since}}"
+msgstr "{count, plural, other {วันนับจาก}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day until} other {days until}}"
+msgstr "{count, plural, other {วันก่อนถึง}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Local Time"
+msgstr "เวลาท้องถิ่น"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Show seconds"
+msgstr "แสดงวินาที"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City {number, number}"
+msgstr "เมือง {number, number}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Such as 2027-06-21"
+msgstr "เช่น 2027-06-21"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Orange"
+msgstr "ส้ม"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Blue"
+msgstr "น้ำเงิน"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Green"
+msgstr "เขียว"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Pink"
+msgstr "ชมพู"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City"
+msgstr "เมือง"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Clock face"
+msgstr "หน้าปัดนาฬิกา"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Bluetooth"
+msgstr "บลูทูธ"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "ห้ามรบกวน"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Dark Mode"
+msgstr "โหมดมืด"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Microphone"
+msgstr "ไมโครโฟน"
+
+#: services/widgets/standard/src/controls.rs
+msgid "No sound output"
+msgstr "ไม่มีเอาต์พุตเสียง"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Volume"
+msgstr "ระดับเสียง"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Brightness"
+msgstr "ความสว่าง"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Not Connected"
+msgstr "ไม่ได้เชื่อมต่อ"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Ethernet"
+msgstr "อีเทอร์เน็ต"
+
+#: services/widgets/standard/src/files.rs
+msgid "The folder doesn’t exist"
+msgstr "ไม่มีโฟลเดอร์นี้"
+
+#: services/widgets/standard/src/files.rs
+msgid "{name} is empty"
+msgstr "{name} ว่างเปล่า"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Fully charged"
+msgstr "ชาร์จเต็มแล้ว"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "เสียบปลั๊กอยู่ ไม่ได้ชาร์จ"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} until full"
+msgstr "อีก {time} จึงจะเต็ม"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Charging"
+msgstr "กำลังชาร์จ"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} remaining"
+msgstr "เหลืออีก {time}"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "On battery"
+msgstr "ใช้แบตเตอรี่"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "This computer has no battery"
+msgstr "คอมพิวเตอร์เครื่องนี้ไม่มีแบตเตอรี่"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "No batteries found"
+msgstr "ไม่พบแบตเตอรี่"
+
+#: services/widgets/standard/src/people.rs
+msgid "Add an account in Mail"
+msgstr "เพิ่มบัญชีในแอปเมล"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread email} other {Unread emails}}"
+msgstr "{count, plural, other {อีเมลที่ยังไม่ได้อ่าน}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox"
+msgstr "กล่องขาเข้า"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox · {count, number} unread"
+msgstr "กล่องขาเข้า · ยังไม่ได้อ่าน {count, number} ฉบับ"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Mail"
+msgstr "ไม่มีเมล"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread message} other {Unread messages}}"
+msgstr "{count, plural, other {ข้อความที่ยังไม่ได้อ่าน}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Messages"
+msgstr "ไม่มีข้อความ"
+
+#: services/widgets/standard/src/people.rs
+msgid "In {count} day"
+msgid_plural "In {count} days"
+msgstr[0] "ในอีก {count} วัน"
+
+#: services/widgets/standard/src/people.rs
+msgid "No birthdays soon"
+msgstr "ไม่มีวันเกิดเร็วๆ นี้"
+
+#: services/widgets/standard/src/people.rs
+msgid "{day} · turns {age}"
+msgstr "{day} · ครบ {age} ปี"
+
+#: services/widgets/standard/src/people.rs
+msgid "Birthdays"
+msgstr "วันเกิด"
+
+#: services/widgets/standard/src/people.rs
+msgid "Turns {age}"
+msgstr "ครบ {age} ปี"
+
+#: services/widgets/standard/src/system.rs
+msgid "{used} of {total}"
+msgstr "{used} จาก {total}"
+
+#: services/widgets/standard/src/system.rs
+msgid "{size}/s"
+msgstr "{size}/วินาที"
+
+#: services/widgets/standard/src/system.rs
+msgid "No disks found"
+msgstr "ไม่พบดิสก์"
+
+#: services/widgets/standard/src/system.rs
+msgid "free on {name}"
+msgstr "ว่างบน {name}"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/widgets/standard/src/system.rs
+msgid "{size} free"
+msgstr "ว่าง {size}"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t set today"
+msgstr "วันนี้พระอาทิตย์ไม่ตก"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t rise today"
+msgstr "วันนี้พระอาทิตย์ไม่ขึ้น"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Nobody knows when the sun sets here"
+msgstr "ไม่มีใครรู้ว่าพระอาทิตย์ตกที่นี่เมื่อใด"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunrise"
+msgstr "พระอาทิตย์ขึ้น"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset was at"
+msgstr "พระอาทิตย์ตกเมื่อ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset"
+msgstr "พระอาทิตย์ตก"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Open Weather to turn on forecasts"
+msgstr "เปิดแอปสภาพอากาศเพื่อเปิดใช้พยากรณ์อากาศ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The weather isn’t available"
+msgstr "สภาพอากาศไม่พร้อมใช้งาน"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Add a place in Weather"
+msgstr "เพิ่มสถานที่ในแอปสภาพอากาศ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Same as in the Menu Bar"
+msgstr "เหมือนกับในแถบเมนู"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Location"
+msgstr "สถานที่"
+
+#~ msgid "Selection"
+#~ msgstr "ส่วนที่เลือก"

@@ -1,0 +1,3188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. The verb: shows the files of another device
+#: services/devices/pages/src/actions.rs
+msgid "Open Files"
+msgstr "Buka File"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the files"
+msgstr "Tidak dapat membuka file"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Terminal"
+msgstr "Buka Terminal"
+
+#: services/devices/pages/src/actions.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the terminal"
+msgstr "Tidak dapat membuka terminal"
+
+#. The verb: shows the apps of another device
+#: services/devices/pages/src/actions.rs
+msgid "Open Apps"
+msgstr "Buka Aplikasi"
+
+#: services/devices/pages/src/actions.rs
+msgid "Apps"
+msgstr "Aplikasi"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the apps"
+msgstr "Tidak dapat membuka aplikasi"
+
+#: services/devices/pages/src/actions.rs
+msgid "Show Screen"
+msgstr "Tampilkan Layar"
+
+#: services/devices/pages/src/actions.rs
+msgid "Screen"
+msgstr "Layar"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t show the screen"
+msgstr "Tidak dapat menampilkan layar"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t send the files"
+msgstr "Tidak dapat mengirim file"
+
+#: services/devices/pages/src/actions.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "Gunakan sebagai Trackpad dan Papan Ketik"
+
+#: services/devices/pages/src/actions.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t control this device"
+msgstr "Tidak dapat mengendalikan perangkat ini"
+
+#. Makes the other device play a sound so that it can be found
+#: services/devices/pages/src/actions.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Ring"
+msgstr "Bunyikan"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t ring this device"
+msgstr "Tidak dapat membunyikan perangkat ini"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t unlock this device"
+msgstr "Tidak dapat membuka kunci perangkat ini"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change who can send you files"
+msgstr "Tidak dapat mengubah siapa yang dapat mengirimi Anda file"
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your Name"
+msgstr "Nama Anda"
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. To sign in again, you need another device or a way to recover your account."
+msgstr "File tetap tersimpan di dalamnya. Untuk masuk lagi, Anda memerlukan perangkat lain atau cara untuk memulihkan akun Anda."
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. This is your only device, so you can only sign in again by recovering your account."
+msgstr "File tetap tersimpan di dalamnya. Ini satu-satunya perangkat Anda, jadi Anda hanya dapat masuk lagi dengan memulihkan akun."
+
+#: services/devices/pages/src/acts.rs
+msgid "This is your only device, and recovery isn’t set up. Your account is lost if you sign out. Files stay on this device."
+msgstr "Ini satu-satunya perangkat Anda, dan pemulihan belum disiapkan. Akun Anda akan hilang jika Anda keluar. File tetap ada di perangkat ini."
+
+#: services/devices/pages/src/acts.rs
+msgid "Sign out on this device?"
+msgstr "Keluar dari akun di perangkat ini?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete your account?"
+msgstr "Hapus akun Anda?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices are no longer connected with each other, or with the people that you know. A server forgets everything about you. Files on your devices stay. You can’t undo this."
+msgstr "Perangkat Anda tidak lagi tersambung satu sama lain, atau dengan orang yang Anda kenal. Server melupakan semua tentang Anda. File di perangkat Anda tetap ada. Anda tidak dapat mengurungkan ini."
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete Account"
+msgstr "Hapus Akun"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the email address and password?"
+msgstr "Hapus alamat email dan kata sandi?"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can’t recover your account with them any more. The server forgets both."
+msgstr "Anda tidak dapat lagi memulihkan akun dengan keduanya. Server akan melupakan keduanya."
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t set the passphrase"
+msgstr "Tidak dapat mengatur frasa sandi"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the passphrase for remote access?"
+msgstr "Hapus frasa sandi untuk akses jarak jauh?"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can then only allow a device to control another one at that one itself."
+msgstr "Setelah itu, Anda hanya dapat mengizinkan perangkat mengendalikan perangkat lain di perangkat itu sendiri."
+
+#: services/devices/pages/src/acts.rs
+msgid "Stop using this server?"
+msgstr "Berhenti menggunakan server ini?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices only find each other in the same network then. Trusted people alone may not be enough to recover your account."
+msgstr "Perangkat Anda kemudian hanya dapat saling menemukan di jaringan yang sama. Orang tepercaya saja mungkin tidak cukup untuk memulihkan akun Anda."
+
+#: services/devices/pages/src/acts.rs
+msgid "Refuse the new device?"
+msgstr "Tolak perangkat baru?"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can’t use your account then. Do this if you haven’t lost a device, or don’t know who this is."
+msgstr "Perangkat tersebut tidak akan dapat menggunakan akun Anda. Lakukan ini jika Anda tidak kehilangan perangkat, atau tidak tahu siapa ini."
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/rare.rs
+msgid "Refuse"
+msgstr "Tolak"
+
+#: services/devices/pages/src/acts.rs
+msgid "New List"
+msgstr "Daftar Baru"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Group"
+msgstr "Grup Baru"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Team"
+msgstr "Tim Baru"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Group"
+msgstr "Ganti Nama Grup"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Device"
+msgstr "Ganti Nama Perangkat"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename This Device"
+msgstr "Ganti Nama Perangkat Ini"
+
+#: services/devices/pages/src/acts.rs
+msgid "This person can’t connect to your devices or see when you’re online, and isn’t told. What they have already received stays with them."
+msgstr "Orang ini tidak dapat menyambung ke perangkat Anda atau melihat saat Anda daring, dan tidak diberi tahu. Apa yang sudah diterimanya tetap ada padanya."
+
+#: services/devices/pages/src/acts.rs
+msgid "Block “{title}”?"
+msgstr "Blokir “{title}”?"
+
+#. The verb, on a button: block a person
+#: services/devices/pages/src/acts.rs
+msgid "Block"
+msgstr "Blokir"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change sharing"
+msgstr "Tidak dapat mengubah berbagi"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your other devices, or to the people that you know. Files aren’t changed."
+msgstr "Perangkat tidak dapat lagi menyambung ke perangkat Anda yang lain, atau ke orang yang Anda kenal. File tidak diubah."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove this device from your account?"
+msgstr "Hapus perangkat ini dari akun Anda?"
+
+#: services/devices/pages/src/acts.rs
+msgid "It gets nothing from this device then. Your other devices decide by themselves, so do the same on them."
+msgstr "Perangkat tersebut tidak akan mendapatkan apa pun dari perangkat ini. Perangkat Anda yang lain memutuskan sendiri, jadi lakukan hal yang sama di sana."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}” from your devices?"
+msgstr "Hapus “{name}” dari perangkat Anda?"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your devices, or use your account. Files that are already on it stay there. To add it again, you have to pair it."
+msgstr "Perangkat tidak dapat lagi menyambung ke perangkat Anda, atau menggunakan akun Anda. File yang sudah ada di dalamnya tetap di sana. Untuk menambahkannya lagi, Anda harus memasangkannya."
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices can no longer connect to those of this person. Shared folders are no longer shared, but copies stay with both of you."
+msgstr "Perangkat Anda tidak dapat lagi menyambung ke perangkat orang ini. Folder bersama tidak lagi dibagikan, tetapi salinannya tetap ada pada Anda berdua."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}”?"
+msgstr "Hapus “{name}”?"
+
+#: services/devices/pages/src/acts.rs
+msgid "The people in it stay connected, but can no longer do what only this list allowed."
+msgstr "Orang di dalamnya tetap tersambung, tetapi tidak dapat lagi melakukan apa yang hanya diizinkan oleh daftar ini."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the list “{name}”?"
+msgstr "Hapus daftar “{name}”?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Send to “{name}”"
+msgstr "Kirim ke “{name}”"
+
+#: services/devices/pages/src/answers.rs
+msgid "This address can’t be used. Check it, then try again."
+msgstr "Alamat ini tidak dapat digunakan. Periksa, lalu coba lagi."
+
+#: services/devices/pages/src/answers.rs
+msgid "These words are incorrect. Check them, then try again."
+msgstr "Kata-kata ini salah. Periksa, lalu coba lagi."
+
+#: services/devices/pages/src/answers.rs
+msgid "This server has no account for this recovery kit. Check its address, then try again."
+msgstr "Server ini tidak memiliki akun untuk kit pemulihan ini. Periksa alamatnya, lalu coba lagi."
+
+#: services/devices/pages/src/answers.rs
+msgid "One of these addresses can’t be found. Check them, then try again."
+msgstr "Salah satu alamat ini tidak dapat ditemukan. Periksa, lalu coba lagi."
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t make a recovery kit"
+msgstr "Tidak dapat membuat kit pemulihan"
+
+#: services/devices/pages/src/answers.rs
+msgid "If nobody else helps, they may have to wait until they can use their account."
+msgstr "Jika tidak ada orang lain yang membantu, dia mungkin harus menunggu sebelum dapat menggunakan akunnya."
+
+#: services/devices/pages/src/answers.rs
+msgid "You’ve helped “{name}”"
+msgstr "Anda telah membantu “{name}”"
+
+#: services/devices/pages/src/answers.rs
+msgid "The code has expired. Sign in again."
+msgstr "Kode telah kedaluwarsa. Masuk lagi."
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t choose this person for recovery"
+msgstr "Tidak dapat memilih orang ini untuk pemulihan"
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "The service gave an answer that this app doesn’t understand."
+msgstr "Layanan memberikan jawaban yang tidak dipahami aplikasi ini."
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t change what is allowed"
+msgstr "Tidak dapat mengubah apa yang diizinkan"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t open this"
+msgstr "Tidak dapat membuka ini"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t make this change"
+msgstr "Tidak dapat membuat perubahan ini"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t allow these things without asking. Clear the checkboxes, then try again."
+msgstr "Tidak dapat mengizinkan hal-hal ini tanpa bertanya. Kosongkan kotak centang, lalu coba lagi."
+
+#: services/devices/pages/src/begin.rs
+msgid "Test Server"
+msgstr "Server Uji"
+
+#: services/devices/pages/src/begin.rs
+msgid "Other…"
+msgstr "Lainnya…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Local Account"
+msgstr "Akun Lokal"
+
+#: services/devices/pages/src/begin.rs
+msgid "Provider"
+msgstr "Penyedia"
+
+#: services/devices/pages/src/begin.rs
+msgid "Address of the provider"
+msgstr "Alamat penyedia"
+
+#: services/devices/pages/src/begin.rs
+msgid "Step {step} of {count}"
+msgstr "Langkah {step} dari {count}"
+
+#: services/devices/pages/src/begin.rs
+msgid "e.g. ana"
+msgstr "mis. ana"
+
+#: services/devices/pages/src/begin.rs
+msgid "Only letters from a to z, digits, dots, and dashes"
+msgstr "Hanya huruf a hingga z, angka, titik, dan tanda hubung"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your devices only find each other in the same network."
+msgstr "Perangkat Anda hanya dapat saling menemukan di jaringan yang sama."
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Invitation"
+msgstr "Undangan"
+
+#: services/devices/pages/src/begin.rs
+msgid "New accounts need one here. Ask whoever runs it."
+msgstr "Akun baru memerlukannya di sini. Tanyakan kepada pengelola server."
+
+#: services/devices/pages/src/begin.rs
+msgid "Create Account"
+msgstr "Buat Akun"
+
+#: services/devices/pages/src/begin.rs
+msgid "Choose how you get back in if you lose all of your devices."
+msgstr "Pilih cara untuk masuk kembali jika Anda kehilangan semua perangkat."
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Selesai"
+
+#: services/devices/pages/src/begin.rs
+msgid "You also get a code by email."
+msgstr "Anda juga mendapatkan kode melalui email."
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up…"
+msgstr "Siapkan…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Email and password"
+msgstr "Email dan kata sandi"
+
+#: services/devices/pages/src/begin.rs
+msgid "A page or file for a safe place"
+msgstr "Halaman atau file untuk disimpan di tempat aman"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/paper.rs
+#: services/devices/pages/src/recovery.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Recovery Kit"
+msgstr "Kit Pemulihan"
+
+#: services/devices/pages/src/begin.rs
+msgid "Someone confirms that it’s you"
+msgstr "Seseorang mengonfirmasi bahwa itu memang Anda"
+
+#: services/devices/pages/src/begin.rs
+msgid "Trusted person"
+msgstr "Orang tepercaya"
+
+#. How to get back into an account if all devices are lost
+#: services/devices/pages/src/begin.rs
+msgid "Recovery"
+msgstr "Pemulihan"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share files, the clipboard, and notifications between them."
+msgstr "Bagikan file, papan klip, dan pemberitahuan di antara perangkat."
+
+#: services/devices/pages/src/begin.rs
+msgid "Without a second device, your account is lost if you lose this one."
+msgstr "Tanpa perangkat kedua, akun Anda akan hilang jika perangkat ini hilang."
+
+#: services/devices/pages/src/begin.rs
+msgid "Have it turned on and with you"
+msgstr "Pastikan perangkat itu menyala dan ada bersama Anda"
+
+#: services/devices/pages/src/begin.rs
+msgid "Another device"
+msgstr "Perangkat lain"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Add Device…"
+msgstr "Tambah Perangkat…"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your Devices"
+msgstr "Perangkat Anda"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share folders and calendars, and help each other."
+msgstr "Berbagi folder dan kalender, dan saling membantu."
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up Family"
+msgstr "Siapkan Keluarga"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/family.rs
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/groups.rs
+msgid "Family"
+msgstr "Keluarga"
+
+#: services/devices/pages/src/begin.rs
+msgid "An adult"
+msgstr "Orang dewasa"
+
+#: services/devices/pages/src/begin.rs
+msgid "Has their own account"
+msgstr "Memiliki akun sendiri"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+msgid "A child"
+msgstr "Seorang anak"
+
+#: services/devices/pages/src/begin.rs
+msgid "Adults approve who they get to know"
+msgstr "Orang dewasa menyetujui siapa yang boleh dikenalnya"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your account already has:"
+msgstr "Akun Anda sudah memiliki:"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "People"
+msgstr "Orang"
+
+#: services/devices/pages/src/begin.rs
+msgid "You’re Signed In"
+msgstr "Anda Sudah Masuk"
+
+#: services/devices/pages/src/begin.rs
+msgid "One moment…"
+msgstr "Tunggu sebentar…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A new device wants to use your account"
+msgstr "Sebuah perangkat baru ingin menggunakan akun Anda"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now. It can use your account from {time}."
+msgstr "Tolak, kecuali Anda sendiri yang sedang melakukannya sekarang. Perangkat itu dapat menggunakan akun Anda mulai {time}."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now."
+msgstr "Tolak, kecuali Anda sendiri yang sedang melakukannya sekarang."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse…"
+msgstr "Tolak…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changes to recovery"
+msgstr "Perubahan pada pemulihan"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Trusted people"
+msgstr "Orang tepercaya"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Something else"
+msgstr "Hal lain"
+
+#. The word is in “It counts from tomorrow”.
+#: services/devices/pages/src/draw/account.rs
+msgid "tomorrow"
+msgstr "besok"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on this device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "Diubah di perangkat ini. Berlaku mulai {time}. Tolak jika ini bukan Anda."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on “{device}”. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "Diubah di “{device}”. Berlaku mulai {time}. Tolak jika ini bukan Anda."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on another device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "Diubah di perangkat lain. Berlaku mulai {time}. Tolak jika ini bukan Anda."
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Sign-In and Recovery"
+msgstr "Masuk dan Pemulihan"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Shared Between My Devices"
+msgstr "Dibagikan di Antara Perangkat Saya"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Shared Folders"
+msgstr "Folder Bersama"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "What Adults Decide"
+msgstr "Keputusan Orang Dewasa"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "My devices"
+msgstr "Perangkat saya"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/words.rs
+msgid "This device"
+msgstr "Perangkat ini"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Sign Out…"
+msgstr "Keluar dari Akun…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "This is your only device. If you lose it, you can’t recover your account without a trusted person, a password, or a Recovery Kit."
+msgstr "Ini satu-satunya perangkat Anda. Jika hilang, Anda tidak dapat memulihkan akun tanpa orang tepercaya, kata sandi, atau Kit Pemulihan."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Delete Account…"
+msgstr "Hapus Akun…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ways to recover your account"
+msgstr "Cara memulihkan akun Anda"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not available without a server"
+msgstr "Tidak tersedia tanpa server"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "If you lose all of your devices, you can’t recover your account."
+msgstr "Jika kehilangan semua perangkat, Anda tidak dapat memulihkan akun."
+
+#. A button to choose a passphrase
+#: services/devices/pages/src/draw/account.rs
+msgid "Set…"
+msgstr "Atur…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "On. Anyone who has this page can use your account."
+msgstr "Nyala. Siapa pun yang memiliki halaman ini dapat menggunakan akun Anda."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "They can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "Dia dapat mengonfirmasi bahwa itu memang Anda. Dia tidak dapat melihat file Anda, atau menggunakan akun Anda."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No waiting"
+msgstr "Tanpa menunggu"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} week"
+msgid_plural "{count} weeks"
+msgstr[0] "{count} minggu"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} hari"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery."
+msgstr "Berapa lama perangkat Anda dapat menolak pemulihan."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery. Your server always uses this time."
+msgstr "Berapa lama perangkat Anda dapat menolak pemulihan. Server Anda selalu menggunakan waktu ini."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Waiting time"
+msgstr "Waktu tunggu"
+
+#. {duration} is such as “1 week”, and {time} is when that is the new waiting time.
+#: services/devices/pages/src/draw/account.rs
+msgid "“{duration}” from {time}"
+msgstr "“{duration}” mulai {time}"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A shorter time only counts once the current one has passed."
+msgstr "Waktu yang lebih singkat baru berlaku setelah waktu saat ini berlalu."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Cancel Change"
+msgstr "Batalkan Perubahan"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No server"
+msgstr "Tidak ada server"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/sheets.rs
+#: services/devices/pages/src/words.rs
+msgid "Server"
+msgstr "Server"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Use a Server…"
+msgstr "Gunakan Server…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Even someone who gets a device into your account can’t control the others without it. It is never sent to a server."
+msgstr "Bahkan orang yang berhasil memasukkan perangkat ke akun Anda tidak dapat mengendalikan perangkat lain tanpa frasa ini. Frasa ini tidak pernah dikirim ke server."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Remote access"
+msgstr "Akses jarak jauh"
+
+#. There is a passphrase; the other state is “Not set”
+#: services/devices/pages/src/draw/account.rs
+msgctxt "state"
+msgid "Set"
+msgstr "Sudah diatur"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not set"
+msgstr "Belum diatur"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Passphrase"
+msgstr "Frasa sandi"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ask for it"
+msgstr "Minta frasa sandi"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Can’t find out what is allowed. The service gave no answer that this app understands."
+msgstr "Tidak dapat mengetahui apa yang diizinkan. Layanan tidak memberikan jawaban yang dipahami aplikasi ini."
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What my devices may do here"
+msgstr "Yang boleh dilakukan perangkat saya di sini"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What “{name}” may do here"
+msgstr "Yang boleh dilakukan “{name}” di sini"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What members can do on my devices"
+msgstr "Yang dapat dilakukan anggota di perangkat saya"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "New choices last"
+msgstr "Masa berlaku pilihan baru"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Until changed"
+msgstr "Hingga diubah"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 hour"
+msgstr "1 jam"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 day"
+msgstr "1 hari"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 week"
+msgstr "1 minggu"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "30 days"
+msgstr "30 hari"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Only you decide this. The others don’t see it."
+msgstr "Hanya Anda yang memutuskan ini. Orang lain tidak melihatnya."
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Who this is for"
+msgstr "Untuk siapa ini"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Different for Children…"
+msgstr "Berbeda untuk Anak…"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Members"
+msgstr "Anggota"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Children"
+msgstr "Anak"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "For All My Devices"
+msgstr "Untuk Semua Perangkat Saya"
+
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
+#: services/devices/pages/src/draw/allowed.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/words.rs
+msgid "Until {time}"
+msgstr "Hingga {time}"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used recently"
+msgstr "Baru digunakan"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Managed this device"
+msgstr "Mengelola perangkat ini"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used something else"
+msgstr "Menggunakan hal lain"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Not allowed"
+msgstr "Tidak diizinkan"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Allow…"
+msgstr "Izinkan…"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Guest passes"
+msgstr "Izin tamu"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Waiting for a Trusted Person"
+msgstr "Menunggu Orang Tepercaya"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "They have to enter digits that you tell them."
+msgstr "Dia harus memasukkan angka yang Anda beri tahukan."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Show Digits…"
+msgstr "Tampilkan Angka…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Another Way…"
+msgstr "Gunakan Cara Lain…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You Can Use Your Account From {time}"
+msgstr "Anda Dapat Menggunakan Akun Anda Mulai {time}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "This Device Was Removed"
+msgstr "Perangkat Ini Telah Dihapus"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Your Devices Together"
+msgstr "Gunakan Perangkat Anda Bersama-sama"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can sign in again."
+msgstr "Anda dapat masuk lagi."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Works everywhere, and can be recovered"
+msgstr "Berfungsi di mana saja, dan dapat dipulihkan"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Cloud Account"
+msgstr "Akun Awan"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Only in the same network, without a server"
+msgstr "Hanya di jaringan yang sama, tanpa server"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Set Up for a Child…"
+msgstr "Siapkan untuk Anak…"
+
+#. The state of a device that its owner can’t find
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost"
+msgstr "Hilang"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not confirmed"
+msgstr "Belum dikonfirmasi"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not rejoined"
+msgstr "Belum bergabung kembali"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you have confirmed it here."
+msgstr "Perangkat itu tidak mendapatkan apa pun dari perangkat ini hingga Anda mengonfirmasinya di sini."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Review…"
+msgstr "Tinjau…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm it there. Until then, it doesn’t share anything with this one."
+msgstr "Konfirmasi di sana. Hingga saat itu, perangkat tersebut tidak berbagi apa pun dengan perangkat ini."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Remove This Device…"
+msgstr "Hapus Perangkat Ini…"
+
+#. {list} is what a guest may do there, such as “Play and Print”.
+#: services/devices/pages/src/draw/devices.rs
+msgid "You’re a guest here: {list}"
+msgstr "Anda tamu di sini: {list}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Belongs to {name}"
+msgstr "Milik {name}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Also used by {names}"
+msgstr "Juga digunakan oleh {names}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you confirm it here, at this device. If this wasn’t you, someone else is in your account. Remove it."
+msgstr "Perangkat itu tidak mendapatkan apa pun dari perangkat ini hingga Anda mengonfirmasinya di sini. Jika ini bukan Anda, orang lain ada di akun Anda. Hapus perangkat itu."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm…"
+msgstr "Konfirmasi…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Locked, because it’s lost"
+msgstr "Dikunci, karena hilang"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It’s locked as soon as it is online"
+msgstr "Akan dikunci begitu perangkat daring"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "I Found It"
+msgstr "Sudah Saya Temukan"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "“{device}” hasn’t rejoined"
+msgstr "“{device}” belum bergabung kembali"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/grants.rs
+msgid "Permissions"
+msgstr "Izin"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost Device…"
+msgstr "Perangkat Hilang…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can manage this device"
+msgstr "Anda dapat mengelola perangkat ini"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "What you do is in a log that its users can read."
+msgstr "Apa yang Anda lakukan dicatat dalam log yang dapat dibaca penggunanya."
+
+#. The title of a list of what it can do. The device asks before everything else.
+#: services/devices/pages/src/draw/devices.rs
+msgid "Without asking, “{device}” can"
+msgstr "Tanpa bertanya, “{device}” dapat"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Otherwise, this device asks first."
+msgstr "Selain itu, perangkat ini bertanya terlebih dahulu."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "More…"
+msgstr "Lainnya…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that you manage"
+msgstr "Perangkat yang Anda kelola"
+
+#. {names} are people who use a device, and {state} is such as “Online”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{names}. {state}"
+msgstr "{names}. {state}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that this group knows"
+msgstr "Perangkat yang diketahui grup ini"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Of the others, members only see that there are more."
+msgstr "Untuk perangkat lain, anggota hanya melihat bahwa masih ada yang lain."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What members can do"
+msgstr "Yang dapat dilakukan anggota"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Only you can see this list."
+msgstr "Hanya Anda yang dapat melihat daftar ini."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You’re invited to “{name}”"
+msgstr "Anda diundang ke “{name}”"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Share folders and calendars, and set limits for children."
+msgstr "Berbagi folder dan kalender, serta atur batasan untuk anak."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Add Member…"
+msgstr "Tambah Anggota…"
+
+#. The state of a person who hasn’t joined a group yet
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Invited"
+msgstr "Diundang"
+
+#. {role} is such as “Adult”. It was checked that it’s really this person.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{role}, verified"
+msgstr "{role}, terverifikasi"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone sees the same members"
+msgstr "Semua orang melihat anggota yang sama"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You"
+msgstr "Anda"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone in it sees who else is. What the others can do on your devices is still up to you."
+msgstr "Semua orang di dalamnya melihat siapa saja yang ada di sana. Apa yang dapat dilakukan orang lain di perangkat Anda tetap terserah Anda."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The others see which devices you have."
+msgstr "Orang lain melihat perangkat apa saja yang Anda miliki."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You choose which of your devices the others know."
+msgstr "Anda memilih perangkat mana yang diketahui orang lain."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "As a child, adults in it decide who you get to know outside of it, and you need one of them to leave."
+msgstr "Sebagai anak, orang dewasa di dalamnya memutuskan siapa yang boleh Anda kenal di luar keluarga, dan Anda memerlukan salah satunya untuk keluar."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You always see in Settings what they have decided. Nobody can secretly see your screen, files, or messages."
+msgstr "Anda selalu dapat melihat keputusan mereka di Pengaturan. Tidak ada yang dapat diam-diam melihat layar, file, atau pesan Anda."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You help to decide who the children in it get to know."
+msgstr "Anda ikut memutuskan siapa yang boleh dikenal anak-anak di dalamnya."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You can leave at any time."
+msgstr "Anda dapat keluar kapan saja."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Someone"
+msgstr "Seseorang"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Decline"
+msgstr "Tolak"
+
+#. The button to become a member of a group
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Join"
+msgstr "Bergabung"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept"
+msgstr "Terima"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Create Setup Code…"
+msgstr "Buat Kode Penyiapan…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Family…"
+msgstr "Keluar dari Keluarga…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Team…"
+msgstr "Keluar dari Tim…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Group…"
+msgstr "Keluar dari Grup…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "To leave, make someone else an organizer first."
+msgstr "Untuk keluar, jadikan orang lain penyelenggara terlebih dahulu."
+
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Requests"
+msgstr "Permintaan"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees what you decide."
+msgstr "Anak melihat keputusan Anda."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Update BYO/OS to allow this."
+msgstr "Perbarui BYO/OS untuk mengizinkan ini."
+
+#. Heading of a list of requests of a child that were answered
+#: services/devices/pages/src/draw/groups.rs
+msgid "Decided"
+msgstr "Sudah diputuskan"
+
+#. {what} is such as “Join other groups”, and {time} such as “5 minutes ago” or “on 3 May 2026”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by {name}, {time}."
+msgstr "{what}. Diizinkan oleh {name}, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by {name}, {time}."
+msgstr "{what}. Tidak diizinkan oleh {name}, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by you, {time}."
+msgstr "{what}. Diizinkan oleh Anda, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by you, {time}."
+msgstr "{what}. Tidak diizinkan oleh Anda, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed, {time}."
+msgstr "{what}. Diizinkan, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed, {time}."
+msgstr "{what}. Tidak diizinkan, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What “{name}” can do"
+msgstr "Yang dapat dilakukan “{name}”"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees all of this. If the child is in two families, the stricter answer counts. Someone who can reinstall the device can get around it."
+msgstr "Anak melihat semua ini. Jika anak berada di dua keluarga, jawaban yang lebih ketat yang berlaku. Orang yang dapat menginstal ulang perangkat dapat mengakalinya."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults who decide"
+msgstr "Orang dewasa yang memutuskan"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What you can do"
+msgstr "Yang dapat Anda lakukan"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults can also help you recover your account. They can’t see your screen, files, or messages without this device showing it while it happens."
+msgstr "Orang dewasa juga dapat membantu Anda memulihkan akun. Mereka tidak dapat melihat layar, file, atau pesan Anda tanpa perangkat ini menampilkannya saat itu terjadi."
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Whoever has your code"
+msgstr "Siapa pun yang memiliki kode Anda"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Waiting for an answer"
+msgstr "Menunggu jawaban"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can make administrator changes"
+msgstr "Dapat membuat perubahan sebagai administrator"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees and controls this device"
+msgstr "Melihat dan mengendalikan perangkat ini"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees your screen"
+msgstr "Sedang melihat layar Anda"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Someone sees your screen, for as long as you want."
+msgstr "Seseorang melihat layar Anda, selama yang Anda inginkan."
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help with this device"
+msgstr "Bantuan untuk perangkat ini"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Get Help…"
+msgstr "Dapatkan Bantuan…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help someone else"
+msgstr "Bantu orang lain"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help Someone…"
+msgstr "Bantu Seseorang…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "New Team…"
+msgstr "Tim Baru…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "They can change settings, install apps, and restart this device, also when nobody is here."
+msgstr "Mereka dapat mengubah pengaturan, menginstal aplikasi, dan memulai ulang perangkat ini, juga saat tidak ada orang di sini."
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Who can manage this device"
+msgstr "Siapa yang dapat mengelola perangkat ini"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your device"
+msgstr "Perangkat Anda"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Administrators of this team"
+msgstr "Administrator tim ini"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Nobody"
+msgstr "Tidak ada"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Someone else"
+msgstr "Orang lain"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Enter Setup Code…"
+msgstr "Masukkan Kode Penyiapan…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Allow Management By…"
+msgstr "Izinkan Pengelolaan oleh…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "What administrators did here"
+msgstr "Apa yang dilakukan administrator di sini"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can’t show this"
+msgstr "Tidak dapat menampilkan ini"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Once for each device"
+msgstr "Sekali untuk setiap perangkat"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "After 30 days"
+msgstr "Setelah 30 hari"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Every time"
+msgstr "Setiap kali"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Only at the computer itself"
+msgstr "Hanya di komputer itu sendiri"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "The service for connected devices isn’t running"
+msgstr "Layanan untuk perangkat tersambung tidak berjalan"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Pause sharing with this device"
+msgstr "Jeda berbagi dengan perangkat ini"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "It appears offline to all others, which can still share with each other"
+msgstr "Perangkat ini tampak luring bagi semua yang lain, yang masih dapat saling berbagi"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "For files from someone who isn’t one of your contacts. You’re always asked."
+msgstr "Untuk file dari orang yang bukan salah satu kontak Anda. Anda selalu ditanya."
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Allow for 10 Minutes"
+msgstr "Izinkan Selama 10 Menit"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Receive from anyone nearby"
+msgstr "Terima dari siapa saja di sekitar"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect"
+msgstr "Ingin menyambung"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Needs help"
+msgstr "Memerlukan bantuan"
+
+#. This person has recovered their account
+#: services/devices/pages/src/draw/people.rs
+msgid "Recovered"
+msgstr "Dipulihkan"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New role"
+msgstr "Peran baru"
+
+#. This person was asked to connect, and hasn’t answered yet
+#: services/devices/pages/src/draw/people.rs
+msgid "Asked"
+msgstr "Diminta"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Verified"
+msgstr "Terverifikasi"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Groups"
+msgstr "Grup"
+
+#: services/devices/pages/src/draw/people.rs
+msgctxt "people"
+msgid "Blocked"
+msgstr "Diblokir"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Guest Pass…"
+msgstr "Izin Tamu Baru…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New List…"
+msgstr "Daftar Baru…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Group…"
+msgstr "Grup Baru…"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person…"
+msgstr "Tambah Orang…"
+
+#. The verb, on a button: a guest pass ends now
+#: services/devices/pages/src/draw/people.rs
+msgid "End"
+msgstr "Akhiri"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other device…"
+msgstr "Menunggu perangkat lain…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This is the new device of a child."
+msgstr "Ini adalah perangkat baru seorang anak."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This person wants to connect with you."
+msgstr "Orang ini ingin menyambung dengan Anda."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This device wants to be added to your devices."
+msgstr "Perangkat ini ingin ditambahkan ke perangkat Anda."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Continue…"
+msgstr "Lanjutkan…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept only if you know who this is. They can then see when you’re online, write to you, and ask to send you files."
+msgstr "Terima hanya jika Anda tahu siapa ini. Setelah itu, dia dapat melihat saat Anda daring, menulis kepada Anda, dan meminta untuk mengirimi Anda file."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect with you"
+msgstr "Ingin menyambung dengan Anda"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Block…"
+msgstr "Blokir…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to recover their account"
+msgstr "Ingin memulihkan akunnya"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You’ve confirmed that it’s them. Their other devices can still refuse it."
+msgstr "Anda telah mengonfirmasi bahwa itu memang dia. Perangkatnya yang lain masih dapat menolaknya."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "They have chosen you to confirm that it’s them."
+msgstr "Dia telah memilih Anda untuk mengonfirmasi bahwa itu memang dia."
+
+#. The verb: helps a person to recover their account
+#: services/devices/pages/src/draw/people.rs
+msgid "Help…"
+msgstr "Bantu…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "The account of “{name}” was recovered"
+msgstr "Akun “{name}” telah dipulihkan"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare the numbers with “{name}” again, in person or in a call. Until then, you’re asked about everything."
+msgstr "Bandingkan lagi angkanya dengan “{name}”, secara langsung atau lewat telepon. Hingga saat itu, Anda ditanya tentang segalanya."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare Numbers…"
+msgstr "Bandingkan Angka…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Unblock"
+msgstr "Buka Blokir"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "Diblokir"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Custom Permissions"
+msgstr "Izin Khusus"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Messages and files only"
+msgstr "Hanya pesan dan file"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Also shared folders and printers"
+msgstr "Juga folder bersama dan printer"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Make sure that these are really their devices. You both have to be there, or in a call."
+msgstr "Pastikan bahwa ini memang perangkatnya. Anda berdua harus berada di sana, atau berbicara lewat telepon."
+
+#. The keys of a person haven’t been compared yet
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Not verified"
+msgstr "Belum terverifikasi"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "No contact chosen"
+msgstr "Belum ada kontak yang dipilih"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Name and photo are from a contact"
+msgstr "Nama dan foto berasal dari kontak"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Choose Contact…"
+msgstr "Pilih Kontak…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You can help to recover this account"
+msgstr "Anda dapat membantu memulihkan akun ini"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "If {name} loses all devices, tell them the address of their account ({theirs}) and yours ({yours})."
+msgstr "Jika {name} kehilangan semua perangkat, beri tahu alamat akunnya ({theirs}) dan alamat akun Anda ({yours})."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Only you can see these lists."
+msgstr "Hanya Anda yang dapat melihat daftar ini."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Lists"
+msgstr "Daftar"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t change when the passphrase is asked for"
+msgstr "Tidak dapat mengubah kapan frasa sandi diminta"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t stop the session"
+msgstr "Tidak dapat menghentikan sesi"
+
+#. The role of a person who manages a family
+#: services/devices/pages/src/family.rs
+msgid "Organizer"
+msgstr "Penyelenggara"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also invite and remove people, and change roles."
+msgstr "Juga dapat mengundang dan mengeluarkan orang, serta mengubah peran."
+
+#: services/devices/pages/src/family.rs
+msgid "Adult"
+msgstr "Dewasa"
+
+#: services/devices/pages/src/family.rs
+msgid "Has their own account, and helps to decide for the children."
+msgstr "Memiliki akun sendiri, dan ikut mengambil keputusan untuk anak-anak."
+
+#: services/devices/pages/src/family.rs
+msgid "Child"
+msgstr "Anak"
+
+#: services/devices/pages/src/family.rs
+msgid "Adults approve who they get to know, and who can send them files or see their screen. The child sees these rules."
+msgstr "Orang dewasa menyetujui siapa yang boleh dikenalnya, dan siapa yang dapat mengiriminya file atau melihat layarnya. Anak melihat aturan ini."
+
+#: services/devices/pages/src/family.rs
+msgid "Administrator"
+msgstr "Administrator"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also manage devices that allow it."
+msgstr "Juga dapat mengelola perangkat yang mengizinkannya."
+
+#: services/devices/pages/src/family.rs
+msgid "Member"
+msgstr "Anggota"
+
+#: services/devices/pages/src/family.rs
+msgid "Uses what the team shares."
+msgstr "Menggunakan apa yang dibagikan tim."
+
+#: services/devices/pages/src/family.rs
+msgid "Group"
+msgstr "Grup"
+
+#: services/devices/pages/src/family.rs
+msgid "Team"
+msgstr "Tim"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an organizer} team {{name} invites you to the team “{group}” as an organizer} other {{name} invites you to the group “{group}” as an organizer}}"
+msgstr "{kind, select, family {{name} mengundang Anda ke keluarga “{group}” sebagai penyelenggara} team {{name} mengundang Anda ke tim “{group}” sebagai penyelenggara} other {{name} mengundang Anda ke grup “{group}” sebagai penyelenggara}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an adult} team {{name} invites you to the team “{group}” as an adult} other {{name} invites you to the group “{group}” as an adult}}"
+msgstr "{kind, select, family {{name} mengundang Anda ke keluarga “{group}” sebagai orang dewasa} team {{name} mengundang Anda ke tim “{group}” sebagai orang dewasa} other {{name} mengundang Anda ke grup “{group}” sebagai orang dewasa}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a child} team {{name} invites you to the team “{group}” as a child} other {{name} invites you to the group “{group}” as a child}}"
+msgstr "{kind, select, family {{name} mengundang Anda ke keluarga “{group}” sebagai anak} team {{name} mengundang Anda ke tim “{group}” sebagai anak} other {{name} mengundang Anda ke grup “{group}” sebagai anak}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an administrator} team {{name} invites you to the team “{group}” as an administrator} other {{name} invites you to the group “{group}” as an administrator}}"
+msgstr "{kind, select, family {{name} mengundang Anda ke keluarga “{group}” sebagai administrator} team {{name} mengundang Anda ke tim “{group}” sebagai administrator} other {{name} mengundang Anda ke grup “{group}” sebagai administrator}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a member} team {{name} invites you to the team “{group}” as a member} other {{name} invites you to the group “{group}” as a member}}"
+msgstr "{kind, select, family {{name} mengundang Anda ke keluarga “{group}” sebagai anggota} team {{name} mengundang Anda ke tim “{group}” sebagai anggota} other {{name} mengundang Anda ke grup “{group}” sebagai anggota}}"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an organizer"
+msgstr "Seorang penyelenggara ingin menjadikan Anda penyelenggara"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an adult"
+msgstr "Seorang penyelenggara ingin menjadikan Anda orang dewasa"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a child"
+msgstr "Seorang penyelenggara ingin menjadikan Anda anak"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an administrator"
+msgstr "Seorang penyelenggara ingin menjadikan Anda administrator"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a member"
+msgstr "Seorang penyelenggara ingin menjadikan Anda anggota"
+
+#: services/devices/pages/src/family.rs
+msgid "Get to know people outside the family"
+msgstr "Berkenalan dengan orang di luar keluarga"
+
+#: services/devices/pages/src/family.rs
+msgid "Join other groups"
+msgstr "Bergabung dengan grup lain"
+
+#: services/devices/pages/src/family.rs
+msgid "Leave the family"
+msgstr "Keluar dari keluarga"
+
+#: services/devices/pages/src/family.rs
+msgid "Get files from people outside the family"
+msgstr "Mendapatkan file dari orang di luar keluarga"
+
+#: services/devices/pages/src/family.rs
+msgid "Show their screen to people outside the family"
+msgstr "Menampilkan layarnya kepada orang di luar keluarga"
+
+#: services/devices/pages/src/family.rs
+msgid "Let people outside the family control their devices"
+msgstr "Mengizinkan orang di luar keluarga mengendalikan perangkatnya"
+
+#: services/devices/pages/src/family.rs
+msgid "Ask an adult"
+msgstr "Tanya orang dewasa"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to add “{name}”"
+msgstr "“{child}” ingin menambahkan “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to join “{name}”"
+msgstr "“{child}” ingin bergabung dengan “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "“{child}” ingin keluar dari “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to get files from “{name}”"
+msgstr "“{child}” ingin mendapatkan file dari “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to show their screen to “{name}”"
+msgstr "“{child}” ingin menampilkan layarnya kepada “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to let their devices be controlled by “{name}”"
+msgstr "“{child}” ingin mengizinkan perangkatnya dikendalikan oleh “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants something that this version doesn’t know: “{name}”"
+msgstr "“{child}” menginginkan sesuatu yang tidak dikenal versi ini: “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "Something that this version doesn’t know"
+msgstr "Sesuatu yang tidak dikenal versi ini"
+
+#: services/devices/pages/src/features.rs
+msgid "Ask the first time"
+msgstr "Tanya saat pertama kali"
+
+#. An option in the settings: ask each time
+#: services/devices/pages/src/features.rs
+msgid "Ask"
+msgstr "Tanyakan"
+
+#. Heading: things for everyday life
+#: services/devices/pages/src/features.rs
+msgid "Everyday"
+msgstr "Sehari-hari"
+
+#: services/devices/pages/src/features.rs
+msgid "See when I’m online"
+msgstr "Melihat saat saya daring"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw that you’re online"
+msgstr "Melihat bahwa Anda daring"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me files, links, and text"
+msgstr "Mengirimi saya file, tautan, dan teks"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you something"
+msgstr "Mengirimi Anda sesuatu"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me messages"
+msgstr "Mengirimi saya pesan"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you a message"
+msgstr "Mengirimi Anda pesan"
+
+#: services/devices/pages/src/features.rs
+msgid "Shared clipboard"
+msgstr "Papan klip bersama"
+
+#: services/devices/pages/src/features.rs
+msgid "Passwords are never shared."
+msgstr "Kata sandi tidak pernah dibagikan."
+
+#: services/devices/pages/src/features.rs
+msgid "Used the clipboard"
+msgstr "Menggunakan papan klip"
+
+#: services/devices/pages/src/features.rs
+msgid "Continue on other devices"
+msgstr "Melanjutkan di perangkat lain"
+
+#: services/devices/pages/src/features.rs
+msgid "What you are working on can be continued on them."
+msgstr "Apa yang sedang Anda kerjakan dapat dilanjutkan di perangkat tersebut."
+
+#: services/devices/pages/src/features.rs
+msgid "Continued in an app"
+msgstr "Melanjutkan di sebuah aplikasi"
+
+#: services/devices/pages/src/features.rs
+msgid "Show and answer my notifications"
+msgstr "Menampilkan dan menjawab pemberitahuan saya"
+
+#: services/devices/pages/src/features.rs
+msgid "Showed notifications"
+msgstr "Menampilkan pemberitahuan"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronize settings and themes"
+msgstr "Menyelaraskan pengaturan dan tema"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronized settings"
+msgstr "Menyelaraskan pengaturan"
+
+#: services/devices/pages/src/features.rs
+msgid "Files and printing"
+msgstr "File dan pencetakan"
+
+#: services/devices/pages/src/features.rs
+msgid "Open shared folders"
+msgstr "Membuka folder bersama"
+
+#: services/devices/pages/src/features.rs
+msgid "Only folders that you share with them"
+msgstr "Hanya folder yang Anda bagikan dengannya"
+
+#: services/devices/pages/src/features.rs
+msgid "Opened a shared folder"
+msgstr "Membuka folder bersama"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep shared folders on their devices"
+msgstr "Menyimpan folder bersama di perangkatnya"
+
+#: services/devices/pages/src/features.rs
+msgid "Updated a copy of a shared folder"
+msgstr "Memperbarui salinan folder bersama"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my printers"
+msgstr "Menggunakan printer saya"
+
+#. What a device has done here: “Printed”, in a list of what happened
+#: services/devices/pages/src/features.rs
+msgid "Printed"
+msgstr "Mencetak"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep encrypted backups here"
+msgstr "Menyimpan cadangan terenkripsi di sini"
+
+#: services/devices/pages/src/features.rs
+msgid "You can’t see what is in them."
+msgstr "Anda tidak dapat melihat isinya."
+
+#: services/devices/pages/src/features.rs
+msgid "Stored a backup"
+msgstr "Menyimpan cadangan"
+
+#: services/devices/pages/src/features.rs
+msgid "Search my files"
+msgstr "Mencari file saya"
+
+#: services/devices/pages/src/features.rs
+msgid "Searched your files"
+msgstr "Mencari file Anda"
+
+#: services/devices/pages/src/features.rs
+msgid "Sound and video"
+msgstr "Suara dan video"
+
+#: services/devices/pages/src/features.rs
+msgid "See and control what is playing"
+msgstr "Melihat dan mengontrol apa yang sedang diputar"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled what is playing"
+msgstr "Mengontrol apa yang sedang diputar"
+
+#: services/devices/pages/src/features.rs
+msgid "Play sound and videos here"
+msgstr "Memutar suara dan video di sini"
+
+#: services/devices/pages/src/features.rs
+msgid "Played something here"
+msgstr "Memutar sesuatu di sini"
+
+#: services/devices/pages/src/features.rs
+msgid "Screen and control"
+msgstr "Layar dan kendali"
+
+#: services/devices/pages/src/features.rs
+msgid "See my screen"
+msgstr "Melihat layar saya"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw your screen"
+msgstr "Melihat layar Anda"
+
+#: services/devices/pages/src/features.rs
+msgid "Control the pointer and keyboard"
+msgstr "Mengendalikan penunjuk dan papan ketik"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled the pointer and keyboard"
+msgstr "Mengendalikan penunjuk dan papan ketik"
+
+#: services/devices/pages/src/features.rs
+msgid "Use an app together with me"
+msgstr "Menggunakan aplikasi bersama saya"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an app with you"
+msgstr "Menggunakan aplikasi bersama Anda"
+
+#: services/devices/pages/src/features.rs
+msgid "Use the terminal, apps, and all files"
+msgstr "Menggunakan terminal, aplikasi, dan semua file"
+
+#: services/devices/pages/src/features.rs
+msgid "This allows everything that you can do yourself."
+msgstr "Ini mengizinkan semua yang dapat Anda lakukan sendiri."
+
+#: services/devices/pages/src/features.rs
+msgid "Used the terminal, apps, or files"
+msgstr "Menggunakan terminal, aplikasi, atau file"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my agents"
+msgstr "Menggunakan agen saya"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an agent"
+msgstr "Menggunakan agen"
+
+#. {answer} is what counts if nobody chooses anything, such as “Ask”.
+#: services/devices/pages/src/features.rs
+msgid "{answer} (default)"
+msgstr "{answer} (default)"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow children in “{name}” to do this?"
+msgstr "Selalu izinkan anak di “{name}” melakukan ini?"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow “{name}” to do this?"
+msgstr "Selalu izinkan “{name}” melakukan ini?"
+
+#. {feature} is such as “Use my agents”.
+#: services/devices/pages/src/grants.rs
+msgid "“{feature}” is allowed without asking you, also while you aren’t at this device."
+msgstr "“{feature}” diizinkan tanpa bertanya kepada Anda, juga saat Anda tidak berada di perangkat ini."
+
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/rare.rs
+msgid "Always Allow"
+msgstr "Selalu Izinkan"
+
+#: services/devices/pages/src/grants.rs
+msgid "Account"
+msgstr "Akun"
+
+#: services/devices/pages/src/grants.rs
+msgid "People and Groups"
+msgstr "Orang dan Grup"
+
+#: services/devices/pages/src/grants.rs
+msgid "Help and Management"
+msgstr "Bantuan dan Pengelolaan"
+
+#: services/devices/pages/src/grants.rs
+msgid "This Device"
+msgstr "Perangkat Ini"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” a child in the family?} team {Make “{name}” a child in the team?} other {Make “{name}” a child in the group?}}"
+msgstr "{kind, select, family {Jadikan “{name}” anak dalam keluarga?} team {Jadikan “{name}” anak dalam tim?} other {Jadikan “{name}” anak dalam grup?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "Adults then decide who “{name}” gets to know. “{name}” has to accept this first."
+msgstr "Orang dewasa kemudian memutuskan siapa yang boleh dikenal “{name}”. “{name}” harus menerima ini terlebih dahulu."
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an administrator of the family?} team {Make “{name}” an administrator of the team?} other {Make “{name}” an administrator of the group?}}"
+msgstr "{kind, select, family {Jadikan “{name}” administrator keluarga?} team {Jadikan “{name}” administrator tim?} other {Jadikan “{name}” administrator grup?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then manage devices that allow it, and give out codes for new ones."
+msgstr "“{name}” kemudian dapat mengelola perangkat yang mengizinkannya, dan memberikan kode untuk perangkat baru."
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an organizer of the family?} team {Make “{name}” an organizer of the team?} other {Make “{name}” an organizer of the group?}}"
+msgstr "{kind, select, family {Jadikan “{name}” penyelenggara keluarga?} team {Jadikan “{name}” penyelenggara tim?} other {Jadikan “{name}” penyelenggara grup?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then invite and remove people, and change roles, also yours."
+msgstr "“{name}” kemudian dapat mengundang dan mengeluarkan orang, serta mengubah peran, termasuk peran Anda."
+
+#: services/devices/pages/src/groups.rs
+msgid "Change Role"
+msgstr "Ubah Peran"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the role"
+msgstr "Tidak dapat mengubah peran"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Remove “{name}” from the family?} team {Remove “{name}” from the team?} other {Remove “{name}” from the group?}}"
+msgstr "{kind, select, family {Keluarkan “{name}” dari keluarga?} team {Keluarkan “{name}” dari tim?} other {Keluarkan “{name}” dari grup?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "This counts for everyone in it. “{name}” can no longer open what it shares, but stays one of your contacts."
+msgstr "Ini berlaku untuk semua orang di dalamnya. “{name}” tidak dapat lagi membuka apa yang dibagikan di sana, tetapi tetap menjadi salah satu kontak Anda."
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t join this group"
+msgstr "Tidak dapat bergabung dengan grup ini"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t decline the invitation"
+msgstr "Tidak dapat menolak undangan"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t refuse this role"
+msgstr "Tidak dapat menolak peran ini"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Leave the family “{name}”?} team {Leave the team “{name}”?} other {Leave the group “{name}”?}}"
+msgstr "{kind, select, family {Keluar dari keluarga “{name}”?} team {Keluar dari tim “{name}”?} other {Keluar dari grup “{name}”?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "An adult has to allow this first."
+msgstr "Orang dewasa harus mengizinkan ini terlebih dahulu."
+
+#: services/devices/pages/src/groups.rs
+msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
+msgstr "Anda tidak dapat lagi membuka apa yang dibagikan di sana. Yang lain tetap menjadi kontak Anda. Untuk kembali, seseorang harus mengundang Anda."
+
+#. The button to leave a group of people
+#: services/devices/pages/src/groups.rs
+msgid "Leave"
+msgstr "Keluar"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t answer this"
+msgstr "Tidak dapat menjawab ini"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change what this child can do"
+msgstr "Tidak dapat mengubah apa yang dapat dilakukan anak ini"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the lists"
+msgstr "Tidak dapat mengubah daftar"
+
+#: services/devices/pages/src/management.rs
+msgid "Don’t allow “{name}” to manage this device any more?"
+msgstr "Jangan izinkan “{name}” mengelola perangkat ini lagi?"
+
+#: services/devices/pages/src/management.rs
+msgid "What was changed stays as it is."
+msgstr "Apa yang telah diubah tetap seperti adanya."
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on “{device}”"
+msgstr "Instal aplikasi di “{device}”"
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on {count} device"
+msgid_plural "Install an app on {count} devices"
+msgstr[0] "Instal aplikasi di {count} perangkat"
+
+#: services/devices/pages/src/management.rs
+msgid "Name of the app"
+msgstr "Nama aplikasi"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart “{device}”?"
+msgstr "Mulai ulang “{device}”?"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart {count} device?"
+msgid_plural "Restart {count} devices?"
+msgstr[0] "Mulai ulang {count} perangkat?"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on “{device}”?"
+msgstr "Instal pembaruan di “{device}”?"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on {count} device?"
+msgid_plural "Install updates on {count} devices?"
+msgstr[0] "Instal pembaruan di {count} perangkat?"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Device"
+msgstr "Perangkat Tanpa Nama"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Person"
+msgstr "Orang Tanpa Nama"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Group"
+msgstr "Grup Tanpa Nama"
+
+#: services/devices/pages/src/model.rs
+msgid "someone without a name"
+msgstr "seseorang tanpa nama"
+
+#: services/devices/pages/src/model.rs
+msgid "Friends"
+msgstr "Teman"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Administrator"
+msgstr "Administrator Tanpa Nama"
+
+#: services/devices/pages/src/pairing.rs
+#: services/devices/pages/src/recovery.rs
+msgid "This code is for something else."
+msgstr "Kode ini untuk hal lain."
+
+#: services/devices/pages/src/paper.rs
+msgid "With this page, you can recover your BYO/OS account if you lose all of your devices."
+msgstr "Dengan halaman ini, Anda dapat memulihkan akun BYO/OS jika kehilangan semua perangkat."
+
+#: services/devices/pages/src/paper.rs
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
+msgstr "Di perangkat baru, buka Pengaturan, lalu pilih “Siapkan Akun” dan “Masuk…”."
+
+#: services/devices/pages/src/paper.rs
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "Siapa pun yang memiliki halaman ini dapat menggunakan akun Anda. Simpan di tempat aman, jangan pernah memasukkan isinya di situs web, dan jangan pernah memberitahukannya kepada siapa pun."
+
+#: services/devices/pages/src/paper.rs
+msgid "The same as words:"
+msgstr "Sama, dalam bentuk kata:"
+
+#: services/devices/pages/src/paper.rs
+msgid "Server of the account:"
+msgstr "Server akun:"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t choose this contact"
+msgstr "Tidak dapat memilih kontak ini"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t accept the request"
+msgstr "Tidak dapat menerima permintaan"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t decline the request"
+msgstr "Tidak dapat menolak permintaan"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t unblock this person"
+msgstr "Tidak dapat membuka blokir orang ini"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this device"
+msgstr "Tidak dapat mengganti nama perangkat ini"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this device"
+msgstr "Tidak dapat menghapus perangkat ini"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this person"
+msgstr "Tidak dapat menghapus orang ini"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t block this person"
+msgstr "Tidak dapat memblokir orang ini"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t change your name"
+msgstr "Tidak dapat mengubah nama Anda"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t sign out"
+msgstr "Tidak dapat keluar dari akun"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the group"
+msgstr "Tidak dapat membuat grup"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the list"
+msgstr "Tidak dapat membuat daftar"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this group"
+msgstr "Tidak dapat mengganti nama grup ini"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this"
+msgstr "Tidak dapat mengganti nama ini"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the list"
+msgstr "Tidak dapat menghapus daftar"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t leave this group"
+msgstr "Tidak dapat keluar dari grup ini"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the server"
+msgstr "Tidak dapat menghapus server"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t end management"
+msgstr "Tidak dapat mengakhiri pengelolaan"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the change"
+msgstr "Tidak dapat menolak perubahan"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t delete your account"
+msgstr "Tidak dapat menghapus akun Anda"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the new device"
+msgstr "Tidak dapat menolak perangkat baru"
+
+#: services/devices/pages/src/rare.rs
+msgid "Replace “{name}” with this device?"
+msgstr "Ganti “{name}” dengan perangkat ini?"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{name}” is no longer one of your devices. Files that are on it stay there."
+msgstr "“{name}” tidak lagi menjadi salah satu perangkat Anda. File di dalamnya tetap di sana."
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change this"
+msgstr "Tidak dapat mengubah ini"
+
+#: services/devices/pages/src/rare.rs
+msgid "Removed Device"
+msgstr "Perangkat yang Dihapus"
+
+#: services/devices/pages/src/rare.rs
+msgid "Allow “{name}” to do this?"
+msgstr "Izinkan “{name}” melakukan ini?"
+
+#: services/devices/pages/src/rare.rs
+msgid "This version doesn’t know what it wanted"
+msgstr "Versi ini tidak mengenal apa yang diinginkannya"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{what}”. If you’re asked again, you can decide each time."
+msgstr "“{what}”. Jika ditanya lagi, Anda dapat memutuskan setiap kali."
+
+#: services/devices/pages/src/rare.rs
+msgid "Ask Me Again"
+msgstr "Tanya Saya Lagi"
+
+#: services/devices/pages/src/rare.rs
+msgid "Everything stays as it was before. If you didn’t change this yourself, someone else may be using one of your devices."
+msgstr "Semuanya tetap seperti sebelumnya. Jika bukan Anda yang mengubah ini, orang lain mungkin sedang menggunakan salah satu perangkat Anda."
+
+#: services/devices/pages/src/rare.rs
+msgid "Refuse this change?"
+msgstr "Tolak perubahan ini?"
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change what this group knows"
+msgstr "Tidak dapat mengubah apa yang diketahui grup ini"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Save Recovery Kit"
+msgstr "Simpan Kit Pemulihan"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t print the recovery kit"
+msgstr "Tidak dapat mencetak kit pemulihan"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file isn’t a recovery kit, or was changed. Enter the words instead."
+msgstr "File ini bukan kit pemulihan, atau telah diubah. Masukkan kata-katanya sebagai gantinya."
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file doesn’t say where your account is. Enter the address of your server."
+msgstr "File ini tidak menyebutkan lokasi akun Anda. Masukkan alamat server Anda."
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t choose this person"
+msgstr "Tidak dapat memilih orang ini"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t change the waiting time"
+msgstr "Tidak dapat mengubah waktu tunggu"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t save the recovery kit"
+msgstr "Tidak dapat menyimpan kit pemulihan"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Choose a folder on this device."
+msgstr "Pilih folder di perangkat ini."
+
+#: services/devices/pages/src/recovery.rs
+msgid "This code doesn’t say where your account is. Enter the words and the address of your server."
+msgstr "Kode ini tidak menyebutkan lokasi akun Anda. Masukkan kata-kata dan alamat server Anda."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Play videos and music here"
+msgstr "Memutar video dan musik di sini"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Send files to this device"
+msgstr "Mengirim file ke perangkat ini"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your name"
+msgstr "Nama Anda"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ana Silva"
+msgstr "mis. Ana Silva"
+
+#: services/devices/pages/src/sheets.rs
+msgid "People you connect with see this name."
+msgstr "Orang yang tersambung dengan Anda melihat nama ini."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Another Device"
+msgstr "Perangkat Lain"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter a code that it shows"
+msgstr "Masukkan kode yang ditampilkannya"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Then confirm on a device or by email"
+msgstr "Lalu konfirmasi di perangkat atau melalui email"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you’ve lost all of your devices"
+msgstr "Jika Anda kehilangan semua perangkat"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of your account"
+msgstr "Alamat akun Anda"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Turn on one of your other devices. It asks you to confirm."
+msgstr "Nyalakan salah satu perangkat Anda yang lain. Perangkat itu akan meminta konfirmasi Anda."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm if both show the same numbers:"
+msgstr "Konfirmasi hanya jika keduanya menampilkan angka yang sama:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the other device."
+msgstr "Konfirmasi di perangkat lain."
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Match"
+msgstr "Nomor Cocok"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on Another Device"
+msgstr "Konfirmasi di Perangkat Lain"
+
+#: services/devices/pages/src/sheets.rs
+msgid "I’ve Lost Them…"
+msgstr "Saya Kehilangan Semuanya…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
+msgstr "Masukkan kode yang dikirim ke alamat email Anda. Jika masih memiliki perangkat lain, Anda harus mengonfirmasi perangkat ini di masing-masing perangkat tersebut."
+
+#. A code that one enters to sign in or connect
+#: services/devices/pages/src/sheets.rs
+msgid "Code"
+msgstr "Kode"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Check Your Email"
+msgstr "Periksa Email Anda"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can use your account from {time}."
+msgstr "Anda dapat menggunakan akun Anda mulai {time}."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recover Account"
+msgstr "Pulihkan Akun"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, you can sign in with these on a new one, and enter a code that comes by email."
+msgstr "Jika kehilangan semua perangkat, Anda dapat masuk dengan ini di perangkat baru, lalu memasukkan kode yang dikirim melalui email."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email address"
+msgstr "Alamat email"
+
+#: services/devices/pages/src/sheets.rs
+msgid "New password"
+msgstr "Kata sandi baru"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Repeat the password"
+msgstr "Ulangi kata sandi"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The passwords are different."
+msgstr "Kata sandi tidak sama."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email and Password"
+msgstr "Email dan Kata Sandi"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Password"
+msgstr "Atur Kata Sandi"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the page in front of the camera."
+msgstr "Pegang halaman di depan kamera."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recovering…"
+msgstr "Memulihkan…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Words…"
+msgstr "Masukkan Kata-kata…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open the file that you saved, or enter what is on the page."
+msgstr "Buka file yang Anda simpan, atau masukkan isi halaman."
+
+#: services/devices/pages/src/sheets.rs
+msgid "24 words"
+msgstr "24 kata"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Server of the account"
+msgstr "Server akun"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open File…"
+msgstr "Buka File…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Have the child’s device in front of you."
+msgstr "Siapkan perangkat anak di depan Anda."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Name of the child"
+msgstr "Nama anak"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ben"
+msgstr "mis. Ben"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Child’s Name"
+msgstr "Nama Anak"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Someone wants to recover the account of “{name}”. Call them on a number that you know, or meet them."
+msgstr "Seseorang ingin memulihkan akun “{name}”. Hubungi dia di nomor yang Anda ketahui, atau temui langsung."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if you’re sure that it’s them. Messages can be from someone else, who could then use the account."
+msgstr "Lanjutkan hanya jika Anda yakin itu memang dia. Pesan bisa saja berasal dari orang lain, yang kemudian dapat menggunakan akun tersebut."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The six digits that they tell you"
+msgstr "Enam angka yang diberitahukannya kepada Anda"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Is This “{name}”?"
+msgstr "Apakah Ini “{name}”?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It’s Them"
+msgstr "Ya, Ini Dia"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person opens Settings, chooses General, Help and Management, and Get Help…, and tells you the code. You see their screen once they have agreed."
+msgstr "Orang itu membuka Pengaturan, memilih Umum, Bantuan dan Pengelolaan, lalu Dapatkan Bantuan…, dan memberi tahu Anda kodenya. Anda melihat layarnya setelah dia menyetujui."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Help Someone"
+msgstr "Bantu Seseorang"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other person to allow it…"
+msgstr "Menunggu orang itu mengizinkannya…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An administrator of your team has this code. They can then change settings, install apps, and restart this device, also when nobody is here."
+msgstr "Seorang administrator tim Anda memiliki kode ini. Dia kemudian dapat mengubah pengaturan, menginstal aplikasi, dan memulai ulang perangkat ini, juga saat tidak ada orang di sini."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Setup Code"
+msgstr "Masukkan Kode Penyiapan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your devices also find each other elsewhere. The server sees their network addresses, which of them connect, when, and how much they send. It can’t read what they send, or add a device, unless whoever runs it guesses a password that you have set for your account."
+msgstr "Perangkat Anda juga dapat saling menemukan di tempat lain. Server melihat alamat jaringannya, perangkat mana yang tersambung, kapan, dan berapa banyak yang dikirim. Server tidak dapat membaca apa yang dikirim, atau menambahkan perangkat, kecuali pengelolanya menebak kata sandi yang Anda atur untuk akun Anda."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the server"
+msgstr "Alamat server"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The name and photo of the contact are shown for this person. It doesn’t change what they can do."
+msgstr "Nama dan foto kontak ditampilkan untuk orang ini. Ini tidak mengubah apa yang dapat dilakukannya."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Contact"
+msgstr "Kontak"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose"
+msgstr "Pilih"
+
+#: services/devices/pages/src/sheets.rs
+msgid "No contacts found"
+msgstr "Kontak tidak ditemukan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose Contact"
+msgstr "Pilih Kontak"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever runs the server could try to guess the password. Choose a long one that you don’t use anywhere else."
+msgstr "Pengelola server dapat mencoba menebak kata sandi. Pilih kata sandi panjang yang tidak Anda gunakan di tempat lain."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your other devices are told, and can refuse this until then."
+msgstr "Perangkat Anda yang lain diberi tahu, dan dapat menolaknya hingga saat itu."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The page or file that you’ve kept"
+msgstr "Halaman atau file yang Anda simpan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Trusted Person"
+msgstr "Orang Tepercaya"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They confirm that it’s you"
+msgstr "Dia mengonfirmasi bahwa itu memang Anda"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Call a person you trust, or meet them, and tell them these digits, not in a message. They open Settings, choose People and Groups, and then you."
+msgstr "Hubungi orang yang Anda percaya, atau temui dia, dan beri tahukan angka ini, jangan lewat pesan. Dia membuka Pengaturan, memilih Orang dan Grup, lalu Anda."
+
+#: services/devices/pages/src/sheets.rs
+msgid "You may have to wait after that. Your other devices are told, and can refuse it."
+msgstr "Anda mungkin harus menunggu setelah itu. Perangkat Anda yang lain diberi tahu, dan dapat menolaknya."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The person you trust finds both addresses in Settings: they choose People and Groups, and then you."
+msgstr "Orang yang Anda percaya dapat menemukan kedua alamat di Pengaturan: pilih Orang dan Grup, lalu Anda."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the person you trust"
+msgstr "Alamat orang yang Anda percaya"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for one of their devices to answer…"
+msgstr "Menunggu salah satu perangkatnya menjawab…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, they can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "Jika Anda kehilangan semua perangkat, dia dapat mengonfirmasi bahwa itu memang Anda. Dia tidak dapat melihat file Anda, atau menggunakan akun Anda."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two of them together, or one of them and whoever runs your server, can recover your account, so they could also use it without you. Choose people that you trust."
+msgstr "Dua orang bersama-sama, atau satu orang bersama pengelola server Anda, dapat memulihkan akun Anda, jadi mereka juga dapat menggunakannya tanpa Anda. Pilih orang yang Anda percaya."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person to choose them here."
+msgstr "Tambahkan orang untuk memilihnya di sini."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Adult in “{family}”"
+msgstr "Orang dewasa di “{family}”"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose a Trusted Person"
+msgstr "Pilih Orang Tepercaya"
+
+#: services/devices/pages/src/sheets.rs
+msgid "A child without an account"
+msgstr "Anak tanpa akun"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Can help me recover my account"
+msgstr "Dapat membantu memulihkan akun saya"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two trusted people together, or one and whoever runs your server, can recover your account."
+msgstr "Dua orang tepercaya bersama-sama, atau satu orang dan pengelola server Anda, dapat memulihkan akun Anda."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Member"
+msgstr "Tambah Anggota"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Tell this code only to someone you know. Nobody from a bank, a store, or a software company calls to ask for this."
+msgstr "Beri tahukan kode ini hanya kepada orang yang Anda kenal. Tidak ada pihak bank, toko, atau perusahaan perangkat lunak yang menelepon untuk memintanya."
+
+#: services/devices/pages/src/sheets.rs
+msgid "They go to Settings > General > Help and Management, and choose Help Someone."
+msgstr "Dia membuka Pengaturan > Umum > Bantuan dan Pengelolaan, lalu memilih Bantu Seseorang."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Creating a code…"
+msgstr "Membuat kode…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Or ask"
+msgstr "Atau minta"
+
+#: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "Minta"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Get Help"
+msgstr "Dapatkan Bantuan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the device, go to Settings > General > Help and Management, and choose Enter Setup Code. Your team’s administrators can then manage it. The code can be used for a week, on one device."
+msgstr "Di perangkat tersebut, buka Pengaturan > Umum > Bantuan dan Pengelolaan, lalu pilih Masukkan Kode Penyiapan. Administrator tim Anda kemudian dapat mengelolanya. Kode dapat digunakan selama seminggu, di satu perangkat."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Setup Code"
+msgstr "Kode Penyiapan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever you choose can change settings, install apps, and restart this device, also when nobody is here. You see what they did, and can end this at any time."
+msgstr "Orang yang Anda pilih dapat mengubah pengaturan, menginstal aplikasi, dan memulai ulang perangkat ini, juga saat tidak ada orang di sini. Anda melihat apa yang dilakukannya, dan dapat mengakhirinya kapan saja."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person or another device first."
+msgstr "Tambahkan orang atau perangkat lain terlebih dahulu."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Allow Management"
+msgstr "Izinkan Pengelolaan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device gets the shared folders and backups of the old one, and may do what that was allowed. The old one is removed. Some things are asked again."
+msgstr "Perangkat ini mendapatkan folder bersama dan cadangan dari perangkat lama, dan boleh melakukan apa yang diizinkan untuk perangkat lama. Perangkat lama dihapus. Beberapa hal ditanyakan lagi."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Which one does this device replace?"
+msgstr "Perangkat mana yang digantikan oleh perangkat ini?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Replace a Device"
+msgstr "Ganti Perangkat"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Lost Device"
+msgstr "Perangkat Hilang"
+
+#. The title of a window about a device that someone has lost
+#: services/devices/pages/src/sheets.rs
+msgid "Lost “{device}”"
+msgstr "“{device}” Hilang"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Message on its lock screen"
+msgstr "Pesan di layar kuncinya"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Phone number or message"
+msgstr "Nomor telepon atau pesan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It isn’t online, and is locked as soon as it is."
+msgstr "Perangkat ini sedang luring, dan akan dikunci begitu daring."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Remove from Account…"
+msgstr "Hapus dari Akun…"
+
+#. The verb, such as on a button
+#: services/devices/pages/src/sheets.rs
+msgid "Lock"
+msgstr "Kunci"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever has the pass can do this without being asked who they are. They don’t become one of your contacts."
+msgstr "Siapa pun yang memiliki izin ini dapat melakukannya tanpa ditanya siapa dirinya. Dia tidak menjadi salah satu kontak Anda."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until"
+msgstr "Berlaku hingga"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of today"
+msgstr "Akhir hari ini"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of tomorrow"
+msgstr "Akhir besok"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Guest Pass"
+msgstr "Izin Tamu"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The guest opens Devices, chooses Add Device…, and scans this code, or enters it as text. Everyone who has it can use it."
+msgstr "Tamu membuka Perangkat, memilih Tambah Perangkat…, lalu memindai kode ini, atau memasukkannya sebagai teks. Siapa pun yang memilikinya dapat menggunakannya."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until {time}"
+msgstr "Berlaku hingga {time}"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Copy as Text"
+msgstr "Salin sebagai Teks"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for an answer…"
+msgstr "Menunggu jawaban…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use files, apps and the terminal"
+msgstr "Menggunakan file, aplikasi, dan terminal"
+
+#: services/devices/pages/src/sheets.rs
+msgid "See this screen"
+msgstr "Melihat layar ini"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Control this device"
+msgstr "Mengendalikan perangkat ini"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, “{device}” can:"
+msgstr "Tanpa bertanya, “{device}” dapat:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, the other device can:"
+msgstr "Tanpa bertanya, perangkat lain dapat:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can change this later in Settings."
+msgstr "Anda dapat mengubahnya nanti di Pengaturan."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your child’s device, open Settings, and choose Set Up Account and Set Up for a Child…. Then enter this code."
+msgstr "Di perangkat anak Anda, buka Pengaturan, lalu pilih Siapkan Akun dan Siapkan untuk Anak…. Lalu masukkan kode ini."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your own device, add a child in Settings > Family. Then enter the code that you get."
+msgstr "Di perangkat Anda sendiri, tambahkan anak di Pengaturan > Keluarga. Lalu masukkan kode yang Anda dapatkan."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person chooses Add Person… and Enter Code… in Settings > People and Groups."
+msgstr "Orang itu memilih Tambah Orang… dan Masukkan Kode… di Pengaturan > Orang dan Grup."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code or the address of the other person."
+msgstr "Masukkan kode atau alamat orang itu."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the other device, open Settings, and choose Set Up Account, Sign In…, and Another Device. Never give this code to someone else."
+msgstr "Di perangkat lain, buka Pengaturan, lalu pilih Siapkan Akun, Masuk…, dan Perangkat Lain. Jangan pernah memberikan kode ini kepada orang lain."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On a device with your account, choose Add Device… in Settings > Account. Then enter the code that it shows."
+msgstr "Di perangkat dengan akun Anda, pilih Tambah Perangkat… di Pengaturan > Akun. Lalu masukkan kode yang ditampilkannya."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Both devices have to be in the same network."
+msgstr "Kedua perangkat harus berada di jaringan yang sama."
+
+#: services/devices/pages/src/sheets.rs
+msgid "With different providers, both devices have to be in the same network."
+msgstr "Dengan penyedia yang berbeda, kedua perangkat harus berada di jaringan yang sama."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Compare Numbers"
+msgstr "Bandingkan Angka"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up a Child’s Device"
+msgstr "Siapkan Perangkat Anak"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person"
+msgstr "Tambah Orang"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Device"
+msgstr "Tambah Perangkat"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter your name on the other device."
+msgstr "Masukkan nama Anda di perangkat lain."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Answer the question that this device shows in another window."
+msgstr "Jawab pertanyaan yang ditampilkan perangkat ini di jendela lain."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Their code or address"
+msgstr "Kode atau alamatnya"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Code from the other device"
+msgstr "Kode dari perangkat lain"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Looking for the other device… Both have to be on, and in the same network."
+msgstr "Mencari perangkat lain… Keduanya harus menyala, dan berada di jaringan yang sama."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Show a Code Instead"
+msgstr "Tampilkan Kode Saja"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Code…"
+msgstr "Masukkan Kode…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan Code…"
+msgstr "Pindai Kode…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the code of the other device in front of the camera."
+msgstr "Arahkan kode perangkat lain ke kamera."
+
+#: services/devices/pages/src/sheets.rs
+msgid "QR code"
+msgstr "Kode QR"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan this code there, or copy it as text."
+msgstr "Pindai kode ini di sana, atau salin sebagai teks."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Nearby devices"
+msgstr "Perangkat di sekitar"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An adult has to confirm this on their device."
+msgstr "Orang dewasa harus mengonfirmasi ini di perangkatnya."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the child’s device."
+msgstr "Konfirmasi di perangkat anak."
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” has to confirm this, too."
+msgstr "“{name}” juga harus mengonfirmasi ini."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up this device for a child?"
+msgstr "Siapkan perangkat ini untuk anak?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” and the other adults in the family decide who the child gets to know. The child sees all of that."
+msgstr "“{name}” dan orang dewasa lain di keluarga memutuskan siapa yang boleh dikenal anak ini. Anak melihat semua itu."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up"
+msgstr "Siapkan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add this device to “{name}”?"
+msgstr "Tambahkan perangkat ini ke “{name}”?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if that is you. Your other devices can then use its clipboard and send files to it."
+msgstr "Lanjutkan hanya jika itu Anda. Perangkat Anda yang lain kemudian dapat menggunakan papan klipnya dan mengirim file ke perangkat ini."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device can then do what the pass allows on the other one, until it ends. The other device sees the name of this one."
+msgstr "Perangkat ini kemudian dapat melakukan apa yang diizinkan di perangkat lain, hingga izin berakhir. Perangkat lain melihat nama perangkat ini."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use this guest pass?"
+msgstr "Gunakan izin tamu ini?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use Pass"
+msgstr "Gunakan Izin"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass has ended. Ask for a new one."
+msgstr "Izin tamu ini telah berakhir. Minta yang baru."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Too many devices have used this guest pass. Ask for a new one."
+msgstr "Terlalu banyak perangkat telah menggunakan izin tamu ini. Minta yang baru."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass can’t be used any more. Ask for a new one."
+msgstr "Izin tamu ini tidak dapat digunakan lagi. Minta yang baru."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This took too long. Try again."
+msgstr "Ini terlalu lama. Coba lagi."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This code was used already."
+msgstr "Kode ini sudah digunakan."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The code was entered incorrectly too many times. This is a new one."
+msgstr "Kode terlalu sering salah dimasukkan. Ini kode yang baru."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to the other account?"
+msgstr "Pindahkan perangkat ini ke akun lain?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to {name}’s account?"
+msgstr "Pindahkan perangkat ini ke akun {name}?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if the other device is yours, too. For someone else’s, choose “Add Person” instead."
+msgstr "Lanjutkan hanya jika perangkat lain itu juga milik Anda. Untuk perangkat orang lain, pilih “Tambah Orang”."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The people, groups, and shared folders that you have here come along. The account that this device has now ends if no other device uses it."
+msgstr "Orang, grup, dan folder bersama yang Anda miliki di sini ikut dipindahkan. Akun yang dimiliki perangkat ini sekarang berakhir jika tidak ada perangkat lain yang menggunakannya."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Move"
+msgstr "Jangan Pindahkan"
+
+#. The verb, such as on a button
+#: services/devices/pages/src/sheets.rs
+msgid "Move"
+msgstr "Pindahkan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Does “{name}” see the same numbers? Ask in person or in a call, not in a message."
+msgstr "Apakah “{name}” melihat angka yang sama? Tanyakan secara langsung atau lewat telepon, jangan lewat pesan."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Do both devices show these numbers?"
+msgstr "Apakah kedua perangkat menampilkan angka ini?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Don’t Match"
+msgstr "Nomor Tidak Cocok"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can install apps and updates, and restart it. The child sees this."
+msgstr "Mereka dapat menginstal aplikasi dan pembaruan, serta memulai ulang perangkat. Anak melihat ini."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Let adults manage this device"
+msgstr "Izinkan orang dewasa mengelola perangkat ini"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for a child?"
+msgstr "Siapkan “{name}” untuk anak?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for “{child}”?"
+msgstr "Siapkan “{name}” untuk “{child}”?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The child gets an account of their own, and sees what adults decide. Someone who can reinstall the device can get around these rules."
+msgstr "Anak mendapatkan akunnya sendiri, dan melihat keputusan orang dewasa. Orang yang dapat menginstal ulang perangkat dapat mengakali aturan ini."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Set Up"
+msgstr "Jangan Siapkan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Connect with “{name}”?"
+msgstr "Sambungkan dengan “{name}”?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can see when you’re online, write to you, and ask to send you files. Everything else is asked first, or isn’t allowed."
+msgstr "Dia dapat melihat saat Anda daring, menulis kepada Anda, dan meminta untuk mengirimi Anda file. Hal lainnya ditanyakan terlebih dahulu, atau tidak diizinkan."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Connect"
+msgstr "Jangan Sambungkan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add “{name}” to your devices?"
+msgstr "Tambahkan “{name}” ke perangkat Anda?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only add a device that is yours, and in front of you."
+msgstr "Hanya tambahkan perangkat milik Anda yang ada di depan Anda."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Add"
+msgstr "Jangan Tambahkan"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm it if you have added it yourself. It then gets your messages, clipboard and shared settings from this device."
+msgstr "Konfirmasi hanya jika Anda sendiri yang menambahkannya. Perangkat itu kemudian mendapatkan pesan, papan klip, dan pengaturan bersama Anda dari perangkat ini."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm “{name}”?"
+msgstr "Konfirmasi “{name}”?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+#: services/devices/pages/src/state.rs
+msgid "Nobody has approved this in time. Sign in again."
+msgstr "Tidak ada yang menyetujui ini tepat waktu. Masuk lagi."
+
+#: services/devices/pages/src/steps.rs
+msgid "Enter an address such as devices.example.org."
+msgstr "Masukkan alamat seperti devices.example.org."
+
+#: services/devices/pages/src/steps.rs
+msgid "Open Recovery Kit"
+msgstr "Buka Kit Pemulihan"
+
+#: services/devices/pages/src/steps.rs
+msgid "Remove “{device}” from your account?"
+msgstr "Hapus “{device}” dari akun Anda?"
+
+#: services/devices/pages/src/steps.rs
+msgid "It can’t connect to your devices any more, and loses everything that is synchronized. You can’t ring or lock this device afterwards."
+msgstr "Perangkat ini tidak dapat lagi menyambung ke perangkat Anda, dan kehilangan semua yang diselaraskan. Setelah itu, Anda tidak dapat membunyikan atau mengunci perangkat ini."
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Status"
+msgstr "Tampilkan Status"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Logs"
+msgstr "Tampilkan Log"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Logs"
+msgstr "Log"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Updates"
+msgstr "Instal Pembaruan"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Apps may close, and the device may have to be restarted afterward."
+msgstr "Aplikasi mungkin ditutup, dan perangkat mungkin harus dimulai ulang setelahnya."
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install App…"
+msgstr "Instal Aplikasi…"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install App"
+msgstr "Instal Aplikasi"
+
+#: services/devices/pages/src/tasks.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "Kunci Layar"
+
+#: services/devices/pages/src/tasks.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Mulai Ulang"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Whoever uses the device can lose what isn’t saved."
+msgstr "Siapa pun yang menggunakan perangkat ini dapat kehilangan apa yang belum disimpan."
+
+#: services/devices/pages/src/words.rs
+msgid "Laptop"
+msgstr "Laptop"
+
+#: services/devices/pages/src/words.rs
+msgid "Desktop computer"
+msgstr "Komputer desktop"
+
+#: services/devices/pages/src/words.rs
+msgid "Tablet"
+msgstr "Tablet"
+
+#: services/devices/pages/src/words.rs
+msgid "TV"
+msgstr "TV"
+
+#: services/devices/pages/src/words.rs
+msgid "a long time ago"
+msgstr "sudah lama"
+
+#. When something was, such as after “Last seen”
+#: services/devices/pages/src/words.rs
+msgid "on {date}"
+msgstr "pada {date}"
+
+#: services/devices/pages/src/words.rs
+msgid "As a guest"
+msgstr "Sebagai tamu"
+
+#: services/devices/pages/src/words.rs
+msgid "Online"
+msgstr "Daring"
+
+#. The state of a device
+#: services/devices/pages/src/words.rs
+msgid "Asleep"
+msgstr "Tidur"
+
+#. “Last seen 5 minutes ago” or “Last seen on 3 May 2026”
+#: services/devices/pages/src/words.rs
+msgid "Last seen {time}"
+msgstr "Terakhir terlihat {time}"
+
+#: services/devices/pages/src/words.rs
+msgid "Offline"
+msgstr "Luring"
+
+#: services/devices/pages/src/words.rs
+msgid "Local network only"
+msgstr "Hanya jaringan lokal"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect without a valid invitation"
+msgstr "Tidak dapat menyambung tanpa undangan yang valid"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect"
+msgstr "Tidak dapat menyambung"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with email and password"
+msgstr "“{device}” ditambahkan dengan email dan kata sandi"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with the help of a trusted person"
+msgstr "“{device}” ditambahkan dengan bantuan orang tepercaya"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with a recovery kit"
+msgstr "“{device}” ditambahkan dengan kit pemulihan"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added without your other devices"
+msgstr "“{device}” ditambahkan tanpa perangkat Anda yang lain"
+
+#: services/devices/pages/src/words.rs
+msgid "Something went wrong. Try again."
+msgstr "Terjadi kesalahan. Coba lagi."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device didn’t allow this."
+msgstr "Perangkat lain tidak mengizinkan ini."
+
+#: services/devices/pages/src/words.rs
+msgid "The service for this isn’t running."
+msgstr "Layanan untuk ini tidak berjalan."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "Perangkat lain terkunci. Buka kuncinya, lalu coba lagi."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "Perangkat lain sedang sibuk. Coba lagi sebentar lagi."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device can’t be reached. Make sure that it is on and connected to a network."
+msgstr "Perangkat lain tidak dapat dijangkau. Pastikan perangkat tersebut menyala dan tersambung ke jaringan."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is asleep."
+msgstr "Perangkat lain sedang tidur."
+
+#: services/devices/pages/src/words.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "Kode telah kedaluwarsa. Buat yang baru di perangkat lain."
+
+#: services/devices/pages/src/words.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "Kode ini sudah digunakan. Buat yang baru di perangkat lain."
+
+#: services/devices/pages/src/words.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "Kode ini salah. Periksa, lalu coba lagi."
+
+#: services/devices/pages/src/words.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "Kode terlalu sering salah dimasukkan. Buat yang baru di perangkat lain."
+
+#: services/devices/pages/src/words.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "Kode ini untuk hal lain. Kode untuk perangkat Anda sendiri berbeda dengan kode untuk orang."
+
+#: services/devices/pages/src/words.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "Angka tidak cocok, jadi tidak ada yang disambungkan. Seseorang di jaringan ini mungkin sedang mengganggu."
+
+#: services/devices/pages/src/words.rs
+msgid "This was canceled on the other device."
+msgstr "Ini dibatalkan di perangkat lain."
+
+#: services/devices/pages/src/words.rs
+msgid "The connection was lost. Try again."
+msgstr "Sambungan terputus. Coba lagi."
+
+#: services/devices/pages/src/words.rs
+msgid "This device was reported as lost."
+msgstr "Perangkat ini dilaporkan hilang."
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody answered. Try again."
+msgstr "Tidak ada yang menjawab. Coba lagi."
+
+#: services/devices/pages/src/words.rs
+msgid "You’re already connected with this device."
+msgstr "Anda sudah tersambung dengan perangkat ini."
+
+#: services/devices/pages/src/words.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "Kode ini berasal dari perangkat ini. Masukkan di perangkat lain."
+
+#: services/devices/pages/src/words.rs
+msgid "Both devices have an account already. Open Devices on one of them, and choose “Remove This Device…”, then try again."
+msgstr "Kedua perangkat sudah memiliki akun. Buka Perangkat di salah satunya, pilih “Hapus Perangkat Ini…”, lalu coba lagi."
+
+#: services/devices/pages/src/words.rs
+msgid "Neither device has an account yet. Try again, and enter your name on one of them."
+msgstr "Kedua perangkat belum memiliki akun. Coba lagi, dan masukkan nama Anda di salah satunya."
+
+#: services/devices/pages/src/words.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "Kode pendek hanya berfungsi di jaringan yang sama tanpa server. Gunakan kode QR atau teksnya."
+
+#: services/devices/pages/src/words.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "Perangkat ini belum siap untuk ini. Coba lagi sebentar lagi."
+
+#: services/devices/pages/src/words.rs
+msgid "This is no longer available."
+msgstr "Ini tidak lagi tersedia."
+
+#: services/devices/pages/src/words.rs
+msgid "This is too large to be sent."
+msgstr "Ini terlalu besar untuk dikirim."
+
+#: services/devices/pages/src/words.rs
+msgid "The server has no more room for this."
+msgstr "Server tidak memiliki ruang lagi untuk ini."
+
+#: services/devices/pages/src/words.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "Nama ini tidak dapat digunakan. Pilih nama lain."
+
+#: services/devices/pages/src/words.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "Nama ini sudah digunakan orang lain. Pilih nama lain."
+
+#: services/devices/pages/src/words.rs
+msgid "This server requires an invitation. Ask the person who runs it for one."
+msgstr "Server ini memerlukan undangan. Minta kepada pengelolanya."
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "Tidak ada yang memiliki alamat ini. Periksa, lalu coba lagi."
+
+#: services/devices/pages/src/words.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "Alamat ini mengarah ke orang yang berbeda dari sebelumnya. Tanyakan kepada orangnya apakah itu benar."
+
+#: services/devices/pages/src/words.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "Orang ini tidak memilih Anda sebagai orang tepercaya."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device hasn’t confirmed this one. Confirm it there, then try again."
+msgstr "Perangkat lain belum mengonfirmasi perangkat ini. Konfirmasi di sana, lalu coba lagi."
+
+#: services/devices/pages/src/words.rs
+msgid "Set a passphrase for remote access first."
+msgstr "Atur frasa sandi untuk akses jarak jauh terlebih dahulu."
+
+#: services/devices/pages/src/words.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "Orang di sana bukan administrator perangkat tersebut."
+
+#: services/devices/pages/src/words.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "Perangkat ini tidak mengizinkan Anda mengelolanya."
+
+#: services/devices/pages/src/words.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "Aturan keluarga atau grup Anda tidak mengizinkan ini."
+
+#: services/devices/pages/src/words.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "Orang dewasa harus mengizinkan ini terlebih dahulu. Permintaan sudah dikirim."
+
+#: services/devices/pages/src/words.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "Kata sandi ini terlalu mudah ditebak. Pilih yang lebih panjang."
+
+#: services/devices/pages/src/words.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "Alamat atau kata sandi salah. Periksa keduanya, lalu coba lagi."
+
+#: services/devices/pages/src/words.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "Server ini tidak mengizinkan siapa pun masuk dengan kata sandi."
+
+#: services/devices/pages/src/words.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "Anda satu-satunya penyelenggara. Jadikan orang lain penyelenggara terlebih dahulu."
+
+#: services/devices/pages/src/words.rs
+msgid "One of your devices has refused this."
+msgstr "Salah satu perangkat Anda telah menolak ini."
+
+#: services/devices/pages/src/words.rs
+msgid "No app can open this."
+msgstr "Tidak ada aplikasi yang dapat membuka ini."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device isn’t responding."
+msgstr "Perangkat lain tidak merespons."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "Perangkat lain memiliki versi BYO/OS yang berbeda. Perbarui keduanya, lalu coba lagi."
+
+#~ msgid "Restart"
+#~ msgstr "Mulai Ulang"
+
+#~ msgid "Set"
+#~ msgstr "Diatur"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Kunci Layar"
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "Di perangkat baru, buka Pengaturan, lalu pilih \"Siapkan Akun\" dan \"Masuk…\"."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "Siapa pun yang memiliki halaman ini dapat menggunakan akun Anda. Simpan di tempat aman, jangan pernah"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "memasukkan isinya di situs web, dan jangan pernah memberitahukannya kepada siapa pun."
+
+#~ msgid "Install Pages…"
+#~ msgstr "Instal Aplikasi…"
+
+#~ msgid "Install Pages"
+#~ msgstr "Instal Aplikasi"

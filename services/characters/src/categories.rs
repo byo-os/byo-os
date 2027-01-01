@@ -2,6 +2,7 @@
 
 use crate::data::{DATA, Item};
 use crate::used::Used;
+use byo_kit::{tr, tr_later, tr_now};
 
 pub const RECENT: &str = "recent";
 pub const FAVORITES: &str = "favorites";
@@ -13,7 +14,7 @@ pub const SMILEYS: &str = "emoji-smileys";
 pub struct Category {
     pub id: String,
     pub label: String,
-    /// The heading that it is below
+    /// The heading that it is below, in English, as it is also a key
     pub group: &'static str,
     /// A character that stands for it, or nothing
     pub glyph: String,
@@ -21,15 +22,17 @@ pub struct Category {
 
 /// The groups of emoji in the order of the table, with what they are called here
 static EMOJI: [(&str, &str, &str); 9] = [
-    ("smileys", "Smileys and Emotion", "😀"),
-    ("people", "People and Body", "👋"),
-    ("nature", "Animals and Nature", "🐻"),
-    ("food", "Food and Drink", "🍔"),
-    ("travel", "Travel and Places", "🚗"),
-    ("activities", "Activities", "⚽"),
-    ("objects", "Objects", "💡"),
-    ("signs", "Symbols and Signs", "🔣"),
-    ("flags", "Flags", "🏁"),
+    ("smileys", tr_later!("Smileys and Emotion"), "😀"),
+    ("people", tr_later!("People and Body"), "👋"),
+    ("nature", tr_later!("Animals and Nature"), "🐻"),
+    ("food", tr_later!("Food and Drink"), "🍔"),
+    ("travel", tr_later!("Travel and Places"), "🚗"),
+    // Translators: A group of emoji, such as sports and games
+    ("activities", tr_later!("Activities"), "⚽"),
+    ("objects", tr_later!("Objects"), "💡"),
+    ("signs", tr_later!("Symbols and Signs"), "🔣"),
+    // Translators: A group of emoji: flags of countries
+    ("flags", tr_later!("Flags"), "🏁"),
 ];
 
 /// What most people look for, in this order
@@ -81,7 +84,7 @@ type Kind = (&'static str, &'static str, &'static str, &'static [Rule]);
 static KINDS: [Kind; 16] = [
     (
         "arrows",
-        "Arrows",
+        tr_later!("Arrows"),
         "→",
         &[
             (0x2190, 0x21ff, any),
@@ -91,17 +94,22 @@ static KINDS: [Kind; 16] = [
             (0x1f800, 0x1f8ff, any),
         ],
     ),
-    ("math", "Math", "∑", &[(0, 0x1cfff, is_math)]),
-    ("currency", "Currency", "€", &[(0, 0x1ffff, is_currency)]),
+    ("math", tr_later!("Math"), "∑", &[(0, 0x1cfff, is_math)]),
+    (
+        "currency",
+        tr_later!("characters", "Currency"),
+        "€",
+        &[(0, 0x1ffff, is_currency)],
+    ),
     (
         "punctuation",
-        "Punctuation",
+        tr_later!("Punctuation"),
         "§",
         &[(0, 0x1ffff, is_punctuation)],
     ),
     (
         "numbers",
-        "Numbers",
+        tr_later!("Numbers"),
         "½",
         &[
             (0xb2, 0xb3, any),
@@ -116,7 +124,7 @@ static KINDS: [Kind; 16] = [
     ),
     (
         "letterlike",
-        "Letterlike Symbols",
+        tr_later!("Letterlike Symbols"),
         "ℝ",
         &[
             (0x2100, 0x214f, any),
@@ -126,7 +134,7 @@ static KINDS: [Kind; 16] = [
     ),
     (
         "shapes",
-        "Shapes",
+        tr_later!("Shapes"),
         "▲",
         &[
             (0x25a0, 0x25ff, any),
@@ -137,7 +145,7 @@ static KINDS: [Kind; 16] = [
     ),
     (
         "stars",
-        "Stars and Ornaments",
+        tr_later!("Stars and Ornaments"),
         "✶",
         &[
             (0x2600, 0x2653, any),
@@ -150,13 +158,14 @@ static KINDS: [Kind; 16] = [
     ),
     (
         "technical",
-        "Technical",
+        // Translators: A category of characters, such as ⌘
+        tr_later!("Technical"),
         "⌘",
         &[(0x2300, 0x23ff, any), (0x2400, 0x245f, any)],
     ),
     (
         "lines",
-        "Lines and Blocks",
+        tr_later!("Lines and Blocks"),
         "┼",
         &[
             (0x2500, 0x259f, any),
@@ -166,13 +175,13 @@ static KINDS: [Kind; 16] = [
     ),
     (
         "music",
-        "Music",
+        tr_later!("Music"),
         "♫",
         &[(0x2669, 0x266f, any), (0x1d100, 0x1d1ff, any)],
     ),
     (
         "games",
-        "Games",
+        tr_later!("Games"),
         "♞",
         &[
             (0x2654, 0x265f, any),
@@ -181,10 +190,15 @@ static KINDS: [Kind; 16] = [
             (0x1f000, 0x1f0ff, any),
         ],
     ),
-    ("braille", "Braille", "⠿", &[(0x2800, 0x28ff, any)]),
+    (
+        "braille",
+        tr_later!("Braille"),
+        "⠿",
+        &[(0x2800, 0x28ff, any)],
+    ),
     (
         "phonetics",
-        "Phonetics",
+        tr_later!("Phonetics"),
         "ə",
         &[
             (0x250, 0x2ff, any),
@@ -195,13 +209,13 @@ static KINDS: [Kind; 16] = [
     ),
     (
         "accents",
-        "Combining Accents",
+        tr_later!("Combining Accents"),
         "ö",
         &[(0x300, 0x1ffff, is_accent)],
     ),
     (
         "spaces",
-        "Spaces and Invisible Characters",
+        tr_later!("Spaces and Invisible Characters"),
         "␣",
         &[(0, 0xe0fff, is_space)],
     ),
@@ -239,13 +253,15 @@ pub fn all() -> Vec<Category> {
         glyph: glyph.to_owned(),
     };
     let mut all = vec![
-        one(RECENT, "Recently Used", "", "🕘"),
-        one(FAVORITES, "Favorites", "", "⭐"),
+        one(RECENT, tr!("Recently Used"), "", "🕘"),
+        one(FAVORITES, tr!("Favorites"), "", "⭐"),
     ];
-    all.extend(EMOJI.map(|(id, label, glyph)| one(&format!("emoji-{id}"), label, "Emoji", glyph)));
-    all.push(one(SYMBOLS, "Common Symbols", "Symbols", "★"));
+    all.extend(
+        EMOJI.map(|(id, label, glyph)| one(&format!("emoji-{id}"), tr_now!(label), "Emoji", glyph)),
+    );
+    all.push(one(SYMBOLS, tr!("Common Symbols"), "Symbols", "★"));
     let kinds = KINDS.iter();
-    all.extend(kinds.map(|(id, label, glyph, _)| one(id, label, "Symbols", glyph)));
+    all.extend(kinds.map(|(id, label, glyph, _)| one(id, tr_now!(label), "Symbols", glyph)));
     let scripts = DATA.scripts.iter();
     let scripts = scripts.filter(|s| !matches!(s.name, "Common" | "Inherited"));
     all.extend(scripts.map(|script| {

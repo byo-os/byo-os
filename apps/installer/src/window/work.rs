@@ -1,5 +1,6 @@
 //! What needs more rights than the window has, and what it has to remember until the session has started again.
 
+use byo_kit::tr;
 use std::io::{BufRead as _, BufReader, Read as _, Write as _};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -33,7 +34,12 @@ fn run(plan: &str, inputs: &Sender<Input>) -> Result<(), String> {
     let mut command = program();
     command.arg("--install").stdin(Stdio::piped());
     command.stdout(Stdio::piped()).stderr(Stdio::piped());
-    let wrong = |e| format!("The installer can’t be started: {e}");
+    let wrong = |e: std::io::Error| {
+        tr!(
+            "The installer can’t be started: {reason}",
+            reason = e.to_string()
+        )
+    };
     let mut child = command.spawn().map_err(wrong)?;
     if let Some(mut stdin) = child.stdin.take() {
         // If it has ended already, it says why.
@@ -56,7 +62,7 @@ fn run(plan: &str, inputs: &Sender<Input>) -> Result<(), String> {
     }
     match child.wait() {
         Ok(status) if status.success() => Ok(()),
-        _ if text.trim().is_empty() => Err("The installation ended unexpectedly.".to_owned()),
+        _ if text.trim().is_empty() => Err(tr!("The installation ended unexpectedly.").to_owned()),
         _ => Err(plain::lines(text.trim(), 1000)),
     }
 }

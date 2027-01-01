@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo::tree::ObjectTree;
 use byo_kit::objects::{is, text};
+use byo_kit::{tr, trc};
 
 use crate::Object;
 use crate::draw::{Look, Part, quote};
@@ -118,23 +119,29 @@ fn battery_icon(battery: &Object) -> &'static str {
     }
 }
 
+/// How full it is, for people
+fn level_text(battery: &Object) -> String {
+    let level: f64 = text(battery, "level").parse().unwrap_or(0.0);
+    byo_kit::formats::percent(level / 100.0)
+}
+
 /// How long the battery lasts or takes, for people
 pub fn battery_text(battery: &Object) -> String {
     let time = text(battery, "left").parse::<f64>().ok().map(|s| {
         let minutes = (s / 60.0).round() as u64;
         match (minutes / 60, minutes % 60) {
-            (0, m) => format!("{m} min"),
-            (h, 0) => format!("{h} h"),
-            (h, m) => format!("{h} h {m} min"),
+            (0, minutes) => tr!("{minutes} min", minutes),
+            (hours, 0) => tr!("{hours} h", hours),
+            (hours, minutes) => tr!("{hours} h {minutes} min", hours, minutes),
         }
     });
     match (text(battery, "state"), time) {
-        ("charging", Some(time)) => format!("{time} until full"),
-        ("charging", None) => "Charging".to_owned(),
-        ("full", _) => "Fully charged".to_owned(),
-        ("holding", _) => "Plugged in, not charging".to_owned(),
-        (_, Some(time)) => format!("{time} remaining"),
-        (_, None) => "On battery power".to_owned(),
+        ("charging", Some(time)) => tr!("{time} until full", time),
+        ("charging", None) => tr!("Charging").to_owned(),
+        ("full", _) => tr!("Fully charged").to_owned(),
+        ("holding", _) => tr!("Plugged in, not charging").to_owned(),
+        (_, Some(time)) => tr!("{time} remaining", time),
+        (_, None) => tr!("On battery power").to_owned(),
     }
 }
 
@@ -267,14 +274,17 @@ pub fn is_low(battery: &Object) -> bool {
 /// What the button can have icons for on this computer: names in the settings and for people, and an icon
 pub fn icons(tree: &ObjectTree) -> Vec<(&'static str, &'static str, &'static str)> {
     let has_network = network(tree).is_some() || radio(tree, "wifi").is_some();
-    let network = ("network", "Network", "sf:wifi fd:network-wireless");
+    let network = ("network", tr!("Network"), "sf:wifi fd:network-wireless");
     let sound = "sf:speaker.wave.2.fill fd:audio-volume-medium";
     let battery = "sf:battery.100 fd:battery-full";
     let all = [
         (network, has_network),
-        (("sound", "Sound", sound), device(tree, "output").is_some()),
         (
-            ("battery", "Battery", battery),
+            ("sound", tr!("Sound"), sound),
+            device(tree, "output").is_some(),
+        ),
+        (
+            ("battery", tr!("Battery"), battery),
             first(tree, "battery").is_some(),
         ),
     ];
@@ -327,10 +337,10 @@ pub fn button(
         let _ = writeln!(inside, "+icon ctl-i{i} name=\"{icon}\" size=18");
     }
     if let Some(battery) = battery.filter(|b| is_low(b)) {
-        let level = text(battery, "level");
         let _ = writeln!(
             inside,
-            "+text ctl-low content=\"{level}%\" class=\"text-xs text-red-500\""
+            "+text ctl-low content={} class=\"text-xs text-red-500\"",
+            quote(&level_text(battery))
         );
     }
     let back = if controls.is_open { look.button } else { "" };
@@ -393,10 +403,10 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
         let is_on = is(wifi, "on");
         let used = used.filter(|n| text(n, "kind") == "wifi");
         let note = match used.map(|n| (text(n, "name"), text(n, "state"))) {
-            _ if !is_on => "Off".to_owned(),
-            Some((name, "connecting")) => format!("Connecting to {name}…"),
+            _ if !is_on => tr!("Off").to_owned(),
+            Some((name, "connecting")) => tr!("Connecting to {name}…", name),
             Some((name, _)) => name.to_owned(),
-            None => "Not connected".to_owned(),
+            None => tr!("Not connected").to_owned(),
         };
         let icon = match is_on {
             true => "sf:wifi fd:network-wireless",
@@ -410,19 +420,19 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
         let used = devices.filter(|d| text(d, "state") == "connected");
         let used: Vec<_> = used.map(|d| text(d, "name")).collect();
         let note = match used.is_empty() {
-            _ if !is_on => "Off".to_owned(),
-            true => "On".to_owned(),
-            false => used.join(", "),
+            _ if !is_on => tr!("Off").to_owned(),
+            true => tr!("On").to_owned(),
+            false => byo_kit::formats::list(&used),
         };
         let icon = "fd:bluetooth sf:wave.3.right";
-        radios += &switch("ctl-bluetooth", icon, "Bluetooth", &note, is_on, look);
+        radios += &switch("ctl-bluetooth", icon, tr!("Bluetooth"), &note, is_on, look);
     }
     let icon = "sf:bell.slash.fill fd:notifications-disabled";
     let is_quiet = controls.is_quiet;
-    radios += &switch("ctl-quiet", icon, "Do Not Disturb", "", is_quiet, look);
+    radios += &switch("ctl-quiet", icon, tr!("Do Not Disturb"), "", is_quiet, look);
     let icon = "sf:keyboard fd:input-keyboard-virtual";
     let is_pinned = controls.is_keyboard_pinned();
-    let label = "Always Show Keyboard";
+    let label = tr!("Always Show Keyboard");
     radios += &switch("ctl-keyboard", icon, label, "", is_pinned, look);
     groups.push(radios);
 
@@ -462,9 +472,9 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
     if let Some(battery) = first(tree, "battery") {
         let words = format!(
             "+view ctl-battery-what class=\"flex flex-col flex-1 min-w-0\" {{
-                +text ctl-battery-l content=\"{}%\" class=\"text-sm {}\"
+                +text ctl-battery-l content={} class=\"text-sm {}\"
                 +text ctl-battery-t content={} class=\"text-xs {}\" }}",
-            text(battery, "level"),
+            quote(&level_text(battery)),
             look.text,
             quote(&battery_text(battery)),
             look.faint
@@ -474,9 +484,9 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
     if let Some(profile) = first(tree, "power-profile") {
         let options = text(profile, "all").split_whitespace().map(|p| {
             let label = match p {
-                "power-saver" => "Low Power",
-                "balanced" => "Balanced",
-                "performance" => "Performance",
+                "power-saver" => tr!("Low Power"),
+                "balanced" => trc!("power", "Balanced"),
+                "performance" => trc!("power", "Performance"),
                 other => other,
             };
             format!("{p}={label}")
@@ -492,9 +502,10 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
     groups.push(power);
     // What is in it, and where, is up to `byo-widgets`.
     groups.push("+widget-board ctl-widgets place=control-center class=\"w-full\"".to_owned());
-    groups.push(
-        "+button ctl-settings label=\"Settings…\" size=sm variant=bubble events=press".to_owned(),
-    );
+    groups.push(format!(
+        "+button ctl-settings label={} size=sm variant=bubble events=press",
+        quote(tr!("Settings…"))
+    ));
 
     let mut inside = String::new();
     let groups = groups.iter().filter(|g| !g.is_empty());
@@ -515,7 +526,7 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
         };
     }
     let commands = format!(
-        "+view ctl class=\"flex flex-col ml-10 overflow-clip pointer-events-auto {}\" {{
+        "+view ctl class=\"flex flex-col ms-10 overflow-clip pointer-events-auto {}\" {{
             +scroll-view controls-scroll events=none class=\"w-full flex-col gap-2 p-3 max-h-[{most}px]\" {{
                 {inside} }} }}",
         look.card

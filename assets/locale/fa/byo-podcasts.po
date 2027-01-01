@@ -1,0 +1,757 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for podcasts online?"
+msgstr "پادکست‌ها به صورت آنلاین جستجو شوند؟"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for free audiobooks online?"
+msgstr "کتاب‌های صوتی رایگان به صورت آنلاین جستجو شوند؟"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to api.podcastindex.org, a server of Podcast Index LLC, a free directory of podcasts. Nothing is sent until you agree."
+msgstr "متن جستجوی «{text}» و نشانی IP شما به api.podcastindex.org، سروری از Podcast Index LLC که فهرست رایگانی از پادکست‌هاست، فرستاده می‌شود. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to librivox.org, where volunteers read books that are in the public domain in the USA. Nothing is sent until you agree."
+msgstr "متن جستجوی «{text}» و نشانی IP شما به librivox.org فرستاده می‌شود که در آن داوطلبان کتاب‌هایی را که در ایالات متحده در مالکیت عمومی هستند می‌خوانند. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. Which podcasts you follow and what you listen to isn’t sent."
+msgstr "اگر موافقت کنید، این سرور جستجوهای بعدی شما را هم دریافت می‌کند. درخواست‌ها نام این برنامه را در بر دارند. هنگام تایپ چیزی فرستاده نمی‌شود. پادکست‌هایی که دنبال می‌کنید و آنچه گوش می‌دهید فرستاده نمی‌شود."
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
+msgstr "اگر موافقت کنید، این سرور جستجوهای بعدی شما را هم دریافت می‌کند. درخواست‌ها نام این برنامه را در بر دارند. هنگام تایپ چیزی فرستاده نمی‌شود. وقتی کتابی را بارگیری می‌کنید، پرونده‌های آن از سرورهای Internet Archive (archive.org) می‌آیند که آن‌ها هم نشانی IP شما را دریافت می‌کنند."
+
+#: apps/podcasts/src/consent.rs
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Search"
+msgstr "جستجو"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server couldn’t be reached."
+msgstr "سرور در دسترس نبود."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file isn’t on the server any more."
+msgstr "پرونده دیگر روی سرور نیست."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file couldn’t be saved. There may not be enough space."
+msgstr "پرونده ذخیره نشد. شاید فضای کافی نباشد."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server took too long."
+msgstr "پاسخ سرور بیش از حد طول کشید."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file is too large."
+msgstr "پرونده بیش از حد بزرگ است."
+
+#: apps/podcasts/src/downloads.rs
+#: apps/podcasts/src/play.rs
+msgid "The connection was interrupted."
+msgstr "اتصال قطع شد."
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/feeds.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/play.rs
+#: apps/podcasts/src/settings.rs
+msgid "Podcasts"
+msgstr "پادکست‌ها"
+
+#. The newest episodes
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Latest"
+msgstr "تازه‌ترین‌ها"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Up Next"
+msgstr "بعدی‌ها"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks"
+msgstr "کتاب‌های صوتی"
+
+#. Heading of the list of podcasts that someone follows
+#: apps/podcasts/src/draw.rs
+msgid "Following"
+msgstr "دنبال‌شده‌ها"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Audiobook…"
+msgstr "باز کردن کتاب صوتی…"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Follow a Podcast"
+msgstr "دنبال کردن پادکست"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Forward 30 Seconds"
+msgstr "۳۰ ثانیه جلو"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Back 15 Seconds"
+msgstr "۱۵ ثانیه عقب"
+
+#. A button for the timer that stops playing after some time
+#: apps/podcasts/src/draw.rs
+msgctxt "timer"
+msgid "Sleep"
+msgstr "زمان‌سنج خواب"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: {minutes} min"
+msgstr "خواب: {minutes} دقیقه"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: at End"
+msgstr "خواب: در پایان"
+
+#: apps/podcasts/src/draw.rs
+msgctxt "time"
+msgid "Position"
+msgstr "موقعیت پخش"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show {title}"
+msgstr "نمایش {title}"
+
+#: apps/podcasts/src/draw.rs
+msgid "Now Playing"
+msgstr "در حال پخش"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show Details"
+msgstr "نمایش جزئیات"
+
+#: apps/podcasts/src/feeds.rs
+msgid "No results for “{text}”"
+msgstr "نتیجه‌ای برای «{text}» نیست"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Nothing was sent."
+msgstr "چیزی فرستاده نشد."
+
+#: apps/podcasts/src/feeds.rs
+msgid "This feed has no episodes."
+msgstr "این خوراک قسمتی ندارد."
+
+#: apps/podcasts/src/feeds.rs
+msgid "This website has several feeds."
+msgstr "این وبگاه چند خوراک دارد."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Getting “{title}”…"
+msgstr "در حال دریافت «{title}»…"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This book has no files."
+msgstr "این کتاب پرونده‌ای ندارد."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloading “{title}”"
+msgstr "در حال بارگیری «{title}»"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be imported"
+msgstr "پادکست‌ها درون‌برد نشدند"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This file has no list of podcasts."
+msgstr "این پرونده فهرستی از پادکست‌ها ندارد."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Imported {count} podcast"
+msgid_plural "Imported {count} podcasts"
+msgstr[0] "{count} پادکست درون‌برد شد"
+msgstr[1] "{count} پادکست درون‌برد شدند"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be exported"
+msgstr "پادکست‌ها صادر نشدند"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The file couldn’t be saved."
+msgstr "پرونده ذخیره نشد."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloads can use up to {limit} GB. You can change this in Settings."
+msgstr "بارگیری‌ها حداکثر می‌توانند {limit} GB جا بگیرند. می‌توانید این را در تنظیمات تغییر دهید."
+
+#: apps/podcasts/src/feeds.rs
+msgid "There isn’t enough space for this download"
+msgstr "فضای کافی برای این بارگیری نیست"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The audiobook couldn’t be saved"
+msgstr "کتاب صوتی ذخیره نشد"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Its folder couldn’t be renamed."
+msgstr "نام پوشهٔ آن تغییر نکرد."
+
+#: apps/podcasts/src/main.rs
+msgid "Allowed"
+msgstr "مجاز"
+
+#: apps/podcasts/src/main.rs
+msgid "Your changes couldn’t be saved"
+msgstr "تغییرات شما ذخیره نشد"
+
+#: apps/podcasts/src/main.rs
+msgid "There may not be enough space on the disk."
+msgstr "شاید فضای کافی روی دیسک نباشد."
+
+#: apps/podcasts/src/main.rs
+msgid "Import Podcasts"
+msgstr "درون‌برد پادکست‌ها"
+
+#: apps/podcasts/src/main.rs
+msgid "Export Podcasts"
+msgstr "صدور پادکست‌ها"
+
+#: apps/podcasts/src/main.rs
+msgid "Open Audiobook"
+msgstr "باز کردن کتاب صوتی"
+
+#: apps/podcasts/src/main.rs
+msgid "All files"
+msgstr "همهٔ پرونده‌ها"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow “{podcast}”?"
+msgstr "«{podcast}» دیگر دنبال نشود؟"
+
+#: apps/podcasts/src/main.rs
+msgid "Its downloads and your place in its episodes are removed."
+msgstr "بارگیری‌های آن و جای شما در قسمت‌هایش برداشته می‌شوند."
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow"
+msgstr "لغو دنبال کردن"
+
+#: apps/podcasts/src/menus.rs
+msgid "Follow a Podcast…"
+msgstr "دنبال کردن پادکست…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Find Free Audiobooks…"
+msgstr "یافتن کتاب‌های صوتی رایگان…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Import Podcasts…"
+msgstr "درون‌برد پادکست‌ها…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Export Podcasts…"
+msgstr "صدور پادکست‌ها…"
+
+#: apps/podcasts/src/menus.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "پخش"
+
+#: apps/podcasts/src/menus.rs
+msgid "Previous Chapter"
+msgstr "فصل قبلی"
+
+#: apps/podcasts/src/menus.rs
+msgid "Next Chapter or Episode"
+msgstr "فصل یا قسمت بعدی"
+
+#: apps/podcasts/src/menus.rs
+msgid "Slower"
+msgstr "کندتر"
+
+#: apps/podcasts/src/menus.rs
+msgid "Faster"
+msgstr "تندتر"
+
+#: apps/podcasts/src/menus.rs
+msgid "Speed"
+msgstr "سرعت"
+
+#: apps/podcasts/src/menus.rs
+msgid "Sleep Timer"
+msgstr "زمان‌سنج خواب"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Add Bookmark"
+msgstr "افزودن نشانک"
+
+#: apps/podcasts/src/menus.rs
+msgid "Go to Current Item"
+msgstr "رفتن به مورد کنونی"
+
+#: apps/podcasts/src/menus.rs
+msgid "Hide Played Episodes"
+msgstr "پنهان کردن قسمت‌های پخش‌شده"
+
+#: apps/podcasts/src/menus.rs
+msgid "{count} Minute"
+msgid_plural "{count} Minutes"
+msgstr[0] "{count} دقیقه"
+msgstr[1] "{count} دقیقه"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Chapter"
+msgstr "پایان فصل"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Book"
+msgstr "پایان کتاب"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Episode"
+msgstr "پایان قسمت"
+
+#: apps/podcasts/src/menus.rs
+msgid "Play Next"
+msgstr "پخش پس از این"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove from Up Next"
+msgstr "برداشتن از بعدی‌ها"
+
+#: apps/podcasts/src/menus.rs
+msgid "Add to Up Next"
+msgstr "افزودن به بعدی‌ها"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove Download"
+msgstr "برداشتن بارگیری"
+
+#: apps/podcasts/src/menus.rs
+msgid "Cancel Download"
+msgstr "لغو بارگیری"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Unplayed"
+msgstr "علامت‌گذاری به عنوان پخش‌نشده"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Played"
+msgstr "علامت‌گذاری به عنوان پخش‌شده"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Go to Podcast"
+msgstr "رفتن به پادکست"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Website"
+msgstr "باز کردن وبگاه"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark All as Played"
+msgstr "علامت‌گذاری همه به عنوان پخش‌شده"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Unfollow…"
+msgstr "لغو دنبال کردن…"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Unfinished"
+msgstr "علامت‌گذاری به عنوان ناتمام"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Finished"
+msgstr "علامت‌گذاری به عنوان تمام‌شده"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Remove from Audiobooks"
+msgstr "برداشتن از کتاب‌های صوتی"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} درخواست‌های بیش از حد زیادی دریافت کرده است. بعداً دوباره تلاش کنید."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t search (error {number})."
+msgstr "{name} نتوانست جستجو کند (خطای {number})."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} took too long to answer."
+msgstr "پاسخ {name} بیش از حد طول کشید."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name} در دسترس نبود."
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of Podcast Index couldn’t be read."
+msgstr "پاسخ Podcast Index خوانده نشد."
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of LibriVox couldn’t be read."
+msgstr "پاسخ LibriVox خوانده نشد."
+
+#: apps/podcasts/src/pages.rs
+msgid "Podcast"
+msgstr "پادکست"
+
+#: apps/podcasts/src/pages.rs
+msgid "Episode"
+msgstr "قسمت"
+
+#: apps/podcasts/src/pages.rs
+msgid "Audiobook"
+msgstr "کتاب صوتی"
+
+#: apps/podcasts/src/pages.rs
+msgid "Free Audiobooks"
+msgstr "کتاب‌های صوتی رایگان"
+
+#: apps/podcasts/src/pages.rs
+msgid "{duration} left"
+msgstr "{duration} باقی مانده"
+
+#. The state of an episode
+#: apps/podcasts/src/pages.rs
+msgid "Played"
+msgstr "پخش‌شده"
+
+#: apps/podcasts/src/pages.rs
+msgid "{number} of {count} file"
+msgid_plural "{number} of {count} files"
+msgstr[0] "{number} از {count} پرونده"
+msgstr[1] "{number} از {count} پرونده"
+
+#. The state of a download that hasn’t begun yet
+#: apps/podcasts/src/pages.rs
+msgid "Waiting"
+msgstr "در انتظار"
+
+#: apps/podcasts/src/pages.rs
+msgid "Paused · {progress}"
+msgstr "مکث‌شده · {progress}"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Up Next"
+msgstr "افزودن به بعدی‌ها"
+
+#. Marks an episode as played
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Played"
+msgstr "پخش‌شده"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} new"
+msgid_plural "{count} new"
+msgstr[0] "{count} جدید"
+msgstr[1] "{count} جدید"
+
+#. Someone has listened to all of it
+#: apps/podcasts/src/pages.rs
+msgid "Finished"
+msgstr "تمام شد"
+
+#: apps/podcasts/src/pages.rs
+msgid "Downloaded"
+msgstr "بارگیری‌شده"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Episodes"
+msgstr "قسمتی نیست"
+
+#: apps/podcasts/src/pages.rs
+msgid "Put audiobooks into the folder “{folder}”, or open them from elsewhere."
+msgstr "کتاب‌های صوتی را در پوشهٔ «{folder}» بگذارید، یا از جای دیگری بازشان کنید."
+
+#: apps/podcasts/src/pages.rs
+msgid "No Audiobooks"
+msgstr "کتاب صوتی‌ای نیست"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Downloads"
+msgstr "بارگیری‌ای نیست"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Podcasts"
+msgstr "پادکستی نیست"
+
+#: apps/podcasts/src/pages.rs
+msgid "New episodes of the podcasts you follow appear here."
+msgstr "قسمت‌های جدید پادکست‌هایی که دنبال می‌کنید در اینجا ظاهر می‌شوند."
+
+#: apps/podcasts/src/pages.rs
+msgid "Find Free Audiobooks"
+msgstr "یافتن کتاب‌های صوتی رایگان"
+
+#: apps/podcasts/src/pages.rs
+msgid "Add episodes from their menu. They play one after the other."
+msgstr "قسمت‌ها را از منوی آن‌ها اضافه کنید. یکی پس از دیگری پخش می‌شوند."
+
+#: apps/podcasts/src/pages.rs
+msgid "Nothing Up Next"
+msgstr "چیزی در بعدی‌ها نیست"
+
+#: apps/podcasts/src/pages.rs
+msgid "This episode is no longer available"
+msgstr "این قسمت دیگر در دسترس نیست"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "یادداشت‌ها"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "فصل‌ها"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "متن رونویسی‌شده"
+
+#. A label for what is shown about an episode, such as its chapters
+#: apps/podcasts/src/pages.rs
+msgctxt "label"
+msgid "Show"
+msgstr "نمایش"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Chapters"
+msgstr "فصلی نیست"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Notes"
+msgstr "یادداشتی نیست"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapter {number}"
+msgstr "فصل {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Transcript"
+msgstr "متن رونویسی‌شده‌ای نیست"
+
+#: apps/podcasts/src/pages.rs
+msgid "This audiobook is no longer available"
+msgstr "این کتاب صوتی دیگر در دسترس نیست"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmarks"
+msgstr "نشانک‌ها"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmark {number}"
+msgstr "نشانک {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Remove Bookmark"
+msgstr "برداشتن نشانک"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} پرونده"
+msgstr[1] "{count} پرونده"
+
+#: apps/podcasts/src/pages.rs
+msgid "Title or author"
+msgstr "عنوان یا نویسنده"
+
+#: apps/podcasts/src/pages.rs
+msgid "Search LibriVox"
+msgstr "جستجو در LibriVox"
+
+#: apps/podcasts/src/pages.rs
+msgid "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name."
+msgstr "LibriVox کتاب‌های صوتی رایگانی با صدای داوطلبان دارد. عنوان‌ها با آغازشان و نویسندگان با نام خانوادگی یافت می‌شوند."
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name"
+msgstr "نشانی یا نام"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name of a podcast"
+msgstr "نشانی یا نام پادکست"
+
+#: apps/podcasts/src/pages.rs
+msgid "Enter the address of a podcast or its website, or a name to search Podcast Index."
+msgstr "نشانی پادکست یا وبگاه آن را وارد کنید، یا نامی برای جستجو در Podcast Index."
+
+#: apps/podcasts/src/pages.rs
+msgid "Results"
+msgstr "نتایج"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "state"
+msgid "Following"
+msgstr "دنبال می‌کنید"
+
+#. The verb, on a button: follow a podcast
+#: apps/podcasts/src/pages.rs
+msgid "Follow"
+msgstr "دنبال کردن"
+
+#: apps/podcasts/src/pages.rs
+msgid "Recordings are from LibriVox and the Internet Archive."
+msgstr "ضبط‌ها از LibriVox و Internet Archive هستند."
+
+#: apps/podcasts/src/play.rs
+msgid "This can’t be played."
+msgstr "نمی‌توان این را پخش کرد."
+
+#: apps/podcasts/src/settings.rs
+msgid "Ask first"
+msgstr "ابتدا پرسیده شود"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "هر ۳۰ دقیقه"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every hour"
+msgstr "هر ساعت"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 6 hours"
+msgstr "هر ۶ ساعت"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every day"
+msgstr "هر روز"
+
+#: apps/podcasts/src/settings.rs
+msgid "Manually"
+msgstr "دستی"
+
+#: apps/podcasts/src/settings.rs
+msgid "Latest episode of each podcast"
+msgstr "آخرین قسمت هر پادکست"
+
+#: apps/podcasts/src/settings.rs
+msgid "3 latest episodes of each podcast"
+msgstr "۳ قسمت آخر هر پادکست"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 latest episodes of each podcast"
+msgstr "۵ قسمت آخر هر پادکست"
+
+#: apps/podcasts/src/settings.rs
+msgid "1 GB"
+msgstr "۱ GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "2 GB"
+msgstr "۲ GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 GB"
+msgstr "۵ GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "10 GB"
+msgstr "۱۰ GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "20 GB"
+msgstr "۲۰ GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "No limit"
+msgstr "بدون محدودیت"
+
+#: apps/podcasts/src/settings.rs
+msgid "Check for new episodes"
+msgstr "بررسی قسمت‌های جدید"
+
+#: apps/podcasts/src/settings.rs
+msgid "Continue with Up Next"
+msgstr "ادامه با بعدی‌ها"
+
+#: apps/podcasts/src/settings.rs
+msgid "Download automatically"
+msgstr "بارگیری خودکار"
+
+#: apps/podcasts/src/settings.rs
+msgid "Remove played downloads"
+msgstr "برداشتن بارگیری‌های پخش‌شده"
+
+#: apps/podcasts/src/settings.rs
+msgid "Storage limit"
+msgstr "محدودیت فضای ذخیره‌سازی"
+
+#: apps/podcasts/src/settings.rs
+msgid "Played episodes are removed first"
+msgstr "ابتدا قسمت‌های پخش‌شده برداشته می‌شوند"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks folder"
+msgstr "پوشهٔ کتاب‌های صوتی"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks in your home folder"
+msgstr "Audiobooks در پوشهٔ خانهٔ شما"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for podcasts online"
+msgstr "جستجوی آنلاین پادکست‌ها"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to Podcast Index"
+msgstr "متن جستجوی شما را به Podcast Index می‌فرستد"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for free audiobooks online"
+msgstr "جستجوی آنلاین کتاب‌های صوتی رایگان"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to LibriVox"
+msgstr "متن جستجوی شما را به LibriVox می‌فرستد"
+
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr "قسمت جدیدی نیست"
+
+#: apps/podcasts/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} دقیقه"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr"
+msgstr "{hours} ساعت"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} ساعت و {minutes} دقیقه"
+
+#~ msgid "Sleep"
+#~ msgstr "خواب"
+
+#~ msgid "Position"
+#~ msgstr "موقعیت"

@@ -13,6 +13,7 @@ use crate::folder::Entry;
 use crate::ops::{self, Done, Job, Progress, Seen};
 use crate::place;
 use crate::sources::{Asker, Failure, Scratch, Sources, Who, batches};
+use byo_kit::{tr, trc, trn};
 
 type Tell<'a> = &'a mut dyn FnMut(Option<Progress>) -> bool;
 
@@ -86,7 +87,7 @@ pub fn write_new(
     view: &str,
     tell: Tell,
 ) -> Done {
-    let asker = Asker::new(sources, Who::View(view.to_owned()), "Pasting", tell);
+    let asker = Asker::new(sources, Who::View(view.to_owned()), tr!("Pasting"), tell);
     let mut work = Work {
         asker,
         done: Done::default(),
@@ -134,12 +135,11 @@ impl Work<'_> {
             Ok(()) => {}
         }
         if self.left_out > 0 && done.note.is_none() {
-            let what = match self.left_out {
-                1 => "1 item".to_owned(),
-                count => format!("{count} items"),
-            };
-            let text = "skipped: special files, or files that belong outside this folder";
-            done.note = Some(format!("{what} {text}"));
+            done.note = Some(trn!(
+                "{count} item skipped: special files, or files that belong outside this folder",
+                "{count} items skipped: special files, or files that belong outside this folder",
+                self.left_out
+            ));
         }
         done
     }
@@ -162,7 +162,7 @@ impl Work<'_> {
                 self.remove(&places)?;
                 self.on_disk(files, Job::Delete)
             }
-            Job::Trash(_) => Err(unsupported("This location has no trash")),
+            Job::Trash(_) => Err(unsupported(tr!("This location has no trash"))),
             Job::Extract(all, to) => all
                 .iter()
                 .try_for_each(|file| self.extract(file, to.as_deref()))
@@ -174,7 +174,7 @@ impl Work<'_> {
             }
             Job::Folder(to) => {
                 self.must(to, "make")?;
-                let name = self.free_names(&["Untitled Folder".to_owned()], &[true], to)?;
+                let name = self.free_names(&[tr!("Untitled Folder").to_owned()], &[true], to)?;
                 let path = to.join(&name[0]);
                 self.asker.make(&path)?;
                 self.done.made.push(path);
@@ -210,7 +210,7 @@ impl Work<'_> {
         let name = place::name_of(&place::root_of(place).unwrap_or_default());
         Err(Failure::with(
             "read-only",
-            format!("“{name}” can’t be modified"),
+            tr!("“{name}” can’t be modified", name),
         ))
     }
 
@@ -248,7 +248,7 @@ impl Work<'_> {
 
     fn copy(&mut self, all: &[PathBuf], to: &Path) -> Result {
         if all.iter().any(|from| place::is_inside(to, from)) {
-            return Err(unsupported("A folder can’t be placed inside itself"));
+            return Err(unsupported(tr!("A folder can’t be placed inside itself")));
         }
         let (places, files) = sorted(all);
         if place::is_local(to) {
@@ -307,7 +307,7 @@ impl Work<'_> {
         let is_there = |p: &PathBuf| p.parent() == Some(to);
         let all: Vec<PathBuf> = all.iter().filter(|p| !is_there(p)).cloned().collect();
         if all.iter().any(|from| place::is_inside(to, from)) {
-            return Err(unsupported("A folder can’t be placed inside itself"));
+            return Err(unsupported(tr!("A folder can’t be placed inside itself")));
         }
         let (near, far): (Vec<_>, Vec<_>) = all
             .into_iter()
@@ -352,14 +352,16 @@ impl Work<'_> {
 
     /// Some of it couldn't be copied, so it is a copy and not a move.
     fn keep_originals(&mut self) {
-        let text = "Some items couldn’t be copied, so the originals were kept";
+        let text = tr!("Some items couldn’t be copied, so the originals were kept");
         self.done.note = Some(text.to_owned());
     }
 
     /// Another name or folder in the same source
     fn rename(&mut self, from: &Path, folder: &Path, name: &str) -> Result {
         if !is_same_mount(from, folder) {
-            return Err(unsupported("Items can’t be moved between these locations"));
+            return Err(unsupported(tr!(
+                "Items can’t be moved between these locations"
+            )));
         }
         let moves = self.asker.sources.can(from, "move");
         if !moves {
@@ -381,7 +383,7 @@ impl Work<'_> {
             let scratch = Scratch::new()?;
             let left_out = self.asker.read(std::slice::from_ref(&from), &scratch.0)?;
             if left_out > 0 {
-                let text = "It contains items that can’t be copied";
+                let text = tr!("It contains items that can’t be copied");
                 return Err(Failure::with("failed", text));
             }
             let copy = scratch.0.join(place::name_of(&from));
@@ -427,13 +429,14 @@ impl Work<'_> {
             // With a line at the end, what is in it is meant, and not the archive itself.
             false => Some(file.join("")),
         };
-        let mount = mount.ok_or_else(|| unsupported("This type of archive isn’t supported"))?;
+        let mount =
+            mount.ok_or_else(|| unsupported(tr!("This type of archive isn’t supported")))?;
         let next = file.parent().unwrap_or(file);
         let folder = to.unwrap_or(next);
         if !place::is_local(folder) {
-            return Err(unsupported(
-                "Archives can only be extracted to a folder on this computer",
-            ));
+            return Err(unsupported(tr!(
+                "Archives can only be extracted to a folder on this computer"
+            )));
         }
         let stage = Stage::new(folder)?;
         self.left_out += self.asker.read(std::slice::from_ref(&mount), &stage.0)?;
@@ -443,7 +446,7 @@ impl Work<'_> {
         if inside.is_dir() {
             let all: Vec<_> = fs::read_dir(&inside)?.collect::<io::Result<_>>()?;
             match &all[..] {
-                [] => return Err(Failure::with("gone", "This archive is empty")),
+                [] => return Err(Failure::with("gone", tr!("This archive is empty"))),
                 [one] => single = Some(one.path()),
                 _ => {}
             }
@@ -458,12 +461,14 @@ impl Work<'_> {
 
     fn compress(&mut self, all: &[PathBuf], to: &Path, kind: &str) -> Result {
         if !place::is_local(to) {
-            return Err(unsupported("Archives can only be created on this computer"));
+            return Err(unsupported(tr!(
+                "Archives can only be created on this computer"
+            )));
         }
         let files = match all.iter().all(|p| place::is_local(p)) {
             true => all.to_vec(),
             false => {
-                return Err(unsupported("Copy these items to this computer first"));
+                return Err(unsupported(tr!("Copy these items to this computer first")));
             }
         };
         let end = match kind {
@@ -472,7 +477,7 @@ impl Work<'_> {
         };
         let name = match &files[..] {
             [one] => place::name_of(one),
-            _ => "Archive".to_owned(),
+            _ => trc!("file", "Archive").to_owned(),
         };
         let name = format!("{name}.{end}");
         let stage = Stage::new(to)?;

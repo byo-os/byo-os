@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use crate::folder::Entry;
+use byo_kit::{tr, tr_later};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Grouping {
@@ -21,16 +22,16 @@ pub enum Grouping {
 }
 
 pub const GROUPINGS: [(Grouping, &str, &str); 10] = [
-    (Grouping::None, "none", "None"),
-    (Grouping::Kind, "kind", "Kind"),
-    (Grouping::Opened, "opened", "Date Last Opened"),
-    (Grouping::Added, "added", "Date Added"),
-    (Grouping::Modified, "modified", "Date Modified"),
-    (Grouping::Created, "created", "Date Created"),
-    (Grouping::Size, "size", "Size"),
-    (Grouping::Name, "name", "Name"),
-    (Grouping::Tags, "tags", "Tags"),
-    (Grouping::App, "app", "Application"),
+    (Grouping::None, "none", tr_later!("None")),
+    (Grouping::Kind, "kind", tr_later!("Kind")),
+    (Grouping::Opened, "opened", tr_later!("Date Last Opened")),
+    (Grouping::Added, "added", tr_later!("Date Added")),
+    (Grouping::Modified, "modified", tr_later!("Date Modified")),
+    (Grouping::Created, "created", tr_later!("Date Created")),
+    (Grouping::Size, "size", tr_later!("Size")),
+    (Grouping::Name, "name", tr_later!("Name")),
+    (Grouping::Tags, "tags", tr_later!("Tags")),
+    (Grouping::App, "app", tr_later!("Application")),
 ];
 
 /// What comes after all others
@@ -50,39 +51,39 @@ fn kind_group(kind: &str) -> &'static str {
     ];
     const ARCHIVES: [&str; 6] = ["zip", "tar", "gzip", "7z", "rar", "compress"];
     match kind.split('/').next() {
-        Some("image") => "Images",
-        Some("video") => "Videos",
-        Some("audio") => "Audio",
-        Some("font") => "Fonts",
-        _ if ARCHIVES.iter().any(|a| kind.contains(a)) => "Archives",
-        _ if DOCUMENTS.iter().any(|d| kind.starts_with(d)) => "Documents",
-        _ => "Other",
+        Some("image") => tr!("Images"),
+        Some("video") => tr!("Videos"),
+        Some("audio") => tr!("Audio"),
+        Some("font") => tr!("Fonts"),
+        _ if ARCHIVES.iter().any(|a| kind.contains(a)) => tr!("Archives"),
+        _ if DOCUMENTS.iter().any(|d| kind.starts_with(d)) => tr!("Documents"),
+        _ => tr!("Other"),
     }
 }
 
 fn size_group(size: u64) -> (u32, &'static str) {
     const KB: u64 = 1000;
     match size {
-        0..KB => (0, "Up to 1 KB"),
-        s if s < 1000 * KB => (1, "1 KB to 1 MB"),
-        s if s < 100_000 * KB => (2, "1 to 100 MB"),
-        s if s < 1_000_000 * KB => (3, "100 MB to 1 GB"),
-        _ => (4, "More than 1 GB"),
+        0..KB => (0, tr!("Up to 1 KB")),
+        s if s < 1000 * KB => (1, tr!("1 KB to 1 MB")),
+        s if s < 100_000 * KB => (2, tr!("1 to 100 MB")),
+        s if s < 1_000_000 * KB => (3, tr!("100 MB to 1 GB")),
+        _ => (4, tr!("More than 1 GB")),
     }
 }
 
 fn time_group(time: Option<SystemTime>, now: &jiff::Zoned) -> (u32, String) {
     let time = time.and_then(|t| jiff::Timestamp::try_from(t).ok());
     let Some(day) = time.map(|t| t.to_zoned(now.time_zone().clone()).date()) else {
-        return (LAST, "No date".to_owned());
+        return (LAST, tr!("No date").to_owned());
     };
     let ago = day.until(now.date()).map_or(0, |span| span.get_days());
     let (rank, label) = match ago {
         // Clocks of other computers can be ahead.
-        ..=0 => (0, "Today"),
-        1 => (1, "Yesterday"),
-        2..=7 => (2, "Previous 7 days"),
-        8..=30 => (3, "Previous 30 days"),
+        ..=0 => (0, tr!("Today")),
+        1 => (1, tr!("Yesterday")),
+        2..=7 => (2, tr!("Previous 7 days")),
+        8..=30 => (3, tr!("Previous 30 days")),
         _ => {
             let year = i32::from(day.year());
             return (20_000_u32.saturating_add_signed(-year), year.to_string());
@@ -95,7 +96,7 @@ fn name_group(name: &str) -> (u32, String) {
     match name.trim_start_matches('.').chars().next() {
         Some(c) if c.is_numeric() => (0, "0–9".to_owned()),
         Some(c) if c.is_alphabetic() => (1, c.to_uppercase().collect()),
-        _ => (LAST, "Other".to_owned()),
+        _ => (LAST, tr!("Other").to_owned()),
     }
 }
 
@@ -136,8 +137,8 @@ impl Grouping {
                 (rank, label.to_owned())
             }
             Self::Name => name_group(&file.name),
-            Self::Tags => or(file.facts.tags.first(), "No tags"),
-            Self::App => or(file.facts.app.as_ref(), "Unknown app"),
+            Self::Tags => or(file.facts.tags.first(), tr!("No tags")),
+            Self::App => or(file.facts.app.as_ref(), tr!("Unknown app")),
         }
     }
 

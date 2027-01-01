@@ -1,5 +1,6 @@
 //! Widgets with notes. They are drawn by the same program, started with `--widgets`, which has no window then.
 
+use byo_kit::tr;
 use std::path::Path;
 
 use byo::tree::ObjectTree;
@@ -49,7 +50,7 @@ fn address(store: &Store, path: &Path) -> String {
 
 fn title(note: &Note) -> &str {
     if note.title.is_empty() {
-        "New Note"
+        tr!("New Note")
     } else {
         &note.title
     }
@@ -70,7 +71,7 @@ impl Widgets {
                     page.symbol("head-icon", ICON, 14, "text-[#e0a100]");
                     page.text(
                         "head-title",
-                        "Notes",
+                        tr!("Notes"),
                         "flex-1 text-xs font-bold text-[#e0a100]",
                     );
                 },
@@ -93,7 +94,7 @@ impl Widgets {
                 });
             }
             if all.is_empty() {
-                page.text("nothing", "No Notes", "m-auto text-sm text-fg-muted");
+                page.text("nothing", tr!("No Notes"), "m-auto text-sm text-fg-muted");
             }
         })
     }
@@ -112,7 +113,7 @@ impl Widgets {
         };
         Timeline::new().at(ask.now, class, |page| {
             let Some(note) = chosen.or(all.first()) else {
-                return page.text("nothing", "No Notes", "m-auto text-sm text-[#8a6d10]");
+                return page.text("nothing", tr!("No Notes"), "m-auto text-sm text-[#8a6d10]");
             };
             page.link(
                 "note",
@@ -155,7 +156,7 @@ impl Provider for Widgets {
         let store = self
             .store
             .get_or_insert_with(|| Store::new(Store::folder()));
-        let mut all = vec!["=Newest Note".to_owned()];
+        let mut all = vec![format!("={}", tr!("Newest Note"))];
         all.extend(shown(store).into_iter().filter_map(|note| {
             let inside = note.path.strip_prefix(store.root()).ok()?.to_str()?;
             // That is how choices are written.
@@ -163,7 +164,7 @@ impl Provider for Widgets {
             is_fine.then(|| format!("{inside}={}", byo_kit::plain::line(title(note), 60)))
         }));
         form::card("card", "", page, |page| {
-            form::row("note-row", "Note", "", page, |page| {
+            form::row("note-row", tr!("Note"), "", page, |page| {
                 form::select_as_wide(
                     "note",
                     &all.join("\n"),

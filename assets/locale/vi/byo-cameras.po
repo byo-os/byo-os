@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. An effect that makes the colors stronger
+#: libs/cameras/src/effects.rs
+msgid "Vivid"
+msgstr "Rực rỡ"
+
+#. An effect that makes the picture more yellow
+#: libs/cameras/src/effects.rs
+msgid "Warm"
+msgstr "Ấm"
+
+#. A filter that makes colors more blue, the opposite of Warm
+#: libs/cameras/src/effects.rs
+msgid "Cool"
+msgstr "Lạnh"
+
+#: libs/cameras/src/effects.rs
+msgid "Mono"
+msgstr "Đơn sắc"
+
+#: libs/cameras/src/effects.rs
+msgid "Sepia"
+msgstr "Nâu đỏ"
+
+#: libs/cameras/src/source/avfoundation.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "Không thể khởi động ffmpeg: {error}"
+
+#: libs/cameras/src/source/mod.rs
+msgid "This camera is no longer available."
+msgstr "Camera này không còn khả dụng."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera isn’t responding."
+msgstr "Camera không phản hồi."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera is no longer available."
+msgstr "Camera không còn khả dụng."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” requires GStreamer with its plug-in for PipeWire. Install both with your system’s package manager."
+msgstr "“{name}” cần GStreamer cùng phần bổ trợ PipeWire. Hãy cài đặt cả hai bằng trình quản lý gói của hệ thống."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” couldn’t be turned on."
+msgstr "Không thể bật “{name}”."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "Your account doesn’t have permission to use the camera. An administrator can add it to the group “video”."
+msgstr "Tài khoản của bạn không có quyền dùng camera. Quản trị viên có thể thêm tài khoản vào nhóm “video”."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” is being used by another app."
+msgstr "“{name}” đang được một ứng dụng khác sử dụng."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” couldn’t be turned on: {error}"
+msgstr "Không thể bật “{name}”: {error}"
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” doesn’t have a supported format."
+msgstr "“{name}” không có định dạng nào được hỗ trợ."

@@ -26,6 +26,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
 use byo_kit::{context, routes, uri};
+use byo_kit::{tr, tr_now};
 
 use crate::guard::What;
 use crate::model::{Abilities, Disk, Format, Lock, Part, Place, Scheme, Volume};
@@ -59,7 +60,7 @@ struct Running {
 impl Running {
     fn status(&self) -> String {
         if self.is_stopping {
-            return "Canceling…".to_owned();
+            return tr!("Canceling…").to_owned();
         }
         match self.total {
             0 => self.step.clone(),
@@ -183,6 +184,7 @@ struct Drawn {
 
 impl App {
     fn new(out: SharedOut, wishes: Sender<Wish>) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| em.upsert("app", "main", &[val("app-id", APP)]));
         Self {
             out,
@@ -382,7 +384,7 @@ impl App {
         // Going elsewhere doesn't throw away what was planned.
         let is_planned = self.plan.as_ref().is_some_and(|p| !p.changes.is_empty());
         if is_planned && self.chosen.as_ref().is_some_and(|c| c.disk != chosen.disk) {
-            self.problem = "Apply or cancel the planned changes first.".to_owned();
+            self.problem = tr!("Apply or cancel the planned changes first.").to_owned();
             // The list has selected the other one by itself.
             let at = self.rows().iter().position(|r| self.is_chosen(r));
             if let Some(at) = at {
@@ -482,7 +484,7 @@ impl App {
         let now = self.disks.iter().find(|d| d.is_unchanged(&plan.disk));
         let new = now.and_then(|d| Plan::again(d.clone(), &plan.changes).ok());
         if new.is_none() && !plan.changes.is_empty() {
-            "The planned changes were discarded because the disk has changed."
+            tr!("The planned changes were discarded because the disk has changed.")
                 .clone_into(&mut self.problem);
         }
         self.plan = new;
@@ -510,7 +512,7 @@ impl App {
                     let act = Act::Repair;
                     return self.ask(Ask::Confirm(Box::new(Op { act, ..op })));
                 }
-                news = format!("First Aid found errors on “{}”.", op.title());
+                news = tr!("First Aid found errors on “{name}”.", name = op.title());
                 news.clone_into(&mut self.problem);
             }
             (Ok(outcome), Some(op)) => {
@@ -522,7 +524,7 @@ impl App {
             (Err(why), op) => {
                 news = match op {
                     Some(op) => words::failed(&op, &why),
-                    None => format!("The disk image couldn’t be opened. {why}"),
+                    None => tr!("The disk image couldn’t be opened. {error}", error = why),
                 };
                 news.clone_into(&mut self.problem);
                 self.awaited = None;
@@ -532,7 +534,7 @@ impl App {
         if !self.is_open && !news.is_empty() {
             self.has_notification = true;
             let note = [
-                val("app", "Disk Utility"),
+                val("app", tr!("Disk Utility")),
                 val("app-id", APP),
                 val("summary", running.title),
                 val("body", news),
@@ -553,7 +555,9 @@ impl App {
 
     fn start(&mut self, op: Op) {
         if self.working_on(&op.disk.id).is_some() {
-            return self.complain("Wait until the current operation on this disk is finished.");
+            return self.complain(tr!(
+                "Wait until the current operation on this disk is finished."
+            ));
         }
         self.next += 1;
         let running = Running {
@@ -581,7 +585,7 @@ impl App {
         let name = path.file_name().unwrap_or_default().to_string_lossy();
         self.next += 1;
         let running = Running {
-            title: format!("Opening “{name}”"),
+            title: tr!("Opening “{name}”", name),
             op: None,
             step: String::new(),
             done: 0,
@@ -808,7 +812,9 @@ impl App {
         let is_carried = self.disk().is_some_and(|d| d.place == Place::External);
         let usual = formats.iter().find(|f| is_carried && f.name == "exfat");
         let Some(format) = usual.or(formats.first()).copied() else {
-            return self.complain("The programs for creating file systems aren’t installed.");
+            return self.complain(tr!(
+                "The programs for creating file systems aren’t installed."
+            ));
         };
         let size = match kind {
             Kind::Add { most, .. } => formats::bytes(most),
@@ -883,7 +889,7 @@ impl App {
         match &sheet.kind {
             Kind::Add { .. } => match words::parse_size(&sheet.size) {
                 Some(_) => Ok(None),
-                None => Err("Enter a size, such as 20 GB.".to_owned()),
+                None => Err(tr!("Enter a size, such as 20 GB.").to_owned()),
             },
             Kind::Erase { disk, volume } => {
                 let target = volume.as_ref().and_then(|v| disk.volume(v));
@@ -993,14 +999,14 @@ impl App {
                 id, least, most, ..
             } => {
                 let Some(size) = words::parse_size(answer.text) else {
-                    return self.ask_again("This isn’t a size.");
+                    return self.ask_again(tr!("This isn’t a size."));
                 };
                 let Some(plan) = &mut self.plan else {
                     return self.stop_asking();
                 };
                 match plan.resize(&id, plan::fit(size, least, most)) {
                     Ok(()) => self.stop_asking(),
-                    Err(_) => self.ask_again("This size isn’t possible."),
+                    Err(_) => self.ask_again(tr!("This size isn’t possible.")),
                 }
             }
         }
@@ -1019,32 +1025,36 @@ impl App {
                 volume: Some(volume.id.clone()),
                 act,
             }),
-            None => self.complain(guard::CHANGED),
+            None => self.complain(tr_now!(guard::CHANGED)),
         }
     }
 
     fn choose_file(&mut self, what: &str) {
-        let images = "Disk images:*.img *.iso *.raw *.dmg;All files:*";
-        let raw = "Disk images:*.img *.iso *.raw;All files:*";
+        let filters = |more: &str| {
+            let (images, all) = (tr!("Disk images"), tr!("All files"));
+            format!("{images}:*.img *.iso *.raw{more};{all}:*")
+        };
         let mut props = vec![val("parent", "w")];
         match what {
             "open" => {
                 props.push(val("mode", "open"));
-                props.push(val("title", "Open Disk Image"));
-                props.push(val("filters", images));
+                props.push(val("title", tr!("Open Disk Image")));
+                props.push(val("filters", filters(" *.dmg")));
             }
             "restore" => {
                 props.push(val("mode", "open"));
-                props.push(val("title", "Restore From Image"));
-                props.push(val("filters", raw));
-                props.push(val("accept", "Continue"));
+                props.push(val("title", tr!("Restore From Image")));
+                props.push(val("filters", filters("")));
+                props.push(val("accept", tr!("Continue")));
             }
             _ => {
                 let volume = self.volume().map(Volume::title);
-                let name = volume.or(self.disk().map(Disk::title)).unwrap_or("Disk");
+                let name = volume
+                    .or(self.disk().map(Disk::title))
+                    .unwrap_or(tr!("Disk"));
                 let is_odd = |c: char| c == '/' || c.is_control();
                 props.push(val("mode", "save"));
-                props.push(val("title", "Create Disk Image"));
+                props.push(val("title", tr!("Create Disk Image")));
                 props.push(val("name", format!("{}.img", name.replace(is_odd, "-"))));
             }
         }
@@ -1160,24 +1170,26 @@ impl App {
         let can = |name: &'static str| self.can_act(name);
         let is_locked = self.volume().is_some_and(|v| v.lock == Lock::Locked);
         let mount = if self.is_mounted() {
-            "Unmount"
+            tr!("Unmount")
         } else {
-            "Mount"
+            // Translators: The verb: makes what is on a disk available
+            tr!("Mount")
         };
         let first = match is_locked {
-            true => ("unlock", "Unlock…", can("unlock")),
+            true => ("unlock", tr!("Unlock…"), can("unlock")),
             false => ("mount", mount, can("mount")),
         };
         let items = [
             first,
-            ("eject", "Eject", can("eject")),
+            ("eject", tr!("Eject"), can("eject")),
             ("-", "", true),
-            ("check", "First Aid", can("check")),
-            ("rename", "Rename…", can("rename")),
+            // Translators: Checks and repairs a disk, as in Disk Utility of macOS
+            ("check", tr!("First Aid"), can("check")),
+            ("rename", tr!("Rename…"), can("rename")),
             ("-", "", true),
-            ("save-image", "New Image…", can("save-image")),
-            ("restore", "Restore From Image…", can("restore")),
-            ("erase", "Erase…", can("erase")),
+            ("save-image", tr!("New Image…"), can("save-image")),
+            ("restore", tr!("Restore From Image…"), can("restore")),
+            ("erase", tr!("Erase…"), can("erase")),
         ];
         self.page(|page| context::open("popup", props, &items, page));
     }
@@ -1291,7 +1303,12 @@ fn main() {
     }
     while !app.is_ending {
         match inputs.recv() {
-            Ok(Input::Commands(commands)) => commands.into_iter().for_each(|c| app.command(c)),
+            Ok(Input::Commands(commands)) => {
+                if byo_kit::formats::is_new(&commands) {
+                    app.draw();
+                }
+                commands.into_iter().for_each(|c| app.command(c));
+            }
             Ok(Input::Said(said)) => app.said(said),
             Ok(Input::Component(news)) => app.heard(news),
             Ok(Input::Gone) | Err(_) => break,

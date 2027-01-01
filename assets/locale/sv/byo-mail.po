@@ -1,0 +1,474 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "Porten måste vara ett tal."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "Mejl"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "Kontot finns inte."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "Det här är inte en giltig mejladress."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "Inga servrar hittades för adressen."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "Kontot har redan lagts till."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "Ange lösenordet."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "Det gick inte att skriva till skivan: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "En del av kontots data kunde inte raderas: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "Vidarebefordrat meddelande"
+
+#. Who sent an email, in front of the name
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "Från"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "Ämne"
+
+#. The people who get an email
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "Till"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "Kopia"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} skrev:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "{date} skrev {who}:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "Innan andra appar kan ansluta måste du slå på IMAP i inställningarna på leverantörens webbplats."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google kräver ett applösenord i stället för ditt vanliga lösenord. Du behöver tvåstegsverifiering för att skapa ett."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple kräver ett appspecifikt lösenord i stället för ditt vanliga lösenord."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft godtar bara appar som är registrerade hos dem och inga lösenord från andra. Mejl är inte registrerat."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo kräver ett applösenord i stället för ditt vanliga lösenord. Skapa ett i kontoinställningarna."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL kräver ett applösenord i stället för ditt vanliga lösenord. Skapa ett i kontoinställningarna."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail kräver ett applösenord i stället för ditt vanliga lösenord. Skapa ett i Fastmails inställningar."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online kräver ett separat lösenord för mejlappar, som du kan ange i kundcentret."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "Andra appar kan bara ansluta via Proton Mail Bridge. Om det körs på den här datorn anger du servrarna och lösenordet som visas där."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "Leverantören kanske inte tillåter inloggning med lösenord."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "”{address}” är inte en giltig mejladress."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "Ange minst en mottagare."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "Bilagor får inte vara större än 50 MB totalt."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "Utkastet finns inte."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "”{file}” kan inte läsas: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "Anslutningen bröts innan servern bekräftade meddelandet, så det kan ha skickats. Kontrollera mappen Skickat eller fråga mottagaren innan du skickar det igen."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "Endast filer kan bifogas."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} erbjuder inte kryptering på port {port}."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "Servern stängde anslutningen."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "inloggning med lösenord är inte tillåten"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "Mappen finns inte."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "Meddelandet finns inte längre."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "Ingen fil angavs."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "Filen finns inte."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "Sökvägen måste börja med ett snedstreck."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "Filen kan köras som ett program, så den kan bara sparas, inte öppnas."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "Det gick inte att spara filen: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "Markera som läst"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "Markera som oläst"
+
+#. The verb: mark a message with a flag
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "Flagga"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "Ta bort flagga"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "Flaggan måste vara ”seen” eller ”flagged”."
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+msgid "Archive"
+msgstr "Arkivera"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "Flytta till skräppost"
+
+#. What was done to messages and can be undone
+#: services/mail/src/lists.rs
+msgctxt "message"
+msgid "Move"
+msgstr "Flytta"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "Meddelanden kan inte flyttas mellan konton."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "Meddelandet ligger redan i papperskorgen."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "Endast Papperskorg och Skräppost kan tömmas."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "Det finns inget att ångra."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "Ingen söktext angavs."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "Det finns inga konton."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "Meddelandet är för stort för att visas."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "Servern kan inte nås just nu."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "Fel användarnamn eller lösenord."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "Serverns certifikat är inte betrott."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "Dina lösenord är låsta."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "Inget lösenord har sparats för kontot."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "Meddelandet håller på att flyttas."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "Meddelandet finns inte längre på servern."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "Det gick inte att skapa mappen ”{name}” på servern: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(Inget ämne)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "Hämtar ”{subject}”"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Det gick inte att göra en ändring på servern"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} nytt meddelande"
+msgstr[1] "{count} nya meddelanden"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "Svara"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "Det gick inte att arkivera meddelandet"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "Skickar ”{subject}”"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "Servernamnet är inte giltigt."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "Porten är inte giltig."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "Utan kryptering kan endast servrar på den här datorn användas."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "Servern avvisade användarnamnet eller lösenordet: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "Certifikatet för {server} är inte betrott: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "Servern svarade: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "Servern skickade ett oväntat svar: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "Servern svarar inte."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "Servern nekade anslutningen."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "det har gått ut, eller så går den här datorns klocka fel"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "det är inte giltigt än, eller så går den här datorns klocka fel"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "det gäller en annan server"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "det har återkallats"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "det är inte signerat av en utfärdare som den här datorn litar på. Någon kan avlyssna anslutningen"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "det är inte giltigt"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server} kan inte hittas."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} erbjuder inte en krypterad anslutning på port {port}."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "Meddelandet är för stort. Servern godtar meddelanden på upp till {limit} MB."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "Servern stöder inte specialtecken i adresser."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "En av adresserna är inte giltig."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "Inkorg"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "Utkast"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Sent"
+msgstr "Skickat"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Arkiv"
+
+#. The folder for unwanted messages
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "Skräppost"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "All mejl"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "Mappen har ändrats på servern."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "Utkastet finns inte längre."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "Det finns inget konto att skicka från."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "Meddelandet skickas redan."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "Meddelandet skickas."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "”{name}” kunde inte bifogas: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "Meddelandet har redan skickats."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "”{subject}” kunde inte skickas"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "Kontot som det skrevs med finns inte längre."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "Meddelandet skickades men kunde inte läggas till i mappen Skickat: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Flytta"
+
+#~ msgid "Sent"
+#~ msgstr "Skickat"

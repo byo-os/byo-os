@@ -1,0 +1,338 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "Hacer una pregunta…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "Mostrar última acción"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "No disponible"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "Manzana"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "Plátano"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "Cereza"
+
+#. An app that shows buttons, switches, sliders and so on
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "Galería de controles"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "Fruta"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "Activado o desactivado"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "Casillas"
+
+#. A checkbox that is neither on nor off
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "Mixta"
+
+#. An example of a button or checkbox that can’t be used
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "Desactivado"
+
+#. A control that is on or off
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "Interruptor"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "Está activado al principio."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "Otro interruptor"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "Uno de varios"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "Menú desplegable"
+
+#. A control with a few choices next to each other
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "Segmentos"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "Botones de opción"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "Aún no has elegido nada"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "Elige una fruta"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "Números"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "Regulador"
+
+#. A control with a plus and a minus to change a number
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "Botones de incremento"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "Progreso"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "No se sabe cuánto tardará"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "Normal"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "El más importante"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "Sin borde"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "Con icono"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "Tipos"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "Tamaños"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "Muy grande"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "Del tamaño de su espacio"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "Burbuja"
+
+#. Where one enters text
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "Campos"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "Texto"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "Un texto"
+
+#: apps/gallery/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Sin elementos"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "Tu nombre"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "Nadie puede cambiarlo"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "Varias líneas"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"Una línea\n"
+"Y otra más"
+
+#: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "Con un panel"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "Otra página"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "Elemento {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "Alertas y hojas"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "Se ha producido un error"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "Un botón"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "Una pregunta delicada"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "Eliminar y Cancelar"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "Guardar"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "Tres botones"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "Una pregunta para pedir un nombre"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "Con un campo"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "Una pregunta por una contraseña"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "Con un campo y una casilla"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "Una hoja"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "Con campos y botones propios"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "Mostrar…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "Comida"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "Todo el día"
+
+#. Buttons, switches, sliders and so on in windows
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "Controles"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "Botones"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "Listas"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "Cuadros de diálogo"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "No se ha podido abrir el archivo."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "No tienes permiso para leerlo."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "¿Eliminar “Plan”?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "Esta acción no se puede deshacer."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "¿Guardar los cambios en “Plan”?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "Si no, se perderán."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "Nombre de la nueva carpeta"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "Contraseña de «Oficina»"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "Es necesaria para conectarse a esta red."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Recordar contraseña"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "Nuevo evento"
+
+#~ msgid "Go"
+#~ msgstr "Ir"
+
+#~ msgid "Empty"
+#~ msgstr "Vacío"

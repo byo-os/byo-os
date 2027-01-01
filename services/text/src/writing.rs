@@ -1,6 +1,7 @@
 //! Writing tools for the text in a field: what is in its menu, and what happens with the answers. `byo-assistant`
 //! does the rest, see `ASSISTANT.md`.
 
+use byo_kit::tr;
 use std::collections::HashMap;
 use std::io;
 use std::ops::Range;
@@ -117,7 +118,7 @@ impl Daemon {
         let field = field.filter(|f| !f.editor.is_read_only && !f.has_flag("disabled"));
         let place = field.and_then(|field| Some((find(field.editor.text(), &wanted)?, field)));
         let Some((range, field)) = place else {
-            let (title, text) = text_tools::CHANGED;
+            let (title, text) = text_tools::changed();
             return self.say_problem(seat, title, text, Some(new));
         };
         let old = field.editor.snapshot();
@@ -144,7 +145,11 @@ impl Daemon {
             Prop::val("seat", seat),
         ];
         if left.is_some() {
-            props.push(Prop::val("buttons", "copy=Copy New Text\ncancel=Cancel"));
+            let (copy, cancel) = (tr!("Copy New Text"), tr!("Cancel"));
+            props.push(Prop::val(
+                "buttons",
+                format!("copy={copy}\ncancel={cancel}"),
+            ));
         }
         self.tools.left = left.map(|text| (seat.to_owned(), text.to_owned()));
         Emitter::new(&mut self.out).frame(|em| em.upsert("alert", PROBLEM, &props))

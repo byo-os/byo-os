@@ -5,6 +5,7 @@ use byo_kit::objects::{Object, text};
 use byo_kit::out::SharedOut;
 use byo_kit::page::Page;
 use byo_kit::plain;
+use byo_kit::tr;
 use byo_kit::widgets::{Answers, Ask, Draw, Provider, Size, Timeline, drawings};
 
 use crate::look;
@@ -35,7 +36,7 @@ fn number(object: &Object, name: &str) -> Option<f64> {
 
 fn of_computer(battery: &Object) -> Option<Battery> {
     Some(Battery {
-        name: "Computer".into(),
+        name: tr!("Computer").into(),
         icon: "sf:laptopcomputer fd:computer-laptop".into(),
         level: number(battery, "level")?,
         is_charging: matches!(text(battery, "state"), "charging" | "full" | "holding"),
@@ -112,12 +113,12 @@ fn left(battery: &Object) -> String {
         format!("{}:{:02}", minutes / 60, minutes % 60)
     });
     match (text(battery, "state"), time) {
-        ("full", _) => "Fully charged".into(),
-        ("holding", _) => "Plugged in, not charging".into(),
-        ("charging", Some(time)) => format!("{time} until full"),
-        ("charging", None) => "Charging".into(),
-        (_, Some(time)) => format!("{time} remaining"),
-        _ => "On battery".into(),
+        ("full", _) => tr!("Fully charged").into(),
+        ("holding", _) => tr!("Plugged in, not charging").into(),
+        ("charging", Some(time)) => tr!("{time} until full", time),
+        ("charging", None) => tr!("Charging").into(),
+        (_, Some(time)) => tr!("{time} remaining", time),
+        _ => tr!("On battery").into(),
     }
 }
 
@@ -126,7 +127,7 @@ impl Batteries {
         let object = tree.objects_of_type("battery").into_iter().next();
         let Some((object, battery)) = object.and_then(|o| Some((o, of_computer(o)?))) else {
             let icon = "sf:powerplug.fill fd:ac-adapter";
-            return look::nothing(ask.now, icon, "This computer has no battery", "");
+            return look::nothing(ask.now, icon, tr!("This computer has no battery"), "");
         };
         let level = format!("{:.0}%", battery.level);
         Timeline::new().at(ask.now, "", |page| match ask.size {
@@ -171,7 +172,7 @@ impl Batteries {
         let all = all(tree);
         if all.is_empty() {
             let icon = "sf:battery.100 fd:battery-good";
-            return look::nothing(ask.now, icon, "No batteries found", "");
+            return look::nothing(ask.now, icon, tr!("No batteries found"), "");
         }
         let count = if ask.is(Size::Medium) { 4 } else { 2 };
         Timeline::new().at(ask.now, "", |page| {

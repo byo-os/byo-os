@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "Simge Durumuna Küçült"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "Büyüt/Küçült"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#. The state of a window, with a check mark
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "Ekranı kaplıyor"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "Sol Yarı"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "Sağ Yarı"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "Üst Yarı"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "Alt Yarı"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "Önceki Çalışma Alanına Taşı"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "Sonraki Çalışma Alanına Taşı"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "Yeni Çalışma Alanına Taşı"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "Tüm Pencereleri Göster"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "Menü Çubuğu"
+
+#: services/windows/src/proxy.rs
+msgctxt "document"
+msgid "Edited"
+msgstr "Düzenlendi"
+
+#. Stands in for the name of another computer
+#: services/windows/src/remote.rs
+msgctxt "computer"
+msgid "Remote"
+msgstr "Uzak bilgisayar"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "Yeniden bağlanılıyor…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "Uygulama o bilgisayarda hâlâ çalışıyor."
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "Yeniden Bağlan"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "“{name}” ile bağlantı kesildi"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "Yeniden Aç"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "Uygulama artık “{name}” üzerinde çalışmıyor"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "{screen} Ekranına Taşı"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "Masaüstü {number}"
+
+#~ msgid "Edited"
+#~ msgstr "Düzenlendi"
+
+#~ msgid "Remote"
+#~ msgstr "Uzak"
+
+#~ msgid "Zoom"
+#~ msgstr "Büyüt veya küçült"

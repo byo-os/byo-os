@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused: {error}"
+msgstr "رُفض الاتصال: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused."
+msgstr "رُفض الاتصال."
+
+#: libs/rfb/src/client.rs
+msgid "Couldn’t sign in: {error}"
+msgstr "تعذر تسجيل الدخول: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "Incorrect password"
+msgstr "كلمة السر غير صحيحة"
+
+#: libs/rfb/src/client.rs
+msgid "The other side doesn’t use the VNC protocol."
+msgstr "لا يستخدم الطرف الآخر بروتوكول VNC."
+
+#: libs/rfb/src/client.rs
+msgid "The other side requires a way to sign in that isn’t supported."
+msgstr "يتطلب الطرف الآخر طريقة تسجيل دخول غير مدعومة."
+
+#: libs/rfb/src/client.rs
+msgid "The connection was lost: {error}"
+msgstr "انقطع الاتصال: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was closed."
+msgstr "أُغلق الاتصال."
+
+#. {error} is technical, and in English
+#: libs/rfb/src/client.rs
+msgid "The connection was closed because of invalid data: {error}"
+msgstr "أُغلق الاتصال بسبب بيانات غير صالحة: {error}"

@@ -1,0 +1,425 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "ब्राउज़र"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "{site} के लिए कोई पासवर्ड सेव नहीं है"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "पहले यूज़र नाम या पासवर्ड फ़ील्ड चुनें"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "वेबसाइट खोलें"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "{engine} से खोजें"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "ब्राउज़र इंजन कई बार क्रैश हुआ।"
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "वेब पेज और इमेज"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "“{name}” अब ऐप के रूप में इंस्टॉल हो गया है"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "इसे हटाने के लिए इसे खोलें और चुनें: फ़ाइल > ऐप हटाएँ…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "ऐप इंस्टॉल नहीं किया जा सकता: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "पासवर्ड सेवा उपलब्ध नहीं है"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "नई निजी विंडो"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "पता खोलें…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "फ़ाइल खोलें…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "बंद किया गया टैब फिर से खोलें"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "ऐप के रूप में इंस्टॉल करें…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "शैली मिलाकर पेस्ट करें"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "पासवर्ड भरें…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "पेज रीलोड करें"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "पूरी तरह रीलोड करें"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "लोड करना रोकें"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "साइडबार में टैब दिखाएँ"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "टैब म्यूट करें"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "पेज सोर्स दिखाएँ"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "इतिहास"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "पूरा इतिहास दिखाएँ"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "पिछली बार के टैब फिर से खोलें"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "इतिहास साफ़ करें"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "बुकमार्क"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "यह पेज बुकमार्क करें"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "पिछला टैब दिखाएँ"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "अगला टैब दिखाएँ"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "सभी टैब दिखाएँ"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "टैब पिन करें"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "पीछे और आगे"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "बुकमार्क हटाएँ"
+
+#. The verb, on a button: bookmark this page
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "बुकमार्क करें"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "निजी: खोजें या पता डालें"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "खोजें या पता डालें"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "पेज में ढूँढें"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "नहीं मिला"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{total} में से {number}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "पेज नहीं दिखाए जा सकते"
+
+#. The title of an empty tab in a private window
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "निजी"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "आपका इतिहास और कुकी नहीं रखे जाते। वेबसाइटें, आपका नियोक्ता और आपका इंटरनेट प्रदाता फिर भी देख सकते हैं कि आप कहाँ जाते हैं।"
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "आपके बुकमार्क और अक्सर देखी गई वेबसाइटें यहाँ दिखेंगी"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "बुकमार्क"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "अक्सर देखी गई"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "पिछली बार का टैब फिर से खोलें"
+msgstr[1] "पिछली बार के {count} टैब फिर से खोलें"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "इतिहास"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "कोई इतिहास नहीं मिला"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "ऐप के रूप में इंस्टॉल करें"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "{site} की जाँच हो रही है…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "यह ऐप पहले से इंस्टॉल है। इसका नाम, आइकन और दूसरे विवरण अपडेट किए जाएँगे।"
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "ऐप को अपनी अलग विंडो और आइकन मिलता है।"
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "यह वेबसाइट ऐप के रूप में नहीं बनी है, फिर भी इसे अपनी अलग विंडो और आइकन मिल सकता है।"
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "हो सकता है कि आपको फिर से साइन इन करना पड़े, क्योंकि ऐप ब्राउज़र के साथ डेटा शेयर नहीं करते।"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "लिंक नए टैब में खोलें"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "लिंक नई विंडो में खोलें"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "लिंक निजी विंडो में खोलें"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "लिंक कॉपी करें"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "लिंक इस रूप में सेव करें…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "इमेज नए टैब में खोलें"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "इमेज इस रूप में सेव करें…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "इमेज कॉपी करें"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "अनम्यूट करें"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "दोहराना रोकें"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "दोहराएँ"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "कंट्रोल छिपाएँ"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "कंट्रोल दिखाएँ"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "नए टैब में खोलें"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "“{words}” को वेब पर खोजें"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "चुने गए टेक्स्ट का अर्थ देखें"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "बोलना शुरू करें"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "बोलना रोकें"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "डिक्टेशन शुरू करें"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "नया टैब"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "पिछली बार के टैब"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "होम पेज"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "डेस्कटॉप जैसा"
+
+#. The ordinary look of the browser, next to “Match the desktop”
+#: apps/browser/src/settings.rs
+msgctxt "look"
+msgid "Standard"
+msgstr "मानक"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "पेज खिसकाएँ"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "तीर दिखाएँ"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "शुरू होने पर खोलें"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "साइडबार में टैब दिखाएँ"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "पीछे या आगे जाने के लिए स्वाइप करें"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "डाउनलोड यहाँ सेव करें"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "डाउनलोड फ़ोल्डर"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "खोज"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "खोज इंजन"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "खोज सुझाव दिखाएँ"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "आप जो टाइप करते हैं, उसे खोज इंजन को भेजता है"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "वेबसाइटें"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "पॉप-अप विंडो ब्लॉक करें"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "JavaScript सक्षम करें"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "इसके बिना कई वेबसाइटें काम नहीं करतीं"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "बटन और टेक्स्ट फ़ील्ड"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "निजी विंडो को छोड़कर, वेबसाइटों को आपकी थीम का पता लगाने देता है"
+
+#~ msgid "Standard"
+#~ msgstr "मानक"

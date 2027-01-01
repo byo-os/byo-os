@@ -25,6 +25,7 @@ use byo_kit::objects::{local, owner, text};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 use byo_kit::{apps, bar, mac_keys, opening};
 
 use crate::history::{Entry, Form, History, Source, is_secret, wanted};
@@ -181,6 +182,7 @@ impl Service {
             ])?;
             settings::wishes().try_for_each(|(id, props)| em.upsert("setting", &id, &props))
         });
+        byo_kit::formats::observe(&self.out);
         self.page(|page| {
             page.put(KIND, HISTORY, &[val("version", "0")]);
         });
@@ -462,12 +464,12 @@ impl Service {
             return;
         }
         let tooltip = match self.settings.is_paused {
-            true => "Clipboard History (Paused)",
-            false => "Clipboard History",
+            true => tr!("Clipboard History (Paused)"),
+            false => tr!("Clipboard History"),
         };
         let mut props = vec![
             val("app-id", "org.byo.Clipboard"),
-            val("title", "Clipboard"),
+            val("title", tr!("Clipboard")),
             val("icon", "sf:doc.on.clipboard fd:edit-paste"),
             val("status", "active"),
             val("tooltip", tooltip),
@@ -496,13 +498,21 @@ impl Service {
         };
         let is_paused = self.settings.is_paused;
         let items = [
-            ("open", "Open", &*keys),
-            ("pause", if is_paused { "Resume" } else { "Pause" }, ""),
+            ("open", tr!("Open"), &*keys),
+            (
+                "pause",
+                if is_paused {
+                    tr!("Resume")
+                } else {
+                    tr!("Pause")
+                },
+                "",
+            ),
             ("-", "", ""),
-            ("clear", "Delete Unpinned Items", ""),
+            ("clear", tr!("Delete Unpinned Items"), ""),
             ("-", "", ""),
-            ("app", "Open in Window", ""),
-            ("settings", "Settings…", ""),
+            ("app", tr!("Open in Window"), ""),
+            ("settings", tr!("Settings…"), ""),
         ];
         self.has_menu = true;
         self.page(|page| {
@@ -682,10 +692,12 @@ impl Service {
         });
         let note = match (picker.text.trim(), self.settings.is_paused) {
             ("", true) => {
-                "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+                tr!(
+                    "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+                )
             }
-            ("", false) => "Items that you copy appear here",
-            _ => "No results",
+            ("", false) => tr!("Items that you copy appear here"),
+            _ => tr!("No results"),
         };
         let mut page = Page::new(());
         picker.draw(&content, picture, note, self.clock, &mut page);
@@ -1086,7 +1098,12 @@ impl Service {
                 if !objects.is_empty() {
                     self.tree.apply(&objects, str::to_owned, |_, _| ());
                 }
+                let is_new = byo_kit::formats::is_new(&commands);
                 commands.into_iter().for_each(|c| self.command(c));
+                if is_new {
+                    self.draw_tray();
+                    self.changed();
+                }
             }
             Input::Gone => {}
             Input::Small(id, small, sides) => {

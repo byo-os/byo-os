@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "Yeni Sekmede Aç"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "Sıkıştır"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "tar.gz Olarak Sıkıştır"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "Hemen Sil"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "Tüm Pencereleri Kapat"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "Kapatılan Sekmeyi Yeniden Aç"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "Yol Olarak Kopyala"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "Ögeyi Buraya Taşı"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "Simgeler"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "Ağaç"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "Sütunlar"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Simge Boyutunu Artır"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Simge Boyutunu Azalt"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "Yığınlar"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Gizli Dosyaları Göster"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "Yukarı"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "Ana Klasör"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "Klasöre Git…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "Son Açılma Tarihi"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "Eklenme Tarihi"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "Değiştirilme Tarihi"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "Oluşturulma Tarihi"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "Etiketler"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "Uygulama"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "Bu bir klasör değil, dosya."
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "Açma izniniz yok."
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "Bu yolda bir klasör yok."
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "Klasöre Git"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "Bu dosyayı açabilecek uygulama yok"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "Dosya açılamıyor"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} veya {other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "Git"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "byo-apps çalışmadığı için dosya açılamıyor"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "İçindekileri çıkar"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "İçindekileri göster"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "Yeni pencerelerde açılacak klasör"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "Ana klasör"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "Arşivler açılırken"

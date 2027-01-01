@@ -1,0 +1,289 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/licenses/src/catalog.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "โค้ด"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "ฟอนต์และรูปภาพ"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "ข้อมูล"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "ซอฟต์แวร์เสริม"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "แพ็กเกจ Debian"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "แพ็กเกจ Alpine"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (ข้อความมาตรฐาน)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "ใช้เพื่อ{to}"
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "ไฟล์ไม่สมบูรณ์"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "ไฟล์มีขนาดใหญ่เกินไป"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "เปิดเว็บไซต์"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "คัดลอกข้อความใบอนุญาต"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "ภาพรวม"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "ล้างตัวกรองทั้งหมด"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} แพ็กเกจ"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "ทุกอย่าง"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "คอมพิวเตอร์เครื่องนี้"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} แพ็กเกจ, กำลังโหลด…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "เว็บไซต์"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "แสดง {count} แพ็กเกจ"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "ล้างทั้งหมด"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "ไม่พบรายการส่วนประกอบของ BYO/OS"
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "กำลังสร้างรายการส่วนประกอบของ BYO/OS…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "สร้างรายการไม่ได้: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "สร้างรายการ"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "หากต้องการสร้าง ให้เรียกใช้ byo-licenses-collect ในโฟลเดอร์ซอร์สโค้ด"
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "ไม่ทราบใบอนุญาต"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "น่าจะเป็น {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "ไม่พบข้อมูลใบอนุญาตบนคอมพิวเตอร์เครื่องนี้"
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "ไม่มีแพ็กเกจที่ตรงกับตัวกรอง"
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "แพ็กเกจนี้ไม่มีข้อความใบอนุญาต"
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "อ่านไฟล์ใบอนุญาตไม่ได้"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} แพ็กเกจใช้ข้อความนี้"
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "แสดงเฉพาะส่วนต้นเนื่องจากข้อความยาวมาก"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "ใช้ในโปรแกรม BYO/OS ทั้งหมด"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "ใช้ใน {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "ใช้ใน {programs} และอีก {count} โปรแกรม"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "ลิขสิทธิ์"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "และอีก {count} รายการ"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "โดยผู้ถือลิขสิทธิ์ {count} ราย"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "ผู้ถือลิขสิทธิ์อันดับต้นๆ"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#. Title of the window with information about an app
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "เวอร์ชัน {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "เกี่ยวกับ {name}"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "เครดิตโอเพนซอร์ส"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "ใบอนุญาต"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "เริ่ม {program} ไม่ได้: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "ไม่ได้ระบุเหตุผล"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "ไม่มีแอปที่เปิดเว็บไซต์นี้ได้"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "แสดงไฟล์ไม่ได้"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "ไม่มีแอปที่เปิดโฟลเดอร์ได้"
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "กำลังสร้างรายการใบอนุญาต"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "เปิดรายการไม่ได้"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "ผู้ถือลิขสิทธิ์"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "เพิ่มเติม…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "ใช้ใน"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "สาธารณสมบัติ"
+
+#. A kind of software licenses that allow almost everything
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "แบบผ่อนปรน"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "Copyleft แบบอ่อน"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "Copyleft แบบเข้มงวด"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "ไม่มีเงื่อนไข"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "มีเงื่อนไขไม่มาก เช่น ต้องคงประกาศไว้"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "การเปลี่ยนแปลงต้องเป็นโอเพนซอร์สต่อไป"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "งานที่นำไปรวมต้องเป็นโอเพนซอร์สต่อไป"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "ข้อกำหนดที่ไม่รู้จักหรือกำหนดเอง"
+
+#~ msgid "Code"
+#~ msgstr "รหัส"

@@ -1,0 +1,714 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "New Project"
+msgstr "โปรเจกต์ใหม่"
+
+#: apps/video-editor/src/draw.rs
+msgid "Open Project…"
+msgstr "เปิดโปรเจกต์…"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Save Project"
+msgstr "บันทึกโปรเจกต์"
+
+#: apps/video-editor/src/draw.rs
+msgid "Save Project As…"
+msgstr "บันทึกโปรเจกต์เป็น…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos or Audio…"
+msgstr "เพิ่มวิดีโอหรือเสียง…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio Only…"
+msgstr "ส่งออกเฉพาะเสียง…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Share Last Export…"
+msgstr "แชร์รายการส่งออกล่าสุด…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Split at Playhead"
+msgstr "แยกที่หัวเล่น"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim Start to Playhead"
+msgstr "ตัดส่วนต้นถึงหัวเล่น"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim End to Playhead"
+msgstr "ตัดส่วนท้ายตั้งแต่หัวเล่น"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Clip"
+msgstr "คลิป"
+
+#. The verb: cut off the edges of a picture
+#: apps/video-editor/src/draw.rs
+msgid "Crop"
+msgstr "ครอบตัด"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Horizontally"
+msgstr "พลิกแนวนอน"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Vertically"
+msgstr "พลิกแนวตั้ง"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate Missing File…"
+msgstr "ค้นหาไฟล์ที่หายไป…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Audio…"
+msgstr "เพิ่มเสียง…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Remove Added Audio"
+msgstr "เอาเสียงที่เพิ่มออก"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original Audio"
+msgstr "เสียงต้นฉบับ"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "การเล่น"
+
+#: apps/video-editor/src/draw.rs
+msgid "Play or Pause"
+msgstr "เล่นหรือพัก"
+
+#. Plays the video backwards
+#: apps/video-editor/src/draw.rs
+msgid "Rewind"
+msgstr "กรอกลับ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fast Forward"
+msgstr "กรอไปข้างหน้า"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Frame"
+msgstr "เฟรมก่อนหน้า"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Frame"
+msgstr "เฟรมถัดไป"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Cut"
+msgstr "จุดตัดก่อนหน้า"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Cut"
+msgstr "จุดตัดถัดไป"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to Start"
+msgstr "ไปที่จุดเริ่มต้น"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to End"
+msgstr "ไปที่จุดสิ้นสุด"
+
+#: apps/video-editor/src/draw.rs
+msgid "Show Details"
+msgstr "แสดงรายละเอียด"
+
+#. Any proportions when cropping
+#: apps/video-editor/src/draw.rs
+msgctxt "crop"
+msgid "Free"
+msgstr "อิสระ"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "สัดส่วนเดิม"
+
+#: apps/video-editor/src/draw.rs
+msgid "16:9 (widescreen)"
+msgstr "16:9 (จอกว้าง)"
+
+#: apps/video-editor/src/draw.rs
+msgid "9:16 (portrait)"
+msgstr "9:16 (แนวตั้ง)"
+
+#: apps/video-editor/src/draw.rs
+msgid "1:1 (square)"
+msgstr "1:1 (สี่เหลี่ยมจัตุรัส)"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Video Editor"
+msgstr "ตัวตัดต่อวิดีโอ"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Export"
+msgstr "ส่งออก"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Add Videos or Audio"
+msgstr "เพิ่มวิดีโอหรือเสียง"
+
+#: apps/video-editor/src/draw.rs
+msgid "Delete Clip"
+msgstr "ลบคลิป"
+
+#: apps/video-editor/src/draw.rs
+msgid "The file may have been moved, renamed or deleted, or can’t be read."
+msgstr "ไฟล์อาจถูกย้าย เปลี่ยนชื่อ หรือลบไปแล้ว หรืออ่านไม่ได้"
+
+#: apps/video-editor/src/draw.rs
+msgid "Preview unavailable"
+msgstr "ตัวอย่างไม่พร้อมใช้งาน"
+
+#: apps/video-editor/src/draw.rs
+msgid "You may still be able to export it."
+msgstr "คุณอาจยังส่งออกได้"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/export.rs
+msgid "Audio only"
+msgstr "เฉพาะเสียง"
+
+#: apps/video-editor/src/draw.rs
+msgid "The picture is black here."
+msgstr "ภาพในช่วงนี้เป็นสีดำ"
+
+#. Lets someone choose a file that can’t be found any more
+#: apps/video-editor/src/draw.rs
+msgid "Locate…"
+msgstr "ค้นหา…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Opening…"
+msgstr "กำลังเปิด…"
+
+#: apps/video-editor/src/draw.rs
+msgid "No Videos"
+msgstr "ไม่มีวิดีโอ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Drop videos here"
+msgstr "ปล่อยวิดีโอที่นี่"
+
+#: apps/video-editor/src/draw.rs
+msgid "Cut, combine and crop videos, and convert them to other formats. The original files aren’t changed."
+msgstr "ตัด รวม และครอบตัดวิดีโอ รวมถึงแปลงเป็นรูปแบบอื่น ไฟล์ต้นฉบับจะไม่เปลี่ยนแปลง"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos…"
+msgstr "เพิ่มวิดีโอ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} พิกเซล"
+
+#: apps/video-editor/src/draw.rs
+msgid "Aspect ratio"
+msgstr "อัตราส่วนภาพ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Apply to All Clips"
+msgstr "นำไปใช้กับทุกคลิป"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/video-editor/src/draw.rs
+msgid "Change Crop…"
+msgstr "เปลี่ยนการครอบตัด…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop…"
+msgstr "ครอบตัด…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Clip audio"
+msgstr "เสียงของคลิป"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume"
+msgstr "ระดับเสียง"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume above 100% can only be heard in the exported file."
+msgstr "ระดับเสียงที่เกิน 100% จะได้ยินเฉพาะในไฟล์ที่ส่งออกเท่านั้น"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio track"
+msgstr "แทร็กเสียง"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade in"
+msgstr "ค่อยๆ ปรากฏ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade out"
+msgstr "ค่อยๆ จางหาย"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Normal"
+msgstr "ปกติ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Speed"
+msgstr "ความเร็ว"
+
+#: apps/video-editor/src/draw.rs
+msgid "Project audio"
+msgstr "เสียงของโปรเจกต์"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio…"
+msgstr "ส่งออกเสียง…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Reading files…"
+msgstr "กำลังอ่านไฟล์…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Exported “{name}” ({size})"
+msgstr "ส่งออก “{name}” แล้ว ({size})"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "กำลังส่งออก “{name}”"
+
+#: apps/video-editor/src/draw.rs
+msgid "Do you want to save this project?"
+msgstr "คุณต้องการบันทึกโปรเจกต์นี้หรือไม่"
+
+#: apps/video-editor/src/draw.rs
+msgid "Your edits will be lost if you don’t save them. The original videos aren’t changed."
+msgstr "การแก้ไขของคุณจะหายไปหากคุณไม่บันทึก วิดีโอต้นฉบับจะไม่เปลี่ยนแปลง"
+
+#: apps/video-editor/src/draw.rs
+msgid "About {size}"
+msgstr "ประมาณ {size}"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "บางคลิปเป็น HDR ซึ่ง ffmpeg เวอร์ชันนี้แปลงได้ไม่ดี (ไม่มี zscale) สีจะดูซีดลง"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fewer Options"
+msgstr "ตัวเลือกน้อยลง"
+
+#: apps/video-editor/src/draw.rs
+msgid "More Options"
+msgstr "ตัวเลือกเพิ่มเติม"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/s"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio bit rate"
+msgstr "อัตราบิตของเสียง"
+
+#: apps/video-editor/src/draw.rs
+msgid "Format"
+msgstr "รูปแบบ"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "size"
+msgid "Original"
+msgstr "ขนาดเดิม"
+
+#: apps/video-editor/src/draw.rs
+msgid "Resolution"
+msgstr "ความละเอียด"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Original"
+msgstr "อัตราเดิม"
+
+#: apps/video-editor/src/draw.rs
+msgid "Frame rate"
+msgstr "อัตราเฟรม"
+
+#: apps/video-editor/src/draw.rs
+msgid "Codec"
+msgstr "โคเดก"
+
+#. What the exported video should have: a certain quality or a certain file size
+#: apps/video-editor/src/draw.rs
+msgid "Target"
+msgstr "เป้าหมาย"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "Quality"
+msgstr "คุณภาพ"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "File size"
+msgstr "ขนาดไฟล์"
+
+#: apps/video-editor/src/draw.rs
+msgid "Use hardware encoding if available"
+msgstr "ใช้การเข้ารหัสด้วยฮาร์ดแวร์หากมี"
+
+#: apps/video-editor/src/draw.rs
+msgid "Much faster, but the file is slightly larger."
+msgstr "เร็วขึ้นมาก แต่ไฟล์จะใหญ่ขึ้นเล็กน้อย"
+
+#: apps/video-editor/src/draw.rs
+msgid "WebM uses Opus audio."
+msgstr "WebM ใช้เสียง Opus"
+
+#: apps/video-editor/src/export.rs
+msgid "High quality, almost no visible loss"
+msgstr "คุณภาพสูง แทบมองไม่เห็นความแตกต่าง"
+
+#: apps/video-editor/src/export.rs
+msgid "Web, plays everywhere"
+msgstr "สำหรับเว็บ เล่นได้ทุกที่"
+
+#: apps/video-editor/src/export.rs
+msgid "Smallest file size"
+msgstr "ไฟล์ขนาดเล็กที่สุด"
+
+#: apps/video-editor/src/export.rs
+msgid "Animated GIF, without sound"
+msgstr "GIF เคลื่อนไหว ไม่มีเสียง"
+
+#: apps/video-editor/src/export.rs
+msgid "Without encoding, fast and lossless"
+msgstr "ไม่เข้ารหัสใหม่ รวดเร็วและไม่เสียคุณภาพ"
+
+#: apps/video-editor/src/export.rs
+msgid "H.264 (most compatible)"
+msgstr "H.264 (เข้ากันได้มากที่สุด)"
+
+#: apps/video-editor/src/export.rs
+msgid "HEVC (about half the size)"
+msgstr "HEVC (ขนาดประมาณครึ่งหนึ่ง)"
+
+#: apps/video-editor/src/export.rs
+msgid "AV1 (even smaller, but slow)"
+msgstr "AV1 (เล็กลงอีก แต่ช้า)"
+
+#: apps/video-editor/src/export.rs
+msgid "QuickTime (MOV)"
+msgstr "QuickTime (MOV)"
+
+#: apps/video-editor/src/export.rs
+msgid "Matroska (MKV)"
+msgstr "Matroska (MKV)"
+
+#: apps/video-editor/src/export.rs
+msgid "FLAC (lossless)"
+msgstr "FLAC (ไม่เสียคุณภาพ)"
+
+#: apps/video-editor/src/export.rs
+msgid "WAV (lossless)"
+msgstr "WAV (ไม่เสียคุณภาพ)"
+
+#: apps/video-editor/src/export.rs
+msgid "Same as original"
+msgstr "เหมือนต้นฉบับ"
+
+#: apps/video-editor/src/export.rs
+msgid "There’s nothing to export."
+msgstr "ไม่มีสิ่งที่จะส่งออก"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips from different files requires encoding."
+msgstr "การรวมคลิปจากไฟล์ที่ต่างกันต้องเข้ารหัสใหม่"
+
+#: apps/video-editor/src/export.rs
+msgid "The clips use different audio tracks."
+msgstr "คลิปใช้แทร็กเสียงที่ต่างกัน"
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "การครอบตัด การหมุน การค่อยๆ ปรากฏหรือจางหาย และการเปลี่ยนความเร็วหรือระดับเสียงต้องเข้ารหัสใหม่"
+
+#: apps/video-editor/src/export.rs
+msgid "Added audio requires encoding."
+msgstr "เสียงที่เพิ่มต้องเข้ารหัสใหม่"
+
+#: apps/video-editor/src/export.rs
+msgid "This project has no picture. Choose “Audio only” instead."
+msgstr "โปรเจกต์นี้ไม่มีภาพ เลือก “เฉพาะเสียง” แทน"
+
+#: apps/video-editor/src/export.rs
+msgid "This format can’t be cut precisely without encoding."
+msgstr "รูปแบบนี้ตัดให้ตรงจุดไม่ได้หากไม่เข้ารหัสใหม่"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips of a rotated video requires encoding."
+msgstr "การรวมคลิปของวิดีโอที่หมุนต้องเข้ารหัสใหม่"
+
+#: apps/video-editor/src/export.rs
+msgid "Still checking where this video can be cut."
+msgstr "ยังตรวจสอบอยู่ว่าตัดวิดีโอนี้ที่จุดใดได้บ้าง"
+
+#: apps/video-editor/src/export.rs
+msgid "All cuts are exact."
+msgstr "จุดตัดทั้งหมดตรงตามที่เลือก"
+
+#: apps/video-editor/src/export.rs
+msgid "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "วิดีโอจะเริ่ม{way, select, earlier {เร็วขึ้น} other {ช้าลง}} {much} วินาที ที่ {there} แทนที่จะเป็น {wanted}"
+
+#: apps/video-editor/src/export.rs
+msgid "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "มีหนึ่งคลิปที่จะเริ่ม{way, select, earlier {เร็วขึ้น} other {ช้าลง}} {much} วินาที ที่ {there} แทนที่จะเป็น {wanted}"
+
+#: apps/video-editor/src/export.rs
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "มี {count} คลิปที่จะไม่เริ่มตรงจุดที่คุณตัด คลิปแรกจะเริ่ม{way, select, earlier {เร็วขึ้น} other {ช้าลง}} {much} วินาที ที่ {there} แทนที่จะเป็น {wanted}"
+
+#: apps/video-editor/src/export.rs
+msgid "Exact cuts require encoding."
+msgstr "การตัดให้ตรงจุดต้องเข้ารหัสใหม่"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining several clips requires encoding."
+msgstr "การรวมหลายคลิปต้องเข้ารหัสใหม่"
+
+#: apps/video-editor/src/export.rs
+msgid "Fades and speed or volume changes require encoding."
+msgstr "การค่อยๆ ปรากฏหรือจางหาย และการเปลี่ยนความเร็วหรือระดับเสียงต้องเข้ารหัสใหม่"
+
+#: apps/video-editor/src/export.rs
+msgid "The project’s audio differs from the file’s audio."
+msgstr "เสียงของโปรเจกต์ต่างจากเสียงของไฟล์"
+
+#: apps/video-editor/src/export.rs
+msgid "This clip has no audio."
+msgstr "คลิปนี้ไม่มีเสียง"
+
+#: apps/video-editor/src/export.rs
+msgid "No audio format supports {codec}."
+msgstr "ไม่มีรูปแบบเสียงที่รองรับ {codec}"
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/job.rs
+#: apps/video-editor/src/main.rs
+msgid "“{name}” no longer exists."
+msgstr "ไม่มี “{name}” แล้ว"
+
+#: apps/video-editor/src/export.rs
+msgid "You can export up to {most} clips at once. Export the project in parts, then combine them."
+msgstr "คุณส่งออกพร้อมกันได้สูงสุด {most} คลิป ส่งออกโปรเจกต์ทีละส่วนแล้วนำมารวมกัน"
+
+#: apps/video-editor/src/export.rs
+msgid "This folder’s name contains unsupported characters."
+msgstr "ชื่อของโฟลเดอร์นี้มีอักขระที่ไม่รองรับ"
+
+#: apps/video-editor/src/export.rs
+msgid "No file format supports this audio."
+msgstr "ไม่มีรูปแบบไฟล์ที่รองรับเสียงนี้"
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/main.rs
+msgid "This project has no audio."
+msgstr "โปรเจกต์นี้ไม่มีเสียง"
+
+#: apps/video-editor/src/export.rs
+msgid "This version of ffmpeg doesn’t include “{encoder}”."
+msgstr "ffmpeg เวอร์ชันนี้ไม่มี “{encoder}”"
+
+#: apps/video-editor/src/export.rs
+msgid "{size} MB is too small for {length} of video."
+msgstr "{size} MB เล็กเกินไปสำหรับวิดีโอความยาว {length}"
+
+#: apps/video-editor/src/job.rs
+msgid "This file is used in the project. Choose another name."
+msgstr "ไฟล์นี้ใช้อยู่ในโปรเจกต์ เลือกชื่ออื่น"
+
+#: apps/video-editor/src/job.rs
+msgid "This version of ffmpeg can’t encode {codec} video."
+msgstr "ffmpeg เวอร์ชันนี้เข้ารหัสวิดีโอ {codec} ไม่ได้"
+
+#: apps/video-editor/src/job.rs
+msgid "No suitable encoder is available."
+msgstr "ไม่มีตัวเข้ารหัสที่เหมาะสม"
+
+#: apps/video-editor/src/job.rs
+msgid "The file can’t be written: {error}"
+msgstr "เขียนไฟล์ไม่ได้: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t save the project: {error}"
+msgstr "บันทึกโปรเจกต์ไม่ได้: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open “{name}”. {error}"
+msgstr "เปิด “{name}” ไม่ได้ {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t add “{name}”. {error}"
+msgstr "เพิ่ม “{name}” ไม่ได้ {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "{count} other file also failed."
+msgid_plural "{count} other files also failed."
+msgstr[0] "ไฟล์อื่นอีก {count} ไฟล์ก็ไม่สำเร็จเช่นกัน"
+
+#: apps/video-editor/src/main.rs
+msgid "Video"
+msgstr "วิดีโอ"
+
+#: apps/video-editor/src/main.rs
+msgid "Videos and audio"
+msgstr "วิดีโอและเสียง"
+
+#: apps/video-editor/src/main.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: apps/video-editor/src/main.rs
+msgid "Open Project"
+msgstr "เปิดโปรเจกต์"
+
+#: apps/video-editor/src/main.rs
+msgid "Projects"
+msgstr "โปรเจกต์"
+
+#: apps/video-editor/src/main.rs
+msgid "Add Audio"
+msgstr "เพิ่มเสียง"
+
+#: apps/video-editor/src/main.rs
+msgid "Audio"
+msgstr "เสียง"
+
+#: apps/video-editor/src/main.rs
+msgid "{name} (edited)"
+msgstr "{name} (แก้ไขแล้ว)"
+
+#: apps/video-editor/src/main.rs
+msgid "Locate “{name}”"
+msgstr "ค้นหา “{name}”"
+
+#: apps/video-editor/src/main.rs
+msgid "Checking ffmpeg…"
+msgstr "กำลังตรวจสอบ ffmpeg…"
+
+#: apps/video-editor/src/main.rs
+msgid "Exported “{name}”"
+msgstr "ส่งออก “{name}” แล้ว"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "ส่งออก “{name}” ไม่ได้ {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Export failed"
+msgstr "ส่งออกไม่สำเร็จ"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open another app: {error}"
+msgstr "เปิดแอปอื่นไม่ได้: {error}"
+
+#: apps/video-editor/src/media.rs
+msgid "This file has no video or audio."
+msgstr "ไฟล์นี้ไม่มีวิดีโอหรือเสียง"
+
+#: apps/video-editor/src/media.rs
+msgid "Its duration is unknown. The file may be incomplete or still recording."
+msgstr "ไม่ทราบระยะเวลา ไฟล์อาจไม่สมบูรณ์หรือยังบันทึกอยู่"
+
+#: apps/video-editor/src/media.rs
+msgid "Track {number}"
+msgstr "แทร็ก {number}"
+
+#: apps/video-editor/src/project.rs
+msgid "This project was created by a newer version of Video Editor."
+msgstr "โปรเจกต์นี้สร้างด้วยตัวตัดต่อวิดีโอเวอร์ชันใหม่กว่า"
+
+#: apps/video-editor/src/project.rs
+#: apps/video-editor/src/store.rs
+msgid "This isn’t a Video Editor project."
+msgstr "นี่ไม่ใช่โปรเจกต์ของตัวตัดต่อวิดีโอ"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg isn’t installed"
+msgstr "ไม่ได้ติดตั้ง ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Install the Homebrew version: brew install ffmpeg"
+msgstr "ติดตั้งเวอร์ชันของ Homebrew: brew install ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman (openSUSE) include it."
+msgstr "Linux บางดิสทริบิวชันไม่ได้รวมสิ่งนี้ไว้ เวอร์ชันจาก RPM Fusion (Fedora) และ Packman (openSUSE) มีให้"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg is installed but isn’t working. Try reinstalling it."
+msgstr "ติดตั้ง ffmpeg แล้วแต่ไม่ทำงาน ลองติดตั้งใหม่"
+
+#: apps/video-editor/src/tools.rs
+msgid "Couldn’t start ffmpeg: {error}"
+msgstr "เริ่ม ffmpeg ไม่ได้: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "The file can’t be found."
+msgstr "ไม่พบไฟล์"
+
+#: apps/video-editor/src/tools.rs
+msgid "Reading the file took too long."
+msgstr "การอ่านไฟล์ใช้เวลานานเกินไป"
+
+#: apps/video-editor/src/tools.rs
+msgid "The disk is full."
+msgstr "ดิสก์เต็ม"
+
+#: apps/video-editor/src/tools.rs
+msgid "You don’t have permission to read or write one of the files."
+msgstr "คุณไม่มีสิทธิ์อ่านหรือเขียนไฟล์ใดไฟล์หนึ่ง"
+
+#: apps/video-editor/src/tools.rs
+msgid "This version of ffmpeg doesn’t support this."
+msgstr "ffmpeg เวอร์ชันนี้ไม่รองรับสิ่งนี้"
+
+#: apps/video-editor/src/tools.rs
+msgid "One of the files is damaged or incomplete."
+msgstr "มีไฟล์ที่เสียหายหรือไม่สมบูรณ์"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg reported: {error}"
+msgstr "ffmpeg รายงานว่า: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg ล้มเหลวโดยไม่มีข้อความแสดงข้อผิดพลาด"
+
+#~ msgid "Free"
+#~ msgstr "ว่าง"
+
+#~ msgid "Original"
+#~ msgstr "ต้นฉบับ"
+
+#~ msgid "Normal"
+#~ msgstr "ปกติ"
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "มี {count} คลิปที่จะเริ่มก่อนจุดที่คุณตัด คลิปแรกจะเริ่ม{way, select, earlier {เร็วขึ้น} other {ช้าลง}} {much} วินาที ที่ {there} แทนที่จะเป็น {wanted}"

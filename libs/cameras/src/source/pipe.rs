@@ -1,6 +1,7 @@
 //! Pictures that another program writes to its stdout, in the format of `yuv4mpeg`: a line that says how large they are, and a
 //! short line before each of them. `ffmpeg` and GStreamer both write it, and so can many others.
 
+use byo_kit::tr;
 use std::io::{BufRead, BufReader, Read};
 use std::process::{Child, Command, Stdio};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, SyncSender, sync_channel};
@@ -95,10 +96,10 @@ impl Feed for Pipe {
                 Ok(Some(frame))
             }
             Err(RecvTimeoutError::Timeout) if self.last.elapsed() < LONGEST => Ok(None),
-            Err(RecvTimeoutError::Timeout) => Err("The camera isn’t responding.".to_owned()),
+            Err(RecvTimeoutError::Timeout) => Err(tr!("The camera isn’t responding.").to_owned()),
             Err(RecvTimeoutError::Disconnected) => {
                 tracing::warn!("a camera has ended: {}", self.complaint().trim());
-                Err("The camera is no longer available.".to_owned())
+                Err(tr!("The camera is no longer available.").to_owned())
             }
         }
     }

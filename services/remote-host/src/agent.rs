@@ -16,6 +16,7 @@ use byo_kit::alert::{Alert, Answer};
 use byo_kit::out::{SharedOut, clean, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::tr;
 use byo_peers::Error;
 use byo_remote::peers::{self, device_of};
 use byo_remote::screens::{Choice, FromHost, FromViewer, LETTING_GO, is_input};
@@ -240,11 +241,13 @@ impl Agent {
         agent
             .out
             .batch(|em| em.observe_many(&["screen", "clipboard"]));
+        byo_kit::formats::observe(&agent.out);
         match kind {
             Kind::Session => {
                 // Its pictures go on without anyone, so that whoever comes next sees something at once.
                 agent.start_stream(SESSION);
-                agent.page(|page| screen::make(SESSION, "Remote", size, false, page));
+                // Translators: Stands in for the name of a screen that is shown on another computer
+                agent.page(|page| screen::make(SESSION, tr!("Remote"), size, false, page));
             }
             Kind::Share => {
                 agent
@@ -740,7 +743,7 @@ impl Agent {
         let all = all.enumerate().map(|(i, screen)| Choice {
             id: screen.id.clone(),
             name: match screen.name.as_str() {
-                "" => format!("Screen {}", i + 1),
+                "" => tr!("Screen {number}", number = i + 1),
                 name => name.to_owned(),
             },
         });
@@ -808,7 +811,7 @@ impl Agent {
         if self.kind == Kind::Session {
             if self.size != size {
                 self.size = size;
-                self.page(|page| screen::resize(SESSION, "Remote", size, page));
+                self.page(|page| screen::resize(SESSION, tr!("Remote"), size, page));
             }
             return;
         }
@@ -832,7 +835,7 @@ impl Agent {
 
     fn name_of(&self, device: &str) -> String {
         let name = self.devices.get(device).map(String::as_str);
-        name.unwrap_or("Another device").to_owned()
+        name.unwrap_or(tr!("Another device")).to_owned()
     }
 
     /// `?show` and `?hide`. Returns what is wrong.
@@ -1214,20 +1217,23 @@ fn state(has_hands: bool) -> State {
 /// What another computer says that it is called
 fn name_from(name: &str) -> String {
     match clean(&name.replace('\n', " "), 60).trim() {
-        "" => "Another computer".to_owned(),
+        "" => tr!("Another computer").to_owned(),
         name => name.to_owned(),
     }
 }
 
 /// Only people can answer this, and Enter means no.
 fn ask(name: &str, page: &mut Page) {
-    let text = "Everything on this screen will be visible to the other computer. With control, it can also use all \
-                of your apps and files. You can stop sharing in the menu bar at any time.";
-    Alert::new(&format!("Allow “{name}” to control this screen?"))
+    let text = tr!(
+        "Everything on this screen will be visible to the other computer. With control, it can also use all \
+                of your apps and files. You can stop sharing in the menu bar at any time."
+    );
+    Alert::new(&tr!("Allow “{name}” to control this screen?", name))
         .text(text)
-        .button("allow", "Allow")
-        .button("look", "View Only")
-        .button("cancel", "Don’t Allow")
+        .button("allow", tr!("Allow"))
+        // Translators: A button that lets someone see the screen, but not control it
+        .button("look", tr!("View Only"))
+        .button("cancel", tr!("Don’t Allow"))
         .with("default", "cancel")
         .with("only-people", "true")
         .with("app-id", APP)

@@ -270,6 +270,7 @@ fn lists_of_feeds() {
 fn a_book_in_its_own_window() {
     let (mut test, out) = Test::with_book();
     has(&out, "+app-window b1 title=\"A & B\"");
+    assert_eq!(test.app.books[0].reading.paper.language, "en");
     // There is only the book.
     has_not(&out, "+app-window w ");
     assert!(!test.app.is_open);

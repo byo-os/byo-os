@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "Impossibile raggiungere i suoi file."
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "“{title}” non può essere aperto su questo dispositivo."
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "Non può essere aperto su questo dispositivo."
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "Impossibile continuare da “{device}”"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "Il dispositivo non ha risposto, oppure l’elemento non è più aperto lì."
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "Un altro dispositivo"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "Documento"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "Nuovo messaggio"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "Nuova notifica"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "Il documento è troppo grande per essere inviato"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "Il documento non è un PDF"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "“{device}” non ha più questa stampante"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "“{device}” non condivide più le sue stampanti"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "“{device}” è stato riavviato. Il documento potrebbe essere stato stampato"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "Impossibile leggere il documento"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "“{device}” non ha potuto stampare il documento"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "La stampante non è più presente"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "Il documento non può essere stampato in questo modo"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "Troppi documenti sono in attesa di essere stampati"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "“{title}” non è stato stampato"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "“{title}” potrebbe non essere stampato"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "In attesa di “{device}”"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "Stampa su “{device}”"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "Invio a “{device}”"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "Stampa di “{title}”"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "“{key}” in “{name}” continua a tornare al valore precedente, quindi per ora non è uguale su tutti i dispositivi."
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "Un’impostazione non è sincronizzata"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "Impossibile eseguire il backup delle impostazioni di questo computer, quindi non è stato modificato nulla."
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "Impossibile usare le impostazioni di un altro dispositivo"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "L’orologio di questo computer non è corretto"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "L’orologio di “{device}” è avanti rispetto a quello di questo computer"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "L’orologio di “{device}” è indietro rispetto a quello di questo computer"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "Recupero delle impostazioni di “{from}”"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "In attesa di “{from}”"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "Le immagini grandi sono in attesa di una rete non a consumo"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "Recupero delle immagini di altri dispositivi"

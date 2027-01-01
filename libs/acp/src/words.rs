@@ -84,7 +84,7 @@ pub fn count(number: u64) -> String {
     match number {
         0..1000 => number.to_string(),
         1000..1_000_000 => format!("{} k", number / 1000),
-        _ => format!("{:.1} M", number as f64 / 1e6),
+        _ => format!("{} M", byo_kit::formats::fixed(number as f64 / 1e6, 1)),
     }
 }
 

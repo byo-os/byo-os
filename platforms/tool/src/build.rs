@@ -249,6 +249,15 @@ pub fn build(all: &Workspace, platform: &Platform, app: &App, options: &Options)
             data::put(&from, &place.share.join(to), way)?;
         }
     }
+    let mut names = vec![app.program.clone()];
+    for service in &services {
+        names.push(system.daemon(service)?.package.clone());
+    }
+    names.extend(platform.host.package.clone());
+    let parts = packages.parts(names)?;
+    for (from, to) in data::translations(root, &parts) {
+        data::put(&from, &place.share.join(to), way)?;
+    }
     // What we draw in the look of the platform. byo-settings reads it.
     let theme = root
         .join("platforms")
@@ -275,7 +284,7 @@ pub fn build(all: &Workspace, platform: &Platform, app: &App, options: &Options)
         }
     }
     let entry = place.share.join("applications").join(app.entry_name());
-    crate::write(&entry, app.entry())?;
+    crate::write(&entry, app.translated_entry(root))?;
     crate::write(&place.config.join(CONFIG), session.to_string())?;
     if let Some(to) = &platform.icon {
         icon::write(root, app, &place.bundle.join(to))?;

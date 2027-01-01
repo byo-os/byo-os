@@ -1,0 +1,224 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "Il server è cambiato. Riprova."
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "Impossibile raggiungere il server."
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "Il server ha inviato una risposta non valida."
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "Il server ha rifiutato la richiesta."
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "Il server è occupato. Riprova più tardi."
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "Il server ha segnalato un errore."
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "Non ci sono luoghi."
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "Il luogo non esiste."
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "Non c’è nulla da annullare."
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "Le coordinate non sono valide."
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "Manca il nome."
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "Manca il testo da cercare."
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "Dati meteo di MET Norway"
+
+#: services/weather/src/symbols.rs
+msgctxt "sky"
+msgid "Clear"
+msgstr "Sereno"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "Prevalentemente sereno"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "Parzialmente nuvoloso"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "Nuvoloso"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "Nebbia"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "Pioggia"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "Pioggia e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "Rovesci di pioggia"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "Rovesci di pioggia e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "Pioggia leggera"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "Pioggia leggera e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "Rovesci di pioggia leggeri"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "Rovesci di pioggia leggeri e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "Pioggia forte"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "Pioggia forte e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "Forti rovesci di pioggia"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "Forti rovesci di pioggia e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "Nevischio"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "Nevischio e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "Rovesci di nevischio"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "Rovesci di nevischio e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "Nevischio leggero"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "Nevischio leggero e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "Rovesci di nevischio leggeri"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "Rovesci di nevischio leggeri e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "Nevischio intenso"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "Nevischio intenso e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "Forti rovesci di nevischio"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "Forti rovesci di nevischio e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "Neve"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "Neve e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "Rovesci di neve"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "Rovesci di neve e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "Neve leggera"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "Neve leggera e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "Rovesci di neve leggeri"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "Rovesci di neve leggeri e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "Neve intensa"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "Neve intensa e tuoni"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "Forti rovesci di neve"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "Forti rovesci di neve e tuoni"

@@ -1,6 +1,7 @@
 //! Our own selection: photos on Wikimedia Commons that go well with the themes, or look like wallpapers that everyone knows. Only
 //! their numbers are here. Who made them and under which license comes from there, each time.
 
+use byo_kit::{tr, tr_later};
 use jiff::civil::Date;
 
 use crate::commons;
@@ -32,7 +33,7 @@ impl Source for Collection {
     }
 
     fn label(&self) -> &'static str {
-        "BYO/OS Collection"
+        tr!("BYO/OS Collection")
     }
 
     fn host(&self) -> &'static str {
@@ -83,12 +84,12 @@ impl Source for Collection {
 
 /// Names and labels, in the order that they are shown in
 const TOPICS: &[(&str, &str)] = &[
-    ("familiar", "Familiar Places"),
-    ("california", "California"),
-    ("samples", "Sample Pictures"),
-    ("deserts", "Deserts"),
-    ("space", "Space"),
-    ("weather", "Sky and Weather"),
-    ("quiet", "Quiet Landscapes"),
-    ("animals", "Animals with Character"),
+    ("familiar", tr_later!("Familiar Places")),
+    ("california", tr_later!("California")),
+    ("samples", tr_later!("Sample Pictures")),
+    ("deserts", tr_later!("Deserts")),
+    ("space", tr_later!("sky", "Space")),
+    ("weather", tr_later!("Sky and Weather")),
+    ("quiet", tr_later!("Quiet Landscapes")),
+    ("animals", tr_later!("Animals with Character")),
 ];

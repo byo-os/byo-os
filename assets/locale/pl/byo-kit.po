@@ -1,0 +1,589 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "Programy"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "Słowniki"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "Głosy"
+
+#. Language and speech models
+#: libs/kit/src/component/list.rs
+msgid "Models"
+msgstr "Modele"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "Czcionki"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "„{name}” wymaga adresu URL https, sumy SHA-256 i nazwy"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "Zainstaluj {name}, aby {to}. W terminalu zostanie uruchomione polecenie {command}."
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "Zainstaluj {name}, aby {to}. Do pobrania z witryny {website}."
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "To polecenie wymaga Homebrew, który nie jest zainstalowany. Można go pobrać z brew.sh."
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "Zmiana nie została autoryzowana."
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "Ten system nie ma możliwości zapytania tutaj o hasło."
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "Nieznany błąd"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "System może najpierw zapytać o hasło."
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "Zatrzymywanie…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "Instalacji nie można już zatrzymać."
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew uruchamia to polecenie:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "Instaluje pakiet „{name}” z Nixpkgs tylko dla tego konta. Możesz też uruchomić to polecenie w terminalu i spróbować ponownie:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "Instaluje pakiet „{name}” i jego zależności ze źródeł pakietów systemu."
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "Możesz też uruchomić to polecenie w terminalu i spróbować ponownie:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "Uruchom to polecenie w terminalu i spróbuj ponownie."
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} nie oferuje {name} dla tego komputera."
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "Zainstaluj {name} za pomocą menedżera pakietów systemu i spróbuj ponownie."
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "Pobieranie {name}…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "Instalowanie {name}…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "Zainstaluj {name}, aby {to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "Mniej informacji"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "Ukryj instrukcje"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "Pokaż instrukcje"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "Zarządzaj składnikami…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "Pobieranie…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "Instalowanie…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "Nie udało się pobrać {name}: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "Nie udało się zainstalować {name}: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "To pytanie pojawia się tylko raz. Możesz to zmienić w Ustawieniach."
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "Ukryj szczegóły"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "Pokaż szczegóły"
+
+#. How often something repeats before it ends. People can also type it
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} raz"
+msgstr[1] "{count} razy"
+msgstr[2] "{count} razy"
+
+#: libs/kit/src/dates.rs
+msgid "yesterday at {clock}"
+msgstr "wczoraj o {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "today at {clock}"
+msgstr "dzisiaj o {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "tomorrow at {clock}"
+msgstr "jutro o {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "Synonimy"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "Antonimy"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "Podobne"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "Ogólniejsze"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "Bardziej szczegółowe"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "Powiązane"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "Zobacz też"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "Czy chodziło o"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "to nie jest plik"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "Nazwy nie mogą zawierać znaków < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "Nazwy nie mogą kończyć się kropką ani spacją"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "Ta nazwa jest zarezerwowana przez Windows"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "Nazwy nie mogą zawierać znaku „/”"
+
+#. The name of the folder for files that others may see
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "Publiczny"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "Usuń: {what}"
+
+#: libs/kit/src/formats.rs
+msgid "just now"
+msgstr "przed chwilą"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute ago"
+msgid_plural "{count} minutes ago"
+msgstr[0] "{count} minutę temu"
+msgstr[1] "{count} minuty temu"
+msgstr[2] "{count} minut temu"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour ago"
+msgid_plural "{count} hours ago"
+msgstr[0] "{count} godzinę temu"
+msgstr[1] "{count} godziny temu"
+msgstr[2] "{count} godzin temu"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day ago"
+msgid_plural "{count} days ago"
+msgstr[0] "{count} dzień temu"
+msgstr[1] "{count} dni temu"
+msgstr[2] "{count} dni temu"
+
+#: libs/kit/src/formats.rs
+msgid "{count} month ago"
+msgid_plural "{count} months ago"
+msgstr[0] "{count} miesiąc temu"
+msgstr[1] "{count} miesiące temu"
+msgstr[2] "{count} miesięcy temu"
+
+#: libs/kit/src/formats.rs
+msgid "{count} year ago"
+msgid_plural "{count} years ago"
+msgstr[0] "{count} rok temu"
+msgstr[1] "{count} lata temu"
+msgstr[2] "{count} lat temu"
+
+#. After the names of people or things: “Ana, Ben and 3 more”
+#: libs/kit/src/formats.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "jeszcze {count}"
+msgstr[1] "jeszcze {count}"
+msgstr[2] "jeszcze {count}"
+
+#. Two of a list with more than two things
+#: libs/kit/src/formats.rs
+msgid "{start}, {next}"
+msgstr "{start}, {next}"
+
+#. The end of a list of things
+#: libs/kit/src/formats.rs
+msgid "{start} and {last}"
+msgstr "{start} i {last}"
+
+#: libs/kit/src/formats.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} bajt"
+msgstr[1] "{count} bajty"
+msgstr[2] "{count} bajtów"
+
+#. How much is done or used: “3.1 of 16.0 GB”
+#: libs/kit/src/formats.rs
+msgid "{done} of {total}"
+msgstr "{done} z {total}"
+
+#: libs/kit/src/formats.rs
+msgid "a few seconds remaining"
+msgstr "pozostało kilka sekund"
+
+#: libs/kit/src/formats.rs
+msgid "{count} second remaining"
+msgid_plural "{count} seconds remaining"
+msgstr[0] "pozostała {count} sekunda"
+msgstr[1] "pozostały {count} sekundy"
+msgstr[2] "pozostało {count} sekund"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute remaining"
+msgid_plural "{count} minutes remaining"
+msgstr[0] "pozostała {count} minuta"
+msgstr[1] "pozostały {count} minuty"
+msgstr[2] "pozostało {count} minut"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour remaining"
+msgid_plural "{count} hours remaining"
+msgstr[0] "pozostała {count} godzina"
+msgstr[1] "pozostały {count} godziny"
+msgstr[2] "pozostało {count} godzin"
+
+#. Both are short, as in “2 h 15 min”.
+#: libs/kit/src/formats.rs
+msgid "{hours} h {minutes} min remaining"
+msgstr "pozostało {hours} godz. {minutes} min"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day remaining"
+msgid_plural "{count} days remaining"
+msgstr[0] "pozostał {count} dzień"
+msgstr[1] "pozostały {count} dni"
+msgstr[2] "pozostało {count} dni"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "Kontakty"
+
+#. Events in a calendar
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "Wydarzenia"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "Przypomnienia"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "Poczta"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "Wiadomości"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "Zakładki"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "Historia"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "Inne urządzenia"
+
+#. The state of a device
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "Uśpione"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "Offline"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "Laptop"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "Komputer stacjonarny"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "Tablet"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "Serwer"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "Urządzenie bez nazwy"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "Usługa połączeń zdalnych nie jest uruchomiona."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "„{name}” nie jest już powiązane z tym urządzeniem."
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Nie udało się połączyć z urządzeniem „{name}”."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "„{name}” nie pozwala na dostęp zdalny."
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "Ustawienia: {app}"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "Wybierz folder"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "Pasek boczny"
+
+#. The verb: has mistakes in a text corrected
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "Sprawdź tekst"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "Przeredaguj"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "Skróć"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "Nadaj przyjazny ton"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "Nadaj profesjonalny ton"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "Tekst się zmienił"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "Tekst źródłowy został w międzyczasie zmieniony, więc go nie zastąpiono."
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "Tekst jest za długi"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "Zaznacz krótszy fragment."
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "Narzędzia pisania są niedostępne"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "Sprawdź ustawienia narzędzi pisania."
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "Sprawdź „{text}”"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "Opisz zmianę…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "Streść"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "Otwórz w Tłumaczu"
+
+#. A submenu with languages, which translates the text
+#: libs/kit/src/text_tools.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "Przetłumacz"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "Narzędzia pisania"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "Przestań czytać"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "Czytaj zaznaczenie"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "Czytaj tekst"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "Rozpocznij dyktowanie"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "tego woluminu nie można przenieść do Kosza"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "ten wolumin nie ma Kosza"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "nie masz uprawnień do używania Kosza tego woluminu"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "Nie masz uprawnień."
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "Element już nie istnieje."
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "Wolumin jest tylko do odczytu."
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "Element o tej nazwie już istnieje."
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "Element jest używany."
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "Kosz znajduje się na innym woluminie."
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "Nie ma nic do cofnięcia."
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "Inny program zmienił to w międzyczasie, więc nie można tego cofnąć."
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Mini"
+msgstr "Mini"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Small"
+msgstr "Mały"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Medium"
+msgstr "Średni"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Large"
+msgstr "Duży"
+
+#~ msgid "Translate"
+#~ msgstr "Tłumacz"
+
+#~ msgid "Speech Models"
+#~ msgstr "Modele mowy"

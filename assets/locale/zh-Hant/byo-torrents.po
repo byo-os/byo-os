@@ -1,0 +1,524 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent…"
+msgstr "打開 Torrent…"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link…"
+msgstr "加入連結…"
+
+#: apps/torrents/src/draw.rs
+msgid "Pause All"
+msgstr "全部暫停"
+
+#: apps/torrents/src/draw.rs
+msgid "Resume All"
+msgstr "全部繼續"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Torrent"
+msgstr "Torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Start Now"
+msgstr "立即開始"
+
+#: apps/torrents/src/draw.rs
+msgid "Copy Link"
+msgstr "複製連結"
+
+#: apps/torrents/src/draw.rs
+msgid "Verify Files"
+msgstr "驗證檔案"
+
+#: apps/torrents/src/draw.rs
+msgid "Ask Trackers for More Peers"
+msgstr "向 Tracker 要求更多節點"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Queue"
+msgstr "佇列"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Top"
+msgstr "移到最上方"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Bottom"
+msgstr "移到最下方"
+
+#. Computers of others that share the same torrent
+#: apps/torrents/src/draw.rs
+msgid "Peers"
+msgstr "節點"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers"
+msgstr "Tracker"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/main.rs
+msgid "Torrents"
+msgstr "Torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent"
+msgstr "打開 Torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link"
+msgstr "加入連結"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down} · Up {up}"
+msgstr "下載 {down} · 上傳 {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link."
+msgstr "打開 Torrent 檔案或連結。"
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link, or drop files here."
+msgstr "打開 Torrent 檔案或連結，或將檔案拖到這裡。"
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrents"
+msgstr "沒有 Torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running"
+msgstr "Transmission 未執行"
+
+#: apps/torrents/src/draw.rs
+msgid "Starting Transmission…"
+msgstr "正在啟動 Transmission…"
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrent Selected"
+msgstr "未選取 Torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "The file list will appear once a peer has sent it."
+msgstr "節點傳送檔案列表後，列表就會出現。"
+
+#: apps/torrents/src/draw.rs
+msgid "{number} of {count} file, {size}"
+msgid_plural "{number} of {count} files, {size}"
+msgstr[0] "{number} / {count} 個檔案，{size}"
+
+#: apps/torrents/src/draw.rs
+msgctxt "bytes"
+msgid "Downloaded"
+msgstr "已下載"
+
+#. A label before how much was sent to others
+#: apps/torrents/src/draw.rs
+msgid "Uploaded"
+msgstr "已上傳"
+
+#: apps/torrents/src/draw.rs
+msgid "{size}, ratio {ratio}"
+msgstr "{size}，分享率 {ratio}"
+
+#: apps/torrents/src/draw.rs
+msgid "Speed"
+msgstr "速度"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down}, up {up}"
+msgstr "下載 {down}，上傳 {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "{connected} connected, {sending} sending, {receiving} receiving"
+msgstr "已連接 {connected} 個，{sending} 個正在傳送，{receiving} 個正在接收"
+
+#: apps/torrents/src/draw.rs
+msgid "{size} of {total}"
+msgstr "{size} / {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Yes, peers are only found through its trackers"
+msgstr "是，只透過其 Tracker 尋找節點"
+
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
+#: apps/torrents/src/draw.rs
+msgctxt "torrent"
+msgid "Private"
+msgstr "私有"
+
+#: apps/torrents/src/draw.rs
+msgid "Comment"
+msgstr "註解"
+
+#: apps/torrents/src/draw.rs
+msgid "{count} piece of {size}"
+msgid_plural "{count} pieces of {size}"
+msgstr[0] "{count} 個區塊，每個 {size}"
+
+#. a program for torrents
+#: apps/torrents/src/draw.rs
+msgid "Client"
+msgstr "用戶端"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "share"
+msgid "Done"
+msgstr "完成度"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Down"
+msgstr "下載"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Up"
+msgstr "上傳"
+
+#: apps/torrents/src/draw.rs
+msgid "This torrent has no trackers. Peers are found through other peers instead."
+msgstr "此 Torrent 沒有 Tracker。會改為透過其他節點尋找節點。"
+
+#: apps/torrents/src/draw.rs
+msgid "No information yet"
+msgstr "尚無資訊"
+
+#: apps/torrents/src/draw.rs
+msgid "Complete: {seeds} · Downloading: {others}"
+msgstr "已完成：{seeds} · 正在下載：{others}"
+
+#: apps/torrents/src/draw.rs
+msgid "{progress} of {total}"
+msgstr "{progress} / {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Torrent"
+msgstr "加入 Torrent"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/settings.rs
+msgid "Save to"
+msgstr "儲存位置"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers: {names}"
+msgstr "Tracker：{names}"
+
+#: apps/torrents/src/draw.rs
+msgid "The size and file list are only available once other peers have sent them. You can then choose files. Others can see your IP address while you download or share."
+msgstr "其他節點傳送後，才能取得大小和檔案列表，之後你就可以選擇檔案。下載或分享時，其他人可以看到你的 IP 位址。"
+
+#: apps/torrents/src/draw.rs
+msgid "Others can see your IP address while you download or share."
+msgstr "下載或分享時，其他人可以看到你的 IP 位址。"
+
+#: apps/torrents/src/draw.rs
+msgid "Start immediately"
+msgstr "立即開始"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running yet. The torrent will be added once it starts."
+msgstr "Transmission 尚未執行。啟動後就會加入 Torrent。"
+
+#: apps/torrents/src/draw.rs
+msgid "Download this torrent?"
+msgstr "要下載此 Torrent 嗎？"
+
+#: apps/torrents/src/draw.rs
+msgid "This isn’t a magnet link. Magnet links start with “magnet:”."
+msgstr "這不是磁力連結。磁力連結以「magnet:」開頭。"
+
+#: apps/torrents/src/draw.rs
+msgid "Enter a link that starts with “magnet:”. To add a torrent file, download it first, then open it here."
+msgstr "請輸入以「magnet:」開頭的連結。若要加入 Torrent 檔案，請先下載，然後在這裡打開。"
+
+#: apps/torrents/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "要移除「{name}」嗎？"
+
+#: apps/torrents/src/draw.rs
+msgid "The torrent will be removed from the list."
+msgstr "Torrent 會從列表中移除。"
+
+#: apps/torrents/src/draw.rs
+msgid "Move downloaded files to the trash"
+msgstr "將下載的檔案丟到垃圾桶"
+
+#: apps/torrents/src/engine.rs
+msgid "No reason was given."
+msgstr "未提供原因。"
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t start Transmission: {error}"
+msgstr "無法啟動 Transmission：{error}"
+
+#: apps/torrents/src/engine.rs
+msgid "Transmission quit unexpectedly."
+msgstr "Transmission 意外結束。"
+
+#: apps/torrents/src/engine.rs
+msgid "“{name}” was stopped because it contains file names that point outside its folder."
+msgstr "「{name}」已停止，因為其中包含指向其資料夾外部的檔案名稱。"
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t move “{path}” to the trash: {error}"
+msgstr "無法將「{path}」丟到垃圾桶：{error}"
+
+#: apps/torrents/src/main.rs
+msgid "“{name}” is already in the list."
+msgstr "「{name}」已在列表中。"
+
+#: apps/torrents/src/main.rs
+msgid "Torrent error"
+msgstr "Torrent 錯誤"
+
+#: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "已下載"
+
+#: apps/torrents/src/main.rs
+msgid "From {count} peer"
+msgid_plural "From {count} peers"
+msgstr[0] "來自 {count} 個節點"
+
+#: apps/torrents/src/main.rs
+msgid "Too many torrents are being added at once."
+msgstr "同時加入的 Torrent 過多。"
+
+#: apps/torrents/src/main.rs
+msgid "This isn’t a magnet link."
+msgstr "這不是磁力連結。"
+
+#: apps/torrents/src/main.rs
+msgid "Open Torrents"
+msgstr "打開 Torrent"
+
+#: apps/torrents/src/main.rs
+msgid "All files"
+msgstr "所有檔案"
+
+#: apps/torrents/src/main.rs
+msgid "Choose Folder"
+msgstr "選擇資料夾"
+
+#: apps/torrents/src/main.rs
+msgid "Couldn’t open the file: {error}"
+msgstr "無法打開檔案：{error}"
+
+#: apps/torrents/src/model.rs
+msgid "Verifying, {progress}"
+msgstr "正在驗證，{progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Completed, {size}"
+msgstr "已完成，{size}"
+
+#. {progress} is such as “1.2 of 3 GB”
+#: apps/torrents/src/model.rs
+msgid "Paused, {progress}"
+msgstr "已暫停，{progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting to seed"
+msgstr "等待做種"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting in queue"
+msgstr "在佇列中等待"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, ratio {ratio}"
+msgstr "正在做種，分享率 {ratio}"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, {speed} to {count} peer"
+msgid_plural "Seeding, {speed} to {count} peers"
+msgstr[0] "正在做種，以 {speed} 傳送給 {count} 個節點"
+
+#: apps/torrents/src/model.rs
+msgid "Getting the file list from {count} peer"
+msgid_plural "Getting the file list from {count} peers"
+msgstr[0] "正在從 {count} 個節點取得檔案列表"
+
+#: apps/torrents/src/model.rs
+msgid "No peers available"
+msgstr "沒有可用的節點"
+
+#: apps/torrents/src/model.rs
+msgctxt "state"
+msgid "Downloading"
+msgstr "下載中"
+
+#. The state of a torrent that is complete and uploaded to others
+#: apps/torrents/src/model.rs
+msgid "Seeding"
+msgstr "做種中"
+
+#: apps/torrents/src/model.rs
+msgctxt "torrent"
+msgid "Completed"
+msgstr "已完成"
+
+#. Torrents that have failed
+#: apps/torrents/src/model.rs
+msgid "Errors"
+msgstr "錯誤"
+
+#: apps/torrents/src/model.rs
+msgid "{size}/s"
+msgstr "{size}/秒"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission isn’t responding: {error}"
+msgstr "Transmission 沒有回應：{error}"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission returned error {number}."
+msgstr "Transmission 傳回錯誤 {number}。"
+
+#: apps/torrents/src/settings.rs
+msgid "No limit"
+msgstr "無限制"
+
+#: apps/torrents/src/settings.rs
+msgid "100 KB/s"
+msgstr "100 KB/秒"
+
+#: apps/torrents/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/秒"
+
+#: apps/torrents/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/秒"
+
+#: apps/torrents/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/秒"
+
+#: apps/torrents/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/秒"
+
+#: apps/torrents/src/settings.rs
+msgid "10 MB/s"
+msgstr "10 MB/秒"
+
+#: apps/torrents/src/settings.rs
+msgid "Half the size"
+msgstr "一半大小"
+
+#: apps/torrents/src/settings.rs
+msgid "The same size"
+msgstr "相同大小"
+
+#: apps/torrents/src/settings.rs
+msgid "Twice the size"
+msgstr "2 倍大小"
+
+#: apps/torrents/src/settings.rs
+msgid "5 times the size"
+msgstr "5 倍大小"
+
+#: apps/torrents/src/settings.rs
+msgid "Downloads folder"
+msgstr "「下載項目」資料夾"
+
+#: apps/torrents/src/settings.rs
+msgid "Notify when a download finishes"
+msgstr "下載完成時通知"
+
+#: apps/torrents/src/settings.rs
+msgid "Limits"
+msgstr "限制"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum download speed"
+msgstr "最高下載速度"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum upload speed"
+msgstr "最高上傳速度"
+
+#: apps/torrents/src/settings.rs
+msgid "Stop seeding after uploading"
+msgstr "上傳多少後停止做種"
+
+#: apps/torrents/src/settings.rs
+msgid "Compared to the download size"
+msgstr "與下載大小相比"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous downloads"
+msgstr "同時下載數"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous uploads"
+msgstr "同時上傳數"
+
+#: apps/torrents/src/settings.rs
+msgid "Open a port automatically"
+msgstr "自動開啟連接埠"
+
+#: apps/torrents/src/settings.rs
+msgid "Asks your router to allow incoming connections for faster transfers"
+msgstr "要求路由器允許傳入連線，以加快傳輸速度"
+
+#: apps/torrents/src/settings.rs
+msgid "Find peers without trackers"
+msgstr "不使用 Tracker 尋找節點"
+
+#: apps/torrents/src/settings.rs
+msgid "Uses DHT and similar methods. Most magnet links require it."
+msgstr "使用 DHT 和類似方法。大部分磁力連結都需要此功能。"
+
+#: apps/torrents/src/settings.rs
+msgid "Require encryption"
+msgstr "要求加密"
+
+#: apps/torrents/src/settings.rs
+msgid "Helps if your provider slows down BitTorrent. It hides nothing from other peers."
+msgstr "如果你的網路業者降低 BitTorrent 的速度，這會有幫助。它不會對其他節點隱藏任何內容。"
+
+#: apps/torrents/src/source.rs
+msgid "Couldn’t open “{name}”: {error}"
+msgstr "無法打開「{name}」：{error}"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent."
+msgstr "「{name}」不是 Torrent。"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent or is damaged."
+msgstr "「{name}」不是 Torrent 或已損壞。"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” contains file names that point outside its folder, so it can’t be used."
+msgstr "「{name}」包含指向其資料夾外部的檔案名稱，因此無法使用。"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” uses only BitTorrent v2, which Transmission doesn’t support."
+msgstr "「{name}」只使用 BitTorrent v2，Transmission 不支援該版本。"
+
+#: apps/torrents/src/source.rs
+msgid "Torrent {number}"
+msgstr "Torrent {number}"
+
+#~ msgid "Private"
+#~ msgstr "私密瀏覽"
+
+#~ msgid "Completed"
+#~ msgstr "已完成"
+
+#~ msgid "Downloading"
+#~ msgstr "正在下載"

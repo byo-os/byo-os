@@ -1,0 +1,335 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "इतिहास"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "वाक्यांश"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "अनुवाद"
+
+#: apps/translate/src/draw.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "अनुवाद करें"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "भाषाएँ अदल-बदल करें"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "अनुवाद कॉपी करें"
+
+#. Adds this to the favorites, or removes it
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "पसंदीदा"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "इतिहास से डिलीट करें"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "इतिहास साफ़ करें…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "लेखन टूल सेटिंग्ज़…"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "अनुवादक"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "अनुवाद"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "दिखाएँ"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language} (पहचानी गई)"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "भाषा पहचानें"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "इस भाषा से"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "इस भाषा में"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "टेक्स्ट डालें"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "अनुवाद"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "बोलना रोकें"
+
+#. A button that reads the text aloud
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "पढ़कर सुनाएँ"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "पसंदीदा से हटाएँ"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "पसंदीदा में जोड़ें"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "अनुवाद हो रहा है…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "अनुवाद करने के लिए लेखन टूल का कोई प्रदाता चुनें।"
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "आप जिस टेक्स्ट का अनुवाद करते हैं, वह {who} को भेजा जाता है।"
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "यह मॉडल इस कंप्यूटर पर नहीं है।"
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "सेटिंग्ज़ खोलें…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "अनुवाद उपलब्ध नहीं है।"
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "यह फ़ाइल नहीं है।"
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "यह 1 MB से बड़ी है।"
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "यह प्लेन टेक्स्ट नहीं है।"
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "“{name}” को नहीं खोला जा सकता: {reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "इतिहास साफ़ करें?"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "पसंदीदा बने रहते हैं।"
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "इतिहास साफ़ करें"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: apps/translate/src/words.rs
+msgctxt "phrases"
+msgid "Basics"
+msgstr "बुनियादी वाक्यांश"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "नमस्ते।"
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "अलविदा।"
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "कृपया।"
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "बहुत-बहुत धन्यवाद।"
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "सुनिए।"
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "मुझे माफ़ कीजिए।"
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "मुझे समझ नहीं आया।"
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "क्या आप हिन्दी बोलते हैं?"
+
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "क्या आप इसे थोड़ा धीरे-धीरे फिर से बोल सकते हैं?"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "आना-जाना"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "रेलवे स्टेशन कहाँ है?"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "हवाई अड्डे कैसे जाएँ?"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "मुझे शहर के बीच तक का एक टिकट चाहिए।"
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "अगली बस कब जाती है?"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "कृपया मुझे इस पते पर ले चलिए।"
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "मैं रास्ता भटक गया/गई हूँ। क्या आप मेरी मदद कर सकते हैं?"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "खाना-पीना"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "कृपया दो लोगों के लिए एक टेबल।"
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "क्या मुझे मेन्यू मिल सकता है?"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "मुझे मेवों से एलर्जी है।"
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "मैं मांस नहीं खाता/खाती।"
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "कृपया एक गिलास पानी।"
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "कृपया बिल दीजिए।"
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "ख़रीदारी"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "यह कितने का है?"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "क्या मैं कार्ड से भुगतान कर सकता/सकती हूँ?"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "क्या यह बड़े साइज़ में है?"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "मैं बस देख रहा/रही हूँ, धन्यवाद।"
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "ठहरना"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "मेरी बुकिंग है।"
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "क्या आज रात के लिए कोई कमरा मिलेगा?"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "नाश्ता कितने बजे मिलता है?"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "Wi-Fi का पासवर्ड क्या है?"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "आपात स्थिति"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "बचाओ!"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "कृपया एम्बुलेंस बुलाइए।"
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "मुझे डॉक्टर की ज़रूरत है।"
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "सबसे नज़दीकी दवा की दुकान कहाँ है?"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "मेरा बैग चोरी हो गया।"
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "कृपया पुलिस को बुलाइए।"
+
+#~ msgid "Basics"
+#~ msgstr "बुनियादी बातें"

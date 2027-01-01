@@ -7,6 +7,7 @@ use byo::Prop;
 use byo_kit::opening::asked_by;
 use byo_kit::out::{flag, val};
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::cx::{Cx, Device, Feature, line};
 use crate::notifications::icon;
@@ -292,7 +293,7 @@ impl Continuing {
         let program = object.map_or("", |o| o.text("program")).to_owned();
         let asked = cx.ask_there(&device, Feature::Continue, "continue", &there, &[]);
         let (Some(ways), Some(asked)) = (ways, asked) else {
-            self.failed(&device, GONE, cx);
+            self.failed(&device, tr_now!(GONE), cx);
             return Some(true);
         };
         self.opening.push(Opening {
@@ -325,7 +326,7 @@ impl Continuing {
             };
             opening.what = content(&object);
             if is_wrong || opening.what.is_empty() {
-                self.failed(&opening.device, GONE, cx);
+                self.failed(&opening.device, tr_now!(GONE), cx);
                 return true;
             }
         } else if !is_wrong {
@@ -370,9 +371,12 @@ impl Continuing {
         }
         let title = get(&opening.what, "title").filter(|t| !t.is_empty());
         let why = match title {
-            _ if opening.is_offline => "Its files can’t be reached.".to_owned(),
-            Some(title) => format!("“{}” can’t be opened on this device.", line(title, 60)),
-            None => "It can’t be opened on this device.".to_owned(),
+            _ if opening.is_offline => tr!("Its files can’t be reached.").to_owned(),
+            Some(title) => tr!(
+                "“{title}” can’t be opened on this device.",
+                title = line(title, 60)
+            ),
+            None => tr!("It can’t be opened on this device.").to_owned(),
         };
         self.failed(&opening.device, &why, cx);
     }
@@ -381,11 +385,11 @@ impl Continuing {
         self.clear_problem(cx);
         let id = format!("p{}", cx.number());
         let props = [
-            val("app", "Devices"),
+            val("app", tr!("Devices")),
             val("icon", "sf:laptopcomputer.and.iphone fd:computer"),
             val(
                 "summary",
-                format!("Can’t continue from “{}”", cx.name(device)),
+                tr!("Can’t continue from “{device}”", device = cx.name(device)),
             ),
             val("body", why),
             flag("transient"),
@@ -413,7 +417,7 @@ impl Continuing {
         for opening in late {
             // An app that is slow with answering may still open it.
             if opening.what.is_empty() {
-                self.failed(&opening.device, GONE, cx);
+                self.failed(&opening.device, tr_now!(GONE), cx);
             }
         }
         if self.problem.as_ref().is_some_and(|(_, u)| *u <= now) {
@@ -423,7 +427,7 @@ impl Continuing {
 }
 
 /// Why nothing is opened if the other device doesn't say what it is
-const GONE: &str = "The device didn’t respond, or it isn’t open there any more.";
+const GONE: &str = tr_later!("The device didn’t respond, or it isn’t open there any more.");
 
 /// The object of the other device in `byo-remote`, and the place of a file there
 fn place(device: &str, path: &str, cx: &Cx) -> Option<(String, String)> {

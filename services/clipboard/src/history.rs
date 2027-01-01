@@ -8,6 +8,7 @@ use byo_clipboard::settings::Settings;
 use byo_kit::find::simplify;
 use byo_kit::icons::Picture;
 use byo_kit::uri;
+use byo_kit::{tr, trn};
 
 /// How much of a text can be searched
 const SEARCHED: usize = 20_000;
@@ -182,7 +183,9 @@ impl Entry {
 
     fn title(&self) -> String {
         match self.sides {
-            (width, height) if width > 0 => format!("Image, {width} × {height}"),
+            (width, height) if width > 0 => tr!("Image, {width} × {height}", width, height),
+            // They have words of ours in them.
+            _ if matches!(self.kind, Kind::Picture | Kind::Files) => self.line(),
             _ => self.title.clone(),
         }
     }
@@ -195,7 +198,7 @@ impl Entry {
         };
         match self.kind {
             Kind::Color => self.color().unwrap_or_default(),
-            Kind::Picture => "Image".to_owned(),
+            Kind::Picture => tr!("Image").to_owned(),
             Kind::Files => {
                 let text = self.text();
                 let mut names = text.lines().map(|p| p.trim_end_matches('/'));
@@ -203,7 +206,12 @@ impl Entry {
                 let first = line(first.rsplit('/').next().unwrap_or(first));
                 match names.count() {
                     0 => first,
-                    more => format!("{first} and {more} more"),
+                    more => trn!(
+                        "{name} and {count} more",
+                        "{name} and {count} more",
+                        more,
+                        name = first
+                    ),
                 }
             }
             Kind::Text | Kind::Link => line(&self.text()),

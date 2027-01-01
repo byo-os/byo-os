@@ -1,0 +1,350 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "終日"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "イベント"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "イベントなし"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "カレンダーを開く"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes}分"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours}時間"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours}時間{minutes}分"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "充電完了まで{time}"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "充電中"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "充電完了"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "電源に接続済み、充電していません"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "残り{time}"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "バッテリーで動作中"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "{name}に接続中…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "おやすみモード"
+
+#: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr "キーボードを常に表示"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "低電力"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "バランス"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Performance"
+msgstr "パフォーマンス"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "カメラを使用中"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "「{name}」を使用中"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "通知なし"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "再生していません"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "アプリケーション"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "メニュー"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "{app}のメニュー"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "ダークモード"
+
+#. A switch: no notifications are shown while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "おやすみモード"
+
+#. A switch: the screen turns when the phone is turned
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "回転"
+
+#. The screen is wider than high
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "横向き"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+#. A button that starts recording a video of the screen
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "収録"
+
+#. Puts the computer to sleep
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "スリープ"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "再起動…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "システム終了…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "ログアウト…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "このコンピューターについて"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "強制終了…"
+
+#: apps/panel/src/system.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "画面をロック"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "コンピューターを再起動しますか？"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "すべてのアプリが閉じます。保存していない変更は失われます。"
+
+#: apps/panel/src/system.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "再起動"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "コンピューターをシステム終了しますか？"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "システム終了"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "ログアウトしますか？"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "ログアウト"
+
+#: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr "{system}をインストール…"
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr "このセッションのファイルと設定はすべて失われます。"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "強制終了"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "アプリが応答しない場合は、アプリを選択して「強制終了」を選択してください。"
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app}（応答なし）"
+
+#: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "完了"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} / {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} / {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "一時停止中"
+
+#. The state of a task, in a list such as “45 %, waiting”
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "待機中"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/秒"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "タスクなし"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "タスクマネージャーを開く"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "再生中"
+
+#. What takes the computer a while, such as copying files
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "タスク"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "ワークスペース"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "ウィンドウ"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "クイック設定"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr "ライブアクティビティ"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "天気"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "クリップボード"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "入力方式"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "「天気」を開く"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "最低{low}、最高{high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "{time}に更新"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "すべてのウィンドウを表示"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "このアプリのウィンドウを表示"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "デスクトップを表示"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "新規ワークスペース"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#~ msgid "Restart"
+#~ msgstr "再起動"
+
+#~ msgid "Balanced"
+#~ msgstr "バランス"
+
+#~ msgid "Performance"
+#~ msgstr "パフォーマンス"
+
+#~ msgid "Lock Screen"
+#~ msgstr "画面をロック"

@@ -278,6 +278,13 @@ impl App {
         for command in commands {
             self.command(command);
         }
+        if byo_kit::formats::is_new(commands) {
+            self.pages.speak();
+            if self.is_open {
+                let title = [val("title", byo_kit::tr!("Devices"))];
+                self.page(|page| page.patch("app-window", "w", &title));
+            }
+        }
         self.look()
     }
 

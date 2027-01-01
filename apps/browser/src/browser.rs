@@ -20,6 +20,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::share;
+use byo_kit::tr;
 use byo_web_app::fetch::Found;
 use byo_web_app::store::Store;
 use byo_webview::url::Url;
@@ -224,6 +225,7 @@ fn lines<'a>(props: &'a [Prop], name: &str) -> Vec<&'a str> {
 
 impl Browser {
     pub fn new(out: SharedOut, client: String, places: Places, start: Start) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&[
                 "appearance",
@@ -235,11 +237,22 @@ impl Browser {
             ])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Browser", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Browser"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         let words = Words::new(out.clone(), client.clone());
         Self {
-            findable: Findable::new(out.clone(), "Browser", "byo-browser"),
+            findable: Findable::new(
+                out.clone(),
+                byo_kit::here!(),
+                byo_kit::tr_later!("Browser"),
+                "byo-browser",
+            ),
             offered: None,
             out,
             settings,
@@ -268,7 +281,7 @@ impl Browser {
             pressed: HashMap::new(),
             replaced: HashMap::new(),
             asked: HashMap::new(),
-            downloads: Downloads::new("", "Browser", APP),
+            downloads: Downloads::new("", tr!("Browser"), APP),
             copies: Vec::new(),
             others: Vec::new(),
             entries: Vec::new(),
@@ -411,7 +424,7 @@ impl Browser {
             }
         }
         if self.crashes.len() > 2 {
-            self.trouble = Some("The browser engine crashed several times.".into());
+            self.trouble = Some(tr!("The browser engine crashed several times.").into());
         } else {
             self.start();
         }
@@ -1125,7 +1138,11 @@ impl Browser {
                     val("parent", format!("w-{n}")),
                     val(
                         "filters",
-                        "Web pages and images:*.html *.htm *.xhtml *.svg *.png *.jpg *.gif *.webp *.pdf **.txt;All files:*",
+                        format!(
+                            "{}:*.html *.htm *.xhtml *.svg *.png *.jpg *.gif *.webp *.pdf *.txt;{}:*",
+                            tr!("Web pages and images"),
+                            tr!("All files")
+                        ),
                     ),
                 ];
                 self.page(|page| page.put("file-dialog", &format!("file-{n}"), &props));
@@ -1579,19 +1596,19 @@ impl Browser {
         }
         let props = match self.store.install(found, &installing.name) {
             Ok(app) => [
-                val("app", "Browser"),
+                val("app", tr!("Browser")),
                 val("app-id", APP),
                 val(
                     "summary",
-                    format!("“{}” is now installed as an app", app.name),
+                    tr!("“{name}” is now installed as an app", name = app.name),
                 ),
                 val(
                     "body",
-                    "To remove it, open it and choose File > Remove App…",
+                    tr!("To remove it, open it and choose File > Remove App…"),
                 ),
             ],
             Err(error) => {
-                let error = Err(format!("The app can’t be installed: {error}"));
+                let error = Err(tr!("The app can’t be installed: {error}", error));
                 if let Some(tab) = self.tabs.get_mut(&t)
                     && let Some(installing) = &mut tab.installing
                 {
@@ -1667,8 +1684,10 @@ impl Browser {
             }
             Asked::Unlock(t, seat) => {
                 if error.is_some_and(|e| e != "cancelled") {
-                    return self
-                        .wonder(t, Ask::Note("The password service isn’t available".into()));
+                    return self.wonder(
+                        t,
+                        Ask::Note(tr!("The password service isn’t available").into()),
+                    );
                 }
                 let Some(tab) = self.tabs.get(&t).filter(|_| error.is_none()) else {
                     return;
@@ -1918,7 +1937,7 @@ impl Browser {
         let mut props = vec![
             val(
                 "app",
-                format!("Browser · {}", value.get("attribution").text()),
+                format!("{} · {}", tr!("Browser"), value.get("attribution").text()),
             ),
             val("app-id", APP),
             val(
@@ -1941,7 +1960,7 @@ impl Browser {
         if !state.exists() {
             self.page(|page| page.remove("media-player", "player"));
         } else {
-            let mut props = exchange::player(state, "Browser", APP);
+            let mut props = exchange::player(state, tr!("Browser"), APP);
             self.player = frames::picture(state.get("artwork")).map(|p| self.out.lock().upload(&p));
             props.extend(self.player.as_ref().map(|image| image.prop("image")));
             self.page(|page| page.put("media-player", "player", &props));
@@ -2494,6 +2513,8 @@ impl Browser {
                 }
             }
             "opener" => self.opener = Some(id.to_owned()),
+            // It may be another language now.
+            byo_kit::formats::OBSERVED => self.draw_all(),
             "clipboard" => {
                 let own = local(id);
                 if id.split(':').next() == Some(self.client.as_str())

@@ -8,6 +8,7 @@ use std::collections::BTreeMap;
 use super::{Ask, Data, Every, Find, Found, Pace, Rates, Source, Trouble, Wanted, day};
 use crate::item::{Item, Kind, Point, Quote, Range, Unit, When, since};
 use crate::store::Store;
+use byo_kit::{tr, tr_later, tr_now};
 
 const FILES: &str = "https://www.ecb.europa.eu/stats/eurofxref";
 /// The last 90 days, and everything since 1999
@@ -22,55 +23,66 @@ const MOST: usize = 16;
 
 /// Those that the bank has rates for now
 const CURRENCIES: [(&str, &str); 30] = [
-    ("EUR", "euro"),
-    ("USD", "US dollar"),
-    ("GBP", "British pound"),
-    ("JPY", "Japanese yen"),
-    ("CHF", "Swiss franc"),
-    ("AUD", "Australian dollar"),
-    ("BRL", "Brazilian real"),
-    ("CAD", "Canadian dollar"),
-    ("CNY", "Chinese yuan"),
-    ("CZK", "Czech koruna"),
-    ("DKK", "Danish krone"),
-    ("HKD", "Hong Kong dollar"),
-    ("HUF", "Hungarian forint"),
-    ("IDR", "Indonesian rupiah"),
-    ("ILS", "Israeli shekel"),
-    ("INR", "Indian rupee"),
-    ("ISK", "Icelandic króna"),
-    ("KRW", "South Korean won"),
-    ("MXN", "Mexican peso"),
-    ("MYR", "Malaysian ringgit"),
-    ("NOK", "Norwegian krone"),
-    ("NZD", "New Zealand dollar"),
-    ("PHP", "Philippine peso"),
-    ("PLN", "Polish złoty"),
-    ("RON", "Romanian leu"),
-    ("SEK", "Swedish krona"),
-    ("SGD", "Singapore dollar"),
-    ("THB", "Thai baht"),
-    ("TRY", "Turkish lira"),
-    ("ZAR", "South African rand"),
+    ("EUR", tr_later!("euro")),
+    ("USD", tr_later!("US dollar")),
+    ("GBP", tr_later!("British pound")),
+    ("JPY", tr_later!("Japanese yen")),
+    ("CHF", tr_later!("Swiss franc")),
+    ("AUD", tr_later!("Australian dollar")),
+    ("BRL", tr_later!("Brazilian real")),
+    ("CAD", tr_later!("Canadian dollar")),
+    ("CNY", tr_later!("Chinese yuan")),
+    ("CZK", tr_later!("Czech koruna")),
+    ("DKK", tr_later!("Danish krone")),
+    ("HKD", tr_later!("Hong Kong dollar")),
+    ("HUF", tr_later!("Hungarian forint")),
+    ("IDR", tr_later!("Indonesian rupiah")),
+    ("ILS", tr_later!("Israeli shekel")),
+    ("INR", tr_later!("Indian rupee")),
+    ("ISK", tr_later!("Icelandic króna")),
+    ("KRW", tr_later!("South Korean won")),
+    ("MXN", tr_later!("Mexican peso")),
+    ("MYR", tr_later!("Malaysian ringgit")),
+    ("NOK", tr_later!("Norwegian krone")),
+    ("NZD", tr_later!("New Zealand dollar")),
+    ("PHP", tr_later!("Philippine peso")),
+    ("PLN", tr_later!("Polish złoty")),
+    ("RON", tr_later!("Romanian leu")),
+    ("SEK", tr_later!("Swedish krona")),
+    ("SGD", tr_later!("Singapore dollar")),
+    ("THB", tr_later!("Thai baht")),
+    ("TRY", tr_later!("Turkish lira")),
+    ("ZAR", tr_later!("South African rand")),
 ];
 
 pub struct Ecb;
 
 type Currency = (&'static str, &'static str);
 
+/// The name of a pair such as `USD/EUR`, in the language of whoever reads it
+pub fn pair_name(symbol: &str) -> Option<String> {
+    let (from, to) = symbol.split_once('/')?;
+    let name = |code: &str| {
+        CURRENCIES
+            .iter()
+            .find(|c| c.0 == code)
+            .map(|c| tr_now!(c.1))
+    };
+    // Translators: What one currency is worth in another
+    let name = tr!("{from} to {to}", from = name(from)?, to = name(to)?);
+    Some(byo_kit::formats::capital(&name))
+}
+
 /// A pair, such as what a dollar is in euros
 fn pair(from: Currency, to: Currency) -> Found {
-    let name = format!("{} to {}", from.1, to.1);
-    let mut letters = name.chars();
-    let first = letters.next().into_iter().flat_map(char::to_uppercase);
     let symbol = format!("{}/{}", from.0, to.0);
     Found {
         detail: symbol.clone(),
         item: Item {
             kind: Kind::Currencies,
             short: symbol.clone(),
+            name: pair_name(&symbol).unwrap_or_default(),
             symbol,
-            name: first.chain(letters).collect(),
             currency: to.0.to_owned(),
         },
     }
@@ -101,8 +113,10 @@ fn search(text: &str, home: &str) -> Vec<Found> {
         }
     }
     let home = code(home).unwrap_or(CURRENCIES[0]);
-    let fits =
-        |c: &Currency| c.0.to_lowercase().starts_with(&text) || c.1.to_lowercase().contains(&text);
+    let fits = |c: &Currency| {
+        let has = |name: &str| name.to_lowercase().contains(&text);
+        c.0.to_lowercase().starts_with(&text) || has(c.1) || has(tr_now!(c.1))
+    };
     let found = CURRENCIES.into_iter().filter(fits);
     let found = found.map(|c| match c == home {
         // What is home is worth in something else
@@ -192,20 +206,24 @@ impl Source for Ecb {
     }
 
     fn label(&self) -> &'static str {
-        "The European Central Bank"
+        tr!("The European Central Bank")
     }
 
     fn host(&self) -> &'static str {
         "www.ecb.europa.eu"
     }
 
-    fn hears(&self) -> &'static str {
-        "Your IP address, but not which currencies you follow, is"
+    fn hears(&self) -> String {
+        tr!(
+            "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European \
+             Central Bank. Nothing is sent until you agree.",
+            host = self.host()
+        )
     }
 
     fn credit(&self) -> [&'static str; 2] {
         [
-            "Source: European Central Bank",
+            tr!("Source: European Central Bank"),
             "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
         ]
     }
@@ -281,19 +299,20 @@ impl Source for Ecb {
         let to_unit = unit(to);
         let mut rows = vec![
             (
-                "Inverse rate",
+                tr!("Inverse rate"),
                 format!("1 {to} = {} {from}", unit(from).show(1.0 / last.value)),
             ),
-            ("90-day high", to_unit.show(high)),
-            ("90-day low", to_unit.show(low)),
+            (tr!("90-day high"), to_unit.show(high)),
+            (tr!("90-day low"), to_unit.show(low)),
         ];
-        rows.extend(before.map(|b| ("Previous rate", to_unit.show(b.value))));
+        rows.extend(before.map(|b| (tr!("Previous rate"), to_unit.show(b.value))));
         Some(Quote {
             unit: to_unit,
             price: last.value,
             before: before.map(|b| b.value),
             since: before.map_or(String::new(), |b| {
-                format!("since {}", crate::words::day(b.at))
+                // Translators: How much the price has changed since {day}, such as “Wed, 23 Dec”
+                tr!("since {day}", day = crate::words::day(b.at))
             }),
             when: When::Rate(last.at),
             rows,
@@ -349,7 +368,7 @@ mod tests {
         let quote = Ecb.quote(&item("eur/usd"), "eur", &store).unwrap();
         assert_eq!((quote.price, quote.before), (1.0695, Some(1.07)));
         assert_eq!(quote.when, When::Rate(1_798_070_400));
-        assert_eq!(quote.since, "since Wed, Dec 23");
+        assert_eq!(quote.since, "since Wed, 23 Dec");
         assert_eq!(quote.rows[0].1, "1 USD = 0.93502 EUR");
         assert_eq!(quote.change_text().unwrap(), "−0.0005 (−0.05%)");
         // Between two that aren't the euro

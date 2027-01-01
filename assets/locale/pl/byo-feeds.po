@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "Serwer jest nieosiągalny."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "Serwer zbyt długo nie odpowiadał."
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "Kanał jest za duży."
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "Połączenie nie byłoby szyfrowane."
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "Anulowano."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "Nie udało się odczytać odpowiedzi serwera."
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "Ten kanał już nie istnieje."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "Serwer jest zajęty. Spróbuj ponownie później."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "Serwer nie daje do tego dostępu."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "Pod tym adresem nic nie ma."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "Wystąpił problem z serwerem."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "Pod tym adresem nie ma kanału."
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "To nie jest adres witryny."

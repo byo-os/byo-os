@@ -1,0 +1,745 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "Disk “{name}” tidak ada."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "Tidak dapat membuka disk “{name}”: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "“{name}” bukan image disk dalam format QCOW2."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "Disk “{name}” bergantung pada file lain, yang tidak didukung."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "Format disk tidak dikenal"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "Beberapa snapshot memiliki nama ini. Mulai mesin untuk menghapus salah satunya."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "Image ini bergantung pada file di folder lain, yang tidak didukung."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "Image dalam format “{format}” tidak didukung."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "Tidak ada alasan yang diberikan."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "Image cakram"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "Semua file"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "Image disk"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "Mesin Baru…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "Pindahkan ke Tong Sampah…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "Mesin"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "Mulai"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "Matikan"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "Mulai Ulang…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "Paksa Berhenti…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "Pilih Image Cakram…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "Keluarkan Image Cakram"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "Ambil Snapshot…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "Kirim Ctrl+Alt+Delete"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "Tampilkan Pengaturan Mesin"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "Mesin Virtual"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "Tampilkan Layar"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "Pengaturan Mesin"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "Mesin Baru"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "Mencari mesin…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "Tidak Ada Mesin yang Dipilih"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "Tidak Ada Mesin"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "Buat mesin, atau letakkan image cakram atau disk di sini."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "Memulai…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "Mesin ini tidak dapat dibuka"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "Tekan {keys} untuk melepaskan papan ketik"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "Pilih layar untuk menggunakan mesin"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "Mesin ini memiliki jenis prosesor yang berbeda dari komputer ini, jadi akan berjalan lambat."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "Mesin ini akan berjalan lambat. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "Instal QEMU untuk {arch} agar dapat menjalankan mesin ini."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "Perubahan berlaku saat mesin dimulai berikutnya."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "Memilih perangkat yang drivernya dimiliki sistem"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "Sistem"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "Perangkat Keras"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "Arsitektur"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "Prosesor"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "Sistem yang sudah diinstal biasanya hanya dapat dimulai dengan perangkat keras yang digunakan saat diinstal."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "Firmware"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "Lebih tajam di layar resolusi tinggi, tetapi lebih lambat"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "Resolusi penuh"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}, {used} terpakai"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "Disk"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "Perbesar…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "Image cakram"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "Keluarkan"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "Mulai dari image cakram"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "Snapshot berisi disk, tetapi tidak berisi apa yang terbuka di memori."
+
+#. Saved states of a virtual machine; not photos
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "Snapshot"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "Pulihkan…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "Port di komputer ini, lalu port di mesin. Hanya komputer ini yang dapat menggunakannya."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "Port yang diteruskan"
+
+#. What a virtual machine shares with this computer: the clipboard and a folder
+#: apps/machines/src/draw.rs
+msgctxt "machine"
+msgid "Sharing"
+msgstr "Berbagi"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "Memerlukan “spice-vdagent” di mesin"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "Versi QEMU ini tidak mendukungnya."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "Bagikan papan klip"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "Folder bersama"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "Izinkan perubahan"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "Jalankan ini di mesin untuk membukanya di “/mnt”: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "Perintah"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "Image Cakram"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "Image Disk"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "Disk Kosong"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "Menginstal sistem dari file ISO."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "Menyalin disk yang sudah memiliki sistem. Yang asli tetap tidak berubah."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "Membuat mesin tanpa sistem."
+
+#: apps/machines/src/draw.rs
+msgctxt "disc"
+msgid "Image"
+msgstr "Image"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "Hanya memakan ruang di komputer ini setelah digunakan"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "Ukuran disk"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11 memerlukan TPM, yang tidak dimiliki mesin ini."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "Mesin Virtual Baru"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "Membuat “{name}”…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "Ambil Snapshot"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "Anda dapat memulihkan disk ke keadaan ini nanti. Sebaiknya matikan mesin terlebih dahulu."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "Pulihkan “{name}”?"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "Semua isi disk “{name}” akan kembali seperti saat itu. Perubahan setelahnya akan hilang."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "Pulihkan"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "Hapus snapshot “{name}”?"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "“{name}” sendiri tetap tidak berubah. Anda tidak dapat mengurungkan tindakan ini."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "Perbesar Disk"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "Masukkan ukuran baru dalam GB. Ukuran tidak dapat diperkecil nanti. Sistem di dalam mesin harus memperbesar partisinya sendiri."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "Ukuran dalam GB"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "Perbesar"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "Paksa “{name}” berhenti?"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "Ini seperti mencabut kabel listriknya. Pekerjaan yang belum disimpan akan hilang."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "Paksa Berhenti"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "Mulai ulang “{name}” tanpa mematikannya secara normal?"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "Pekerjaan yang belum disimpan akan hilang."
+
+#: apps/machines/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Mulai Ulang"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "Pindahkan “{name}” ke tong sampah?"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "Ini termasuk disk dan semua snapshotnya."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "Biarkan “{name}” tetap berjalan?"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "Biarkan {count} mesin tetap berjalan?"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "Mesin yang tetap berjalan akan ada di sini saat Anda membuka Mesin Virtual lagi."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Jangan tanya lagi"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "Biarkan Berjalan"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "Tidak dapat memindahkan “{name}” ke tong sampah: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "Tidak dapat membuat folder: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "Sudah berjalan."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "Tidak dapat menyiapkan firmware: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "Tidak dapat memulai QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU tidak merespons."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "Tidak dapat menyambung ke QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "Port {port} di komputer ini sudah digunakan."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "Disknya sedang digunakan oleh program lain."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "Memori kosong tidak cukup."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "Tidak dapat mengambil snapshot: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "Tidak dapat memulihkan snapshot: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "Tidak dapat menghapus snapshot: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "Tidak dapat memperbesar disk: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel atau AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "“{key}” di “{file}” tidak valid. Nilai yang mungkin: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "“{key}” di “{file}” harus berupa nama file di folder yang sama."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "“{key}” di “{file}” harus berupa daftar seperti {list}."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "Tidak dapat membaca “{file}”: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "Tidak dapat menyimpan “{file}”: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "“{key}” di “{file}” harus berupa teks."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "“{key}” di “{file}” harus berupa true atau false."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "“{key}” di “{file}” harus berupa angka dari {least} hingga {most}."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "“{key}” di “{file}” harus berupa jalur lengkap."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "“{file}” tidak valid: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "Mesin"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "Tidak dapat dibuka"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "Mematikan…"
+
+#. The state of a virtual machine
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "Berjalan"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "“{name}” belum mati. Jika tidak merespons, pilih Mesin > Paksa Berhenti."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "Beberapa mesin belum mati."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "Tidak dapat memulai “{name}”: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "“{name}” berhenti tiba-tiba: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "“{name}” tidak dapat mengubah snapshot: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "“{name}” tidak dapat memasukkan image cakram: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "“{name}” tidak dapat mengeluarkan image cakram: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "“{name}” tidak dapat dijeda: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "“{name}” tidak dapat dimatikan: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "Instal QEMU untuk membuat mesin."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "Membuat Mesin Virtual"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "Tidak dapat membuat mesin: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "“{name}” bukan image cakram atau disk."
+
+#. The name of a saved state of a virtual machine; not a photo
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "Snapshot"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "Ukuran baru harus lebih besar dari ukuran saat ini."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "Pilih Image Cakram"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "Pilih Folder Bersama"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "Setiap port komputer ini hanya dapat digunakan sekali."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "“{text}” tidak valid. Masukkan port seperti “2222:22” atau “5353:53/udp”."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "Tidak dapat menampilkan folder: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "Versi QEMU ini tidak mendukung virtualisasi perangkat keras."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "“{path}” tidak dapat digunakan karena namanya."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "Firmware UEFI untuk arsitektur ini belum diinstal."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "Image cakram “{name}” tidak ada. Keluarkan atau pilih yang lain."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "Folder bersama “{path}” tidak ada."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "Folder mesin"
+
+#: apps/machines/src/settings.rs
+msgid "Default folder for new machines"
+msgstr "Folder default untuk mesin baru"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "Menutup jendela saat ada mesin yang berjalan"
+
+#. An option in the settings: ask each time
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "Tanyakan"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "Membiarkannya berjalan"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "Mematikannya"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "Kirim ⌘ ke mesin sebagai"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "Command atau tombol Windows"
+
+#. The key Ctrl on a keyboard
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "“{path}” dapat dibuka oleh orang lain"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "Mac ini tidak mendukung virtualisasi perangkat keras."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "Anda tidak memiliki izin untuk menggunakan KVM. Tambahkan akun Anda ke grup “kvm”, lalu masuk lagi."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM tidak tersedia. Virtualisasi perangkat keras mungkin dimatikan di pengaturan firmware komputer ini."
+
+#~ msgid "Restart"
+#~ msgstr "Mulai Ulang"
+
+#~ msgid "Sharing"
+#~ msgstr "Berbagi"
+
+#~ msgid "Image"
+#~ msgstr "Gambar"
+
+#~ msgid "Choose Image"
+#~ msgstr "Pilih Image"
+
+#~ msgid "Usual folder"
+#~ msgstr "Folder biasa"

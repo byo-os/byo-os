@@ -1,0 +1,318 @@
+File # menu, and one on a disk
+Edit # menu and verb
+View # menu, not a verb
+Window
+Help
+Go # menu: to another place
+Folder
+Document
+Desktop
+Dock # with apps, at the edge of the screen
+Taskbar
+Menu
+Menu bar
+Toolbar
+Sidebar
+Tab
+Button
+Checkbox
+Slider
+Field # where one types
+Dialog
+Notification
+Alert
+Shortcut # with the keyboard
+Setting
+Settings
+Defaults # Restore Defaults
+Preferences
+Appearance
+Theme
+Accent color
+Wallpaper
+Icon
+Font
+Typeface
+Bold
+Italic
+Underline
+Clipboard
+Cut
+Copy
+Paste
+Undo
+Redo
+Select
+Select All
+Find
+Replace
+Search
+Filter
+Sort
+Delete
+Remove # from a list, not from the disk
+Move to Trash
+Trash # the place
+Empty Trash
+Restore
+Rename
+Duplicate
+New
+Open
+Open With
+Close
+Save
+Save As…
+Don't Save
+Cancel
+OK
+Done
+Apply
+Add
+Create
+Continue
+Skip
+Back # to the last page
+Next
+Previous
+Quit
+Force Quit
+Restart
+Shut Down
+Sleep # the computer
+Lock Screen
+Log In
+Log Out
+User
+Account
+Administrator
+Guest
+Password
+Passkey
+Username
+Email
+Email address
+Mailbox
+Inbox
+Drafts
+Sent
+Junk # unwanted mail
+Attachment
+Reply
+Forward # mail
+Message
+Chat
+Contact
+Group
+Invite
+Share
+Shared
+Link # address
+Link # verb: devices
+Device
+Computer
+Phone
+Tablet
+Display # the hardware
+Screen
+Resolution
+Brightness
+Battery
+Charging
+Power
+Network
+Wi-Fi
+Bluetooth
+Connect
+Disconnect
+Connected
+Offline
+Airplane mode
+Hotspot
+Router
+Server
+Address # in a network
+Port # in a network
+Proxy
+Firewall
+Permission
+Allow
+Don't Allow
+Allow Once
+Block
+Privacy
+Security
+Encryption
+Encrypted
+Certificate
+Key # cryptography
+Fingerprint
+Update # noun
+Update # verb
+Install
+Uninstall
+Version
+Download # noun
+Download # verb
+Upload
+Downloads # the folder
+Sync
+Backup
+Back Up
+Disk
+Drive # USB
+Volume # on a disk
+Volume # of sound
+Partition
+Format # verb: a disk
+Erase
+Mount
+Eject
+Storage
+Memory # RAM
+Processor
+Graphics
+Process
+Task
+App
+Application
+Service
+Component
+Extension
+Browser
+Website
+Web page
+Bookmark
+History
+Private window
+Cookie
+Reload
+Home page
+Address bar
+Terminal
+Command
+Console
+Log # noun
+Error
+Warning
+Crash
+Report
+Feedback
+License
+Source code
+Repository
+Branch # version control
+Commit # version control
+Merge
+Conflict
+Container
+Virtual machine
+Image # of a container or disk
+Snapshot
+Photo
+Picture
+Image # picture
+Video
+Album
+Camera
+Microphone
+Screenshot
+Screen recording
+Record # verb
+Recording
+Crop
+Rotate
+Flip
+Zoom In
+Zoom Out
+Full Screen
+Play
+Pause
+Stop
+Mute
+Playlist
+Episode
+Podcast
+Audiobook
+Chapter
+Feed # RSS
+Article
+Book
+Dictionary
+Translation
+Calendar
+Event
+Reminder
+Due date
+List
+Note
+Spreadsheet
+Table
+Row
+Column
+Cell
+Page
+Print
+Printer
+Scanner
+PDF
+Location
+Map
+Directions # on a map
+Weather
+Forecast
+Temperature
+Language
+Region
+Time zone
+Keyboard
+Keyboard layout
+Input method
+Mouse
+Trackpad
+Pointer # of the mouse
+Scroll
+Scroll bar
+Click
+Double-click
+Drag
+Drop # let go of something that is dragged
+Accessibility
+Contrast
+Dark # appearance
+Light # appearance
+Automatic
+On
+Off
+Enabled
+Disabled
+None
+All
+Other
+Unknown
+Untitled
+Loading…
+Waiting…
+Progress
+Agent # AI
+Assistant # AI
+Model # AI
+Prompt # AI
+Provider # of a service
+API key
+Plug-in
+Pin # keep at the top
+Archive # noun, .zip
+Extract # an archive
+Compress
+Torrent
+Seed # torrents, verb
+Peer
+Shelf # holds what someone drags
+Workspace # virtual desktop
+Gallery
+Draft
+Template
+Glossary
+String # a text to be translated
+Fuzzy # a translation that needs work

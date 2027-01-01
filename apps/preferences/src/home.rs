@@ -3,8 +3,9 @@
 
 use byo::Prop;
 use byo_kit::alert::{Alert, Answer};
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::{Page, flag_if};
+use byo_kit::tr;
 
 use crate::parts::{card, row, select};
 use crate::settings::Settings;
@@ -14,9 +15,15 @@ pub const NAME: &str = "home";
 /// The page “Home Screen”
 pub fn draw(settings: &Settings, page: &mut Page) {
     card("home", "", page, |page| {
-        let note = "The first apps kept in the dock are shown";
-        row("home-dock-r", "Apps in the dock", note, page, |page| {
-            let options = "0=None\n1=1\n2=2\n3=3\n4=4";
+        let note = tr!("The first apps kept in the dock are shown");
+        row("home-dock-r", tr!("Apps in the dock"), note, page, |page| {
+            let options = &options(&[
+                ("0", tr!("None")),
+                ("1", "1"),
+                ("2", "2"),
+                ("3", "3"),
+                ("4", "4"),
+            ]);
             select(
                 "opt-home-dock-size",
                 options,
@@ -24,9 +31,9 @@ pub fn draw(settings: &Settings, page: &mut Page) {
                 page,
             );
         });
-        let note = "Moves all apps back and removes folders";
-        row("home-reset-r", "Default layout", note, page, |page| {
-            let mut props = vec![val("label", "Reset Home Screen"), val("size", "sm")];
+        let note = tr!("Moves all apps back and removes folders");
+        row("home-reset-r", tr!("Default layout"), note, page, |page| {
+            let mut props = vec![val("label", tr!("Reset Home Screen")), val("size", "sm")];
             flag_if(&mut props, "disabled", !is_arranged(settings));
             page.put("button", "home-reset", &props);
         });
@@ -49,9 +56,9 @@ pub fn event(
     match (kind, id) {
         ("press", "home-reset") => {
             let mut page = Page::new(());
-            Alert::new("Reset the home screen?")
-                .text("All apps go back to where they were at first, and folders are removed. The apps stay installed.")
-                .danger("reset", "Reset")
+            Alert::new(tr!("Reset the home screen?"))
+                .text(tr!("All apps go back to where they were at first, and folders are removed. The apps stay installed."))
+                .danger("reset", tr!("Reset"))
                 .cancel()
                 .parent("settings")
                 .put("home-ask", &mut page);

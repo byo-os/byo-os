@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr "זמינים"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "הצגת פחות"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "הצגת הכול"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "הורדות אחרות"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "ניהול הרכיבים…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "שפות נוספות"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "מילונים"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "מילון"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "חזרה וקדימה"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "שירות המילונים אינו פועל"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "הקלידו מילה כדי לחפש אותה"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "אין תוצאות עבור ״{text}״"
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr "מותקנים"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "להסיר את ״{name}״?"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "הקבצים שלו יימחקו."
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "לא ניתן היה להסיר את ״{name}״: {error}"
+
+#~ msgid "Available"
+#~ msgstr "זמין"
+
+#~ msgid "Installed"
+#~ msgstr "מותקן"

@@ -9,6 +9,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::share;
 use byo_kit::text_tools;
+use byo_kit::{tr, tr_later, trc_later, trn};
 
 use crate::browser::{APP, Browser, Window};
 use crate::tab::{Installing, Tab};
@@ -29,86 +30,97 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 6] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new-tab", "New Tab", "Ctrl+T"),
-            ("new-window", "New Window", "Ctrl+N"),
-            ("private", "New Private Window", "Ctrl+Shift+N"),
+            ("new-tab", tr_later!("New Tab"), "Ctrl+T"),
+            ("new-window", tr_later!("New Window"), "Ctrl+N"),
+            ("private", tr_later!("New Private Window"), "Ctrl+Shift+N"),
             LINE,
-            ("address", "Open Location…", "Ctrl+L"),
-            ("open-file", "Open File…", "Ctrl+O"),
-            ("reopen", "Reopen Closed Tab", "Ctrl+Shift+T"),
+            ("address", tr_later!("Open Location…"), "Ctrl+L"),
+            ("open-file", tr_later!("Open File…"), "Ctrl+O"),
+            ("reopen", tr_later!("Reopen Closed Tab"), "Ctrl+Shift+T"),
             LINE,
-            ("install", "Install as App…", ""),
-            ("share", "Share…", ""),
+            ("install", tr_later!("Install as App…"), ""),
+            ("share", tr_later!("Share…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close-tab", "Close Tab", "Ctrl+W"),
-            ("close", "Close Window", "Ctrl+Shift+W"),
+            ("close-tab", tr_later!("Close Tab"), "Ctrl+W"),
+            ("close", tr_later!("Close Window"), "Ctrl+Shift+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("cut", "Cut", "Ctrl+X"),
-            ("copy", "Copy", "Ctrl+C"),
-            ("paste", "Paste", "Ctrl+V"),
-            ("paste-plain", "Paste and Match Style", "Ctrl+Shift+V"),
-            ("select-all", "Select All", "Ctrl+A"),
+            ("cut", tr_later!("Cut"), "Ctrl+X"),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
+            ("paste", tr_later!("Paste"), "Ctrl+V"),
+            (
+                "paste-plain",
+                tr_later!("Paste and Match Style"),
+                "Ctrl+Shift+V",
+            ),
+            ("select-all", tr_later!("Select All"), "Ctrl+A"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
-            ("find-next", "Find Next", "Ctrl+G"),
-            ("find-previous", "Find Previous", "Ctrl+Shift+G"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
+            ("find-next", tr_later!("Find Next"), "Ctrl+G"),
+            ("find-previous", tr_later!("Find Previous"), "Ctrl+Shift+G"),
             LINE,
-            ("fill", "Fill Password…", "Ctrl+Shift+L"),
+            ("fill", tr_later!("Fill Password…"), "Ctrl+Shift+L"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("reload", "Reload Page", "Ctrl+R"),
-            ("reload-all", "Force Reload", "Ctrl+Shift+R"),
-            ("stop", "Stop Loading", "Ctrl+."),
+            ("reload", tr_later!("Reload Page"), "Ctrl+R"),
+            ("reload-all", tr_later!("Force Reload"), "Ctrl+Shift+R"),
+            ("stop", tr_later!("Stop Loading"), "Ctrl+."),
             LINE,
-            ("zoom-in", "Zoom In", "Ctrl++"),
-            ("zoom-out", "Zoom Out", "Ctrl+-"),
-            ("zoom-none", "Actual Size", "Ctrl+0"),
+            ("zoom-in", tr_later!("Zoom In"), "Ctrl++"),
+            ("zoom-out", tr_later!("Zoom Out"), "Ctrl+-"),
+            ("zoom-none", tr_later!("Actual Size"), "Ctrl+0"),
             LINE,
-            ("full", "Full Screen", ""),
-            ("sidebar", "Show Tabs in Sidebar", ""),
+            ("full", tr_later!("Full Screen"), ""),
+            ("sidebar", tr_later!("Show Tabs in Sidebar"), ""),
             LINE,
-            ("mute", "Mute Tab", ""),
-            ("source", "Show Page Source", "Ctrl+U"),
+            ("mute", tr_later!("Mute Tab"), ""),
+            ("source", tr_later!("Show Page Source"), "Ctrl+U"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
     (
-        "History",
+        trc_later!("menu", "History"),
         &[
-            ("back", "Back", "Alt+Left"),
-            ("forward", "Forward", "Alt+Right"),
+            ("back", tr_later!("Back"), "Alt+Left"),
+            ("forward", tr_later!("Forward"), "Alt+Right"),
             LINE,
-            ("history", "Show All History", "Ctrl+Shift+H"),
-            ("restore", "Reopen Tabs from Last Time", ""),
+            ("history", tr_later!("Show All History"), "Ctrl+Shift+H"),
+            ("restore", tr_later!("Reopen Tabs from Last Time"), ""),
             LINE,
-            ("forget", "Clear History", ""),
+            ("forget", tr_later!("Clear History"), ""),
         ],
     ),
-    ("Bookmarks", &[("mark", "Bookmark This Page", "Ctrl+D")]),
     (
-        "Window",
+        trc_later!("menu", "Bookmarks"),
+        &[("mark", tr_later!("Bookmark This Page"), "Ctrl+D")],
+    ),
+    (
+        trc_later!("menu", "Window"),
         &[
-            ("previous-tab", "Show Previous Tab", "Control+Shift+Tab"),
-            ("next-tab", "Show Next Tab", "Control+Tab"),
-            ("all-tabs", "Show All Tabs", "Ctrl+Shift+\\"),
-            ("pin", "Pin Tab", ""),
+            (
+                "previous-tab",
+                tr_later!("Show Previous Tab"),
+                "Control+Shift+Tab",
+            ),
+            ("next-tab", tr_later!("Show Next Tab"), "Control+Tab"),
+            ("all-tabs", tr_later!("Show All Tabs"), "Ctrl+Shift+\\"),
+            ("pin", tr_later!("Pin Tab"), ""),
             LINE,
-            ("downloads", "Downloads", "Ctrl+J"),
+            ("downloads", tr_later!("Downloads"), "Ctrl+J"),
         ],
     ),
 ];
@@ -150,7 +162,7 @@ pub struct Shown {
 
 pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool, page: &mut Page) {
     let mut window = vec![
-        val("title", "Browser"),
+        val("title", tr!("Browser")),
         val("app-id", APP),
         val("zoom", "fill"),
         val("width", size.0.to_string()),
@@ -164,9 +176,9 @@ pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool
         window.extend([val("x", x.to_string()), val("y", y.to_string())]);
     }
     let color = if is_private {
-        "bg-raised"
+        "bg-raised dir-auto"
     } else {
-        "skin-window-content"
+        "skin-window-content dir-auto"
     };
     let class = format!("relative w-full h-full flex-col {color} rounded-concentric overflow-clip");
     let body = [val("class", class), val("events", "keydown")];
@@ -558,21 +570,21 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
             id,
             &[
                 val("name", "past"),
-                val("label", "Back and Forward"),
+                val("label", tr!("Back and Forward")),
                 flag("separators"),
             ],
             |page| {
                 button(
                     "back",
                     "sf:chevron.left fd:go-previous",
-                    "Back",
+                    tr!("Back"),
                     !tab.can_back,
                     page,
                 );
                 button(
                     "forward",
                     "sf:chevron.right fd:go-next",
-                    "Forward",
+                    tr!("Forward"),
                     !tab.can_forward,
                     page,
                 );
@@ -582,7 +594,7 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
     let field = Part::new("toolbar-item", format!("where-to-{n}"), |id, page| {
         let item = [
             val("name", "address"),
-            val("label", "Address"),
+            val("label", tr!("Address")),
             flag("flexible"),
             flag("always"),
             flag("field"),
@@ -597,13 +609,14 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         true => alone(
             "mark",
             "sf:bookmark.fill fd:starred",
-            "Remove Bookmark",
+            tr!("Remove Bookmark"),
             false,
         ),
         false => alone(
             "mark",
             "sf:bookmark fd:non-starred",
-            "Bookmark",
+            // Translators: The verb, on a button: bookmark this page
+            tr!("Bookmark"),
             tab.is_ours() || address::is_blank(&tab.url),
         ),
     };
@@ -614,17 +627,17 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         field,
         mark,
         share::button(&format!("do-share-{n}"), can_share),
-        alone("new-tab", "sf:plus fd:tab-new", "New Tab", false),
+        alone("new-tab", "sf:plus fd:tab-new", tr!("New Tab"), false),
     ]
 }
 
 fn reload(n: u64, tab: &Tab) -> Part {
     let (name, icon, label, is_off) = match tab.is_loading {
-        true => ("stop", "sf:xmark fd:process-stop", "Stop", false),
+        true => ("stop", "sf:xmark fd:process-stop", tr!("Stop"), false),
         false => (
             "reload",
             "sf:arrow.clockwise fd:view-refresh",
-            "Reload",
+            tr!("Reload"),
             tab.is_ours(),
         ),
     };
@@ -655,8 +668,8 @@ fn address_field(n: u64, window: &Window, tab: &Tab) -> Part {
         ];
         page.put_with("view", id, &around, |page| {
             let hint = match window.is_private {
-                true => "Private: search or enter address",
-                false => "Search or enter address",
+                true => tr!("Private: search or enter address"),
+                false => tr!("Search or enter address"),
             };
             let props = [
                 val("value", &*value),
@@ -675,7 +688,7 @@ fn find(n: u64, text: &str, tab: &Tab) -> Vec<Part> {
     let field = Part::new("text-field", format!("find-{n}"), |id, page| {
         let props = [
             val("default-value", ""),
-            val("placeholder", "Find in page"),
+            val("placeholder", tr!("Find in page")),
             val("spelling", "off"),
             val("events", "input,change"),
             val("variant", "bubble"),
@@ -684,8 +697,8 @@ fn find(n: u64, text: &str, tab: &Tab) -> Vec<Part> {
         page.put("text-field", id, &props);
     });
     let count = match tab.matches.filter(|_| !text.is_empty()) {
-        Some((_, 0)) => "Not found".to_owned(),
-        Some((at, total)) => format!("{} of {total}", at + 1),
+        Some((_, 0)) => tr!("Not found").to_owned(),
+        Some((at, total)) => tr!("{number} of {total}", number = at + 1, total),
         None => String::new(),
     };
     let count = Part::new("text", format!("found-{n}"), |id, page| {
@@ -708,11 +721,11 @@ fn find(n: u64, text: &str, tab: &Tab) -> Vec<Part> {
     vec![
         field,
         count,
-        button("find-previous", "sf:chevron.up fd:go-up", "Previous"),
-        button("find-next", "sf:chevron.down fd:go-down", "Next"),
+        button("find-previous", "sf:chevron.up fd:go-up", tr!("Previous")),
+        button("find-next", "sf:chevron.down fd:go-down", tr!("Next")),
         Part::new("button", format!("do-find-end-{n}"), |id, page| {
             let props = [
-                val("label", "Done"),
+                val("label", tr!("Done")),
                 val("sign", "close"),
                 val("variant", "bubble"),
                 val("size", "sm"),
@@ -752,9 +765,9 @@ fn no_engine(browser: &Browser, n: u64, trouble: &str) -> Vec<Part> {
     }
     vec![
         picture,
-        text("trouble-title", "Pages can’t be displayed", big),
+        text("trouble-title", tr!("Pages can’t be displayed"), big),
         text("trouble-note", trouble, small),
-        button("again", "Try Again", "primary"),
+        button("again", tr!("Try Again"), "primary"),
     ]
 }
 
@@ -825,11 +838,12 @@ fn start(browser: &Browser, n: u64, window: &Window) -> Vec<Part> {
                     );
                     page.text(
                         &format!("mask-title-{n}"),
-                        "Private",
+                        // Translators: The title of an empty tab in a private window
+                        tr!("Private"),
                         "text-lg font-semibold text-fg",
                     );
-                    let note = "Your history and cookies aren’t kept. \
-                            Websites, your employer and your internet provider can still see what you visit.";
+                    let note = tr!("Your history and cookies aren’t kept. \
+                            Websites, your employer and your internet provider can still see what you visit.");
                     page.text(
                         &format!("mask-note-{n}"),
                         note,
@@ -890,24 +904,25 @@ fn start(browser: &Browser, n: u64, window: &Window) -> Vec<Part> {
                 );
                 page.text(
                     &format!("welcome-text-{n}"),
-                    "Your bookmarks and frequently visited websites appear here",
+                    tr!("Your bookmarks and frequently visited websites appear here"),
                     "text-sm text-fg-muted text-center",
                 );
             });
         }));
     }
     if !marks.is_empty() {
-        all.push(group("marks", "Bookmarks", marks));
+        all.push(group("marks", tr!("Bookmarks"), marks));
     }
     if !often.is_empty() {
-        all.push(group("oftens", "Frequently Visited", often));
+        all.push(group("oftens", tr!("Frequently Visited"), often));
     }
     if !browser.places.before.is_empty() {
         let count: usize = browser.places.before.iter().map(Vec::len).sum();
-        let label = match count {
-            1 => "Reopen Tab from Last Time".to_owned(),
-            _ => format!("Reopen {count} Tabs from Last Time"),
-        };
+        let label = trn!(
+            "Reopen Tab from Last Time",
+            "Reopen {count} Tabs from Last Time",
+            count
+        );
         all.push(Part::new(
             "button",
             format!("do-restore-{n}"),
@@ -932,11 +947,11 @@ fn history(browser: &Browser, n: u64) -> Vec<Part> {
             |page| {
                 page.text(
                     &format!("past-title-{n}"),
-                    "History",
+                    tr!("History"),
                     "text-xl font-semibold text-fg flex-1 min-w-0",
                 );
                 let props = [
-                    val("placeholder", "Search"),
+                    val("placeholder", tr!("Search")),
                     val("purpose", "search"),
                     val("spelling", "off"),
                     val("events", "input"),
@@ -946,7 +961,7 @@ fn history(browser: &Browser, n: u64) -> Vec<Part> {
                 page.put(
                     "button",
                     &format!("do-forget-{n}"),
-                    &[val("label", "Clear"), val("variant", "default")],
+                    &[val("label", tr!("Clear")), val("variant", "default")],
                 );
             },
         );
@@ -964,7 +979,7 @@ fn history(browser: &Browser, n: u64) -> Vec<Part> {
         all.push(list);
     } else {
         all.push(Part::new("text", format!("past-none-{n}"), |id, page| {
-            page.text(id, "No history found", "text-sm text-fg-muted px-5")
+            page.text(id, tr!("No history found"), "text-sm text-fg-muted px-5")
         }));
     }
     all
@@ -1045,18 +1060,18 @@ fn install(t: u64, tab: &Tab, installing: &Installing) -> Part {
             page.put_with("view", &format!("install-{t}"), &props, |page| {
                 let id = |name: &str| format!("app-{name}-{t}");
                 let class = "text-sm font-semibold text-fg w-full";
-                page.text(&id("title"), "Install as App", class);
+                page.text(&id("title"), tr!("Install as App"), class);
                 let site = address::site(&tab.url);
                 let (note, can) = match &installing.found {
-                    None => (format!("Checking {site}…"), false),
+                    None => (tr!("Checking {site}…", site), false),
                     Some(Err(error)) => (error.clone(), false),
                     Some(Ok(found)) => {
                         let what = match (installing.is_there, found.is_app) {
-                            (true, _) => "This app is already installed. Its name, icon and other details will be updated.",
-                            (_, true) => "The app gets its own window and icon.",
-                            (_, false) => "This website isn’t designed as an app, but it can still get its own window and icon.",
+                            (true, _) => tr!("This app is already installed. Its name, icon and other details will be updated."),
+                            (_, true) => tr!("The app gets its own window and icon."),
+                            (_, false) => tr!("This website isn’t designed as an app, but it can still get its own window and icon."),
                         };
-                        let more = "You may have to sign in again, as apps don’t share data with the browser.";
+                        let more = tr!("You may have to sign in again, as apps don’t share data with the browser.");
                         (format!("{what} {more}"), true)
                     }
                 };
@@ -1071,7 +1086,7 @@ fn install(t: u64, tab: &Tab, installing: &Installing) -> Part {
                         }
                         let props = [
                             val("default-value", &*installing.name),
-                            val("placeholder", "Name"),
+                            val("placeholder", tr!("Name")),
                             val("spelling", "off"),
                             val("events", "input,change"),
                             val("class", "flex-1 min-w-0"),
@@ -1083,9 +1098,9 @@ fn install(t: u64, tab: &Tab, installing: &Installing) -> Part {
                 page.text(&id("note"), &note, class);
                 let class = "w-full flex-row justify-end gap-buttons pt-1";
                 page.view(&id("buttons"), class, |page| {
-                    page.put("button", &format!("no-app-{t}"), &[val("label", "Cancel")]);
+                    page.put("button", &format!("no-app-{t}"), &[val("label", tr!("Cancel"))]);
                     if can {
-                        let props = [val("label", "Install"), val("variant", "primary")];
+                        let props = [val("label", tr!("Install")), val("variant", "primary")];
                         page.put("button", &format!("add-app-{t}"), &props);
                     }
                 });
@@ -1097,7 +1112,7 @@ fn install(t: u64, tab: &Tab, installing: &Installing) -> Part {
 /// Where a link goes
 fn hint(n: u64, text: &str) -> Part {
     Part::new("view", format!("hint-{n}"), |id, page| {
-        let class = "absolute left-0 bottom-0 max-w-[70%] px-2.5 py-1 rounded-tr-lg bg-raised border-t border-r border-line-faint";
+        let class = "absolute left-0 bottom-0 max-w-[70%] px-2.5 py-1 rounded-tr-lg bg-raised border-t border-e border-line-faint";
         page.view(id, class, |page| {
             page.text(
                 &format!("hint-text-{n}"),
@@ -1206,23 +1221,23 @@ pub fn context(
     let is_editable = request.get("is_editable").flag();
     if link.exists() {
         groups.push(own(&[
-            ("link-tab", "Open Link in New Tab"),
-            ("link-window", "Open Link in New Window"),
-            ("link-private", "Open Link in Private Window"),
+            ("link-tab", tr!("Open Link in New Tab")),
+            ("link-window", tr!("Open Link in New Window")),
+            ("link-private", tr!("Open Link in Private Window")),
         ]));
         groups.push(own(&[
-            ("link-copy", "Copy Link"),
-            ("link-share", share::LABEL),
-            ("link-save", "Save Link As…"),
+            ("link-copy", tr!("Copy Link")),
+            ("link-share", tr!("Share…")),
+            ("link-save", tr!("Save Link As…")),
         ]));
     }
     if thing.exists() && request.get("kind").is("Image") {
         let mut all = own(&[
-            ("thing-tab", "Open Image in New Tab"),
-            ("thing-save", "Save Image As…"),
+            ("thing-tab", tr!("Open Image in New Tab")),
+            ("thing-save", tr!("Save Image As…")),
         ]);
         if request.get("image_can_be_copied").flag() {
-            all.push(("image-copy", "Copy Image".into()));
+            all.push(("image-copy", tr!("Copy Image").into()));
         }
         groups.push(all);
     }
@@ -1232,66 +1247,77 @@ pub fn context(
         let mut all = own(&[
             (
                 "media-play",
-                if is("is_playing") { "Pause" } else { "Play" },
+                if is("is_playing") {
+                    tr!("Pause")
+                } else {
+                    tr!("Play")
+                },
             ),
-            ("media-mute", if is("is_muted") { "Unmute" } else { "Mute" }),
+            (
+                "media-mute",
+                if is("is_muted") {
+                    tr!("Unmute")
+                } else {
+                    tr!("Mute")
+                },
+            ),
             (
                 "media-loop",
                 if is("is_looping") {
-                    "Stop Repeating"
+                    tr!("Stop Repeating")
                 } else {
-                    "Repeat"
+                    tr!("Repeat")
                 },
             ),
             (
                 "media-controls",
                 if is("has_user_agent_controls") {
-                    "Hide Controls"
+                    tr!("Hide Controls")
                 } else {
-                    "Show Controls"
+                    tr!("Show Controls")
                 },
             ),
         ]);
         if is("is_video") {
-            all.push(("media-full", "Full Screen".into()));
+            all.push(("media-full", tr!("Full Screen").into()));
         }
         groups.push(all);
         if thing.exists() {
             groups.push(own(&[
-                ("thing-tab", "Open in New Tab"),
-                ("thing-save", "Save As…"),
+                ("thing-tab", tr!("Open in New Tab")),
+                ("thing-save", tr!("Save As…")),
             ]));
         }
     }
     if is_editable {
-        groups.push(own(&[("undo", "Undo"), ("redo", "Redo")]));
+        groups.push(own(&[("undo", tr!("Undo")), ("redo", tr!("Redo"))]));
         groups.push(own(&[
-            ("cut", "Cut"),
-            ("copy", "Copy"),
-            ("paste", "Paste"),
-            ("select-all", "Select All"),
+            ("cut", tr!("Cut")),
+            ("copy", tr!("Copy")),
+            ("paste", tr!("Paste")),
+            ("select-all", tr!("Select All")),
         ]));
-        groups.push(own(&[("fill", "Fill Password…")]));
+        groups.push(own(&[("fill", tr!("Fill Password…"))]));
     } else if !selected.trim().is_empty() {
         let words = byo_kit::page::cut(
             &selected.split_whitespace().collect::<Vec<_>>().join(" "),
             24,
         );
         groups.push(vec![
-            ("copy", "Copy".into()),
-            ("search", format!("Search the Web for “{words}”")),
+            ("copy", tr!("Copy").into()),
+            ("search", tr!("Search the Web for “{words}”", words)),
         ]);
     }
     if groups.is_empty() {
         groups.push(own(&[
-            ("back", "Back"),
-            ("forward", "Forward"),
-            ("reload", "Reload"),
+            ("back", tr!("Back")),
+            ("forward", tr!("Forward")),
+            ("reload", tr!("Reload")),
         ]));
         groups.push(own(&[
-            ("mark", "Bookmark This Page"),
-            ("select-all", "Select All"),
-            ("source", "Show Page Source"),
+            ("mark", tr!("Bookmark This Page")),
+            ("select-all", tr!("Select All")),
+            ("source", tr!("Show Page Source")),
         ]));
     }
     let id_of = |name: &str| format!("ctx-{name}-{t}");
@@ -1327,7 +1353,7 @@ fn text_menu(browser: &Browser, n: u64, window: &Window, page: &mut Page) {
     let id_of = |name: &str| format!("menu-{name}-{n}");
     let mut items = Vec::new();
     if tools.dictionary().is_some() {
-        items.push(text_tools::Item::new("look-up", "Look Up Selection"));
+        items.push(text_tools::Item::new("look-up", tr!("Look Up Selection")));
     }
     if browser.words.can_write(&here) {
         // The line is only for menus where it comes after something else.
@@ -1343,9 +1369,9 @@ fn text_menu(browser: &Browser, n: u64, window: &Window, page: &mut Page) {
     }
     let [on, off] = browser.words.standards(&here);
     let labels = [
-        ("speak", "Start Speaking"),
-        ("stop-speaking", "Stop Speaking"),
-        ("dictate", "Start Dictation"),
+        ("speak", tr!("Start Speaking")),
+        ("stop-speaking", tr!("Stop Speaking")),
+        ("dictate", tr!("Start Dictation")),
     ];
     let all = labels.iter();
     let all: Vec<_> = all
@@ -1383,52 +1409,57 @@ fn menus(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
     };
     let all = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}-{n}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    for (i, (name, label, keys)) in items.iter().enumerate() {
+                        if *name == "-" {
+                            page.put(
+                                "menu-item",
+                                &format!("line-{title}-{i}-{n}"),
+                                &[val("type", "separator")],
+                            );
+                            continue;
+                        }
+                        let is_on = match *name {
+                            "mute" => Some(tab.is_muted),
+                            "mark" => Some(browser.places.is_marked(&tab.url)),
+                            "sidebar" => Some(browser.has_sidebar),
+                            "pin" => Some(tab.is_pinned),
+                            _ => None,
+                        };
+                        let mut props = vec![val("label", *label)];
+                        if let Some(is_on) = is_on {
+                            props.push(val("type", "checkbox"));
+                            flag_if(&mut props, "checked", is_on);
+                        }
+                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                        props.extend(byo_kit::bar::standard(title, name));
+                        flag_if(&mut props, "disabled", !is_possible(name));
+                        page.put("menu-item", &format!("menu-{name}-{n}"), &props);
+                    }
+                    if *title == "Edit" {
+                        text_menu(browser, n, window, page);
+                    }
+                    if *title == "Bookmarks" && !browser.places.marks.is_empty() {
                         page.put(
                             "menu-item",
-                            &format!("line-{title}-{i}-{n}"),
+                            &format!("line-marks-{n}"),
                             &[val("type", "separator")],
                         );
-                        continue;
+                        for (i, mark) in browser.places.marks.iter().enumerate().take(60) {
+                            let label = byo_kit::page::shorten(&mark.title, 50);
+                            page.put(
+                                "menu-item",
+                                &format!("menu-go-{i}-{n}"),
+                                &[val("label", label)],
+                            );
+                        }
                     }
-                    let is_on = match *name {
-                        "mute" => Some(tab.is_muted),
-                        "mark" => Some(browser.places.is_marked(&tab.url)),
-                        "sidebar" => Some(browser.has_sidebar),
-                        "pin" => Some(tab.is_pinned),
-                        _ => None,
-                    };
-                    let mut props = vec![val("label", *label)];
-                    if let Some(is_on) = is_on {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    flag_if(&mut props, "disabled", !is_possible(name));
-                    page.put("menu-item", &format!("menu-{name}-{n}"), &props);
-                }
-                if *title == "Edit" {
-                    text_menu(browser, n, window, page);
-                }
-                if *title == "Bookmarks" && !browser.places.marks.is_empty() {
-                    page.put(
-                        "menu-item",
-                        &format!("line-marks-{n}"),
-                        &[val("type", "separator")],
-                    );
-                    for (i, mark) in browser.places.marks.iter().enumerate().take(60) {
-                        let label = byo_kit::page::shorten(&mark.title, 50);
-                        page.put(
-                            "menu-item",
-                            &format!("menu-go-{i}-{n}"),
-                            &[val("label", label)],
-                        );
-                    }
-                }
-            });
+                },
+            );
         })
     });
     all.collect()

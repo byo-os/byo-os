@@ -17,6 +17,7 @@ use byo_kit::formats;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::programs::is_there;
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 use byo_kit::types::{self, FOLDER};
 use byo_kit::uri;
 
@@ -81,20 +82,20 @@ impl Failure {
             return message.clone();
         }
         let text = match &*self.word {
-            "login" if self.asks.contains("name") => "A name and password are required",
-            "login" => "A password is required",
-            "ask" => "This action might not be safe",
-            "gone" => "The item no longer exists",
-            "denied" => "You don’t have permission to do this",
-            "offline" => "No connection",
-            "exists" => "An item with this name already exists",
-            "read-only" => "This location is read-only",
-            "full" => "Not enough disk space",
-            "unsupported" => "This location doesn’t support this action",
-            "cancelled" => "Canceled",
-            "damaged" => "The file is damaged",
-            "unhandled" => "The service that provides these files quit",
-            _ => "The operation couldn’t be completed",
+            "login" if self.asks.contains("name") => tr!("A name and password are required"),
+            "login" => tr!("A password is required"),
+            "ask" => tr!("This action might not be safe"),
+            "gone" => tr!("The item no longer exists"),
+            "denied" => tr!("You don’t have permission to do this"),
+            "offline" => tr!("No connection"),
+            "exists" => tr!("An item with this name already exists"),
+            "read-only" => tr!("This location is read-only"),
+            "full" => tr!("Not enough disk space"),
+            "unsupported" => tr!("This location doesn’t support this action"),
+            "cancelled" => tr!("Canceled"),
+            "damaged" => tr!("The file is damaged"),
+            "unhandled" => tr!("The service that provides these files quit"),
+            _ => tr!("The operation couldn’t be completed"),
         };
         text.to_owned()
     }
@@ -103,12 +104,7 @@ impl Failure {
 impl From<io::Error> for Failure {
     fn from(error: io::Error) -> Self {
         let text = crate::ops::describe(&error);
-        let first = text.chars().next().map(char::to_uppercase);
-        let rest = text.chars().skip(1);
-        Self::with(
-            "failed",
-            first.into_iter().flatten().chain(rest).collect::<String>(),
-        )
+        Self::with("failed", formats::capital(&text))
     }
 }
 
@@ -634,7 +630,12 @@ impl<'a> Asker<'a> {
             let source = scheme.and_then(|s| state.source(s));
             source.map(|(id, _)| id.to_owned())
         };
-        let none = || Failure::with("unhandled", "The service for this location isn’t running");
+        let none = || {
+            Failure::with(
+                "unhandled",
+                tr!("The service for this location isn’t running"),
+            )
+        };
         let source = source.ok_or_else(none)?;
         self.ask_source(&source, place, kind, props)
     }
@@ -683,7 +684,7 @@ impl<'a> Asker<'a> {
                     return Ok(());
                 }
                 Err(e) if e.word == "login" => {
-                    text = e.message.unwrap_or("Incorrect password".into());
+                    text = e.message.unwrap_or(tr!("Incorrect password").into());
                 }
                 Err(e) => return Err(e),
             }
@@ -759,10 +760,7 @@ impl<'a> Asker<'a> {
             }
             let progress = self.sources.state().progress(source, number);
             let progress = progress.map(|(done, total)| Progress {
-                text: match done {
-                    0 => format!("{}…", self.what),
-                    done => format!("{}, {} so far…", self.what, formats::bytes(done)),
-                },
+                text: crate::ops::so_far(self.what, done),
                 done,
                 total: total.max(done),
             });
@@ -901,7 +899,7 @@ impl<'a> Asker<'a> {
         let none = || {
             Failure::with(
                 "unhandled",
-                "The service that creates archives isn’t running",
+                tr!("The service that creates archives isn’t running"),
             )
         };
         let maker = maker.ok_or_else(none)?;

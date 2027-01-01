@@ -1,0 +1,475 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "Порт должен быть числом."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "Почта"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "Учетная запись не существует."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "Недопустимый адрес эл. почты."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "Серверы для этого адреса не найдены."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "Эта учетная запись уже добавлена."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "Введите пароль."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "Не удалось записать на диск: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "Не удалось удалить часть данных учетной записи: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "Пересланное сообщение"
+
+#. Who sent an email, in front of the name
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "От кого"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "Тема"
+
+#. The people who get an email
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "Кому"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "Копия"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} пишет:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "{date}, {who} пишет:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "Чтобы могли подключаться другие приложения, включите IMAP в настройках на сайте поставщика."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google требует пароль приложения вместо обычного пароля. Чтобы его создать, нужна двухэтапная аутентификация."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple требует пароль приложения вместо обычного пароля."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft принимает только зарегистрированные у нее приложения и не принимает пароли от других. «Почта» не зарегистрирована."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo требует пароль приложения вместо обычного пароля. Создайте его в настройках своей учетной записи."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL требует пароль приложения вместо обычного пароля. Создайте его в настройках своей учетной записи."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail требует пароль приложения вместо обычного пароля. Создайте его в настройках сервиса."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online требует отдельный пароль для почтовых приложений, который можно задать в клиентском центре."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "Другие приложения могут подключаться только через Proton Mail Bridge. Если он запущен на этом компьютере, введите серверы и пароль, которые он показывает."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "Возможно, этот поставщик не разрешает вход с паролем."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "«{address}» — недопустимый адрес эл. почты."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "Введите хотя бы одного получателя."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "Общий размер вложений не может превышать 50 МБ."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "Черновик не существует."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "Не удалось прочитать «{file}»: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "Соединение прервалось до того, как сервер подтвердил это сообщение, поэтому оно могло быть отправлено. Прежде чем отправлять его снова, проверьте папку «Отправленные» или спросите получателя."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "Вложить можно только файлы."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} не предлагает шифрование на порту {port}."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "Сервер закрыл соединение."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "сервер не разрешает вход с паролем"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "Папка не существует."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "Это сообщение больше не существует."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "Файл не указан."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "Файл не существует."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "Путь должен начинаться с косой черты."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "Этот файл может запускаться как программа, поэтому его можно только сохранить, но не открыть."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "Не удалось сохранить файл: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "Отметить как прочитанное"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "Отметить как непрочитанное"
+
+#. The verb: mark a message with a flag
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "Отметить флажком"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "Убрать флажок"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "Флажок должен иметь значение «seen» или «flagged»."
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+msgid "Archive"
+msgstr "Архивировать"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "Переместить в «Спам»"
+
+#. What was done to messages and can be undone
+#: services/mail/src/lists.rs
+msgctxt "message"
+msgid "Move"
+msgstr "Перенести"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "Сообщения нельзя перемещать между учетными записями."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "Это сообщение уже в Корзине."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "Очистить можно только Корзину и «Спам»."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "Нет действий для отмены."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "Текст для поиска не указан."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "Нет учетных записей."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "Это сообщение слишком большое, чтобы его показать."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "Сейчас сервер недоступен."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "Неверное имя пользователя или пароль."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "Нет доверия к сертификату сервера."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "Ваши пароли заблокированы."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "Для этой учетной записи нет сохраненного пароля."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "Это сообщение перемещается."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "Этого сообщения больше нет на сервере."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "Не удалось создать папку «{name}» на сервере: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(Без темы)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "Загрузка «{subject}»"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Не удалось внести изменение на сервере"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} новое сообщение"
+msgstr[1] "{count} новых сообщения"
+msgstr[2] "{count} новых сообщений"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "Ответить"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "Не удалось архивировать сообщение"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "Отправка «{subject}»"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "Недопустимое имя сервера."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "Недопустимый порт."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "Без шифрования можно использовать только серверы на этом компьютере."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "Сервер отклонил имя пользователя или пароль: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "Нет доверия к сертификату {server}: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "Ответ сервера: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "Сервер дал неожиданный ответ: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "Сервер не отвечает."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "Сервер отклонил подключение."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "срок его действия истек, или на этом компьютере неверное время"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "срок его действия еще не начался, или на этом компьютере неверное время"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "он выдан для другого сервера"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "он отозван"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "он не подписан центром сертификации, которому доверяет этот компьютер. Возможно, кто-то перехватывает соединение"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "он недействителен"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "Не удалось найти {server}."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} не предлагает зашифрованное соединение на порту {port}."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "Это сообщение слишком большое. Сервер принимает сообщения размером до {limit} МБ."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "Сервер не принимает специальные символы в адресах."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "Один из адресов недопустим."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "Входящие"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "Черновики"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Sent"
+msgstr "Отправленные"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Архив"
+
+#. The folder for unwanted messages
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "Спам"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "Вся почта"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "Папка на сервере изменилась."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "Этот черновик больше не существует."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "Нет учетной записи для отправки."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "Это сообщение уже отправляется."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "Это сообщение отправляется."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "Не удалось вложить «{name}»: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "Это сообщение уже отправлено."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "Не удалось отправить «{subject}»"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "Учетная запись, с которой оно было написано, больше не существует."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "Сообщение отправлено, но его не удалось добавить в папку «Отправленные»: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Перенести"
+
+#~ msgid "Sent"
+#~ msgstr "Отправлено"

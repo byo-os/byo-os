@@ -1,0 +1,954 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "Respons “container” tidak dapat dibaca."
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS, satu mesin virtual untuk setiap kontainer"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "Kontainer ini tidak ada lagi."
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "Mesin ini tidak dapat menjeda kontainer."
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "Kontainer ini tidak memiliki shell."
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "Mesin tidak merespons."
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "Sambungan ke mesin terputus: {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "Mesin tidak berjalan."
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "Anda tidak memiliki izin untuk menggunakan mesin."
+
+#. The state of a container that isn’t running
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "Dihentikan"
+
+#. Docker Compose, which isn’t translated
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "Instal paket “docker-compose” untuk menggunakan proyek Compose."
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "Berakhir karena kehabisan memori"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "Mesin mengembalikan kesalahan {status}."
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "Soket ini bukan milik mesin kontainer."
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "Respons mesin tidak dapat dibaca."
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "Jalankan Image…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "Tarik Image…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "Buka File Compose…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "Volume Baru…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "Jaringan Baru…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "Bersihkan…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "Salin Nama"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "Salin ID"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "Kontainer"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "Mulai"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "Mulai Ulang"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "Paksa Berhenti"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "Tampilkan Log"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "Buka Terminal"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "Buka di Browser"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "Kontainer"
+
+#: apps/containers/src/draw.rs
+msgctxt "container"
+msgid "Images"
+msgstr "Image"
+
+#. Storage of containers, not loudness
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "Volume"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "Jaringan"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "Cari Mesin"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "Info"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "Log"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#. The state of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "Berjalan"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "Tidak berjalan"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "Tidak tersedia"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "Tidak didukung"
+
+#. Programs that run containers, such as Docker
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "Mesin"
+
+#. A program that runs containers, such as Docker
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "Mesin"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "Jalankan Image"
+
+#. A button that starts a container from an image
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "Jalankan"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "Tarik Image"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "Volume Baru"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "Jaringan Baru"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "Bersihkan"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "Memulai {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "Ini mungkin memakan waktu beberapa menit."
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "Mulai {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "Mencari mesin kontainer…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "Tidak ada mesin kontainer yang berjalan"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "Menyambungkan ke {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} tidak berjalan"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "Anda tidak memiliki izin untuk menggunakan {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "Hanya administrator dan anggota grup “docker” yang dapat menggunakannya. Anggota grup ini memiliki akses penuh ke komputer ini. Setelah Anda ditambahkan, keluar dari akun lalu masuk kembali."
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name} tidak tersedia"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "Dibuat"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "Digunakan oleh"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "Status"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "Driver"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "Subnet"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgctxt "container"
+msgid "Image"
+msgstr "Image"
+
+#. Network ports
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "Port"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "Tidak Ada Image"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "Tarik image untuk mengunduhnya."
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "Tidak Ada Volume"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "Volume menyimpan data kontainer."
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "Tidak Ada Jaringan"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "Tidak Ada Kontainer"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "Jalankan image untuk membuatnya."
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Tidak ada hasil untuk “{text}”"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "Tanpa nama ({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}, internal"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "{running} dari {total} berjalan"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "Bekerja…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "CPU {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "Memori {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "Salin Semua"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "Gulir ke Bawah"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "Kontainer tidak berjalan."
+
+#. When the container is started again: always, unless someone has stopped it
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "Kecuali dihentikan"
+
+#. When a container starts again
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "Saat gagal"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago}, dengan kode {code}"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "Perintah"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "Direktori kerja"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "Pengguna"
+
+#. A label for when the container was started
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "Dimulai"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Ended"
+msgstr "Berakhir"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "Mulai Ulang"
+
+#. A label for how often the container was restarted, such as “3 times”
+#: apps/containers/src/draw.rs
+msgctxt "count"
+msgid "Restarted"
+msgstr "Dimulai ulang"
+
+#. How often a container was restarted
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} kali"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "Batas memori"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "Batas CPU"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "{count} CPU"
+
+#. A container that may do everything on this computer
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "Hak istimewa"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "Ya, kontainer memiliki akses penuh ke host"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "Proyek Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "Hanya untuk kontainer lain"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "Hanya di komputer ini"
+
+#. Folders that a container can use. A noun
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "Pemasangan"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "Volume tanpa nama ({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "Volume “{name}”"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "Dalam memori"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}, hanya baca"
+
+#: apps/containers/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Kosong"
+
+#. The environment variables of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "Lingkungan"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "Sembunyikan Nilai"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "Tampilkan Nilai"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "Sistem"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "CPU"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "Sambungan"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "Data"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "Jalankan…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "Alamat komputer ini tidak valid."
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "Sambungan dengan TLS tidak didukung. Gunakan ssh sebagai gantinya."
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "Jenis sambungan ini tidak didukung."
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "Tidak ada yang dapat dimulai"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "Nama terdiri dari setidaknya 2 karakter: huruf, angka, “_”, “.”, dan “-”. Nama diawali dengan huruf atau angka."
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "Masukkan nama image."
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "“{image}” bukan nama image yang valid."
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "Variabel {number} tidak valid. Masukkan satu per baris, seperti NAMA=nilai."
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "Ada tanda kutip dalam perintah yang tidak ditutup."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "“{text}” bukan port yang valid. Masukkan port seperti 8080:80."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "“{text}” bukan volume yang valid. Masukkan volume seperti data:/data atau ~/Sites:/srv."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "Tidak dapat membuat folder untuk sambungan: {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "Tidak dapat memulai ssh: {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "Sambungan ditutup."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "Tidak dapat menyambung ke “{host}”: {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "“{host}” tidak merespons."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "Tidak dapat memulai “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "Tidak dapat menghentikan “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "Tidak dapat memulai ulang “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "Tidak dapat menjeda “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "Tidak dapat melanjutkan “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "Tidak dapat menghapus “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "Tidak dapat memulai {name}: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "Menarik “{name}”"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "“{name}” berjalan."
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "“{name}” telah ditarik."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "Tidak dapat menarik “{name}”"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "Memulai kontainer…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "Memulai “{name}”"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "Tidak dapat memulai “{name}”"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "Tidak dapat membuat “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "Buka File Compose"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "File Compose"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "Semua file"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "File Compose “{project}” tidak ditemukan."
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "Mesin ini tidak dapat membuka file Compose."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "Tidak dapat membuka browser: {error}"
+
+#. The container says that it has a problem
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "Tidak sehat"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "Memulai"
+
+#. The state of a container
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "Memulai ulang"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "Dibuat"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "Menghapus…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "Gagal"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "Berakhir ({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "Tanpa tag ({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "Cache build"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "Baris yang dimuat"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "Tampilkan stempel waktu"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "Ukuran font"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "Kontainer yang dihentikan"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "Image yang tidak digunakan"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "Volume yang tidak digunakan"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "Jaringan yang tidak digunakan"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "{count} kontainer"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "{count} image"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "{count} volume"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "{count} jaringan"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "cache build"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "Tidak ada yang dihapus."
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "Menghapus {items}."
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "Menghapus {items}, total {size}."
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "{count} item tidak dapat dihapus. {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "Ini bukan nama image yang valid."
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "Tarik image"
+
+#. The verb: downloads an image for containers
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "Tarik"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "Volume baru"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "Jaringan baru"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "Anda tidak dapat mengurungkan tindakan ini."
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "Kontainer sedang berjalan dan akan dihentikan."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "Perubahan yang dibuat di dalam kontainer akan hilang."
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "Volume {names} akan dipertahankan."
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "Hapus juga {count} volume tanpa namanya beserta data di dalamnya"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "Image juga akan dihapus sebagai {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "Semua data di dalam volume akan dihapus."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "Hapus “{name}”?"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "Ini menghentikan dan menghapus kontainer {containers}."
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "Ini menghentikan dan menghapus kontainer {containers}, serta jaringan {networks}."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "Perubahan yang dibuat di dalam kontainer akan hilang. Volume akan dipertahankan."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "Hapus kontainer “{project}”?"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose membuat dan memulai semua yang ada di file ini, yang dapat memberi kontainer akses ke komputer Anda:"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "Mulai “{name}”?"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "Dipilih oleh mesin"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "Milik image"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "Izinkan sambungan dari perangkat lain"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "Satu per baris"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "Mulai ulang secara otomatis"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "Mencari item yang tidak digunakan…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "Tidak ada item yang tidak digunakan."
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "dan {count} lainnya"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "Tidak ada entri log"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "Sesi telah berakhir."
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "Tekan Enter untuk memulai sesi baru."
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "Kesalahan tidak diketahui"
+
+#~ msgid "Ended"
+#~ msgstr "Berakhir"
+
+#~ msgid "Restarted"
+#~ msgstr "Dimulai ulang"
+
+#~ msgid "Empty"
+#~ msgstr "Kosong"
+
+#~ msgid "Images"
+#~ msgstr "Gambar"
+
+#~ msgid "Image"
+#~ msgstr "Gambar"

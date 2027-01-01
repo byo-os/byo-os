@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/components/src/look.rs
+msgid "It’s part of your system."
+msgstr "Faz parte do sistema."
+
+#: services/components/src/look.rs
+msgid "It isn’t installed."
+msgstr "Não está instalado."
+
+#: services/components/src/look.rs
+msgid "It wasn’t installed by a known package manager."
+msgstr "Não foi instalado por um gestor de pacotes conhecido."
+
+#: services/components/src/look.rs
+msgid "Other software requires it: {name}."
+msgstr "É necessário para outro software: {name}."
+
+#: services/components/src/look.rs
+#: services/components/src/main.rs
+msgid "Run this command in a terminal: {command}"
+msgstr "Execute este comando num terminal: {command}"
+
+#: services/components/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "mais {count}"
+msgstr[1] "mais {count}"
+
+#: services/components/src/main.rs
+msgid "The package manager can’t be found."
+msgstr "Não é possível encontrar o gestor de pacotes."
+
+#: services/components/src/main.rs
+msgid "Removing…"
+msgstr "A remover…"
+
+#: services/components/src/main.rs
+msgid "There is no version for this computer."
+msgstr "Não há nenhuma versão para este computador."
+
+#: services/components/src/main.rs
+msgid "It’s used by {app} to {purpose}. You can install it again at any time."
+msgstr "É utilizado por {app} para {purpose}. Pode instalá-lo novamente em qualquer altura."
+
+#: services/components/src/main.rs
+msgid "This also removes {name}."
+msgstr "Isto também remove {name}."
+
+#: services/components/src/main.rs
+msgid "Packages that were installed with it aren’t removed."
+msgstr "Os pacotes que foram instalados com ele não são removidos."
+
+#: services/components/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "Remover “{name}”?"
+
+#: services/components/src/main.rs
+msgid "It isn’t one of the components that can be installed here, so you can’t get it back here."
+msgstr "Não é um dos componentes que podem ser instalados aqui, pelo que não o poderá recuperar aqui."
+
+#: services/components/src/main.rs
+msgid "Couldn’t install “{name}”"
+msgstr "Não foi possível instalar “{name}”"
+
+#: services/components/src/main.rs
+msgid "Couldn’t remove “{name}”"
+msgstr "Não foi possível remover “{name}”"
+
+#: services/components/src/main.rs
+msgid "Wait until the current installation has finished."
+msgstr "Aguarde até a instalação atual terminar."
+
+#: services/components/src/main.rs
+msgid "Removing {name}"
+msgstr "A remover {name}"
+
+#: services/components/src/main.rs
+msgid "The program that uses it isn’t running."
+msgstr "O programa que o utiliza não está em execução."
+
+#: services/components/src/managers.rs
+msgid "Couldn’t check whether other software requires it: {manager} isn’t responding."
+msgstr "Não foi possível verificar se outro software necessita dele: {manager} não responde."

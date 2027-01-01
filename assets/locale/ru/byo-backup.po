@@ -1,0 +1,256 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "Программа restic не установлена."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "Установлена слишком старая версия restic. Требуется версия 0.17 или новее."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "В этом расположении нет резервной копии."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "Резервную копию использует другая программа."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "Пароль не подходит к этой резервной копии."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "Недостаточно места."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "Работа остановлена."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "Этого нет в резервной копии."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "Ошибка restic."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "Ошибка restic: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "не удалось прочитать пароль"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "Резервные копии"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "Остановка…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "Ожидание «{name}»…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "Подготовка…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "Резервное копирование (шаг {number} из {total})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "Резервное копирование…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "Удаление старых резервных копий…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "Проверка резервной копии…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "Ожидание «{name}»"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "Устройство «{name}» не подключено."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "Ожидание сети"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "Ожидание нелимитной сети"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "Ожидание подключения к электросети"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "Автоматическое резервное копирование выключено."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "Резервное копирование приостановлено."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "Другие объекты"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "Резервное копирование на «{name}»"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "Мои устройства"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "Не удалось прочитать пароль резервных копий."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "Нет резервных копий на «{name}» уже {count} день"
+msgstr[1] "Нет резервных копий на «{name}» уже {count} дня"
+msgstr[2] "Нет резервных копий на «{name}» уже {count} дней"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "Не удалось создать резервную копию на «{name}»"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "Исчезла {count} прежняя резервная копия на «{name}»"
+msgstr[1] "Исчезли {count} прежние резервные копии на «{name}»"
+msgstr[2] "Исчезло {count} прежних резервных копий на «{name}»"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "Они были удалены там. В течение 30 дней их можно восстановить на устройстве, где они хранятся."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "Их удалила не программа «Резервные копии»."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "Устройство больше не существует."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "Пароль можно выбрать только до настройки первой резервной копии."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "Не удалось сохранить пароль: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "Папка не существует."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "Резервные копии уже сохраняются на «{name}»."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "Этого объекта нет в резервной копии."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "Восстановление файлов"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "Восстановление ваших файлов"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "Восстановление «{name}»"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "Вы не связаны с этим человеком."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "Для «{name}» уже есть хранилище."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "Хранилище должно быть не меньше 1 ГБ."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "Резервное копирование"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "Кэш"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "Файлы сборки и пакеты"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "Загруженные компоненты"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Игры из Steam"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "Контейнеры"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "Виртуальные машины"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "«{name}» не предлагает хранилище этому устройству."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "На «{name}» находится не та резервная копия, которая ожидалась."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "Резервная копия на «{name}» повреждена."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "Минимальная длина пароля: {least} симв."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "хранилище ответило с кодом {status}"

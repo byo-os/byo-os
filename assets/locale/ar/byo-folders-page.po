@@ -1,0 +1,425 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "يمكنه العرض"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "يمكنه الإضافة"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "يمكنه التغيير"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "يمكنك فتحه وإضافة ملفات إليه"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "يمكنك فتحه وتغييره"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "يمكنك فتحه"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "أجهزتك"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "مع {names}"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "على \"{device}\""
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "لا توجد تعارضات"
+msgstr[1] "تعارض واحد"
+msgstr[2] "تعارضان"
+msgstr[3] "{count} تعارضات"
+msgstr[4] "{count} تعارضًا"
+msgstr[5] "{count} تعارض"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "جارٍ التحضير…"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "في انتظار الاتصال"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "فشل"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "يمكن لأي شخص لديه الرابط إرسال ملفات"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "يمكن لأي شخص لديه الرابط تنزيله"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "لم تُستلم أي ملفات"
+msgstr[1] "استُلم ملف واحد"
+msgstr[2] "استُلم ملفان"
+msgstr[3] "استُلمت {count} ملفات"
+msgstr[4] "استُلم {count} ملفًا"
+msgstr[5] "استُلم {count} ملف"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "نسخ الرابط"
+
+#. Ends a link that others can use to get or send files
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "إيقاف…"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "خدمة المجلدات المشتركة لا تعمل"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "على هذا الجهاز"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "يمكن للأشخاص والمجموعات وأجهزتك الأخرى فتحه، أو الاحتفاظ بنسخة محدّثة دائمًا."
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "مشاركة مجلد"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "على أجهزة أخرى"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "لا يمكنك قراءة ما فيها."
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "مخزنة للآخرين"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "للأشخاص الذين ليس لديهم جهاز مرتبط. يُفتح الرابط في أي متصفح."
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "الروابط"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "الحصول على ملفات من شخص ما"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "طلب ملفات…"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "القريبة"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "يمكن للهواتف وأجهزة الكمبيوتر على هذه الشبكة التي بها تطبيق LocalSend إرسال الملفات. يُطلب إذنك دائمًا."
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "الاستلام من LocalSend"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "هذا المجلد موجود بالفعل لدى كل من أنت على اتصال معهم."
+
+#: services/folders/page/src/draw.rs
+msgctxt "button"
+msgid "Share"
+msgstr "مشاركة"
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "لم يُشارك بعد"
+
+#. A label for the people and devices that a folder is shared with
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "مع"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "جميع المجلدات المشتركة"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "مشترك مع"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "تكون الملفات متوفرة أيضًا دون اتصال، وتشغل مساحة على هذا الجهاز."
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "الاحتفاظ به على هذا الجهاز"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "الاحتفاظ به على هذا الجهاز"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "إيقاف المشاركة…"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "إيقاف التحديث…"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "إيقاف التحديث مؤقتًا"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "يمكن لجهازين يستخدمان مستودعًا في الوقت نفسه أن يتلفاه."
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "تضمين مستودعات Git"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "تغيّرت على جهازين في الوقت نفسه. احتفظ بالنسخة التي تريدها، واحذف الأخرى."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "لا توجد ملفات لها نسختان"
+msgstr[1] "ملف واحد له نسختان"
+msgstr[2] "ملفان لكل منهما نسختان"
+msgstr[3] "{count} ملفات لكل منها نسختان"
+msgstr[4] "{count} ملفًا لكل منها نسختان"
+msgstr[5] "{count} ملف لكل منها نسختان"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "قد يؤدي نسخ المستودعات وقواعد البيانات والأجهزة الظاهرية أثناء استخدامها إلى إتلافها."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "جميع العناصر محدّثة"
+msgstr[1] "عنصر واحد غير محدّث"
+msgstr[2] "عنصران غير محدّثين"
+msgstr[3] "{count} عناصر غير محدّثة"
+msgstr[4] "{count} عنصرًا غير محدّث"
+msgstr[5] "{count} عنصر غير محدّث"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "يكون تحديث المجلدات التي تحتوي على ملفات كثيرة جدًا بطيئًا."
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "ملفات كثيرة"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "ملفات لها نسختان"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "غير محدّثة"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "لا توجد ملفات"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "يمكن لشخص تعرفه تخزين نسخة لا يمكن لأحد غيرك قراءتها. احفظ ورقة الاسترداد، إذ لا يمكن لأحد فتح النسخة بدونها إذا فقدت أجهزتك."
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "النسخ المشفرة (إصدار تجريبي)"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "ورقة الاسترداد…"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "طلب التخزين"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "تعذرت مشاركة المجلد"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "لا يمكن الاحتفاظ بالمجلد على هذا الجهاز"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "تعذر إظهار الملفات"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "تعذر إظهار ورقة الاسترداد"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "خدمة المجلدات المشتركة لا تعمل."
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "ورقة الاسترداد لـ \"{name}\""
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "لا يزال المجلد مشتركًا"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "لا يزال المجلد محفوظًا على هذا الجهاز"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "تعذرت إزالة النسخة المشفرة"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "ورقة الاسترداد لـ {name}.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "حفظ ورقة الاسترداد"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "تعذر حفظ ورقة الاسترداد"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "تعذر إيقاف المجلد مؤقتًا"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "تعذر تغيير هذا"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "هل تريد إيقاف مشاركة {name} باستخدام رابط؟"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "لن يعمل الرابط بعد الآن، حتى لمن لديهم الرابط بالفعل."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "إيقاف المشاركة"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "مشاركة مجلد"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "اختيار"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "تعذرت إضافة النسخة المشفرة"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "هل تريد إزالة النسخة المشفرة على \"{device}\"؟"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "لن يعود بالإمكان استرداد هذا المجلد من هناك. تبقى ملفاته على أجهزتك."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "هل تريد إيقاف مشاركة \"{name}\"؟"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "يبقى المجلد على هذا الجهاز. تبقى النسخ الموجودة على الأجهزة الأخرى هناك، لكنها لن تُحدّث بعد الآن."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "هل تريد إيقاف تحديث \"{name}\" على هذا الجهاز؟"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "تبقى الملفات على هذا الجهاز، لكنها لن تُحدّث بعد الآن."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "إيقاف التحديث"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "هل تريد حذف النسخة المشفرة لـ \"{name}\"؟"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "إذا لم تكن لدى المالك نسخة أخرى، فستُفقد الملفات. لا يمكنك التراجع عن هذا الإجراء."
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "تعذر فتح المجلد"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "جهاز أُزيل"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "أجهزتك"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "لم يعد على اتصال"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group} (الأطفال)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group} (البالغون)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group} (المنظمون)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group} (المسؤولون)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group} (الأعضاء)"

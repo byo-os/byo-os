@@ -5,6 +5,7 @@ use byo_capture::program;
 use byo_capture::sound::Input;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::encoder;
 use crate::eyedropper::SIDE;
@@ -21,27 +22,27 @@ static MODES: [(Mode, &str, &str); 5] = [
     (
         Mode::Screen,
         "sf:menubar.dock.rectangle fd:video-display",
-        "Capture Entire Screen",
+        tr_later!("Capture Entire Screen"),
     ),
     (
         Mode::Window,
         "sf:rectangle fd:window",
-        "Capture Selected Window",
+        tr_later!("Capture Selected Window"),
     ),
     (
         Mode::Area,
         "sf:rectangle.dashed fd:edit-select-all",
-        "Capture Selected Portion",
+        tr_later!("Capture Selected Portion"),
     ),
     (
         Mode::RecordScreen,
         "sf:menubar.dock.rectangle.badge.record fd:media-record",
-        "Record Entire Screen",
+        tr_later!("Record Entire Screen"),
     ),
     (
         Mode::RecordArea,
         "sf:rectangle.dashed.badge.record fd:camera-video",
-        "Record Selected Portion",
+        tr_later!("Record Selected Portion"),
     ),
 ];
 
@@ -226,14 +227,14 @@ fn area_parts(tool: &Tool, area: &Rect, screen: &Rect) -> Vec<Part> {
 fn bar(tool: &Tool, settings: &Settings) -> Part {
     let is_missing = tool.mode.records() && !encoder::is_there();
     Part::new("view", "bar-place", |id, page| {
-        let class = "absolute left-0 bottom-24 w-full flex-col items-center gap-2 px-2 \
+        let class = "absolute dir-auto left-0 bottom-24 w-full flex-col items-center gap-2 px-2 \
                      pointer-events-none";
         page.view(id, class, |page| {
             if is_missing {
                 let props = panel("max-w-md px-3 py-2 flex-col items-center gap-2");
                 page.put_with("view", "missing", &props, |page| {
                     page.text("missing-text", &program::FFMPEG.hint(), "text-sm text-fg");
-                    let manage = [val("label", "Manage Components…"), val("size", "sm")];
+                    let manage = [val("label", tr!("Manage Components…")), val("size", "sm")];
                     page.put("button", "missing-manage", &manage);
                 });
             }
@@ -241,7 +242,7 @@ fn bar(tool: &Tool, settings: &Settings) -> Part {
             page.put_with("view", "bar", &panel(class), |page| {
                 let close = [
                     val("sign", "close"),
-                    val("label", "Close"),
+                    val("label", tr!("Close")),
                     val("variant", "bubble"),
                 ];
                 page.put("button", "do-close", &close);
@@ -249,19 +250,21 @@ fn bar(tool: &Tool, settings: &Settings) -> Part {
                 for (group, modes) in groups {
                     page.put_with("button-group", group, &[], |page| {
                         for (mode, icon, name) in modes {
-                            let mut props = vec![val("icon", *icon), val("label", *name)];
+                            let mut props = vec![val("icon", *icon), val("label", tr_now!(name))];
                             flag_if(&mut props, "selected", *mode == tool.mode);
                             page.put("button", &format!("mode-{}", mode.name()), &props);
                         }
                     });
                 }
-                let options = [val("label", "Options"), flag("opens-menu")];
+                let options = [val("label", tr!("Options")), flag("opens-menu")];
                 page.put("button", "do-options", &options);
                 let mut props = vec![val("variant", "primary")];
                 let name = match (tool.mode.records(), settings.timer) {
-                    (true, _) => "Record".to_owned(),
-                    (false, 0) => "Capture".to_owned(),
-                    (false, seconds) => format!("Capture in {seconds} s"),
+                    // Translators: A button that starts recording a video of the screen
+                    (true, _) => tr!("Record").to_owned(),
+                    // Translators: The verb, on a button: take a picture of the screen
+                    (false, 0) => tr!("Capture").to_owned(),
+                    (false, seconds) => tr!("Capture in {seconds} s", seconds),
                 };
                 props.push(val("label", name));
                 // Without a window, there is nothing to press this for.
@@ -310,14 +313,14 @@ pub fn options(seat: &str, records: bool, settings: &Settings, inputs: &[Input],
     props.extend((!seat.is_empty()).then(|| val("seat", seat)));
     page.put_with("popup", "options", &props, |page| {
         let mut items = Items(page);
-        items.title("title-save", "Save To");
+        items.title("title-save", tr!("Save To"));
         let own = settings.save_to.strip_prefix('/');
         let own = own.map(|path| path.rsplit('/').next().unwrap_or(path));
         for (name, label) in [
-            ("desktop", "Desktop"),
-            ("documents", "Documents"),
-            ("pictures", "Pictures"),
-            ("clipboard", "Clipboard"),
+            ("desktop", tr!("Desktop")),
+            ("documents", tr!("Documents")),
+            ("pictures", tr!("Pictures")),
+            ("clipboard", tr!("Clipboard")),
         ] {
             if name == "clipboard" && records {
                 continue;
@@ -328,21 +331,28 @@ pub fn options(seat: &str, records: bool, settings: &Settings, inputs: &[Input],
         if let Some(own) = own {
             items.choice("save-own", "radio", &cut(own, 40), true);
         }
-        items
-            .0
-            .put("menu-item", "save-other", &[val("label", "Other Folder…")]);
+        items.0.put(
+            "menu-item",
+            "save-other",
+            &[val("label", tr!("Other Folder…"))],
+        );
         items.line("line-timer");
-        items.title("title-timer", "Timer");
-        for (seconds, label) in [(0, "None"), (5, "5 Seconds"), (10, "10 Seconds")] {
+        // Translators: Waits some seconds before the picture is taken
+        items.title("title-timer", trc!("camera", "Timer"));
+        for (seconds, label) in [
+            (0, tr!("None")),
+            (5, tr!("5 Seconds")),
+            (10, tr!("10 Seconds")),
+        ] {
             let is_chosen = settings.timer == seconds;
             items.choice(&format!("timer-{seconds}"), "radio", label, is_chosen);
         }
         if records {
             items.line("line-microphone");
-            items.title("title-microphone", "Microphone");
+            items.title("title-microphone", tr!("Microphone"));
             let chosen = settings.microphone.as_str();
-            items.choice("microphone-none", "radio", "None", chosen == "none");
-            let label = "Default Microphone";
+            items.choice("microphone-none", "radio", tr!("None"), chosen == "none");
+            let label = tr!("Default Microphone");
             items.choice("microphone-default", "radio", label, chosen == "default");
             for (i, input) in inputs.iter().enumerate() {
                 let name = cut(&input.name, 50);
@@ -356,16 +366,16 @@ pub fn options(seat: &str, records: bool, settings: &Settings, inputs: &[Input],
             items.choice(
                 "on-computer-sound",
                 "checkbox",
-                "Record Computer Audio",
+                tr!("Record Computer Audio"),
                 is_on,
             );
         }
         for (name, label, is_on) in [
-            ("pointer", "Show Pointer", settings.has_pointer),
-            ("shadow", "Include Window Shadows", settings.has_shadow),
+            ("pointer", tr!("Show Pointer"), settings.has_pointer),
+            ("shadow", tr!("Include Window Shadows"), settings.has_shadow),
             (
                 "thumbnail",
-                "Show Floating Thumbnail",
+                tr!("Show Floating Thumbnail"),
                 settings.has_thumbnail,
             ),
         ] {
@@ -379,7 +389,7 @@ pub fn countdown(seconds: u64, page: &mut Page) {
     let around = [
         val(
             "class",
-            "absolute left-0 bottom-24 w-full flex-row justify-center pointer-events-none",
+            "absolute dir-auto left-0 bottom-24 w-full flex-row justify-center pointer-events-none",
         ),
         val("order", FRONT),
     ];
@@ -388,7 +398,7 @@ pub fn countdown(seconds: u64, page: &mut Page) {
         page.view("countdown-panel", &class, |page| {
             let class = "text-3xl font-semibold text-fg tabular-nums";
             page.text("countdown-text", &seconds.to_string(), class);
-            page.put("button", "do-cancel", &[val("label", "Cancel")]);
+            page.put("button", "do-cancel", &[val("label", tr!("Cancel"))]);
         });
     });
 }
@@ -426,7 +436,7 @@ pub fn magnifier(at: Point, color: &str, image: &Image, screen: &Rect, page: &mu
     // With its padding, and the line below the picture
     let Point { x, y } = beside(at, (side + 14.0, side + 38.0), screen);
     let class = format!(
-        "absolute left-[{x:.0}px] top-[{y:.0}px] rounded-lg border border-line bg-raised \
+        "absolute left-[{x:.0}px] top-[{y:.0}px] dir-auto rounded-lg border border-line bg-raised \
          shadow-xl p-1.5 flex-col gap-1.5 pointer-events-none"
     );
     page.patch_with("view", "colors", |page| {
@@ -525,15 +535,15 @@ pub fn corner_menu(seat: &str, (x, y): (f64, f64), page: &mut Page) {
     props.extend((!seat.is_empty()).then(|| val("seat", seat)));
     page.put_with("popup", "corner-menu", &props, |page| {
         for (id, label) in [
-            ("corner-open", "Open"),
-            ("corner-show", "Show in Files"),
-            ("corner-copy", "Copy"),
-            ("corner-share", "Share…"),
+            ("corner-open", tr!("Open")),
+            ("corner-show", tr!("Show in Files")),
+            ("corner-copy", tr!("Copy")),
+            ("corner-share", tr!("Share…")),
         ] {
             page.put("menu-item", id, &[val("label", label)]);
         }
         page.put("menu-item", "corner-line", &[val("type", "separator")]);
-        let delete = [val("label", "Move to Trash"), flag("danger")];
+        let delete = [val("label", tr!("Move to Trash")), flag("danger")];
         page.put("menu-item", "corner-delete", &delete);
     });
 }
@@ -542,12 +552,16 @@ pub fn corner_menu(seat: &str, (x, y): (f64, f64), page: &mut Page) {
 pub fn sign_menu(is_paused: bool, page: &mut Page) {
     page.patch_with("tray-item", "sign", |page| {
         page.put_with("menu", "sign-menu", &[], |page| {
-            let hold = if is_paused { "Resume" } else { "Pause" };
-            for (id, label) in [("sign-stop", "Stop Recording"), ("sign-pause", hold)] {
+            let hold = if is_paused {
+                tr!("Resume")
+            } else {
+                tr!("Pause")
+            };
+            for (id, label) in [("sign-stop", tr!("Stop Recording")), ("sign-pause", hold)] {
                 page.put("menu-item", id, &[val("label", label)]);
             }
             page.put("menu-item", "sign-line", &[val("type", "separator")]);
-            let delete = [val("label", "Discard Recording"), flag("danger")];
+            let delete = [val("label", tr!("Discard Recording")), flag("danger")];
             page.put("menu-item", "sign-discard", &delete);
         });
     });

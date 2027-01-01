@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. What a loudspeaker plays, as a source of sound to record
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "Monitor"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "Ton"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "Lautstärke erhöhen"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "Lautstärke verringern"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "Mixer"
+
+#. Where people connect apps and devices with cables, as in an old telephone exchange
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "Steckfeld"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "Kanäle anzeigen"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "Audiomixer"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "Modus"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "Der Tondienst reagiert nicht."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "„Audiomixer“ benötigt PipeWire."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "Ton ist nicht verfügbar"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "Apps, die das Mikrofon verwenden"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "Ton einschalten"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "Lautstärke"
+
+#. For sound, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "Ausgabe"
+
+#. For sound, such as a microphone
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "Eingabe"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "Keine Ausgabegeräte"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "Keine Eingabegeräte"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "Dieses Gerät hat keine Lautstärkeregelung"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "Standard ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "Mehrere Geräte"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "Lautstärke und Gerät einzelner Apps zu ändern, wird auf macOS noch nicht unterstützt."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "Keine App gibt Ton wieder"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} Stream"
+msgstr[1] "{count} Streams"
+
+#. Where sound comes from: apps and microphones
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "Quellen"
+
+#. Where sound goes, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "Ziele"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr "Links"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr "Mitte"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "Hinten links"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "Hinten rechts"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "Seite links"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "Seite rechts"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "Kanal {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "Pegel anzeigen"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "Eingangspegel anzeigen"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "Schaltet das Mikrofon ein, solange „Audiomixer“ geöffnet ist"
+
+#~ msgid "Mono"
+#~ msgstr "Mono"

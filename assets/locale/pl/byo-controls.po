@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Space"
+msgstr "Odstęp"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Flexible Space"
+msgstr "Elastyczny odstęp"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Separator"
+msgstr "Separator"
+
+#: services/controls/src/bars.rs
+#: services/controls/src/bottom.rs
+msgid "More"
+msgstr "Więcej"
+
+#: services/controls/src/bars.rs
+msgid "Icon and Text"
+msgstr "Ikona i tekst"
+
+#: services/controls/src/bars.rs
+msgid "Icon Only"
+msgstr "Tylko ikona"
+
+#: services/controls/src/customize.rs
+msgid "Customize Toolbar"
+msgstr "Dostosuj pasek narzędzi"
+
+#: services/controls/src/customize.rs
+msgid "Drag items into the toolbar to add them, or out of it to remove them."
+msgstr "Przeciągnij elementy na pasek narzędzi, aby je dodać, lub poza niego, aby je usunąć."
+
+#: services/controls/src/customize.rs
+msgid "Hidden because the toolbar is too narrow"
+msgstr "Ukryte, bo pasek narzędzi jest za wąski"
+
+#: services/controls/src/letters.rs
+msgid "Section index"
+msgstr "Indeks sekcji"
+
+#: services/controls/src/reorder.rs
+msgid "Reorder {name}"
+msgstr "Zmień kolejność: {name}"
+
+#: services/controls/src/tabs/drawing.rs
+msgid "Search tabs"
+msgstr "Szukaj kart"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs Below"
+msgstr "Zamknij karty poniżej"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs to the Right"
+msgstr "Zamknij karty po prawej"
+
+#: services/controls/src/tabs.rs
+msgid "Unpin Tab"
+msgstr "Odepnij kartę"
+
+#: services/controls/src/tabs.rs
+msgid "Pin Tab"
+msgstr "Przypnij kartę"
+
+#: services/controls/src/tabs.rs
+msgid "Unmute Tab"
+msgstr "Wyłącz wyciszenie karty"
+
+#: services/controls/src/tabs.rs
+msgid "Mute Tab"
+msgstr "Wycisz kartę"
+
+#: services/controls/src/tabs.rs
+msgid "Move Tab to New Window"
+msgstr "Przenieś kartę do nowego okna"
+
+#: services/controls/src/tabs.rs
+msgid "Show All Tabs"
+msgstr "Pokaż wszystkie karty"
+
+#: services/controls/src/tabs.rs
+msgid "Close Other Tabs"
+msgstr "Zamknij inne karty"

@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "دربارهٔ این تصویر"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "تصویر بعدی"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "نگه داشتن این تصویر"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "دیگر نمایش داده نشود"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "پنجرهٔ جدید پرونده‌ها"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "فشرده‌سازی"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "رونوشت به صورت مسیر"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "انتقال مورد به اینجا"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "دسته‌ها"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "افزایش اندازهٔ نمادها"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "کاهش اندازهٔ نمادها"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "اندازهٔ پیش‌فرض نمادها"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "نمایش پرونده‌های پنهان"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "دستی"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "تاریخ تغییر"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "تاریخ آخرین باز شدن"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "تاریخ افزودن"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "تاریخ ایجاد"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "برچسب‌ها"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "برنامه"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "تغییر کاغذدیواری…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "خانه"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "نمایش صفحهٔ وب"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "نمایش پروانه"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "پرونده‌ها را نمی‌توان باز کرد، چون byo-apps در حال اجرا نیست"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "تصویرهای آنلاین در دسترس نیستند"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "تصویر در پوشهٔ تصویرهای شما ذخیره شد"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "برنامه‌ای که بتواند این پرونده را باز کند نصب نیست"

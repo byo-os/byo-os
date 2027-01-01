@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "Ablage"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "Ablage ausblenden"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "Objekte hier loslassen"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "„{name}“ entfernen"
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "Alle ziehen"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "Bild"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "Kontakt"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "Text"
+
+#. Something on the shelf, if nobody knows what kind of thing it is
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "Objekt"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} Objekt"
+msgstr[1] "{count} Objekte"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} Datei"
+msgstr[1] "{count} Dateien"

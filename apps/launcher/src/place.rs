@@ -4,6 +4,7 @@ use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo_kit::localized::is_mirrored;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::get;
@@ -506,7 +507,7 @@ impl Launcher {
         self.out.batch(|em| em.upsert("reserve", "space", &props));
     }
 
-    /// What is under the pointer in the direction of the dock
+    /// What is under the pointer in the direction of the dock, from where that begins
     pub fn along(&self, props: &[Prop]) -> f64 {
         let (x, y) = self.place.on.corner;
         let (name, start) = match self.place.side {
@@ -514,7 +515,11 @@ impl Launcher {
             _ => ("client-y", y),
         };
         let at = get(props, name).and_then(|at| at.parse::<f64>().ok());
-        at.map_or(0.0, |at| at - start)
+        let at = at.map_or(0.0, |at| at - start);
+        match self.place.side.is_level() && is_mirrored() {
+            true => self.width - at,
+            false => at,
+        }
     }
 
     /// The pointer is at the edge or on the dock, or has left it. Returns whether it was that.
@@ -648,7 +653,10 @@ impl Launcher {
             false if was_away != (x, y) => Some(SLIDES),
             false => Some(draw::GROWS),
         };
-        let pictures = self.pictures(items, minis);
+        let pictures = self.pictures(items, minis).into_iter();
+        let pictures: Vec<_> = pictures
+            .map(|(slot, area)| (slot, self.seen(area)))
+            .collect();
         // Windows are in the plane of all screens.
         let corner = self.place.on.corner;
         let far = (x + corner.0, y + corner.1);
@@ -785,6 +793,16 @@ impl Launcher {
         let size = (self.width, self.height);
         let Place { side, tiles, .. } = &self.place;
         pictures(&slots, *side, size, self.place.padding(), tiles)
+    }
+
+    /// Where something is on the screen that is in a dock or taskbar below or above everything: in Arabic and Hebrew, those
+    /// begin at the right, and everything here is measured from there.
+    pub fn seen(&self, [x, y, width, height]: Area) -> Area {
+        let x = match self.place.side.is_level() && is_mirrored() {
+            true => self.width - x - width,
+            false => x,
+        };
+        [x, y, width, height]
     }
 
     /// Where the middle of an app is along the dock

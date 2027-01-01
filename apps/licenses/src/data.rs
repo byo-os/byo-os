@@ -1,5 +1,6 @@
 //! The file with what we ship. `byo-licenses-collect` writes it, see `LICENSES.md`.
 
+use byo_kit::tr;
 use std::io;
 use std::path::{Path, PathBuf};
 
@@ -103,7 +104,7 @@ impl Shipped {
         let is_whole =
             items.all(|i| *i < all.items.len()) && texts.all(|(_, at)| *at < all.texts.len());
         if !is_whole {
-            return Err(wrong("the file is incomplete"));
+            return Err(wrong(tr!("the file is incomplete")));
         }
         Ok(all)
     }
@@ -112,7 +113,7 @@ impl Shipped {
         if std::fs::metadata(path)?.len() > MOST {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
-                "the file is too large",
+                tr!("the file is too large"),
             ));
         }
         Self::parse(&std::fs::read(path)?)

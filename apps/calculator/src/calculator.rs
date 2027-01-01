@@ -10,6 +10,7 @@ use crate::expression::{
 use crate::format::{Look, Style};
 use crate::functions::Angle;
 use crate::word::{Base, Word};
+use byo_kit::tr;
 
 /// How many results are kept
 pub const MOST_ENTRIES: usize = 500;
@@ -35,9 +36,11 @@ impl Mode {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Regular => "Basic",
-            Self::Scientific => "Scientific",
-            Self::Programmer => "Programmer",
+            // Translators: The simple mode of the calculator, next to Scientific
+            Self::Regular => tr!("Basic"),
+            Self::Scientific => tr!("Scientific"),
+            // Translators: A mode of the calculator, with binary and hexadecimal numbers
+            Self::Programmer => tr!("Programmer"),
         }
     }
 

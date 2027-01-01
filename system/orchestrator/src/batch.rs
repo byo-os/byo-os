@@ -54,6 +54,8 @@ pub struct PendingBatch {
     /// Its commands are in the tree already, but some objects turned out to be on another device than their daemons
     /// thought. These are asked again before anyone hears of it.
     pub is_applied: bool,
+    /// Objects that refer to texts of the same batch. Their daemons are asked once it is known what those say.
+    pub referring: Vec<QualifiedId>,
     /// What nobody has heard of yet
     pub changes: Changes,
     /// Which commands were delivered before the others

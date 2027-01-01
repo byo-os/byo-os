@@ -472,7 +472,7 @@ fn setting_up_a_finger() {
     );
     t.send("!change 0 setup-finger value=left-thumb");
     let out = t.send("!press 0 setup-yes");
-    assert!(out.contains("with your left thumb"), "{out}");
+    assert!(out.contains("Left Thumb: touch"), "{out}");
     let number = readers.of("AddFinger left-thumb");
     let out = t.read(number, Read::Step(40));
     assert!(out.contains("value=40"), "{out}");

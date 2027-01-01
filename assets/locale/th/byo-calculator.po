@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. The simple mode of the calculator, next to Scientific
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "พื้นฐาน"
+
+#. The calculator with functions such as sine and logarithm
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "วิทยาศาสตร์"
+
+#. A mode of the calculator, with binary and hexadecimal numbers
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "โปรแกรมเมอร์"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "นิพจน์ไม่ถูกต้อง"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "หารด้วยศูนย์ไม่ได้"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "ไม่ใช่จำนวนจริง"
+
+#. The result of a calculation such as 0 ÷ 0
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "ไม่นิยาม"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "มากเกินไป"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "ใช้ได้เฉพาะจำนวนเต็มตั้งแต่ 0 ขึ้นไป"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "มุมมากเกินไป"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "คัดลอกการคำนวณ"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "ใช้ผลลัพธ์ที่เลือก"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "คัดลอกผลลัพธ์ที่เลือก"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "ล้างประวัติ"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "หน่วยความจำ"
+
+#. Shows the number in the memory of the calculator
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "เรียกค่า"
+
+#: apps/calculator/src/draw.rs
+msgctxt "math"
+msgid "Add"
+msgstr "บวก"
+
+#. Subtracts what is shown from the number in the memory
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "ลบออก"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "ประวัติ"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "ตัวเลข"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "องศา"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "เรเดียน"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "ฐานสิบหก"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "ฐานสิบ"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "ฐานแปด"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "ฐานสอง"
+
+#. Whole numbers that can be negative; nothing to do with signatures
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "มีเครื่องหมาย"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "เครื่องคิดเลข"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "โหมด"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "วางรายการนี้ที่นี่ไม่ได้"
+
+#. Puts the old result into the calculation
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "ใช้"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Deg"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Rad"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Rand"

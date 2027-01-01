@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "بین‌المللی ایالات متحده"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "هیراگانا"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "کاتاکانا"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "کاتاکانای نیم‌عرض"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "لاتین تمام‌عرض"
+
+#. The mode of an input method that types Latin letters
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "لاتین"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "هانگول"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "چینی"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "انگلیسی"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "در حال بارگیری واژه‌نامه‌ها"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "بارگیری واژه‌نامه‌ها"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "پنهان کردن صفحه‌کلید"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "نمایش صفحه‌کلید"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "در حال بارگیری واژه‌نامهٔ {name}: {percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "در حال بارگیری واژه‌نامهٔ {name}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "نمی‌توان واژه‌نامهٔ {name} را بارگیری کرد: {trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "واژه‌نامهٔ {name} نصب نیست"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "ژاپنی"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr "کره‌ای (دومجموعه‌ای)"
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr "کره‌ای (سه‌مجموعه‌ای)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "چینی ساده‌شده (پین‌یین)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "چینی سنتی (پین‌یین)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "چینی سنتی (ژویین)"

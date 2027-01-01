@@ -1,0 +1,723 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There is nothing to send."
+msgstr "אין מה לשלוח."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These files aren’t on this computer."
+msgstr "הקבצים האלה לא נמצאים במחשב הזה."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "The text is too long. Save it as a file first."
+msgstr "הטקסט ארוך מדי. שמרו אותו קודם כקובץ."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+msgid "Answer the other question first."
+msgstr "ענו קודם על השאלה האחרת."
+
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can send you files for {count} day. They go to your folder for received files."
+msgid_plural "Anyone with the link can send you files for {count} days. They go to your folder for received files."
+msgstr[0] "כל מי שהקישור ברשותו יכול לשלוח לכם קבצים במשך יום. הם יגיעו לתיקיית הקבצים שהתקבלו."
+msgstr[1] "כל מי שהקישור ברשותו יכול לשלוח לכם קבצים במשך יומיים. הם יגיעו לתיקיית הקבצים שהתקבלו."
+msgstr[2] "כל מי שהקישור ברשותו יכול לשלוח לכם קבצים במשך {count} ימים. הם יגיעו לתיקיית הקבצים שהתקבלו."
+
+#: services/transfer/src/desk.rs
+msgid "Create a link for sending you files?"
+msgstr "ליצור קישור לשליחת קבצים אליכם?"
+
+#: services/transfer/src/desk.rs
+msgid "What do you need?"
+msgstr "מה אתם צריכים?"
+
+#: services/transfer/src/desk.rs
+msgid "up to {count} time"
+msgid_plural "up to {count} times"
+msgstr[0] "עד פעם אחת"
+msgstr[1] "עד פעמיים"
+msgstr[2] "עד {count} פעמים"
+
+#. {times} is such as “up to 3 times”.
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can get it for {count} day, {times}."
+msgid_plural "Anyone with the link can get it for {count} days, {times}."
+msgstr[0] "כל מי שהקישור ברשותו יכול לקבל זאת במשך יום, {times}."
+msgstr[1] "כל מי שהקישור ברשותו יכול לקבל זאת במשך יומיים, {times}."
+msgstr[2] "כל מי שהקישור ברשותו יכול לקבל זאת במשך {count} ימים, {times}."
+
+#: services/transfer/src/desk.rs
+msgid "You’re using mobile data."
+msgstr "אתם משתמשים בנתונים סלולריים."
+
+#: services/transfer/src/desk.rs
+msgid "Only in this network"
+msgstr "רק ברשת הזו"
+
+#: services/transfer/src/desk.rs
+msgid "Create Link"
+msgstr "יצירת קישור"
+
+#: services/transfer/src/desk.rs
+msgid "The link couldn’t be created"
+msgstr "לא ניתן היה ליצור את הקישור"
+
+#: services/transfer/src/desk.rs
+msgid "There are too many links. Stop sharing one of them first."
+msgstr "יש יותר מדי קישורים. הפסיקו קודם לשתף אחד מהם."
+
+#: services/transfer/src/desk.rs
+msgid "Files for you"
+msgstr "קבצים עבורכם"
+
+#: services/transfer/src/desk.rs
+msgid "Text"
+msgstr "טקסט"
+
+#: services/transfer/src/desk.rs
+msgid "Uploading for a link"
+msgstr "העלאה עבור קישור"
+
+#: services/transfer/src/desk.rs
+msgid "The link isn’t ready yet."
+msgstr "הקישור עדיין לא מוכן."
+
+#: services/transfer/src/desk.rs
+msgid "The link can’t be used right now"
+msgstr "לא ניתן להשתמש בקישור כרגע"
+
+#: services/transfer/src/desk.rs
+msgid "The link for sending you files is ready"
+msgstr "הקישור לשליחת קבצים אליכם מוכן"
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can send you files with a browser."
+msgstr "כל מי שהוא ברשותו יכול לשלוח לכם קבצים באמצעות דפדפן."
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can open it with a browser."
+msgstr "כל מי שהוא ברשותו יכול לפתוח אותו באמצעות דפדפן."
+
+#: services/transfer/src/desk.rs
+msgid "It only works in this network, while this computer is on."
+msgstr "הוא פועל רק ברשת הזו, כל עוד המחשב הזה דלוק."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/service.rs
+msgid "Copy Link"
+msgstr "העתקת הקישור"
+
+#: services/transfer/src/desk.rs
+msgid "Stop Sharing"
+msgstr "הפסקת השיתוף"
+
+#: services/transfer/src/desk.rs
+msgid "Someone"
+msgstr "מישהו"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "File Transfer"
+msgstr "העברת קבצים"
+
+#: services/transfer/src/desk.rs
+msgid "Files from your link"
+msgstr "קבצים מהקישור שלכם"
+
+#: services/transfer/src/desk.rs
+msgid "{name} sent something that couldn’t be read."
+msgstr "לא ניתן היה לקרוא את מה שהתקבל מאת {name}."
+
+#: services/transfer/src/links.rs
+msgid "Waiting for the server"
+msgstr "בהמתנה לשרת"
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for this on your server."
+msgstr "אין לכך מספיק מקום בשרת שלכם."
+
+#: services/transfer/src/links.rs
+msgid "The link has expired."
+msgstr "תוקף הקישור פג."
+
+#: services/transfer/src/links.rs
+msgid "Your server refused this."
+msgstr "השרת שלכם דחה זאת."
+
+#: services/transfer/src/links.rs
+msgid "The files are being changed. Try again once that is done."
+msgstr "הקבצים נמצאים בשינוי. נסו שוב כשהוא יסתיים."
+
+#: services/transfer/src/links.rs
+msgid "The files don’t exist any more."
+msgstr "הקבצים כבר לא קיימים."
+
+#: services/transfer/src/links.rs
+#: services/transfer/src/send/outgoing.rs
+msgid "The files can’t be read: {error}."
+msgstr "לא ניתן לקרוא את הקבצים: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There is nothing in it that can be sent."
+msgstr "אין בו דבר שניתן לשלוח."
+
+#: services/transfer/src/links.rs
+msgid "This is too much for a link."
+msgstr "הכמות גדולה מדי לקישור."
+
+#: services/transfer/src/links.rs
+msgid "There are too many files for a link."
+msgstr "יש יותר מדי קבצים לקישור."
+
+#: services/transfer/src/links.rs
+msgid "The files were changed. Make a new link."
+msgstr "הקבצים השתנו. צרו קישור חדש."
+
+#: services/transfer/src/links.rs
+msgid "The link is damaged."
+msgstr "הקישור פגום."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be read any more."
+msgstr "לא ניתן עוד לקרוא את הקבצים."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be saved: {error}."
+msgstr "לא ניתן לשמור את הקבצים: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for files that were sent to you."
+msgstr "אין מספיק מקום לקבצים שנשלחו אליכם."
+
+#: services/transfer/src/links.rs
+msgid "Others can’t connect to this computer: {error}."
+msgstr "אחרים לא יכולים להתחבר למחשב הזה: {error}."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "This device isn’t nearby any more."
+msgstr "המכשיר הזה כבר לא בקרבת מקום."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There are too many files. Put them in a folder first."
+msgstr "יש יותר מדי קבצים. העבירו אותם קודם לתיקייה."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send to “{device}” without encryption?"
+msgstr "לשלוח אל ״{device}״ ללא הצפנה?"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Encryption is turned off in LocalSend on that device. Others in this network could read what you send."
+msgstr "ההצפנה כבויה ב-LocalSend במכשיר ההוא. אחרים ברשת הזו יוכלו לקרוא את מה שתשלחו."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send Anyway"
+msgstr "שליחה בכל זאת"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Nothing was sent"
+msgstr "דבר לא נשלח"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}”"
+msgstr "אל ״{device}״"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}” with LocalSend"
+msgstr "אל ״{device}״ באמצעות LocalSend"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Waiting for “{device}” to accept"
+msgstr "בהמתנה לאישור מ-״{device}״"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” wants a PIN"
+msgstr "״{device}״ דורש קוד PIN"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” declined."
+msgstr "״{device}״ דחה זאת."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Enter the PIN of “{device}”"
+msgstr "הזינו את קוד ה-PIN של ״{device}״"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "LocalSend on that device only takes files with a PIN."
+msgstr "LocalSend במכשיר ההוא מקבל קבצים רק עם קוד PIN."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "PIN"
+msgstr "קוד PIN"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "It comes from LocalSend on a device in this network, which can use any name. Only accept it if you expect it."
+msgstr "זה מגיע מ-LocalSend במכשיר ברשת הזו, שיכול להשתמש בכל שם. אשרו זאת רק אם אתם מצפים לכך."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Accept"
+msgstr "אישור"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Decline"
+msgstr "דחייה"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "From “{device}” with LocalSend"
+msgstr "מ-״{device}״ באמצעות LocalSend"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Text from {name}"
+msgstr "טקסט מאת {name}"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Files from {name}"
+msgstr "קבצים מאת {name}"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The other device stopped sending."
+msgstr "המכשיר האחר הפסיק לשלוח."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "There isn’t enough space on this computer."
+msgstr "אין מספיק מקום במחשב הזה."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The files couldn’t be saved: {error}"
+msgstr "לא ניתן היה לשמור את הקבצים: {error}"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The files couldn’t be read."
+msgstr "לא ניתן היה לקרוא את הקבצים."
+
+#: services/transfer/src/localsend/send.rs
+msgid "There are no files in it."
+msgstr "אין בו קבצים."
+
+#: services/transfer/src/localsend/send.rs
+msgid "LocalSend can’t send so many files at once. Compress them first."
+msgstr "LocalSend לא יכול לשלוח כל כך הרבה קבצים בבת אחת. דחסו אותם קודם."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device is busy with other files."
+msgstr "המכשיר האחר עסוק בקבצים אחרים."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device doesn’t take anything for now."
+msgstr "המכשיר האחר לא מקבל דבר כרגע."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device had a problem."
+msgstr "הייתה בעיה במכשיר האחר."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device answered something odd."
+msgstr "המכשיר האחר שלח תשובה לא צפויה."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” has changed while it was sent."
+msgstr "״{file}״ השתנה במהלך השליחה."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” couldn’t be read."
+msgstr "לא ניתן היה לקרוא את ״{file}״."
+
+#: services/transfer/src/localsend/send.rs
+msgid "A file didn’t arrive as it was sent."
+msgstr "קובץ אחד לא הגיע כפי שנשלח."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device couldn’t save a file."
+msgstr "המכשיר האחר לא הצליח לשמור קובץ."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device didn’t answer."
+msgstr "המכשיר האחר לא השיב."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The connection was lost."
+msgstr "החיבור אבד."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The other device wasn’t available for a week."
+msgstr "המכשיר האחר לא היה זמין במשך שבוע."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "There is nothing that can be sent."
+msgstr "אין דבר שניתן לשלוח."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "“{file}” doesn’t exist any more."
+msgstr "״{file}״ כבר לא קיים."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "You don’t have permission to read “{file}”."
+msgstr "אין לכם הרשאה לקרוא את ״{file}״."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The files couldn’t be saved on the other device."
+msgstr "לא ניתן היה לשמור את הקבצים במכשיר האחר."
+
+#: services/transfer/src/service.rs
+msgid "Open Link"
+msgstr "פתיחת הקישור"
+
+#: services/transfer/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "המכשיר הזה כבר לא מקושר."
+
+#: services/transfer/src/service.rs
+msgid "It isn’t clear what these files are for."
+msgstr "לא ברור למה הקבצים האלה מיועדים."
+
+#: services/transfer/src/service.rs
+msgid "Unknown device"
+msgstr "מכשיר לא ידוע"
+
+#: services/transfer/src/service.rs
+msgid "{name} declined."
+msgstr "ההעברה נדחתה על ידי {name}."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "בהמתנה למכשיר ״{device}״, שאינו מקוון"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for {name} to accept"
+msgstr "בהמתנה לאישור מאת {name}"
+
+#: services/transfer/src/service.rs
+msgid "Paused on “{device}”"
+msgstr "מושהה ב-״{device}״"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on “{device}”"
+msgstr "אין מספיק מקום ב-״{device}״"
+
+#: services/transfer/src/service.rs
+msgid "Paused on mobile data. Resume to use it anyway."
+msgstr "מושהה בזמן שימוש בנתונים סלולריים. בחרו ״המשך״ כדי להשתמש בהם בכל זאת."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”"
+msgstr "בהמתנה למכשיר ״{device}״"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on this computer"
+msgstr "אין מספיק מקום במחשב הזה"
+
+#: services/transfer/src/service.rs
+msgid "The files couldn’t be saved."
+msgstr "לא ניתן היה לשמור את הקבצים."
+
+#: services/transfer/src/service.rs
+msgid "To {name}"
+msgstr "אל {name}"
+
+#: services/transfer/src/service.rs
+msgid "From {name}"
+msgstr "מאת {name}"
+
+#: services/transfer/src/service.rs
+msgid "Compare numbers with “{device}”"
+msgstr "השוואת מספרים עם ״{device}״"
+
+#: services/transfer/src/service.rs
+msgid "If the other device shows another number, don’t accept it there."
+msgstr "אם המכשיר האחר מציג מספר אחר, אל תאשרו זאת שם."
+
+#: services/transfer/src/service.rs
+msgid "Cancel Sending"
+msgstr "ביטול השליחה"
+
+#: services/transfer/src/service.rs
+msgid "Link from {name}"
+msgstr "קישור מאת {name}"
+
+#: services/transfer/src/service.rs
+msgid "{count} item couldn’t be sent."
+msgid_plural "{count} items couldn’t be sent."
+msgstr[0] "לא ניתן היה לשלוח פריט אחד."
+msgstr[1] "לא ניתן היה לשלוח שני פריטים."
+msgstr[2] "לא ניתן היה לשלוח {count} פריטים."
+
+#: services/transfer/src/service.rs
+msgid "Guest"
+msgstr "אורח"
+
+#: services/transfer/src/service.rs
+msgid "Guest ({name})"
+msgstr "אורח ({name})"
+
+#: services/transfer/src/service.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "פריט אחד, {size}"
+msgstr[1] "שני פריטים, {size}"
+msgstr[2] "{count} פריטים, {size}"
+
+#: services/transfer/src/service.rs
+msgid "It isn’t one of your contacts. Only accept this if the other device shows the same number."
+msgstr "זה לא אחד מאנשי הקשר שלכם. אשרו זאת רק אם המכשיר האחר מציג את אותו המספר."
+
+#: services/transfer/src/service.rs
+msgid "Sent from “{device}”."
+msgstr "נשלח מ-״{device}״."
+
+#: services/transfer/src/service.rs
+msgid "Always accept from {name}"
+msgstr "לאשר תמיד פריטים מאת {name}"
+
+#. What was sent, on its own in a list, next to “a link” and “files”
+#: services/transfer/src/words.rs
+msgid "text"
+msgstr "טקסט"
+
+#: services/transfer/src/words.rs
+msgid "a link"
+msgstr "קישור"
+
+#: services/transfer/src/words.rs
+msgid "files"
+msgstr "קבצים"
+
+#: services/transfer/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "פריט אחד"
+msgstr[1] "שני פריטים"
+msgstr[2] "{count} פריטים"
+
+#: services/transfer/src/words.rs
+msgid "Sending text"
+msgstr "שליחת טקסט"
+
+#: services/transfer/src/words.rs
+msgid "Sending a link"
+msgstr "שליחת קישור"
+
+#: services/transfer/src/words.rs
+msgid "Sending files"
+msgstr "שליחת קבצים"
+
+#: services/transfer/src/words.rs
+msgid "Sending “{name}”"
+msgstr "שליחת ״{name}״"
+
+#: services/transfer/src/words.rs
+msgid "Sending {count} item"
+msgid_plural "Sending {count} items"
+msgstr[0] "שליחת פריט אחד"
+msgstr[1] "שליחת שני פריטים"
+msgstr[2] "שליחת {count} פריטים"
+
+#: services/transfer/src/words.rs
+msgid "Sent text"
+msgstr "טקסט נשלח"
+
+#: services/transfer/src/words.rs
+msgid "Sent a link"
+msgstr "קישור נשלח"
+
+#: services/transfer/src/words.rs
+msgid "Sent files"
+msgstr "קבצים נשלחו"
+
+#: services/transfer/src/words.rs
+msgid "Sent “{name}”"
+msgstr "״{name}״ נשלח"
+
+#: services/transfer/src/words.rs
+msgid "Sent {count} item"
+msgid_plural "Sent {count} items"
+msgstr[0] "פריט אחד נשלח"
+msgstr[1] "שני פריטים נשלחו"
+msgstr[2] "{count} פריטים נשלחו"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send text"
+msgstr "לא ניתן היה לשלוח טקסט"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send a link"
+msgstr "לא ניתן היה לשלוח קישור"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send files"
+msgstr "לא ניתן היה לשלוח קבצים"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send “{name}”"
+msgstr "לא ניתן היה לשלוח את ״{name}״"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send {count} item"
+msgid_plural "Couldn’t send {count} items"
+msgstr[0] "לא ניתן היה לשלוח פריט אחד"
+msgstr[1] "לא ניתן היה לשלוח שני פריטים"
+msgstr[2] "לא ניתן היה לשלוח {count} פריטים"
+
+#: services/transfer/src/words.rs
+msgid "Receiving text"
+msgstr "קבלת טקסט"
+
+#: services/transfer/src/words.rs
+msgid "Receiving a link"
+msgstr "קבלת קישור"
+
+#: services/transfer/src/words.rs
+msgid "Receiving files"
+msgstr "קבלת קבצים"
+
+#: services/transfer/src/words.rs
+msgid "Receiving “{name}”"
+msgstr "קבלת ״{name}״"
+
+#: services/transfer/src/words.rs
+msgid "Receiving {count} item"
+msgid_plural "Receiving {count} items"
+msgstr[0] "קבלת פריט אחד"
+msgstr[1] "קבלת שני פריטים"
+msgstr[2] "קבלת {count} פריטים"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive text"
+msgstr "לא ניתן היה לקבל טקסט"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive a link"
+msgstr "לא ניתן היה לקבל קישור"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive files"
+msgstr "לא ניתן היה לקבל קבצים"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive “{name}”"
+msgstr "לא ניתן היה לקבל את ״{name}״"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive {count} item"
+msgid_plural "Couldn’t receive {count} items"
+msgstr[0] "לא ניתן היה לקבל פריט אחד"
+msgstr[1] "לא ניתן היה לקבל שני פריטים"
+msgstr[2] "לא ניתן היה לקבל {count} פריטים"
+
+#: services/transfer/src/words.rs
+msgid "Accept text from {from}?"
+msgstr "לקבל טקסט מאת {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept a link from {from}?"
+msgstr "לקבל קישור מאת {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept files from {from}?"
+msgstr "לקבל קבצים מאת {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept “{name}” from {from}?"
+msgstr "לקבל את ״{name}״ מאת {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept {count} item from {from}?"
+msgid_plural "Accept {count} items from {from}?"
+msgstr[0] "לקבל פריט אחד מאת {from}?"
+msgstr[1] "לקבל שני פריטים מאת {from}?"
+msgstr[2] "לקבל {count} פריטים מאת {from}?"
+
+#: services/transfer/src/words.rs
+msgid "“{name}” is in “{folder}”."
+msgstr "״{name}״ נמצא ב-״{folder}״."
+
+#: services/transfer/src/words.rs
+msgid "{count} item is in “{folder}”."
+msgid_plural "{count} items are in “{folder}”."
+msgstr[0] "פריט אחד נמצא ב-״{folder}״."
+msgstr[1] "שני פריטים נמצאים ב-״{folder}״."
+msgstr[2] "{count} פריטים נמצאים ב-״{folder}״."
+
+#: services/transfer/src/words.rs
+msgid "The files are in “{folder}”."
+msgstr "הקבצים נמצאים ב-״{folder}״."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent “{name}” to “{folder}”."
+msgstr "״{name}״ התקבל ב-״{folder}״ מאת {from}."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent {count} item to “{folder}”."
+msgid_plural "{from} sent {count} items to “{folder}”."
+msgstr[0] "פריט אחד התקבל ב-״{folder}״ מאת {from}."
+msgstr[1] "שני פריטים התקבלו ב-״{folder}״ מאת {from}."
+msgstr[2] "{count} פריטים התקבלו ב-״{folder}״ מאת {from}."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent files to “{folder}”."
+msgstr "קבצים התקבלו ב-״{folder}״ מאת {from}."
+
+#: services/transfer/src/words.rs
+msgid "Create a link to “{name}”?"
+msgstr "ליצור קישור אל ״{name}״?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to {count} item?"
+msgid_plural "Create a link to {count} items?"
+msgstr[0] "ליצור קישור לפריט אחד?"
+msgstr[1] "ליצור קישור לשני פריטים?"
+msgstr[2] "ליצור קישור ל-{count} פריטים?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to this text?"
+msgstr "ליצור קישור לטקסט הזה?"
+
+#: services/transfer/src/words.rs
+msgid "The link to “{name}” is ready"
+msgstr "הקישור אל ״{name}״ מוכן"
+
+#: services/transfer/src/words.rs
+msgid "The link to {count} item is ready"
+msgid_plural "The link to {count} items is ready"
+msgstr[0] "הקישור לפריט אחד מוכן"
+msgstr[1] "הקישור לשני פריטים מוכן"
+msgstr[2] "הקישור ל-{count} פריטים מוכן"
+
+#: services/transfer/src/words.rs
+msgid "The link to your text is ready"
+msgstr "הקישור לטקסט שלכם מוכן"
+
+#: services/transfer/src/words.rs
+msgid "“{name}”"
+msgstr "״{name}״"
+
+#: services/transfer/src/words.rs
+msgid "{count} item couldn’t be read and wasn’t sent."
+msgid_plural "{count} items couldn’t be read and weren’t sent."
+msgstr[0] "לא ניתן היה לקרוא פריט אחד והוא לא נשלח."
+msgstr[1] "לא ניתן היה לקרוא שני פריטים והם לא נשלחו."
+msgstr[2] "לא ניתן היה לקרוא {count} פריטים והם לא נשלחו."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "אלה יותר מדי קבצים לקישור."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "אלה יותר מדי קבצים. העבירו אותם קודם לתיקייה."

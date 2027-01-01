@@ -1,0 +1,337 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "Bagikan Situs Web…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "Kata Sandi Baru"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "Brankas Baru…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "Buka File KeePass…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "Impor Kata Sandi…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "Ubah Kata Sandi Brankas…"
+
+#. The verb, such as on a button
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "Kunci"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "Salin Nama Pengguna"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "Salin Kata Sandi"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "Salin Kode"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "Buka Situs Web"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "Kata Sandi"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "Dengan kode"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "Lemah atau digunakan ulang"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "Dihapus"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "Simpan kata sandi Anda di satu tempat"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "Kata sandi Anda disimpan dalam file terenkripsi di komputer ini yang hanya dapat dibuka kuncinya oleh Anda. Aplikasi lain yang mendukung file KeePass juga dapat menggunakannya."
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "Buat Brankas"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "Buka File yang Ada…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "“{name}” terkunci"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "Buka Kunci"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "Tidak Ada Kata Sandi"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "Tidak Ada Kata Sandi yang Dipilih"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "Kata sandi ini mudah ditebak. Ubah di situs web atau di aplikasi, lalu perbarui di sini."
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "Anda juga menggunakan kata sandi ini di tempat lain. Jika seseorang mengetahuinya, semua akun ini berisiko."
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "Nama pengguna"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "Situs web"
+
+#: apps/keyring/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "Catatan"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "Anda dapat menempelkannya selama 30 detik."
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "Diubah pada {time}"
+
+#. A one-time code to sign in
+#: apps/keyring/src/draw.rs
+msgctxt "one-time code"
+msgid "Code"
+msgstr "Kode"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} dtk"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "Edit Kata Sandi"
+
+#. The button that makes a random password
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "Buat Otomatis"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "Contoh: {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "Contoh: Kantor"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "Situs web atau aplikasi"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "Atau alamat email"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "Kunci penyiapan"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "Ditampilkan situs web bersama kode QR-nya"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "Grup"
+
+#. A placeholder in a field for a value that is hidden, such as a PIN
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "Rahasia"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "Nilai"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "Tambah Bidang"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "Tambah Bidang Rahasia"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "Urungkan Hapus"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "Ulangi Hapus"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "Hapus kata sandi ini secara permanen?"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "Anda tidak dapat mengurungkan tindakan ini."
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "Ada perubahan yang belum disimpan"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "Simpan atau batalkan perubahan Anda terlebih dahulu."
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "File CSV"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "Impor Kata Sandi"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "Buka File KeePass"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "Kata Sandi {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "Layanan kata sandi tidak berjalan, atau Kata Sandi tidak diizinkan menggunakannya."
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "Item tidak ada lagi."
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "Item tidak berisi informasi ini."
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "Brankas tidak ada lagi."
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Tindakan tidak dapat diselesaikan"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "{count} kata sandi diimpor"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "Hapus file aslinya. Kata sandi di dalamnya dapat dibaca oleh siapa pun."
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1 menit"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 menit"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 menit"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 menit"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1 jam"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 karakter"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 karakter"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 karakter"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 karakter"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 karakter"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "Kunci otomatis setelah"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "Kata sandi baru"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "Panjang"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "Sertakan simbol"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "Hindari karakter yang mirip"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "Seperti 0 dan O"
+
+#~ msgid "Notes"
+#~ msgstr "Catatan"
+
+#~ msgid "Code"
+#~ msgstr "Kode"

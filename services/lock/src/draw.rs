@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::{tr, trc};
 
 use crate::people::Person;
 use crate::ways::Way;
@@ -26,7 +27,7 @@ pub fn root(n: u64, mode: &Mode, screen: &Screen, page: &mut Page) {
         page.put("view", &format!("wall-{n}"), &wall(screen));
         page.view(
             &format!("all-{n}"),
-            "absolute left-0 top-0 w-full h-full flex-col items-center",
+            "absolute dir-auto left-0 top-0 w-full h-full flex-col items-center",
             |_| (),
         );
     });
@@ -161,11 +162,9 @@ pub fn all(screen: &Screen) -> Vec<Part> {
             id,
             "flex-col items-center gap-0 mt-[9vh] shrink-0",
             |page| {
-                let day = now
-                    .strftime(&byo_kit::formats::shown("%A, %-d %B"))
-                    .to_string();
+                let day = byo_kit::formats::time(&now, "%A, %-d %B");
                 page.text("day", &day, &format!("text-xl font-medium {ink}"));
-                let time = now.strftime(&byo_kit::formats::shown("%H:%M")).to_string();
+                let time = byo_kit::formats::time(&now, "%H:%M");
                 page.text(
                     "time",
                     &time,
@@ -234,7 +233,11 @@ fn one(screen: &Screen, person: &Person, id: &str, (ink, faint): (&str, &str), p
             |page| {
                 if screen.is_ready {
                     let is_greeter = matches!(screen.mode, Mode::Greeter);
-                    let open = if is_greeter { "Log In" } else { "Unlock" };
+                    let open = if is_greeter {
+                        tr!("Log In")
+                    } else {
+                        tr!("Unlock")
+                    };
                     page.put(
                         "button",
                         &format!("ready-{}", screen.field),
@@ -265,9 +268,9 @@ const MESSAGE: &str = "h-6 flex-row items-center justify-center";
 /// What the field is for, and whether nobody should see what is in it
 pub fn asked(screen: &Screen) -> (&str, bool) {
     match &screen.ask {
-        _ if screen.way == Way::Pin => ("PIN", true),
+        _ if screen.way == Way::Pin => (tr!("PIN"), true),
         Some((text, is_secret)) => (text.trim().trim_end_matches(':'), *is_secret),
-        None => ("Password", true),
+        None => (tr!("Password"), true),
     }
 }
 
@@ -298,10 +301,10 @@ pub fn other_ways(screen: &Screen, page: &mut Page) {
         return;
     }
     let all = [
-        (Way::Pin, "Use PIN"),
-        (Way::Pattern, "Use Pattern"),
-        (Way::Password, "Use Password"),
-        (Way::Face, "Use Face"),
+        (Way::Pin, tr!("Use PIN")),
+        (Way::Pattern, tr!("Use Pattern")),
+        (Way::Password, tr!("Use Password")),
+        (Way::Face, tr!("Use Face")),
     ];
     // There is always space for it, so that nothing jumps.
     let class = "min-h-8 flex-row flex-wrap items-center justify-center gap-2";
@@ -323,11 +326,11 @@ pub fn people(screen: &Screen, id: &str, (ink, faint): (&str, &str), page: &mut 
         if screen.is_other || screen.people.is_empty() {
             page.text(
                 "who-title",
-                "Log In",
+                tr!("Log In"),
                 &format!("text-lg font-semibold {ink}"),
             );
             let props = [
-                val("placeholder", "User name"),
+                val("placeholder", tr!("User name")),
                 val("events", "change"),
                 val("spelling", "off"),
                 val("class", "w-60"),
@@ -362,7 +365,7 @@ pub fn people(screen: &Screen, id: &str, (ink, faint): (&str, &str), page: &mut 
                 }
             },
         );
-        page.text("choose", "Choose a user", &format!("text-sm {faint}"));
+        page.text("choose", tr!("Choose a user"), &format!("text-sm {faint}"));
     });
 }
 
@@ -382,10 +385,10 @@ pub fn end(screen: &Screen, id: &str, class: &str, page: &mut Page) {
         };
         let is_greeter = matches!(screen.mode, Mode::Greeter);
         if is_greeter && screen.person.is_some() | screen.is_other && screen.people.len() > 1 {
-            page.put("button", "back", &[val("label", "Switch User")]);
+            page.put("button", "back", &[val("label", tr!("Switch User"))]);
         }
         if is_greeter && screen.person.is_none() && !screen.is_other && !screen.people.is_empty() {
-            page.put("button", "other", &[val("label", "Other User…")]);
+            page.put("button", "other", &[val("label", tr!("Other User…"))]);
         }
         if is_greeter && screen.sessions.len() > 1 {
             let options: Vec<String> = screen
@@ -405,26 +408,26 @@ pub fn end(screen: &Screen, id: &str, class: &str, page: &mut Page) {
             || screen.person.is_some() && !screen.is_ready && screen.way != Way::Pattern;
         if has_field && !screen.is_on_phone() {
             let label = match screen.wants_keys {
-                true => "Hide Keyboard",
-                false => "Show Keyboard",
+                true => tr!("Hide Keyboard"),
+                false => tr!("Show Keyboard"),
             };
             let icon = "sf:keyboard fd:input-keyboard-virtual";
             button("screen-keys", label, icon, page);
         }
         button(
             "sleep-now",
-            "Sleep",
+            tr!("Sleep"),
             "sf:moon.fill fd:weather-clear-night",
             page,
         );
         if is_greeter {
             button(
                 "restart",
-                "Restart",
+                trc!("computer", "Restart"),
                 "sf:arrow.clockwise fd:system-reboot",
                 page,
             );
-            button("off", "Shut Down", "sf:power fd:system-shutdown", page);
+            button("off", tr!("Shut Down"), "sf:power fd:system-shutdown", page);
         }
     });
 }

@@ -6,11 +6,12 @@ use std::path::{Path, PathBuf};
 
 use byo_kit::find::compare_names;
 use byo_kit::formats;
+use byo_kit::{tr, tr_later, trc, trc_later, trn};
 
 use crate::edid::Edid;
 use crate::ids::{Ids, hex};
 use crate::live::Live;
-use crate::model::{Group, celsius, filled, hertz, memory, percent};
+use crate::model::{Group, celsius, filled, hertz, memory, of, percent, rate};
 
 pub struct Linux {
     root: PathBuf,
@@ -183,17 +184,17 @@ impl Linux {
             || product.contains("virtual machine")
             || product.contains("kvm");
         if is_virtual {
-            return "Virtual machine";
+            return tr_later!("Virtual machine");
         }
         match self.number("sys/class/dmi/id/chassis_type") {
-            Some(8..=10 | 14 | 31 | 32) => "Laptop",
-            Some(11 | 30) => "Tablet",
-            Some(13) => "All in one",
-            Some(17 | 23 | 25 | 28 | 29) => "Server",
-            Some(3..=7 | 15 | 16 | 24 | 35 | 36) => "Desktop",
+            Some(8..=10 | 14 | 31 | 32) => tr_later!("Laptop"),
+            Some(11 | 30) => tr_later!("Tablet"),
+            Some(13) => tr_later!("All in one"),
+            Some(17 | 23 | 25 | 28 | 29) => tr_later!("Server"),
+            Some(3..=7 | 15 | 16 | 24 | 35 | 36) => tr_later!("computer", "Desktop"),
             // Small boards have none.
-            _ if self.has("proc/device-tree/model") => "Single board",
-            _ => "Computer",
+            _ if self.has("proc/device-tree/model") => tr_later!("Single board"),
+            _ => tr_later!("Computer"),
         }
     }
 
@@ -241,7 +242,7 @@ impl Linux {
             true => line(&info, "Hardware")
                 .or(line(&info, "cpu"))
                 .map(str::to_owned),
-            false => Some(cores.join(" and ")),
+            false => Some(formats::list(&cores)),
         }
     }
 
@@ -289,20 +290,26 @@ impl Linux {
         ];
         let board: Vec<_> = board.into_iter().flatten().collect();
         vec![
-            Group::new("This computer")
-                .row("Model", self.model())
-                .row("Kind", self.kind().to_owned())
-                .row("Processor", processor)
-                .row("Memory", (installed > 0).then(|| memory(installed)))
-                .row("Graphics", graphics.join(", "))
-                .row("Motherboard", board.join(" "))
-                .row("Firmware", bios.join(", "))
-                .private("Serial number", self.dmi("product_serial")),
-            Group::new("System")
-                .private("Name", self.read("proc/sys/kernel/hostname"))
-                .row("Operating system", self.system_name())
-                .row("Kernel", kernel.map(|k| format!("Linux {k}")))
-                .row("Uptime", live.up()),
+            Group::new(tr_later!("This computer"))
+                // Translators: The model of a computer or a part, such as a product name
+                .row(tr_later!("Model"), self.model())
+                .kind(self.kind())
+                .row(tr_later!("Processor"), processor)
+                .row(
+                    tr_later!("Memory"),
+                    (installed > 0).then(|| memory(installed)),
+                )
+                // Translators: The graphics card of the computer
+                .row(tr_later!("Graphics"), graphics.join(", "))
+                .row(tr_later!("Motherboard"), board.join(" "))
+                .row(tr_later!("Firmware"), bios.join(", "))
+                .private(tr_later!("Serial number"), self.dmi("product_serial")),
+            Group::new(tr_later!("System"))
+                .private(tr_later!("Name"), self.read("proc/sys/kernel/hostname"))
+                .row(tr_later!("Operating system"), self.system_name())
+                .row(tr_later!("Kernel"), kernel.map(|k| format!("Linux {k}")))
+                // Translators: How long the computer has been running since it was started
+                .row(tr_later!("Uptime"), live.up()),
         ]
     }
 
@@ -329,9 +336,12 @@ impl Linux {
         let known = |count: usize| (count > 0).then(|| count.to_string());
         let version = ["cpu family", "model", "stepping"].map(info_of);
         let version = match version {
-            [Some(family), Some(model), Some(step)] => {
-                Some(format!("Family {family}, model {model}, stepping {step}"))
-            }
+            [Some(family), Some(model), Some(step)] => Some(tr!(
+                "Family {family}, model {model}, stepping {step}",
+                family,
+                model,
+                step
+            )),
             _ => None,
         };
         let limit = |name: &str| {
@@ -355,25 +365,34 @@ impl Linux {
             now.speeds = current;
         }
         vec![
-            Group::new("Processor")
-                .row("Name", self.processor_name())
-                .row("Manufacturer", info_of("vendor_id"))
-                .row("Architecture", std::env::consts::ARCH.to_owned())
-                .row("Version", version)
-                .row("Microcode", info_of("microcode"))
+            Group::new(tr_later!("Processor"))
+                .row(tr_later!("Name"), self.processor_name())
+                .row(tr_later!("Manufacturer"), info_of("vendor_id"))
+                .row(tr_later!("Architecture"), std::env::consts::ARCH.to_owned())
+                .row(tr_later!("Version"), version)
+                .row(tr_later!("Microcode"), info_of("microcode"))
                 .row(
-                    "Processors",
+                    tr_later!("Processors"),
                     known(packages.len()).filter(|_| packages.len() > 1),
                 )
-                .row("Cores", known(cores.len()))
-                .row("Threads", known(self.threads()))
-                .row("Maximum frequency", speeds(limit("cpuinfo_max_freq")))
-                .row("Minimum frequency", speeds(limit("cpuinfo_min_freq")))
-                .row("Governor", of(0, "cpufreq/scaling_governor")),
+                .row(tr_later!("Cores"), known(cores.len()))
+                // Translators: How many things a processor can do at once
+                .row(tr_later!("Threads"), known(self.threads()))
+                .row(
+                    tr_later!("Maximum frequency"),
+                    speeds(limit("cpuinfo_max_freq")),
+                )
+                .row(
+                    tr_later!("Minimum frequency"),
+                    speeds(limit("cpuinfo_min_freq")),
+                )
+                // Translators: What decides how fast the processor runs (Linux cpufreq)
+                .row(tr_later!("Governor"), of(0, "cpufreq/scaling_governor")),
             now.activity(),
             self.caches(&numbers),
             now.each_core(),
-            Group::new("Features").row("Supported", flags),
+            // Translators: What a processor can do
+            Group::new(tr_later!("Features")).row(tr_later!("Supported"), flags),
         ]
     }
 
@@ -395,8 +414,8 @@ impl Linux {
         let mut kinds: Vec<(String, Vec<(String, usize)>)> = Vec::new();
         for (level, kind, size, _) in all {
             let label = match &*kind {
-                "Data" => format!("L{level} data"),
-                "Instruction" => format!("L{level} instruction"),
+                "Data" => tr!("L{level} data", level),
+                "Instruction" => tr!("L{level} instruction", level),
                 _ => format!("L{level}"),
             };
             if kinds.last().is_none_or(|(l, _)| *l != label) {
@@ -414,12 +433,12 @@ impl Linux {
         };
         kinds
             .iter()
-            .fold(Group::new("Caches"), |group, (label, sizes)| {
+            .fold(Group::new(tr_later!("Caches")), |group, (label, sizes)| {
                 let sizes = sizes.iter().map(|(size, count)| match count {
                     1 => size_of(size),
                     _ => format!("{count} × {}", size_of(size)),
                 });
-                group.row(label, sizes.collect::<Vec<_>>().join(" and "))
+                group.row(label.clone(), formats::list(&sizes.collect::<Vec<_>>()))
             })
     }
 
@@ -463,25 +482,32 @@ impl Linux {
         let kind = first.and_then(|m| Some([m.kind.clone()?, m.form.clone()?].join(" ")));
         let now = live
             .in_memory()
-            .row("Cached files", amount("Cached"))
-            .row("Waiting to be written", amount("Dirty"))
-            .row("Shared", amount("Shmem"));
+            .row(tr_later!("Cached files"), amount("Cached"))
+            .row(tr_later!("Waiting to be written"), amount("Dirty"))
+            // Translators: Memory that several programs use together
+            .row(tr_later!("Shared"), amount("Shmem"));
         let mut groups = vec![
-            Group::new("Memory")
-                .row("Installed", (installed > 0).then(|| memory(installed)))
-                .row("Kind", kind),
+            Group::new(tr_later!("Memory"))
+                .row(
+                    tr_later!("memory", "Installed"),
+                    (installed > 0).then(|| memory(installed)),
+                )
+                .row(tr_later!("Kind"), kind),
             now,
         ];
         for (i, module) in modules.into_iter().enumerate() {
             let place = module.place.unwrap_or_else(|| (i + 1).to_string());
             groups.push(
-                Group::new(format!("Module {place}"))
-                    .row("Size", memory(module.size))
-                    .row("Kind", module.kind)
-                    .row("Speed", module.speed.map(|s| format!("{s} MT/s")))
-                    .row("Manufacturer", module.maker)
-                    .row("Part number", module.part)
-                    .private("Serial number", module.serial),
+                Group::new(tr!("Module {place}", place))
+                    .row(tr_later!("Size"), memory(module.size))
+                    .row(tr_later!("Kind"), module.kind)
+                    .row(
+                        tr_later!("Speed"),
+                        module.speed.map(|s| format!("{s} MT/s")),
+                    )
+                    .row(tr_later!("Manufacturer"), module.maker)
+                    .row(tr_later!("Part number"), module.part)
+                    .private(tr_later!("Serial number"), module.serial),
             );
         }
         groups
@@ -518,7 +544,10 @@ impl Linux {
         match self.pci_names(&folder) {
             (Some(name), _) => marketing_name(&name),
             (None, Some(maker)) => maker,
-            _ => self.driver(&folder).unwrap_or_else(|| "Graphics".into()),
+            _ => self
+                .driver(&folder)
+                // Translators: The graphics card of the computer
+                .unwrap_or_else(|| tr!("Graphics").into()),
         }
     }
 
@@ -538,7 +567,7 @@ impl Linux {
             let driver = self.driver(&folder);
             let total = self.number(&format!("{folder}/mem_info_vram_total"));
             let used = self.number(&format!("{folder}/mem_info_vram_used"));
-            let of = total.filter(|t| *t > 0).zip(used);
+            let amounts = total.filter(|t| *t > 0).zip(used);
             let busy = read("gpu_busy_percent").and_then(|b| b.parse::<f64>().ok());
             let busy = busy.map(|b| b / 100.0);
             let ids = read("vendor").zip(read("device"));
@@ -548,18 +577,21 @@ impl Linux {
                 .filter(|_| driver.as_deref() == Some("nvidia"));
             groups.push(
                 Group::new(self.card_name(&card))
-                    .row("Device", name)
-                    .row("Manufacturer", maker)
-                    .row("Driver", driver)
-                    .row("Driver version", number)
-                    .bar("In use", busy.map(percent), busy)
+                    .row(tr_later!("Device"), name)
+                    .row(tr_later!("Manufacturer"), maker)
+                    // Translators: Software for hardware, not a person
+                    .row(tr_later!("Driver"), driver)
+                    .row(tr_later!("Driver version"), number)
+                    // Translators: The share that is used, in percent
+                    .bar(tr_later!("usage", "In use"), busy.map(percent), busy)
                     .bar(
-                        "Memory in use",
-                        of.map(|(all, used)| format!("{} of {}", memory(used), memory(all))),
-                        of.map(|(all, used)| used as f64 / all as f64),
+                        tr_later!("Memory in use"),
+                        amounts.map(|(all, used)| of(memory(used), memory(all))),
+                        amounts.map(|(all, used)| used as f64 / all as f64),
                     )
-                    .row("Bus", self.pci_link(&folder))
-                    .row("ID", ids),
+                    // Translators: What connects the hardware in a computer
+                    .row(tr_later!("Bus"), self.pci_link(&folder))
+                    .row(tr_later!("ID"), ids),
             );
         }
         groups.push(self.vulkan());
@@ -568,7 +600,7 @@ impl Linux {
 
     /// Which drivers there are for Vulkan. They say so in files.
     fn vulkan(&self) -> Group {
-        let mut group = Group::new("Vulkan");
+        let mut group = Group::new(tr_later!("Vulkan"));
         for folder in ["usr/share/vulkan/icd.d", "etc/vulkan/icd.d"] {
             for name in self.list(folder) {
                 let Some(text) = self.read(&format!("{folder}/{name}")) else {
@@ -583,7 +615,7 @@ impl Linux {
                 let name = name.split('.').next().unwrap_or(name);
                 let name = name.strip_suffix("_icd").unwrap_or(name);
                 if group.value(name).is_none() {
-                    group = group.row(name, format!("Vulkan {version}"));
+                    group = group.row(name.to_owned(), format!("Vulkan {version}"));
                 }
             }
         }
@@ -618,24 +650,33 @@ impl Linux {
             let is_inside = ["eDP", "LVDS", "DSI"].iter().any(|k| output.starts_with(k));
             let title = match (&edid.name, is_inside) {
                 (Some(name), _) => name.clone(),
-                (None, true) => "Built-in display".to_owned(),
+                (None, true) => tr!("Built-in display").to_owned(),
                 (None, false) => output.to_owned(),
             };
             let is_on = self.read(&format!("{folder}/enabled")).as_deref() == Some("enabled");
             let maker = (!edid.maker.is_empty()).then(|| maker_of(&edid.maker));
             let size = edid.diagonal().map(|inches| {
                 let (width, height) = edid.size.unwrap_or_default();
-                format!("{inches:.1} inches ({width} × {height} cm)")
+                tr!(
+                    "{size} inches ({width} × {height} cm)",
+                    size = formats::fixed(inches, 1),
+                    width,
+                    height
+                )
             });
             Some(
                 Group::new(title)
-                    .row("Manufacturer", maker)
-                    .row("Native resolution", mode)
-                    .row("Size", size)
-                    .row("Manufactured", edid.year.map(|y| y.to_string()))
-                    .row("Connected to", output.to_owned())
-                    .row("Status", if is_on { "On" } else { "Off" }.to_owned())
-                    .private("Serial number", edid.serial),
+                    .row(tr_later!("Manufacturer"), maker)
+                    .row(tr_later!("Native resolution"), mode)
+                    .row(tr_later!("Size"), size)
+                    // Translators: When a display was made. A year follows
+                    .row(tr_later!("Manufactured"), edid.year.map(|y| y.to_string()))
+                    .row(tr_later!("Connected to"), output.to_owned())
+                    .row(
+                        tr_later!("Status"),
+                        if is_on { tr!("On") } else { tr!("Off") }.to_owned(),
+                    )
+                    .private(tr_later!("Serial number"), edid.serial),
             )
         });
         displays.collect()
@@ -645,9 +686,9 @@ impl Linux {
 
     fn storage(&self, live: &Live) -> Vec<Group> {
         let mut groups = live.volumes(|disk| match &*disk.mount {
-            "/" => "System".to_owned(),
-            "/home" => "Home folders".to_owned(),
-            "/boot" | "/boot/efi" | "/efi" => "Boot".to_owned(),
+            "/" => trc!("disk", "System").to_owned(),
+            "/home" => trc!("disk", "Home folders").to_owned(),
+            "/boot" | "/boot/efi" | "/efi" => trc!("disk", "Boot").to_owned(),
             other => {
                 let name = Path::new(other).file_name();
                 name.map_or(other.to_owned(), |n| n.to_string_lossy().into_owned())
@@ -668,14 +709,14 @@ impl Linux {
             let is_removable = read("removable").as_deref() == Some("1");
             let spins = read("queue/rotational").as_deref() == Some("1");
             let kind = match name.get(..2).unwrap_or_default() {
-                "nv" => "SSD (NVMe)",
-                "mm" => "Memory card",
-                "sr" => "Optical drive",
-                "vd" | "xv" => "Virtual disk",
+                "nv" => tr!("SSD (NVMe)"),
+                "mm" => tr!("Memory card"),
+                "sr" => tr!("Optical drive"),
+                "vd" | "xv" => tr!("Virtual disk"),
                 // They often say that they spin.
-                _ if is_removable => "Removable disk",
-                _ if spins => "Hard disk",
-                _ => "SSD",
+                _ if is_removable => tr!("Removable disk"),
+                _ if spins => tr!("Hard disk"),
+                _ => tr!("SSD"),
             };
             let model = read("device/model").or_else(|| read("device/name"));
             let parts = self.list(&folder).into_iter();
@@ -685,17 +726,20 @@ impl Linux {
                 Some((part, formats::bytes(size * 512)))
             });
             let group = Group::new(model.unwrap_or_else(|| name.clone()))
-                .row("Kind", kind.to_owned())
-                .row("Size", formats::bytes(size))
-                .row("Manufacturer", read("device/vendor").filter(|v| v != "ATA"))
-                .row("Device", name.clone())
+                .row(tr_later!("Kind"), kind.to_owned())
+                .row(tr_later!("Size"), formats::bytes(size))
                 .row(
-                    "Firmware",
+                    tr_later!("Manufacturer"),
+                    read("device/vendor").filter(|v| v != "ATA"),
+                )
+                .row(tr_later!("Device"), name.clone())
+                .row(
+                    tr_later!("Firmware"),
                     read("device/firmware_rev").or_else(|| read("device/rev")),
                 )
-                .private("Serial number", read("device/serial"));
+                .private(tr_later!("Serial number"), read("device/serial"));
             groups.push(parts.fold(group, |group, (part, size)| {
-                group.row(&format!("Partition {part}"), size)
+                group.row(tr!("Partition {name}", name = part), size)
             }));
         }
         groups
@@ -720,22 +764,21 @@ impl Linux {
                 .iter()
                 .any(|f| self.has(&format!("{folder}/{f}")));
             let kind = match (is_wireless, is_real) {
-                (true, _) => "Wi-Fi",
-                (_, true) => "Ethernet",
-                _ if self.has(&format!("{folder}/bridge")) => "Bridge",
-                _ if self.has(&format!("{folder}/tun_flags")) => "VPN or virtual machine",
-                _ if read("type").as_deref() == Some("65534") => "VPN",
-                _ => "Virtual",
+                (true, _) => tr!("Wi-Fi"),
+                (_, true) => tr!("Ethernet"),
+                // Translators: A kind of network connection
+                _ if self.has(&format!("{folder}/bridge")) => tr!("Bridge"),
+                _ if self.has(&format!("{folder}/tun_flags")) => tr!("VPN or virtual machine"),
+                _ if read("type").as_deref() == Some("65534") => tr!("VPN"),
+                _ => trc!("network", "Virtual"),
             };
             let device = format!("{folder}/device");
             let (device_name, maker) = self.pci_names(&device);
             let traffic = live.networks.get(&name).cloned().unwrap_or_default();
             // It is -1 if there is no cable.
-            let speed = read("speed").and_then(|s| s.parse::<u64>().ok());
-            let speed = speed.filter(|s| *s > 0 && *s < 1 << 31).map(|s| match s {
-                1000.. => format!("{} Gbit/s", s as f64 / 1000.0),
-                _ => format!("{s} Mbit/s"),
-            });
+            let speed = read("speed").and_then(|s| s.parse::<u32>().ok());
+            let speed = speed.filter(|s| *s > 0 && *s < 1 << 31);
+            let speed = speed.map(|s| rate(f64::from(s)));
             let signal = signals.lines().find_map(|l| {
                 let rest = l.trim().strip_prefix(&*name)?.strip_prefix(':')?;
                 let level = rest.split_whitespace().nth(2)?.trim_end_matches('.');
@@ -746,30 +789,44 @@ impl Linux {
             let title = device_name.clone().map(|n| marketing_name(&n));
             let group = Group::new(format!("{kind} ({name})"))
                 .row(
-                    "Status",
-                    if is_up { "Connected" } else { "Not connected" }.to_owned(),
+                    tr_later!("Status"),
+                    if is_up {
+                        tr!("Connected")
+                    } else {
+                        tr!("Not connected")
+                    }
+                    .to_owned(),
                 )
-                .private("Addresses", traffic.addresses.join(", "))
-                .private("Router", gateway(&routes, &name))
-                .row("Speed", speed)
-                .row("Signal", signal)
+                .private(tr_later!("Addresses"), traffic.addresses.join(", "))
+                .private(tr_later!("Router"), gateway(&routes, &name))
+                .row(tr_later!("Speed"), speed)
+                // Translators: How strong the Wi-Fi signal is
+                .row(tr_later!("Signal"), signal)
                 .row(
-                    "Received",
+                    trc_later!("bytes", "Received"),
                     is_moving.then(|| formats::bytes(traffic.received)),
                 )
-                .row("Sent", is_moving.then(|| formats::bytes(traffic.sent)))
-                .row("Device", title)
-                .row("Manufacturer", maker)
-                .row("Driver", self.driver(&device))
-                .row("MTU", read("mtu").map(|m| format!("{m} bytes")))
-                .private("MAC address", address);
+                .row(
+                    trc_later!("bytes", "Sent"),
+                    is_moving.then(|| formats::bytes(traffic.sent)),
+                )
+                .row(tr_later!("Device"), title)
+                .row(tr_later!("Manufacturer"), maker)
+                // Translators: Software for hardware, not a person
+                .row(tr_later!("Driver"), self.driver(&device))
+                .row(
+                    tr_later!("MTU"),
+                    read("mtu").and_then(|m| m.parse().ok()).map(mtu),
+                )
+                .private(tr_later!("MAC address"), address);
             found.push((u8::from(!is_up) + 2 * u8::from(!is_real), group));
         }
         found.sort_by_key(|(order, _)| *order);
         let resolv = self.read("etc/resolv.conf").unwrap_or_default();
         let servers = resolv.lines().filter_map(|l| l.strip_prefix("nameserver"));
         let servers: Vec<&str> = servers.map(str::trim).collect();
-        let names = Group::new("DNS").private("DNS servers", servers.join(", "));
+        let names =
+            Group::new(tr_later!("DNS")).private(tr_later!("DNS servers"), servers.join(", "));
         found.into_iter().map(|(_, g)| g).chain([names]).collect()
     }
 
@@ -788,12 +845,20 @@ impl Linux {
                 Some((self.usb.maker(maker), self.usb.device(maker, device)))
             });
             let (maker, device) = known.unwrap_or_default();
-            Group::new(format!("Adapter {name}"))
-                .row("Device", read("product").or(device))
-                .row("Manufacturer", read("manufacturer").or(maker))
-                .row("Driver", self.driver(&format!("{folder}/device")))
-                .row("Interface", name)
-                .private("MAC address", self.read(&format!("{folder}/address")))
+            Group::new(tr!("Adapter {name}", name))
+                .row(tr_later!("Device"), read("product").or(device))
+                .row(tr_later!("Manufacturer"), read("manufacturer").or(maker))
+                .row(
+                    // Translators: Software for hardware, not a person
+                    tr_later!("Driver"),
+                    self.driver(&format!("{folder}/device")),
+                )
+                // Translators: A network interface, such as eth0
+                .row(tr_later!("Interface"), name)
+                .private(
+                    tr_later!("MAC address"),
+                    self.read(&format!("{folder}/address")),
+                )
         });
         adapters.collect()
     }
@@ -820,10 +885,11 @@ impl Linux {
             let device = format!("sys/class/sound/card{number}/device");
             let (device_name, maker) = self.pci_names(&device);
             Group::new(name)
-                .row("Chips", codecs.join(", "))
-                .row("Device", device_name)
-                .row("Manufacturer", maker)
-                .row("Driver", self.driver(&device).unwrap_or(driver))
+                .row(tr_later!("Chips"), codecs.join(", "))
+                .row(tr_later!("Device"), device_name)
+                .row(tr_later!("Manufacturer"), maker)
+                // Translators: Software for hardware, not a person
+                .row(tr_later!("Driver"), self.driver(&device).unwrap_or(driver))
         });
         cards.collect()
     }
@@ -853,25 +919,28 @@ impl Linux {
             };
             let title = read("product").or(table.clone());
             let speed = read("speed").and_then(|s| s.parse::<f64>().ok());
-            let speed = speed.map(|s| match s {
-                1000.0.. => format!("{} Gbit/s", s / 1000.0),
-                _ => format!("{s} Mbit/s"),
-            });
-            Group::new(title.unwrap_or_else(|| "Unknown device".to_owned()))
+            let speed = speed.map(rate);
+            Group::new(title.unwrap_or_else(|| tr!("Unknown device").to_owned()))
                 .row(
-                    "Kind",
+                    tr_later!("Kind"),
                     class
                         .filter(|c| *c != 0xff)
                         .and_then(|c| self.usb.class(c, None)),
                 )
-                .row("Manufacturer", maker_name)
-                .row("Model", table)
-                .row("Speed", speed)
-                .row("Power", read("bMaxPower").filter(|p| p != "0mA"))
-                .row("USB version", read("version"))
-                .row("ID", known.map(|(m, d)| format!("{m:04x}:{d:04x}")))
-                .row("Port", name.clone())
-                .private("Serial number", read("serial"))
+                .row(tr_later!("Manufacturer"), maker_name)
+                // Translators: The model of a computer or a part, such as a product name
+                .row(tr_later!("Model"), table)
+                .row(tr_later!("Speed"), speed)
+                // Translators: Electrical power, such as in watts
+                .row(tr_later!("Power"), read("bMaxPower").filter(|p| p != "0mA"))
+                .row(tr_later!("USB version"), read("version"))
+                .row(
+                    tr_later!("ID"),
+                    known.map(|(m, d)| format!("{m:04x}:{d:04x}")),
+                )
+                // Translators: Where a USB device is plugged in
+                .row(tr_later!("Port"), name.clone())
+                .private(tr_later!("Serial number"), read("serial"))
         });
         devices.collect()
     }
@@ -897,14 +966,18 @@ impl Linux {
             let board = id("subsystem_vendor").and_then(|m| self.pci.maker(m));
             let number = id("vendor").zip(id("device"));
             let title = name.or_else(|| kind.clone());
-            Group::new(title.unwrap_or_else(|| "Unknown device".to_owned()))
-                .row("Kind", kind)
-                .row("Manufacturer", maker)
-                .row("Card manufacturer", board)
-                .row("Driver", self.driver(&device))
-                .row("Link", self.pci_link(&device))
-                .row("ID", number.map(|(m, d)| format!("{m:04x}:{d:04x}")))
-                .row("Address", address)
+            Group::new(title.unwrap_or_else(|| tr!("Unknown device").to_owned()))
+                .row(tr_later!("Kind"), kind)
+                .row(tr_later!("Manufacturer"), maker)
+                .row(tr_later!("Card manufacturer"), board)
+                // Translators: Software for hardware, not a person
+                .row(tr_later!("Driver"), self.driver(&device))
+                .row(tr_later!("connection", "Link"), self.pci_link(&device))
+                .row(
+                    tr_later!("ID"),
+                    number.map(|(m, d)| format!("{m:04x}:{d:04x}")),
+                )
+                .row(tr_later!("Address"), address)
         });
         devices.collect()
     }
@@ -921,19 +994,20 @@ impl Linux {
             let has = |start: &str| handlers.split(' ').any(|h| h.starts_with(start));
             let lower = name.to_lowercase();
             let kind = if lower.contains("touchpad") || lower.contains("trackpad") {
-                "Trackpad"
+                tr!("Trackpad")
             } else if lower.contains("touchscreen") {
-                "Touchscreen"
+                tr!("Touchscreen")
             } else if has("js") {
-                "Game controller"
+                tr!("Game controller")
             } else if has("mouse") {
-                "Mouse"
+                tr!("Mouse")
             } else if has("sysrq") || has("leds") {
-                "Keyboard"
+                tr!("Keyboard")
             } else if has("kbd") {
-                "Buttons"
+                // Translators: An input device with a few buttons, such as the power button
+                tr!("Buttons")
             } else {
-                "Other"
+                tr!("Other")
             };
             let ids = get("I:").unwrap_or_default();
             let id = |name: &str| {
@@ -944,10 +1018,11 @@ impl Linux {
                 Some(match bus {
                     0x03 => "USB",
                     0x05 => "Bluetooth",
-                    0x11 => "Built-in",
-                    0x18 => "Built-in (I²C)",
-                    0x19 => "Motherboard",
-                    0x1c => "Built-in (SPI)",
+                    // Translators: How a device is connected
+                    0x11 => tr!("Built-in"),
+                    0x18 => tr!("Built-in (I²C)"),
+                    0x19 => tr!("Motherboard"),
+                    0x1c => tr!("Built-in (SPI)"),
                     _ => return None,
                 })
             });
@@ -955,10 +1030,10 @@ impl Linux {
             let number = number.filter(|(maker, _)| *maker != "0000");
             Some(
                 Group::new(name)
-                    .row("Kind", kind.to_owned())
-                    .row("Connection", bus.map(str::to_owned))
-                    .row("ID", number.map(|(m, d)| format!("{m}:{d}")))
-                    .private("MAC address", get("U: Uniq=").map(str::to_owned)),
+                    .row(tr_later!("Kind"), kind.to_owned())
+                    .row(tr_later!("Connection"), bus.map(str::to_owned))
+                    .row(tr_later!("ID"), number.map(|(m, d)| format!("{m}:{d}")))
+                    .private(tr_later!("MAC address"), get("U: Uniq=").map(str::to_owned)),
             )
         });
         devices.collect()
@@ -973,15 +1048,26 @@ impl Linux {
             let number = |file: &str| read(file)?.parse::<f64>().ok();
             if read("type").as_deref() != Some("Battery") {
                 let is_on = read("online").map(|o| o != "0");
-                let state = is_on.map(|o| if o { "Connected" } else { "Not connected" });
-                return Group::new(format!("Power supply ({name})"))
-                    .row("Status", state.map(str::to_owned));
+                let state = is_on.map(|o| {
+                    if o {
+                        tr!("Connected")
+                    } else {
+                        tr!("Not connected")
+                    }
+                });
+                let group = Group::new(tr!("Power supply ({name})", name))
+                    .row(tr_later!("Status"), state.map(str::to_owned));
+                return (false, group);
             }
             // A mouse or so has its own.
             let is_of_device = read("scope").as_deref() == Some("Device");
             let level = number("capacity").map(|c| c / 100.0);
             let state = read("status").map(|s| match &*s {
-                "Not charging" => "Plugged in, not charging".to_owned(),
+                "Not charging" => tr!("Plugged in, not charging").to_owned(),
+                "Charging" => tr!("Charging").to_owned(),
+                "Discharging" => tr!("Discharging").to_owned(),
+                "Full" => tr!("Full").to_owned(),
+                "Unknown" => tr!("Unknown").to_owned(),
                 _ => s,
             });
             // Some count energy, others charge.
@@ -990,8 +1076,14 @@ impl Linux {
             let charge = pair("charge_full", "charge_full_design");
             let health = energy.or(charge).map(|(now, new)| now / new);
             let capacity = match (energy, charge) {
-                (Some((now, new)), _) => Some(format!("{:.1} of {:.1} Wh", now / 1e6, new / 1e6)),
-                (_, Some((now, new))) => Some(format!("{:.0} of {:.0} mAh", now / 1e3, new / 1e3)),
+                (Some((now, new)), _) => Some(of(
+                    formats::fixed(now / 1e6, 1),
+                    format!("{} Wh", formats::fixed(new / 1e6, 1)),
+                )),
+                (_, Some((now, new))) => Some(of(
+                    formats::fixed(now / 1e3, 0),
+                    format!("{} mAh", formats::fixed(new / 1e3, 0)),
+                )),
                 _ => None,
             };
             let volts = number("voltage_now").map(|v| v / 1e6);
@@ -999,33 +1091,47 @@ impl Linux {
             let watts = watts.or_else(|| Some(number("current_now")?.abs() / 1e6 * volts?));
             let title = match is_of_device {
                 true => read("model_name").unwrap_or_else(|| name.clone()),
-                false => format!("Battery ({name})"),
+                false => tr!("Battery ({name})", name),
             };
-            Group::new(title)
-                .bar("Level", level.map(percent), level)
-                .row("Status", state)
-                .bar("Health", health.map(percent), health)
-                .row("Full charge capacity", capacity)
+            let group = Group::new(title)
+                // Translators: How full a battery is
+                .bar(tr_later!("Level"), level.map(percent), level)
+                .row(tr_later!("Status"), state)
+                .bar(tr_later!("Health"), health.map(percent), health)
+                .row(tr_later!("Full charge capacity"), capacity)
                 .row(
-                    "Cycle count",
+                    tr_later!("Cycle count"),
                     read("cycle_count").filter(|c| c != "0" && c != "-1"),
                 )
                 .row(
-                    "Power",
-                    watts.filter(|w| *w > 0.05).map(|w| format!("{w:.1} W")),
+                    // Translators: Electrical power, such as in watts
+                    tr_later!("Power"),
+                    watts
+                        .filter(|w| *w > 0.05)
+                        .map(|w| format!("{} W", formats::fixed(w, 1))),
                 )
-                .row("Voltage", volts.map(|v| format!("{v:.2} V")))
-                .row("Technology", read("technology").filter(|t| t != "Unknown"))
-                .row("Manufacturer", read("manufacturer"))
-                .row("Model", read("model_name"))
+                .row(
+                    tr_later!("Voltage"),
+                    volts.map(|v| format!("{} V", formats::fixed(v, 2))),
+                )
+                .row(
+                    // Translators: The chemistry of a battery, such as lithium-ion
+                    tr_later!("Technology"),
+                    read("technology").filter(|t| t != "Unknown"),
+                )
+                .row(tr_later!("Manufacturer"), read("manufacturer"))
+                // Translators: The model of a computer or a part, such as a product name
+                .row(tr_later!("Model"), read("model_name"))
                 .private(
-                    "Serial number",
+                    tr_later!("Serial number"),
                     read("serial_number").filter(|s| !is_filler(s)),
-                )
+                );
+            (!is_of_device, group)
         });
         // What the computer has comes before what is connected to it.
-        let mut supplies: Vec<Group> = supplies.collect();
-        supplies.sort_by_key(|g| !g.title.starts_with("Battery ("));
+        let mut supplies: Vec<(bool, Group)> = supplies.collect();
+        supplies.sort_by_key(|(is_own_battery, _)| !is_own_battery);
+        let mut supplies: Vec<Group> = supplies.into_iter().map(|(_, g)| g).collect();
         // A computer that is always plugged in has nothing to say here.
         if !supplies.iter().any(|g| g.value("Level").is_some()) {
             supplies.clear();
@@ -1055,17 +1161,33 @@ impl Linux {
                             .iter()
                             .find_map(|m| number(&format!("{sensor}_{m}")))
                             .filter(|m| (30_000.0..200_000.0).contains(m));
-                        ("Temperature", celsius(value / 1e3), most.map(|m| value / m))
+                        let name = tr!("Temperature {number}", number = index);
+                        (name, celsius(value / 1e3), most.map(|m| value / m))
                     }
-                    "fan" => ("Fan", format!("{value:.0} rpm"), None),
-                    "power" => ("Power", format!("{:.1} W", value / 1e6), None),
-                    "in" => ("Voltage", format!("{:.2} V", value / 1e3), None),
-                    "curr" => ("Current", format!("{:.2} A", value / 1e3), None),
+                    "fan" => {
+                        // Translators: Revolutions per minute
+                        let speed = tr!("{count} rpm", count = formats::fixed(value, 0));
+                        (tr!("Fan {number}", number = index), speed, None)
+                    }
+                    "power" => (
+                        tr!("Power {number}", number = index),
+                        format!("{} W", formats::fixed(value / 1e6, 1)),
+                        None,
+                    ),
+                    "in" => (
+                        tr!("Voltage {number}", number = index),
+                        format!("{} V", formats::fixed(value / 1e3, 2)),
+                        None,
+                    ),
+                    "curr" => (
+                        tr!("Current {number}", number = index),
+                        format!("{} A", formats::fixed(value / 1e3, 2)),
+                        None,
+                    ),
                     _ => continue,
                 };
                 let label = self.read(&format!("{folder}/{sensor}_label"));
-                let label = label.unwrap_or_else(|| format!("{what} {index}"));
-                group = group.bar(&label, shown, share);
+                group = group.bar(label.unwrap_or(what), shown, share);
             }
             groups.push(group);
         }
@@ -1073,13 +1195,15 @@ impl Linux {
         if groups.iter().all(|g| g.rows.is_empty()) {
             let zones = self.list("sys/class/thermal").into_iter();
             let zones = zones.filter(|z| z.starts_with("thermal_zone"));
-            groups.push(zones.fold(Group::new("Temperatures"), |group, zone| {
-                let folder = format!("sys/class/thermal/{zone}");
-                let value = self.read(&format!("{folder}/temp"));
-                let value = value.and_then(|v| v.parse::<f64>().ok());
-                let label = self.read(&format!("{folder}/type")).unwrap_or(zone);
-                group.row(&label, value.map(|v| celsius(v / 1e3)))
-            }));
+            groups.push(
+                zones.fold(Group::new(tr_later!("Temperatures")), |group, zone| {
+                    let folder = format!("sys/class/thermal/{zone}");
+                    let value = self.read(&format!("{folder}/temp"));
+                    let value = value.and_then(|v| v.parse::<f64>().ok());
+                    let label = self.read(&format!("{folder}/type")).unwrap_or(zone);
+                    group.row(label, value.map(|v| celsius(v / 1e3)))
+                }),
+            );
         }
         groups
     }
@@ -1096,12 +1220,22 @@ impl Linux {
             }
             count => count,
         };
-        Group::new("System")
-            .row("Operating system", get("PRETTY_NAME"))
-            .row("Version", get("VERSION_ID").or_else(|| get("BUILD_ID")))
-            .row("Kernel", self.read("proc/sys/kernel/osrelease"))
-            .row("Kernel build", self.read("proc/sys/kernel/version"))
-            .row("Packages", (installed > 0).then(|| installed.to_string()))
+        Group::new(tr_later!("System"))
+            .row(tr_later!("Operating system"), get("PRETTY_NAME"))
+            .row(
+                tr_later!("Version"),
+                get("VERSION_ID").or_else(|| get("BUILD_ID")),
+            )
+            .row(tr_later!("Kernel"), self.read("proc/sys/kernel/osrelease"))
+            .row(
+                tr_later!("Kernel build"),
+                self.read("proc/sys/kernel/version"),
+            )
+            .row(
+                // Translators: How many software packages are installed
+                tr_later!("Packages"),
+                (installed > 0).then(|| formats::number(installed as f64, 0)),
+            )
     }
 }
 
@@ -1139,13 +1273,17 @@ fn gateway(routes: &str, interface: &str) -> Option<String> {
 /// What the chips that measure something are in
 fn chip_name(name: &str) -> String {
     match name {
-        "coretemp" | "k10temp" | "zenpower" | "cpu_thermal" => format!("Processor ({name})"),
-        "amdgpu" | "nouveau" | "radeon" | "i915" | "xe" => format!("Graphics ({name})"),
-        "nvme" | "drivetemp" => format!("Disk ({name})"),
-        "acpitz" => format!("Motherboard ({name})"),
-        "iwlwifi_1" | "mt7921_phy0" | "ath11k_hwmon" => format!("Wi-Fi ({name})"),
-        "ACAD" | "AC" => format!("Power supply ({name})"),
-        _ if name.starts_with("BAT") => format!("Battery ({name})"),
+        "coretemp" | "k10temp" | "zenpower" | "cpu_thermal" => tr!("Processor ({name})", name),
+        "amdgpu" | "nouveau" | "radeon" | "i915" | "xe" => tr!("Graphics ({name})", name),
+        "nvme" | "drivetemp" => tr!("Disk ({name})", name),
+        "acpitz" => tr!("Motherboard ({name})", name),
+        "iwlwifi_1" | "mt7921_phy0" | "ath11k_hwmon" => tr!("Wi-Fi ({name})", name),
+        "ACAD" | "AC" => tr!("Power supply ({name})", name),
+        _ if name.starts_with("BAT") => tr!("Battery ({name})", name),
         _ => name.to_owned(),
     }
+}
+
+fn mtu(count: u64) -> String {
+    trn!("{count} byte", "{count} bytes", count)
 }

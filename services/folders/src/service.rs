@@ -13,6 +13,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::get;
+use byo_kit::{tr, trn};
 use byo_transfer::door::{Peer, key_of};
 use byo_transfer::names::line;
 use byo_transfer::outside::is_metered;
@@ -189,15 +190,21 @@ impl<W: Work> Service<W> {
             Input::Tell(Tell::Restored(folder, result)) => {
                 let name = self.name_of(&folder);
                 let (title, text) = match result {
-                    Ok(count) => {
-                        let count = byo_kit::formats::count(count, "file");
-                        ("Files Restored", format!("{count} came back to “{name}”."))
-                    }
+                    Ok(count) => (
+                        tr!("Files Restored"),
+                        trn!(
+                            "{count} file came back to “{folder}”.",
+                            "{count} files came back to “{folder}”.",
+                            count,
+                            folder = name
+                        ),
+                    ),
                     Err(e) => (
-                        "The files couldn’t be restored",
-                        format!(
-                            "They are still in the folder “.stversions” in “{name}”: {}",
-                            line(&e, 200)
+                        tr!("The files couldn’t be restored"),
+                        tr!(
+                            "They are still in the folder “.stversions” in “{folder}”: {error}",
+                            folder = name,
+                            error = line(&e, 200)
                         ),
                     ),
                 };
@@ -241,7 +248,7 @@ impl<W: Work> Service<W> {
                 let is_ours = targets.iter().any(|t| id_of(t) == MAIN);
                 let answer = match is_ours {
                     true => self.request(kind.as_str(), &props),
-                    false => Err("There is no such folder.".into()),
+                    false => Err(tr!("There is no such folder.").into()),
                 };
                 let answer =
                     answer.unwrap_or_else(|why| vec![val("error", "failed"), val("text", why)]);
@@ -494,7 +501,7 @@ impl<W: Work> Service<W> {
                 val("kind", "hosted"),
                 val(
                     "name",
-                    format!("Encrypted copy for {}", line(&hosted.name, 60)),
+                    tr!("Encrypted copy for {name}", name = line(&hosted.name, 60)),
                 ),
                 val("device", &*hosted.from),
                 val("quota", hosted.quota.to_string()),
@@ -555,7 +562,7 @@ impl<W: Work> Service<W> {
             }
             let total = seen.status.bytes;
             let props = vec![
-                val("title", format!("Updating “{name}”")),
+                val("title", tr!("Updating “{name}”", name)),
                 val("status", seen.text),
                 val(
                     "done",
@@ -584,10 +591,10 @@ impl<W: Work> Service<W> {
         if kind == "share" {
             let to = get(props, "to").unwrap_or_default().to_owned();
             let may = get(props, "may").unwrap_or("view");
-            let may = May::of(may).ok_or("This isn’t something that people may do.")?;
+            let may = May::of(may).ok_or(tr!("This isn’t something that people may do."))?;
             let path = Path::new(get(props, "path").unwrap_or_default());
             if !path.is_absolute() {
-                return Err("This folder isn’t on this computer.".into());
+                return Err(tr!("This folder isn’t on this computer.").into());
             }
             let id = self
                 .folders
@@ -597,7 +604,7 @@ impl<W: Work> Service<W> {
         }
         let object = id_of(get(props, "folder").unwrap_or_default()).to_owned();
         let what = self.whats.get(&object).cloned();
-        let what = what.ok_or("This folder isn’t shared any more.")?;
+        let what = what.ok_or(tr!("This folder isn’t shared any more."))?;
         let on = get(props, "on") != Some("false");
         let device = id_of(get(props, "device").unwrap_or_default()).to_owned();
         match (kind, &what) {
@@ -632,9 +639,9 @@ impl<W: Work> Service<W> {
             ("store", What::Mine(id)) => {
                 let peer = self
                     .device(&device)
-                    .ok_or("This device isn’t linked any more.")?;
+                    .ok_or(tr!("This device isn’t linked any more."))?;
                 if peer.own {
-                    return Err("Your own devices can keep the folder itself.".into());
+                    return Err(tr!("Your own devices can keep the folder itself.").into());
                 }
                 self.folders.change(|all| {
                     for folder in all.folders.iter_mut().filter(|f| f.id == *id) {
@@ -651,7 +658,8 @@ impl<W: Work> Service<W> {
             })?,
             ("recovery", What::Mine(id)) => {
                 let password = self.work.password(id, &device);
-                let password = password.ok_or("There is no encrypted copy on this device yet.")?;
+                let password =
+                    password.ok_or(tr!("There is no encrypted copy on this device yet."))?;
                 let name = self
                     .device(&device)
                     .map(|p| p.name.clone())
@@ -675,7 +683,7 @@ impl<W: Work> Service<W> {
                     .unwrap_or_default();
                 return Ok(vec![val("paths", self.below(id, seen))]);
             }
-            _ => return Err("This isn’t possible with this folder.".into()),
+            _ => return Err(tr!("This isn’t possible with this folder.").into()),
         }
         self.show();
         Ok(Vec::new())
@@ -710,7 +718,7 @@ impl<W: Work> Service<W> {
         path: Option<&str>,
     ) -> std::result::Result<String, String> {
         if !shared.keep {
-            return Err("This folder can only be opened from afar.".into());
+            return Err(tr!("This folder can only be opened from afar.").into());
         }
         let all = self.folders.all();
         let mut ids = all
@@ -719,18 +727,18 @@ impl<W: Work> Service<W> {
             .map(|f| &f.id)
             .chain(all.kept.iter().map(|k| &k.id));
         if ids.any(|id| *id == shared.id) {
-            return Err("This folder is on this device already.".into());
+            return Err(tr!("This folder is on this device already.").into());
         }
         let peer = self
             .device(from)
-            .ok_or("This device isn’t linked any more.")?;
-        let failed = |e: std::io::Error| format!("The folder can’t be made: {e}.");
+            .ok_or(tr!("This device isn’t linked any more."))?;
+        let failed = |e: std::io::Error| tr!("The folder can’t be made: {error}.", error = e);
         let path = match path {
             Some(path) if Path::new(path).is_absolute() => {
                 fs::create_dir_all(path).map_err(failed)?;
                 PathBuf::from(path)
             }
-            Some(_) => return Err("This folder isn’t on this computer.".into()),
+            Some(_) => return Err(tr!("This folder isn’t on this computer.").into()),
             None => {
                 let synced = self.folders.home().join("Synced");
                 fs::create_dir_all(&synced).map_err(failed)?;
@@ -742,7 +750,9 @@ impl<W: Work> Service<W> {
         // What is in it already would be mixed up with what comes, and sent to all others.
         let mut entries = fs::read_dir(&path).map_err(failed)?;
         if entries.next().is_some() {
-            return Err("There is something in this folder already. Choose an empty one.".into());
+            return Err(
+                tr!("There is something in this folder already. Choose an empty one.").into(),
+            );
         }
         let path = self.folders.check_new(&path)?;
         let kept = Kept {
@@ -787,27 +797,32 @@ impl<W: Work> Service<W> {
         };
         match &new[..] {
             [(key, shared)] => {
-                let title = format!("{who} shared “{}” with you", line(&shared.name, 60));
+                let title = tr!(
+                    "{name} shared “{folder}” with you",
+                    name = who,
+                    folder = line(&shared.name, 60)
+                );
                 let what = match shared.may {
-                    May::Change => "You can open and change it.",
-                    May::Add => "You can open it and add files.",
-                    _ => "You can open it.",
+                    May::Change => tr!("You can open and change it."),
+                    May::Add => tr!("You can open it and add files."),
+                    _ => tr!("You can open it."),
                 };
-                let mut actions = vec![("show", "Show in Files")];
-                actions.extend(shared.keep.then_some(("keep", "Keep on This Device")));
+                let mut actions = vec![("show", tr!("Show in Files"))];
+                actions.extend(shared.keep.then_some(("keep", tr!("Keep on This Device"))));
                 self.note(&format!("a-{key}"), &title, what, &actions);
             }
             some => {
-                let title = format!("{who} shared {} folders with you", some.len());
-                let names: Vec<String> = some
-                    .iter()
-                    .take(5)
-                    .map(|(_, s)| line(&s.name, 60))
-                    .collect();
+                let title = trn!(
+                    "{name} shared {count} folder with you",
+                    "{name} shared {count} folders with you",
+                    some.len(),
+                    name = who
+                );
+                let names: Vec<String> = some.iter().map(|(_, s)| line(&s.name, 60)).collect();
                 self.note(
                     &format!("many-{}", key_of(&[device])),
                     &title,
-                    &names.join(", "),
+                    &byo_kit::formats::names(&names, 5),
                     &[],
                 );
             }
@@ -816,13 +831,18 @@ impl<W: Work> Service<W> {
 
     fn tell_vanished(&mut self, folder: &str, count: u64, since: u64) {
         self.vanished.insert(folder.to_owned(), since);
-        let title = format!("{count} files were deleted from “{}”", self.name_of(folder));
-        let text = "Someone deleted them on another device. They can be restored for 30 days.";
+        let title = trn!(
+            "{count} file was deleted from “{folder}”",
+            "{count} files were deleted from “{folder}”",
+            count,
+            folder = self.name_of(folder)
+        );
+        let text = tr!("Someone deleted them on another device. They can be restored for 30 days.");
         self.note(
             &format!("gone-{folder}"),
             &title,
             text,
-            &[("restore", "Restore")],
+            &[("restore", tr!("Restore"))],
         );
     }
 
@@ -838,8 +858,8 @@ impl<W: Work> Service<W> {
         self.out.page(|page| {
             Alert::new(&title)
                 .text(&text)
-                .button("accept", "Allow")
-                .button("cancel", "Don’t Allow")
+                .button("accept", tr!("Allow"))
+                .button("cancel", tr!("Don’t Allow"))
                 .with("only-people", "true")
                 .put(&format!("host-{key}"), page);
         });
@@ -847,7 +867,7 @@ impl<W: Work> Service<W> {
 
     fn note(&mut self, name: &str, title: &str, body: &str, actions: &[(&str, &str)]) {
         let props = [
-            val("app", "Shared Folders"),
+            val("app", tr!("Shared Folders")),
             val("icon", "sf:folder.badge.person.crop fd:folder-publicshare"),
             val("summary", title),
             val("body", body),
@@ -882,7 +902,7 @@ impl<W: Work> Service<W> {
             }
             ("pause", "sync") => {
                 if let Err(e) = self.pause(name, true) {
-                    self.note("pause", "The folder couldn’t be paused", &e, &[]);
+                    self.note("pause", tr!("The folder couldn’t be paused"), &e, &[]);
                 }
             }
             ("close" | "activate", "note") => self.close_note(name),
@@ -901,7 +921,9 @@ impl<W: Work> Service<W> {
                 };
                 let kept = (what == "keep").then(|| self.keep(&device, &shared, None));
                 match kept {
-                    Some(Err(e)) => self.note("keep", "The folder can’t be kept here", &e, &[]),
+                    Some(Err(e)) => {
+                        self.note("keep", tr!("The folder can’t be kept here"), &e, &[])
+                    }
                     Some(Ok(_)) => self.show(),
                     None => {
                         let mut asked = opening::asked_by(props);

@@ -1,0 +1,254 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "डिस्क"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic इंस्टॉल नहीं है।"
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "restic का इंस्टॉल किया गया संस्करण बहुत पुराना है। संस्करण 0.17 या बाद का ज़रूरी है।"
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "इस स्थान पर कोई बैकअप नहीं है।"
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "बैकअप का उपयोग कोई दूसरा प्रोग्राम कर रहा है।"
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "पासवर्ड इस बैकअप से मेल नहीं खाता।"
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "पर्याप्त जगह नहीं है।"
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "इसे रोका गया।"
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "यह बैकअप में नहीं है।"
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic विफल रहा।"
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic विफल रहा: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "पासवर्ड नहीं पढ़ा जा सकता"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "बैकअप"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "रोका जा रहा है…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "“{name}” की प्रतीक्षा हो रही है…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "तैयारी हो रही है…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "बैकअप लिया जा रहा है ({total} में से चरण {number})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "बैकअप लिया जा रहा है…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "पुराने बैकअप हटाए जा रहे हैं…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "बैकअप की जाँच हो रही है…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "“{name}” की प्रतीक्षा हो रही है"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}” कनेक्टेड नहीं है।"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "नेटवर्क की प्रतीक्षा हो रही है"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "ऐसे नेटवर्क की प्रतीक्षा हो रही है जिसमें डेटा सीमित न हो"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "पावर अडैप्टर की प्रतीक्षा हो रही है"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "स्वचालित बैकअप बंद हैं।"
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "बैकअप पॉज़ किए गए हैं।"
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "अन्य आइटम"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "“{name}” पर बैकअप लिया जा रहा है"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "मेरे डिवाइस"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "बैकअप का पासवर्ड नहीं पढ़ा जा सकता।"
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "{count} दिन से “{name}” पर कोई बैकअप नहीं"
+msgstr[1] "{count} दिन से “{name}” पर कोई बैकअप नहीं"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "“{name}” पर बैकअप नहीं लिया जा सकता"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "“{name}” से {count} पुराना बैकअप ग़ायब हो गया"
+msgstr[1] "“{name}” से {count} पुराने बैकअप ग़ायब हो गए"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "उन्हें वहाँ डिलीट किया गया। 30 दिन तक उन्हें उस डिवाइस पर रीस्टोर किया जा सकता है जो उन्हें स्टोर करता है।"
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "उन्हें “बैकअप” ऐप ने नहीं, किसी और ने डिलीट किया।"
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "डिवाइस अब मौजूद नहीं है।"
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "पासवर्ड सिर्फ़ पहला बैकअप सेटअप करने से पहले चुना जा सकता है।"
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "पासवर्ड सेव नहीं किया जा सकता: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "फ़ोल्डर मौजूद नहीं है।"
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "बैकअप पहले से “{name}” पर जाते हैं।"
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "आइटम बैकअप में नहीं है।"
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "फ़ाइलें रीस्टोर हो रही हैं"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "आपकी फ़ाइलें रीस्टोर हो रही हैं"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "“{name}” को रीस्टोर किया जा रहा है"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "यह व्यक्ति आपसे कनेक्टेड नहीं है।"
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "“{name}” के लिए पहले से स्टोरेज है।"
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "स्टोरेज कम से कम 1 GB होना चाहिए।"
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "बैकअप"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "कैश"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "बिल्ड फ़ाइलें और पैकेज"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "डाउनलोड किए गए कॉम्पोनेंट"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Steam के गेम"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "कंटेनर"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "वर्चुअल मशीन"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "“{name}” इस डिवाइस को स्टोरेज नहीं देता।"
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "“{name}” में अपेक्षित से अलग बैकअप है।"
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "“{name}” पर मौजूद बैकअप ख़राब है।"
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "पासवर्ड में कम से कम {least} वर्ण होने चाहिए।"
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "स्टोर ने {status} जवाब दिया है"

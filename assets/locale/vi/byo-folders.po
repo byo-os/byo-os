@@ -1,0 +1,342 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "Thư mục được chia sẻ"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "Không thể lưu danh sách thư mục: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "Thư mục này trùng lặp một phần với “{folder}”."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "Một dịch vụ khác đang đồng bộ hóa thư mục này."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "Không có ai với tên đó."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "Đây là bản sao của một thư mục trên thiết bị khác. Hãy chia sẻ bản gốc."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing chưa được cài đặt."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "Thư mục dùng chung với người khác cần Syncthing 2.2 trở lên."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Không thể khởi động Syncthing."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "Không thể đọc mật khẩu của bản sao được mã hóa: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "Thiết bị đó không muốn nhận bản sao được mã hóa."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "Không đủ dung lượng cho bản sao được mã hóa ở đó."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "Thiết bị đó không cho phép bản sao được mã hóa."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing không chạy"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "Không thấy thư mục. Đĩa chứa thư mục đã được kết nối chưa?"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "Dung lượng cho bản sao được mã hóa này đã hết."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "Đang đợi “{device}”"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "“{device}” không còn chia sẻ thư mục này. Các tệp ở đây vẫn được giữ."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "Thiết bị không còn chia sẻ thư mục này. Các tệp ở đây vẫn được giữ."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "Đang đợi thiết bị"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "Đang đợi “{device}”, hiện ngoại tuyến"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "Đang đợi thiết bị, hiện ngoại tuyến"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "Thư mục này không tồn tại."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "Đây không phải là thư mục."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "Thư mục chính chứa các tệp riêng tư của ứng dụng. Hãy chọn một thư mục bên trong."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "Thư mục này chứa các tệp riêng tư của ứng dụng."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "Thư mục này thuộc về hệ thống."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "Đường dẫn của thư mục này chứa các ký tự không được hỗ trợ."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "Đã khôi phục tệp"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} tệp đã trở lại “{folder}”."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "Không thể khôi phục các tệp"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "Các tệp vẫn nằm trong thư mục “.stversions” của “{folder}”: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "Không có thư mục nào như vậy."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "Bản sao được mã hóa cho {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "Đang cập nhật “{name}”"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "Không thể cấp quyền này cho mọi người."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "Thư mục này không có trên máy tính này."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "Thư mục này không còn được chia sẻ."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Thiết bị này không còn được liên kết."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "Các thiết bị của chính bạn có thể giữ thư mục gốc."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "Chưa có bản sao được mã hóa nào trên thiết bị này."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "Không thể làm việc này với thư mục này."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "Chỉ có thể mở thư mục này từ xa."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "Thư mục này đã có trên thiết bị này."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "Không thể tạo thư mục: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "Thư mục này đã có nội dung. Hãy chọn một thư mục trống."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} đã chia sẻ “{folder}” với bạn"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "Bạn có thể mở và thay đổi thư mục."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "Bạn có thể mở thư mục và thêm tệp."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "Bạn có thể mở thư mục."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "Giữ trên thiết bị này"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} đã chia sẻ {count} thư mục với bạn"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "{count} tệp đã bị xóa khỏi “{folder}”"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "Có người đã xóa các tệp này trên một thiết bị khác. Bạn có thể khôi phục chúng trong 30 ngày."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "Khôi phục"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "Thư mục được chia sẻ"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "Không thể tạm dừng thư mục"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "Không thể giữ thư mục ở đây"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"Phiếu khôi phục cho “{folder}”\n"
+"\n"
+"Một bản sao được mã hóa của thư mục này nằm trên “{device}”. Phiếu này là cách duy nhất để đọc bản sao đó nếu bạn mất tất cả thiết bị. Hãy cất phiếu ở nơi không ai khác tìm thấy và không để trên cùng thiết bị đó.\n"
+"\n"
+"ID thư mục: {id}\n"
+"Mật khẩu:   {password}\n"
+"\n"
+"Để lấy lại các tệp, hãy sao chép thư mục được mã hóa vào một máy tính có Syncthing rồi chạy lệnh sau trong terminal. Lệnh không hỏi thêm gì khác. Viết mật khẩu không có dấu cách:\n"
+"\n"
+"FOLDER_PASSWORD=<mật khẩu> syncthing decrypt --folder-id={id} --to=<new folder> <thư mục được mã hóa>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "Giữ một bản sao được mã hóa cho {name}?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "Bản sao hiện cần {size} và được dùng tối đa {largest}. Bạn không thể đọc bản sao này và {name} không thể xem bất cứ thứ gì của bạn."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "Đây không phải là thư mục trước đó. Đĩa chứa thư mục đã được kết nối chưa?"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "Không đủ dung lượng trên đĩa này."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Bạn không có quyền thay đổi thư mục này."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing không thể tiếp tục: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "Tạm dừng khi dùng dữ liệu di động"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "Đang khởi động…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "Đang tìm thay đổi"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "Không thể cập nhật {count} mục"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "Chưa có trên các thiết bị khác"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} đang ngoại tuyến"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "Cập nhật lần cuối: {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "Đang tải về {count} mục"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} tệp có hai phiên bản"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "Đã cập nhật"

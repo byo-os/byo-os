@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "“{device}” buna izin vermiyor."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "Diğer aygıt buna izin vermiyor."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "“{device}” bu aygıtı onaylamadı. “{device}” aygıtında Ayarlar’dan onaylayıp yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "Diğer aygıt bu aygıtı onaylamadı. Diğer aygıtta Ayarlar’dan onaylayıp yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "“{device}” aygıtında kimse yanıt vermedi."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "Diğer aygıtta kimse yanıt vermedi."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "“{device}” bunu desteklemiyor."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "Diğer aygıt bunu desteklemiyor."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "“{device}” kilitli."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "Diğer aygıt kilitli."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "“{device}” meşgul."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "Diğer aygıt meşgul."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "“{device}” çevrimdışı."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "Diğer aygıt çevrimdışı."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "“{device}” uykuda."
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "Diğer aygıt uykuda."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "“{device}” ile bağlantı kesildi."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "Diğer aygıtla bağlantı kesildi."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "“{device}” kayıp olarak bildirildiği için ona hiçbir şey gönderilmez."
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "Diğer aygıt kayıp olarak bildirildiği için ona hiçbir şey gönderilmez."
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "Bu uygulamanın diğer aygıtları kullanma izni yok."
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "Bağlı aygıtlar bu bilgisayarda ayarlanmamış."
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "“{device}” aygıtına bağlanılamıyor: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "Diğer aygıta bağlanılamıyor: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "“{device}” aygıtında kimse yanıt vermedi. Yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "Diğer aygıtta kimse yanıt vermedi. Yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "“{device}” kilitli. Kilidini açıp yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "Diğer aygıt kilitli. Kilidini açıp yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "“{device}” meşgul. Birazdan yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "Diğer aygıt meşgul. Biraz sonra yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "“{device}” çevrimdışı. Açık ve bir ağa bağlı olduğundan emin olun."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "Diğer aygıt çevrimdışı. Açık ve bir ağa bağlı olduğundan emin olun."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "“{device}” ile bağlantı kesildi. Yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "Diğer aygıtla bağlantı kesildi. Yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "Bunun için gereken servis çalışmıyor."
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "Bu aygıt henüz buna hazır değil. Biraz sonra yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "Bu artık kullanılamıyor."
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "Ailenizin veya grubunuzun kuralları buna izin vermiyor."
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "Kodun süresi doldu. Diğer aygıtta yeni bir kod oluşturun."
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "Bu kod daha önce kullanıldı. Diğer aygıtta yeni bir kod oluşturun."
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "Bu kod yanlış. Denetleyip yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "Kod çok fazla kez yanlış girildi. Diğer aygıtta yeni bir kod oluşturun."
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "Bu kod başka bir şey için. Kendi aygıtlarınızın kodları ile kişilerin kodları farklıdır."
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "Numaralar eşleşmediği için bağlantı kurulmadı. Bu ağdaki biri araya giriyor olabilir."
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "Diğer aygıtta bundan vazgeçildi."
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "Bu aygıta zaten bağlısınız."
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "Bu kod bu aygıta ait. Kodu diğerinde girin."
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "İki aygıt da zaten ayarlanmış. Birinde “Bu Aygıtı Kaldır…”ı seçip yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "İki aygıt da henüz ayarlanmamış. Birinde “Bu Aygıtı Ayarla…”yı seçip yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "Kısa kodlar yalnızca aynı ağda, sunucu olmadan çalışır. QR kodunu veya metnini kullanın."
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "Bu, gönderilemeyecek kadar büyük."
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "Sunucuda bunun için yer kalmadı."
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "Bu ad kullanılamaz. Başka bir ad seçin."
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "Bu ad başkasına ait. Başka bir ad seçin."
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "Bu sunucu davet gerektiriyor. Sunucuyu işleten kişiye sorun."
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "Bu adres kimseye ait değil. Denetleyip yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "Bu adres öncekinden farklı birine ait. Bunun doğru olup olmadığını kişiye sorun."
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "Bu kişi sizi güvenilen kişi olarak seçmemiş."
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "Önce uzaktan erişim için bir parola öbeği seçin."
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "Oradaki kişi o aygıtın yöneticisi değil."
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "Bu aygıt onu yönetmenize izin vermiyor."
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "Önce bir yetişkinin buna izin vermesi gerekir. Yetişkinlere soruldu."
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "Bu parolayı tahmin etmek çok kolay. Daha uzun bir parola seçin."
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "Adres veya parola yanlış. İkisini de denetleyip yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "Bu sunucu parolayla girişe izin vermiyor."
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "Tek düzenleyen sizsiniz. Önce başka birini düzenleyen yapın."
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "Aygıtlarınızdan biri bunu reddetti."
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "Bunu açabilecek uygulama yok."
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "Diğer aygıtta BYO/OS’nin farklı bir sürümü var. İkisini de güncelleyip yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "Bir sorun oluştu. Yeniden deneyin."
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "Diğer aygıt yanıt vermiyor."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "“{device}” yanıt vermiyor."

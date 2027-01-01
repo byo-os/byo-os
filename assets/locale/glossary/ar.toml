@@ -1,0 +1,1431 @@
+# Sources used:
+# - https://support.apple.com/ar-ae/guide/mac-help/mchlp2919/mac (Mac User Guide, contents)
+# - https://support.apple.com/ar-ae/102650 (Mac keyboard shortcuts)
+# - Microsoft Arabic Style Guide, https://download.microsoft.com/download/5/6/d/56d1774f-ac3f-4ad9-80af-a6dfd5df419d/ara-sau-StyleGuide.pdf
+# - https://gitlab.gnome.org/GNOME/{nautilus,gtk,gnome-control-center,gnome-text-editor,gnome-software} (po/ar.po)
+
+language = "ar"
+name = "العربية"
+
+[style]
+address = "Modern Standard Arabic. Address the user directly; masculine singular imperative in instructions (“افتح”, not “قم بفتح”), or impersonal with a verbal noun. Menu items and buttons are verbal nouns: “حفظ”, “إلغاء”, not “احفظ”"
+capitals = "Arabic has no capitals; ignore English Title Case. Never stretch words with tatweel"
+quotes = "Straight \"…\", as Apple and Microsoft do (some Linux software uses « »)"
+punctuation = "Arabic comma ، semicolon ؛ question mark ؟. No space before them or before a colon. “…” as in English, no space before it. Period only after whole sentences"
+numbers = "Western digits 0–9, not ٠–٩. Units in Arabic or Latin as the program writes them: “12 MB”, “50%”"
+latin = "Brand, product and protocol names stay in Latin letters (Wi-Fi, Bluetooth, PDF, Git), with a space around them. Don’t attach ال, و or ب to a Latin name or to {name}: put an Arabic noun first (“تطبيق {name}”, “ملف PDF”). Don’t add direction marks"
+plurals = "Six forms (zero, one, two, few 3–10, many 11–99, other). Zero, one and two are usually words without a digit (“لا توجد عناصر”, “عنصر واحد”, “عنصران”); 3–10 take the plural, 11–99 the singular accusative (“{n} عنصرًا”), other the singular (“{n} عنصر”)"
+gender = "Masculine is the generic form. A name put in has an unknown gender: start with its noun (“التطبيق {name}”) so that the verb agrees with that"
+other = "Don’t translate “your” each time with “الخاص بك”: use the suffix ـك or leave it out. Don’t write “تم + verbal noun” where a passive or noun is enough. Feature and app names may go in quotes in a sentence. No diacritics except where a word would be misread"
+plural_forms = "nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);"
+
+[[term]]
+en = "File"
+to = "ملف"
+
+[[term]]
+en = "Edit"
+to = "تحرير"
+avoid = ["تعديل"]
+note = "Menu title; Apple uses تحرير, also for the verb “edit”"
+
+[[term]]
+en = "View"
+to = "عرض"
+
+[[term]]
+en = "Window"
+to = "نافذة"
+
+[[term]]
+en = "Help"
+to = "مساعدة"
+
+[[term]]
+en = "Go"
+to = "انتقال"
+avoid = ["اذهب"]
+
+[[term]]
+en = "Folder"
+to = "مجلد"
+avoid = ["دليل"]
+
+[[term]]
+en = "Document"
+to = "مستند"
+avoid = ["وثيقة"]
+
+[[term]]
+en = "Desktop"
+to = "سطح المكتب"
+
+[[term]]
+en = "Dock"
+to = "شريط الأيقونات"
+avoid = ["المرسى"]
+note = "Apple’s term for the Dock"
+
+[[term]]
+en = "Taskbar"
+to = "شريط المهام"
+
+[[term]]
+en = "Menu"
+to = "قائمة"
+note = "feminine; plural قوائم"
+
+[[term]]
+en = "Menu bar"
+to = "شريط القوائم"
+
+[[term]]
+en = "Toolbar"
+to = "شريط الأدوات"
+
+[[term]]
+en = "Sidebar"
+to = "الشريط الجانبي"
+
+[[term]]
+en = "Tab"
+to = "علامة تبويب"
+avoid = ["لسان"]
+note = "plural علامات التبويب"
+
+[[term]]
+en = "Button"
+to = "زر"
+note = "plural أزرار"
+
+[[term]]
+en = "Checkbox"
+to = "خانة اختيار"
+avoid = ["مربع تأشير"]
+
+[[term]]
+en = "Slider"
+to = "شريط تمرير القيمة"
+avoid = ["منزلقة"]
+note = "“شريط التمرير” is the scroll bar; in running text “مؤشر” or “شريط” with what it sets is often enough"
+
+[[term]]
+en = "Field"
+to = "حقل"
+avoid = ["خانة"]
+
+[[term]]
+en = "Dialog"
+to = "مربع حوار"
+
+[[term]]
+en = "Notification"
+to = "إشعار"
+avoid = ["تبليغ"]
+note = "plural إشعارات"
+
+[[term]]
+en = "Alert"
+to = "تنبيه"
+
+[[term]]
+en = "Shortcut"
+to = "اختصار"
+note = "plural اختصارات; of the keyboard: اختصار لوحة المفاتيح"
+
+[[term]]
+en = "Setting"
+to = "إعداد"
+
+[[term]]
+en = "Settings"
+to = "الإعدادات"
+
+[[term]]
+en = "Defaults"
+to = "الافتراضيات"
+note = "Restore Defaults: “استعادة الإعدادات الافتراضية”"
+
+[[term]]
+en = "Preferences"
+to = "التفضيلات"
+
+[[term]]
+en = "Appearance"
+to = "المظهر"
+
+[[term]]
+en = "Theme"
+to = "السمة"
+avoid = ["الثيم"]
+
+[[term]]
+en = "Accent color"
+to = "لون التمييز"
+
+[[term]]
+en = "Wallpaper"
+to = "خلفية الشاشة"
+
+[[term]]
+en = "Icon"
+to = "أيقونة"
+avoid = ["رمز"]
+note = "feminine"
+
+[[term]]
+en = "Font"
+to = "خط"
+avoid = ["فونت"]
+note = "plural خطوط"
+
+[[term]]
+en = "Typeface"
+to = "محرف"
+
+[[term]]
+en = "Bold"
+to = "عريض"
+avoid = ["سميك"]
+
+[[term]]
+en = "Italic"
+to = "مائل"
+
+[[term]]
+en = "Underline"
+to = "تسطير"
+avoid = ["تحته خط"]
+
+[[term]]
+en = "Clipboard"
+to = "الحافظة"
+
+[[term]]
+en = "Cut"
+to = "قص"
+
+[[term]]
+en = "Copy"
+to = "نسخ"
+
+[[term]]
+en = "Paste"
+to = "لصق"
+
+[[term]]
+en = "Undo"
+to = "تراجع"
+
+[[term]]
+en = "Redo"
+to = "إعادة"
+note = "in menus “إعادة”; the opposite of تراجع"
+
+[[term]]
+en = "Select"
+to = "تحديد"
+avoid = ["اختيار"]
+
+[[term]]
+en = "Select All"
+to = "تحديد الكل"
+
+[[term]]
+en = "Find"
+to = "بحث"
+note = "verbal noun, as Search"
+
+[[term]]
+en = "Replace"
+to = "استبدال"
+
+[[term]]
+en = "Search"
+to = "بحث"
+
+[[term]]
+en = "Filter"
+to = "تصفية"
+avoid = ["فلترة"]
+
+[[term]]
+en = "Sort"
+to = "فرز"
+
+[[term]]
+en = "Delete"
+to = "حذف"
+avoid = ["مسح"]
+
+[[term]]
+en = "Remove"
+to = "إزالة"
+note = "from a list; the item stays. Not حذف"
+
+[[term]]
+en = "Move to Trash"
+to = "نقل إلى سلة المهملات"
+
+[[term]]
+en = "Trash"
+to = "سلة المهملات"
+avoid = ["المحذوفات", "سلة المحذوفات"]
+
+[[term]]
+en = "Empty Trash"
+to = "تفريغ سلة المهملات"
+
+[[term]]
+en = "Restore"
+to = "استعادة"
+
+[[term]]
+en = "Rename"
+to = "إعادة تسمية"
+
+[[term]]
+en = "Duplicate"
+to = "تكرار"
+note = "“make a copy”, as macOS; for the Duplicate command"
+
+[[term]]
+en = "New"
+to = "جديد"
+note = "agrees with the noun: جديدة for feminine"
+
+[[term]]
+en = "Open"
+to = "فتح"
+
+[[term]]
+en = "Open With"
+to = "فتح باستخدام"
+
+[[term]]
+en = "Close"
+to = "إغلاق"
+avoid = ["غلق"]
+
+[[term]]
+en = "Save"
+to = "حفظ"
+
+[[term]]
+en = "Save As…"
+to = "حفظ باسم…"
+
+[[term]]
+en = "Don't Save"
+to = "عدم الحفظ"
+
+[[term]]
+en = "Cancel"
+to = "إلغاء"
+
+[[term]]
+en = "OK"
+to = "موافق"
+avoid = ["حسنًا"]
+
+[[term]]
+en = "Done"
+to = "تم"
+
+[[term]]
+en = "Apply"
+to = "تطبيق"
+note = "same word as “app”; on a button it is clear"
+
+[[term]]
+en = "Add"
+to = "إضافة"
+
+[[term]]
+en = "Create"
+to = "إنشاء"
+
+[[term]]
+en = "Continue"
+to = "متابعة"
+avoid = ["استمرار"]
+
+[[term]]
+en = "Skip"
+to = "تخطي"
+
+[[term]]
+en = "Back"
+to = "رجوع"
+avoid = ["خلف"]
+
+[[term]]
+en = "Next"
+to = "التالي"
+
+[[term]]
+en = "Previous"
+to = "السابق"
+
+[[term]]
+en = "Quit"
+to = "إنهاء"
+avoid = ["خروج"]
+note = "quit an app; “تسجيل الخروج” is only Log Out"
+
+[[term]]
+en = "Force Quit"
+to = "فرض الإنهاء"
+avoid = ["إنهاء إجباري"]
+
+[[term]]
+en = "Restart"
+to = "إعادة التشغيل"
+
+[[term]]
+en = "Shut Down"
+to = "إيقاف التشغيل"
+
+[[term]]
+en = "Sleep"
+to = "إسبات"
+avoid = ["نوم"]
+
+[[term]]
+en = "Lock Screen"
+to = "قفل الشاشة"
+
+[[term]]
+en = "Log In"
+to = "تسجيل الدخول"
+
+[[term]]
+en = "Log Out"
+to = "تسجيل الخروج"
+
+[[term]]
+en = "User"
+to = "مستخدم"
+
+[[term]]
+en = "Account"
+to = "حساب"
+
+[[term]]
+en = "Administrator"
+to = "مسؤول"
+avoid = ["إداري", "مدير النظام"]
+
+[[term]]
+en = "Guest"
+to = "ضيف"
+
+[[term]]
+en = "Password"
+to = "كلمة السر"
+note = "Apple’s term; “كلمة المرور” (Windows, Android) is to be avoided for consistency"
+
+[[term]]
+en = "Passkey"
+to = "مفتاح المرور"
+
+[[term]]
+en = "Username"
+to = "اسم المستخدم"
+
+[[term]]
+en = "Email"
+to = "البريد الإلكتروني"
+
+[[term]]
+en = "Email address"
+to = "عنوان البريد الإلكتروني"
+
+[[term]]
+en = "Mailbox"
+to = "صندوق البريد"
+
+[[term]]
+en = "Inbox"
+to = "الوارد"
+avoid = ["صندوق الوارد"]
+
+[[term]]
+en = "Drafts"
+to = "المسودات"
+
+[[term]]
+en = "Sent"
+to = "المرسل"
+note = "the mailbox of sent mail; “المُرسِل” (with damma and kasra) is the sender"
+
+[[term]]
+en = "Junk"
+to = "البريد غير الهام"
+avoid = ["سبام"]
+
+[[term]]
+en = "Attachment"
+to = "مرفق"
+note = "plural مرفقات"
+
+[[term]]
+en = "Reply"
+to = "رد"
+
+[[term]]
+en = "Forward"
+to = "إعادة توجيه"
+avoid = ["تحويل", "أمام"]
+
+[[term]]
+en = "Message"
+to = "رسالة"
+note = "feminine; plural رسائل"
+
+[[term]]
+en = "Chat"
+to = "دردشة"
+avoid = ["محادثة فورية"]
+
+[[term]]
+en = "Contact"
+to = "جهة اتصال"
+note = "feminine; plural جهات الاتصال"
+
+[[term]]
+en = "Group"
+to = "مجموعة"
+
+[[term]]
+en = "Invite"
+to = "دعوة"
+
+[[term]]
+en = "Share"
+to = "مشاركة"
+
+[[term]]
+en = "Shared"
+to = "مشترك"
+
+[[term]]
+en = "Link"
+to = "رابط"
+avoid = ["وصلة"]
+note = "address. a link to an address"
+
+[[term]]
+en = "Link"
+to = "ربط"
+note = "verb: devices. verb: to link two devices"
+
+[[term]]
+en = "Device"
+to = "جهاز"
+note = "plural أجهزة"
+
+[[term]]
+en = "Computer"
+to = "كمبيوتر"
+avoid = ["حاسوب"]
+note = "Apple and Microsoft say كمبيوتر"
+
+[[term]]
+en = "Phone"
+to = "هاتف"
+avoid = ["جوال"]
+
+[[term]]
+en = "Tablet"
+to = "جهاز لوحي"
+
+[[term]]
+en = "Display"
+to = "شاشة العرض"
+note = "the monitor"
+
+[[term]]
+en = "Screen"
+to = "الشاشة"
+
+[[term]]
+en = "Resolution"
+to = "الدقة"
+avoid = ["الميز"]
+
+[[term]]
+en = "Brightness"
+to = "السطوع"
+
+[[term]]
+en = "Battery"
+to = "البطارية"
+
+[[term]]
+en = "Charging"
+to = "الشحن"
+
+[[term]]
+en = "Power"
+to = "الطاقة"
+
+[[term]]
+en = "Network"
+to = "شبكة"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+avoid = ["واي فاي"]
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+note = "in Latin letters, as Apple writes it"
+
+[[term]]
+en = "Connect"
+to = "اتصال"
+
+[[term]]
+en = "Disconnect"
+to = "قطع الاتصال"
+
+[[term]]
+en = "Connected"
+to = "متصل"
+
+[[term]]
+en = "Offline"
+to = "غير متصل"
+
+[[term]]
+en = "Airplane mode"
+to = "نمط الطيران"
+avoid = ["وضع الطائرة"]
+
+[[term]]
+en = "Hotspot"
+to = "نقطة اتصال"
+
+[[term]]
+en = "Router"
+to = "موجه"
+note = "“الراوتر” is colloquial"
+
+[[term]]
+en = "Server"
+to = "خادم"
+avoid = ["سيرفر"]
+
+[[term]]
+en = "Address"
+to = "عنوان"
+
+[[term]]
+en = "Port"
+to = "منفذ"
+
+[[term]]
+en = "Proxy"
+to = "وكيل"
+avoid = ["بروكسي"]
+
+[[term]]
+en = "Firewall"
+to = "جدار الحماية"
+
+[[term]]
+en = "Permission"
+to = "إذن"
+avoid = ["تصريح"]
+note = "plural أذونات"
+
+[[term]]
+en = "Allow"
+to = "سماح"
+
+[[term]]
+en = "Don't Allow"
+to = "عدم السماح"
+
+[[term]]
+en = "Allow Once"
+to = "السماح مرة واحدة"
+
+[[term]]
+en = "Block"
+to = "حظر"
+avoid = ["حجب"]
+
+[[term]]
+en = "Privacy"
+to = "الخصوصية"
+
+[[term]]
+en = "Security"
+to = "الأمن"
+avoid = ["الأمان"]
+note = "“الخصوصية والأمن” as on macOS"
+
+[[term]]
+en = "Encryption"
+to = "التشفير"
+avoid = ["التعمية"]
+
+[[term]]
+en = "Encrypted"
+to = "مشفر"
+
+[[term]]
+en = "Certificate"
+to = "شهادة"
+
+[[term]]
+en = "Key"
+to = "مفتاح"
+
+[[term]]
+en = "Fingerprint"
+to = "بصمة"
+note = "of a key or a finger"
+
+[[term]]
+en = "Update"
+to = "تحديث"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "تحديث"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "تثبيت"
+avoid = ["تنصيب"]
+
+[[term]]
+en = "Uninstall"
+to = "إلغاء التثبيت"
+avoid = ["إزالة التنصيب"]
+
+[[term]]
+en = "Version"
+to = "الإصدار"
+avoid = ["النسخة"]
+
+[[term]]
+en = "Download"
+to = "تنزيل"
+avoid = ["تحميل"]
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "تنزيل"
+avoid = ["تحميل"]
+note = "verb. “تحميل” is loading and uploading; never for download"
+
+[[term]]
+en = "Upload"
+to = "رفع"
+avoid = ["تحميل"]
+
+[[term]]
+en = "Downloads"
+to = "التنزيلات"
+
+[[term]]
+en = "Sync"
+to = "مزامنة"
+
+[[term]]
+en = "Backup"
+to = "نسخة احتياطية"
+
+[[term]]
+en = "Back Up"
+to = "نسخ احتياطي"
+
+[[term]]
+en = "Disk"
+to = "قرص"
+
+[[term]]
+en = "Drive"
+to = "محرك أقراص"
+note = "USB drive: “محرك USB”"
+
+[[term]]
+en = "Volume"
+to = "وحدة تخزين"
+note = "on a disk. a volume on a disk"
+
+[[term]]
+en = "Volume"
+to = "مستوى الصوت"
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "قسم"
+
+[[term]]
+en = "Format"
+to = "تهيئة"
+avoid = ["فورمات"]
+
+[[term]]
+en = "Erase"
+to = "مسح"
+
+[[term]]
+en = "Mount"
+to = "تركيب"
+note = "mount a volume"
+
+[[term]]
+en = "Eject"
+to = "إخراج"
+
+[[term]]
+en = "Storage"
+to = "التخزين"
+
+[[term]]
+en = "Memory"
+to = "الذاكرة"
+
+[[term]]
+en = "Processor"
+to = "المعالج"
+
+[[term]]
+en = "Graphics"
+to = "الرسومات"
+
+[[term]]
+en = "Process"
+to = "عملية"
+
+[[term]]
+en = "Task"
+to = "مهمة"
+note = "plural مهام"
+
+[[term]]
+en = "App"
+to = "تطبيق"
+avoid = ["برنامج"]
+
+[[term]]
+en = "Application"
+to = "تطبيق"
+
+[[term]]
+en = "Service"
+to = "خدمة"
+
+[[term]]
+en = "Component"
+to = "مكون"
+
+[[term]]
+en = "Extension"
+to = "ملحق"
+avoid = ["امتداد"]
+note = "browser or system extension; a file name extension is “لاحقة الملف”"
+
+[[term]]
+en = "Browser"
+to = "المتصفح"
+
+[[term]]
+en = "Website"
+to = "موقع ويب"
+avoid = ["موقع الوِب"]
+
+[[term]]
+en = "Web page"
+to = "صفحة ويب"
+
+[[term]]
+en = "Bookmark"
+to = "علامة مرجعية"
+avoid = ["إشارة مرجعية"]
+
+[[term]]
+en = "History"
+to = "المحفوظات"
+avoid = ["التأريخ"]
+note = "browsing history"
+
+[[term]]
+en = "Private window"
+to = "نافذة خاصة"
+
+[[term]]
+en = "Cookie"
+to = "ملف تعريف الارتباط"
+avoid = ["كعكة"]
+note = "“cookies”: ملفات تعريف الارتباط"
+
+[[term]]
+en = "Reload"
+to = "إعادة تحميل"
+
+[[term]]
+en = "Home page"
+to = "الصفحة الرئيسية"
+
+[[term]]
+en = "Address bar"
+to = "شريط العنوان"
+
+[[term]]
+en = "Terminal"
+to = "طرفية"
+note = "the app “Terminal” is “الطرفية”"
+
+[[term]]
+en = "Command"
+to = "أمر"
+
+[[term]]
+en = "Console"
+to = "وحدة التحكم"
+
+[[term]]
+en = "Log"
+to = "سجل"
+
+[[term]]
+en = "Error"
+to = "خطأ"
+
+[[term]]
+en = "Warning"
+to = "تحذير"
+
+[[term]]
+en = "Crash"
+to = "تعطل"
+avoid = ["انهيار"]
+
+[[term]]
+en = "Report"
+to = "تقرير"
+
+[[term]]
+en = "Feedback"
+to = "ملاحظات"
+avoid = ["تغذية راجعة"]
+note = "Feedback Assistant: “مساعد الملاحظات”"
+
+[[term]]
+en = "License"
+to = "ترخيص"
+avoid = ["رخصة"]
+
+[[term]]
+en = "Source code"
+to = "الكود المصدري"
+avoid = ["الشفرة المصدرية"]
+
+[[term]]
+en = "Repository"
+to = "مستودع"
+
+[[term]]
+en = "Branch"
+to = "فرع"
+
+[[term]]
+en = "Commit"
+to = "إيداع"
+
+[[term]]
+en = "Merge"
+to = "دمج"
+
+[[term]]
+en = "Conflict"
+to = "تعارض"
+
+[[term]]
+en = "Container"
+to = "حاوية"
+
+[[term]]
+en = "Virtual machine"
+to = "جهاز ظاهري"
+avoid = ["آلة افتراضية"]
+
+[[term]]
+en = "Image"
+to = "صورة"
+note = "of a container or disk. image of a disk or container: “صورة القرص”"
+
+[[term]]
+en = "Snapshot"
+to = "لقطة"
+note = "of a system state"
+
+[[term]]
+en = "Photo"
+to = "صورة"
+
+[[term]]
+en = "Picture"
+to = "صورة"
+
+[[term]]
+en = "Image"
+to = "صورة"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "فيديو"
+
+[[term]]
+en = "Album"
+to = "ألبوم"
+
+[[term]]
+en = "Camera"
+to = "الكاميرا"
+
+[[term]]
+en = "Microphone"
+to = "الميكروفون"
+
+[[term]]
+en = "Screenshot"
+to = "لقطة شاشة"
+
+[[term]]
+en = "Screen recording"
+to = "تسجيل الشاشة"
+
+[[term]]
+en = "Record"
+to = "تسجيل"
+
+[[term]]
+en = "Recording"
+to = "تسجيل"
+
+[[term]]
+en = "Crop"
+to = "اقتصاص"
+avoid = ["قص"]
+note = "“قص” is Cut"
+
+[[term]]
+en = "Rotate"
+to = "تدوير"
+
+[[term]]
+en = "Flip"
+to = "قلب"
+
+[[term]]
+en = "Zoom In"
+to = "تكبير"
+
+[[term]]
+en = "Zoom Out"
+to = "تصغير"
+
+[[term]]
+en = "Full Screen"
+to = "ملء الشاشة"
+
+[[term]]
+en = "Play"
+to = "تشغيل"
+
+[[term]]
+en = "Pause"
+to = "إيقاف مؤقت"
+
+[[term]]
+en = "Stop"
+to = "إيقاف"
+
+[[term]]
+en = "Mute"
+to = "كتم الصوت"
+
+[[term]]
+en = "Playlist"
+to = "قائمة تشغيل"
+
+[[term]]
+en = "Episode"
+to = "حلقة"
+
+[[term]]
+en = "Podcast"
+to = "بودكاست"
+
+[[term]]
+en = "Audiobook"
+to = "كتاب صوتي"
+
+[[term]]
+en = "Chapter"
+to = "فصل"
+
+[[term]]
+en = "Feed"
+to = "تغذية"
+avoid = ["خلاصة"]
+note = "RSS: “تغذية RSS”"
+
+[[term]]
+en = "Article"
+to = "مقالة"
+
+[[term]]
+en = "Book"
+to = "كتاب"
+
+[[term]]
+en = "Dictionary"
+to = "قاموس"
+
+[[term]]
+en = "Translation"
+to = "ترجمة"
+
+[[term]]
+en = "Calendar"
+to = "التقويم"
+
+[[term]]
+en = "Event"
+to = "حدث"
+note = "plural أحداث"
+
+[[term]]
+en = "Reminder"
+to = "تذكير"
+
+[[term]]
+en = "Due date"
+to = "تاريخ الاستحقاق"
+
+[[term]]
+en = "List"
+to = "قائمة"
+
+[[term]]
+en = "Note"
+to = "ملاحظة"
+
+[[term]]
+en = "Spreadsheet"
+to = "جدول بيانات"
+
+[[term]]
+en = "Table"
+to = "جدول"
+
+[[term]]
+en = "Row"
+to = "صف"
+
+[[term]]
+en = "Column"
+to = "عمود"
+
+[[term]]
+en = "Cell"
+to = "خلية"
+
+[[term]]
+en = "Page"
+to = "صفحة"
+
+[[term]]
+en = "Print"
+to = "طباعة"
+
+[[term]]
+en = "Printer"
+to = "طابعة"
+
+[[term]]
+en = "Scanner"
+to = "ماسحة ضوئية"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "الموقع"
+
+[[term]]
+en = "Map"
+to = "خريطة"
+
+[[term]]
+en = "Directions"
+to = "الاتجاهات"
+
+[[term]]
+en = "Weather"
+to = "الطقس"
+
+[[term]]
+en = "Forecast"
+to = "توقعات الطقس"
+
+[[term]]
+en = "Temperature"
+to = "درجة الحرارة"
+
+[[term]]
+en = "Language"
+to = "اللغة"
+
+[[term]]
+en = "Region"
+to = "المنطقة"
+
+[[term]]
+en = "Time zone"
+to = "المنطقة الزمنية"
+
+[[term]]
+en = "Keyboard"
+to = "لوحة المفاتيح"
+
+[[term]]
+en = "Keyboard layout"
+to = "تخطيط لوحة المفاتيح"
+
+[[term]]
+en = "Input method"
+to = "طريقة الإدخال"
+
+[[term]]
+en = "Mouse"
+to = "الماوس"
+avoid = ["الفأرة"]
+
+[[term]]
+en = "Trackpad"
+to = "لوحة التعقب"
+avoid = ["لوحة اللمس"]
+
+[[term]]
+en = "Pointer"
+to = "المؤشر"
+
+[[term]]
+en = "Scroll"
+to = "تمرير"
+
+[[term]]
+en = "Scroll bar"
+to = "شريط التمرير"
+
+[[term]]
+en = "Click"
+to = "نقرة"
+note = "verb: نقر. The interface says choose (اختيار) rather than click"
+
+[[term]]
+en = "Double-click"
+to = "نقر مزدوج"
+
+[[term]]
+en = "Drag"
+to = "سحب"
+
+[[term]]
+en = "Drop"
+to = "إفلات"
+
+[[term]]
+en = "Accessibility"
+to = "تسهيلات الاستخدام"
+avoid = ["إمكانية الوصول"]
+
+[[term]]
+en = "Contrast"
+to = "التباين"
+
+[[term]]
+en = "Dark"
+to = "داكن"
+note = "appearance: “داكن” (masculine, with المظهر)"
+
+[[term]]
+en = "Light"
+to = "فاتح"
+
+[[term]]
+en = "Automatic"
+to = "تلقائي"
+
+[[term]]
+en = "On"
+to = "تشغيل"
+note = "a switch that is on: “مُشغَّل”"
+
+[[term]]
+en = "Off"
+to = "إيقاف"
+note = "a switch that is off: “متوقف”"
+
+[[term]]
+en = "Enabled"
+to = "مفعل"
+avoid = ["ممكّن"]
+
+[[term]]
+en = "Disabled"
+to = "معطل"
+
+[[term]]
+en = "None"
+to = "بلا"
+avoid = ["لا شيء"]
+
+[[term]]
+en = "All"
+to = "الكل"
+
+[[term]]
+en = "Other"
+to = "أخرى"
+note = "“آخر” with a masculine noun"
+
+[[term]]
+en = "Unknown"
+to = "غير معروف"
+
+[[term]]
+en = "Untitled"
+to = "بدون عنوان"
+
+[[term]]
+en = "Loading…"
+to = "جارٍ التحميل…"
+
+[[term]]
+en = "Waiting…"
+to = "جارٍ الانتظار…"
+
+[[term]]
+en = "Progress"
+to = "التقدم"
+
+[[term]]
+en = "Agent"
+to = "وكيل"
+avoid = ["عميل"]
+note = "AI agent; also the word for Proxy, so write “وكيل الذكاء الاصطناعي” where it could be mistaken"
+
+[[term]]
+en = "Assistant"
+to = "مساعد"
+
+[[term]]
+en = "Model"
+to = "نموذج"
+note = "AI model"
+
+[[term]]
+en = "Prompt"
+to = "موجه"
+note = "the text given to an AI; add “الذكاء الاصطناعي” where it could be read as Router"
+
+[[term]]
+en = "Provider"
+to = "مزود"
+note = "plural مزودو"
+
+[[term]]
+en = "API key"
+to = "مفتاح API"
+
+[[term]]
+en = "Plug-in"
+to = "مكون إضافي"
+avoid = ["بلجن"]
+
+[[term]]
+en = "Pin"
+to = "تثبيت في الأعلى"
+avoid = ["دبوس"]
+note = "verb “keep at the top”; where it could be read as Install, say “تثبيت في الأعلى”"
+
+[[term]]
+en = "Archive"
+to = "أرشيف"
+
+[[term]]
+en = "Extract"
+to = "استخراج"
+avoid = ["فك"]
+
+[[term]]
+en = "Compress"
+to = "ضغط"
+
+[[term]]
+en = "Torrent"
+to = "تورنت"
+
+[[term]]
+en = "Seed"
+to = "بذر"
+note = "sharing after the download: “مشاركة (بذر)” if unclear"
+
+[[term]]
+en = "Peer"
+to = "نظير"
+
+[[term]]
+en = "Shelf"
+to = "الرف"
+
+[[term]]
+en = "Workspace"
+to = "مساحة عمل"
+
+[[term]]
+en = "Gallery"
+to = "معرض"
+
+[[term]]
+en = "Draft"
+to = "مسودة"
+
+[[term]]
+en = "Template"
+to = "قالب"
+
+[[term]]
+en = "Glossary"
+to = "مسرد"
+
+[[term]]
+en = "String"
+to = "سلسلة نصية"
+avoid = ["وتر"]
+
+[[term]]
+en = "Fuzzy"
+to = "تقريبية"
+avoid = ["غامض"]
+note = "a translation that needs review; of the translation (الترجمة), so feminine"

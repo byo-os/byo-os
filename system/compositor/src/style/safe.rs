@@ -261,12 +261,27 @@ fn inside(props: &ViewFields, around: SafeArea) -> SafeArea {
         _ => {}
     }
     if let Some(edges) = &props.safe_area {
-        set(&mut area.edges, edges);
+        from_start(&mut area.edges, edges, props, [(RIGHT, LEFT), (TOP, TOP)]);
     }
     if let Some(corners) = &props.safe_corners {
-        set(&mut area.corners, corners);
+        from_start(&mut area.corners, corners, props, [(0, 1), (2, 3)]);
     }
     area
+}
+
+/// If `start` is before the values, those for the left are about where lines begin. These pairs are next to each other.
+fn from_start(values: &mut [f32; 4], prop: &str, props: &ViewFields, pairs: [(usize, usize); 2]) {
+    let Some(prop) = prop.trim_start().strip_prefix("start ") else {
+        return set(values, prop);
+    };
+    let turn = |values: &mut [f32; 4]| {
+        for (a, b) in pairs.iter().filter(|_| props.around.is_rtl()) {
+            values.swap(*a, *b);
+        }
+    };
+    turn(values);
+    set(values, prop);
+    turn(values);
 }
 
 #[derive(Default)]

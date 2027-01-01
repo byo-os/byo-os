@@ -1,0 +1,524 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent…"
+msgstr "토렌트 열기…"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link…"
+msgstr "링크 추가…"
+
+#: apps/torrents/src/draw.rs
+msgid "Pause All"
+msgstr "모두 일시 정지"
+
+#: apps/torrents/src/draw.rs
+msgid "Resume All"
+msgstr "모두 재개"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Torrent"
+msgstr "토렌트"
+
+#: apps/torrents/src/draw.rs
+msgid "Start Now"
+msgstr "지금 시작"
+
+#: apps/torrents/src/draw.rs
+msgid "Copy Link"
+msgstr "링크 복사"
+
+#: apps/torrents/src/draw.rs
+msgid "Verify Files"
+msgstr "파일 확인"
+
+#: apps/torrents/src/draw.rs
+msgid "Ask Trackers for More Peers"
+msgstr "트래커에 더 많은 피어 요청"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Queue"
+msgstr "대기열"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Top"
+msgstr "맨 위로 이동"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Bottom"
+msgstr "맨 아래로 이동"
+
+#. Computers of others that share the same torrent
+#: apps/torrents/src/draw.rs
+msgid "Peers"
+msgstr "피어"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers"
+msgstr "트래커"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/main.rs
+msgid "Torrents"
+msgstr "토렌트"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent"
+msgstr "토렌트 열기"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link"
+msgstr "링크 추가"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down} · Up {up}"
+msgstr "다운로드 {down} · 업로드 {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link."
+msgstr "토렌트 파일 또는 링크를 여세요."
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link, or drop files here."
+msgstr "토렌트 파일 또는 링크를 열거나 여기에 파일을 놓으세요."
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrents"
+msgstr "토렌트 없음"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running"
+msgstr "Transmission이 실행 중이 아닙니다"
+
+#: apps/torrents/src/draw.rs
+msgid "Starting Transmission…"
+msgstr "Transmission 시작 중…"
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrent Selected"
+msgstr "선택한 토렌트 없음"
+
+#: apps/torrents/src/draw.rs
+msgid "The file list will appear once a peer has sent it."
+msgstr "피어에서 파일 목록을 보내면 표시됩니다."
+
+#: apps/torrents/src/draw.rs
+msgid "{number} of {count} file, {size}"
+msgid_plural "{number} of {count} files, {size}"
+msgstr[0] "파일 {count}개 중 {number}개, {size}"
+
+#: apps/torrents/src/draw.rs
+msgctxt "bytes"
+msgid "Downloaded"
+msgstr "다운로드됨"
+
+#. A label before how much was sent to others
+#: apps/torrents/src/draw.rs
+msgid "Uploaded"
+msgstr "업로드됨"
+
+#: apps/torrents/src/draw.rs
+msgid "{size}, ratio {ratio}"
+msgstr "{size}, 비율 {ratio}"
+
+#: apps/torrents/src/draw.rs
+msgid "Speed"
+msgstr "속도"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down}, up {up}"
+msgstr "다운로드 {down}, 업로드 {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "{connected} connected, {sending} sending, {receiving} receiving"
+msgstr "{connected}개 연결됨, {sending}개 송신 중, {receiving}개 수신 중"
+
+#: apps/torrents/src/draw.rs
+msgid "{size} of {total}"
+msgstr "{total} 중 {size}"
+
+#: apps/torrents/src/draw.rs
+msgid "Yes, peers are only found through its trackers"
+msgstr "예, 트래커를 통해서만 피어를 찾습니다"
+
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
+#: apps/torrents/src/draw.rs
+msgctxt "torrent"
+msgid "Private"
+msgstr "비공개"
+
+#: apps/torrents/src/draw.rs
+msgid "Comment"
+msgstr "설명"
+
+#: apps/torrents/src/draw.rs
+msgid "{count} piece of {size}"
+msgid_plural "{count} pieces of {size}"
+msgstr[0] "{size} 조각 {count}개"
+
+#. a program for torrents
+#: apps/torrents/src/draw.rs
+msgid "Client"
+msgstr "클라이언트"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "share"
+msgid "Done"
+msgstr "완료"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Down"
+msgstr "다운로드"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Up"
+msgstr "업로드"
+
+#: apps/torrents/src/draw.rs
+msgid "This torrent has no trackers. Peers are found through other peers instead."
+msgstr "이 토렌트에는 트래커가 없습니다. 대신 다른 피어를 통해 피어를 찾습니다."
+
+#: apps/torrents/src/draw.rs
+msgid "No information yet"
+msgstr "아직 정보 없음"
+
+#: apps/torrents/src/draw.rs
+msgid "Complete: {seeds} · Downloading: {others}"
+msgstr "완료: {seeds} · 다운로드 중: {others}"
+
+#: apps/torrents/src/draw.rs
+msgid "{progress} of {total}"
+msgstr "{total} 중 {progress}"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Torrent"
+msgstr "토렌트 추가"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/settings.rs
+msgid "Save to"
+msgstr "저장 위치"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers: {names}"
+msgstr "트래커: {names}"
+
+#: apps/torrents/src/draw.rs
+msgid "The size and file list are only available once other peers have sent them. You can then choose files. Others can see your IP address while you download or share."
+msgstr "크기와 파일 목록은 다른 피어에서 보낸 후에만 확인할 수 있습니다. 그때 파일을 선택할 수 있습니다. 다운로드하거나 공유하는 동안 다른 사람이 IP 주소를 볼 수 있습니다."
+
+#: apps/torrents/src/draw.rs
+msgid "Others can see your IP address while you download or share."
+msgstr "다운로드하거나 공유하는 동안 다른 사람이 IP 주소를 볼 수 있습니다."
+
+#: apps/torrents/src/draw.rs
+msgid "Start immediately"
+msgstr "즉시 시작"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running yet. The torrent will be added once it starts."
+msgstr "Transmission이 아직 실행 중이 아닙니다. 시작되면 토렌트가 추가됩니다."
+
+#: apps/torrents/src/draw.rs
+msgid "Download this torrent?"
+msgstr "이 토렌트를 다운로드하겠습니까?"
+
+#: apps/torrents/src/draw.rs
+msgid "This isn’t a magnet link. Magnet links start with “magnet:”."
+msgstr "마그넷 링크가 아닙니다. 마그넷 링크는 ‘magnet:’으로 시작합니다."
+
+#: apps/torrents/src/draw.rs
+msgid "Enter a link that starts with “magnet:”. To add a torrent file, download it first, then open it here."
+msgstr "‘magnet:’으로 시작하는 링크를 입력하세요. 토렌트 파일을 추가하려면 먼저 다운로드한 다음 여기에서 여세요."
+
+#: apps/torrents/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "‘{name}’ 항목을 제거하겠습니까?"
+
+#: apps/torrents/src/draw.rs
+msgid "The torrent will be removed from the list."
+msgstr "토렌트가 목록에서 제거됩니다."
+
+#: apps/torrents/src/draw.rs
+msgid "Move downloaded files to the trash"
+msgstr "다운로드한 파일을 휴지통으로 이동"
+
+#: apps/torrents/src/engine.rs
+msgid "No reason was given."
+msgstr "이유가 제공되지 않았습니다."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t start Transmission: {error}"
+msgstr "Transmission을 시작할 수 없습니다: {error}"
+
+#: apps/torrents/src/engine.rs
+msgid "Transmission quit unexpectedly."
+msgstr "Transmission이 예기치 않게 종료되었습니다."
+
+#: apps/torrents/src/engine.rs
+msgid "“{name}” was stopped because it contains file names that point outside its folder."
+msgstr "‘{name}’ 토렌트에 폴더 밖을 가리키는 파일 이름이 있어 중단되었습니다."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t move “{path}” to the trash: {error}"
+msgstr "‘{path}’ 항목을 휴지통으로 이동할 수 없습니다: {error}"
+
+#: apps/torrents/src/main.rs
+msgid "“{name}” is already in the list."
+msgstr "‘{name}’ 토렌트가 이미 목록에 있습니다."
+
+#: apps/torrents/src/main.rs
+msgid "Torrent error"
+msgstr "토렌트 오류"
+
+#: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "다운로드됨"
+
+#: apps/torrents/src/main.rs
+msgid "From {count} peer"
+msgid_plural "From {count} peers"
+msgstr[0] "피어 {count}개에서"
+
+#: apps/torrents/src/main.rs
+msgid "Too many torrents are being added at once."
+msgstr "한 번에 추가하는 토렌트가 너무 많습니다."
+
+#: apps/torrents/src/main.rs
+msgid "This isn’t a magnet link."
+msgstr "마그넷 링크가 아닙니다."
+
+#: apps/torrents/src/main.rs
+msgid "Open Torrents"
+msgstr "토렌트 열기"
+
+#: apps/torrents/src/main.rs
+msgid "All files"
+msgstr "모든 파일"
+
+#: apps/torrents/src/main.rs
+msgid "Choose Folder"
+msgstr "폴더 선택"
+
+#: apps/torrents/src/main.rs
+msgid "Couldn’t open the file: {error}"
+msgstr "파일을 열 수 없습니다: {error}"
+
+#: apps/torrents/src/model.rs
+msgid "Verifying, {progress}"
+msgstr "확인 중, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Completed, {size}"
+msgstr "완료됨, {size}"
+
+#. {progress} is such as “1.2 of 3 GB”
+#: apps/torrents/src/model.rs
+msgid "Paused, {progress}"
+msgstr "일시 정지됨, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting to seed"
+msgstr "시드 대기 중"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting in queue"
+msgstr "대기열에서 대기 중"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, ratio {ratio}"
+msgstr "시드 중, 비율 {ratio}"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, {speed} to {count} peer"
+msgid_plural "Seeding, {speed} to {count} peers"
+msgstr[0] "시드 중, 피어 {count}개에 {speed}"
+
+#: apps/torrents/src/model.rs
+msgid "Getting the file list from {count} peer"
+msgid_plural "Getting the file list from {count} peers"
+msgstr[0] "피어 {count}개에서 파일 목록 가져오는 중"
+
+#: apps/torrents/src/model.rs
+msgid "No peers available"
+msgstr "사용 가능한 피어 없음"
+
+#: apps/torrents/src/model.rs
+msgctxt "state"
+msgid "Downloading"
+msgstr "다운로드 중"
+
+#. The state of a torrent that is complete and uploaded to others
+#: apps/torrents/src/model.rs
+msgid "Seeding"
+msgstr "시드 중"
+
+#: apps/torrents/src/model.rs
+msgctxt "torrent"
+msgid "Completed"
+msgstr "완료됨"
+
+#. Torrents that have failed
+#: apps/torrents/src/model.rs
+msgid "Errors"
+msgstr "오류"
+
+#: apps/torrents/src/model.rs
+msgid "{size}/s"
+msgstr "{size}/초"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission isn’t responding: {error}"
+msgstr "Transmission이 응답하지 않습니다: {error}"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission returned error {number}."
+msgstr "Transmission에서 {number} 오류를 반환했습니다."
+
+#: apps/torrents/src/settings.rs
+msgid "No limit"
+msgstr "제한 없음"
+
+#: apps/torrents/src/settings.rs
+msgid "100 KB/s"
+msgstr "100 KB/초"
+
+#: apps/torrents/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/초"
+
+#: apps/torrents/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/초"
+
+#: apps/torrents/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/초"
+
+#: apps/torrents/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/초"
+
+#: apps/torrents/src/settings.rs
+msgid "10 MB/s"
+msgstr "10 MB/초"
+
+#: apps/torrents/src/settings.rs
+msgid "Half the size"
+msgstr "크기의 절반"
+
+#: apps/torrents/src/settings.rs
+msgid "The same size"
+msgstr "같은 크기"
+
+#: apps/torrents/src/settings.rs
+msgid "Twice the size"
+msgstr "크기의 2배"
+
+#: apps/torrents/src/settings.rs
+msgid "5 times the size"
+msgstr "크기의 5배"
+
+#: apps/torrents/src/settings.rs
+msgid "Downloads folder"
+msgstr "다운로드 폴더"
+
+#: apps/torrents/src/settings.rs
+msgid "Notify when a download finishes"
+msgstr "다운로드가 완료되면 알림"
+
+#: apps/torrents/src/settings.rs
+msgid "Limits"
+msgstr "제한"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum download speed"
+msgstr "최대 다운로드 속도"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum upload speed"
+msgstr "최대 업로드 속도"
+
+#: apps/torrents/src/settings.rs
+msgid "Stop seeding after uploading"
+msgstr "업로드 후 시드하기 중단"
+
+#: apps/torrents/src/settings.rs
+msgid "Compared to the download size"
+msgstr "다운로드 크기 기준입니다"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous downloads"
+msgstr "동시 다운로드"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous uploads"
+msgstr "동시 업로드"
+
+#: apps/torrents/src/settings.rs
+msgid "Open a port automatically"
+msgstr "자동으로 포트 열기"
+
+#: apps/torrents/src/settings.rs
+msgid "Asks your router to allow incoming connections for faster transfers"
+msgstr "전송 속도를 높이기 위해 라우터에 수신 연결 허용을 요청합니다"
+
+#: apps/torrents/src/settings.rs
+msgid "Find peers without trackers"
+msgstr "트래커 없이 피어 찾기"
+
+#: apps/torrents/src/settings.rs
+msgid "Uses DHT and similar methods. Most magnet links require it."
+msgstr "DHT 및 유사한 방법을 사용합니다. 대부분의 마그넷 링크에 필요합니다."
+
+#: apps/torrents/src/settings.rs
+msgid "Require encryption"
+msgstr "암호화 필수"
+
+#: apps/torrents/src/settings.rs
+msgid "Helps if your provider slows down BitTorrent. It hides nothing from other peers."
+msgstr "통신사에서 BitTorrent 속도를 제한하는 경우 도움이 됩니다. 다른 피어에게 숨겨지는 정보는 없습니다."
+
+#: apps/torrents/src/source.rs
+msgid "Couldn’t open “{name}”: {error}"
+msgstr "‘{name}’ 파일을 열 수 없습니다: {error}"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent."
+msgstr "‘{name}’ 파일은 토렌트가 아닙니다."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent or is damaged."
+msgstr "‘{name}’ 파일은 토렌트가 아니거나 손상되었습니다."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” contains file names that point outside its folder, so it can’t be used."
+msgstr "‘{name}’ 파일에 폴더 밖을 가리키는 파일 이름이 있어 사용할 수 없습니다."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” uses only BitTorrent v2, which Transmission doesn’t support."
+msgstr "‘{name}’ 파일은 Transmission에서 지원하지 않는 BitTorrent v2만 사용합니다."
+
+#: apps/torrents/src/source.rs
+msgid "Torrent {number}"
+msgstr "토렌트 {number}"
+
+#~ msgid "Private"
+#~ msgstr "비공개"
+
+#~ msgid "Completed"
+#~ msgstr "완료됨"
+
+#~ msgid "Downloading"
+#~ msgstr "다운로드 중"

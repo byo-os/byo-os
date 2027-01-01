@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "この画像について"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "次の画像"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "この画像のままにする"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "今後表示しない"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "新規「ファイル」ウィンドウ"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "圧縮"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "パスとしてコピー"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "項目をここに移動"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "スタック"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "アイコンを大きく"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "アイコンを小さく"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "アイコンをデフォルトのサイズに"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "隠しファイルを表示"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "手動"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "変更日"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "最後に開いた日"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "追加日"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "作成日"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "タグ"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "アプリケーション"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "壁紙を変更…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "ホーム"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "ウェブページを表示"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "ライセンスを表示"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "byo-appsが動作していないため、ファイルを開けません"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "オンラインの画像は利用できません"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "画像を「ピクチャ」に保存しました"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "このファイルを開けるアプリがインストールされていません"

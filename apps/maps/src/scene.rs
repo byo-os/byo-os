@@ -1,5 +1,6 @@
 //! The map itself, which is drawn on the GPU.
 
+use byo_kit::tr_now;
 use std::io;
 
 use byo::Prop;
@@ -320,7 +321,7 @@ impl Maps {
                     self.use_server();
                 }
                 let is_instead = gives_up || self.falls_back && text.is_empty();
-                self.trouble = if is_instead { INSTEAD } else { text }.to_owned();
+                self.trouble = if is_instead { tr_now!(INSTEAD) } else { text }.to_owned();
                 self.draw();
             }
         }

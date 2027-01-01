@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Phát lại"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "Phát hoặc tạm dừng"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Tiến 10 giây"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Lùi 10 giây"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "Nhanh hơn"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "Chậm hơn"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "Tốc độ bình thường"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "Lặp lại"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "Danh sách phát"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "Mở video hoặc nhạc để phát"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "Âm thanh"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "Phụ đề"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "Tăng âm lượng"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "Giảm âm lượng"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "Trình phát"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "Video và nhạc"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "Tự động phát tệp tiếp theo"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "Đổi kích cỡ cửa sổ cho vừa video"

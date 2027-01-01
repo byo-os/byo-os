@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "隱藏鍵盤"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "顯示鍵盤"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "螢幕鍵盤"
+
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Go"
+msgstr "前往"
+
+#. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Next"
+msgstr "下一步"
+
+#. The verb: has mistakes in a text corrected
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "校對"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "改寫"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "更精簡"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "更親切"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "更專業"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr "貼圖"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr "不再建議"
+
+#. The keyboard on the screen is as wide as the screen
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr "全寬"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr "左手模式"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr "右手模式"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr "分離"
+
+#. The on-screen keyboard floats above everything else
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "浮動"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "前往"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "下一個"
+
+#~ msgid "Go"
+#~ msgstr "前往"

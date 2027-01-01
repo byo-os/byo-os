@@ -120,7 +120,8 @@ pub fn name_of(place: &Path) -> String {
 pub fn describe(place: &Path) -> String {
     let path = local_of(place).unwrap_or(place);
     match path.strip_prefix(home()) {
-        Ok(rest) if rest.as_os_str().is_empty() => "Home".to_owned(),
+        // Translators: The folder with all files of a person
+        Ok(rest) if rest.as_os_str().is_empty() => byo_kit::tr!("Home").to_owned(),
         Ok(rest) => format!("~{MAIN_SEPARATOR}{}", rest.display()),
         Err(_) => path.display().to_string(),
     }

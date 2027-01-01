@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "Linkerhelft"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "Rechterhelft"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "Bovenste helft"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "Onderste helft"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "Linksboven"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "Rechtsboven"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "Linksonder"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "Rechtsonder"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "Linker derde"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "Middelste derde"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "Rechter derde"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "Linker twee derde"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "Rechter twee derde"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "Over {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "Console"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "Verberg {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "Stop {app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "Minimaliseer"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "Maximaliseer"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr "Vul scherm"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr "Centreer"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "Verplaats en wijzig grootte"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "Herstel vorige grootte"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "Schermvullende weergave"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "Plak en pas stijl aan"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "Zoek en vervang…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "Begin met voorlezen"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "Stop met voorlezen"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "Start dictee"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "Toon vorig tabblad"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "Toon volgend tabblad"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "Toon alle tabbladen"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "Verplaats tabblad naar nieuw venster"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "Voeg alle vensters samen"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "Emoji en symbolen"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "{app} Help"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "Verplaats naar werkruimte"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "Nieuwe werkruimte"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "Verplaats naar {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "Breng alles naar voren"
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "Venster"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (geminimaliseerd)"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"
+
+#~ msgid "Fill"
+#~ msgstr "Vul scherm"

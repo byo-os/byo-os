@@ -16,6 +16,7 @@ use byo_capture::mkv::{self, Pixels};
 use byo_capture::sound::{self, Choice, Heard, Stream};
 use byo_capture::videos;
 use byo_kit::folders;
+use byo_kit::tr;
 
 /// How often to look what there is to do
 const TICK: Duration = Duration::from_millis(100);
@@ -117,8 +118,13 @@ fn record(
     tell: &impl Fn(Said),
 ) -> Result<Option<PathBuf>, String> {
     let folder = &options.unfinished;
-    std::fs::create_dir_all(folder)
-        .map_err(|e| format!("Can’t write to “{}”: {e}", folder.display()))?;
+    std::fs::create_dir_all(folder).map_err(|e| {
+        tr!(
+            "Can’t write to “{folder}”: {error}",
+            folder = folder.display(),
+            error = e
+        )
+    })?;
     let file = folder.join(format!("{}.mkv", options.title));
     // This can take a moment, and macOS may ask first.
     let stream = listen(options, sounds, tell);
@@ -138,7 +144,7 @@ fn record(
     drop(stream);
     // If it can't be written any more, ffmpeg knows why.
     let finished = recording.encoder.finish();
-    let failed = |e: io::Error| format!("The video couldn’t be saved: {e}");
+    let failed = |e: io::Error| tr!("The video couldn’t be saved: {error}", error = e);
     let problem = finished.and(end.map_err(failed)).err();
     match (
         videos::finish(&file, &options.folder, &options.title),
@@ -147,7 +153,10 @@ fn record(
         (Ok(path), None) => Ok(Some(path)),
         // What there is until then can still be used.
         (Ok(path), Some(e)) => {
-            tell(Said::Warning(format!("The recording ended early. {e}")));
+            tell(Said::Warning(tr!(
+                "The recording ended early. {error}",
+                error = e
+            )));
             Ok(Some(path))
         }
         (Err(_), Some(e)) | (Err(e), None) => Err(e),
@@ -155,7 +164,7 @@ fn record(
 }
 
 fn sound_ended(why: &str) -> Said {
-    Said::Warning(format!("Sound is no longer being recorded. {why}"))
+    Said::Warning(tr!("Sound is no longer being recorded. {why}", why))
 }
 
 /// Listen to the microphone, if one was chosen. A video without sound is better than none.
@@ -170,7 +179,10 @@ fn listen(options: &Options, sounds: Sender<Message>, tell: &impl Fn(Said)) -> O
     };
     let stream = sound::start_stereo(choice, hear);
     let warn = |e: &String| {
-        let text = format!("The video is being recorded without sound. {e}");
+        let text = tr!(
+            "The video is being recorded without sound. {error}",
+            error = e
+        );
         tell(Said::Warning(text));
     };
     stream.inspect_err(warn).ok()

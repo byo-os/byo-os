@@ -12,9 +12,10 @@ use super::{List, Lists, Out, local, px, text};
 use crate::bars::Answer;
 use crate::phone;
 use crate::state::number;
+use byo_kit::tr;
 
 /// How wide the letters are. The items have that much less.
-pub(super) const SPACE: &str = "pr-5";
+pub(super) const SPACE: &str = "pe-5";
 /// How high each of them is, in pixels
 const CELL: f64 = 14.0;
 /// How large the one next to a finger is
@@ -163,7 +164,7 @@ impl List {
         if self.letters.shown.is_empty() {
             return Ok(());
         }
-        let look = "absolute right-0 top-0 bottom-0 w-5 py-safe flex flex-col pointer-events-none";
+        let look = "absolute end-0 top-0 bottom-0 w-5 py-safe flex flex-col pointer-events-none";
         let around = [Prop::val("class", look)];
         em.upsert_with("view", &self.letters_part("letters"), &around, |em| {
             let strip = [
@@ -177,7 +178,7 @@ impl List {
                     "resize, pointerdown, pointermove, pointerup, pointercancel",
                 ),
                 Prop::val("touch-action", "none"),
-                Prop::val("aria-label", "Section index"),
+                Prop::val("aria-label", tr!("Section index")),
             ];
             em.upsert_with("view", &self.letters_part("strip"), &strip, |em| {
                 for (i, cell) in self.letters.shown.iter().enumerate() {
@@ -219,7 +220,7 @@ impl List {
         let props = [
             Prop::val(
                 "class",
-                "absolute right-[44px] w-14 h-14 flex items-center justify-center \
+                "absolute end-[44px] w-14 h-14 flex items-center justify-center \
                  pointer-events-none skin-keyboard-preview",
             ),
             px("top", (held.y - LARGE / 2.0).clamp(0.0, most)),

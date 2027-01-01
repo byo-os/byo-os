@@ -13,6 +13,7 @@ use std::time::{Duration, Instant};
 use std::{fs, io, thread};
 
 use byo_kit::folders;
+use byo_kit::tr;
 use serde::{Deserialize, Serialize};
 
 use crate::config::{Kind, Memory, Place};
@@ -90,14 +91,16 @@ impl Problem {
     pub fn text(&self, name: &str) -> String {
         match self {
             Self::Engine(trouble) => trouble.text(),
-            Self::Link(Error::Denied) => format!("“{name}” doesn’t offer storage to this device."),
+            Self::Link(Error::Denied) => {
+                tr!("“{name}” doesn’t offer storage to this device.", name)
+            }
             Self::Link(e) => e.text(name),
-            Self::Away => format!("“{name}” isn’t connected."),
-            Self::Other => format!("“{name}” contains a different backup than expected."),
-            Self::Damaged => format!("The backup on “{name}” is damaged."),
+            Self::Away => tr!("“{name}” isn’t connected.", name),
+            Self::Other => tr!("“{name}” contains a different backup than expected.", name),
+            Self::Damaged => tr!("The backup on “{name}” is damaged.", name),
             Self::Short => {
                 let least = crate::password::SHORTEST;
-                format!("The password must have at least {least} characters.")
+                tr!("The password must have at least {least} characters.", least)
             }
         }
     }
@@ -359,7 +362,11 @@ impl Tools {
                 403 if path == "/config" => {}
                 507 => return Err(Trouble::Full.into()),
                 other => {
-                    return Err(Trouble::Failed(format!("the store has answered {other}")).into());
+                    return Err(Trouble::Failed(tr!(
+                        "the store has answered {status}",
+                        status = other
+                    ))
+                    .into());
                 }
             }
         }

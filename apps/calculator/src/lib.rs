@@ -25,6 +25,7 @@ use byo_kit::device;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 use byo_kit::{context, share};
 use calculator::{Calculator, Mode};
 use decimal::Decimal;
@@ -53,8 +54,8 @@ struct App {
     has_tape: bool,
     /// The keys of the keyboard that are down, and the names of ours that they press
     held: BTreeMap<String, String>,
-    /// Something to say until the next key
-    note: Option<&'static str>,
+    /// What was pasted isn't a number. It says so until the next key.
+    has_wrong_paste: bool,
 
     /// The entry of the tape that someone has chosen
     chosen: Option<u64>,
@@ -91,6 +92,7 @@ impl App {
         let stored = path.as_ref().and_then(|p| std::fs::read_to_string(p).ok());
         let stored = stored.unwrap_or_default();
         let has_tape = saved::read(&stored, &mut calculator);
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe("clipboard")?;
             em.upsert("app", "main", &[val("app-id", APP)])
@@ -105,7 +107,7 @@ impl App {
             is_floating: true,
             has_tape,
             held: BTreeMap::new(),
-            note: None,
+            has_wrong_paste: false,
             chosen: None,
             range: (0, 0),
             copied: Copied::default(),
@@ -243,7 +245,7 @@ impl App {
 
     fn insert(&mut self, text: &str) {
         if !self.calculator.paste(text) {
-            self.note = Some("Can’t paste this here");
+            self.has_wrong_paste = true;
         }
     }
 
@@ -442,7 +444,7 @@ impl App {
         let seat = get(props, "seat").unwrap_or_default();
         let (part, rest) = id.split_once('-').unwrap_or((id, ""));
         if matches!(kind, "press" | "keydown" | "activate" | "pointerdown") {
-            self.note = None;
+            self.has_wrong_paste = false;
         }
         let is_handled = match (part, kind) {
             ("main", "action") => {
@@ -524,9 +526,9 @@ impl App {
                 }
                 self.chosen = entry;
                 let items = [
-                    ("use-result", "Use", true),
-                    ("copy-result", "Copy", true),
-                    ("share-result", share::LABEL, true),
+                    ("use-result", tr!("Use"), true),
+                    ("copy-result", tr!("Copy"), true),
+                    ("share-result", tr!("Share…"), true),
                 ];
                 self.page(|page| context::open("popup", props, &items, page));
                 true
@@ -596,6 +598,10 @@ pub fn run(io: Io, _args: Vec<String>) -> i32 {
     let out = SharedOut::new(io.output);
     let mut app = App::new(out, Style::of_system(), Some(saved::path()), io.client);
     byo_kit::input::read_while(io.input, |commands| {
+        if byo_kit::formats::is_new(&commands) {
+            app.page(|page| page.patch("app-window", "w", &[val("title", tr!("Calculator"))]));
+            app.draw();
+        }
         commands.into_iter().all(|command| app.update(command))
     });
     0

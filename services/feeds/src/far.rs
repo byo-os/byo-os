@@ -265,7 +265,7 @@ impl Side {
                     buffer.props.insert(key.to_string(), value.to_string());
                 }
                 Prop::Boolean { .. } => {}
-                Prop::Remove { key } => {
+                Prop::Remove { key } | Prop::Refer { key, .. } => {
                     buffer.props.remove(&**key);
                 }
             }

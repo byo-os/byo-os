@@ -1,0 +1,752 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for podcasts online?"
+msgstr "ค้นหาพ็อดคาสท์ออนไลน์หรือไม่"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for free audiobooks online?"
+msgstr "ค้นหาหนังสือเสียงฟรีออนไลน์หรือไม่"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to api.podcastindex.org, a server of Podcast Index LLC, a free directory of podcasts. Nothing is sent until you agree."
+msgstr "ข้อความค้นหา “{text}” และที่อยู่ IP ของคุณจะถูกส่งไปยัง api.podcastindex.org ซึ่งเป็นเซิร์ฟเวอร์ของ Podcast Index LLC ไดเรกทอรีพ็อดคาสท์ที่ใช้ได้ฟรี ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to librivox.org, where volunteers read books that are in the public domain in the USA. Nothing is sent until you agree."
+msgstr "ข้อความค้นหา “{text}” และที่อยู่ IP ของคุณจะถูกส่งไปยัง librivox.org ซึ่งมีอาสาสมัครอ่านหนังสือที่เป็นสาธารณสมบัติในสหรัฐอเมริกา ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม"
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. Which podcasts you follow and what you listen to isn’t sent."
+msgstr "หากคุณยินยอม เซิร์ฟเวอร์นี้จะได้รับการค้นหาครั้งต่อๆ ไปของคุณด้วย คำขอแต่ละครั้งมีชื่อของแอปนี้ ระบบจะไม่ส่งข้อมูลใดๆ ขณะที่คุณพิมพ์ และจะไม่ส่งข้อมูลว่าคุณติดตามพ็อดคาสท์ใดหรือฟังอะไร"
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
+msgstr "หากคุณยินยอม เซิร์ฟเวอร์นี้จะได้รับการค้นหาครั้งต่อๆ ไปของคุณด้วย คำขอแต่ละครั้งมีชื่อของแอปนี้ ระบบจะไม่ส่งข้อมูลใดๆ ขณะที่คุณพิมพ์ เมื่อคุณดาวน์โหลดหนังสือ ไฟล์จะมาจากเซิร์ฟเวอร์ของ Internet Archive (archive.org) ซึ่งจะได้รับที่อยู่ IP ของคุณด้วย"
+
+#: apps/podcasts/src/consent.rs
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Search"
+msgstr "ค้นหา"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server couldn’t be reached."
+msgstr "ติดต่อเซิร์ฟเวอร์ไม่ได้"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file isn’t on the server any more."
+msgstr "ไฟล์ไม่ได้อยู่บนเซิร์ฟเวอร์แล้ว"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file couldn’t be saved. There may not be enough space."
+msgstr "บันทึกไฟล์ไม่ได้ พื้นที่อาจไม่พอ"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server took too long."
+msgstr "เซิร์ฟเวอร์ใช้เวลานานเกินไป"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file is too large."
+msgstr "ไฟล์มีขนาดใหญ่เกินไป"
+
+#: apps/podcasts/src/downloads.rs
+#: apps/podcasts/src/play.rs
+msgid "The connection was interrupted."
+msgstr "การเชื่อมต่อถูกขัดจังหวะ"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/feeds.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/play.rs
+#: apps/podcasts/src/settings.rs
+msgid "Podcasts"
+msgstr "พ็อดคาสท์"
+
+#. The newest episodes
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Latest"
+msgstr "ล่าสุด"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Up Next"
+msgstr "คิวถัดไป"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks"
+msgstr "หนังสือเสียง"
+
+#. Heading of the list of podcasts that someone follows
+#: apps/podcasts/src/draw.rs
+msgid "Following"
+msgstr "กำลังติดตาม"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Audiobook…"
+msgstr "เปิดหนังสือเสียง…"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Follow a Podcast"
+msgstr "ติดตามพ็อดคาสท์"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Forward 30 Seconds"
+msgstr "ข้ามไปข้างหน้า 30 วินาที"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Back 15 Seconds"
+msgstr "ข้ามกลับ 15 วินาที"
+
+#. A button for the timer that stops playing after some time
+#: apps/podcasts/src/draw.rs
+msgctxt "timer"
+msgid "Sleep"
+msgstr "ตั้งเวลาหยุดเล่น"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: {minutes} min"
+msgstr "ตั้งเวลาหยุด: {minutes} นาที"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: at End"
+msgstr "ตั้งเวลาหยุด: เมื่อจบ"
+
+#: apps/podcasts/src/draw.rs
+msgctxt "time"
+msgid "Position"
+msgstr "ตำแหน่งการเล่น"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show {title}"
+msgstr "แสดง {title}"
+
+#: apps/podcasts/src/draw.rs
+msgid "Now Playing"
+msgstr "กำลังเล่น"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show Details"
+msgstr "แสดงรายละเอียด"
+
+#: apps/podcasts/src/feeds.rs
+msgid "No results for “{text}”"
+msgstr "ไม่มีผลลัพธ์สำหรับ “{text}”"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Nothing was sent."
+msgstr "ไม่มีการส่งข้อมูลใดๆ"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This feed has no episodes."
+msgstr "ฟีดนี้ไม่มีตอน"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This website has several feeds."
+msgstr "เว็บไซต์นี้มีหลายฟีด"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Getting “{title}”…"
+msgstr "กำลังรับ “{title}”…"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This book has no files."
+msgstr "หนังสือเล่มนี้ไม่มีไฟล์"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloading “{title}”"
+msgstr "กำลังดาวน์โหลด “{title}”"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be imported"
+msgstr "นำเข้าพ็อดคาสท์ไม่ได้"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This file has no list of podcasts."
+msgstr "ไฟล์นี้ไม่มีรายการพ็อดคาสท์"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Imported {count} podcast"
+msgid_plural "Imported {count} podcasts"
+msgstr[0] "นำเข้าแล้ว {count} พ็อดคาสท์"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be exported"
+msgstr "ส่งออกพ็อดคาสท์ไม่ได้"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The file couldn’t be saved."
+msgstr "บันทึกไฟล์ไม่ได้"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloads can use up to {limit} GB. You can change this in Settings."
+msgstr "รายการดาวน์โหลดใช้พื้นที่ได้ไม่เกิน {limit} GB คุณเปลี่ยนได้ในการตั้งค่า"
+
+#: apps/podcasts/src/feeds.rs
+msgid "There isn’t enough space for this download"
+msgstr "พื้นที่ไม่พอสำหรับการดาวน์โหลดนี้"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The audiobook couldn’t be saved"
+msgstr "บันทึกหนังสือเสียงไม่ได้"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Its folder couldn’t be renamed."
+msgstr "เปลี่ยนชื่อโฟลเดอร์ของหนังสือเสียงไม่ได้"
+
+#: apps/podcasts/src/main.rs
+msgid "Allowed"
+msgstr "อนุญาตแล้ว"
+
+#: apps/podcasts/src/main.rs
+msgid "Your changes couldn’t be saved"
+msgstr "บันทึกการเปลี่ยนแปลงของคุณไม่ได้"
+
+#: apps/podcasts/src/main.rs
+msgid "There may not be enough space on the disk."
+msgstr "พื้นที่บนดิสก์อาจไม่พอ"
+
+#: apps/podcasts/src/main.rs
+msgid "Import Podcasts"
+msgstr "นำเข้าพ็อดคาสท์"
+
+#: apps/podcasts/src/main.rs
+msgid "Export Podcasts"
+msgstr "ส่งออกพ็อดคาสท์"
+
+#: apps/podcasts/src/main.rs
+msgid "Open Audiobook"
+msgstr "เปิดหนังสือเสียง"
+
+#: apps/podcasts/src/main.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow “{podcast}”?"
+msgstr "เลิกติดตาม “{podcast}” หรือไม่"
+
+#: apps/podcasts/src/main.rs
+msgid "Its downloads and your place in its episodes are removed."
+msgstr "รายการดาวน์โหลดและตำแหน่งที่คุณฟังค้างไว้ในแต่ละตอนจะถูกเอาออก"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow"
+msgstr "เลิกติดตาม"
+
+#: apps/podcasts/src/menus.rs
+msgid "Follow a Podcast…"
+msgstr "ติดตามพ็อดคาสท์…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Find Free Audiobooks…"
+msgstr "ค้นหาหนังสือเสียงฟรี…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Import Podcasts…"
+msgstr "นำเข้าพ็อดคาสท์…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Export Podcasts…"
+msgstr "ส่งออกพ็อดคาสท์…"
+
+#: apps/podcasts/src/menus.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "การเล่น"
+
+#: apps/podcasts/src/menus.rs
+msgid "Previous Chapter"
+msgstr "บทก่อนหน้า"
+
+#: apps/podcasts/src/menus.rs
+msgid "Next Chapter or Episode"
+msgstr "บทหรือตอนถัดไป"
+
+#: apps/podcasts/src/menus.rs
+msgid "Slower"
+msgstr "ช้าลง"
+
+#: apps/podcasts/src/menus.rs
+msgid "Faster"
+msgstr "เร็วขึ้น"
+
+#: apps/podcasts/src/menus.rs
+msgid "Speed"
+msgstr "ความเร็ว"
+
+#: apps/podcasts/src/menus.rs
+msgid "Sleep Timer"
+msgstr "ตั้งเวลาหยุดเล่น"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Add Bookmark"
+msgstr "เพิ่มที่คั่นหน้า"
+
+#: apps/podcasts/src/menus.rs
+msgid "Go to Current Item"
+msgstr "ไปที่รายการปัจจุบัน"
+
+#: apps/podcasts/src/menus.rs
+msgid "Hide Played Episodes"
+msgstr "ซ่อนตอนที่เล่นแล้ว"
+
+#: apps/podcasts/src/menus.rs
+msgid "{count} Minute"
+msgid_plural "{count} Minutes"
+msgstr[0] "{count} นาที"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Chapter"
+msgstr "จบบท"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Book"
+msgstr "จบหนังสือ"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Episode"
+msgstr "จบตอน"
+
+#: apps/podcasts/src/menus.rs
+msgid "Play Next"
+msgstr "เล่นถัดไป"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove from Up Next"
+msgstr "เอาออกจากคิวถัดไป"
+
+#: apps/podcasts/src/menus.rs
+msgid "Add to Up Next"
+msgstr "เพิ่มในคิวถัดไป"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove Download"
+msgstr "เอารายการดาวน์โหลดออก"
+
+#: apps/podcasts/src/menus.rs
+msgid "Cancel Download"
+msgstr "ยกเลิกการดาวน์โหลด"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Unplayed"
+msgstr "ทำเครื่องหมายว่ายังไม่ได้เล่น"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Played"
+msgstr "ทำเครื่องหมายว่าเล่นแล้ว"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Go to Podcast"
+msgstr "ไปที่พ็อดคาสท์"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Website"
+msgstr "เปิดเว็บไซต์"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark All as Played"
+msgstr "ทำเครื่องหมายว่าเล่นแล้วทั้งหมด"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Unfollow…"
+msgstr "เลิกติดตาม…"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Unfinished"
+msgstr "ทำเครื่องหมายว่ายังฟังไม่จบ"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Finished"
+msgstr "ทำเครื่องหมายว่าฟังจบแล้ว"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Remove from Audiobooks"
+msgstr "เอาออกจากหนังสือเสียง"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} ได้รับคำขอมากเกินไป ลองอีกครั้งภายหลัง"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t search (error {number})."
+msgstr "{name} ค้นหาไม่ได้ (ข้อผิดพลาด {number})"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} took too long to answer."
+msgstr "{name} ใช้เวลาตอบนานเกินไป"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t be reached."
+msgstr "ติดต่อ {name} ไม่ได้"
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of Podcast Index couldn’t be read."
+msgstr "อ่านคำตอบของ Podcast Index ไม่ได้"
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of LibriVox couldn’t be read."
+msgstr "อ่านคำตอบของ LibriVox ไม่ได้"
+
+#: apps/podcasts/src/pages.rs
+msgid "Podcast"
+msgstr "พ็อดคาสท์"
+
+#: apps/podcasts/src/pages.rs
+msgid "Episode"
+msgstr "ตอน"
+
+#: apps/podcasts/src/pages.rs
+msgid "Audiobook"
+msgstr "หนังสือเสียง"
+
+#: apps/podcasts/src/pages.rs
+msgid "Free Audiobooks"
+msgstr "หนังสือเสียงฟรี"
+
+#: apps/podcasts/src/pages.rs
+msgid "{duration} left"
+msgstr "เหลืออีก {duration}"
+
+#. The state of an episode
+#: apps/podcasts/src/pages.rs
+msgid "Played"
+msgstr "เล่นแล้ว"
+
+#: apps/podcasts/src/pages.rs
+msgid "{number} of {count} file"
+msgid_plural "{number} of {count} files"
+msgstr[0] "{number} จาก {count} ไฟล์"
+
+#. The state of a download that hasn’t begun yet
+#: apps/podcasts/src/pages.rs
+msgid "Waiting"
+msgstr "กำลังรอ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Paused · {progress}"
+msgstr "พักอยู่ · {progress}"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Up Next"
+msgstr "คิวถัดไป"
+
+#. Marks an episode as played
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Played"
+msgstr "เล่นแล้ว"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} new"
+msgid_plural "{count} new"
+msgstr[0] "ใหม่ {count}"
+
+#. Someone has listened to all of it
+#: apps/podcasts/src/pages.rs
+msgid "Finished"
+msgstr "เสร็จแล้ว"
+
+#: apps/podcasts/src/pages.rs
+msgid "Downloaded"
+msgstr "ดาวน์โหลดแล้ว"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Episodes"
+msgstr "ไม่มีตอน"
+
+#: apps/podcasts/src/pages.rs
+msgid "Put audiobooks into the folder “{folder}”, or open them from elsewhere."
+msgstr "ใส่หนังสือเสียงไว้ในโฟลเดอร์ “{folder}” หรือเปิดจากที่อื่น"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Audiobooks"
+msgstr "ไม่มีหนังสือเสียง"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Downloads"
+msgstr "ไม่มีรายการดาวน์โหลด"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Podcasts"
+msgstr "ไม่มีพ็อดคาสท์"
+
+#: apps/podcasts/src/pages.rs
+msgid "New episodes of the podcasts you follow appear here."
+msgstr "ตอนใหม่ของพ็อดคาสท์ที่คุณติดตามจะปรากฏที่นี่"
+
+#: apps/podcasts/src/pages.rs
+msgid "Find Free Audiobooks"
+msgstr "ค้นหาหนังสือเสียงฟรี"
+
+#: apps/podcasts/src/pages.rs
+msgid "Add episodes from their menu. They play one after the other."
+msgstr "เพิ่มตอนจากเมนูของแต่ละตอน แล้วระบบจะเล่นต่อกันไป"
+
+#: apps/podcasts/src/pages.rs
+msgid "Nothing Up Next"
+msgstr "ไม่มีรายการในคิวถัดไป"
+
+#: apps/podcasts/src/pages.rs
+msgid "This episode is no longer available"
+msgstr "ตอนนี้ไม่มีให้ฟังแล้ว"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "รายละเอียด"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "บท"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "บทถอดเสียง"
+
+#. A label for what is shown about an episode, such as its chapters
+#: apps/podcasts/src/pages.rs
+msgctxt "label"
+msgid "Show"
+msgstr "แสดง"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Chapters"
+msgstr "ไม่มีบท"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Notes"
+msgstr "ไม่มีโน้ต"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapter {number}"
+msgstr "บทที่ {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Transcript"
+msgstr "ไม่มีบทถอดเสียง"
+
+#: apps/podcasts/src/pages.rs
+msgid "This audiobook is no longer available"
+msgstr "หนังสือเสียงนี้ไม่มีให้ฟังแล้ว"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmarks"
+msgstr "ที่คั่นหน้า"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmark {number}"
+msgstr "ที่คั่นหน้า {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Remove Bookmark"
+msgstr "เอาที่คั่นหน้าออก"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ไฟล์"
+
+#: apps/podcasts/src/pages.rs
+msgid "Title or author"
+msgstr "ชื่อเรื่องหรือผู้แต่ง"
+
+#: apps/podcasts/src/pages.rs
+msgid "Search LibriVox"
+msgstr "ค้นหาใน LibriVox"
+
+#: apps/podcasts/src/pages.rs
+msgid "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name."
+msgstr "LibriVox มีหนังสือเสียงฟรีที่อ่านโดยอาสาสมัคร ค้นหาชื่อเรื่องจากคำขึ้นต้น และค้นหาผู้แต่งจากนามสกุล"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name"
+msgstr "ที่อยู่หรือชื่อ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name of a podcast"
+msgstr "ที่อยู่หรือชื่อของพ็อดคาสท์"
+
+#: apps/podcasts/src/pages.rs
+msgid "Enter the address of a podcast or its website, or a name to search Podcast Index."
+msgstr "ป้อนที่อยู่ของพ็อดคาสท์หรือเว็บไซต์ หรือป้อนชื่อเพื่อค้นหาใน Podcast Index"
+
+#: apps/podcasts/src/pages.rs
+msgid "Results"
+msgstr "ผลลัพธ์"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "state"
+msgid "Following"
+msgstr "กำลังติดตาม"
+
+#. The verb, on a button: follow a podcast
+#: apps/podcasts/src/pages.rs
+msgid "Follow"
+msgstr "ติดตาม"
+
+#: apps/podcasts/src/pages.rs
+msgid "Recordings are from LibriVox and the Internet Archive."
+msgstr "เสียงอ่านมาจาก LibriVox และ Internet Archive"
+
+#: apps/podcasts/src/play.rs
+msgid "This can’t be played."
+msgstr "เล่นรายการนี้ไม่ได้"
+
+#: apps/podcasts/src/settings.rs
+msgid "Ask first"
+msgstr "ถามก่อน"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "ทุก 30 นาที"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every hour"
+msgstr "ทุกชั่วโมง"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 6 hours"
+msgstr "ทุก 6 ชั่วโมง"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every day"
+msgstr "ทุกวัน"
+
+#: apps/podcasts/src/settings.rs
+msgid "Manually"
+msgstr "ด้วยตัวเอง"
+
+#: apps/podcasts/src/settings.rs
+msgid "Latest episode of each podcast"
+msgstr "ตอนล่าสุดของแต่ละพ็อดคาสท์"
+
+#: apps/podcasts/src/settings.rs
+msgid "3 latest episodes of each podcast"
+msgstr "3 ตอนล่าสุดของแต่ละพ็อดคาสท์"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 latest episodes of each podcast"
+msgstr "5 ตอนล่าสุดของแต่ละพ็อดคาสท์"
+
+#: apps/podcasts/src/settings.rs
+msgid "1 GB"
+msgstr "1 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "2 GB"
+msgstr "2 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 GB"
+msgstr "5 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "10 GB"
+msgstr "10 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "20 GB"
+msgstr "20 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "No limit"
+msgstr "ไม่จำกัด"
+
+#: apps/podcasts/src/settings.rs
+msgid "Check for new episodes"
+msgstr "ตรวจหาตอนใหม่"
+
+#: apps/podcasts/src/settings.rs
+msgid "Continue with Up Next"
+msgstr "เล่นต่อด้วยคิวถัดไป"
+
+#: apps/podcasts/src/settings.rs
+msgid "Download automatically"
+msgstr "ดาวน์โหลดโดยอัตโนมัติ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Remove played downloads"
+msgstr "เอารายการดาวน์โหลดที่เล่นแล้วออก"
+
+#: apps/podcasts/src/settings.rs
+msgid "Storage limit"
+msgstr "ขีดจำกัดพื้นที่จัดเก็บ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Played episodes are removed first"
+msgstr "ตอนที่เล่นแล้วจะถูกเอาออกก่อน"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks folder"
+msgstr "โฟลเดอร์หนังสือเสียง"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks in your home folder"
+msgstr "โฟลเดอร์ Audiobooks ในโฟลเดอร์บ้านของคุณ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for podcasts online"
+msgstr "ค้นหาพ็อดคาสท์ออนไลน์"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to Podcast Index"
+msgstr "ส่งข้อความค้นหาของคุณไปยัง Podcast Index"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for free audiobooks online"
+msgstr "ค้นหาหนังสือเสียงฟรีออนไลน์"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to LibriVox"
+msgstr "ส่งข้อความค้นหาของคุณไปยัง LibriVox"
+
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr "ไม่มีตอนใหม่"
+
+#: apps/podcasts/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} นาที"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr"
+msgstr "{hours} ชม."
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} ชม. {minutes} นาที"
+
+#~ msgid "Sleep"
+#~ msgstr "พักเครื่อง"
+
+#~ msgid "Position"
+#~ msgstr "ตำแหน่ง"

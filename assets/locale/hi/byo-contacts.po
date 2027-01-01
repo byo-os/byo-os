@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "यह भी: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "घर का नाम"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "कंपनी"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "विभाग"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "पेशा"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "जन्मदिन: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "जन्मदिन का रूप यह होना चाहिए: 1985-04-12 या --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "यह इमेज बहुत बड़ी है।"
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "यह फ़ाइल सपोर्ट की जाने वाली इमेज नहीं है।"
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "संपर्क"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "संपर्क मौजूद नहीं है।"
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "इस संपर्क की कोई तस्वीर नहीं है।"
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "तस्वीर नहीं पढ़ी जा सकी।"
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "ऐसी कोई पता पुस्तिका नहीं है जिसे बदला जा सके।"
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "मर्ज करने के लिए कम से कम दो संपर्क चुनें।"
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "समूह मौजूद नहीं है।"
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "फ़ाइल मौजूद नहीं है।"
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "पता पुस्तिका मौजूद नहीं है।"

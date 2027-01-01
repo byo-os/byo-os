@@ -1,0 +1,717 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "New Project"
+msgstr "پروژهٔ جدید"
+
+#: apps/video-editor/src/draw.rs
+msgid "Open Project…"
+msgstr "باز کردن پروژه…"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Save Project"
+msgstr "ذخیرهٔ پروژه"
+
+#: apps/video-editor/src/draw.rs
+msgid "Save Project As…"
+msgstr "ذخیرهٔ پروژه با نام…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos or Audio…"
+msgstr "افزودن ویدیو یا صدا…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio Only…"
+msgstr "صدور فقط صدا…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Share Last Export…"
+msgstr "هم‌رسانی آخرین صدور…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Split at Playhead"
+msgstr "تقسیم در نشانگر پخش"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim Start to Playhead"
+msgstr "کوتاه کردن آغاز تا نشانگر پخش"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim End to Playhead"
+msgstr "کوتاه کردن پایان تا نشانگر پخش"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Clip"
+msgstr "کلیپ"
+
+#. The verb: cut off the edges of a picture
+#: apps/video-editor/src/draw.rs
+msgid "Crop"
+msgstr "برش تصویر"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Horizontally"
+msgstr "قرینه کردن افقی"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Vertically"
+msgstr "قرینه کردن عمودی"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate Missing File…"
+msgstr "یافتن پروندهٔ گم‌شده…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Audio…"
+msgstr "افزودن صدا…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Remove Added Audio"
+msgstr "برداشتن صدای اضافه‌شده"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original Audio"
+msgstr "صدای اصلی"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "پخش"
+
+#: apps/video-editor/src/draw.rs
+msgid "Play or Pause"
+msgstr "پخش یا مکث"
+
+#. Plays the video backwards
+#: apps/video-editor/src/draw.rs
+msgid "Rewind"
+msgstr "عقب بردن"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fast Forward"
+msgstr "جلو بردن"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Frame"
+msgstr "فریم قبلی"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Frame"
+msgstr "فریم بعدی"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Cut"
+msgstr "برش قبلی"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Cut"
+msgstr "برش بعدی"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to Start"
+msgstr "رفتن به ابتدا"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to End"
+msgstr "رفتن به انتها"
+
+#: apps/video-editor/src/draw.rs
+msgid "Show Details"
+msgstr "نمایش جزئیات"
+
+#. Any proportions when cropping
+#: apps/video-editor/src/draw.rs
+msgctxt "crop"
+msgid "Free"
+msgstr "آزاد"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "اصلی"
+
+#: apps/video-editor/src/draw.rs
+msgid "16:9 (widescreen)"
+msgstr "16:9 (عریض)"
+
+#: apps/video-editor/src/draw.rs
+msgid "9:16 (portrait)"
+msgstr "9:16 (عمودی)"
+
+#: apps/video-editor/src/draw.rs
+msgid "1:1 (square)"
+msgstr "1:1 (مربع)"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Video Editor"
+msgstr "ویرایشگر ویدیو"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Export"
+msgstr "صدور"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Add Videos or Audio"
+msgstr "افزودن ویدیو یا صدا"
+
+#: apps/video-editor/src/draw.rs
+msgid "Delete Clip"
+msgstr "حذف کلیپ"
+
+#: apps/video-editor/src/draw.rs
+msgid "The file may have been moved, renamed or deleted, or can’t be read."
+msgstr "پرونده شاید منتقل، تغییرنام یا حذف شده باشد، یا خوانده نمی‌شود."
+
+#: apps/video-editor/src/draw.rs
+msgid "Preview unavailable"
+msgstr "پیش‌نمایش در دسترس نیست"
+
+#: apps/video-editor/src/draw.rs
+msgid "You may still be able to export it."
+msgstr "شاید هنوز بتوانید آن را صادر کنید."
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/export.rs
+msgid "Audio only"
+msgstr "فقط صدا"
+
+#: apps/video-editor/src/draw.rs
+msgid "The picture is black here."
+msgstr "تصویر در اینجا سیاه است."
+
+#. Lets someone choose a file that can’t be found any more
+#: apps/video-editor/src/draw.rs
+msgid "Locate…"
+msgstr "یافتن…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Opening…"
+msgstr "در حال باز کردن…"
+
+#: apps/video-editor/src/draw.rs
+msgid "No Videos"
+msgstr "ویدیویی نیست"
+
+#: apps/video-editor/src/draw.rs
+msgid "Drop videos here"
+msgstr "ویدیوها را اینجا رها کنید"
+
+#: apps/video-editor/src/draw.rs
+msgid "Cut, combine and crop videos, and convert them to other formats. The original files aren’t changed."
+msgstr "ویدیوها را برش دهید، ترکیب کنید، کادر آن‌ها را برش دهید و به قالب‌های دیگر تبدیل کنید. پرونده‌های اصلی تغییر نمی‌کنند."
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos…"
+msgstr "افزودن ویدیو…"
+
+#: apps/video-editor/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} پیکسل"
+
+#: apps/video-editor/src/draw.rs
+msgid "Aspect ratio"
+msgstr "نسبت ابعاد"
+
+#: apps/video-editor/src/draw.rs
+msgid "Apply to All Clips"
+msgstr "اعمال بر همهٔ کلیپ‌ها"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} fps"
+msgstr "{rate} فریم بر ثانیه"
+
+#: apps/video-editor/src/draw.rs
+msgid "Change Crop…"
+msgstr "تغییر برش تصویر…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop…"
+msgstr "برش تصویر…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Clip audio"
+msgstr "صدای کلیپ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume"
+msgstr "بلندی صدا"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume above 100% can only be heard in the exported file."
+msgstr "بلندی صدای بالای ۱۰۰٪ فقط در پروندهٔ صادرشده شنیده می‌شود."
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio track"
+msgstr "شیار صدا"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade in"
+msgstr "ظهور تدریجی"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade out"
+msgstr "محو تدریجی"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Normal"
+msgstr "عادی"
+
+#: apps/video-editor/src/draw.rs
+msgid "Speed"
+msgstr "سرعت"
+
+#: apps/video-editor/src/draw.rs
+msgid "Project audio"
+msgstr "صدای پروژه"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio…"
+msgstr "صدور صدا…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Reading files…"
+msgstr "در حال خواندن پرونده‌ها…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Exported “{name}” ({size})"
+msgstr "«{name}» صادر شد ({size})"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "در حال صدور «{name}»"
+
+#: apps/video-editor/src/draw.rs
+msgid "Do you want to save this project?"
+msgstr "می‌خواهید این پروژه را ذخیره کنید؟"
+
+#: apps/video-editor/src/draw.rs
+msgid "Your edits will be lost if you don’t save them. The original videos aren’t changed."
+msgstr "اگر ویرایش‌هایتان را ذخیره نکنید از دست می‌روند. ویدیوهای اصلی تغییر نمی‌کنند."
+
+#: apps/video-editor/src/draw.rs
+msgid "About {size}"
+msgstr "حدود {size}"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "برخی کلیپ‌ها HDR هستند که این نسخهٔ ffmpeg نمی‌تواند خوب تبدیل کند (بدون zscale). رنگ‌ها کم‌رنگ‌تر به نظر می‌رسند."
+
+#: apps/video-editor/src/draw.rs
+msgid "Fewer Options"
+msgstr "گزینه‌های کمتر"
+
+#: apps/video-editor/src/draw.rs
+msgid "More Options"
+msgstr "گزینه‌های بیشتر"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/s"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio bit rate"
+msgstr "نرخ بیت صدا"
+
+#: apps/video-editor/src/draw.rs
+msgid "Format"
+msgstr "قالب"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "size"
+msgid "Original"
+msgstr "اصلی"
+
+#: apps/video-editor/src/draw.rs
+msgid "Resolution"
+msgstr "وضوح"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Original"
+msgstr "اصلی"
+
+#: apps/video-editor/src/draw.rs
+msgid "Frame rate"
+msgstr "نرخ فریم"
+
+#: apps/video-editor/src/draw.rs
+msgid "Codec"
+msgstr "کدک"
+
+#. What the exported video should have: a certain quality or a certain file size
+#: apps/video-editor/src/draw.rs
+msgid "Target"
+msgstr "هدف"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "Quality"
+msgstr "کیفیت"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "File size"
+msgstr "اندازهٔ پرونده"
+
+#: apps/video-editor/src/draw.rs
+msgid "Use hardware encoding if available"
+msgstr "استفاده از کدگذاری سخت‌افزاری در صورت وجود"
+
+#: apps/video-editor/src/draw.rs
+msgid "Much faster, but the file is slightly larger."
+msgstr "بسیار سریع‌تر، اما پرونده کمی بزرگ‌تر است."
+
+#: apps/video-editor/src/draw.rs
+msgid "WebM uses Opus audio."
+msgstr "WebM از صدای Opus استفاده می‌کند."
+
+#: apps/video-editor/src/export.rs
+msgid "High quality, almost no visible loss"
+msgstr "کیفیت بالا، تقریباً بدون افت قابل دیدن"
+
+#: apps/video-editor/src/export.rs
+msgid "Web, plays everywhere"
+msgstr "وب، همه‌جا پخش می‌شود"
+
+#: apps/video-editor/src/export.rs
+msgid "Smallest file size"
+msgstr "کوچک‌ترین اندازهٔ پرونده"
+
+#: apps/video-editor/src/export.rs
+msgid "Animated GIF, without sound"
+msgstr "GIF متحرک، بدون صدا"
+
+#: apps/video-editor/src/export.rs
+msgid "Without encoding, fast and lossless"
+msgstr "بدون کدگذاری، سریع و بدون افت"
+
+#: apps/video-editor/src/export.rs
+msgid "H.264 (most compatible)"
+msgstr "H.264 (سازگارترین)"
+
+#: apps/video-editor/src/export.rs
+msgid "HEVC (about half the size)"
+msgstr "HEVC (حدود نصف اندازه)"
+
+#: apps/video-editor/src/export.rs
+msgid "AV1 (even smaller, but slow)"
+msgstr "AV1 (کوچک‌تر، اما کند)"
+
+#: apps/video-editor/src/export.rs
+msgid "QuickTime (MOV)"
+msgstr "QuickTime (MOV)"
+
+#: apps/video-editor/src/export.rs
+msgid "Matroska (MKV)"
+msgstr "Matroska (MKV)"
+
+#: apps/video-editor/src/export.rs
+msgid "FLAC (lossless)"
+msgstr "FLAC (بدون افت)"
+
+#: apps/video-editor/src/export.rs
+msgid "WAV (lossless)"
+msgstr "WAV (بدون افت)"
+
+#: apps/video-editor/src/export.rs
+msgid "Same as original"
+msgstr "مانند اصلی"
+
+#: apps/video-editor/src/export.rs
+msgid "There’s nothing to export."
+msgstr "چیزی برای صدور نیست."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips from different files requires encoding."
+msgstr "ترکیب کلیپ‌های پرونده‌های مختلف به کدگذاری نیاز دارد."
+
+#: apps/video-editor/src/export.rs
+msgid "The clips use different audio tracks."
+msgstr "کلیپ‌ها از شیارهای صدای متفاوتی استفاده می‌کنند."
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "برش تصویر، چرخاندن، ظهور و محو تدریجی، و تغییر سرعت یا بلندی صدا به کدگذاری نیاز دارند."
+
+#: apps/video-editor/src/export.rs
+msgid "Added audio requires encoding."
+msgstr "صدای اضافه‌شده به کدگذاری نیاز دارد."
+
+#: apps/video-editor/src/export.rs
+msgid "This project has no picture. Choose “Audio only” instead."
+msgstr "این پروژه تصویر ندارد. به جای آن «فقط صدا» را انتخاب کنید."
+
+#: apps/video-editor/src/export.rs
+msgid "This format can’t be cut precisely without encoding."
+msgstr "این قالب را نمی‌توان بدون کدگذاری دقیق برش داد."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips of a rotated video requires encoding."
+msgstr "ترکیب کلیپ‌های ویدیوی چرخانده‌شده به کدگذاری نیاز دارد."
+
+#: apps/video-editor/src/export.rs
+msgid "Still checking where this video can be cut."
+msgstr "هنوز در حال بررسی جاهای قابل برش این ویدیو."
+
+#: apps/video-editor/src/export.rs
+msgid "All cuts are exact."
+msgstr "همهٔ برش‌ها دقیق هستند."
+
+#: apps/video-editor/src/export.rs
+msgid "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "ویدیو {much} ثانیه {way, select, earlier {زودتر} other {دیرتر}} شروع می‌شود، در {there} به جای {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "یک کلیپ {much} ثانیه {way, select, earlier {زودتر} other {دیرتر}} شروع می‌شود، در {there} به جای {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count} کلیپ از جایی که برش داده‌اید شروع نمی‌شود. اولی {much} ثانیه {way, select, earlier {زودتر} other {دیرتر}} شروع می‌شود، در {there} به جای {wanted}."
+msgstr[1] "{count} کلیپ از جایی که برش داده‌اید شروع نمی‌شوند. اولی {much} ثانیه {way, select, earlier {زودتر} other {دیرتر}} شروع می‌شود، در {there} به جای {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "Exact cuts require encoding."
+msgstr "برش‌های دقیق به کدگذاری نیاز دارند."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining several clips requires encoding."
+msgstr "ترکیب چند کلیپ به کدگذاری نیاز دارد."
+
+#: apps/video-editor/src/export.rs
+msgid "Fades and speed or volume changes require encoding."
+msgstr "ظهور و محو تدریجی و تغییر سرعت یا بلندی صدا به کدگذاری نیاز دارند."
+
+#: apps/video-editor/src/export.rs
+msgid "The project’s audio differs from the file’s audio."
+msgstr "صدای پروژه با صدای پرونده تفاوت دارد."
+
+#: apps/video-editor/src/export.rs
+msgid "This clip has no audio."
+msgstr "این کلیپ صدا ندارد."
+
+#: apps/video-editor/src/export.rs
+msgid "No audio format supports {codec}."
+msgstr "هیچ قالب صوتی از {codec} پشتیبانی نمی‌کند."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/job.rs
+#: apps/video-editor/src/main.rs
+msgid "“{name}” no longer exists."
+msgstr "«{name}» دیگر وجود ندارد."
+
+#: apps/video-editor/src/export.rs
+msgid "You can export up to {most} clips at once. Export the project in parts, then combine them."
+msgstr "هم‌زمان حداکثر {most} کلیپ را می‌توانید صادر کنید. پروژه را بخش‌بخش صادر و سپس بخش‌ها را ترکیب کنید."
+
+#: apps/video-editor/src/export.rs
+msgid "This folder’s name contains unsupported characters."
+msgstr "نام این پوشه نویسه‌های پشتیبانی‌نشده‌ای دارد."
+
+#: apps/video-editor/src/export.rs
+msgid "No file format supports this audio."
+msgstr "هیچ قالب پرونده‌ای از این صدا پشتیبانی نمی‌کند."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/main.rs
+msgid "This project has no audio."
+msgstr "این پروژه صدا ندارد."
+
+#: apps/video-editor/src/export.rs
+msgid "This version of ffmpeg doesn’t include “{encoder}”."
+msgstr "این نسخهٔ ffmpeg «{encoder}» را ندارد."
+
+#: apps/video-editor/src/export.rs
+msgid "{size} MB is too small for {length} of video."
+msgstr "{size} MB برای {length} ویدیو بیش از حد کوچک است."
+
+#: apps/video-editor/src/job.rs
+msgid "This file is used in the project. Choose another name."
+msgstr "این پرونده در پروژه استفاده شده است. نام دیگری انتخاب کنید."
+
+#: apps/video-editor/src/job.rs
+msgid "This version of ffmpeg can’t encode {codec} video."
+msgstr "این نسخهٔ ffmpeg نمی‌تواند ویدیوی {codec} کدگذاری کند."
+
+#: apps/video-editor/src/job.rs
+msgid "No suitable encoder is available."
+msgstr "کدگذار مناسبی در دسترس نیست."
+
+#: apps/video-editor/src/job.rs
+msgid "The file can’t be written: {error}"
+msgstr "نمی‌توان پرونده را نوشت: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t save the project: {error}"
+msgstr "پروژه ذخیره نشد: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open “{name}”. {error}"
+msgstr "«{name}» باز نشد. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t add “{name}”. {error}"
+msgstr "«{name}» اضافه نشد. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "{count} other file also failed."
+msgid_plural "{count} other files also failed."
+msgstr[0] "{count} پروندهٔ دیگر هم ناموفق بود."
+msgstr[1] "{count} پروندهٔ دیگر هم ناموفق بودند."
+
+#: apps/video-editor/src/main.rs
+msgid "Video"
+msgstr "ویدیو"
+
+#: apps/video-editor/src/main.rs
+msgid "Videos and audio"
+msgstr "ویدیو و صدا"
+
+#: apps/video-editor/src/main.rs
+msgid "All files"
+msgstr "همهٔ پرونده‌ها"
+
+#: apps/video-editor/src/main.rs
+msgid "Open Project"
+msgstr "باز کردن پروژه"
+
+#: apps/video-editor/src/main.rs
+msgid "Projects"
+msgstr "پروژه‌ها"
+
+#: apps/video-editor/src/main.rs
+msgid "Add Audio"
+msgstr "افزودن صدا"
+
+#: apps/video-editor/src/main.rs
+msgid "Audio"
+msgstr "صدا"
+
+#: apps/video-editor/src/main.rs
+msgid "{name} (edited)"
+msgstr "{name} (ویرایش‌شده)"
+
+#: apps/video-editor/src/main.rs
+msgid "Locate “{name}”"
+msgstr "یافتن «{name}»"
+
+#: apps/video-editor/src/main.rs
+msgid "Checking ffmpeg…"
+msgstr "در حال بررسی ffmpeg…"
+
+#: apps/video-editor/src/main.rs
+msgid "Exported “{name}”"
+msgstr "«{name}» صادر شد"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "«{name}» صادر نشد. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Export failed"
+msgstr "صدور ناموفق بود"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open another app: {error}"
+msgstr "برنامهٔ دیگر باز نشد: {error}"
+
+#: apps/video-editor/src/media.rs
+msgid "This file has no video or audio."
+msgstr "این پرونده ویدیو یا صدا ندارد."
+
+#: apps/video-editor/src/media.rs
+msgid "Its duration is unknown. The file may be incomplete or still recording."
+msgstr "مدت آن ناشناخته است. شاید پرونده ناقص یا هنوز در حال ضبط باشد."
+
+#: apps/video-editor/src/media.rs
+msgid "Track {number}"
+msgstr "شیار {number}"
+
+#: apps/video-editor/src/project.rs
+msgid "This project was created by a newer version of Video Editor."
+msgstr "این پروژه با نسخهٔ جدیدتری از ویرایشگر ویدیو ایجاد شده است."
+
+#: apps/video-editor/src/project.rs
+#: apps/video-editor/src/store.rs
+msgid "This isn’t a Video Editor project."
+msgstr "این پروژهٔ ویرایشگر ویدیو نیست."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg isn’t installed"
+msgstr "ffmpeg نصب نیست"
+
+#: apps/video-editor/src/tools.rs
+msgid "Install the Homebrew version: brew install ffmpeg"
+msgstr "نسخهٔ Homebrew را نصب کنید: brew install ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman (openSUSE) include it."
+msgstr "برخی توزیع‌های Linux این را کنار می‌گذارند. نسخه‌های RPM Fusion (Fedora) و Packman (openSUSE) آن را دارند."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg is installed but isn’t working. Try reinstalling it."
+msgstr "ffmpeg نصب است اما کار نمی‌کند. دوباره آن را نصب کنید."
+
+#: apps/video-editor/src/tools.rs
+msgid "Couldn’t start ffmpeg: {error}"
+msgstr "ffmpeg شروع نشد: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "The file can’t be found."
+msgstr "پرونده یافت نشد."
+
+#: apps/video-editor/src/tools.rs
+msgid "Reading the file took too long."
+msgstr "خواندن پرونده بیش از حد طول کشید."
+
+#: apps/video-editor/src/tools.rs
+msgid "The disk is full."
+msgstr "دیسک پر است."
+
+#: apps/video-editor/src/tools.rs
+msgid "You don’t have permission to read or write one of the files."
+msgstr "اجازهٔ خواندن یا نوشتن یکی از پرونده‌ها را ندارید."
+
+#: apps/video-editor/src/tools.rs
+msgid "This version of ffmpeg doesn’t support this."
+msgstr "این نسخهٔ ffmpeg از این کار پشتیبانی نمی‌کند."
+
+#: apps/video-editor/src/tools.rs
+msgid "One of the files is damaged or incomplete."
+msgstr "یکی از پرونده‌ها آسیب دیده یا ناقص است."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg reported: {error}"
+msgstr "ffmpeg گزارش داد: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg بدون پیام خطا ناموفق بود."
+
+#~ msgid "Free"
+#~ msgstr "آزاد"
+
+#~ msgid "Original"
+#~ msgstr "پروندهٔ اصلی"
+
+#~ msgid "Normal"
+#~ msgstr "معمولی"
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "{count} کلیپ زودتر از جایی که برش داده‌اید شروع می‌شود. اولی {much} ثانیه {way, select, earlier {زودتر} other {دیرتر}} شروع می‌شود، در {there} به جای {wanted}."
+#~ msgstr[1] "{count} کلیپ زودتر از جایی که برش داده‌اید شروع می‌شوند. اولی {much} ثانیه {way, select, earlier {زودتر} other {دیرتر}} شروع می‌شود، در {there} به جای {wanted}."

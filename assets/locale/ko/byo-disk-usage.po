@@ -1,0 +1,260 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "새로운 스캔"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "폴더 스캔…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "다시 스캔"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "스캔 중단"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "선택한 폴더 다시 스캔"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "경로 복사"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "목록 및 트리맵"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "트리맵만"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "목록만"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "상위 폴더 선택"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "사이드바 보기/가리기"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "비율"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "디스크 사용량"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "종류"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "파일 트리맵"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "보기"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "볼륨"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "볼륨을 찾을 수 없음"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "폴더"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "홈"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "스캔"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "다른 폴더"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{total} 중 {free} 사용 가능"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "‘{name}’ 스캔 중"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "‘{name}’ 항목을 읽을 수 없습니다."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "일부 폴더를 읽을 수 없어 해당 크기가 빠져 있습니다."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "스캔이 중단되어 크기가 불완전합니다."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "읽을 수 없음"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "다른 볼륨"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "다른 곳에서 계산됨"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "클라우드에 있음"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "스캔되지 않음"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "링크"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "{path}의 작은 파일"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "휴지통으로 이동 실행 취소"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "휴지통으로 이동 다시 실행"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "‘{name}’ 항목을 복원할 수 없습니다"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "‘{name}’ 항목을 휴지통으로 이동할 수 없습니다"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "오디오"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "이미지"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "압축 파일 및 디스크 이미지"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "응용 프로그램"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "소스 코드"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "데이터"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "‘{name}’ 항목을 열 수 없습니다"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "이름에 지원되지 않는 문자가 포함되어 있습니다."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "폴더 선택"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "‘{name}’ 항목을 휴지통으로 이동했습니다. 공간을 확보하려면 휴지통을 비우세요."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "이 종류의 파일을 열 수 있는 앱이 없습니다."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "항목을 열 수 없습니다"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "크기"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "디스크에서의 크기"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "파일 크기"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "다른 볼륨 포함"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "다음 스캔부터 적용됩니다"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "로컬 디스크"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "파일 {count}개"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#~ msgid "View"
+#~ msgstr "보기"
+
+#~ msgid "Link"
+#~ msgstr "링크"

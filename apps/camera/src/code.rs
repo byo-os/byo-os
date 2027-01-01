@@ -10,6 +10,7 @@ use byo_kit::copied::Copied;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part};
 use byo_kit::props::get;
+use byo_kit::tr;
 use byo_kit::{opening, plain, uri};
 
 use super::{App, Input, Mode, draw};
@@ -54,12 +55,12 @@ impl Codes {
 fn label(meaning: &Meaning) -> String {
     match meaning {
         Meaning::Link { host, .. } => plain::line(host, LONGEST),
-        Meaning::Pass(_) => "Open Guest Pass".to_owned(),
-        Meaning::Device => "Add this device in Settings".to_owned(),
+        Meaning::Pass(_) => tr!("Open Guest Pass").to_owned(),
+        Meaning::Device => tr!("Add this device in Settings").to_owned(),
         Meaning::Text(text) => {
             let mut lines = text.lines().map(|line| plain::line(line, LONGEST));
             let first = lines.find(|line| !line.is_empty());
-            first.unwrap_or_else(|| "Text".to_owned())
+            first.unwrap_or_else(|| tr!("Text").to_owned())
         }
     }
 }
@@ -215,7 +216,11 @@ impl App {
         props.extend((!seat.is_empty()).then(|| val("seat", seat)));
         self.page(|page| {
             page.put_with("popup", "popup", &props, |page| {
-                page.put("menu-item", "pop-copy-code", &[val("label", "Copy Text")]);
+                page.put(
+                    "menu-item",
+                    "pop-copy-code",
+                    &[val("label", tr!("Copy Text"))],
+                );
             });
         });
     }

@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/text/src/menu.rs
+msgid "No Guesses Found"
+msgstr "कोई अनुमान नहीं मिला"
+
+#: services/text/src/menu.rs
+msgid "Learn Spelling"
+msgstr "वर्तनी सीखें"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Normal"
+msgstr "नॉर्मल"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Insert"
+msgstr "इंसर्ट"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Replace"
+msgstr "रिप्लेस"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual"
+msgstr "विज़ुअल"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual line"
+msgstr "विज़ुअल पंक्ति"
+
+#: services/text/src/writing.rs
+msgid "Copy New Text"
+msgstr "नया टेक्स्ट कॉपी करें"

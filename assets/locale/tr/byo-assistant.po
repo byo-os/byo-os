@@ -1,0 +1,210 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "{name} aracısına giriş yapmadınız. Aracılar’da {name} aracısına giriş yapın."
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name} protokolün başka bir sürümünü kullanıyor."
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name} bunu yapmayı reddetti."
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "Yanıt çok uzun."
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name} işini bitirmeden durdu."
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "{name} yüklü değil."
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "Aracı kapandı."
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "{name} çok uzun sürdü."
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "Altına Ekle"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "Değişikliği tarif edin"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "Çalışıyor…"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "Hata bulunamadı"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "Yanıt boş"
+
+#. The verb: has mistakes in a text corrected
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "Yazımı Düzelt"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "Yeniden Yaz"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "Kısa ve Öz Yap"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "Samimi Yap"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "Profesyonel Yap"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "Özetle"
+
+#: services/assistant/src/prompts.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "Çevir"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "Değişikliği Tarif Edin"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "Bu model bu bilgisayarda değil, Ollama (ollama.com) sunucularında çalışır."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "Metin {name} ile, {company} hesabınız veya orada ayarladığınız sağlayıcı üzerinden gönderilir."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "Metin, {name} için ayarlanan sağlayıcıya gönderilir."
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name} bu bilgisayarda çalışır ama modele ve ayarlarına bağlı olarak başka şirketlere metin gönderebilir."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "Şifreli bir bağlantı üzerinden gönderilir."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "Şifrelenmeden gönderilir, bu yüzden ağdaki diğer kişiler okuyabilir."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name} yanıt vermiyor."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "{name} bu bilgisayarda çalışmıyor veya sunucusu kapalı."
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "{name} uygulamasının bu bilgisayarda modeli yok. Önce {name} içinde bir model indirin."
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "“{wanted}” modeli {name} içinde kullanılamıyor. Ayarlar’da başka bir model seçin."
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "Ayarlarına bağlı olarak başka şirketlere metin gönderebilir."
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "Bu bilgisayarda çalışır."
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "Henüz bu bilgisayarda modeli yok."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "Metin, {name} için ayarlanan sağlayıcıya gönderilir."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "Metnin gönderildiği yer: {name}."
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "Sunucu, henüz desteklenmeyen bir anahtar gerektiriyor."
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "Sunucu {status} durumuyla yanıt verdi."
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "Bunun için curl gerekiyor ama yüklü değil."
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "Yanıt boştu."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "Yazma Araçları kapalı."
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "Çevirdiğiniz metin şuraya gönderilir: {name}."
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "Bu, seçtiğinizde Yazma Araçları’nın da metin göndermesine izin verir."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "Yazma Araçları seçtiğiniz metni veya hiçbir şey seçili değilse alandaki tüm metni şuraya gönderir: {name}."
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "Metin yalnızca bir yazma aracı seçtiğinizde veya bir şey çevirdiğinizde gönderilir."
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "Metnin bu bilgisayarda kalması için Ollama veya LM Studio gibi bir uygulamada model seçin."
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "Metin {name} sağlayıcısına gönderilsin mi?"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "Metni Gönder"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "{name} Uygulamasını Bu Bilgisayarda Kullan"
+
+#~ msgid "Translate"
+#~ msgstr "Çevir"

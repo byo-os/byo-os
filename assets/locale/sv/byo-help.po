@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr "Kopiera sida"
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr "Sök i alla ämnen"
+
+#. Goes to the first page of the help
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr "Välkommen"
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr "Ämnen"
+
+#. The table of contents
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr "Innehåll"
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr "Manualsidor"
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr "Hittades inte"
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} av {total}"
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count} hittad"
+msgstr[1] "{count} hittade"
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr "Sök på den här sidan"
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Inga resultat för ”{text}”"
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr "Inga sidor"
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} resultat"
+msgstr[1] "{count} resultat"
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr "Sökresultat"
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} sida"
+msgstr[1] "{count} sidor"
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr "Grunder"
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr "Appar"
+
+#: apps/help/src/lib.rs
+msgctxt "book"
+msgid "Manual"
+msgstr "Manual"
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Det gick inte att öppna ”{name}”"
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr "Sidan kan saknas eller vara skadad."
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr "Välj ett ämne i sidofältet eller sök efter ett."
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr "Ingen hjälp för det här ämnet"
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr "Kommandon"
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr "Systemadministration"
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr "Filformat"
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr "Översikter och konventioner"
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr "Spel"
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr "Systemanrop"
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr "Biblioteksfunktioner"
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr "Kärnfunktioner"
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr "Tcl-kommandon"
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr "Lokala sidor"
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr "Sidan finns inte"
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr "Filen finns inte"
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr "Sidan saknas eller är tom"
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr "Det tog för lång tid"
+
+#~ msgid "Go"
+#~ msgstr "Gå"
+
+#~ msgid "Manual"
+#~ msgstr "Manuellt"

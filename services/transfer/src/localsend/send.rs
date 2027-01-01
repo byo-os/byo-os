@@ -16,6 +16,7 @@ use super::wire::{About, BASE, MOST_FILES, Meta, Wanted, Wish};
 use crate::door::{lock, new_id};
 use crate::send::CHUNK;
 use crate::send::list::{Item, Trouble, scan};
+use byo_kit::tr;
 
 const REACH: Duration = Duration::from_secs(5);
 /// How long someone there has to answer
@@ -199,16 +200,16 @@ impl Outgoing {
         self.step(Phase::Preparing, tell);
         let failed = |text: &str| End::Failed(text.to_owned());
         let list = scan(&self.paths, &|| !self.is_halted());
-        let list = list.map_err(|_| failed("The files couldn’t be read."))?;
+        let list = list.map_err(|_| failed(tr!("The files couldn’t be read.")))?;
         // Folders are only there in the names of files, so empty ones are left out.
         let files: Vec<Item> = list.items.into_iter().filter(|i| !i.entry.folder).collect();
         if files.is_empty() && self.text.is_none() {
-            return Err(failed("There are no files in it."));
+            return Err(failed(tr!("There are no files in it.")));
         }
         if files.len() > MOST_FILES {
-            return Err(failed(
-                "LocalSend can’t send so many files at once. Compress them first.",
-            ));
+            return Err(failed(tr!(
+                "LocalSend can’t send so many files at once. Compress them first."
+            )));
         }
         let mut wish = Wish {
             info: own.clone(),
@@ -256,13 +257,17 @@ impl Outgoing {
             204 => return Ok(()),
             401 => return Err(End::Pin),
             403 => return Err(End::Refused),
-            409 => return Err(failed("The other device is busy with other files.")),
-            429 => return Err(failed("The other device doesn’t take anything for now.")),
-            _ => return Err(failed("The other device had a problem.")),
+            409 => return Err(failed(tr!("The other device is busy with other files."))),
+            429 => {
+                return Err(failed(tr!(
+                    "The other device doesn’t take anything for now."
+                )));
+            }
+            _ => return Err(failed(tr!("The other device had a problem."))),
         }
         let wanted: Wanted = serde_json::from_slice(&answer).unwrap_or_default();
         if wanted.session_id.is_empty() || wanted.session_id.len() > 200 {
-            return Err(failed("The other device answered something odd."));
+            return Err(failed(tr!("The other device answered something odd.")));
         }
         lock(&self.state).session.clone_from(&wanted.session_id);
         // It may only want some of them.
@@ -280,8 +285,8 @@ impl Outgoing {
             if let Some(trouble) = data.trouble {
                 let name = item.entry.path.last().map_or("", String::as_str);
                 return Err(End::Failed(match trouble {
-                    Trouble::Changed => format!("“{name}” has changed while it was sent."),
-                    Trouble::Unreadable => format!("“{name}” couldn’t be read."),
+                    Trouble::Changed => tr!("“{file}” has changed while it was sent.", file = name),
+                    Trouble::Unreadable => tr!("“{file}” couldn’t be read.", file = name),
                 }));
             }
             sent?;
@@ -306,8 +311,12 @@ impl Outgoing {
         match asked.map_err(|e| self.lost(&e))?.0 {
             200..=299 => Ok(()),
             403 => Err(End::Refused),
-            422 => Err(End::Failed("A file didn’t arrive as it was sent.".into())),
-            _ => Err(End::Failed("The other device couldn’t save a file.".into())),
+            422 => Err(End::Failed(
+                tr!("A file didn’t arrive as it was sent.").into(),
+            )),
+            _ => Err(End::Failed(
+                tr!("The other device couldn’t save a file.").into(),
+            )),
         }
     }
 
@@ -342,9 +351,9 @@ impl Outgoing {
         tracing::debug!("LocalSend with {}: {e}", self.peer.address);
         End::Failed(match e.kind() {
             io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut => {
-                "The other device didn’t answer.".into()
+                tr!("The other device didn’t answer.").into()
             }
-            _ => "The connection was lost.".into(),
+            _ => tr!("The connection was lost.").into(),
         })
     }
 }

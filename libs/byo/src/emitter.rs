@@ -19,6 +19,8 @@ pub fn is_bare(value: &str) -> bool {
         return false;
     };
     !matches!(first, b'+' | b'-' | b'@' | b'.' | b'/')
+        // Without quotes, it would be a reference.
+        && crate::vars::text_id(value).is_none()
         && word
             .bytes()
             .all(|b| !b.is_ascii_control() && !crate::lexer::is_special_or_ws(b))
@@ -96,6 +98,10 @@ impl EmitProps for [Prop] {
                 Prop::Remove { key } => {
                     write_key(w, b" ~", key)?;
                 }
+                Prop::Refer { key, id } => {
+                    write_key(w, b" ", key)?;
+                    write!(w, "=$t({id})")?;
+                }
             }
         }
         Ok(())
@@ -113,6 +119,10 @@ impl EmitProps for indexmap::IndexMap<String, crate::tree::PropValue> {
                 }
                 crate::tree::PropValue::Flag => {
                     write_key(w, b" ", key)?;
+                }
+                crate::tree::PropValue::Refer(id) => {
+                    write_key(w, b" ", key)?;
+                    write!(w, "=$t({id})")?;
                 }
             }
         }

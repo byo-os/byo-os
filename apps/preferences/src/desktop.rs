@@ -6,39 +6,71 @@ use std::path::{Path, PathBuf};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later, tr_now};
 use byo_scenes::walls::{self, Group, Wall};
 
 use crate::devices;
-use crate::gallery::{self, Gallery, Of};
-use crate::parts::{button, card, plain_row, row, select, swatch, switch, wide_row, with_own};
+use crate::gallery::{self, Gallery, Of, SCENES};
+use crate::parts::{
+    button, card, later, plain_row, row, select, swatch, switch, wide_row, with_own,
+};
 use crate::settings::Settings;
 use crate::wallpapers::Wallpapers;
 
-const PICTURES: &str = "Images:*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tiff";
+const PICTURES: &str = "*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tiff";
 
-const FITS: &str = "cover=Fill screen\ncontain=Fit to screen\ncenter=Center\n\
-                    tile=Tile";
+const FITS: [(&str, &str); 4] = [
+    ("cover", tr_later!("Fill screen")),
+    ("contain", tr_later!("Fit to screen")),
+    // Translators: How a wallpaper is placed: in the center, in its own size
+    ("center", tr_later!("Center")),
+    ("tile", tr_later!("Tile")),
+];
 
 /// As in the menu of the desktop
-const SIZES: &str =
-    "=Default\n-\n32=Extra small\n48=Small\n64=Medium\n96=Large\n128=Extra large\n192=Huge";
+const SIZES: [(&str, &str); 8] = [
+    ("", tr_later!("Default")),
+    ("-", ""),
+    ("32", tr_later!("Extra small")),
+    ("48", tr_later!("Small")),
+    ("64", tr_later!("Medium")),
+    ("96", tr_later!("Large")),
+    ("128", tr_later!("Extra large")),
+    // Translators: A size of icons
+    ("192", tr_later!("Huge")),
+];
 
-const SORTS: &str = "name=Name\nsize=Size\nmodified=Date modified\nkind=Kind";
+const SORTS: [(&str, &str); 4] = [
+    ("name", tr_later!("Name")),
+    ("size", tr_later!("Size")),
+    ("modified", tr_later!("Date modified")),
+    ("kind", tr_later!("Kind")),
+];
 
 /// What files in a stack have in common: `GROUPINGS` in `services/files/src/groups.rs`
-const STACKS: &str = "none=None\n-\nkind=Kind\nopened=Date last opened\nadded=Date added\n\
-                      modified=Date modified\ncreated=Date created\nsize=Size\nname=Name\ntags=Tags\n\
-                      app=Application";
+const STACKS: [(&str, &str); 11] = [
+    ("none", tr_later!("None")),
+    ("-", ""),
+    ("kind", tr_later!("Kind")),
+    ("opened", tr_later!("Date last opened")),
+    ("added", tr_later!("Date added")),
+    ("modified", tr_later!("Date modified")),
+    ("created", tr_later!("Date created")),
+    ("size", tr_later!("Size")),
+    ("name", tr_later!("Name")),
+    ("tags", tr_later!("Tags")),
+    ("app", tr_later!("Application")),
+];
 
 /// What can be around a picture. Without a color, that depends on whether everything is dark.
 const COLORS: [(&str, &str); 7] = [
-    ("", "Automatic"),
-    ("#000000", "Black"),
-    ("#ffffff", "White"),
-    ("#475569", "Gray"),
-    ("#1e3a8a", "Blue"),
-    ("#14532d", "Green"),
-    ("#7f1d1d", "Red"),
+    ("", tr_later!("Automatic")),
+    ("#000000", tr_later!("Black")),
+    ("#ffffff", tr_later!("White")),
+    ("#475569", tr_later!("Gray")),
+    ("#1e3a8a", tr_later!("Blue")),
+    ("#14532d", tr_later!("Green")),
+    ("#7f1d1d", tr_later!("Red")),
 ];
 
 fn expand(path: &str) -> PathBuf {
@@ -54,20 +86,21 @@ fn file_name(path: &str) -> &str {
 
 /// Colors to have without a picture. Some systems had these at first.
 const PLAIN: [(&str, &str); 14] = [
-    ("#000000", "Black"),
-    ("#3f4450", "Graphite"),
-    ("#8e8e93", "Gray"),
-    ("#d8d8dc", "Silver"),
-    ("#008080", "Teal"),
-    ("#3a6ea5", "Blue"),
-    ("#1b2a5c", "Navy"),
-    ("#5b3a8c", "Purple"),
-    ("#9c3f6e", "Plum"),
-    ("#b3372f", "Red"),
-    ("#d9822b", "Orange"),
-    ("#e0b83c", "Yellow"),
-    ("#4f7f3a", "Green"),
-    ("#6b4f3a", "Brown"),
+    ("#000000", tr_later!("Black")),
+    ("#3f4450", tr_later!("Graphite")),
+    ("#8e8e93", tr_later!("Gray")),
+    ("#d8d8dc", tr_later!("Silver")),
+    ("#008080", tr_later!("Teal")),
+    ("#3a6ea5", tr_later!("Blue")),
+    // Translators: The color navy blue
+    ("#1b2a5c", tr_later!("Navy")),
+    ("#5b3a8c", tr_later!("Purple")),
+    ("#9c3f6e", tr_later!("Plum")),
+    ("#b3372f", tr_later!("Red")),
+    ("#d9822b", tr_later!("Orange")),
+    ("#e0b83c", tr_later!("Yellow")),
+    ("#4f7f3a", tr_later!("Green")),
+    ("#6b4f3a", tr_later!("Brown")),
 ];
 
 /// More files than anyone would look through
@@ -95,8 +128,8 @@ impl<'a> Now<'a> {
 
     fn label(&self) -> &str {
         match (self.drawn, self.path, self.color) {
-            (Some(wall), ..) => wall.label,
-            (_, "", "") => "Default",
+            (Some(wall), ..) => SCENES.of(wall.label),
+            (_, "", "") => tr!("Default"),
             (_, "", color) => {
                 let all = PLAIN.iter().chain(&COLORS);
                 let mut names = all.filter(|(c, _)| *c == color).map(|(_, name)| *name);
@@ -154,7 +187,7 @@ fn draw_files(files: &[PathBuf], now: &str, gallery: &Gallery, page: &mut Page) 
     let name = "files";
     let is_open = gallery.is_open(name);
     let count = if is_open { files.len() } else { FEW };
-    card("walls-files", "On This Computer", page, |page| {
+    card("walls-files", tr!("On This Computer"), page, |page| {
         gallery::grid("walls-files-g", gallery::TILE, page, |page| {
             for (i, path) in files.iter().take(count).enumerate() {
                 let is_chosen = !now.is_empty() && expand(now) == *path;
@@ -223,10 +256,10 @@ fn draw_now(
                     "flex-1 min-w-0 flex flex-col items-start gap-2",
                     |page| {
                         let note = match now.drawn {
-                            Some(wall) if wall.has_dark() => "Changes with Dark Mode",
-                            Some(_) => "Drawn for your display",
+                            Some(wall) if wall.has_dark() => tr!("Changes with Dark Mode"),
+                            Some(_) => tr!("Drawn for your display"),
                             None if now.path.is_empty() => "",
-                            None => "Your image",
+                            None => tr!("Your image"),
                         };
                         page.view("wall-what", "flex flex-col max-w-full", |page| {
                             let class = "text-sm font-semibold skin-form-label truncate max-w-full";
@@ -236,9 +269,9 @@ fn draw_now(
                             }
                         });
                         page.view("wall-do", "flex flex-row flex-wrap gap-2", |page| {
-                            button("wall-choose", "Choose File…", "default", page);
+                            button("wall-choose", tr!("Choose File…"), "default", page);
                             if !(now.path.is_empty() && now.color.is_empty()) {
-                                button("wall-own", "Use Default", "default", page);
+                                button("wall-own", tr!("Use Default"), "default", page);
                             }
                         });
                     },
@@ -249,17 +282,17 @@ fn draw_now(
     let has_file = !now.path.is_empty() && !is_drawn;
     if has_file || !dark.is_empty() {
         let note = match walls::of_path(dark) {
-            Some(wall) => wall.label,
-            None if dark.is_empty() => "Same image",
+            Some(wall) => SCENES.of(wall.label),
+            None if dark.is_empty() => tr!("Same image"),
             None => file_name(dark),
         };
-        row("wall-dark", "Image in Dark Mode", note, page, |page| {
+        row("wall-dark", tr!("Image in Dark Mode"), note, page, |page| {
             let class = "flex flex-row flex-wrap justify-end gap-2";
             page.view("dark-do", class, |page| {
                 if !dark.is_empty() {
-                    button("wall-same", "Use Same Image", "default", page);
+                    button("wall-same", tr!("Use Same Image"), "default", page);
                 }
-                button("wall-choose-dark", "Choose File…", "default", page);
+                button("wall-choose-dark", tr!("Choose File…"), "default", page);
             });
         });
     }
@@ -267,28 +300,35 @@ fn draw_now(
         return;
     }
     let fit = settings.get("desktop-fit");
-    row("fit", "Scaling", "", page, |page| {
-        select("opt-desktop-fit", FITS, fit, page);
+    // Translators: How the wallpaper fits the screen
+    row("fit", tr!("Scaling"), "", page, |page| {
+        select("opt-desktop-fit", &later(&FITS), fit, page);
     });
     if matches!(fit, "contain" | "center") {
         let name = COLORS.iter().find(|(c, _)| *c == now.color);
-        let name = name.map_or(now.color, |(_, name)| name);
-        wide_row("wall-color-r", "Background color", name, page, |page| {
-            page.view("wall-colors", "flex flex-row flex-wrap gap-2", |page| {
-                for (i, (fill, name)) in COLORS.iter().enumerate() {
-                    let id = format!("wall-color-{i}");
-                    swatch(&id, name, fill, *fill == now.color, page, |page| {
-                        // Half dark, half light
-                        let class = "w-full h-full rounded-full border border-line \
+        let name = name.map_or(now.color, |(_, name)| tr_now!(name));
+        wide_row(
+            "wall-color-r",
+            tr!("Background color"),
+            name,
+            page,
+            |page| {
+                page.view("wall-colors", "flex flex-row flex-wrap gap-2", |page| {
+                    for (i, (fill, name)) in COLORS.iter().enumerate() {
+                        let id = format!("wall-color-{i}");
+                        swatch(&id, name, fill, *fill == now.color, page, |page| {
+                            // Half dark, half light
+                            let class = "w-full h-full rounded-full border border-line \
                                      overflow-clip flex flex-row pointer-events-none";
-                        page.view(&format!("{id}-c"), class, |page| {
-                            page.view(&format!("{id}-a"), "w-1/2 h-full bg-zinc-950", |_| ());
-                            page.view(&format!("{id}-b"), "w-1/2 h-full bg-zinc-300", |_| ());
+                            page.view(&format!("{id}-c"), class, |page| {
+                                page.view(&format!("{id}-a"), "w-1/2 h-full bg-zinc-950", |_| ());
+                                page.view(&format!("{id}-b"), "w-1/2 h-full bg-zinc-300", |_| ());
+                            });
                         });
-                    });
-                }
-            });
-        });
+                    }
+                });
+            },
+        );
     }
 }
 
@@ -311,7 +351,7 @@ fn draw_group(
                 let id = format!("wall-pick-{name}-{}", wall.id);
                 let is_chosen = chosen == Some(wall.id);
                 let of = Of::Wall(wall.id, is_light);
-                gallery.tile(&id, &of, wall.label, is_chosen, page);
+                gallery.tile(&id, &of, SCENES.of(wall.label), is_chosen, page);
             }
         });
         if all.len() > FEW {
@@ -333,7 +373,7 @@ pub fn draw(
     let get = |key| settings.get(key);
     let is_light = props_light(look);
     let mut is_online = false;
-    card("back", "Wallpaper", page, |page| {
+    card("back", tr!("Wallpaper"), page, |page| {
         is_online = web.draw(settings, page);
         if !is_online {
             draw_now(settings, gallery, (look, is_light), page);
@@ -346,7 +386,7 @@ pub fn draw(
     if let Some((id, name)) = theme {
         let all: Vec<_> = walls::for_theme(id).collect();
         draw_group(
-            ("theme", &format!("Matches {name}")),
+            ("theme", &tr!("Matches {theme}", theme = name)),
             &all,
             chosen,
             pictures,
@@ -358,9 +398,15 @@ pub fn draw(
     for group in Group::ALL {
         let all: Vec<_> = walls::all().filter(|w| w.group == group).collect();
         let name = format!("{group:?}").to_lowercase();
-        draw_group((&name, group.label()), &all, chosen, pictures, page);
+        draw_group(
+            (&name, SCENES.of(group.label())),
+            &all,
+            chosen,
+            pictures,
+            page,
+        );
     }
-    card("plain", "Colors", page, |page| {
+    card("plain", tr!("Colors"), page, |page| {
         plain_row("plain-r", page, |page| {
             page.view(
                 "plain-all",
@@ -385,11 +431,11 @@ pub fn draw(
         // There are none on the home screen.
         return;
     }
-    card("files", "Files", page, |page| {
+    card("files", tr!("Files"), page, |page| {
         let has_files = settings.is("desktop-icons");
         row(
             "files-icons-r",
-            "Show files on the desktop",
+            tr!("Show files on the desktop"),
             "",
             page,
             |page| {
@@ -399,25 +445,30 @@ pub fn draw(
         if !has_files {
             return;
         }
-        row("files-size-r", "Icon size", "", page, |page| {
+        row("files-size-r", tr!("Icon size"), "", page, |page| {
             let size = get("desktop-icon-size");
-            let sizes = with_own(SIZES, size, || format!("{size} px"));
+            let sizes = with_own(&later(&SIZES), size, || tr!("{size} px", size));
             select("opt-desktop-icon-size", &sizes, size, page);
         });
-        row("files-sort-r", "Sort by", "", page, |page| {
-            select("opt-desktop-sort", SORTS, get("desktop-sort"), page);
+        row("files-sort-r", tr!("Sort by"), "", page, |page| {
+            select(
+                "opt-desktop-sort",
+                &later(&SORTS),
+                get("desktop-sort"),
+                page,
+            );
         });
-        row("files-turn-r", "Reverse order", "", page, |page| {
+        row("files-turn-r", tr!("Reverse order"), "", page, |page| {
             switch(
                 "opt-desktop-descending",
                 settings.is("desktop-descending"),
                 page,
             );
         });
-        let note = "Press a stack to expand it";
+        let note = tr!("Press a stack to expand it");
         row(
             "files-stacks-r",
-            "Group into stacks by",
+            tr!("Group into stacks by"),
             note,
             page,
             |page| {
@@ -425,7 +476,7 @@ pub fn draw(
                     true => get("desktop-stack-by"),
                     false => "none",
                 };
-                select("files-stacks", STACKS, by, page);
+                select("files-stacks", &later(&STACKS), by, page);
             },
         );
     });
@@ -434,9 +485,9 @@ pub fn draw(
 fn choose(key: &str, out: &SharedOut) {
     let props = [
         val("mode", "open"),
-        val("title", "Choose Wallpaper"),
+        val("title", tr!("Choose Wallpaper")),
         val("parent", "settings"),
-        val("filters", PICTURES),
+        val("filters", format!("{}:{PICTURES}", tr!("Images"))),
     ];
     out.batch(|em| em.upsert("file-dialog", &format!("file-{key}"), &props));
 }

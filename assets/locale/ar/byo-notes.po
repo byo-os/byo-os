@@ -1,0 +1,349 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "New Note"
+msgstr "ملاحظة جديدة"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "تصدير بتنسيق Markdown…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "تصدير كنص…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "تراجع عن الحذف"
+
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr "عنوان رئيسي"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "عنوان"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "عنوان فرعي"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "نص أساسي"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "اقتباس"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "كتلة كود"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "قائمة نقطية"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "قائمة مرقمة"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "عريض"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "مائل"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "تسطير"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "يتوسطه خط"
+
+#: apps/notes/src/draw.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "كود"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "إضافة رابط…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "ملاحظة"
+
+#. A menu item with a check mark: whether the note stays at the top
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "مثبتة في الأعلى"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "نقل إلى"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "إعادة إلى مكانه"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "فرز حسب تاريخ التحرير"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "فرز حسب العنوان"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "حذف نهائيًا"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
+msgid "Notes"
+msgstr "الملاحظات"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "المجلدات"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "النمط"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "نمط النص"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "القوائم"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "إضافة رابط"
+
+#. The list of deleted notes
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "المحذوفة مؤخرًا"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "النتائج"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "جميع الملاحظات"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "حذف الكل"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "لا يمكن عرضها"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "لا يوجد نص إضافي"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "لم تُحدد أي ملاحظة"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "هذا الملف ليس نصيًا أو أكبر من أن يُفتح"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "ستُحذف هذه الملاحظة نهائيًا بعد 30 يومًا من نقلها إلى هنا."
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "ابدأ الكتابة"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "عنوان الرابط"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "إزالة الرابط"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "لا يمكنك التراجع عن هذا الإجراء."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "تعذر فتح الملاحظة"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "تعذر حفظ الملاحظة"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "غُيّرت هذه الملاحظة أيضًا في مكان آخر"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "احتُفظ بالإصدارين كملاحظتين منفصلتين."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "تعذر إنشاء الملاحظة"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "تعذر إكمال الإجراء"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "هل تريد حذف هذه الملاحظة نهائيًا؟"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "تعذر حذف بعض الملاحظات"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "تعذرت إعادة إحدى الملاحظات إلى مكانها"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "تعذر إنشاء المجلد"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "تعذرت إعادة تسمية المجلد"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "تعذر حذف المجلد"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "تعذر فتح \"{name}\""
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "هذا ليس ملفًا نصيًا."
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "تصدير الملاحظة"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "تصدير"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "تعذر تصدير الملاحظة"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "استيراد ملاحظات"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "نص"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "هل تريد حذف جميع الملاحظات في \"المحذوفة مؤخرًا\" نهائيًا؟"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "تاريخ التحرير"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "فرز حسب"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "الملاحظات الجديدة"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "المجلد الافتراضي"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "إذا لم يُحدد أي مجلد"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "البدء بـ"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "هذه ليست ملاحظة."
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "لا يمكن حذف الملاحظات نهائيًا إلا بعد حذفها."
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "لا يمكن حذف هذا المجلد."
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "لا توجد ملاحظات"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr "أحدث ملاحظة"
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "ملاحظة"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "لا توجد ملاحظات"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "لا توجد ملاحظات"
+msgstr[1] "ملاحظة واحدة"
+msgstr[2] "ملاحظتان"
+msgstr[3] "{count} ملاحظات"
+msgstr[4] "{count} ملاحظة"
+msgstr[5] "{count} ملاحظة"
+
+#~ msgid "Code"
+#~ msgstr "الرمز"

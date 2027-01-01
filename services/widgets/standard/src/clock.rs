@@ -6,6 +6,7 @@ use byo_kit::form;
 use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::widgets::{Answers, Ask, Config, Draw, Provider, Size, Timeline};
+use byo_kit::{tr, tr_later, tr_now, trn};
 use jiff::civil::Date;
 
 use crate::look;
@@ -14,34 +15,34 @@ pub struct Clock;
 
 /// For the clock with several cities
 const CITIES: [(&str, &str); 28] = [
-    ("America/Anchorage", "Anchorage"),
-    ("America/Los_Angeles", "Los Angeles"),
-    ("America/Denver", "Denver"),
-    ("America/Mexico_City", "Mexico City"),
-    ("America/Chicago", "Chicago"),
-    ("America/New_York", "New York"),
-    ("America/Toronto", "Toronto"),
-    ("America/Sao_Paulo", "São Paulo"),
-    ("America/Argentina/Buenos_Aires", "Buenos Aires"),
-    ("Atlantic/Reykjavik", "Reykjavík"),
-    ("Europe/Lisbon", "Lisbon"),
-    ("Europe/London", "London"),
-    ("Africa/Lagos", "Lagos"),
-    ("Europe/Paris", "Paris"),
-    ("Europe/Berlin", "Berlin"),
-    ("Europe/Kyiv", "Kyiv"),
-    ("Africa/Cairo", "Cairo"),
-    ("Africa/Nairobi", "Nairobi"),
-    ("Europe/Istanbul", "Istanbul"),
-    ("Asia/Dubai", "Dubai"),
-    ("Asia/Kolkata", "Delhi"),
-    ("Asia/Dhaka", "Dhaka"),
-    ("Asia/Bangkok", "Bangkok"),
-    ("Asia/Shanghai", "Shanghai"),
-    ("Asia/Singapore", "Singapore"),
-    ("Asia/Seoul", "Seoul"),
-    ("Asia/Tokyo", "Tokyo"),
-    ("Australia/Sydney", "Sydney"),
+    ("America/Anchorage", tr_later!("Anchorage")),
+    ("America/Los_Angeles", tr_later!("Los Angeles")),
+    ("America/Denver", tr_later!("Denver")),
+    ("America/Mexico_City", tr_later!("Mexico City")),
+    ("America/Chicago", tr_later!("Chicago")),
+    ("America/New_York", tr_later!("New York")),
+    ("America/Toronto", tr_later!("Toronto")),
+    ("America/Sao_Paulo", tr_later!("São Paulo")),
+    ("America/Argentina/Buenos_Aires", tr_later!("Buenos Aires")),
+    ("Atlantic/Reykjavik", tr_later!("Reykjavík")),
+    ("Europe/Lisbon", tr_later!("Lisbon")),
+    ("Europe/London", tr_later!("London")),
+    ("Africa/Lagos", tr_later!("Lagos")),
+    ("Europe/Paris", tr_later!("Paris")),
+    ("Europe/Berlin", tr_later!("Berlin")),
+    ("Europe/Kyiv", tr_later!("Kyiv")),
+    ("Africa/Cairo", tr_later!("Cairo")),
+    ("Africa/Nairobi", tr_later!("Nairobi")),
+    ("Europe/Istanbul", tr_later!("Istanbul")),
+    ("Asia/Dubai", tr_later!("Dubai")),
+    ("Asia/Kolkata", tr_later!("Delhi")),
+    ("Asia/Dhaka", tr_later!("Dhaka")),
+    ("Asia/Bangkok", tr_later!("Bangkok")),
+    ("Asia/Shanghai", tr_later!("Shanghai")),
+    ("Asia/Singapore", tr_later!("Singapore")),
+    ("Asia/Seoul", tr_later!("Seoul")),
+    ("Asia/Tokyo", tr_later!("Tokyo")),
+    ("Australia/Sydney", tr_later!("Sydney")),
 ];
 
 const FIRST: [&str; 4] = [
@@ -53,7 +54,7 @@ const FIRST: [&str; 4] = [
 
 fn city(zone: &str) -> &str {
     let known = CITIES.iter().find(|(z, _)| *z == zone);
-    known.map_or(zone, |(_, name)| name)
+    known.map_or(zone, |(_, name)| tr_now!(name))
 }
 
 /// How a clock with hands looks
@@ -171,9 +172,9 @@ fn target(config: &Config, today: Date) -> (Date, String) {
     let title = config.or(
         "title",
         if chosen.is_some() {
-            "The Day"
+            tr!("The Day")
         } else {
-            "New Year"
+            tr!("New Year")
         },
     );
     (chosen.unwrap_or(next_year), title.to_owned())
@@ -343,15 +344,11 @@ impl Clock {
                 }
                 page.text(
                     "share",
-                    &format!("{:.0}%", (share * 100.0).floor()),
+                    &byo_kit::formats::percent((share * 100.0).floor() / 100.0),
                     &format!("{} {}", look::BIG, look::ON_COLOR),
                 );
-                let left = byo_kit::formats::count((all - gone) as usize, "day");
-                page.text(
-                    "left",
-                    &format!("{left} left"),
-                    "text-xs font-medium text-white/80",
-                );
+                let left = trn!("{count} day left", "{count} days left", all - gone);
+                page.text("left", &left, "text-xs font-medium text-white/80");
             });
         }
         timeline
@@ -374,11 +371,21 @@ impl Clock {
             let at = if i == 0 { ask.now } else { look::midnight(now) };
             let left = days(now, day);
             let (number, words) = match left {
-                0 => ("🎉".to_owned(), "is today"),
-                1 => ("1".to_owned(), "day until"),
-                -1 => ("1".to_owned(), "day since"),
-                n if n < 0 => ((-n).to_string(), "days since"),
-                n => (n.to_string(), "days until"),
+                0 => ("🎉".to_owned(), tr!("is today").to_owned()),
+                n if n < 0 => (
+                    byo_kit::formats::number(-n as f64, 0),
+                    tr!(
+                        "{count, plural, one {day since} other {days since}}",
+                        count = -n
+                    ),
+                ),
+                n => (
+                    byo_kit::formats::number(n as f64, 0),
+                    tr!(
+                        "{count, plural, one {day until} other {days until}}",
+                        count = n
+                    ),
+                ),
             };
             timeline = timeline.at(at, class, |page| {
                 page.view("middle", "w-full h-full flex-col justify-between", |page| {
@@ -389,9 +396,9 @@ impl Clock {
                     );
                     page.view("words", "w-full flex-col", |page| {
                         let (first, second) = if left == 0 {
-                            (&*title, words)
+                            (&*title, &*words)
                         } else {
-                            (words, &*title)
+                            (&*words, &*title)
                         };
                         page.text(
                             "first",
@@ -450,8 +457,10 @@ fn small_face(page: &mut Page, i: usize, side: f64, zone: &str) {
 }
 
 fn zones(has_own: bool) -> String {
-    let own = has_own.then(|| "=Local Time".to_owned());
-    let all = CITIES.iter().map(|(zone, name)| format!("{zone}={name}"));
+    let own = has_own.then(|| format!("={}", tr!("Local Time")));
+    let all = CITIES
+        .iter()
+        .map(|(zone, name)| format!("{zone}={}", tr_now!(name)));
     own.into_iter().chain(all).collect::<Vec<_>>().join("\n")
 }
 
@@ -471,48 +480,59 @@ impl Provider for Clock {
         let config = &ask.config;
         let wide = "w-44";
         form::card("clock-card", "", page, |page| match &*ask.kind {
-            "digital" => form::row("seconds-row", "Show seconds", "", page, |page| {
+            "digital" => form::row("seconds-row", tr!("Show seconds"), "", page, |page| {
                 form::switch("seconds", config.is("seconds", false), page);
             }),
             "world" => {
                 for (i, usual) in FIRST.iter().enumerate() {
                     let id = format!("zone{i}");
-                    let label = format!("City {}", i + 1);
+                    let label = tr!("City {number, number}", number = i + 1);
                     form::row(&format!("{id}-row"), &label, "", page, |page| {
                         form::select_as_wide(&id, &zones(false), config.or(&id, usual), wide, page);
                     });
                 }
             }
             "countdown" => {
-                form::row("title-row", "Name", "", page, |page| {
+                form::row("title-row", tr!("Name"), "", page, |page| {
                     let props = [
                         val("value", config.or("title", "")),
-                        val("placeholder", "New Year"),
+                        val("placeholder", tr!("New Year")),
                         val("class", wide),
                     ];
                     page.put("text-field", "title", &props);
                 });
-                form::row("date-row", "Date", "Such as 2027-06-21", page, |page| {
-                    let props = [
-                        val("value", config.or("date", "")),
-                        val("placeholder", "YYYY-MM-DD"),
-                        val("class", wide),
-                    ];
-                    page.put("text-field", "date", &props);
-                });
-                form::row("color-row", "Color", "", page, |page| {
-                    let all = "orange=Orange\nblue=Blue\ngreen=Green\npink=Pink";
-                    form::select_as_wide("color", all, config.or("color", "orange"), wide, page);
+                form::row(
+                    "date-row",
+                    tr!("Date"),
+                    tr!("Such as 2027-06-21"),
+                    page,
+                    |page| {
+                        let props = [
+                            val("value", config.or("date", "")),
+                            val("placeholder", "YYYY-MM-DD"),
+                            val("class", wide),
+                        ];
+                        page.put("text-field", "date", &props);
+                    },
+                );
+                form::row("color-row", tr!("Color"), "", page, |page| {
+                    let all = byo_kit::out::options(&[
+                        ("orange", tr!("Orange")),
+                        ("blue", tr!("Blue")),
+                        ("green", tr!("Green")),
+                        ("pink", tr!("Pink")),
+                    ]);
+                    form::select_as_wide("color", &all, config.or("color", "orange"), wide, page);
                 });
             }
             _ => {
-                form::row("zone-row", "City", "", page, |page| {
+                form::row("zone-row", tr!("City"), "", page, |page| {
                     form::select_as_wide("zone", &zones(true), config.or("zone", ""), wide, page);
                 });
-                form::row("face-row", "Clock face", "", page, |page| {
+                form::row("face-row", tr!("Clock face"), "", page, |page| {
                     form::select_as_wide(
                         "face",
-                        "light=Light\ndark=Dark",
+                        &byo_kit::out::options(&[("light", tr!("Light")), ("dark", tr!("Dark"))]),
                         config.or("face", "light"),
                         wide,
                         page,

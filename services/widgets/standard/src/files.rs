@@ -1,5 +1,6 @@
 //! The newest files in a folder.
 
+use byo_kit::tr;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, UNIX_EPOCH};
@@ -83,7 +84,7 @@ impl Provider for Files {
             return look::nothing(
                 ask.now,
                 ICON,
-                "The folder doesn’t exist",
+                tr!("The folder doesn’t exist"),
                 "app:byo-explorer",
             );
         };
@@ -99,7 +100,7 @@ impl Provider for Files {
         let name = folder.file_name().unwrap_or_default().to_string_lossy();
         let open = |path: &Path| path.to_string_lossy().into_owned();
         if all.is_empty() {
-            let words = format!("{} is empty", plain::line(&name, 60));
+            let words = tr!("{name} is empty", name = plain::line(&name, 60));
             return look::nothing(ask.now, ICON, &words, &open(&folder));
         }
         Timeline::new().at(ask.now, "p-3", |page| {
@@ -141,7 +142,7 @@ impl Provider for Files {
         });
         let all: Vec<String> = all.collect();
         form::card("card", "", page, |page| {
-            form::row("folder-row", "Folder", "", page, |page| {
+            form::row("folder-row", tr!("Folder"), "", page, |page| {
                 let chosen = ask.config.or("folder", "downloads");
                 form::select_as_wide("folder", &all.join("\n"), chosen, "w-44", page);
             });

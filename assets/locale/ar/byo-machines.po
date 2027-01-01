@@ -1,0 +1,750 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "القرص \"{name}\" غير موجود."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "تعذر فتح القرص \"{name}\": {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "\"{name}\" ليس صورة قرص بتنسيق QCOW2."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "يعتمد القرص \"{name}\" على ملف آخر، وهذا غير مدعوم."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "تنسيق القرص غير معروف"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "هناك عدة لقطات بهذا الاسم. ابدأ الجهاز لحذف إحداها."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "تعتمد هذه الصورة على ملفات في مجلدات أخرى، وهذا غير مدعوم."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "الصور بتنسيق \"{format}\" غير مدعومة."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "لم يُذكر سبب."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "صور الأقراص الضوئية"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "جميع الملفات"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "صور الأقراص"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "جهاز جديد…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "نقل إلى سلة المهملات…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "الجهاز"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "بدء"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "إيقاف التشغيل"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "إعادة التشغيل…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "فرض الإيقاف…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "اختيار صورة قرص ضوئي…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "إخراج صورة القرص الضوئي"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "أخذ لقطة…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "إرسال Ctrl+Alt+Delete"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "إظهار إعدادات الجهاز"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "الأجهزة الظاهرية"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "إظهار الشاشة"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "إعدادات الجهاز"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "جهاز جديد"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "جارٍ البحث عن أجهزة…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "لم يُحدد أي جهاز"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "لا توجد أجهزة"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "أنشئ جهازًا، أو أفلت صورة قرص هنا."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "جارٍ البدء…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "لا يمكن فتح هذا الجهاز"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "اضغط على {keys} لتحرير لوحة المفاتيح"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "حدد الشاشة لاستخدام الجهاز"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "معالج هذا الجهاز من نوع مختلف عن معالج هذا الكمبيوتر، لذا سيكون بطيئًا."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "سيكون هذا الجهاز بطيئًا. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "ثبّت QEMU للبنية {arch} لتشغيل هذا الجهاز."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "تسري التغييرات عند بدء تشغيله في المرة التالية."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "يختار الأجهزة التي توجد لها برامج تشغيل في النظام"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "النظام"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "العتاد"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "البنية"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "المعالجات"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "عادةً لا تبدأ الأنظمة المثبتة إلا مع العتاد الذي ثُبتت عليه."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "البرنامج الثابت"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "أكثر وضوحًا على شاشات العرض عالية الدقة، لكنه أبطأ"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "الدقة الكاملة"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}، {used} مستخدمة"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "قرص"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "توسيع…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "صورة القرص الضوئي"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "إخراج"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "البدء من صورة القرص الضوئي"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "تحتوي اللقطات على القرص، لا على ما هو مفتوح في الذاكرة."
+
+#. Saved states of a virtual machine; not photos
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "اللقطات"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "استعادة…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "المنفذ على هذا الكمبيوتر، ثم المنفذ في الجهاز. لا يمكن استخدامها إلا من هذا الكمبيوتر."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "المنافذ المعاد توجيهها"
+
+#. What a virtual machine shares with this computer: the clipboard and a folder
+#: apps/machines/src/draw.rs
+msgctxt "machine"
+msgid "Sharing"
+msgstr "المشاركة"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "يتطلب \"spice-vdagent\" في الجهاز"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "لا يدعمه هذا الإصدار من QEMU."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "مشاركة الحافظة"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "المجلد المشترك"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "السماح بالتغييرات"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "شغّل هذا في الجهاز لفتحه في \"/mnt\": {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "الأمر"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "صورة قرص ضوئي"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "صورة قرص"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "قرص فارغ"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "يثبّت نظامًا من ملف ISO."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "ينسخ قرصًا عليه نظام بالفعل. يبقى القرص الأصلي كما هو."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "ينشئ جهازًا بدون نظام."
+
+#: apps/machines/src/draw.rs
+msgctxt "disc"
+msgid "Image"
+msgstr "الصورة"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "لا يشغل مساحة على هذا الكمبيوتر إلا عند استخدامه"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "حجم القرص"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "يتطلب Windows 11 وحدة TPM، وهي غير متوفرة في هذه الأجهزة."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "جهاز ظاهري جديد"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "جارٍ إنشاء \"{name}\"…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "أخذ لقطة"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "يمكنك استعادة القرص إلى هذه الحالة لاحقًا. من الأفضل إيقاف تشغيل الجهاز أولاً."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "هل تريد استعادة \"{name}\"؟"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "سيعود كل ما على قرص \"{name}\" كما كان حينها. ستُفقد التغييرات اللاحقة."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "استعادة"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "هل تريد حذف اللقطة \"{name}\"؟"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "يبقى \"{name}\" نفسه كما هو. لا يمكنك التراجع عن هذا."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "توسيع القرص"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "أدخل الحجم الجديد بوحدة GB. لا يمكن تقليله لاحقًا. يجب على النظام في الجهاز توسيع أقسامه بنفسه."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "الحجم بوحدة GB"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "توسيع"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "هل تريد فرض إيقاف \"{name}\"؟"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "يشبه هذا فصل قابس الكهرباء. سيُفقد العمل غير المحفوظ."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "فرض الإيقاف"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "هل تريد إعادة تشغيل \"{name}\" دون إيقاف تشغيله أولاً؟"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "سيُفقد العمل غير المحفوظ."
+
+#: apps/machines/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "هل تريد نقل \"{name}\" إلى سلة المهملات؟"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "يشمل هذا قرصه وجميع اللقطات."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "هل تريد إبقاء \"{name}\" قيد التشغيل؟"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "لا توجد أجهزة قيد التشغيل لإبقائها"
+msgstr[1] "هل تريد إبقاء جهاز واحد قيد التشغيل؟"
+msgstr[2] "هل تريد إبقاء جهازين قيد التشغيل؟"
+msgstr[3] "هل تريد إبقاء {count} أجهزة قيد التشغيل؟"
+msgstr[4] "هل تريد إبقاء {count} جهازًا قيد التشغيل؟"
+msgstr[5] "هل تريد إبقاء {count} جهاز قيد التشغيل؟"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "ستظهر الأجهزة التي تبقى قيد التشغيل هنا عند فتح الأجهزة الظاهرية مرة أخرى."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "عدم السؤال مرة أخرى"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "إبقاء قيد التشغيل"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "تعذر نقل \"{name}\" إلى سلة المهملات: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "تعذر إنشاء المجلد: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "إنه قيد التشغيل بالفعل."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "تعذر إعداد البرنامج الثابت: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "تعذر بدء QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU لا يستجيب."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "تعذر الاتصال بـ QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "المنفذ {port} على هذا الكمبيوتر قيد الاستخدام بالفعل."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "قرصه قيد الاستخدام من برنامج آخر."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "لا توجد ذاكرة متاحة كافية."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "تعذر أخذ اللقطة: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "تعذرت استعادة اللقطة: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "تعذر حذف اللقطة: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "تعذر توسيع القرص: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel أو AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "\"{key}\" في \"{file}\" غير صالح. القيم الممكنة: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "يجب أن يكون \"{key}\" في \"{file}\" اسم ملف في المجلد نفسه."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "يجب أن يكون \"{key}\" في \"{file}\" قائمة مثل {list}."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "تعذرت قراءة \"{file}\": {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "تعذر حفظ \"{file}\": {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "يجب أن يكون \"{key}\" في \"{file}\" نصًا."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "يجب أن يكون \"{key}\" في \"{file}\" إما true أو false."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "يجب أن يكون \"{key}\" في \"{file}\" رقمًا من {least} إلى {most}."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "يجب أن يكون \"{key}\" في \"{file}\" مسارًا كاملاً."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "\"{file}\" غير صالح: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "جهاز"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "لا يمكن فتحه"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "جارٍ إيقاف التشغيل…"
+
+#. The state of a virtual machine
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "قيد التشغيل"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "لم يتوقف تشغيل \"{name}\". إذا لم يكن يستجيب، فاختر الجهاز > فرض الإيقاف."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "لم يتوقف تشغيل بعض الأجهزة بعد."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "تعذر بدء \"{name}\": {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "توقف \"{name}\" بشكل غير متوقع: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "تعذر على \"{name}\" تغيير اللقطات: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "تعذر على \"{name}\" إدخال صورة القرص الضوئي: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "تعذر على \"{name}\" إخراج صورة القرص الضوئي: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "تعذر إيقاف \"{name}\" مؤقتًا: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "تعذر إيقاف تشغيل \"{name}\": {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "ثبّت QEMU لإنشاء جهاز."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "جارٍ إنشاء جهاز ظاهري"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "تعذر إنشاء الجهاز: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "\"{name}\" ليس صورة قرص."
+
+#. The name of a saved state of a virtual machine; not a photo
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "لقطة"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "يجب أن يكون الحجم الجديد أكبر من الحجم الحالي."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "اختيار صورة قرص ضوئي"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "اختيار مجلد مشترك"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "لا يمكن استخدام كل منفذ على هذا الكمبيوتر إلا مرة واحدة."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "\"{text}\" غير صالح. أدخل المنافذ بالشكل \"2222:22\" أو \"5353:53/udp\"."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "تعذر إظهار المجلد: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "لا يدعم هذا الإصدار من QEMU المحاكاة الافتراضية بالعتاد."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "لا يمكن استخدام \"{path}\" بسبب اسمه."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "البرنامج الثابت UEFI لهذه البنية غير مثبت."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "صورة القرص الضوئي \"{name}\" غير موجودة. أخرجها أو اختر صورة أخرى."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "المجلد المشترك \"{path}\" غير موجود."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "مجلد الأجهزة"
+
+#: apps/machines/src/settings.rs
+msgid "Default folder for new machines"
+msgstr "المجلد الافتراضي للأجهزة الجديدة"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "إغلاق النافذة مع وجود أجهزة قيد التشغيل"
+
+#. An option in the settings: ask each time
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "السؤال"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "يبقيها قيد التشغيل"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "يوقف تشغيلها"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "إرسال ⌘ إلى الأجهزة باعتباره"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "مفتاح Command أو Windows"
+
+#. The key Ctrl on a keyboard
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "يمكن لأشخاص آخرين فتح \"{path}\""
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "لا يدعم جهاز Mac هذا المحاكاة الافتراضية بالعتاد."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "ليس لديك إذن باستخدام KVM. أضف حسابك إلى المجموعة \"kvm\"، ثم سجّل الدخول مرة أخرى."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM غير متوفر. قد تكون المحاكاة الافتراضية بالعتاد متوقفة في إعدادات البرنامج الثابت لهذا الكمبيوتر."
+
+#~ msgid "Restart"
+#~ msgstr "إعادة التشغيل"
+
+#~ msgid "Sharing"
+#~ msgstr "المشاركة"
+
+#~ msgid "Image"
+#~ msgstr "صورة"
+
+#~ msgid "Choose Image"
+#~ msgstr "اختيار صورة"
+
+#~ msgid "Usual folder"
+#~ msgstr "المجلد المعتاد"

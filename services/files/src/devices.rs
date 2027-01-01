@@ -12,6 +12,7 @@ use byo_kit::alert::Alert;
 use byo_kit::linked::{self, COMPUTERS, Device, Linked, SEND};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later};
 
 use crate::folder::{About, Place};
 use crate::place;
@@ -125,21 +126,21 @@ impl Use {
 static USES: [Use; 3] = [
     Use {
         name: "terminal",
-        label: "Open Terminal",
+        label: tr_later!("Open Terminal"),
         service: Some(linked::SHELL),
         app: "apps:byo-terminal",
         scheme: "byo-device",
     },
     Use {
         name: "screen",
-        label: "Show Screen",
+        label: tr_later!("Show Screen"),
         service: Some(linked::SCREEN),
         app: "apps:byo-remote-desktop",
         scheme: "byo-device",
     },
     Use {
         name: "settings",
-        label: "Device Settings…",
+        label: tr_later!("Device Settings…"),
         service: None,
         app: "apps:byo-device-center",
         scheme: "byo-devices",
@@ -204,13 +205,13 @@ impl Devices {
     pub fn answered(&mut self, props: &[Prop], out: &SharedOut) {
         let text = match get(props, "error") {
             None => return,
-            Some("unhandled") => "The service for sending files isn’t running.",
+            Some("unhandled") => tr!("The service for sending files isn’t running."),
             Some(_) => get(props, "text").unwrap_or_default(),
         };
         self.failed += 1;
         let id = format!("{FAILED}{}", self.failed);
         out.page(|page| {
-            Alert::new("The files couldn’t be sent")
+            Alert::new(tr!("The files couldn’t be sent"))
                 .text(text)
                 .put(&id, page)
         });
@@ -291,7 +292,7 @@ impl Devices {
     /// Nobody wants that connection any more. Returns what to ask `byo-remote`.
     pub fn stop(&mut self, id: &str) -> Option<(&'static str, String)> {
         let was_tried = matches!(self.tries.get(id), Some(Try::Connecting { .. }));
-        let text = format!("Not connected to “{}”.", self.name_of(id));
+        let text = tr!("Not connected to “{name}”.", name = self.name_of(id));
         self.tries.insert(id.to_owned(), Try::Failed(text));
         self.waiting.retain(|w| w.device != id);
         let computer = self.linked.computer_of(id)?;
@@ -310,7 +311,7 @@ impl Devices {
     /// Connect to a device. `seq` is the number that the request will have.
     pub fn connect(&mut self, id: &str, seq: u64) -> Option<Wish> {
         let Some(device) = self.linked.get(id).filter(|d| !d.is_this) else {
-            let text = "This device is no longer linked with this one.";
+            let text = tr!("This device is no longer linked with this one.");
             self.tries.insert(id.to_owned(), Try::Failed(text.into()));
             return None;
         };
@@ -354,13 +355,13 @@ impl Devices {
 
     fn name_of(&self, id: &str) -> String {
         let device = self.linked.get(id);
-        device.map_or_else(|| "this device".to_owned(), |d| d.name)
+        device.map_or_else(|| tr!("this device").to_owned(), |d| d.name)
     }
 
     pub fn standing(&self, id: &str) -> Standing {
         let name = self.name_of(id);
         let computer = self.linked.computer_of(id);
-        let connecting = || format!("Connecting to “{name}”…");
+        let connecting = || tr!("Connecting to “{name}”…", name);
         if let Some(home) = computer.as_ref().and_then(|c| c.home.clone()) {
             return Standing::Home(home);
         }
@@ -377,21 +378,24 @@ impl Devices {
             false => computer.note.clone(),
         };
         if computer.is_connected() {
-            return Standing::Failed(format!("The files on “{name}” aren’t available."));
+            return Standing::Failed(tr!("The files on “{name}” aren’t available.", name));
         }
         if computer.is_asking {
             // If nobody there is asked, it is `byo-devices` here that wants the passphrase.
             let device = self.linked.get(id);
             return Standing::Waits(match device.is_some_and(|d| d.has_granted(linked::SHELL)) {
-                true => "Waiting for the passphrase…".to_owned(),
+                true => tr!("Waiting for the passphrase…").to_owned(),
                 false => {
-                    format!("Waiting for “{name}”\nAllow access on “{name}” to see its files.")
+                    tr!(
+                        "Waiting for “{name}”\nAllow access on “{name}” to see its files.",
+                        name
+                    )
                 }
             });
         }
         match computer.is_trying {
             true => Standing::Waits(or(connecting())),
-            false => Standing::Failed(or(format!("Couldn’t connect to “{name}”."))),
+            false => Standing::Failed(or(tr!("Couldn’t connect to “{name}”.", name))),
         }
     }
 

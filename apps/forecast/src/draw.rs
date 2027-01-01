@@ -2,10 +2,12 @@
 
 use byo::Prop;
 use byo_kit::empty::Empty;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::weather::{Day, Hour, Now, Weather, degrees};
 use byo_kit::{form, share, split};
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use super::{APP, App, Spot, TEXT};
 use crate::words;
@@ -18,43 +20,43 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("add", "Add Place", "Ctrl+N"),
-            ("share", "Share…", ""),
+            ("add", tr_later!("Add Place"), "Ctrl+N"),
+            ("share", tr_later!("Share…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("delete", "Remove Place", "Ctrl+Backspace"),
+            ("delete", tr_later!("Remove Place"), "Ctrl+Backspace"),
         ],
     ),
-    ("Place", &PLACE),
+    (trc_later!("menu", "Place"), &PLACE),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("refresh", "Refresh", "Ctrl+R"),
+            ("refresh", tr_later!("Refresh"), "Ctrl+R"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Alt+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
 
 const PLACE: [Item; 6] = [
-    ("panel", "Show in Menu Bar", ""),
-    ("rename", "Rename", ""),
+    ("panel", tr_later!("Show in Menu Bar"), ""),
+    ("rename", tr_later!("Rename"), ""),
     LINE,
-    ("up", "Move Up", "Ctrl+Alt+Up"),
-    ("down", "Move Down", "Ctrl+Alt+Down"),
+    ("up", tr_later!("Move Up"), "Ctrl+Alt+Up"),
+    ("down", tr_later!("Move Down"), "Ctrl+Alt+Down"),
     LINE,
 ];
 
@@ -82,7 +84,7 @@ pub struct Drawn {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Weather"),
+        val("title", tr!("Weather")),
         val("app-id", APP),
         val("width", "860"),
         val("height", "680"),
@@ -119,7 +121,7 @@ pub fn window(page: &mut Page) {
 }
 
 fn sidebar(page: &mut Page) {
-    let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
+    let class = "w-full h-full flex-col skin-sidebar-back rounded-es-concentric";
     page.view("side", class, |page| {
         let list = [
             val("count", "0"),
@@ -134,9 +136,9 @@ fn sidebar(page: &mut Page) {
 fn title(app: &App) -> String {
     let place = app.at().map(|at| app.places[at].label.clone());
     match place.filter(|_| app.is_there()) {
-        Some(_) if app.is_adding => "Add Place".to_owned(),
+        Some(_) if app.is_adding => tr!("Add Place").to_owned(),
         Some(place) => place,
-        None => "Weather".to_owned(),
+        None => tr!("Weather").to_owned(),
     }
 }
 
@@ -145,8 +147,8 @@ fn navigation(app: Option<&App>) -> [Prop; 9] {
     [
         val("route", app.map_or_else(|| "/".into(), App::route)),
         val("toolbar", "bar-top"),
-        val("title", app.map_or("Weather".to_owned(), title)),
-        val("sidebar-title", "Weather"),
+        val("title", app.map_or(tr!("Weather").to_owned(), title)),
+        val("sidebar-title", tr!("Weather")),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),
         val("name", APP),
@@ -210,11 +212,11 @@ fn toolbar(app: &App) -> Vec<Part> {
     // In a narrow window, there is only the sidebar or the rest.
     let toggle = (!app.is_narrow()).then(|| split::toggle("nav"));
     let rest = [
-        button("add", ADD, "Add Place", app.is_adding),
+        button("add", ADD, tr!("Add Place"), app.is_adding),
         Part::new("toolbar-space", "space", |id, page| {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
-        button("refresh", REFRESH, "Refresh", false),
+        button("refresh", REFRESH, tr!("Refresh"), false),
         share::button("do-share", can(app, "share")),
     ];
     toggle.into_iter().chain(rest).collect()
@@ -268,7 +270,7 @@ fn side(app: &App, i: usize, place: &Spot) -> Part {
             page.put_with("view", &format!("{id}-in"), &over, |page| {
                 if let Some(side) = line {
                     let class = format!(
-                        "absolute left-2 right-2 h-0.5 rounded-full bg-accent pointer-events-none {side}"
+                        "absolute start-2 end-2 h-0.5 rounded-full bg-accent pointer-events-none {side}"
                     );
                     page.view(&format!("{id}-line"), &class, |_| ());
                 }
@@ -282,7 +284,7 @@ fn side(app: &App, i: usize, place: &Spot) -> Part {
 fn content(app: &App) -> Vec<Part> {
     if !app.is_there() {
         return vec![
-            Empty::new("The weather service isn’t running")
+            Empty::new(tr!("The weather service isn’t running"))
                 .icon(PIN)
                 .part("nothing"),
         ];
@@ -291,7 +293,7 @@ fn content(app: &App) -> Vec<Part> {
         return adding(app);
     }
     let Some(weather) = app.weather() else {
-        return vec![Empty::line("Loading…").icon(UNKNOWN).part("nothing")];
+        return vec![Empty::line(tr!("Loading…")).icon(UNKNOWN).part("nothing")];
     };
     let Some(now) = &weather.now else {
         return vec![head(app, weather, None), without(app, weather)];
@@ -312,10 +314,12 @@ fn content(app: &App) -> Vec<Part> {
 /// There is no forecast for a place.
 fn without(app: &App, weather: &Weather) -> Part {
     let nothing = match &*weather.state {
-        "not-allowed" => Empty::new("No Forecast")
+        "not-allowed" => Empty::new(tr!("No Forecast"))
             .icon(UNKNOWN)
-            .note("Forecasts come from an online server. You have to allow this first.")
-            .button("do-allow", "Get Forecast…", "primary"),
+            .note(tr!(
+                "Forecasts come from an online server. You have to allow this first."
+            ))
+            .button("do-allow", tr!("Get Forecast…"), "primary"),
         "trouble" => {
             let name = match &*weather.trouble {
                 "offline" => OFFLINE,
@@ -324,11 +328,11 @@ fn without(app: &App, weather: &Weather) -> Part {
             let nothing = Empty::new(words::trouble(&weather.trouble)).icon(name);
             let nothing = nothing.note(app.next_try(weather));
             match can(app, "refresh") {
-                true => nothing.button("do-refresh-now", "Try Again", "primary"),
+                true => nothing.button("do-refresh-now", tr!("Try Again"), "primary"),
                 false => nothing,
             }
         }
-        _ => Empty::line("Loading forecast…").icon(UNKNOWN),
+        _ => Empty::line(tr!("Loading forecast…")).icon(UNKNOWN),
     };
     nothing.part("nothing")
 }
@@ -364,10 +368,16 @@ fn head(app: &App, weather: &Weather, now: Option<&Now>) -> Part {
                     }
                     let mut parts = Vec::new();
                     let feels = now.feels.filter(|f| *f != now.temperature);
-                    parts.extend(feels.map(|f| format!("Feels like {}", degrees(f))));
                     parts.extend(
-                        today.map(|d| format!("Low {}, high {}", degrees(d.low), degrees(d.high))),
+                        feels.map(|f| tr!("Feels like {temperature}", temperature = degrees(f))),
                     );
+                    parts.extend(today.map(|d| {
+                        tr!(
+                            "Low {low}, high {high}",
+                            low = degrees(d.low),
+                            high = degrees(d.high)
+                        )
+                    }));
                     let more = parts.join("  ·  ");
                     page.text("head-more", &more, "text-sm text-fg-muted");
                 });
@@ -383,15 +393,19 @@ fn note(app: &App, weather: &Weather) -> Option<Part> {
             let trouble = words::trouble(&weather.trouble);
             let since = weather.checked.map(|t| words::since(t, app.now));
             let text = match since {
-                Some(since) => format!("{trouble} This is the forecast from {since}."),
+                Some(since) => tr!(
+                    "{trouble} This is the forecast from {since}.",
+                    trouble,
+                    since
+                ),
                 None => trouble.to_owned(),
             };
-            let action = can(app, "refresh").then_some(("do-refresh-now", "Try Again"));
+            let action = can(app, "refresh").then_some(("do-refresh-now", tr!("Try Again")));
             (OFFLINE, text, action)
         }
         "not-allowed" => {
-            let text = "Forecast updates are turned off.".to_owned();
-            (UNKNOWN, text, Some(("do-allow", "Allow…")))
+            let text = tr!("Forecast updates are turned off.").to_owned();
+            (UNKNOWN, text, Some(("do-allow", tr!("Allow…"))))
         }
         _ if !app.note.is_empty() => (REFRESH, app.note.clone(), None),
         _ => return None,
@@ -411,7 +425,7 @@ fn note(app: &App, weather: &Weather) -> Option<Part> {
 fn hours(weather: &Weather) -> Part {
     let shown = &weather.hours[..weather.hours.len().min(HOURS)];
     Part::new("form-group", "hours", |id, page| {
-        form::card(id, "Hourly forecast", page, |page| {
+        form::card(id, tr!("Hourly forecast"), page, |page| {
             form::plain_row("hours-row", page, |page| {
                 let props = [
                     val("direction", "horizontal"),
@@ -432,18 +446,10 @@ fn one_hour(i: usize, hour: &Hour, weather: &Weather, page: &mut Page) {
     let class = "w-14 shrink-0 flex-col items-center gap-1 py-1";
     page.view(&format!("hour-{i}"), class, |page| {
         let (time, look) = match (i, hour.time.hour()) {
-            (0, _) => ("Now".to_owned(), "font-semibold text-fg"),
+            (0, _) => (tr!("Now").to_owned(), "font-semibold text-fg"),
             // Another day begins.
-            (_, 0) => (
-                hour.time.strftime("%a").to_string(),
-                "font-semibold text-fg",
-            ),
-            _ => (
-                hour.time
-                    .strftime(&byo_kit::formats::shown("%H:%M"))
-                    .to_string(),
-                "text-fg-muted",
-            ),
+            (_, 0) => (formats::time(hour.time, "%a"), "font-semibold text-fg"),
+            _ => (formats::time(hour.time, "%H:%M"), "text-fg-muted"),
         };
         page.text(&format!("hour-{i}-time"), &time, &format!("text-xs {look}"));
         let props = [
@@ -457,7 +463,7 @@ fn one_hour(i: usize, hour: &Hour, weather: &Weather, page: &mut Page) {
         // The space stays if it is dry.
         let rain = match &*hour.rain {
             "" | "0" => " ".to_owned(),
-            rain => format!("{rain} {}", weather.rain_unit),
+            rain => words::amount(rain, &weather.rain_unit),
         };
         let class = "text-xs text-fg-muted whitespace-nowrap";
         page.text(&format!("hour-{i}-rain"), &rain, class);
@@ -470,7 +476,7 @@ fn days(app: &App, weather: &Weather) -> Part {
     let high = weather.days.iter().map(|d| d.high).max().unwrap_or(0);
     let is_narrow = app.is_narrow();
     Part::new("form-group", "days", |id, page| {
-        form::card(id, "Daily forecast", page, |page| {
+        form::card(id, tr!("Daily forecast"), page, |page| {
             for (i, day) in weather.days.iter().enumerate() {
                 let label = words::day(day.date, today);
                 form::plain_row(&format!("day-{i}"), page, |page| {
@@ -506,12 +512,12 @@ fn one_day(
     if !is_narrow {
         let rain = match &*day.rain {
             "" | "0" => String::new(),
-            rain => format!("{rain} {}", weather.rain_unit),
+            rain => words::amount(rain, &weather.rain_unit),
         };
         let class = "text-xs text-fg-muted w-16 shrink-0 whitespace-nowrap";
         page.text(&format!("day-{i}-rain"), &rain, class);
     }
-    let class = "text-sm text-fg-muted w-10 shrink-0 text-right";
+    let class = "text-sm text-fg-muted w-10 shrink-0 text-end";
     page.text(&format!("day-{i}-low"), &degrees(day.low), class);
     // Where it is between the lowest and the highest of all days
     let whole = f64::from((all.1 - all.0).max(1));
@@ -526,50 +532,51 @@ fn one_day(
         ];
         page.put("view", &format!("day-{i}-bar"), &props);
     });
-    let class = "text-sm text-fg w-10 shrink-0 text-right";
+    let class = "text-sm text-fg w-10 shrink-0 text-end";
     page.text(&format!("day-{i}-high"), &degrees(day.high), class);
 }
 
 fn details(weather: &Weather, now: &Now) -> Part {
-    let with = |value: &str, unit: &str| match value {
+    let with = |value: &str, show: fn(&str) -> String| match value {
         "" => String::new(),
-        value => format!("{value}{unit}"),
+        value => show(value),
     };
     let mut rows = vec![
         (
-            "Wind",
+            tr!("Wind"),
             "sf:wind fd:weather-windy",
             words::wind(now, &weather.wind_unit),
         ),
         (
-            "Rain",
+            trc!("amount", "Rain"),
             "sf:umbrella fd:weather-showers",
             words::rain(now, &weather.rain_unit),
         ),
         (
-            "Humidity",
+            tr!("Humidity"),
             "sf:humidity fd:weather-fog",
-            with(&now.humidity, " %"),
+            with(&now.humidity, words::percent),
         ),
         (
-            "Pressure",
+            // Translators: The pressure of the air
+            tr!("Pressure"),
             "sf:barometer fd:utilities-system-monitor",
-            with(&now.pressure, " hPa"),
+            with(&now.pressure, |p| words::amount(p, "hPa")),
         ),
         (
-            "Clear-sky UV index",
+            tr!("Clear-sky UV index"),
             "sf:sun.max fd:weather-clear",
-            with(&now.uv, ""),
+            with(&now.uv, str::to_owned),
         ),
     ];
     rows.extend(weather.days.first().map(words::sun).unwrap_or_default());
     rows.retain(|(_, _, value)| !value.is_empty());
     Part::new("form-group", "details", |id, page| {
-        form::card(id, "Current conditions", page, |page| {
+        form::card(id, tr!("Current conditions"), page, |page| {
             for (i, (label, name, value)) in rows.iter().enumerate() {
                 let id = format!("detail-{i}");
                 form::row_with_icon(&id, name, label, "", page, |page| {
-                    let class = "text-sm text-fg-muted text-right";
+                    let class = "text-sm text-fg-muted text-end";
                     page.text(&format!("{id}-value"), value, class);
                 });
             }
@@ -582,8 +589,9 @@ fn credit(app: &App, weather: &Weather) -> Part {
     let mut lines = Vec::new();
     if let Some(checked) = weather.checked {
         let since = words::since(checked, app.now);
-        lines.push(format!(
-            "As of {since}. Values are rounded and summarized by day."
+        lines.push(tr!(
+            "As of {since}. Values are rounded and summarized by day.",
+            since
         ));
     }
     lines.extend(words::zone(weather));
@@ -607,27 +615,28 @@ fn adding(app: &App) -> Vec<Part> {
     let mut all = vec![Part::new("view", "add-head", |id, page| {
         page.view(id, "w-full shrink-0 flex-col gap-1", |page| {
             let title = match is_first {
-                true => Some("Add a place to see its weather"),
-                false => Some("Add a place").filter(|_| !app.is_narrow()),
+                true => Some(tr!("Add a place to see its weather")),
+                false => Some(tr!("Add a place")).filter(|_| !app.is_narrow()),
             };
             if let Some(title) = title {
                 page.text("add-title", title, "text-xl font-bold text-fg w-full");
             }
-            let text = "Enter the name of a town and press Enter. Nothing is sent while you type.";
+            let text =
+                tr!("Enter the name of a town and press Enter. Nothing is sent while you type.");
             page.text("add-text", text, "text-sm text-fg-muted w-full");
         });
     })];
     all.push(Part::new("view", "add-row", |id, page| {
         page.view(id, "w-full shrink-0 flex-row items-center gap-2", |page| {
             let props = [
-                val("placeholder", "Lisbon"),
-                val("aria-label", "Place"),
+                val("placeholder", tr!("Lisbon")),
+                val("aria-label", tr!("Place")),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "flex-1 min-w-0"),
             ];
             page.put("text-field", &format!("find-{}", app.field), &props);
-            button("do-find", "Search", "", "", page);
+            button("do-find", trc!("button", "Search"), "", "", page);
         });
     }));
     if !app.note.is_empty() {
@@ -637,11 +646,11 @@ fn adding(app: &App) -> Vec<Part> {
     }
     if !app.found.is_empty() {
         all.push(Part::new("form-group", "found", |id, page| {
-            form::card(id, "Results", page, |page| {
+            form::card(id, tr!("Results"), page, |page| {
                 for (i, found) in app.found.iter().enumerate() {
                     let detail = shorten(&found.detail, 60);
                     form::row(&format!("found-{i}"), &found.label, &detail, page, |page| {
-                        button(&format!("found-{i}"), "Add", "", "sm", page);
+                        button(&format!("found-{i}"), tr!("Add"), "", "sm", page);
                     });
                 }
             });
@@ -681,7 +690,7 @@ pub fn can(app: &App, name: &str) -> bool {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(app: &App, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         item.disable(!can(app, item.name));
         match item.name {
             // “Delete” would say less.
@@ -695,12 +704,17 @@ fn items(app: &App, start: &str, title: &str, items: &[Item], page: &mut Page) {
 fn titles(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                items(app, "menu", title, all, page);
-                if *title == "Place" {
-                    places(app, page);
-                }
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    items(app, "menu", title, all, page);
+                    if *title == "Place" {
+                        places(app, page);
+                    }
+                },
+            );
         })
     });
     menus.collect()
@@ -723,7 +737,13 @@ fn places(app: &App, page: &mut Page) {
 pub fn place_menu(app: &App, event: &[Prop], page: &mut Page) {
     byo_kit::context::open_with("popup", event, page, |page| {
         items(app, "pop", "place", &PLACE, page);
-        items(app, "pop", "more", &[("delete", "Remove Place", "")], page);
+        items(
+            app,
+            "pop",
+            "more",
+            &[("delete", tr!("Remove Place"), "")],
+            page,
+        );
     });
 }
 

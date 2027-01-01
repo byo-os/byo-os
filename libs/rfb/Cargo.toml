@@ -6,6 +6,7 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
+byo-kit.workspace = true
 flate2 = "1"
 memmap2 = "0.9"
 tracing.workspace = true

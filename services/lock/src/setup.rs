@@ -8,6 +8,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, Sheet, flag_if};
 use byo_kit::props::{get, has};
 use byo_kit::random;
+use byo_kit::{tr, tr_now};
 
 use crate::fingers::{self, FINGERS};
 use crate::pattern::{Drawn, Pattern};
@@ -54,9 +55,9 @@ impl Around {
     fn trouble(&self, way: Way) -> Option<&'static str> {
         match way {
             Way::Fingerprint if self.fingers == fingers::There::NoReader => {
-                Some("No fingerprint reader was found.")
+                Some(tr!("No fingerprint reader was found."))
             }
-            Way::Face if !self.has_camera => Some("No camera was found."),
+            Way::Face if !self.has_camera => Some(tr!("No camera was found.")),
             _ => None,
         }
     }
@@ -111,17 +112,17 @@ pub struct Setup {
 /// What someone sees at the top
 fn title(way: Way) -> &'static str {
     match way {
-        Way::Password | Way::Pin => "Set PIN",
-        Way::Pattern => "Set Pattern",
-        Way::Fingerprint => "Add Fingerprint",
-        Way::Key => "Add Security Key",
-        Way::Face => "Set Up Face Recognition",
+        Way::Password | Way::Pin => tr!("Set PIN"),
+        Way::Pattern => tr!("Set Pattern"),
+        Way::Fingerprint => tr!("Add Fingerprint"),
+        Way::Key => tr!("Add Security Key"),
+        Way::Face => tr!("Set Up Face Recognition"),
     }
 }
 
 fn finger_label(name: &str) -> &str {
     let known = FINGERS.iter().find(|f| f.0 == name);
-    known.map_or(name, |f| f.1)
+    known.map_or(name, |f| tr_now!(f.1))
 }
 
 impl Screen {
@@ -185,7 +186,7 @@ impl Screen {
         }
         self.end_setup();
         let step = match self.is_broken {
-            true => Step::Trouble("Passwords can’t be checked on this computer.".into()),
+            true => Step::Trouble(tr!("Passwords can’t be checked on this computer.").into()),
             false => Step::Password,
         };
         self.setup = Some(Setup {
@@ -316,7 +317,7 @@ impl Screen {
                 setup.hint.clear();
                 setup.progress = 0;
             }
-            None => "It doesn’t work on this computer.".clone_into(&mut setup.message),
+            None => tr!("It doesn’t work on this computer.").clone_into(&mut setup.message),
         }
         self.draw_setup();
     }
@@ -362,7 +363,7 @@ impl Screen {
             Read::NeedsPin(is_wrong) => {
                 self.setup_goes_to(Step::KeyPin);
                 if is_wrong {
-                    self.setup_says("Incorrect PIN");
+                    self.setup_says(tr!("Incorrect PIN"));
                 }
                 return true;
             }
@@ -397,7 +398,7 @@ impl Screen {
         if let Err(e) = self.ways.save() {
             tracing::warn!("can't save a way to unlock: {e}");
             self.ways = ways;
-            let why = format!("This couldn’t be saved ({e}).");
+            let why = tr!("This couldn’t be saved ({reason}).", reason = e.to_string());
             return self.setup_goes_to(Step::Trouble(why));
         }
         self.tell_ways();
@@ -461,7 +462,7 @@ impl Screen {
                 match result {
                     // Anyone could open it after some wrong PINs, as only the password counts then.
                     Ok(()) if !setup.has_asked => {
-                        let why = "Your account has no password. Set one first.";
+                        let why = tr!("Your account has no password. Set one first.");
                         self.setup_goes_to(Step::Trouble(why.into()));
                     }
                     Ok(()) if setup.way.is_entered() => self.setup_way(),
@@ -469,7 +470,7 @@ impl Screen {
                         self.setup_goes_to(Step::Looks);
                         self.look_around();
                     }
-                    Err(why) if why.is_empty() => self.setup_says("Incorrect password"),
+                    Err(why) if why.is_empty() => self.setup_says(tr!("Incorrect password")),
                     Err(why) => self.setup_says(&byo_kit::plain::line(why, 200)),
                 }
             }
@@ -509,7 +510,7 @@ impl Screen {
                 true => self.setup_hashes(typed),
                 false => {
                     self.setup_goes_to(Step::Pin(None));
-                    self.setup_says("The PINs don’t match. Try again.");
+                    self.setup_says(tr!("The PINs don’t match. Try again."));
                 }
             },
             Step::Finger => {
@@ -541,11 +542,11 @@ impl Screen {
         let text = setup.pattern.text();
         match (drawn, first.take()) {
             (Drawn::Done, None) if setup.pattern.count() < DOTS => {
-                self.setup_says("Connect at least 4 dots.");
+                self.setup_says(tr!("Connect at least 4 dots."));
             }
             (Drawn::Done, None) => self.setup_goes_to(Step::Pattern(Some(text))),
             (Drawn::Done, Some(first)) if first == text => self.setup_hashes(text),
-            (Drawn::Done, Some(_)) => self.setup_says("The patterns don’t match. Try again."),
+            (Drawn::Done, Some(_)) => self.setup_says(tr!("The patterns don’t match. Try again.")),
             (_, before) => {
                 *first = before;
                 if kind == "pointerdown" && drawn == Drawn::Changed {
@@ -662,31 +663,31 @@ impl Setup {
         let is_reading = self.reader.is_some();
         let yes = |all: Actions, label: &str| all.confirm("setup-yes", label);
         match &self.step {
-            Step::Trouble(_) => yes(all, "Done"),
+            Step::Trouble(_) => yes(all, tr!("Done")),
             Step::Done => {
                 let more = match self.way {
-                    Way::Fingerprint => Some("Add Another Finger…"),
-                    Way::Key => Some("Add Another Key…"),
+                    Way::Fingerprint => Some(tr!("Add Another Finger…")),
+                    Way::Key => Some(tr!("Add Another Key…")),
                     _ => None,
                 };
-                yes(all, "Done").when(more.is_some(), |all| {
+                yes(all, tr!("Done")).when(more.is_some(), |all| {
                     all.also("setup-more", more.unwrap_or_default())
                 })
             }
             step => {
-                let all = all.cancel("setup-no", "Cancel");
+                let all = all.cancel("setup-no", tr!("Cancel"));
                 match step {
                     Step::Password | Step::Pin(None) | Step::KeyPin => {
-                        yes(all, "Continue").disabled_if(self.is_busy)
+                        yes(all, tr!("Continue")).disabled_if(self.is_busy)
                     }
-                    Step::Pin(Some(_)) => yes(all, "Set PIN").disabled_if(self.is_busy),
+                    Step::Pin(Some(_)) => yes(all, tr!("Set PIN")).disabled_if(self.is_busy),
                     Step::Finger if !known.is_empty() && !is_reading => {
-                        yes(all, "Add Finger").also("setup-known", "Use Known Fingers")
+                        yes(all, tr!("Add Finger")).also("setup-known", tr!("Use Known Fingers"))
                     }
-                    Step::Finger => yes(all, "Add Finger").disabled_if(is_reading),
-                    Step::Face => yes(all, "Start").disabled_if(is_reading),
+                    Step::Finger => yes(all, tr!("Add Finger")).disabled_if(is_reading),
+                    Step::Face => yes(all, tr!("Start")).disabled_if(is_reading),
                     // It starts by itself, and has ended.
-                    Step::Key if !is_reading => yes(all, "Try Again"),
+                    Step::Key if !is_reading => yes(all, tr!("Try Again")),
                     _ => all,
                 }
             }
@@ -704,42 +705,44 @@ impl Setup {
         match &self.step {
             Step::Password => {
                 say(
-                    "Enter your password to change how the screen is unlocked.",
+                    tr!("Enter your password to change how the screen is unlocked."),
                     page,
                 );
-                self.field(self.ask.as_deref().unwrap_or("Password"), page);
+                self.field(self.ask.as_deref().unwrap_or(tr!("Password")), page);
             }
-            Step::Looks => say("Checking this computer…", page),
+            Step::Looks => say(tr!("Checking this computer…"), page),
             Step::Missing(installer) => installer.shown().draw("", page),
             Step::Trouble(why) => say(why, page),
             Step::Pin(None) => {
-                say("Choose a PIN of 4 to 16 digits.", page);
-                self.field("New PIN", page);
-                let text = "After 5 wrong attempts, only your password unlocks the screen.";
+                say(tr!("Choose a PIN of 4 to 16 digits."), page);
+                self.field(tr!("New PIN"), page);
+                let text = tr!("After 5 wrong attempts, only your password unlocks the screen.");
                 note("setup-note", text, page);
             }
             Step::Pin(Some(_)) => {
-                say("Enter the PIN again.", page);
-                self.field("New PIN", page);
+                say(tr!("Enter the PIN again."), page);
+                self.field(tr!("New PIN"), page);
             }
             Step::Pattern(first) => {
                 let text = match first {
-                    None => "Draw a pattern that connects at least 4 dots.",
-                    Some(_) => "Draw the pattern again.",
+                    None => tr!("Draw a pattern that connects at least 4 dots."),
+                    Some(_) => tr!("Draw the pattern again."),
                 };
                 say(text, page);
                 let colors = ("bg-fg-muted", "bg-accent");
                 self.pattern
                     .draw("setup-pattern", colors, self.is_busy, page);
                 if first.is_none() {
-                    let text = "Others can easily see a pattern while you draw it. A PIN is safer.";
+                    let text =
+                        tr!("Others can easily see a pattern while you draw it. A PIN is safer.");
                     note("setup-note", text, page);
                 }
             }
             Step::Finger if is_reading => {
-                let finger = finger_label(&self.finger).to_lowercase();
-                let text = format!(
-                    "Touch the fingerprint reader with your {finger}, and lift it again, until this is done."
+                let finger = finger_label(&self.finger);
+                let text = tr!(
+                    "{finger}: touch the fingerprint reader, and lift it again, until this is done.",
+                    finger
                 );
                 say(&text, page);
                 self.bar(page);
@@ -747,49 +750,56 @@ impl Setup {
             Step::Finger => {
                 if !known.is_empty() {
                     let names: Vec<_> = known.iter().map(|f| finger_label(f)).collect();
-                    let text = format!("The reader knows these already: {}", names.join(", "));
+                    let text = tr!(
+                        "The reader knows these already: {names}",
+                        names = byo_kit::formats::list(&names)
+                    );
                     say(&text, page);
                 }
-                let options = FINGERS.map(|(name, label)| format!("{name}={label}"));
+                let options = FINGERS.map(|(name, label)| format!("{name}={}", tr_now!(label)));
                 let props = [
                     val("options", options.join("\n")),
                     val("value", &*self.finger),
-                    val("aria-label", "Finger"),
+                    val("aria-label", tr!("Finger")),
                     val("class", "w-56"),
                 ];
                 page.put("select", "setup-finger", &props);
-                let text = "All fingers that the reader knows unlock the screen.";
+                let text = tr!("All fingers that the reader knows unlock the screen.");
                 note("setup-note", text, page);
             }
             Step::Key => {
                 say(
-                    "Connect your security key, and touch it once it blinks.",
+                    tr!("Connect your security key, and touch it once it blinks."),
                     page,
                 );
-                let text = "Whoever has this key can unlock the screen with it.";
+                let text = tr!("Whoever has this key can unlock the screen with it.");
                 note("setup-note", text, page);
             }
             Step::KeyPin => {
-                say("Enter the PIN of your security key.", page);
-                self.field("PIN", page);
+                say(tr!("Enter the PIN of your security key."), page);
+                self.field(tr!("PIN"), page);
             }
             Step::Face if is_reading => {
-                say("Look at the camera.", page);
+                say(tr!("Look at the camera."), page);
                 self.bar(page);
             }
             Step::Face => {
                 say(
-                    "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept.",
+                    tr!(
+                        "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+                    ),
                     page,
                 );
-                let text = "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen.";
+                let text = tr!(
+                    "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+                );
                 note("setup-note", text, page);
             }
             Step::Done => {
                 let text = match self.way {
-                    Way::Fingerprint => "You can unlock the screen with your fingerprint now.",
-                    Way::Key => "You can unlock the screen with your security key now.",
-                    _ => "You can unlock the screen with your face now.",
+                    Way::Fingerprint => tr!("You can unlock the screen with your fingerprint now."),
+                    Way::Key => tr!("You can unlock the screen with your security key now."),
+                    _ => tr!("You can unlock the screen with your face now."),
                 };
                 say(text, page);
             }

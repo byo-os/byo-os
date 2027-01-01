@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "서버에 연결할 수 없습니다."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "서버 응답 시간이 초과되었습니다."
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "피드가 너무 큽니다."
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "연결이 암호화되지 않습니다."
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "취소되었습니다."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "서버의 응답을 읽을 수 없습니다."
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "이 피드는 더 이상 존재하지 않습니다."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "서버가 사용 중입니다. 나중에 다시 시도하세요."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "서버에서 접근을 허용하지 않습니다."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "이 주소에는 아무것도 없습니다."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "서버에 문제가 발생했습니다."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "이 주소에는 피드가 없습니다."
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "웹 사이트의 주소가 아닙니다."

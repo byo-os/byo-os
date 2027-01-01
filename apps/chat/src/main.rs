@@ -21,6 +21,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::tr;
 use byo_kit::uri::encode_part;
 use byo_kit::{context, find, keys, opening, routes};
 
@@ -232,7 +233,7 @@ fn is_harmless(path: &Path) -> bool {
 fn reacted(reaction: &model::Reaction) -> String {
     let mut who = reaction.names.clone();
     if reaction.own {
-        who.insert(0, "You".into());
+        who.insert(0, tr!("You").into());
     }
     model::names(&who)
 }
@@ -250,10 +251,16 @@ impl App {
     fn new(out: SharedOut, client: String, clock: Clock) -> Self {
         out.batch(|em| {
             em.observe_many(&["opener", "clipboard", "messages", "conversation"])?;
-            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Chat", &settings::CARDS);
+        byo_kit::formats::observe(&out);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Chat"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         Self {
             out,
@@ -747,8 +754,8 @@ impl App {
     /// It couldn't be sent, so whoever has written it gets it back.
     fn give_back(&mut self, talk: &str, old: Draft, why: &str) {
         let title = match old.editing.is_some() {
-            true => "The message couldn’t be changed",
-            false => "The message couldn’t be sent",
+            true => tr!("The message couldn’t be changed"),
+            false => tr!("The message couldn’t be sent"),
         };
         let draft = self.drafts.entry(talk.to_owned()).or_default();
         // What was written since comes after it.
@@ -834,15 +841,15 @@ impl App {
                 continue;
             }
             if path.is_dir() {
-                problem = Some("Compress a folder to send it.");
+                problem = Some(tr!("Compress a folder to send it."));
             } else if draft.files.len() >= MOST_FILES {
-                problem = Some("A message can have up to 20 files.");
+                problem = Some(tr!("A message can have up to 20 files."));
             } else {
                 draft.files.push(path);
             }
         }
         if let Some(why) = problem {
-            self.tell("Not everything could be attached", why);
+            self.tell(tr!("Not everything could be attached"), why);
         }
         self.is_dirty = true;
     }
@@ -992,7 +999,7 @@ impl App {
                 "open",
                 &opener,
                 &props,
-                Asked::Wish("The item couldn’t be opened"),
+                Asked::Wish(tr!("The item couldn’t be opened")),
             );
         }
     }
@@ -1004,7 +1011,7 @@ impl App {
             "launch",
             "apps:byo-explorer",
             &props,
-            Asked::Wish("Files couldn’t be opened"),
+            Asked::Wish(tr!("Files couldn’t be opened")),
         );
     }
 
@@ -1013,7 +1020,7 @@ impl App {
         let mut props = vec![val("action", "add-person")];
         props.extend(opening::asked_by(event));
         self.adds = Some(self.all.iter().map(|c| c.id.clone()).collect());
-        let problem = Asked::Wish("Devices couldn’t be opened");
+        let problem = Asked::Wish(tr!("Devices couldn’t be opened"));
         self.ask("launch", "apps:byo-device-center", &props, problem);
     }
 
@@ -1040,7 +1047,7 @@ impl App {
 
     fn save(&mut self, message: &str, n: usize) {
         let props = [val("message", message), val("file", n.to_string())];
-        self.wish("save", &props, "The file couldn’t be saved");
+        self.wish("save", &props, tr!("The file couldn’t be saved"));
     }
 
     // -- What messages have in their menu ---------------------------------------------------------
@@ -1061,25 +1068,25 @@ impl App {
         let mut items: Vec<context::Item> = Vec::new();
         if !message.gone {
             items.extend([
-                ("reply", "Reply", can_write),
-                ("react", "Add Reaction…", can_write),
+                ("reply", tr!("Reply"), can_write),
+                ("react", tr!("Add Reaction…"), can_write),
                 ("-", "", true),
-                ("copy", "Copy", has_text),
+                ("copy", tr!("Copy"), has_text),
                 (
                     "share",
-                    "Share…",
+                    tr!("Share…"),
                     has_text || message.files.iter().any(|f| f.path.is_some()),
                 ),
             ]);
         }
         if message.state == "failed" {
-            items.push(("again", "Send Again", true));
+            items.push(("again", tr!("Send Again"), true));
         }
         if message.own && !message.gone {
             items.extend([
                 ("-", "", true),
-                ("edit", "Edit", can_write && has_text),
-                ("delete", "Delete…", true),
+                ("edit", tr!("Edit"), can_write && has_text),
+                ("delete", tr!("Delete…"), true),
             ]);
         }
         if items.is_empty() {
@@ -1130,7 +1137,7 @@ impl App {
             "again" => self.wish(
                 "retry",
                 &[val("message", id)],
-                "The message couldn’t be sent",
+                tr!("The message couldn’t be sent"),
             ),
             "edit" => {
                 self.edit(&id);
@@ -1138,16 +1145,17 @@ impl App {
             }
             "delete" => {
                 let is_group = self.conversation().is_some_and(|c| c.is_group);
-                let whose = if is_group {
-                    "everyone in this group"
+                let text = if is_group {
+                    tr!(
+                        "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+                    )
                 } else {
-                    "the other person"
+                    tr!(
+                        "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+                    )
                 };
-                let text = format!(
-                    "The devices of {whose} are asked to delete it, too. Someone may have read it already. You can’t undo this action."
-                );
-                let alert = Alert::new("Delete this message?").text(&text);
-                let alert = alert.danger("delete", "Delete").cancel().parent("w");
+                let alert = Alert::new(tr!("Delete this message?")).text(text);
+                let alert = alert.danger("delete", tr!("Delete")).cancel().parent("w");
                 self.page(|page| alert.put("ask-delete", page));
             }
             _ => {}
@@ -1160,7 +1168,7 @@ impl App {
             val("with", with),
             val("on", is_on.to_string()),
         ];
-        self.wish("react", &props, "The reaction couldn’t be added");
+        self.wish("react", &props, tr!("The reaction couldn’t be added"));
     }
 
     fn close_reactions(&mut self) {
@@ -1172,7 +1180,7 @@ impl App {
     fn set_flag(&mut self, kind: &'static str, is_on: bool) {
         if let Some(talk) = self.current.clone() {
             let props = [val("conversation", talk), val("on", is_on.to_string())];
-            self.wish(kind, &props, "The conversation couldn’t be changed");
+            self.wish(kind, &props, tr!("The conversation couldn’t be changed"));
         }
     }
 
@@ -1207,7 +1215,7 @@ impl App {
                     val("mode", "open"),
                     val("parent", "w"),
                     flag("multiple"),
-                    val("title", "Attach Files"),
+                    val("title", tr!("Attach Files")),
                 ];
                 self.page(|page| page.put("file-dialog", "ask", &props));
             }
@@ -1399,7 +1407,7 @@ impl App {
                 self.page(|page| page.remove("alert", "ask-delete"));
                 if Answer::of(props).button == "delete" {
                     let props = [val("message", &*self.about)];
-                    self.wish("delete", &props, "The message couldn’t be deleted");
+                    self.wish("delete", &props, tr!("The message couldn’t be deleted"));
                 }
             }
             ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
@@ -1522,15 +1530,23 @@ impl App {
         let items = [
             (
                 "list-pin",
-                if one.is_pinned { "Unpin" } else { "Pin" },
+                if one.is_pinned {
+                    tr!("Unpin")
+                } else {
+                    tr!("Pin")
+                },
                 true,
             ),
             (
                 "list-mute",
-                if one.is_muted { "Unmute" } else { "Mute" },
+                if one.is_muted {
+                    tr!("Unmute")
+                } else {
+                    tr!("Mute")
+                },
                 true,
             ),
-            ("list-read", "Mark as Read", one.unread > 0),
+            ("list-read", tr!("Mark as Read"), one.unread > 0),
         ];
         self.page(|page| context::open("popup", props, &items, page));
         self.about = talk;
@@ -1548,7 +1564,7 @@ impl App {
             "read" => ("mark-read", vec![talk]),
             _ => return,
         };
-        self.wish(kind, &props, "The conversation couldn’t be changed");
+        self.wish(kind, &props, tr!("The conversation couldn’t be changed"));
     }
 
     /// An address of ours, `byo-chat:` with a conversation
@@ -1611,7 +1627,7 @@ impl App {
         // Words such as `unhandled` are for programs.
         let error = get(props, "error").map(|e| match e.contains(' ') {
             true => e.to_owned(),
-            false => "The service for it isn’t responding.".to_owned(),
+            false => tr!("The service for it isn’t responding.").to_owned(),
         });
         match asked {
             Asked::Messages(talk, part) => self.loaded(&talk, part, props),
@@ -1662,8 +1678,8 @@ impl App {
                 match keep_picture(&data, end) {
                     Ok(path) => self.attach(vec![path]),
                     Err(e) => self.tell(
-                        "The picture couldn’t be pasted",
-                        &format!("It couldn’t be saved: {e}"),
+                        tr!("The picture couldn’t be pasted"),
+                        &tr!("It couldn’t be saved: {error}", error = e),
                     ),
                 }
             }

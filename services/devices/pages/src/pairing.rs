@@ -4,6 +4,7 @@
 use byo_codes::Meaning;
 
 use super::*;
+use byo_kit::tr;
 
 impl Pages {
     /// The other device shouldn't wait for something that nobody wants any more.
@@ -355,7 +356,7 @@ impl Pages {
                 self.join_from("code", &text, "scanned");
             }
             _ => {
-                pair.error = "This code is for something else.".to_owned();
+                pair.error = tr!("This code is for something else.").to_owned();
                 self.draw();
             }
         }

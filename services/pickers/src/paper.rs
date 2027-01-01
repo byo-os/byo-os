@@ -1,12 +1,13 @@
 //! Pages of documents as pictures.
 
 use byo_kit::icons::Picture;
+use byo_kit::tr;
 
 /// The first page of a document, with `size` as its longer side
 pub fn draw(document: &[u8], size: u32) -> Result<Picture, String> {
     let path = crate::pixels::temporary("pdf");
     byo_kit::files::store(&path, document)
-        .map_err(|e| format!("The page can’t be prepared: {e}"))?;
+        .map_err(|e| tr!("The page can’t be prepared: {error}", error = e))?;
     let picture = page(&path, size, 1);
     let _ = std::fs::remove_file(&path);
     picture
@@ -26,13 +27,13 @@ pub fn page(path: &std::path::Path, size: u32, number: u32) -> Result<Picture, S
     command.args(["-scale-to", &size]).arg(path);
     let done = programs::run(&mut command, Duration::from_secs(30));
     let done = done.map_err(|e| match e.kind() {
-        std::io::ErrorKind::TimedOut => "This page can’t be shown",
-        _ => "Showing PDFs requires “pdftoppm”, which is part of Poppler",
+        std::io::ErrorKind::TimedOut => tr!("This page can’t be shown"),
+        _ => tr!("Showing PDFs requires “pdftoppm”, which is part of Poppler"),
     })?;
     let picture = byo_kit::icons::decode(&done.output, u32::MAX);
     picture
         .filter(|_| done.is_right())
-        .ok_or_else(|| "This page can’t be shown".into())
+        .ok_or_else(|| tr!("This page can’t be shown").into())
 }
 
 #[cfg(target_os = "macos")]
@@ -142,20 +143,20 @@ mod mac {
         unsafe {
             let length = path.len() as isize;
             let url = CFURLCreateFromFileSystemRepresentation(null(), path.as_ptr(), length, 0);
-            let url = Object::new(url, "This document can’t be opened")?;
+            let url = Object::new(url, tr!("This document can’t be opened"))?;
             let document = CGPDFDocumentCreateWithURL(url.0);
-            let document = Object::new(document, "This isn’t a valid PDF")?;
+            let document = Object::new(document, tr!("This isn’t a valid PDF"))?;
             if !CGPDFDocumentIsUnlocked(document.0) {
-                return Err("This document is password-protected".into());
+                return Err(tr!("This document is password-protected").into());
             }
             let page = CGPDFDocumentGetPage(document.0, number as usize);
             if page.is_null() {
-                return Err(format!("This document has no page {number}"));
+                return Err(tr!("This document has no page {number}", number));
             }
             let area = CGPDFPageGetBoxRect(page, CROP_BOX);
             let angle = CGPDFPageGetRotationAngle(page);
             if !(area.width >= 1.0 && area.height >= 1.0) {
-                return Err("This page can’t be shown".into());
+                return Err(tr!("This page can’t be shown").into());
             }
             let (across, down) = match angle.rem_euclid(180) {
                 0 => (area.width, area.height),
@@ -166,10 +167,10 @@ mod mac {
             let (width, height) = (side(across), side(down));
             let mut rgba = vec![255_u8; width * height * 4];
             let colors = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
-            let colors = Object::new(colors, "This page can’t be shown")?;
+            let colors = Object::new(colors, tr!("This page can’t be shown"))?;
             let data = rgba.as_mut_ptr().cast();
             let context = CGBitmapContextCreate(data, width, height, 8, width * 4, colors.0, RGBA);
-            let context = Object::new(context, "Not enough memory")?;
+            let context = Object::new(context, tr!("Not enough memory"))?;
             let all = Rect {
                 x: 0.0,
                 y: 0.0,

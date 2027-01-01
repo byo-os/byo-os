@@ -1,0 +1,350 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "Увесь день"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "Подія"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "Немає подій"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "Відкрити Календар"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} хв"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} год"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} год {minutes} хв"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "{time} до повного заряду"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "Заряджається"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "Повністю заряджено"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "Під’єднано до мережі, не заряджається"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "Залишилося {time}"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "Живлення від акумулятора"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "З’єднання з {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Не турбувати"
+
+#: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr "Завжди показувати клавіатуру"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "Енергоощадний"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Збалансований"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Performance"
+msgstr "Продуктивність"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "Камера використовується"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "«{name}» використовується"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "Немає сповіщень"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "Не відтворюється"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "Програма"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "Меню"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "Меню програми «{app}»"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "Темний режим"
+
+#. A switch: no notifications are shown while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "Тиша"
+
+#. A switch: the screen turns when the phone is turned
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "Обернути"
+
+#. The screen is wider than high
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "Альбомна"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "Знімок екрана"
+
+#. A button that starts recording a video of the screen
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "Записати"
+
+#. Puts the computer to sleep
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "Сон"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "Перезапустити…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "Вимкнути…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "Вийти із системи…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "Про цей комп’ютер"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "Примусово завершити…"
+
+#: apps/panel/src/system.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "Замкнути екран"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "Перезапустити комп’ютер?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "Усі програми буде закрито. Незбережені зміни буде втрачено."
+
+#: apps/panel/src/system.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Перезавантажити"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "Вимкнути комп’ютер?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "Вимкнути"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "Вийти із системи?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "Вийти із системи"
+
+#: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr "Установити {system}…"
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr "Усі файли й параметри цього сеансу буде втрачено."
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "Примусово завершити"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "Якщо програма не відповідає, виберіть її та натисніть «Примусово завершити»."
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (не відповідає)"
+
+#: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Готово"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} із {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} із {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "призупинено"
+
+#. The state of a task, in a list such as “45 %, waiting”
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "очікує"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/с"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "Немає завдань"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "Відкрити Диспетчер завдань"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "Зараз відтворюється"
+
+#. What takes the computer a while, such as copying files
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "Завдання"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "Робочі простори"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "Вікна"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "Швидкі параметри"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr "Активності наживо"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "Погода"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "Буфер обміну"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "Метод введення"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "Відкрити Погоду"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "Мін. {low}, макс. {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "Оновлено: {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "Показати всі вікна"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "Показати вікна цієї програми"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "Показати робочий стіл"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "Новий простір"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#~ msgid "Restart"
+#~ msgstr "Перезапустити"
+
+#~ msgid "Balanced"
+#~ msgstr "Збалансований"
+
+#~ msgid "Performance"
+#~ msgstr "Продуктивність"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Замкнути екран"

@@ -1,0 +1,335 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "ประวัติ"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "วลี"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "การแปล"
+
+#: apps/translate/src/draw.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "แปล"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "สลับภาษา"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "คัดลอกคำแปล"
+
+#. Adds this to the favorites, or removes it
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "รายการโปรด"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "ลบออกจากประวัติ"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "ล้างประวัติ…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "การตั้งค่าเครื่องมือการเขียน…"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "แปลภาษา"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "คำแปล"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "แสดง"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language} (ตรวจพบ)"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "ตรวจหาภาษา"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "แปลจาก"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "แปลเป็น"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "ป้อนข้อความ"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "ข้อความ"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "คำแปล"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "หยุดอ่านออกเสียง"
+
+#. A button that reads the text aloud
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "อ่านออกเสียง"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "เอาออกจากรายการโปรด"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "เพิ่มในรายการโปรด"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "กำลังแปล…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "หากต้องการแปล ให้เลือกผู้ให้บริการสำหรับเครื่องมือการเขียน"
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "ข้อความที่คุณแปลจะถูกส่งไปยัง {who}"
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "โมเดลนี้ไม่ได้อยู่บนคอมพิวเตอร์เครื่องนี้"
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "เปิดการตั้งค่า…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "การแปลไม่พร้อมใช้งาน"
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "ไม่ใช่ไฟล์"
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "ไฟล์มีขนาดใหญ่กว่า 1 MB"
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "ไม่ใช่ข้อความธรรมดา"
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "เปิด “{name}” ไม่ได้: {reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "ล้างประวัติหรือไม่"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "รายการโปรดจะยังคงอยู่"
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "ล้างประวัติ"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: apps/translate/src/words.rs
+msgctxt "phrases"
+msgid "Basics"
+msgstr "วลีพื้นฐาน"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "สวัสดี"
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "ลาก่อน"
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "กรุณา"
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "ขอบคุณมาก"
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "ขอโทษนะ"
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "ฉันขอโทษ"
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "ฉันไม่เข้าใจ"
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "คุณพูดภาษาไทยได้ไหม"
+
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "ช่วยพูดอีกครั้งช้าๆ เป็นภาษาไทยได้ไหม"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "การเดินทาง"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "สถานีรถไฟอยู่ที่ไหน"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "ไปสนามบินได้อย่างไร"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "ขอตั๋วไปใจกลางเมืองหนึ่งใบ"
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "รถเมล์คันถัดไปออกเมื่อไร"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "ช่วยพาฉันไปที่อยู่นี้"
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "ฉันหลงทาง ช่วยฉันหน่อยได้ไหม"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "อาหารและเครื่องดื่ม"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "ขอโต๊ะสำหรับสองคน"
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "ขอดูเมนูหน่อยได้ไหม"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "ฉันแพ้ถั่ว"
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "ฉันไม่กินเนื้อสัตว์"
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "ขอน้ำเปล่าหนึ่งแก้ว"
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "เช็คบิลด้วย"
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "ซื้อของ"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "อันนี้ราคาเท่าไร"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "จ่ายด้วยบัตรได้ไหม"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "มีขนาดใหญ่กว่านี้ไหม"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "แค่ดูเฉยๆ ขอบคุณ"
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "ที่พัก"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "ฉันจองไว้แล้ว"
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "คืนนี้มีห้องว่างไหม"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "อาหารเช้าเริ่มกี่โมง"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "รหัสผ่าน Wi-Fi คืออะไร"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "เหตุฉุกเฉิน"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "ช่วยด้วย!"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "ช่วยเรียกรถพยาบาลด้วย"
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "ฉันต้องการพบแพทย์"
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "ร้านขายยาที่ใกล้ที่สุดอยู่ที่ไหน"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "กระเป๋าของฉันถูกขโมย"
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "ช่วยเรียกตำรวจด้วย"
+
+#~ msgid "Basics"
+#~ msgstr "พื้นฐาน"

@@ -336,8 +336,8 @@ impl Field {
         };
         self.has_sign = true;
         let side = match sign {
-            SearchSign::Left => "left-1.5",
-            SearchSign::Right => "right-1.5",
+            SearchSign::Left => "start-1.5",
+            SearchSign::Right => "end-1.5",
         };
         let props = [
             Prop::val("name", "sf:magnifyingglass fd:system-search"),
@@ -816,8 +816,8 @@ impl Field {
         }
         let shape = match self.editor.is_multiline {
             true if self.is_unwrapped() => "whitespace-nowrap shrink-0",
-            // Arabic and Hebrew begin at the right.
-            true => "break-words w-full text-start",
+            // Arabic and Hebrew begin at the right, whatever the language of everything else is.
+            true => "break-words w-full text-auto",
             false => "whitespace-nowrap shrink-0",
         };
         for (i, paragraph) in wanted.iter().enumerate() {
@@ -869,7 +869,7 @@ impl Field {
                     ("", None | Some("")) => Ok(()),
                     ("", _) => em.destroy("view", &marker),
                     (content, _) => byo_write!(em,
-                        +view {marker.as_str()} class="absolute left-0 top-0 w-5 flex-row justify-end" {
+                        +view {marker.as_str()} class="absolute start-0 top-0 w-5 flex-row justify-end" {
                             +text {text.as_str()} content={content}
                                 class={format!("select-none whitespace-nowrap {TEXT}")}
                         }
@@ -936,8 +936,8 @@ impl Field {
     /// The space for the sign, if there is one
     pub fn space(&self) -> &'static str {
         match self.search.filter(|_| self.is_search()) {
-            Some(SearchSign::Left) => "pl-6.5",
-            Some(SearchSign::Right) => "pr-6.5",
+            Some(SearchSign::Left) => "ps-6.5",
+            Some(SearchSign::Right) => "pe-6.5",
             None => "",
         }
     }
@@ -1013,7 +1013,7 @@ impl Field {
         self.has_status = true;
         let text = format!("{id}-text");
         byo_write!(em,
-            +view {id.as_str()} class="absolute right-2 bottom-1.5 px-1.5 py-0.5 rounded-md bg-raised border border-line-faint pointer-events-none" {
+            +view {id.as_str()} class="absolute end-2 bottom-1.5 px-1.5 py-0.5 rounded-md bg-raised border border-line-faint pointer-events-none" {
                 +text {text.as_str()} content={status.as_str()} class="text-xs text-fg-muted select-none"
             }
         )
@@ -1140,8 +1140,8 @@ fn block_class(block: Block) -> (&'static str, &'static str) {
         Block::Heading(1) => ("text-2xl font-bold", "pt-2 pb-1"),
         Block::Heading(2) => ("text-xl font-bold", "pt-2 pb-1"),
         Block::Heading(_) => ("text-base font-bold", "pt-1.5 pb-0.5"),
-        Block::Bullet | Block::Number => ("", "pl-7"),
-        Block::Quote => ("text-fg-muted", "ml-1 pl-3 border-l-[3px] border-line"),
+        Block::Bullet | Block::Number => ("", "ps-7"),
+        Block::Quote => ("text-fg-muted", "ms-1 ps-3 border-s-[3px] border-line"),
         Block::Code => ("font-mono", "px-3 bg-control"),
     }
 }

@@ -1,0 +1,565 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "程序"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "词典"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "语音"
+
+#. Language and speech models
+#: libs/kit/src/component/list.rs
+msgid "Models"
+msgstr "模型"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "字体"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "“{name}”需要提供 https 网址、SHA-256 和名称"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "在终端中运行 {command} 来安装 {name}，以便{to}。"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "安装 {name} 以便{to}。可从 {website} 获取。"
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "此命令需要 Homebrew，但尚未安装。可从 brew.sh 获取。"
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "更改未获得授权。"
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "系统无法在此处询问密码。"
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "未知错误"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "系统可能会先询问密码。"
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "正在停止…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "安装已无法停止。"
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew 将运行此命令："
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "从 Nixpkgs 安装软件包“{name}”，仅供你的账户使用。也可以在终端中运行此命令，然后重试："
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "从系统的软件源安装软件包“{name}”及其依赖项。"
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "也可以在终端中运行此命令，然后重试："
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "在终端中运行此命令，然后重试。"
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} 未提供适用于这台电脑的 {name}。"
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "使用系统的软件包管理器安装 {name}，然后重试。"
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "正在下载 {name}…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "正在安装 {name}…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "安装 {name} 以{to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "收起信息"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "隐藏说明"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "显示说明"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "管理组件…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "正在下载…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "正在安装…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "无法下载 {name}：{why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "无法安装 {name}：{why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "仅会询问一次。可在“设置”中更改。"
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "隐藏详细信息"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "显示详细信息"
+
+#. How often something repeats before it ends. People can also type it
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} 次"
+
+#: libs/kit/src/dates.rs
+msgid "yesterday at {clock}"
+msgstr "昨天 {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "today at {clock}"
+msgstr "今天 {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "tomorrow at {clock}"
+msgstr "明天 {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "同义词"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "反义词"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "近义词"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "上位词"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "下位词"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "相关"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "另请参阅"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "你是不是要找"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "不是文件"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "名称不能包含 < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "名称不能以句点或空格结尾"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "此名称由 Windows 保留"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "名称不能包含“/”"
+
+#. The name of the folder for files that others may see
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "公共"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "移除{what}"
+
+#: libs/kit/src/formats.rs
+msgid "just now"
+msgstr "刚刚"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute ago"
+msgid_plural "{count} minutes ago"
+msgstr[0] "{count} 分钟前"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour ago"
+msgid_plural "{count} hours ago"
+msgstr[0] "{count} 小时前"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day ago"
+msgid_plural "{count} days ago"
+msgstr[0] "{count} 天前"
+
+#: libs/kit/src/formats.rs
+msgid "{count} month ago"
+msgid_plural "{count} months ago"
+msgstr[0] "{count} 个月前"
+
+#: libs/kit/src/formats.rs
+msgid "{count} year ago"
+msgid_plural "{count} years ago"
+msgstr[0] "{count} 年前"
+
+#. After the names of people or things: “Ana, Ben and 3 more”
+#: libs/kit/src/formats.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "还有 {count} 个"
+
+#. Two of a list with more than two things
+#: libs/kit/src/formats.rs
+msgid "{start}, {next}"
+msgstr "{start}、{next}"
+
+#. The end of a list of things
+#: libs/kit/src/formats.rs
+msgid "{start} and {last}"
+msgstr "{start}和{last}"
+
+#: libs/kit/src/formats.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} 字节"
+
+#. How much is done or used: “3.1 of 16.0 GB”
+#: libs/kit/src/formats.rs
+msgid "{done} of {total}"
+msgstr "{done}/{total}"
+
+#: libs/kit/src/formats.rs
+msgid "a few seconds remaining"
+msgstr "还剩几秒"
+
+#: libs/kit/src/formats.rs
+msgid "{count} second remaining"
+msgid_plural "{count} seconds remaining"
+msgstr[0] "还剩 {count} 秒"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute remaining"
+msgid_plural "{count} minutes remaining"
+msgstr[0] "还剩 {count} 分钟"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour remaining"
+msgid_plural "{count} hours remaining"
+msgstr[0] "还剩 {count} 小时"
+
+#. Both are short, as in “2 h 15 min”.
+#: libs/kit/src/formats.rs
+msgid "{hours} h {minutes} min remaining"
+msgstr "还剩 {hours} 小时 {minutes} 分钟"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day remaining"
+msgid_plural "{count} days remaining"
+msgstr[0] "还剩 {count} 天"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "联系人"
+
+#. Events in a calendar
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "日程"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "提醒事项"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "邮件"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "消息"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "书签"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "历史记录"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "其他设备"
+
+#. The state of a device
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "睡眠中"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "离线"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "笔记本电脑"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "台式电脑"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "平板电脑"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "服务器"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "未命名设备"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "远程连接服务未运行。"
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "“{name}”已不再与此设备关联。"
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "无法连接到“{name}”。"
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "“{name}”不允许远程访问。"
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "“{app}”设置"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "选取文件夹"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "边栏"
+
+#. The verb: has mistakes in a text corrected
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "校对"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "改写"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "更简洁"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "更友好"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "更专业"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "文本已更改"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "原文已发生更改，因此未替换。"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "文本过长"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "选择较短的一段文本。"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "写作工具不可用"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "检查写作工具设置。"
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "查询“{text}”"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "描述要做的更改…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "总结"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "在“翻译”中打开"
+
+#. A submenu with languages, which translates the text
+#: libs/kit/src/text_tools.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "翻译"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "写作工具"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "停止朗读"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "朗读所选内容"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "朗读文本"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "开始听写"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "此卷无法移到回收站"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "此卷没有回收站"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "你没有权限使用此卷的回收站"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "你没有权限。"
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "该项目已不存在。"
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "此卷为只读。"
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "已存在同名项目。"
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "该项目正在使用中。"
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "回收站位于另一个卷上。"
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "没有可撤销的操作。"
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "另一个程序已更改此内容，因此无法撤销。"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Mini"
+msgstr "迷你"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Small"
+msgstr "小"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Medium"
+msgstr "中"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Large"
+msgstr "大"
+
+#~ msgid "Translate"
+#~ msgstr "翻译"
+
+#~ msgid "Speech Models"
+#~ msgstr "语音模型"

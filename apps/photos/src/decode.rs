@@ -7,6 +7,7 @@ use std::process::Command;
 use std::time::Duration;
 
 use byo_kit::icons::{self, Picture};
+use byo_kit::tr;
 use byo_kit::{folders, programs};
 
 const PATIENCE: Duration = Duration::from_secs(60);
@@ -16,20 +17,20 @@ const MOST: u64 = 512 * 1024 * 1024;
 
 pub fn read(path: &Path) -> Result<Picture, String> {
     let info = std::fs::metadata(path).map_err(|e| match e.kind() {
-        std::io::ErrorKind::NotFound => "The file no longer exists.".to_owned(),
-        _ => format!("The file can’t be read: {e}"),
+        std::io::ErrorKind::NotFound => tr!("The file no longer exists.").to_owned(),
+        _ => tr!("The file can’t be read: {error}", error = e),
     })?;
     if !info.is_file() {
-        return Err("The item isn’t a file.".into());
+        return Err(tr!("The item isn’t a file.").into());
     }
     if info.len() > MOST {
-        return Err("The file is too large.".into());
+        return Err(tr!("The file is too large.").into());
     }
     let data = std::fs::read(path).map_err(|e| match e.kind() {
         std::io::ErrorKind::PermissionDenied => {
-            "You don’t have permission to open the file.".to_owned()
+            tr!("You don’t have permission to open the file.").to_owned()
         }
-        _ => format!("The file can’t be read: {e}"),
+        _ => tr!("The file can’t be read: {error}", error = e),
     })?;
     if let Some(picture) = icons::decode(&data, u32::MAX) {
         return Ok(picture);
@@ -46,7 +47,7 @@ fn convert(
 ) -> Result<Picture, String> {
     let failed = |e: std::io::Error| {
         tracing::warn!("can't convert {}: {e}", path.display());
-        "The file can’t be converted.".to_owned()
+        tr!("The file can’t be converted.").to_owned()
     };
     let scratch = folders::temporary("byo-photos").map_err(failed)?;
     let to = scratch.join("picture");
@@ -61,7 +62,7 @@ fn convert(
     };
     let data = std::fs::read(&to).ok().filter(|_| is_done);
     let picture = data.and_then(|data| icons::decode(&data, u32::MAX));
-    picture.ok_or_else(|| "This image format isn’t supported.".to_owned())
+    picture.ok_or_else(|| tr!("This image format isn’t supported.").to_owned())
 }
 
 #[cfg(target_os = "macos")]
@@ -99,7 +100,7 @@ mod system {
             let version = programs::run(ffmpeg.arg("-version"), PATIENCE);
             let is_missing = version.is_err_and(|e| e.kind() != ErrorKind::TimedOut);
             match is_missing {
-                true => "Install FFmpeg to edit images of this format.".to_owned(),
+                true => tr!("Install FFmpeg to edit images of this format.").to_owned(),
                 false => error,
             }
         })

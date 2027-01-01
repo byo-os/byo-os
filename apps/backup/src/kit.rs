@@ -7,6 +7,7 @@ use std::{fs, io};
 
 use byo_kit::icons::Picture;
 use byo_kit::{files, folders};
+use byo_kit::{here, tr_later};
 use qrcode::{Color, EcLevel, QrCode};
 
 const FILE: &str = "backup-key.pdf";
@@ -21,11 +22,23 @@ const LINE: usize = 64;
 /// The code begins below those.
 const MOST_LINES: usize = 5;
 
-const NOTES: [&str; 4] = [
-    "This page opens the backups of your computer if you lose it.",
-    "On a new computer, open Backups, choose \"Add Location\", and select the disk or device",
-    "with the backup. Then enter this password, or scan the code.",
-    "Anyone who has this page and your backup can read your files. Keep it in a safe place.",
+/// About so many letters of other text
+const TEXT_LINE: usize = 88;
+
+const TITLE: &str = tr_later!("Backup Key");
+const PASSWORD: &str = tr_later!("Password:");
+// Translators: instead of a password that can’t be printed as text, above a QR code
+const ONLY_CODE: &str = tr_later!("only in the code below");
+
+const NOTES: [&str; 3] = [
+    tr_later!("This page opens the backups of your computer if you lose it."),
+    tr_later!(
+        "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. \
+         Then enter this password, or scan the code."
+    ),
+    tr_later!(
+        "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+    ),
 ];
 
 #[derive(Clone, PartialEq)]
@@ -74,6 +87,30 @@ pub fn picture(text: &str) -> Option<(Picture, usize)> {
     Some((picture, all * (WIDTH / all).max(3)))
 }
 
+/// Letters of Windows-1252 that have another number in Unicode
+const OTHERS: [(char, u8); 20] = [
+    ('€', 0x80),
+    ('‚', 0x82),
+    ('„', 0x84),
+    ('…', 0x85),
+    ('Š', 0x8a),
+    ('‹', 0x8b),
+    ('Œ', 0x8c),
+    ('Ž', 0x8e),
+    ('‘', 0x91),
+    ('’', 0x92),
+    ('“', 0x93),
+    ('”', 0x94),
+    ('•', 0x95),
+    ('–', 0x96),
+    ('—', 0x97),
+    ('š', 0x9a),
+    ('›', 0x9b),
+    ('œ', 0x9c),
+    ('ž', 0x9e),
+    ('Ÿ', 0x9f),
+];
+
 /// As the text of a PDF, whose fonts know the letters of Windows-1252. `None` if there is one that they don't have, as the
 /// password would be another one then.
 fn escaped(text: &str) -> Option<String> {
@@ -88,17 +125,57 @@ fn escaped(text: &str) -> Option<String> {
             '\u{a1}'..='\u{ff}' => {
                 let _ = write!(out, "\\{:03o}", u32::from(c));
             }
-            _ => return None,
+            _ => {
+                let (_, code) = OTHERS.iter().find(|(other, _)| *other == c)?;
+                let _ = write!(out, "\\{code:03o}");
+            }
         }
     }
     Some(out)
 }
 
-pub fn pdf(kit: &Kit) -> Vec<u8> {
-    let mut page = "BT /F1 22 Tf 72 760 Td (Backup Key) Tj ET\n".to_owned();
-    for (i, note) in NOTES.iter().enumerate() {
-        let _ = writeln!(page, "BT /F2 11 Tf 72 {} Td ({note}) Tj ET", 730 - i * 16);
+/// With usual spaces, as the fonts have no others
+fn simple(text: &str) -> String {
+    text.replace(['\u{a0}', '\u{202f}'], " ")
+}
+
+fn in_lines(text: &str) -> Vec<String> {
+    let mut lines = vec![String::new()];
+    for word in text.split(' ') {
+        let line = lines.last_mut().expect("there is always one");
+        if line.is_empty() {
+            line.push_str(word);
+        } else if line.chars().count() + word.chars().count() < TEXT_LINE {
+            line.push(' ');
+            line.push_str(word);
+        } else {
+            lines.push(word.to_owned());
+        }
     }
+    lines
+}
+
+pub fn pdf(kit: &Kit) -> Vec<u8> {
+    // The fonts only have Latin letters, so all of it is in English if the language needs others.
+    let all = NOTES.into_iter().chain([TITLE, PASSWORD, ONLY_CODE]);
+    let is_latin = all
+        .map(|t| here!().of(t))
+        .all(|t| escaped(&simple(t)).is_some());
+    let text = |text: &'static str| match is_latin {
+        true => simple(here!().of(text)),
+        false => text.to_owned(),
+    };
+    let mut page = String::new();
+    let mut write = |font: &str, y: usize, text: &str| {
+        let _ = writeln!(page, "BT /{font} Tf 72 {y} Td ({text}) Tj ET");
+    };
+    write("F1 22", 760, &escaped(&text(TITLE)).unwrap_or_default());
+    let mut y = 730;
+    for line in NOTES.iter().flat_map(|n| in_lines(&text(n))) {
+        write("F2 11", y, &escaped(&line).unwrap_or_default());
+        y -= 16;
+    }
+    y -= 26;
     let letters: Vec<char> = kit.password.chars().collect();
     let lines = letters
         .chunks(LINE)
@@ -106,16 +183,17 @@ pub fn pdf(kit: &Kit) -> Vec<u8> {
     let lines: Option<Vec<String>> = lines.collect();
     // If it can't be written, or is too long, there is still the code.
     let lines = lines.filter(|l| l.len() <= MOST_LINES);
-    let lines = lines.unwrap_or_else(|| vec!["only in the code below".to_owned()]);
-    let _ = writeln!(page, "BT /F2 11 Tf 72 640 Td (Password:) Tj ET");
+    let lines = lines.unwrap_or_else(|| escaped(&text(ONLY_CODE)).into_iter().collect());
+    write("F2 11", y, &escaped(&text(PASSWORD)).unwrap_or_default());
     for (i, line) in lines.iter().enumerate() {
-        let _ = writeln!(page, "BT /F3 12 Tf 72 {} Td ({line}) Tj ET", 618 - i * 16);
+        write("F3 12", y - 22 - i * 16, line);
     }
+    let code_top = (y - 110) as f64;
     if let Some((side, dark)) = squares(&kit.code) {
         let size = PAPER_WIDTH as f64 / side as f64;
         for (i, _) in dark.iter().enumerate().filter(|(_, is_dark)| **is_dark) {
             let x = 72.0 + (i % side) as f64 * size;
-            let y = 530.0 - (i / side + 1) as f64 * size;
+            let y = code_top - (i / side + 1) as f64 * size;
             // A bit larger, so that there are no lines between them
             let size = size + 0.05;
             let _ = writeln!(page, "{x:.2} {y:.2} {size:.2} {size:.2} re f");
@@ -202,6 +280,13 @@ mod tests {
             let place: usize = line[..10].parse().unwrap();
             assert!(pdf[place..].starts_with(&format!("{} 0 obj", i + 1)));
         }
+    }
+
+    #[test]
+    fn no_line_is_too_long() {
+        let lines = in_lines(NOTES[1]);
+        assert_eq!((lines.len(), lines.join(" ")), (2, NOTES[1].to_owned()));
+        assert!(lines.iter().all(|l| l.len() <= TEXT_LINE + 6));
     }
 
     #[test]

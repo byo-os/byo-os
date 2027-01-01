@@ -6,6 +6,7 @@ use byo_kit::dialog::Actions;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use super::{APP, App, Sheet};
 use crate::board::{self, HEIGHTS, LEAST_MINES, Level, Sight, Size, State, WIDTHS};
@@ -31,32 +32,36 @@ pub type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "Game",
+        trc_later!("menu", "Game"),
         &[
-            ("new", "New Game", "Ctrl+N"),
+            ("new", tr_later!("New Game"), "Ctrl+N"),
             LINE,
-            ("beginner", "Beginner", "Ctrl+1"),
-            ("intermediate", "Intermediate", "Ctrl+2"),
-            ("expert", "Expert", "Ctrl+3"),
-            ("custom", "Custom…", "Ctrl+4"),
+            ("beginner", tr_later!("Beginner"), "Ctrl+1"),
+            // Translators: How difficult a game is, between Beginner and Expert
+            ("intermediate", tr_later!("Intermediate"), "Ctrl+2"),
+            ("expert", tr_later!("Expert"), "Ctrl+3"),
+            ("custom", tr_later!("Custom…"), "Ctrl+4"),
             LINE,
-            ("marks", "Question Marks", ""),
-            ("best", "Best Times…", "Ctrl+B"),
+            ("marks", tr_later!("Question Marks"), ""),
+            ("best", tr_later!("Best Times…"), "Ctrl+B"),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("color", "Color", ""),
+            ("color", tr_later!("Color"), ""),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
-    ("Help", &[("help", "How to Play", "F1")]),
+    (
+        trc_later!("menu", "Help"),
+        &[("help", tr_later!("How to Play"), "F1")],
+    ),
 ];
 
 fn class(value: impl Into<String>) -> Prop {
@@ -93,7 +98,7 @@ pub fn size_props((width, height): (f64, f64)) -> [Prop; 2] {
 
 pub fn window(app: &App, page: &mut Page) {
     let mut window = vec![
-        val("title", "Minefield"),
+        val("title", tr!("Minefield")),
         val("app-id", APP),
         // What it can do is in its menus.
         val("menus", "bar"),
@@ -105,7 +110,7 @@ pub fn window(app: &App, page: &mut Page) {
     window.extend(limit_props(app.board.size, app.bar));
     let body = [
         class(
-            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip \
+            "w-full h-full flex-col skin-window-content dir-auto rounded-concentric overflow-clip \
              phone:pb-safe",
         ),
         val("events", "keydown"),
@@ -125,7 +130,7 @@ pub fn window(app: &App, page: &mut Page) {
             let head = [class(look), number("height", HEAD)];
             page.put("view", "head", &head);
             let stage = [
-                class("w-full flex-1 min-h-0 overflow-scroll"),
+                class("dir-ltr w-full flex-1 min-h-0 overflow-scroll"),
                 val("events", "resize"),
             ];
             page.put_with("view", "stage", &stage, |page| {
@@ -240,7 +245,7 @@ fn head(app: &mut App) -> Vec<Part> {
     vec![Part::new("view", "panel", |id, page| {
         page.put_with("view", id, &panel, |page| {
             let counter = |id: &str, digits: &[Vec<Prop>; 3], page: &mut Page| {
-                let look = "flex-row shrink-0 rounded-sm overflow-clip";
+                let look = "dir-ltr flex-row shrink-0 rounded-sm overflow-clip";
                 page.view(id, look, |page| {
                     for (i, props) in digits.iter().enumerate() {
                         page.put("view", &format!("{id}-{i}"), props);
@@ -350,7 +355,10 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let level = app.saved.level;
     let levels = Part::new("toolbar-item", "levels", |id, page| {
-        let props = [val("label", "Level"), val("sample", "Beginner")];
+        let props = [
+            val("label", trc!("game", "Level")),
+            val("sample", tr!("Beginner")),
+        ];
         page.put_with("toolbar-item", id, &props, |page| {
             let options = Level::ALL.map(|l| format!("{}={}", l.name(), l.label()));
             let props = [
@@ -366,15 +374,15 @@ fn bar(app: &App) -> Vec<Part> {
         page.put("toolbar-space", id, &[flag("flexible")]);
     });
     vec![
-        button("new", "sf:plus fd:document-new", "New Game"),
+        button("new", "sf:plus fd:document-new", tr!("New Game")),
         space,
         levels,
-        button("best", "sf:trophy fd:games-highscores", "Best Times"),
+        button("best", "sf:trophy fd:games-highscores", tr!("Best Times")),
     ]
 }
 
 fn menus(app: &App) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         let level = Level::by_name(name);
         let is_on = match name {
@@ -409,22 +417,23 @@ pub fn open(app: &App, which: Sheet, page: &mut Page) {
     match which {
         Sheet::Custom => {
             let actions = Actions::new()
-                .cancel("sheet-no", "Cancel")
-                .confirm("sheet-yes", "OK");
-            sheet("Custom Field", 290, actions, page, |page| {
+                .cancel("sheet-no", tr!("Cancel"))
+                .confirm("sheet-yes", tr!("OK"));
+            sheet(tr!("Custom Field"), 290, actions, page, |page| {
                 page.view("sizes", "w-full shrink-0 flex-col gap-2", |_| ());
             });
         }
         Sheet::Name(level) => {
-            let text = format!(
-                "{}: {} seconds. Enter your name.",
-                level.label(),
-                app.board.seconds
+            let text = trn!(
+                "{level}: {count} second. Enter your name.",
+                "{level}: {count} seconds. Enter your name.",
+                app.board.seconds,
+                level = level.label()
             );
-            Alert::new("New Best Time")
+            Alert::new(tr!("New Best Time"))
                 .text(&text)
                 .with("field", &app.saved.name)
-                .with("placeholder", crate::saved::NOBODY)
+                .with("placeholder", tr!("Anonymous"))
                 .with("app-id", APP)
                 .parent("w")
                 .put("name", page);
@@ -443,9 +452,10 @@ pub fn custom(app: &mut App, page: &mut Page) {
     } = app.draft;
     let most = Size::most_mines(width, height);
     let all = [
-        ("height", "Height", HEIGHTS, height),
-        ("width", "Width", WIDTHS, width),
-        ("mines", "Mines", (LEAST_MINES, most), mines),
+        ("height", tr!("Height"), HEIGHTS, height),
+        ("width", tr!("Width"), WIDTHS, width),
+        // Translators: How many mines there are in the game
+        ("mines", tr!("Mines"), (LEAST_MINES, most), mines),
     ];
     let rows = all.map(|(name, label, (min, max), value)| {
         Part::new("view", format!("row-{name}"), |id, page| {
@@ -466,9 +476,9 @@ pub fn custom(app: &mut App, page: &mut Page) {
 
 fn best(app: &App, page: &mut Page) {
     let actions = Actions::new()
-        .danger("sheet-reset", "Reset")
-        .confirm("sheet-no", "Done");
-    sheet("Best Times", 380, actions, page, |page| {
+        .danger("sheet-reset", tr!("Reset"))
+        .confirm("sheet-no", tr!("Done"));
+    sheet(tr!("Best Times"), 380, actions, page, |page| {
         page.view("times", "w-full shrink-0 flex-col gap-2", |page| {
             for (level, best) in Level::TIMED.iter().zip(&app.saved.best) {
                 let id = format!("time-of-{}", level.name());
@@ -478,9 +488,9 @@ fn best(app: &App, page: &mut Page) {
                         page.text(&format!("{id}-{i}"), text, &look);
                     };
                     part(0, level.label(), "text-fg w-24 shrink-0", page);
-                    let time = format!("{} seconds", best.seconds);
+                    let time = trn!("{count} second", "{count} seconds", best.seconds);
                     part(1, &time, "text-fg-muted w-24 shrink-0", page);
-                    part(2, &best.name, "text-fg flex-1 min-w-0", page);
+                    part(2, best.shown_name(), "text-fg flex-1 min-w-0", page);
                 });
             }
         });
@@ -488,26 +498,38 @@ fn best(app: &App, page: &mut Page) {
 }
 
 const HELP: [&str; 6] = [
-    "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The \
-     first cell is always safe.",
-    "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a \
-     question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click.",
-    "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or \
+    tr_later!(
+        "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The \
+     first cell is always safe."
+    ),
+    tr_later!(
+        "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a \
+     question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+    ),
+    tr_later!(
+        "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or \
      double-click it to uncover all other cells around it. If a flag is \
-     wrong, you lose.",
-    "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it.",
-    "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. \
-     Press the face to start a new game.",
-    "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to \
-     flag a cell, and F2 to start a new game.",
+     wrong, you lose."
+    ),
+    tr_later!(
+        "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+    ),
+    tr_later!(
+        "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. \
+     Press the face to start a new game."
+    ),
+    tr_later!(
+        "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to \
+     flag a cell, and F2 to start a new game."
+    ),
 ];
 
 fn help(page: &mut Page) {
-    let actions = Actions::new().confirm("sheet-no", "Done");
-    sheet("How to Play", 460, actions, page, |page| {
+    let actions = Actions::new().confirm("sheet-no", tr!("Done"));
+    sheet(tr!("How to Play"), 460, actions, page, |page| {
         for (i, line) in HELP.iter().enumerate() {
             let look = "text-sm text-fg w-full break-words shrink-0";
-            page.text(&format!("help-{i}"), line, look);
+            page.text(&format!("help-{i}"), tr_now!(line), look);
         }
     });
 }

@@ -1,7 +1,7 @@
 id = "org.byo.Reminders"
 program = "byo-reminders"
 name = "Reminders"
-generic-name = "Tasks"
+generic-name = "To-Do Lists"
 comment = "To-do lists with due dates"
 keywords = ["reminder", "task", "todo", "to-do", "list", "shopping", "due"]
 categories = ["Office", "ProjectManagement"]

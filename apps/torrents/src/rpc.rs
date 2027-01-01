@@ -8,6 +8,7 @@ use std::time::Duration;
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
+use byo_kit::tr;
 use serde_json::{Value, json};
 
 pub const USER: &str = "byo";
@@ -31,7 +32,7 @@ pub enum Error {
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Gone(e) => write!(f, "Transmission isn’t responding: {e}"),
+            Self::Gone(e) => f.write_str(&tr!("Transmission isn’t responding: {error}", error = e)),
             Self::Refused(why) => write!(f, "{why}"),
         }
     }
@@ -79,9 +80,9 @@ impl Client {
             answer = self.post(&request)?;
         }
         if answer.status != 200 {
-            return Err(Error::Refused(format!(
-                "Transmission returned error {}.",
-                answer.status
+            return Err(Error::Refused(tr!(
+                "Transmission returned error {number}.",
+                number = answer.status
             )));
         }
         let mut answer: Value =

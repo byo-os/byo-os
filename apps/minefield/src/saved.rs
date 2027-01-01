@@ -3,9 +3,10 @@
 use std::path::PathBuf;
 
 use crate::board::{Board, Cell, LONGEST, Level, Mark, Size, State};
+use byo_kit::tr;
 
-/// Whoever hasn't said a name
-pub const NOBODY: &str = "Anonymous";
+/// Whoever hasn't said a name, as it is in the file
+pub const NOBODY: &str = "Anonymous"; // Not translated
 const LONGEST_NAME: usize = 31;
 
 pub fn path() -> PathBuf {
@@ -16,6 +17,16 @@ pub fn path() -> PathBuf {
 pub struct Best {
     pub seconds: u32,
     pub name: String,
+}
+
+impl Best {
+    /// As people see it
+    pub fn shown_name(&self) -> &str {
+        match self.name.as_str() {
+            NOBODY => tr!("Anonymous"),
+            name => name,
+        }
+    }
 }
 
 impl Default for Best {

@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "Yolun mutlak olması gerekir"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "No font was specified"
+msgstr "Font belirtilmedi"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "This font isn’t installed"
+msgstr "Bu font yüklü değil"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "Tırnaksız"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "Tırnaklı"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "Eş Aralıklı"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "El Yazısı"
+
+#: services/fonts/src/choice.rs
+msgctxt "font"
+msgid "Display"
+msgstr "Başlıklar İçin"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "Simgeler"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "Sistem fontu"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "Sistemin eş aralıklı fontu"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "Tüm fontlar"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "Son kullanılanlar"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} İtalik"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "Normal"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "İtalik"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "Kalın"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "Kalın İtalik"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "Font yok"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "Dosya eksik"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "Bu dosya bir font değil"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "Dosyada font yok veya çok fazla font var"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "Web fontları (WOFF) yüklenemez. Bu fontun TTF veya OTF sürümünü kullanın"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "Dosya çok büyük"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "Font hasarlı veya desteklenmiyor"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "Fontta karakter yok"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "Fontta yazılabilecek karakter yok"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "Fontun adı yok"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "Bu dosyadaki fontlardan biri hasarlı"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "Bu font dosyada yok"
+
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "Fontlar hâlâ yükleniyor"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Aynı anda çok fazla istek var. Birazdan yeniden deneyin"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "Dosya belirtilmedi"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "Yolların mutlak olması gerekir"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Bir defada en fazla {count} dosya yüklenebilir"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "Fontlar yükleniyor"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "Dosya adında desteklenmeyen karakterler var"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "“{name}” zaten var"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "“{name}” artık Çöp Sepeti’nde değil"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "Dosyanın adı yok"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "Adı noktayla başlayan dosyalar yüklenemez"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "“{font}” bir sistem fontu ve değiştirilemez"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "“{name}” Çöp Sepeti’ne taşınmadı"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "“{file}” bir sembolik bağlantı ve taşınamaz"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "Fontlar"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "Seç"

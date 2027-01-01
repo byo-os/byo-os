@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "Nova análise"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "Analisar pasta…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "Analisar novamente"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "Parar análise"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "Analisar novamente pasta selecionada"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "Copiar caminho"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "Lista e mapa"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "Apenas mapa"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "Apenas lista"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "Selecionar pasta superior"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "Mostrar ou ocultar barra lateral"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Proporção"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "Utilização do disco"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "Tipos"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "Mapa de ficheiros"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Visualização"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "Volumes"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "Nenhum volume encontrado"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "Pastas"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "Pasta pessoal"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "Analisar"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "Outra pasta"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free} disponíveis de {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "A analisar “{name}”"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "Não foi possível ler “{name}”."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "Não foi possível ler algumas pastas, pelo que faltam os respetivos tamanhos."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "A análise foi interrompida, pelo que os tamanhos estão incompletos."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "Não é possível ler"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "Outro volume"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "Contado noutro local"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "Na nuvem"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "Não analisado"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "Ligação simbólica"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "Ficheiros pequenos em {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "Anular mover para o lixo"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "Refazer mover para o lixo"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "Não foi possível restaurar “{name}”"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "Não foi possível mover “{name}” para o lixo"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "Áudio"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "Imagens"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "Arquivos comprimidos e imagens de disco"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "Aplicações"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "Código-fonte"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "Dados"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "Não é possível abrir “{name}”"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "O nome contém caracteres que não são suportados."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "Escolher pasta"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "“{name}” foi movido para o lixo. Esvazie o lixo para libertar o espaço que ocupa."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "Não há nenhuma app para este tipo de ficheiro."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "Não foi possível abrir o item"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "Tamanhos"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "Tamanho no disco"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "Tamanho do ficheiro"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "Incluir outros volumes"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "Aplica-se à próxima análise"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Disco local"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ficheiro"
+msgstr[1] "{count} ficheiros"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#~ msgid "View"
+#~ msgstr "Visualização"
+
+#~ msgid "Link"
+#~ msgstr "Ligação"

@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/components/src/look.rs
+msgid "It’s part of your system."
+msgstr "시스템의 일부입니다."
+
+#: services/components/src/look.rs
+msgid "It isn’t installed."
+msgstr "설치되어 있지 않습니다."
+
+#: services/components/src/look.rs
+msgid "It wasn’t installed by a known package manager."
+msgstr "알려진 패키지 관리자로 설치되지 않았습니다."
+
+#: services/components/src/look.rs
+msgid "Other software requires it: {name}."
+msgstr "다른 소프트웨어에서 필요로 합니다: {name}."
+
+#: services/components/src/look.rs
+#: services/components/src/main.rs
+msgid "Run this command in a terminal: {command}"
+msgstr "터미널에서 다음 명령을 실행하세요: {command}"
+
+#: services/components/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count}개 더 보기"
+
+#: services/components/src/main.rs
+msgid "The package manager can’t be found."
+msgstr "패키지 관리자를 찾을 수 없습니다."
+
+#: services/components/src/main.rs
+msgid "Removing…"
+msgstr "제거 중…"
+
+#: services/components/src/main.rs
+msgid "There is no version for this computer."
+msgstr "이 컴퓨터용 버전이 없습니다."
+
+#: services/components/src/main.rs
+msgid "It’s used by {app} to {purpose}. You can install it again at any time."
+msgstr "{app}에서 {purpose}에 사용합니다. 언제든지 다시 설치할 수 있습니다."
+
+#: services/components/src/main.rs
+msgid "This also removes {name}."
+msgstr "{name} 항목도 함께 제거됩니다."
+
+#: services/components/src/main.rs
+msgid "Packages that were installed with it aren’t removed."
+msgstr "함께 설치된 패키지는 제거되지 않습니다."
+
+#: services/components/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "‘{name}’ 항목을 제거하겠습니까?"
+
+#: services/components/src/main.rs
+msgid "It isn’t one of the components that can be installed here, so you can’t get it back here."
+msgstr "여기에서 설치할 수 있는 구성요소가 아니므로 제거하면 여기에서 다시 설치할 수 없습니다."
+
+#: services/components/src/main.rs
+msgid "Couldn’t install “{name}”"
+msgstr "‘{name}’ 항목을 설치할 수 없습니다"
+
+#: services/components/src/main.rs
+msgid "Couldn’t remove “{name}”"
+msgstr "‘{name}’ 항목을 제거할 수 없습니다"
+
+#: services/components/src/main.rs
+msgid "Wait until the current installation has finished."
+msgstr "현재 설치가 완료될 때까지 기다리세요."
+
+#: services/components/src/main.rs
+msgid "Removing {name}"
+msgstr "{name} 제거 중"
+
+#: services/components/src/main.rs
+msgid "The program that uses it isn’t running."
+msgstr "이를 사용하는 프로그램이 실행 중이 아닙니다."
+
+#: services/components/src/managers.rs
+msgid "Couldn’t check whether other software requires it: {manager} isn’t responding."
+msgstr "다른 소프트웨어에서 필요로 하는지 확인할 수 없습니다. {manager}에서 응답하지 않습니다."

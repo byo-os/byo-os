@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "क्या आप “{name}” में किए गए बदलाव सेव करना चाहते हैं?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "सेव न करने पर आपके एनोटेशन खो जाएँगे।"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "“{name}” को बदलें?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "क्रॉप के बाहर का सब कुछ डिलीट हो जाएगा। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "कॉपी सेव करें…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "नेविगेशन"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "{count, number} में से पेज {number, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{count, number} में से {number, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "ज़ूम का स्तर"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "ज़ूम करें"
+
+#. Drawing and writing on a picture or PDF
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "मार्कअप"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "साइडबार"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "क्रॉप करें…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "इमेज और दस्तावेज़"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "एनोटेशन डिलीट करें"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "पारदर्शिता ग्रिड"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "भरी हुई आकृतियाँ"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "नया हस्ताक्षर…"
+
+#. Goes to the first page
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "पहला"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "आख़िरी"
+
+#. The name of the app for pictures and PDFs, not a person
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "व्यूअर"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "तस्वीरें या दस्तावेज़ देखने के लिए उन्हें खोलें"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "कॉपी सेव करें"
+
+#. The name of a copy of a file
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} की कॉपी"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "कॉपी का फ़ाइल प्रकार वही होना चाहिए जो “{name}” का है।"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "कॉपी सेव नहीं की जा सकी"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "मार्कअप सेवा नहीं चल रही है।"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "फ़ाइल सेव नहीं की जा सकी"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "क्रॉप करें"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "इमेज सेव नहीं की जा सकी"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "फ़िट होने तक ज़ूम करें"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "वास्तविक आकार"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "डिफ़ॉल्ट ज़ूम"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "दस्तावेज़ के पेज साइडबार में दिखाएँ"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "पारदर्शी इमेज के पीछे ग्रिड दिखाएँ"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "चुनें"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "पेन"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "हाइलाइटर"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "इरेज़र"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "रेखा"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "तीर"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "आयत"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "अंडाकार"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/viewer/src/tools.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "टिप्पणी"
+
+#: apps/viewer/src/tools.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "नंबर"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "हस्ताक्षर"
+
+#. A tool that makes a part of a page unreadable
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "धुँधला करें"
+
+#. A tool that hides a part of a picture under large squares
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "पिक्सलेट करें"
+
+#. The verb: a tool that covers a part of a page with black
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "काला करें"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "बाल जैसी"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "पतली"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "मध्यम"
+
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "मोटी"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "बहुत मोटी"
+
+#. The activity, not a picture: a group of tools
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "ड्रॉइंग"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "आकृतियाँ"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "जानकारी छिपाना"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "रेखा की चौड़ाई"
+
+#~ msgid "Note"
+#~ msgstr "नोट"
+
+#~ msgid "Number"
+#~ msgstr "संख्या"

@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "Добавить устройство…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "Добавить человека…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "Устройство"
+
+#. The verb: shows the files of another device
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "Открыть файлы"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "Открыть терминал"
+
+#. The verb: shows the apps of another device
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "Открыть приложения"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "Показать экран"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "Использовать как трекпад и клавиатуру"
+
+#. Makes the other device play a sound so that it can be found
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "Воспроизвести звук"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "Устройство потеряно…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "Во весь экран"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "Это устройство"
+
+#. The state of a device
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "Не подтверждено"
+
+#. The state of a device that its owner can’t find
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "Потеряно"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "Мои устройства"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "Доступно мне"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "Рядом"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "Учетная запись…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "Добавить устройство"

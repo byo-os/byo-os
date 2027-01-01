@@ -10,13 +10,14 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
 use byo_kit::files::write;
+use byo_kit::tr;
 use jiff::Timestamp;
 
 use crate::note::{self, Content};
 use crate::{names, search};
 
-/// Where notes are that were deleted
-pub const DELETED: &str = "Recently deleted";
+/// The folder on the disk where notes are that were deleted
+pub const DELETED: &str = "Recently deleted"; // Not translated
 
 /// How long they stay there
 const KEPT: Duration = Duration::from_secs(30 * 24 * 60 * 60);
@@ -273,7 +274,7 @@ impl Store {
     pub fn recover(&self, path: &Path, base: &str, text: &str) -> io::Result<Saved> {
         if path.strip_prefix(&self.root).is_err() || !is_note(path) {
             let kind = io::ErrorKind::InvalidInput;
-            return Err(io::Error::new(kind, "This isn’t a note."));
+            return Err(io::Error::new(kind, tr!("This isn’t a note.")));
         }
         self.save_if(path, |now| hash(now) == base, text)
     }
@@ -363,7 +364,7 @@ impl Store {
     fn change(&self, path: &Path, change: impl FnOnce(&mut Content)) -> io::Result<()> {
         let time = fs::metadata(path)?.modified()?;
         let Some(text) = read_text(path)? else {
-            return Err(io::Error::other("This isn’t a text file."));
+            return Err(io::Error::other(tr!("This isn’t a text file.")));
         };
         let mut content = Content::read(&text);
         change(&mut content);
@@ -412,9 +413,9 @@ impl Store {
     pub fn remove(&self, path: &Path) -> io::Result<()> {
         match self.folder_of(path) == DELETED {
             true => fs::remove_file(path),
-            false => Err(io::Error::other(
-                "Only deleted notes can be deleted permanently.",
-            )),
+            false => Err(io::Error::other(tr!(
+                "Only deleted notes can be deleted permanently."
+            ))),
         }
     }
 
@@ -459,7 +460,7 @@ impl Store {
     }
 
     pub fn add_folder(&self) -> io::Result<String> {
-        let folder = self.free_folder("", "New Folder");
+        let folder = self.free_folder("", tr!("New Folder"));
         fs::create_dir(self.place(&folder))?;
         Ok(folder)
     }
@@ -483,7 +484,7 @@ impl Store {
     /// the notes are now.
     pub fn delete_folder(&self, folder: &str, now: Timestamp) -> io::Result<Vec<PathBuf>> {
         if folder.is_empty() || folder == DELETED {
-            return Err(io::Error::other("This folder can’t be deleted."));
+            return Err(io::Error::other(tr!("This folder can’t be deleted.")));
         }
         let start = format!("{folder}/");
         let is_inside = |f: &str| f == folder || f.starts_with(&start);

@@ -122,7 +122,7 @@ impl Peek {
         props.extend(from.map(|f| val("from", f)));
         props.extend(self.props());
         page.put_with("app-window", id, &props, |page| {
-            let class = "w-full h-full skin-window-content rounded-b-concentric overflow-clip \
+            let class = "w-full h-full skin-window-content dir-auto rounded-b-concentric overflow-clip \
                          items-center justify-center";
             page.view(&format!("{id}-box"), class, content);
         });

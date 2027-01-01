@@ -1,0 +1,1302 @@
+# Glossary: Tiếng Việt
+# Sources used:
+# - https://support.apple.com/vi-vn/guide/mac-help/mchlp1093/mac (macOS UI names)
+# - https://mozilla-l10n.github.io/styleguides/vi/
+
+language = "vi"
+name = "Tiếng Việt"
+
+[style]
+address = "“bạn”, sparingly. Buttons and menu items are plain verbs: “Lưu”, “Xóa”, “Mở”. “Vui lòng” for “please” only if needed at all, never “Làm ơn” or “Xin hãy”"
+capitals = "Sentence case everywhere, also in menus and buttons (not English Title Case). Names keep theirs: “Thùng rác”, “Dock”"
+quotes = "“ ”, with ‘ ’ inside"
+punctuation = "No space before . , : ; ? !; “…” as one character; no period after labels, buttons and titles"
+numbers = "1.234,5; 50%; 12 MB. Dates day/month/year"
+spacing = "Syllables are separated by spaces; never split a word such as “thư mục” over lines by hand"
+other = "No plurals with “các” or “những” in labels: “Cài đặt”, “3 mục”. Nouns come before what describes them: “Tệp mới”, “Cài đặt mạng”. Avoid “bị/được” where English passive can be active. Keep full diacritics and one way of placing tones (Xóa, Hủy, Khóa). “Cài đặt” is both Settings and Install; make clear which from context"
+plural_forms = "nplurals=1; plural=0;"
+
+[[term]]
+en = "File"
+to = "Tệp"
+
+[[term]]
+en = "Edit"
+to = "Sửa"
+
+[[term]]
+en = "View"
+to = "Xem"
+
+[[term]]
+en = "Window"
+to = "Cửa sổ"
+
+[[term]]
+en = "Help"
+to = "Trợ giúp"
+
+[[term]]
+en = "Go"
+to = "Đi"
+
+[[term]]
+en = "Folder"
+to = "Thư mục"
+
+[[term]]
+en = "Document"
+to = "Tài liệu"
+
+[[term]]
+en = "Desktop"
+to = "Màn hình nền"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+
+[[term]]
+en = "Taskbar"
+to = "Thanh tác vụ"
+
+[[term]]
+en = "Menu"
+to = "Menu"
+
+[[term]]
+en = "Menu bar"
+to = "Thanh menu"
+
+[[term]]
+en = "Toolbar"
+to = "Thanh công cụ"
+
+[[term]]
+en = "Sidebar"
+to = "Thanh bên"
+
+[[term]]
+en = "Tab"
+to = "Tab"
+avoid = ["Thẻ"]
+
+[[term]]
+en = "Button"
+to = "Nút"
+
+[[term]]
+en = "Checkbox"
+to = "Hộp kiểm"
+
+[[term]]
+en = "Slider"
+to = "Thanh trượt"
+
+[[term]]
+en = "Field"
+to = "Trường"
+
+[[term]]
+en = "Dialog"
+to = "Hộp thoại"
+
+[[term]]
+en = "Notification"
+to = "Thông báo"
+
+[[term]]
+en = "Alert"
+to = "Cảnh báo"
+
+[[term]]
+en = "Shortcut"
+to = "Phím tắt"
+
+[[term]]
+en = "Setting"
+to = "Cài đặt"
+
+[[term]]
+en = "Settings"
+to = "Cài đặt"
+
+[[term]]
+en = "Defaults"
+to = "Mặc định"
+
+[[term]]
+en = "Preferences"
+to = "Tùy chọn"
+
+[[term]]
+en = "Appearance"
+to = "Giao diện"
+
+[[term]]
+en = "Theme"
+to = "Chủ đề"
+
+[[term]]
+en = "Accent color"
+to = "Màu nhấn"
+
+[[term]]
+en = "Wallpaper"
+to = "Hình nền"
+
+[[term]]
+en = "Icon"
+to = "Biểu tượng"
+
+[[term]]
+en = "Font"
+to = "Phông chữ"
+
+[[term]]
+en = "Typeface"
+to = "Kiểu chữ"
+
+[[term]]
+en = "Bold"
+to = "Đậm"
+
+[[term]]
+en = "Italic"
+to = "Nghiêng"
+
+[[term]]
+en = "Underline"
+to = "Gạch chân"
+
+[[term]]
+en = "Clipboard"
+to = "Bảng nhớ tạm"
+
+[[term]]
+en = "Cut"
+to = "Cắt"
+
+[[term]]
+en = "Copy"
+to = "Sao chép"
+
+[[term]]
+en = "Paste"
+to = "Dán"
+
+[[term]]
+en = "Undo"
+to = "Hoàn tác"
+
+[[term]]
+en = "Redo"
+to = "Làm lại"
+
+[[term]]
+en = "Select"
+to = "Chọn"
+
+[[term]]
+en = "Select All"
+to = "Chọn tất cả"
+
+[[term]]
+en = "Find"
+to = "Tìm"
+
+[[term]]
+en = "Replace"
+to = "Thay thế"
+
+[[term]]
+en = "Search"
+to = "Tìm kiếm"
+
+[[term]]
+en = "Filter"
+to = "Lọc"
+
+[[term]]
+en = "Sort"
+to = "Sắp xếp"
+
+[[term]]
+en = "Delete"
+to = "Xóa"
+
+[[term]]
+en = "Remove"
+to = "Gỡ bỏ"
+
+[[term]]
+en = "Move to Trash"
+to = "Chuyển vào Thùng rác"
+
+[[term]]
+en = "Trash"
+to = "Thùng rác"
+
+[[term]]
+en = "Empty Trash"
+to = "Dọn sạch Thùng rác"
+
+[[term]]
+en = "Restore"
+to = "Khôi phục"
+
+[[term]]
+en = "Rename"
+to = "Đổi tên"
+
+[[term]]
+en = "Duplicate"
+to = "Nhân bản"
+
+[[term]]
+en = "New"
+to = "Mới"
+
+[[term]]
+en = "Open"
+to = "Mở"
+
+[[term]]
+en = "Open With"
+to = "Mở bằng"
+
+[[term]]
+en = "Close"
+to = "Đóng"
+
+[[term]]
+en = "Save"
+to = "Lưu"
+
+[[term]]
+en = "Save As…"
+to = "Lưu thành…"
+
+[[term]]
+en = "Don't Save"
+to = "Không lưu"
+
+[[term]]
+en = "Cancel"
+to = "Hủy"
+
+[[term]]
+en = "OK"
+to = "OK"
+
+[[term]]
+en = "Done"
+to = "Xong"
+
+[[term]]
+en = "Apply"
+to = "Áp dụng"
+
+[[term]]
+en = "Add"
+to = "Thêm"
+
+[[term]]
+en = "Create"
+to = "Tạo"
+
+[[term]]
+en = "Continue"
+to = "Tiếp tục"
+
+[[term]]
+en = "Skip"
+to = "Bỏ qua"
+
+[[term]]
+en = "Back"
+to = "Quay lại"
+
+[[term]]
+en = "Next"
+to = "Tiếp theo"
+
+[[term]]
+en = "Previous"
+to = "Trước"
+
+[[term]]
+en = "Quit"
+to = "Thoát"
+
+[[term]]
+en = "Force Quit"
+to = "Buộc thoát"
+
+[[term]]
+en = "Restart"
+to = "Khởi động lại"
+
+[[term]]
+en = "Shut Down"
+to = "Tắt máy"
+
+[[term]]
+en = "Sleep"
+to = "Ngủ"
+
+[[term]]
+en = "Lock Screen"
+to = "Khóa màn hình"
+
+[[term]]
+en = "Log In"
+to = "Đăng nhập"
+
+[[term]]
+en = "Log Out"
+to = "Đăng xuất"
+
+[[term]]
+en = "User"
+to = "Người dùng"
+
+[[term]]
+en = "Account"
+to = "Tài khoản"
+
+[[term]]
+en = "Administrator"
+to = "Quản trị viên"
+
+[[term]]
+en = "Guest"
+to = "Khách"
+
+[[term]]
+en = "Password"
+to = "Mật khẩu"
+
+[[term]]
+en = "Passkey"
+to = "Khóa đăng nhập"
+
+[[term]]
+en = "Username"
+to = "Tên người dùng"
+
+[[term]]
+en = "Email"
+to = "Email"
+
+[[term]]
+en = "Email address"
+to = "Địa chỉ email"
+
+[[term]]
+en = "Mailbox"
+to = "Hộp thư"
+
+[[term]]
+en = "Inbox"
+to = "Hộp thư đến"
+
+[[term]]
+en = "Drafts"
+to = "Thư nháp"
+
+[[term]]
+en = "Sent"
+to = "Đã gửi"
+
+[[term]]
+en = "Junk"
+to = "Thư rác"
+
+[[term]]
+en = "Attachment"
+to = "Tệp đính kèm"
+
+[[term]]
+en = "Reply"
+to = "Trả lời"
+
+[[term]]
+en = "Forward"
+to = "Chuyển tiếp"
+
+[[term]]
+en = "Message"
+to = "Tin nhắn"
+
+[[term]]
+en = "Chat"
+to = "Trò chuyện"
+
+[[term]]
+en = "Contact"
+to = "Liên hệ"
+
+[[term]]
+en = "Group"
+to = "Nhóm"
+
+[[term]]
+en = "Invite"
+to = "Mời"
+
+[[term]]
+en = "Share"
+to = "Chia sẻ"
+
+[[term]]
+en = "Shared"
+to = "Được chia sẻ"
+
+[[term]]
+en = "Link"
+to = "Liên kết"
+note = "address"
+
+[[term]]
+en = "Link"
+to = "Liên kết"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "Thiết bị"
+
+[[term]]
+en = "Computer"
+to = "Máy tính"
+
+[[term]]
+en = "Phone"
+to = "Điện thoại"
+
+[[term]]
+en = "Tablet"
+to = "Máy tính bảng"
+
+[[term]]
+en = "Display"
+to = "Màn hình"
+
+[[term]]
+en = "Screen"
+to = "Màn hình"
+
+[[term]]
+en = "Resolution"
+to = "Độ phân giải"
+
+[[term]]
+en = "Brightness"
+to = "Độ sáng"
+
+[[term]]
+en = "Battery"
+to = "Pin"
+note = "“Pin” is a battery; to pin is “Ghim”"
+
+[[term]]
+en = "Charging"
+to = "Đang sạc"
+
+[[term]]
+en = "Power"
+to = "Nguồn điện"
+
+[[term]]
+en = "Network"
+to = "Mạng"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "Kết nối"
+
+[[term]]
+en = "Disconnect"
+to = "Ngắt kết nối"
+
+[[term]]
+en = "Connected"
+to = "Đã kết nối"
+
+[[term]]
+en = "Offline"
+to = "Ngoại tuyến"
+
+[[term]]
+en = "Airplane mode"
+to = "Chế độ máy bay"
+
+[[term]]
+en = "Hotspot"
+to = "Điểm phát sóng"
+
+[[term]]
+en = "Router"
+to = "Bộ định tuyến"
+
+[[term]]
+en = "Server"
+to = "Máy chủ"
+
+[[term]]
+en = "Address"
+to = "Địa chỉ"
+
+[[term]]
+en = "Port"
+to = "Cổng"
+
+[[term]]
+en = "Proxy"
+to = "Proxy"
+
+[[term]]
+en = "Firewall"
+to = "Tường lửa"
+
+[[term]]
+en = "Permission"
+to = "Quyền"
+
+[[term]]
+en = "Allow"
+to = "Cho phép"
+
+[[term]]
+en = "Don't Allow"
+to = "Không cho phép"
+
+[[term]]
+en = "Allow Once"
+to = "Cho phép một lần"
+
+[[term]]
+en = "Block"
+to = "Chặn"
+
+[[term]]
+en = "Privacy"
+to = "Quyền riêng tư"
+
+[[term]]
+en = "Security"
+to = "Bảo mật"
+
+[[term]]
+en = "Encryption"
+to = "Mã hóa"
+
+[[term]]
+en = "Encrypted"
+to = "Đã mã hóa"
+
+[[term]]
+en = "Certificate"
+to = "Chứng chỉ"
+
+[[term]]
+en = "Key"
+to = "Khóa"
+
+[[term]]
+en = "Fingerprint"
+to = "Vân tay"
+
+[[term]]
+en = "Update"
+to = "Bản cập nhật"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "Cập nhật"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "Cài đặt"
+note = "same word as Settings, as on macOS"
+
+[[term]]
+en = "Uninstall"
+to = "Gỡ cài đặt"
+
+[[term]]
+en = "Version"
+to = "Phiên bản"
+
+[[term]]
+en = "Download"
+to = "Bản tải về"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "Tải về"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "Tải lên"
+
+[[term]]
+en = "Downloads"
+to = "Tải về"
+
+[[term]]
+en = "Sync"
+to = "Đồng bộ hóa"
+
+[[term]]
+en = "Backup"
+to = "Bản sao lưu"
+
+[[term]]
+en = "Back Up"
+to = "Sao lưu"
+
+[[term]]
+en = "Disk"
+to = "Đĩa"
+
+[[term]]
+en = "Drive"
+to = "Ổ đĩa"
+
+[[term]]
+en = "Volume"
+to = "Vùng đĩa"
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "Âm lượng"
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "Phân vùng"
+
+[[term]]
+en = "Format"
+to = "Định dạng"
+
+[[term]]
+en = "Erase"
+to = "Xóa sạch"
+
+[[term]]
+en = "Mount"
+to = "Gắn kết"
+
+[[term]]
+en = "Eject"
+to = "Đẩy ra"
+
+[[term]]
+en = "Storage"
+to = "Dung lượng lưu trữ"
+
+[[term]]
+en = "Memory"
+to = "Bộ nhớ"
+
+[[term]]
+en = "Processor"
+to = "Bộ xử lý"
+
+[[term]]
+en = "Graphics"
+to = "Đồ họa"
+
+[[term]]
+en = "Process"
+to = "Tiến trình"
+
+[[term]]
+en = "Task"
+to = "Tác vụ"
+
+[[term]]
+en = "App"
+to = "Ứng dụng"
+
+[[term]]
+en = "Application"
+to = "Ứng dụng"
+
+[[term]]
+en = "Service"
+to = "Dịch vụ"
+
+[[term]]
+en = "Component"
+to = "Thành phần"
+
+[[term]]
+en = "Extension"
+to = "Tiện ích mở rộng"
+
+[[term]]
+en = "Browser"
+to = "Trình duyệt"
+
+[[term]]
+en = "Website"
+to = "Trang web"
+
+[[term]]
+en = "Web page"
+to = "Trang web"
+
+[[term]]
+en = "Bookmark"
+to = "Dấu trang"
+
+[[term]]
+en = "History"
+to = "Lịch sử"
+
+[[term]]
+en = "Private window"
+to = "Cửa sổ riêng tư"
+
+[[term]]
+en = "Cookie"
+to = "Cookie"
+
+[[term]]
+en = "Reload"
+to = "Tải lại"
+
+[[term]]
+en = "Home page"
+to = "Trang chủ"
+
+[[term]]
+en = "Address bar"
+to = "Thanh địa chỉ"
+
+[[term]]
+en = "Terminal"
+to = "Terminal"
+
+[[term]]
+en = "Command"
+to = "Lệnh"
+
+[[term]]
+en = "Console"
+to = "Console"
+
+[[term]]
+en = "Log"
+to = "Nhật ký"
+
+[[term]]
+en = "Error"
+to = "Lỗi"
+
+[[term]]
+en = "Warning"
+to = "Cảnh báo"
+
+[[term]]
+en = "Crash"
+to = "Sự cố"
+
+[[term]]
+en = "Report"
+to = "Báo cáo"
+
+[[term]]
+en = "Feedback"
+to = "Phản hồi"
+
+[[term]]
+en = "License"
+to = "Giấy phép"
+
+[[term]]
+en = "Source code"
+to = "Mã nguồn"
+
+[[term]]
+en = "Repository"
+to = "Kho mã nguồn"
+
+[[term]]
+en = "Branch"
+to = "Nhánh"
+
+[[term]]
+en = "Commit"
+to = "Commit"
+
+[[term]]
+en = "Merge"
+to = "Hợp nhất"
+
+[[term]]
+en = "Conflict"
+to = "Xung đột"
+
+[[term]]
+en = "Container"
+to = "Container"
+
+[[term]]
+en = "Virtual machine"
+to = "Máy ảo"
+
+[[term]]
+en = "Image"
+to = "Ảnh đĩa"
+note = "of a container or disk"
+
+[[term]]
+en = "Snapshot"
+to = "Ảnh chụp nhanh"
+
+[[term]]
+en = "Photo"
+to = "Ảnh"
+
+[[term]]
+en = "Picture"
+to = "Hình"
+
+[[term]]
+en = "Image"
+to = "Hình ảnh"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "Video"
+
+[[term]]
+en = "Album"
+to = "Album"
+
+[[term]]
+en = "Camera"
+to = "Camera"
+
+[[term]]
+en = "Microphone"
+to = "Micrô"
+
+[[term]]
+en = "Screenshot"
+to = "Ảnh chụp màn hình"
+
+[[term]]
+en = "Screen recording"
+to = "Bản ghi màn hình"
+
+[[term]]
+en = "Record"
+to = "Ghi"
+
+[[term]]
+en = "Recording"
+to = "Bản ghi"
+
+[[term]]
+en = "Crop"
+to = "Cắt xén"
+
+[[term]]
+en = "Rotate"
+to = "Xoay"
+
+[[term]]
+en = "Flip"
+to = "Lật"
+
+[[term]]
+en = "Zoom In"
+to = "Phóng to"
+
+[[term]]
+en = "Zoom Out"
+to = "Thu nhỏ"
+
+[[term]]
+en = "Full Screen"
+to = "Toàn màn hình"
+
+[[term]]
+en = "Play"
+to = "Phát"
+
+[[term]]
+en = "Pause"
+to = "Tạm dừng"
+
+[[term]]
+en = "Stop"
+to = "Dừng"
+
+[[term]]
+en = "Mute"
+to = "Tắt tiếng"
+
+[[term]]
+en = "Playlist"
+to = "Danh sách phát"
+
+[[term]]
+en = "Episode"
+to = "Tập"
+
+[[term]]
+en = "Podcast"
+to = "Podcast"
+
+[[term]]
+en = "Audiobook"
+to = "Sách nói"
+
+[[term]]
+en = "Chapter"
+to = "Chương"
+
+[[term]]
+en = "Feed"
+to = "Nguồn tin"
+
+[[term]]
+en = "Article"
+to = "Bài viết"
+
+[[term]]
+en = "Book"
+to = "Sách"
+
+[[term]]
+en = "Dictionary"
+to = "Từ điển"
+
+[[term]]
+en = "Translation"
+to = "Bản dịch"
+
+[[term]]
+en = "Calendar"
+to = "Lịch"
+
+[[term]]
+en = "Event"
+to = "Sự kiện"
+
+[[term]]
+en = "Reminder"
+to = "Lời nhắc"
+
+[[term]]
+en = "Due date"
+to = "Ngày đến hạn"
+
+[[term]]
+en = "List"
+to = "Danh sách"
+
+[[term]]
+en = "Note"
+to = "Ghi chú"
+
+[[term]]
+en = "Spreadsheet"
+to = "Bảng tính"
+
+[[term]]
+en = "Table"
+to = "Bảng"
+
+[[term]]
+en = "Row"
+to = "Hàng"
+
+[[term]]
+en = "Column"
+to = "Cột"
+
+[[term]]
+en = "Cell"
+to = "Ô"
+
+[[term]]
+en = "Page"
+to = "Trang"
+
+[[term]]
+en = "Print"
+to = "In"
+
+[[term]]
+en = "Printer"
+to = "Máy in"
+
+[[term]]
+en = "Scanner"
+to = "Máy quét"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "Vị trí"
+
+[[term]]
+en = "Map"
+to = "Bản đồ"
+
+[[term]]
+en = "Directions"
+to = "Chỉ đường"
+
+[[term]]
+en = "Weather"
+to = "Thời tiết"
+
+[[term]]
+en = "Forecast"
+to = "Dự báo"
+
+[[term]]
+en = "Temperature"
+to = "Nhiệt độ"
+
+[[term]]
+en = "Language"
+to = "Ngôn ngữ"
+
+[[term]]
+en = "Region"
+to = "Vùng"
+
+[[term]]
+en = "Time zone"
+to = "Múi giờ"
+
+[[term]]
+en = "Keyboard"
+to = "Bàn phím"
+
+[[term]]
+en = "Keyboard layout"
+to = "Bố cục bàn phím"
+
+[[term]]
+en = "Input method"
+to = "Bộ gõ"
+
+[[term]]
+en = "Mouse"
+to = "Chuột"
+
+[[term]]
+en = "Trackpad"
+to = "Bàn di chuột"
+
+[[term]]
+en = "Pointer"
+to = "Con trỏ"
+
+[[term]]
+en = "Scroll"
+to = "Cuộn"
+
+[[term]]
+en = "Scroll bar"
+to = "Thanh cuộn"
+
+[[term]]
+en = "Click"
+to = "Bấm"
+
+[[term]]
+en = "Double-click"
+to = "Bấm đúp"
+
+[[term]]
+en = "Drag"
+to = "Kéo"
+
+[[term]]
+en = "Drop"
+to = "Thả"
+
+[[term]]
+en = "Accessibility"
+to = "Trợ năng"
+
+[[term]]
+en = "Contrast"
+to = "Độ tương phản"
+
+[[term]]
+en = "Dark"
+to = "Tối"
+
+[[term]]
+en = "Light"
+to = "Sáng"
+
+[[term]]
+en = "Automatic"
+to = "Tự động"
+
+[[term]]
+en = "On"
+to = "Bật"
+
+[[term]]
+en = "Off"
+to = "Tắt"
+
+[[term]]
+en = "Enabled"
+to = "Đã bật"
+
+[[term]]
+en = "Disabled"
+to = "Đã tắt"
+
+[[term]]
+en = "None"
+to = "Không có"
+
+[[term]]
+en = "All"
+to = "Tất cả"
+
+[[term]]
+en = "Other"
+to = "Khác"
+
+[[term]]
+en = "Unknown"
+to = "Không xác định"
+
+[[term]]
+en = "Untitled"
+to = "Chưa đặt tên"
+
+[[term]]
+en = "Loading…"
+to = "Đang tải…"
+
+[[term]]
+en = "Waiting…"
+to = "Đang chờ…"
+
+[[term]]
+en = "Progress"
+to = "Tiến độ"
+
+[[term]]
+en = "Agent"
+to = "Tác nhân"
+
+[[term]]
+en = "Assistant"
+to = "Trợ lý"
+
+[[term]]
+en = "Model"
+to = "Mô hình"
+
+[[term]]
+en = "Prompt"
+to = "Câu lệnh"
+
+[[term]]
+en = "Provider"
+to = "Nhà cung cấp"
+
+[[term]]
+en = "API key"
+to = "Khóa API"
+
+[[term]]
+en = "Plug-in"
+to = "Phần bổ trợ"
+
+[[term]]
+en = "Pin"
+to = "Ghim"
+
+[[term]]
+en = "Archive"
+to = "Tệp nén"
+
+[[term]]
+en = "Extract"
+to = "Giải nén"
+
+[[term]]
+en = "Compress"
+to = "Nén"
+
+[[term]]
+en = "Torrent"
+to = "Torrent"
+
+[[term]]
+en = "Seed"
+to = "Seed"
+
+[[term]]
+en = "Peer"
+to = "Máy ngang hàng"
+
+[[term]]
+en = "Shelf"
+to = "Kệ"
+
+[[term]]
+en = "Workspace"
+to = "Không gian làm việc"
+
+[[term]]
+en = "Gallery"
+to = "Thư viện"
+
+[[term]]
+en = "Draft"
+to = "Bản nháp"
+
+[[term]]
+en = "Template"
+to = "Mẫu"
+
+[[term]]
+en = "Glossary"
+to = "Bảng thuật ngữ"
+
+[[term]]
+en = "String"
+to = "Chuỗi"
+
+[[term]]
+en = "Fuzzy"
+to = "Cần xem lại"

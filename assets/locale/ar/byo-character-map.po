@@ -1,0 +1,131 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "نسخ نقطة الترميز"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "نسخ لاستخدامه في HTML"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "نسخ الاسم"
+
+#. Adds this to the favorites, or removes it
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "مفضلة"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "إظهار في الكتلة"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "نقطة الترميز"
+
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Block"
+msgstr "الكتلة"
+
+#. A writing system, such as Latin or Arabic
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "نظام الكتابة"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "الفئة"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "إصدار الرموز التعبيرية"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "تسلسل الإلغاء"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "خريطة الحروف"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "معلومات"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "الرموز التعبيرية"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "الرموز"
+
+#. Writing systems, such as Latin and Arabic
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "أنظمة الكتابة"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "الكتل"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "لا توجد حروف"
+msgstr[1] "حرف واحد"
+msgstr[2] "حرفان"
+msgstr[3] "{count} أحرف"
+msgstr[4] "{count} حرفًا"
+msgstr[5] "{count} حرف"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "الفئات"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "إزالة من المفضلة"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "إضافة إلى المفضلة"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "الاسم أو الرمز أو الحرف"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "حدد حرفًا لرؤية تفاصيله"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "يُعرف أيضًا باسم"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "الكلمات المفتاحية"
+
+#. A heading above characters that are related to this one
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Related"
+msgstr "ذات صلة"
+
+#~ msgid "Related"
+#~ msgstr "ذات صلة"
+
+#~ msgid "Block"
+#~ msgstr "الكتلة"

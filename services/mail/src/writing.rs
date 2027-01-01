@@ -7,6 +7,7 @@ use byo_kit::out::val;
 use byo_kit::page::flag_if;
 use byo_kit::props::get;
 use byo_kit::types;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::answer::{How, begin};
 use crate::compose::new_id;
@@ -37,7 +38,7 @@ fn id_of(props: &[Prop]) -> String {
     ids(props).into_iter().next().unwrap_or_default()
 }
 
-const GONE: &str = "This draft no longer exists.";
+const GONE: &str = tr_later!("This draft no longer exists.");
 
 impl Mailer {
     pub fn list_drafts(&self) -> Vec<Prop> {
@@ -64,7 +65,7 @@ impl Mailer {
 
     pub fn draft(&self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let id = id_of(props);
-        let draft = self.drafts.get(&id).ok_or(GONE)?;
+        let draft = self.drafts.get(&id).ok_or(tr_now!(GONE))?;
         let mut all = vec![
             val("id", id),
             val("account", &*draft.account),
@@ -91,7 +92,7 @@ impl Mailer {
         let first = || self.accounts.keys().next().map(String::as_str);
         let id = wanted
             .or_else(first)
-            .ok_or("There’s no account to send from.")?;
+            .ok_or(tr!("There’s no account to send from."))?;
         Ok(id.to_owned())
     }
 
@@ -107,7 +108,7 @@ impl Mailer {
             let Some(data) = self.read_mail(&about, asked)? else {
                 return Ok(None);
             };
-            let (account, _) = split(&about).ok_or(GONE)?;
+            let (account, _) = split(&about).ok_or(tr_now!(GONE))?;
             draft.account = self.account_for(Some(account))?;
             let own: Vec<Person> = self
                 .accounts
@@ -149,7 +150,7 @@ impl Mailer {
             draft.start.clear();
         }
         draft.modified = now();
-        let failed = |e: std::io::Error| format!("Couldn’t write to the disk: {e}");
+        let failed = |e: std::io::Error| tr!("Couldn’t write to the disk: {error}", error = e);
         let id = self.drafts.add(draft).map_err(failed)?;
         let mut problem = String::new();
         for (file, data) in files {
@@ -167,11 +168,11 @@ impl Mailer {
 
     /// A draft that can still be changed
     fn editable(&self, id: &str) -> Result<&Draft, String> {
-        let draft = self.drafts.get(id).ok_or(GONE)?;
+        let draft = self.drafts.get(id).ok_or(tr_now!(GONE))?;
         match draft.state {
             State::Draft => Ok(draft),
             State::Failed if !draft.is_sent => Ok(draft),
-            _ => Err("This message is already being sent.".into()),
+            _ => Err(tr!("This message is already being sent.").into()),
         }
     }
 
@@ -207,7 +208,7 @@ impl Mailer {
         draft.state = State::Draft;
         draft.error.clear();
         let put = self.drafts.put(&id, draft);
-        put.map_err(|e| format!("Couldn’t write to the disk: {e}"))?;
+        put.map_err(|e| tr!("Couldn’t write to the disk: {error}", error = e))?;
         self.is_changed = true;
         Ok(Vec::new())
     }
@@ -215,9 +216,9 @@ impl Mailer {
     pub fn remove_draft(&mut self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         for id in ids(props) {
             if self.sending.contains_key(&id) {
-                return Err("This message is being sent.".into());
+                return Err(tr!("This message is being sent.").into());
             }
-            self.drafts.remove(&id).map_err(|_| GONE)?;
+            self.drafts.remove(&id).map_err(|_| tr_now!(GONE))?;
         }
         self.tell();
         Ok(Vec::new())
@@ -242,7 +243,11 @@ impl Mailer {
                 self.drafts.attach(&id, &name, kind, &data)
             });
             if let Err(e) = attached {
-                result = Err(format!("“{name}” couldn’t be attached: {e}"));
+                result = Err(tr!(
+                    "“{name}” couldn’t be attached: {error}",
+                    name,
+                    error = e
+                ));
             }
         }
         self.is_changed = true;
@@ -250,7 +255,7 @@ impl Mailer {
         self.drafts
             .get(&id)
             .map(show_files)
-            .ok_or_else(|| GONE.into())
+            .ok_or_else(|| tr_now!(GONE).into())
     }
 
     pub fn detach(&mut self, props: &[Prop]) -> Result<Vec<Prop>, String> {
@@ -258,20 +263,20 @@ impl Mailer {
         self.editable(&id)?;
         let file = get(props, "file")
             .and_then(|f| f.parse().ok())
-            .ok_or("No file was specified.")?;
+            .ok_or(tr!("No file was specified."))?;
         self.drafts.detach(&id, file).map_err(|e| e.to_string())?;
         self.is_changed = true;
         self.drafts
             .get(&id)
             .map(show_files)
-            .ok_or_else(|| GONE.into())
+            .ok_or_else(|| tr_now!(GONE).into())
     }
 
     // Sending
 
     pub fn send(&mut self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let id = id_of(props);
-        let draft = self.drafts.get(&id).ok_or(GONE)?;
+        let draft = self.drafts.get(&id).ok_or(tr_now!(GONE))?;
         if draft.is_sent {
             // Only putting it into the folder has failed.
             let changed = self.drafts.change(&id, |d| d.state = State::Sent);
@@ -294,7 +299,7 @@ impl Mailer {
                 d.message_id = new_id(&address);
             }
         });
-        changed.map_err(|e| format!("Couldn’t write to the disk: {e}"))?;
+        changed.map_err(|e| tr!("Couldn’t write to the disk: {error}", error = e))?;
         self.tell();
         Ok(vec![
             val("at", at.to_string()),
@@ -308,9 +313,9 @@ impl Mailer {
         let draft = self
             .drafts
             .get(&id)
-            .ok_or("This message has already been sent.")?;
+            .ok_or(tr!("This message has already been sent."))?;
         if draft.state != State::Waiting {
-            return Err("This message is already being sent.".into());
+            return Err(tr!("This message is already being sent.").into());
         }
         let changed = self.drafts.change(&id, |d| d.state = State::Draft);
         changed.map_err(|e| e.to_string())?;
@@ -375,7 +380,7 @@ impl Mailer {
             tracing::error!("a mail can't be written to the disk: {e}");
         }
         self.is_changed = true;
-        self.complain(&format!("“{subject}” couldn’t be sent"), why);
+        self.complain(&tr!("“{subject}” couldn’t be sent", subject), why);
     }
 
     fn send_now(&mut self, id: &str, now: i64) {
@@ -385,7 +390,7 @@ impl Mailer {
             .map(|d| d.account.clone())
             .unwrap_or_default();
         let Some(live) = self.accounts.get(&account) else {
-            return self.give_up(id, "The account it was written with no longer exists.");
+            return self.give_up(id, tr!("The account it was written with no longer exists."));
         };
         let Some(password) = live.password.clone() else {
             let why = live.why();
@@ -399,7 +404,11 @@ impl Mailer {
         };
         // From now on, nobody knows whether it has arrived, until the server says it.
         if let Err(e) = self.drafts.change(id, |d| d.state = State::Sending) {
-            return self.postpone(id, now + 60, &format!("Couldn’t write to the disk: {e}"));
+            return self.postpone(
+                id,
+                now + 60,
+                &tr!("Couldn’t write to the disk: {error}", error = e),
+            );
         }
         let (going, sent) = (self.input.clone(), self.input.clone());
         let (own, copy) = (id.to_owned(), id.to_owned());
@@ -444,7 +453,7 @@ impl Mailer {
                 }
                 self.is_changed = true;
             }
-            Err(Failure::Unsure) => self.give_up(id, UNSURE),
+            Err(Failure::Unsure) => self.give_up(id, tr_now!(UNSURE)),
             Err(_) if is_cancelled => {
                 if let Err(e) = self.drafts.change(id, |d| d.state = State::Draft) {
                     tracing::error!("a mail can't be written to the disk: {e}");
@@ -477,7 +486,10 @@ impl Mailer {
             self.is_changed = true;
             return;
         };
-        let why = format!("The message was sent, but couldn’t be added to the Sent folder: {why}");
+        let why = tr!(
+            "The message was sent, but couldn’t be added to the Sent folder: {reason}",
+            reason = why
+        );
         let changed = self.drafts.change(id, |d| {
             d.state = State::Failed;
             d.is_sent = true;

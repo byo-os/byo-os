@@ -1,0 +1,1418 @@
+# Sources used:
+# - https://support.apple.com/he-il/guide/mac-help/mchlp2919/mac (Mac User Guide, contents)
+# - https://support.apple.com/he-il/102650 (Mac keyboard shortcuts)
+# - Microsoft Hebrew Style Guide, https://download.microsoft.com/download/a/2/f/a2ff07cc-afca-4db8-9ed7-fd1b706abf1c/heb-isr-StyleGuide.pdf
+# - https://gitlab.gnome.org/GNOME/{nautilus,gtk,gnome-control-center,gnome-text-editor,gnome-software} (po/he.po)
+
+language = "he"
+name = "עברית"
+
+[style]
+address = "Gender-neutral. Buttons and menu items are action nouns: “שמירה”, “ביטול”, not “שמור” or “לשמור”. Instructions use the plural (“בחרו”, “לחצו”) or “אפשר ל…”. Avoid slashes such as בחר/י"
+capitals = "Hebrew has no capitals; ignore English Title Case"
+quotes = "״…״ (U+05F4) around names of items, apps and features in sentences, as Apple does"
+punctuation = "As in English. “…” without a space before it. Punctuation that isn’t part of a quotation goes outside the quotes. Abbreviations with ״ or ׳ (דוא״ל, צ׳אט), maqaf ־ in compounds"
+numbers = "Western digits 0–9. “1,234.5”, “12 MB”, “50%”"
+latin = "Brand, product and protocol names stay in Latin letters (Wi-Fi, Bluetooth, Dock, PDF). A prefix (ה, ב, ל, מ, ו) before a Latin name, a number or {name} takes a hyphen: “ב-{name}”, “ה-Dock”. Don’t add direction marks"
+plurals = "Three forms (one, two, other). One is usually written after the noun without a digit (“פריט אחד”); two often as “שני פריטים” or a dual (“יומיים”, “שעתיים”)"
+gender = "Nouns have gender, and adjectives and verbs agree. Put the noun before a name (“היישום {name}”) so that agreement is known"
+other = "Full spelling without niqqud (כתיב מלא). Don’t copy English noun chains: use סמיכות or “של”. Where Apple’s word is unusual (מכתבה for desktop), we use the common one"
+plural_forms = "nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);"
+
+[[term]]
+en = "File"
+to = "קובץ"
+
+[[term]]
+en = "Edit"
+to = "עריכה"
+
+[[term]]
+en = "View"
+to = "תצוגה"
+
+[[term]]
+en = "Window"
+to = "חלון"
+
+[[term]]
+en = "Help"
+to = "עזרה"
+
+[[term]]
+en = "Go"
+to = "מעבר"
+
+[[term]]
+en = "Folder"
+to = "תיקייה"
+avoid = ["תיקיה", "ספרייה"]
+
+[[term]]
+en = "Document"
+to = "מסמך"
+
+[[term]]
+en = "Desktop"
+to = "שולחן העבודה"
+avoid = ["מכתבה"]
+note = "Apple says מכתבה; Windows, GNOME, KDE and most people say שולחן העבודה"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+avoid = ["מעגן"]
+note = "kept in Latin letters, as Apple does; with prefixes ה-Dock"
+
+[[term]]
+en = "Taskbar"
+to = "שורת המשימות"
+
+[[term]]
+en = "Menu"
+to = "תפריט"
+note = "masculine"
+
+[[term]]
+en = "Menu bar"
+to = "שורת התפריטים"
+
+[[term]]
+en = "Toolbar"
+to = "סרגל הכלים"
+
+[[term]]
+en = "Sidebar"
+to = "סרגל הצד"
+avoid = ["סרגל צדדי"]
+
+[[term]]
+en = "Tab"
+to = "כרטיסייה"
+avoid = ["לשונית", "טאב"]
+note = "feminine"
+
+[[term]]
+en = "Button"
+to = "כפתור"
+avoid = ["לחצן"]
+
+[[term]]
+en = "Checkbox"
+to = "תיבת סימון"
+
+[[term]]
+en = "Slider"
+to = "מחוון"
+
+[[term]]
+en = "Field"
+to = "שדה"
+
+[[term]]
+en = "Dialog"
+to = "תיבת דו־שיח"
+avoid = ["חלון שיח"]
+
+[[term]]
+en = "Notification"
+to = "עדכון"
+note = "a notification, as on macOS and iOS (עדכונים); “התראה” is an alert"
+
+[[term]]
+en = "Alert"
+to = "התראה"
+
+[[term]]
+en = "Shortcut"
+to = "קיצור מקשים"
+note = "in running text “קיצור”"
+
+[[term]]
+en = "Setting"
+to = "הגדרה"
+note = "feminine"
+
+[[term]]
+en = "Settings"
+to = "הגדרות"
+
+[[term]]
+en = "Defaults"
+to = "ברירות מחדל"
+note = "Restore Defaults: “שחזור ברירות המחדל”"
+
+[[term]]
+en = "Preferences"
+to = "העדפות"
+
+[[term]]
+en = "Appearance"
+to = "מראה"
+avoid = ["חזות"]
+
+[[term]]
+en = "Theme"
+to = "ערכת נושא"
+avoid = ["ערכת עיצוב"]
+
+[[term]]
+en = "Accent color"
+to = "צבע הדגשה"
+
+[[term]]
+en = "Wallpaper"
+to = "תמונת רקע"
+avoid = ["טפט"]
+
+[[term]]
+en = "Icon"
+to = "צלמית"
+avoid = ["איקון", "אייקון"]
+note = "feminine"
+
+[[term]]
+en = "Font"
+to = "גופן"
+avoid = ["פונט"]
+
+[[term]]
+en = "Typeface"
+to = "גופן"
+note = "typeface: where both occur, “משפחת גופנים” for the family"
+
+[[term]]
+en = "Bold"
+to = "מודגש"
+
+[[term]]
+en = "Italic"
+to = "נטוי"
+
+[[term]]
+en = "Underline"
+to = "קו תחתון"
+
+[[term]]
+en = "Clipboard"
+to = "לוח העריכה"
+avoid = ["לוח גזירים"]
+
+[[term]]
+en = "Cut"
+to = "גזירה"
+
+[[term]]
+en = "Copy"
+to = "העתקה"
+
+[[term]]
+en = "Paste"
+to = "הדבקה"
+
+[[term]]
+en = "Undo"
+to = "ביטול פעולה"
+note = "on a menu item “ביטול”; the same word as Cancel, so add the action if both are near"
+
+[[term]]
+en = "Redo"
+to = "ביצוע שוב"
+avoid = ["ביצוע מחדש"]
+
+[[term]]
+en = "Select"
+to = "בחירה"
+
+[[term]]
+en = "Select All"
+to = "בחירת הכול"
+avoid = ["בחירת הכל"]
+
+[[term]]
+en = "Find"
+to = "חיפוש"
+
+[[term]]
+en = "Replace"
+to = "החלפה"
+
+[[term]]
+en = "Search"
+to = "חיפוש"
+
+[[term]]
+en = "Filter"
+to = "סינון"
+
+[[term]]
+en = "Sort"
+to = "מיון"
+
+[[term]]
+en = "Delete"
+to = "מחיקה"
+
+[[term]]
+en = "Remove"
+to = "הסרה"
+
+[[term]]
+en = "Move to Trash"
+to = "העברה לפח"
+avoid = ["העברה לאשפה"]
+
+[[term]]
+en = "Trash"
+to = "פח"
+avoid = ["אשפה", "סל המחזור"]
+note = "Apple’s term"
+
+[[term]]
+en = "Empty Trash"
+to = "ריקון הפח"
+avoid = ["פינוי האשפה"]
+
+[[term]]
+en = "Restore"
+to = "שחזור"
+
+[[term]]
+en = "Rename"
+to = "שינוי שם"
+
+[[term]]
+en = "Duplicate"
+to = "שכפול"
+
+[[term]]
+en = "New"
+to = "חדש"
+note = "agrees with the noun: חדשה"
+
+[[term]]
+en = "Open"
+to = "פתיחה"
+
+[[term]]
+en = "Open With"
+to = "פתיחה באמצעות"
+
+[[term]]
+en = "Close"
+to = "סגירה"
+
+[[term]]
+en = "Save"
+to = "שמירה"
+
+[[term]]
+en = "Save As…"
+to = "שמירה בשם…"
+
+[[term]]
+en = "Don't Save"
+to = "לא לשמור"
+avoid = ["אל תשמור"]
+
+[[term]]
+en = "Cancel"
+to = "ביטול"
+
+[[term]]
+en = "OK"
+to = "אישור"
+
+[[term]]
+en = "Done"
+to = "סיום"
+
+[[term]]
+en = "Apply"
+to = "החלה"
+
+[[term]]
+en = "Add"
+to = "הוספה"
+
+[[term]]
+en = "Create"
+to = "יצירה"
+
+[[term]]
+en = "Continue"
+to = "המשך"
+
+[[term]]
+en = "Skip"
+to = "דילוג"
+
+[[term]]
+en = "Back"
+to = "חזרה"
+avoid = ["אחורה"]
+
+[[term]]
+en = "Next"
+to = "הבא"
+
+[[term]]
+en = "Previous"
+to = "הקודם"
+
+[[term]]
+en = "Quit"
+to = "יציאה"
+note = "quit an app: “יציאה”; “סיום” is also Done"
+
+[[term]]
+en = "Force Quit"
+to = "סיום מיידי"
+avoid = ["אילוץ יציאה"]
+
+[[term]]
+en = "Restart"
+to = "הפעלה מחדש"
+
+[[term]]
+en = "Shut Down"
+to = "כיבוי"
+
+[[term]]
+en = "Sleep"
+to = "שינה"
+
+[[term]]
+en = "Lock Screen"
+to = "נעילת המסך"
+
+[[term]]
+en = "Log In"
+to = "התחברות"
+
+[[term]]
+en = "Log Out"
+to = "התנתקות"
+avoid = ["יציאה מהמערכת"]
+
+[[term]]
+en = "User"
+to = "משתמש"
+
+[[term]]
+en = "Account"
+to = "חשבון"
+
+[[term]]
+en = "Administrator"
+to = "מנהל מערכת"
+
+[[term]]
+en = "Guest"
+to = "אורח"
+
+[[term]]
+en = "Password"
+to = "סיסמה"
+avoid = ["ססמה"]
+
+[[term]]
+en = "Passkey"
+to = "מפתח סיסמה"
+avoid = ["מפתח גישה"]
+note = "Apple’s term for passkey"
+
+[[term]]
+en = "Username"
+to = "שם משתמש"
+
+[[term]]
+en = "Email"
+to = "דוא״ל"
+avoid = ["אימייל", "מייל"]
+
+[[term]]
+en = "Email address"
+to = "כתובת דוא״ל"
+
+[[term]]
+en = "Mailbox"
+to = "תיבת דואר"
+
+[[term]]
+en = "Inbox"
+to = "דואר נכנס"
+
+[[term]]
+en = "Drafts"
+to = "טיוטות"
+
+[[term]]
+en = "Sent"
+to = "דואר שנשלח"
+avoid = ["נשלחו"]
+
+[[term]]
+en = "Junk"
+to = "דואר זבל"
+avoid = ["ספאם"]
+
+[[term]]
+en = "Attachment"
+to = "קובץ מצורף"
+
+[[term]]
+en = "Reply"
+to = "תשובה"
+avoid = ["מענה"]
+
+[[term]]
+en = "Forward"
+to = "העברה"
+
+[[term]]
+en = "Message"
+to = "הודעה"
+note = "feminine"
+
+[[term]]
+en = "Chat"
+to = "צ׳אט"
+
+[[term]]
+en = "Contact"
+to = "איש קשר"
+note = "plural אנשי קשר"
+
+[[term]]
+en = "Group"
+to = "קבוצה"
+
+[[term]]
+en = "Invite"
+to = "הזמנה"
+
+[[term]]
+en = "Share"
+to = "שיתוף"
+
+[[term]]
+en = "Shared"
+to = "משותף"
+
+[[term]]
+en = "Link"
+to = "קישור"
+note = "address"
+
+[[term]]
+en = "Link"
+to = "קישור"
+note = "verb: devices. verb: to link devices"
+
+[[term]]
+en = "Device"
+to = "מכשיר"
+avoid = ["התקן"]
+note = "Apple’s term"
+
+[[term]]
+en = "Computer"
+to = "מחשב"
+
+[[term]]
+en = "Phone"
+to = "טלפון"
+
+[[term]]
+en = "Tablet"
+to = "טאבלט"
+avoid = ["לוח", "משטח"]
+
+[[term]]
+en = "Display"
+to = "צג"
+note = "the monitor"
+
+[[term]]
+en = "Screen"
+to = "מסך"
+
+[[term]]
+en = "Resolution"
+to = "רזולוציה"
+avoid = ["הבחנה"]
+
+[[term]]
+en = "Brightness"
+to = "בהירות"
+
+[[term]]
+en = "Battery"
+to = "סוללה"
+
+[[term]]
+en = "Charging"
+to = "טעינה"
+
+[[term]]
+en = "Power"
+to = "צריכת חשמל"
+note = "settings for energy; “הפעלה” is the power button"
+
+[[term]]
+en = "Network"
+to = "רשת"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+avoid = ["אלחוט"]
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+avoid = ["שן כחולה"]
+note = "in Latin letters, as Apple writes it"
+
+[[term]]
+en = "Connect"
+to = "התחברות"
+note = "of a device or network: “חיבור” is also fine for “the connection”"
+
+[[term]]
+en = "Disconnect"
+to = "ניתוק"
+
+[[term]]
+en = "Connected"
+to = "מחובר"
+
+[[term]]
+en = "Offline"
+to = "לא מקוון"
+
+[[term]]
+en = "Airplane mode"
+to = "מצב טיסה"
+
+[[term]]
+en = "Hotspot"
+to = "נקודה חמה"
+note = "“Personal Hotspot” is “נקודת גישה אישית” on iPhone"
+
+[[term]]
+en = "Router"
+to = "נתב"
+avoid = ["ראוטר"]
+
+[[term]]
+en = "Server"
+to = "שרת"
+
+[[term]]
+en = "Address"
+to = "כתובת"
+
+[[term]]
+en = "Port"
+to = "פתחה"
+avoid = ["פורט"]
+
+[[term]]
+en = "Proxy"
+to = "פרוקסי"
+avoid = ["מתווך"]
+
+[[term]]
+en = "Firewall"
+to = "חומת אש"
+
+[[term]]
+en = "Permission"
+to = "הרשאה"
+note = "feminine"
+
+[[term]]
+en = "Allow"
+to = "לאפשר"
+avoid = ["אישור"]
+note = "button: “לאפשר”"
+
+[[term]]
+en = "Don't Allow"
+to = "לא לאפשר"
+
+[[term]]
+en = "Allow Once"
+to = "לאפשר פעם אחת"
+
+[[term]]
+en = "Block"
+to = "חסימה"
+
+[[term]]
+en = "Privacy"
+to = "פרטיות"
+
+[[term]]
+en = "Security"
+to = "אבטחה"
+
+[[term]]
+en = "Encryption"
+to = "הצפנה"
+
+[[term]]
+en = "Encrypted"
+to = "מוצפן"
+
+[[term]]
+en = "Certificate"
+to = "אישור"
+avoid = ["תעודה"]
+note = "certificate; “תעודה” where אישור would be read as OK"
+
+[[term]]
+en = "Key"
+to = "מפתח"
+
+[[term]]
+en = "Fingerprint"
+to = "טביעת אצבע"
+note = "of a key too"
+
+[[term]]
+en = "Update"
+to = "עדכון"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "עדכון"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "התקנה"
+
+[[term]]
+en = "Uninstall"
+to = "הסרת התקנה"
+
+[[term]]
+en = "Version"
+to = "גרסה"
+
+[[term]]
+en = "Download"
+to = "הורדה"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "הורדה"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "העלאה"
+
+[[term]]
+en = "Downloads"
+to = "הורדות"
+
+[[term]]
+en = "Sync"
+to = "סנכרון"
+
+[[term]]
+en = "Backup"
+to = "גיבוי"
+
+[[term]]
+en = "Back Up"
+to = "גיבוי"
+
+[[term]]
+en = "Disk"
+to = "דיסק"
+
+[[term]]
+en = "Drive"
+to = "כונן"
+
+[[term]]
+en = "Volume"
+to = "אמצעי אחסון"
+avoid = ["כרך"]
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "עוצמת השמע"
+avoid = ["ווליום"]
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "מחיצה"
+
+[[term]]
+en = "Format"
+to = "פרמוט"
+avoid = ["אתחול", "תסדיר"]
+
+[[term]]
+en = "Erase"
+to = "מחיקה"
+
+[[term]]
+en = "Mount"
+to = "עיגון"
+avoid = ["טעינה"]
+
+[[term]]
+en = "Eject"
+to = "הוצאה"
+avoid = ["שליפה"]
+
+[[term]]
+en = "Storage"
+to = "אחסון"
+
+[[term]]
+en = "Memory"
+to = "זיכרון"
+
+[[term]]
+en = "Processor"
+to = "מעבד"
+
+[[term]]
+en = "Graphics"
+to = "גרפיקה"
+
+[[term]]
+en = "Process"
+to = "תהליך"
+
+[[term]]
+en = "Task"
+to = "משימה"
+
+[[term]]
+en = "App"
+to = "יישום"
+avoid = ["אפליקציה", "יישומון"]
+note = "Apple writes both; we say יישום. Masculine"
+
+[[term]]
+en = "Application"
+to = "יישום"
+avoid = ["אפליקציה"]
+
+[[term]]
+en = "Service"
+to = "שירות"
+
+[[term]]
+en = "Component"
+to = "רכיב"
+
+[[term]]
+en = "Extension"
+to = "הרחבה"
+
+[[term]]
+en = "Browser"
+to = "דפדפן"
+
+[[term]]
+en = "Website"
+to = "אתר אינטרנט"
+avoid = ["אתר רשת"]
+
+[[term]]
+en = "Web page"
+to = "דף אינטרנט"
+
+[[term]]
+en = "Bookmark"
+to = "סימנייה"
+avoid = ["מועדף"]
+
+[[term]]
+en = "History"
+to = "היסטוריה"
+
+[[term]]
+en = "Private window"
+to = "חלון פרטי"
+
+[[term]]
+en = "Cookie"
+to = "עוגייה"
+note = "plural עוגיות (cookies)"
+
+[[term]]
+en = "Reload"
+to = "טעינה מחדש"
+avoid = ["רענון"]
+
+[[term]]
+en = "Home page"
+to = "דף הבית"
+
+[[term]]
+en = "Address bar"
+to = "שורת הכתובת"
+
+[[term]]
+en = "Terminal"
+to = "מסוף"
+note = "the app Terminal is “מסוף”"
+
+[[term]]
+en = "Command"
+to = "פקודה"
+
+[[term]]
+en = "Console"
+to = "קונסולה"
+avoid = ["מסוף"]
+
+[[term]]
+en = "Log"
+to = "יומן רישום"
+note = "“יומן” alone is also a calendar"
+
+[[term]]
+en = "Error"
+to = "שגיאה"
+
+[[term]]
+en = "Warning"
+to = "אזהרה"
+
+[[term]]
+en = "Crash"
+to = "קריסה"
+
+[[term]]
+en = "Report"
+to = "דוח"
+avoid = ["דו״ח"]
+
+[[term]]
+en = "Feedback"
+to = "משוב"
+
+[[term]]
+en = "License"
+to = "רישיון"
+
+[[term]]
+en = "Source code"
+to = "קוד מקור"
+
+[[term]]
+en = "Repository"
+to = "מאגר"
+avoid = ["ריפוזיטורי"]
+
+[[term]]
+en = "Branch"
+to = "ענף"
+
+[[term]]
+en = "Commit"
+to = "קומיט"
+note = "version control; the verb is “ביצוע קומיט”"
+
+[[term]]
+en = "Merge"
+to = "מיזוג"
+
+[[term]]
+en = "Conflict"
+to = "התנגשות"
+
+[[term]]
+en = "Container"
+to = "מכולה"
+avoid = ["מכיל"]
+
+[[term]]
+en = "Virtual machine"
+to = "מכונה וירטואלית"
+
+[[term]]
+en = "Image"
+to = "אימג׳"
+avoid = ["תמונה"]
+note = "of a container or disk. an image of a disk or container: “אימג׳ של דיסק”; “תמונה” is a picture"
+
+[[term]]
+en = "Snapshot"
+to = "תמונת מצב"
+
+[[term]]
+en = "Photo"
+to = "תמונה"
+
+[[term]]
+en = "Picture"
+to = "תמונה"
+
+[[term]]
+en = "Image"
+to = "תמונה"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "סרטון"
+avoid = ["וידיאו"]
+note = "the file; “וידאו” as the medium"
+
+[[term]]
+en = "Album"
+to = "אלבום"
+
+[[term]]
+en = "Camera"
+to = "מצלמה"
+
+[[term]]
+en = "Microphone"
+to = "מיקרופון"
+
+[[term]]
+en = "Screenshot"
+to = "צילום מסך"
+
+[[term]]
+en = "Screen recording"
+to = "הקלטת מסך"
+
+[[term]]
+en = "Record"
+to = "הקלטה"
+
+[[term]]
+en = "Recording"
+to = "הקלטה"
+
+[[term]]
+en = "Crop"
+to = "חיתוך"
+
+[[term]]
+en = "Rotate"
+to = "סיבוב"
+
+[[term]]
+en = "Flip"
+to = "היפוך"
+
+[[term]]
+en = "Zoom In"
+to = "הגדלה"
+avoid = ["התקרבות"]
+
+[[term]]
+en = "Zoom Out"
+to = "הקטנה"
+avoid = ["התרחקות"]
+
+[[term]]
+en = "Full Screen"
+to = "מסך מלא"
+
+[[term]]
+en = "Play"
+to = "ניגון"
+note = "“הפעלה” for video is also common"
+
+[[term]]
+en = "Pause"
+to = "השהיה"
+
+[[term]]
+en = "Stop"
+to = "עצירה"
+
+[[term]]
+en = "Mute"
+to = "השתקה"
+
+[[term]]
+en = "Playlist"
+to = "רשימת השמעה"
+
+[[term]]
+en = "Episode"
+to = "פרק"
+
+[[term]]
+en = "Podcast"
+to = "פודקאסט"
+avoid = ["הסכת"]
+
+[[term]]
+en = "Audiobook"
+to = "ספר שמע"
+
+[[term]]
+en = "Chapter"
+to = "פרק"
+
+[[term]]
+en = "Feed"
+to = "הזנה"
+avoid = ["פיד"]
+
+[[term]]
+en = "Article"
+to = "כתבה"
+note = "an article from a feed; “מאמר” for a scholarly one"
+
+[[term]]
+en = "Book"
+to = "ספר"
+
+[[term]]
+en = "Dictionary"
+to = "מילון"
+
+[[term]]
+en = "Translation"
+to = "תרגום"
+
+[[term]]
+en = "Calendar"
+to = "לוח שנה"
+
+[[term]]
+en = "Event"
+to = "אירוע"
+
+[[term]]
+en = "Reminder"
+to = "תזכורת"
+
+[[term]]
+en = "Due date"
+to = "תאריך יעד"
+
+[[term]]
+en = "List"
+to = "רשימה"
+
+[[term]]
+en = "Note"
+to = "פתק"
+note = "the Notes app is “פתקים”"
+
+[[term]]
+en = "Spreadsheet"
+to = "גיליון אלקטרוני"
+
+[[term]]
+en = "Table"
+to = "טבלה"
+
+[[term]]
+en = "Row"
+to = "שורה"
+
+[[term]]
+en = "Column"
+to = "עמודה"
+
+[[term]]
+en = "Cell"
+to = "תא"
+
+[[term]]
+en = "Page"
+to = "עמוד"
+avoid = ["דף"]
+
+[[term]]
+en = "Print"
+to = "הדפסה"
+
+[[term]]
+en = "Printer"
+to = "מדפסת"
+
+[[term]]
+en = "Scanner"
+to = "סורק"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "מיקום"
+
+[[term]]
+en = "Map"
+to = "מפה"
+
+[[term]]
+en = "Directions"
+to = "הוראות הגעה"
+avoid = ["כיוונים"]
+
+[[term]]
+en = "Weather"
+to = "מזג האוויר"
+
+[[term]]
+en = "Forecast"
+to = "תחזית"
+
+[[term]]
+en = "Temperature"
+to = "טמפרטורה"
+
+[[term]]
+en = "Language"
+to = "שפה"
+
+[[term]]
+en = "Region"
+to = "אזור"
+
+[[term]]
+en = "Time zone"
+to = "אזור זמן"
+
+[[term]]
+en = "Keyboard"
+to = "מקלדת"
+
+[[term]]
+en = "Keyboard layout"
+to = "פריסת מקלדת"
+
+[[term]]
+en = "Input method"
+to = "שיטת קלט"
+
+[[term]]
+en = "Mouse"
+to = "עכבר"
+
+[[term]]
+en = "Trackpad"
+to = "משטח מגע"
+avoid = ["טראקפד"]
+
+[[term]]
+en = "Pointer"
+to = "מצביע"
+avoid = ["סמן"]
+note = "“סמן” is the text cursor"
+
+[[term]]
+en = "Scroll"
+to = "גלילה"
+
+[[term]]
+en = "Scroll bar"
+to = "פס גלילה"
+
+[[term]]
+en = "Click"
+to = "לחיצה"
+avoid = ["הקלקה"]
+
+[[term]]
+en = "Double-click"
+to = "לחיצה כפולה"
+
+[[term]]
+en = "Drag"
+to = "גרירה"
+
+[[term]]
+en = "Drop"
+to = "שחרור"
+note = "“גרירה ושחרור” is drag and drop"
+
+[[term]]
+en = "Accessibility"
+to = "נגישות"
+
+[[term]]
+en = "Contrast"
+to = "ניגודיות"
+
+[[term]]
+en = "Dark"
+to = "כהה"
+
+[[term]]
+en = "Light"
+to = "בהיר"
+
+[[term]]
+en = "Automatic"
+to = "אוטומטי"
+
+[[term]]
+en = "On"
+to = "פעיל"
+avoid = ["מופעל"]
+
+[[term]]
+en = "Off"
+to = "כבוי"
+
+[[term]]
+en = "Enabled"
+to = "מופעל"
+avoid = ["מאופשר"]
+
+[[term]]
+en = "Disabled"
+to = "מושבת"
+avoid = ["מנוטרל"]
+
+[[term]]
+en = "None"
+to = "ללא"
+
+[[term]]
+en = "All"
+to = "הכול"
+avoid = ["הכל"]
+
+[[term]]
+en = "Other"
+to = "אחר"
+
+[[term]]
+en = "Unknown"
+to = "לא ידוע"
+
+[[term]]
+en = "Untitled"
+to = "ללא שם"
+avoid = ["ללא כותרת"]
+
+[[term]]
+en = "Loading…"
+to = "בטעינה…"
+
+[[term]]
+en = "Waiting…"
+to = "בהמתנה…"
+
+[[term]]
+en = "Progress"
+to = "התקדמות"
+
+[[term]]
+en = "Agent"
+to = "סוכן"
+
+[[term]]
+en = "Assistant"
+to = "מסייע"
+avoid = ["עוזר"]
+
+[[term]]
+en = "Model"
+to = "מודל"
+
+[[term]]
+en = "Prompt"
+to = "הנחיה"
+avoid = ["פרומפט"]
+
+[[term]]
+en = "Provider"
+to = "ספק"
+
+[[term]]
+en = "API key"
+to = "מפתח API"
+
+[[term]]
+en = "Plug-in"
+to = "תוסף"
+avoid = ["פלאגין"]
+
+[[term]]
+en = "Pin"
+to = "נעיצה"
+
+[[term]]
+en = "Archive"
+to = "ארכיון"
+
+[[term]]
+en = "Extract"
+to = "חילוץ"
+
+[[term]]
+en = "Compress"
+to = "דחיסה"
+
+[[term]]
+en = "Torrent"
+to = "טורנט"
+
+[[term]]
+en = "Seed"
+to = "שיתוף המשך"
+avoid = ["זריעה"]
+note = "to seed: go on sharing after the download; “זריעה” only with an explanation"
+
+[[term]]
+en = "Peer"
+to = "עמית"
+note = "another computer in a torrent; plural עמיתים"
+
+[[term]]
+en = "Shelf"
+to = "מדף"
+
+[[term]]
+en = "Workspace"
+to = "מרחב עבודה"
+avoid = ["שולחן עבודה וירטואלי"]
+
+[[term]]
+en = "Gallery"
+to = "גלריה"
+
+[[term]]
+en = "Draft"
+to = "טיוטה"
+
+[[term]]
+en = "Template"
+to = "תבנית"
+
+[[term]]
+en = "Glossary"
+to = "מילון מונחים"
+
+[[term]]
+en = "String"
+to = "מחרוזת"
+avoid = ["מיתר"]
+
+[[term]]
+en = "Fuzzy"
+to = "דרוש בדיקה"
+avoid = ["מעורפל"]
+note = "a translation that needs work"

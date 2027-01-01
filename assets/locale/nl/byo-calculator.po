@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The simple mode of the calculator, next to Scientific
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "Eenvoudig"
+
+#. The calculator with functions such as sine and logarithm
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "Wetenschappelijk"
+
+#. A mode of the calculator, with binary and hexadecimal numbers
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "Programmeur"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "Ongeldige uitdrukking"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "Kan niet delen door nul"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "Geen reëel getal"
+
+#. The result of a calculation such as 0 ÷ 0
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "Ongedefinieerd"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "Te groot"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "Alleen gehele getallen vanaf 0"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "Hoek te groot"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "Kopieer berekening"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "Gebruik geselecteerd resultaat"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "Kopieer geselecteerd resultaat"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "Wis geschiedenis"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "Geheugen"
+
+#. Shows the number in the memory of the calculator
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "Roep op"
+
+#: apps/calculator/src/draw.rs
+msgctxt "math"
+msgid "Add"
+msgstr "Tel op"
+
+#. Subtracts what is shown from the number in the memory
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "Trek af"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "Geschiedenis"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "Getallen"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "Graden"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "Radialen"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "Hexadecimaal"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "Decimaal"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "Octaal"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "Binair"
+
+#. Whole numbers that can be negative; nothing to do with signatures
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "Met teken"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "Rekenmachine"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "Modus"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "Kan dit hier niet plakken"
+
+#. Puts the old result into the calculation
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "Gebruik"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Deg"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Rad"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Rand"

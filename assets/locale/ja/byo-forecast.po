@@ -1,0 +1,450 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/forecast/src/consent.rs
+msgid "Search online?"
+msgstr "オンラインで検索しますか？"
+
+#: apps/forecast/src/consent.rs
+msgid "Get forecasts online?"
+msgstr "予報をオンラインで取得しますか？"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap Foundation. Nothing is sent until you agree."
+msgstr "検索テキスト「{text}」とIPアドレスが、OpenStreetMap Foundationのサーバー{host}に送信されます。同意するまで何も送信されません。"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "検索テキスト「{text}」とIPアドレスが{host}に送信されます。同意するまで何も送信されません。"
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a server of the Norwegian Meteorological Institute. Nothing is sent until you agree."
+msgstr "{place}の位置（約1 km単位に丸めたもの）とIPアドレスが、ノルウェー気象研究所のサーバー{host}に送信されます。同意するまで何も送信されません。"
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "{place}の位置（約1 km単位に丸めたもの）とIPアドレスが{host}に送信されます。同意するまで何も送信されません。"
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Each request includes the languages you read and the name of this app. Nothing is sent while you type."
+msgstr "同意すると、今後の検索内容もこのサーバーに送信されます。各リクエストには、使用言語とこのアプリの名前が含まれます。入力中は何も送信されません。"
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, forecasts are requested from this server for each place while it’s shown here or in the menu bar, at most every half hour. Requests include the name of this app. The names of your places aren’t sent, and your own location isn’t looked up."
+msgstr "同意すると、ここかメニューバーに表示されている場所の予報が、最大で30分ごとにこのサーバーから取得されます。リクエストにはこのアプリの名前が含まれます。場所の名前は送信されず、現在地が調べられることもありません。"
+
+#: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "検索"
+
+#: apps/forecast/src/consent.rs
+msgid "Get Forecast"
+msgstr "予報を取得"
+
+#: apps/forecast/src/draw.rs
+msgid "Add Place"
+msgstr "場所を追加"
+
+#: apps/forecast/src/draw.rs
+msgid "Remove Place"
+msgstr "場所を取り除く"
+
+#: apps/forecast/src/draw.rs
+msgctxt "menu"
+msgid "Place"
+msgstr "場所"
+
+#: apps/forecast/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/forecast/src/draw.rs
+msgid "Show in Menu Bar"
+msgstr "メニューバーに表示"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/main.rs
+msgid "Weather"
+msgstr "天気"
+
+#: apps/forecast/src/draw.rs
+msgid "The weather service isn’t running"
+msgstr "天気サービスが動作していません"
+
+#: apps/forecast/src/draw.rs
+msgid "No Forecast"
+msgstr "予報なし"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecasts come from an online server. You have to allow this first."
+msgstr "予報はオンラインサーバーから取得します。先に許可が必要です。"
+
+#: apps/forecast/src/draw.rs
+msgid "Get Forecast…"
+msgstr "予報を取得…"
+
+#: apps/forecast/src/draw.rs
+msgid "Loading forecast…"
+msgstr "予報を読み込み中…"
+
+#: apps/forecast/src/draw.rs
+msgid "Feels like {temperature}"
+msgstr "体感{temperature}"
+
+#: apps/forecast/src/draw.rs
+msgid "Low {low}, high {high}"
+msgstr "最低{low}、最高{high}"
+
+#: apps/forecast/src/draw.rs
+msgid "{trouble} This is the forecast from {since}."
+msgstr "{trouble}これは{since}の予報です。"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecast updates are turned off."
+msgstr "予報の更新はオフになっています。"
+
+#: apps/forecast/src/draw.rs
+msgid "Allow…"
+msgstr "許可…"
+
+#: apps/forecast/src/draw.rs
+msgid "Hourly forecast"
+msgstr "1時間ごとの予報"
+
+#: apps/forecast/src/draw.rs
+msgid "Now"
+msgstr "現在"
+
+#: apps/forecast/src/draw.rs
+msgid "Daily forecast"
+msgstr "日ごとの予報"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/settings.rs
+msgid "Wind"
+msgstr "風"
+
+#: apps/forecast/src/draw.rs
+msgctxt "amount"
+msgid "Rain"
+msgstr "降水量"
+
+#: apps/forecast/src/draw.rs
+msgid "Humidity"
+msgstr "湿度"
+
+#. The pressure of the air
+#: apps/forecast/src/draw.rs
+msgid "Pressure"
+msgstr "気圧"
+
+#: apps/forecast/src/draw.rs
+msgid "Clear-sky UV index"
+msgstr "快晴時のUV指数"
+
+#: apps/forecast/src/draw.rs
+msgid "Current conditions"
+msgstr "現在の状況"
+
+#: apps/forecast/src/draw.rs
+msgid "As of {since}. Values are rounded and summarized by day."
+msgstr "{since}時点。値は丸められ、日ごとにまとめられています。"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place to see its weather"
+msgstr "場所を追加すると天気が表示されます"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place"
+msgstr "場所を追加"
+
+#: apps/forecast/src/draw.rs
+msgid "Enter the name of a town and press Enter. Nothing is sent while you type."
+msgstr "都市の名前を入力してEnterキーを押してください。入力中は何も送信されません。"
+
+#: apps/forecast/src/draw.rs
+msgid "Lisbon"
+msgstr "東京"
+
+#: apps/forecast/src/draw.rs
+msgid "Place"
+msgstr "場所"
+
+#: apps/forecast/src/draw.rs
+msgid "Results"
+msgstr "検索結果"
+
+#: apps/forecast/src/main.rs
+msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
+msgstr "天気サービスが動作していないか、「天気」に使用が許可されていません。"
+
+#: apps/forecast/src/main.rs
+msgid "This is no longer allowed in Settings."
+msgstr "「設定」で許可されなくなりました。"
+
+#: apps/forecast/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "操作を完了できませんでした"
+
+#: apps/forecast/src/main.rs
+msgid "Next update at {time}."
+msgstr "次の更新は{time}です。"
+
+#: apps/forecast/src/main.rs
+msgid "Allowed"
+msgstr "許可済み"
+
+#: apps/forecast/src/main.rs
+msgid "The forecast is up to date. {next}"
+msgstr "予報は最新です。{next}"
+
+#: apps/forecast/src/main.rs
+msgid "No results for “{text}”"
+msgstr "「{text}」の検索結果なし"
+
+#: apps/forecast/src/main.rs
+msgid "No server is configured for this."
+msgstr "サーバーが設定されていません。"
+
+#: apps/forecast/src/main.rs
+msgid "Nothing was sent."
+msgstr "何も送信されませんでした。"
+
+#: apps/forecast/src/main.rs
+msgid "Weather in {place}"
+msgstr "{place}の天気"
+
+#: apps/forecast/src/settings.rs
+msgid "Celsius"
+msgstr "摂氏"
+
+#: apps/forecast/src/settings.rs
+msgid "Fahrenheit"
+msgstr "華氏"
+
+#. The unit of speed, for wind
+#: apps/forecast/src/settings.rs
+msgid "Knots"
+msgstr "ノット"
+
+#: apps/forecast/src/settings.rs
+msgid "Ask first"
+msgstr "事前に確認"
+
+#: apps/forecast/src/settings.rs
+msgid "Units"
+msgstr "単位"
+
+#: apps/forecast/src/settings.rs
+msgctxt "weather"
+msgid "Temperature"
+msgstr "気温"
+
+#: apps/forecast/src/settings.rs
+msgid "Show weather in the menu bar"
+msgstr "メニューバーに天気を表示"
+
+#: apps/forecast/src/settings.rs
+msgid "After you’ve added a place"
+msgstr "場所を追加した後に表示されます"
+
+#: apps/forecast/src/settings.rs
+msgid "Forecast provider"
+msgstr "予報の提供元"
+
+#: apps/forecast/src/settings.rs
+msgid "Get forecasts online"
+msgstr "予報をオンラインで取得"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends the approximate location of your places to a server"
+msgstr "場所のおおよその位置をサーバーに送信します"
+
+#: apps/forecast/src/settings.rs
+msgid "Search for places online"
+msgstr "場所をオンラインで検索"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends your search text to a server"
+msgstr "検索テキストをサーバーに送信します"
+
+#: apps/forecast/src/words.rs
+msgid "yesterday at {time}"
+msgstr "昨日{time}"
+
+#: apps/forecast/src/words.rs
+msgid "The server can’t be reached."
+msgstr "サーバーに接続できません。"
+
+#: apps/forecast/src/words.rs
+msgid "The server is busy."
+msgstr "サーバーが混み合っています。"
+
+#: apps/forecast/src/words.rs
+msgid "The server rejected the request."
+msgstr "サーバーがリクエストを拒否しました。"
+
+#: apps/forecast/src/words.rs
+msgid "The server sent an invalid response."
+msgstr "サーバーから正しくない応答がありました。"
+
+#: apps/forecast/src/words.rs
+msgid "No new forecast is available."
+msgstr "新しい予報はありません。"
+
+#: apps/forecast/src/words.rs
+msgid "km/h"
+msgstr "km/h"
+
+#: apps/forecast/src/words.rs
+msgid "mph"
+msgstr "mph"
+
+#: apps/forecast/src/words.rs
+msgid "m/s"
+msgstr "m/s"
+
+#. Knots
+#: apps/forecast/src/words.rs
+msgid "kn"
+msgstr "kn"
+
+#: apps/forecast/src/words.rs
+msgid "mm"
+msgstr "mm"
+
+#. Inches
+#: apps/forecast/src/words.rs
+msgid "in"
+msgstr "in"
+
+#: apps/forecast/src/words.rs
+msgid "hPa"
+msgstr "hPa"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "N"
+msgstr "北"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NE"
+msgstr "北東"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "E"
+msgstr "東"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SE"
+msgstr "南東"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "S"
+msgstr "南"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SW"
+msgstr "南西"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "W"
+msgstr "西"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NW"
+msgstr "北西"
+
+#: apps/forecast/src/words.rs
+msgctxt "wind"
+msgid "Calm"
+msgstr "静穏"
+
+#. {wind} is a speed, and {from} a direction such as SW.
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}, gusts of {gust}"
+msgstr "{from}の風{wind}、最大瞬間{gust}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}"
+msgstr "{from}の風{wind}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind}, gusts of {gust}"
+msgstr "{wind}、最大瞬間{gust}"
+
+#: apps/forecast/src/words.rs
+msgctxt "rain"
+msgid "None"
+msgstr "なし"
+
+#: apps/forecast/src/words.rs
+msgid "{chance} likely"
+msgstr "確率{chance}"
+
+#: apps/forecast/src/words.rs
+msgid "{amount}, {chance} likely"
+msgstr "{amount}、確率{chance}"
+
+#: apps/forecast/src/words.rs
+msgid "Sunrise"
+msgstr "日の出"
+
+#: apps/forecast/src/words.rs
+msgid "Sunset"
+msgstr "日の入り"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Sun"
+msgstr "太陽"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Up all day"
+msgstr "一日中沈みません"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Down all day"
+msgstr "一日中昇りません"
+
+#: apps/forecast/src/words.rs
+msgid "Times are in this computer’s time zone, because the time zone of {place} is unknown."
+msgstr "{place}のタイムゾーンが不明なため、時刻はこのコンピューターのタイムゾーンで表示されています。"
+
+#: apps/forecast/src/words.rs
+msgid "Times are local to {place}."
+msgstr "時刻は{place}の現地時間です。"
+
+#: apps/forecast/src/words.rs
+msgid "Today between {low} and {high}"
+msgstr "今日は{low}〜{high}"
+
+#: apps/forecast/src/words.rs
+msgid "Tomorrow between {low} and {high}, {text}"
+msgstr "明日は{low}〜{high}、{text}"
+
+#~ msgid "Rain"
+#~ msgstr "雨"
+
+#~ msgid "Temperature"
+#~ msgstr "気温"
+
+#~ msgid "Calm"
+#~ msgstr "無風"

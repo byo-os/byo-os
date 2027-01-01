@@ -1,0 +1,544 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "Bu bir klasör."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "Bu normal bir dosya değil."
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "Dosya boyutu {size}. Metin Düzenleyici en fazla {largest} boyutundaki dosyaları açabilir."
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "Belge, stillerle görüntülenemeyecek kadar çok metin içeriyor."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "Bu bir metin dosyası değil."
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "Dosya artık yok."
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "Bu dosyaya erişim izniniz yok."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "Disk dolu."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "Disk salt okunur."
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} — Salt Okunur"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — Düzenlendi"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "Düz Metin Yap"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "Menüyü Temizle"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "Gövde"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "Kalın"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "İtalik"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "Altı Çizili"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "Üstü Çizili"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "Madde İşaretli Liste"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "Numaralı Liste"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "Metin Stili"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "Listeler"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "Bağlantı Ekle"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "Bulunamadı"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{at, number}/{all, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count} sonuç bulundu"
+msgstr[1] "{count} sonuç bulundu"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "Büyük/küçük harf eşleştir"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "Şununla değiştir"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr "Değiştir"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "Belge Fontu"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "Düz Metin Fontu"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "Bu dosya düzenlenemeyecek kadar büyük. Yalnızca ilk {count, number} satır gösteriliyor."
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "Bu dosya düzenlenemeyecek kadar büyük."
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "Satır {line, number}, sütun {column, number}"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "{words, plural, one {# sözcük} other {# sözcük}} ve {characters, plural, one {# karakter} other {# karakter}} seçili"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "{count} satır"
+msgstr[1] "{count} satır"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} sözcük"
+msgstr[1] "{count} sözcük"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} karakter"
+msgstr[1] "{count} karakter"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "Dosya artık yok"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "Benim Sürümümü Tut"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "Yeni Sürümü Yükle"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "Yine de Kaydet"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "UTF-8 Olarak Kaydet"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "Dönüştür"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "Eski Hâline Döndür"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "Bağlantıyı Ayarla"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "Bağlantıyı Çıkar"
+
+#. The button that goes to the line that was entered
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "Git"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "“{name}” belgesindeki değişiklikler kaydedilsin mi?"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Kaydetmezseniz değişiklikleriniz kaybolur."
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "“{name}” başka bir uygulama tarafından değiştirildi"
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "Yeni sürümü yüklerseniz değişiklikleriniz kaybolur."
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "Yeni sürümü yükleyebilir veya kendi sürümünüzü tutabilirsiniz."
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "Dosya, siz açtıktan sonra değişti. Kendi sürümünüzle değiştirmek istiyor musunuz?"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "“{name}” kaydedilemeyen içerik barındırıyor"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "Metin Düzenleyici şunları kaydedemiyor: {things}. Özgün dosyayı korumak için bunu başka bir dosya olarak kaydedin."
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "“{c}” bu dosyaya kaydedilemez"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "Dosya, bu karakteri içermeyen {encoding} kodlamasını kullanıyor. UTF-8 tüm karakterleri destekler."
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "Düz metne dönüştürülsün mü?"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "Stiller, bağlantılar, listeler ve geri alma geçmişi kaybolacak."
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "“{name}” kaydedilen sürüme döndürülsün mü?"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "Son kaydetmeden sonra yaptığınız değişiklikler kaybolacak."
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "Bağlantı"
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "Bir web veya e-posta adresi girin."
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "Satıra git"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "1 ile {count, number} arasında bir satır numarası girin."
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "Metin"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "Zengin metin"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "Yeni Metin Belgesi"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "Yeni Zengin Metin Belgesi"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "Son Kullanılanı Aç"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "Kaydedilene Döndür"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "Bul ve Değiştir…"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "Satıra Git…"
+
+#: apps/editor/src/lib.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Kod"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "Bağlantı Ekle…"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "Başlık 1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "Başlık 2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "Başlık 3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "Kod Bloğu"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "Font…"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "Zengin Metin Yap"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "Satırları Kaydır"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "Eş Aralıklı Font"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "Daha Büyük"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "Daha Küçük"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "Varsayılan Boyut"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "Dosyaları Sekmelerde Aç"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "Metin Düzenleyici"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "Adsız {count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "“{name}” açılıyor"
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "Paylaşılan Metin"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” açılamadı"
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "“{name}” kaydediliyor"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "“{name}” kaydedilemedi"
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "Farklı Kaydet"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "Dosya açılamadı"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "{name} kopyası"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "çok derin iç içe gruplar"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "semboller"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "eski bir kodlamadaki karakterler"
+
+#. Colors of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "renkler"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "üst simge ve alt simge"
+
+#. In a list of what this file has that the app can’t keep
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "resimler"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "üst bilgiler ve alt bilgiler"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "dipnotlar"
+
+#. Comments in a document, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "yorumlar"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "silinen metinler"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "sayfa sonları"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "tablolar"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "boyut sınırından sonraki her şey"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "liste düzeyleri"
+
+#. Alignment of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "hizalama"
+
+#. In a list of what this file has that the app can’t keep. Space before lines
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "girintiler"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "fontlar ve boyutlar"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "Düz metin"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "Satırları kaydır"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "Pencereler"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "Dosyaları sekmelerde aç"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "Ayrı pencereler yerine"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "okunamayan karakterler"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "karışık satır sonları"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "denetim karakterleri"
+
+#~ msgid "Code"
+#~ msgstr "Kod"

@@ -1,0 +1,397 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "새 대화…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "파일 첨부…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "마지막 메시지 편집"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "대화"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "세부사항 보기"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "다음 대화"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "이전 대화"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "끝으로 스크롤"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "채팅"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "새 대화"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "구성원 {count}명"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "대화 없음"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "‘{text}’에 대한 결과 없음"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "초안: {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "나"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "메시지가 이 그룹의 모든 사람에게 전송됩니다."
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "{person} 님에게 인사해 보세요."
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "메시지 없음"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "메시지 서비스가 실행 중이 아니어서 메시지를 표시할 수 없습니다."
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "사용할 수 없음"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "선택한 대화 없음"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "사람 및 그룹과 메시지를 주고받으세요."
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "사람 추가…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "메시지를 쓰려면 사람을 추가하세요."
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "새 메시지"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "삭제된 메시지"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "사용할 수 없는 메시지"
+
+#. Shown at a message that was changed after it was sent
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "편집됨"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "보내는 중…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "저장 안 됨"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "이 기기에 없음"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "새 메시지 {count}개"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "더 이상 이 그룹에 속해 있지 않습니다."
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "더 이상 {person} 님에게 메시지를 쓸 수 없습니다."
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "메시지 편집"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "{person} 님에게 답장"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "{name}에게 메시지 보내기"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "파일 첨부"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "반응"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "보낼 대상"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "사람 없음"
+
+#: apps/chat/src/draw.rs
+msgctxt "conversation"
+msgid "Start"
+msgstr "시작"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "목록 맨 위에 고정합니다"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "이 대화의 알림을 끕니다"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "구성원"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "설정에서 그룹 보기"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "설정에서 보기"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "그림 및 파일"
+
+#: apps/chat/src/draw.rs
+msgctxt "files"
+msgid "None yet"
+msgstr "아직 없음"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "메시지를 변경할 수 없습니다"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "메시지를 보낼 수 없습니다"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "폴더를 보내려면 압축하세요."
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "메시지에는 파일을 최대 20개까지 첨부할 수 있습니다."
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "일부 항목을 첨부할 수 없습니다"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "항목을 열 수 없습니다"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "파일 앱을 열 수 없습니다"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "기기 앱을 열 수 없습니다"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "파일을 저장할 수 없습니다"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "답장"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "반응 추가…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "다시 보내기"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "이 그룹에 속한 모든 사람의 기기에도 삭제를 요청합니다. 이미 읽은 사람이 있을 수 있습니다. 이 동작은 실행 취소할 수 없습니다."
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "상대방의 기기에도 삭제를 요청합니다. 이미 읽었을 수 있습니다. 이 동작은 실행 취소할 수 없습니다."
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "이 메시지를 삭제하겠습니까?"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "반응을 추가할 수 없습니다"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "대화를 변경할 수 없습니다"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "메시지를 삭제할 수 없습니다"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "음소거 해제"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "읽음으로 표시"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "해당 서비스가 응답하지 않습니다."
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "그림을 붙여넣을 수 없습니다"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "저장할 수 없습니다: {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "나: {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}, {second} 외 {count}명"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} 님이 입력 중…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} 님이 입력 중…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "다른 기기 대기 중"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "{people} 대기 중"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "보냄"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "{people}에게 전달되지 않음"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "전달되지 않음"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgctxt "state"
+msgid "Read"
+msgstr "읽음"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "{people} 읽음"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "전달됨"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "읽음 확인 보내기"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "끄면 다른 사람의 읽음 확인도 볼 수 없습니다"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "입력 중일 때 다른 사람에게 표시"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "끄면 다른 사람이 입력 중인지도 볼 수 없습니다"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "알림 표시"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "그림 자동 저장"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "각각 최대 20 MB"
+
+#~ msgid "Start"
+#~ msgstr "시작"
+
+#~ msgid "None yet"
+#~ msgstr "아직 없음"
+
+#~ msgid "Read"
+#~ msgstr "읽음"

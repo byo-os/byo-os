@@ -1,0 +1,1060 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can’t be checked on this computer"
+msgstr "bu bilgisayarda parolalar denetlenemiyor"
+
+#: services/devices/src/main.rs
+msgid "there can’t be any connections: {error}"
+msgstr "bağlantı kurulamıyor: {error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "bunu hesabın sahibi olan kişi olarak sudo ile çalıştırın"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "bağlı aygıtlar servisi yanıt vermiyor: {error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "bağlı aygıtlar servisi sona erdi"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "Bu kimlikte veya adda bunu bekleyen bir aygıt yok ya da birden çok var. Kimliğini kullanın."
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "Buna izin verilmiyor. Ağ üzerinden değil, bu bilgisayarın kendisinde bir terminal kullanın ve parolayı denetleyin."
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "Bir sorun oluştu."
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "aygıt belirtilmedi"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "{count} aygıt başarısız oldu"
+msgstr[1] "{count} aygıt başarısız oldu"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "Aygıt bunu yapmanıza izin vermiyor ya da bu kimlikte veya adda bir aygıt yok veya birden çok var."
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "Böyle bir görev yok veya bir uygulama kimliği gerekiyor."
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "Bağlı değil."
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "Önce Ayarlar’da uzaktan erişim için bir parola öbeği seçin."
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "Başka bir şeyle meşgul."
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "Kimse parola öbeğini girmedi."
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "Bağlantı kesildi."
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "Kayıp olarak bildirildi."
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "Çok uzun sürüyor."
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "İşe yaramadı."
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "byo-devices bu kişi için çalışmıyor."
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "Parola yalnızca bir terminalde yazılabilir."
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "Bunu diğer aygıtlarınızdan biri yaptı. Yeniden eklenebilir."
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "Bu aygıttan çıkış yapıldı"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "Eski kurtarma anahtarına aitti. Yeni bir parola seçin."
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "Parolayla kurtarma kapalı"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "Hesabın aygıtlarından birinde birisi bunu reddetti."
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "Hesaba yeniden giremezsiniz"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "Diğer aygıtlarınızın tek tek yeniden katılması gerekir. Her birinde birisinin bunu kabul etmesi gerekir."
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "Hesabınıza yeniden girdiniz"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "“{name}” yeniden girebilmek için yardım istiyor"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "Kendisini arayın. Gerçekten oysa size söylediği rakamları girin."
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "“{name}” için yardım gerekmiyor"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "Aygıtlarından birinde birisi bunu reddetti, bu yüzden yeni aygıta hiçbir şey verilmedi."
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "“{device}” hesabınıza yeniden girmeye çalışıyor"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "Bu siz değilseniz reddedin."
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "O aygıtta çıkış yapın ve onu yeni bir aygıt gibi yeniden ekleyin."
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "Bu aygıt hesabınıza yeniden katılamıyor"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "Bu aygıt hesabınıza yeniden katıldı"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "Bu aygıttan hiçbir şey almaz. Hesabınızın parolası varsa yeni bir parola seçin ve aygıtlarınızı gözden geçirin."
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "Diğer aygıt reddedildi"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "Tüm aygıtlarınızı kaybedip hesabınızı kurtarırsanız yeni aygıt buradaki yedeklerinizi hemen okuyabilir."
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "Tüm aygıtlarınızı kaybedip hesabınızı kurtarırsanız yeni aygıt buradaki yedeklerinizi {count} gün sonra okuyabilir."
+msgstr[1] "Tüm aygıtlarınızı kaybedip hesabınızı kurtarırsanız yeni aygıt buradaki yedeklerinizi {count} gün sonra okuyabilir."
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "Kurtarılan bir hesabın yedeklerinizi okuyabilmesi için önce burada birisinin onu onaylaması gerekir."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "“{name}”, hesap kurtarıldıktan sonra yapılabilecekleri değiştirdi"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "Hesabınız bu aygıtta kurtarıldı."
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "Hesabınız bu aygıtta kurtarıldı. Aygıtlarınızdan hiçbiri reddetmezse buradaki yedeklerinizi {count} gün sonra okuyabilir."
+msgstr[1] "Hesabınız bu aygıtta kurtarıldı. Aygıtlarınızdan hiçbiri reddetmezse buradaki yedeklerinizi {count} gün sonra okuyabilir."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "“{name}” yedeklerinizi okumak istiyor"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "Kurtarılan hesap yedeklerinizi okuyamaz"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "“{name}” aygıtında birisi bunu reddetti."
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "Bu aygıt bir çocuk için ayarlanmadı"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "Aile yanıt vermedi. Yeniden deneyin."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "Artık ailenizde çocuk değilsiniz"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "Hesap artık yalnızca sizin."
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "Birisi"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "“{by}”, “{name}” grubundaki rolünüzü değiştirmek istiyor"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "“{by}” sizi “{name}” grubuna davet etti"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "Kabul edin veya reddedin."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "Artık “{name}” grubunda değilsiniz"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "Bir çocuk"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "“{child}”, “{about}” ile bağlantı kurmak istiyor"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "“{child}”, “{about}” grubuna katılmak istiyor"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "“{child}”, “{name}” grubundan ayrılmak istiyor"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "“{child}” bir şey istedi"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "İzin verin veya reddedin."
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "Bir yetişkin istediğiniz şeye izin verdi: “{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "Bir yetişkin istediğiniz şeye izin vermedi: “{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "Şimdi yeniden deneyin."
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "“{child}” için sınırlar değiştirilsin mi?"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "İkinizin de bulunduğu tüm ailelerde geçerli olurlar."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "Değiştir"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "“{group}” grubuna çocuk olarak katılmak istiyor musunuz?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "Bu durumda kiminle bağlantı kurabileceğinize, hangi gruplara katılabileceğinize veya hangilerinden ayrılabileceğinize gruptaki yetişkinler karar verir. Hesabınıza yeniden girmenize de yardım edebilirler."
+
+#. The button to become a member of a group
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "Katıl"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "“{person}”, “{group}” grubundan çıkarılsın mı?"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "Grubun, üyelerinin aygıtlarında kullanabildiği şeylere erişimini kaybeder."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "“{person}”, “{group}” grubunda düzenleyen yapılsın mı?"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "Düzenleyenler herkesi davet edebilir, çıkarabilir ve rollerini değiştirebilir."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "“{person}”, “{group}” grubunda yönetici yapılsın mı?"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "Yöneticiler, buna izin veren üyelerin aygıtlarını yönetme erişimi alabilir."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "“{person}”, “{group}” grubunda yetişkin yapılsın mı?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "Yetişkinler çocukların neler yapabileceğine karar verir."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "“{person}”, “{group}” grubunda çocuk yapılsın mı?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "Yetişkinler, çocukların kiminle bağlantı kurabileceğine karar verir. Önce kişinin bunu kabul etmesi gerekir."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "“{person}”, “{group}” grubunda üye yapılsın mı?"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "Üyeler grubu değiştiremez."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "Adsız Aygıt"
+
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr "Bilinmeyen"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "“{name}” şu anda yardım edemiyor"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "Başka birinden isteyebilirsiniz."
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "“{name}” sizinle bağlantı kurmak istiyor"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "İsteği kabul edin veya reddedin."
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "“{name}” ile artık bağlantınız var"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "Yönetici erişimi aldı"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "Yönetici erişimi reddedildi"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "Durumu görüntüledi"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "Günlükleri görüntüledi"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "Güncellemeleri yükledi"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "“{about}” yükledi"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "Ekranı kilitledi"
+
+#. What a person has done: restarted the device
+#: services/devices/src/service/manage.rs
+msgctxt "done"
+msgid "Restarted"
+msgstr "Aygıtı yeniden başlattı"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "“{text}” çalıştırdı"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "“{text}” düğmesine bastı"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "Diğer Aygıtlarınız"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "“{team}” yöneticileri"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {Diğer aygıtlarınızın bu aygıtı yönetmesi durdurulsun mu?} team {“{name}” yöneticilerinin bu aygıtı yönetmesi durdurulsun mu?} other {“{name}” adlı kişinin bu aygıtı yönetmesi durdurulsun mu?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "Artık tanımadığınız birinin bu aygıtı yönetmesi durdurulsun mu?"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "Artık burada yönetici gerektiren hiçbir şey yapamaz."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "Burada kimse olmadığında da aygıtı denetleyebilir, uygulama yükleyebilir, günlüklerini okuyabilir ve onu yeniden başlatabilir. Betikler istedikleri zaman durumunu görüntüleyebilir ve güncellemeleri yükleyebilir."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "Burada kimse olmadığında da aygıtı denetleyebilir, uygulama ve güncelleme yükleyebilir, günlüklerini okuyabilir ve onu yeniden başlatabilir."
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {Diğer aygıtlarınızın bu aygıtı yönetmesine izin verilsin mi?} team {“{name}” yöneticilerinin bu aygıtı yönetmesine izin verilsin mi?} other {“{name}” adlı kişinin bu aygıtı yönetmesine izin verilsin mi?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "Bu aygıt yönetiliyor"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "Yöneten: “{name}”. Bunu Ayarlar > Yardım ve Yönetim bölümünde sonlandırabilirsiniz."
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "Bu aygıtı yöneten biri için"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "“{device}” yönetilsin mi?"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "{count} aygıt yönetilsin mi?"
+msgstr[1] "{count} aygıt yönetilsin mi?"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "Parola öbeği yanlış veya çok fazla kez yanlış girildi."
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "“{name}” aygıtının günlüğü değiştirildi"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "Bu günlük o aygıtı kimlerin yönettiğini gösterir. Orada birisi bir şeyi çıkarmış olabilir."
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "Bu aygıtı kimlerin yönettiğini gösteren günlük değiştirildi"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "Birisi bir şeyi çıkarmış olabilir. Yeni bir günlük başlatıldı, eskisi saklandı."
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "“{name}” panonuzu kullanabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "“{name}” size bir şey gönderebilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "“{name}” yaptığınız işe devam edebilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "“{name}” bildirimlerinizi görebilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "“{name}” aynı ayarları kullanabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "“{name}” burada yazdırabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "“{name}” paylaşılan klasörlerinizi kullanabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "“{name}” bu aygıtla bir klasörü eşzamanlayabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "“{name}” çalınanları denetleyebilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "“{name}” burada bir şey oynatabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "“{name}” ekranınızı görebilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "“{name}” bu aygıtı denetleyebilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "“{name}” bir uygulamayı birlikte kullanabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "“{name}” dosyalarınızı, uygulamalarınızı ve terminalinizi kullanabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "“{name}” aracılarınızı kullanabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "“{name}” dosyalarınızda arama yapabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "“{name}” yedeklerini burada saklayabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "“{name}” size mesaj gönderebilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "“{name}” çevrimiçi olduğunuzu görebilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "“{name}” bu aygıtı kullanabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "Bu soru için ekran paylaşımı durduruldu."
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "Bu, aygıtlarınızdan biri."
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "Aygıt: “{device}”."
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "Bu ağ veri için ücret alabilir."
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "Kodunuzu girdi. Yalnızca tanıdığınız biriyse izin verin."
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "Yalnızca iki aygıt da aynı numarayı gösteriyorsa izin verin."
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "Uzaktan erişim parola öbeğinizi girin. Diğer aygıta gönderilmez. İzni o aygıtta da verebilirsiniz."
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "“{name}” buradan kullanılsın mı?"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "Parola öbeği"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "Diğer Aygıtta Sor"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "Aygıtlarınızdan biri bir başkasını uzaktan denetlemek istediğinde sorulur. Hesabınızın parolasını kullanmayın."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "Uzaktan Erişim için Parola Öbeği Seçin"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "Parola Öbeğini Yeniden Girin"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "Parola Öbeğini Ayarla"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "“{device}”, “{name}” için ayarlansın mı?"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "Ayarla"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "Bu aygıt “{name}” ailesindeki bir çocuk için ayarlansın mı?"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "“{name}” ile bağlantı kurulsun mu?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "“{device}” aygıtlarınıza eklensin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "Aygıt Ekle"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "İki aygıtın da aynı numarayı göstermesi gerekir."
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "Aynı numarayı göstermesi gerekir. Aygıt eklemiyorsanız başka birisi parolanızı biliyor olabilir."
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "Numaralar Aynı"
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "Numaralar Farklı"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "Uzaktan erişim parola öbeğinizi girin. Yaptıklarınız oradaki bir günlüğe yazılır."
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "Biriniz sonlandırana kadar aygıtının ekranını görebilirsiniz. Denetlemeniz de gerekiyorsa önce ona sorulur."
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "“{name}” adlı kişiye yardım edilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "“{name}” yönetici değişiklikleri yapabilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "Bundan sonra, aygıta kimin girebileceği dışında, normalde yalnızca bu aygıtın başındaki kişilere ayrılan her düğmeye basabilir."
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text} Devam etmek için bu bilgisayarın parolasını girin."
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "Yalnızca Bir Kez"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "Bu Oturum için"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "“{name}” bu aygıtı yönetebilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "Burada kimse olmadığında da yöneticileri uygulama ve güncelleme yükleyebilir, günlükleri okuyabilir ve bu aygıtı yeniden başlatabilir."
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "Burada kimse olmadığında da aygıtı denetleyebilir, uygulama ve güncelleme yükleyebilir, günlüklerini okuyabilir ve onu yeniden başlatabilir. Bu, bir çocuğun aygıtı için önerilir."
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "“{device}” sizin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "Bu durumda kendi aygıtlarınızın burada kullanabildiği her şeyi kullanabilir."
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "Onayla"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "Kurtarma Kiti oluşturulsun mu?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "Bu kite sahip olan herkes hesabınıza girebilir."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "Hesabınıza yeniden katılmak istiyor musunuz?"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "Bu aygıt ve hesabın kurtarıldığı aygıt birbirini yeniden kullanabilir."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "Yeniden Katıl"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "{name} adlı kişinin hesabı “{device}” aygıtında kurtarıldı"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "Bu aygıt yeniden katılana kadar diğerine hiçbir şey vermez. Bunu siz yapmadıysanız başka birisi hesabınıza girmiş olabilir."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "Yeniden Katıl…"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "Bu Ben Değildim"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "“{name}” hesabınıza yeniden katılsın mı?"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "Siz kurtarmadan önce hesaptaydı. O aygıtı kaybettiyseniz buna izin vermeyin."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "Hesabınız “{name}” aygıtında kurtarıldı. Artık yedeklerinizi okuyabilir ama değiştiremez. Bu siz değildiyseniz izin vermeyin."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "Hesabınız “{name}” aygıtında kurtarıldı. {count} gün sonra yedeklerinizi okuyabilir ama değiştiremez. Bu siz değildiyseniz izin vermeyin."
+msgstr[1] "Hesabınız “{name}” aygıtında kurtarıldı. {count} gün sonra yedeklerinizi okuyabilir ama değiştiremez. Bu siz değildiyseniz izin vermeyin."
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "“{name}”, “{there}” aygıtındaki yedeklerinizi okumak istiyor"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "“{device}” kayıp aygıt olarak kilitlensin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "Çevrimiçi olur olmaz kilitlenir ve siz onu bulduğunuzu belirtene kadar diğer aygıtlarınız ona hiçbir şey vermez."
+
+#. The verb, such as on a button
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "Kilitle"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "“{device}” bulundu mu?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "Diğer aygıtlarınızı yeniden kullanabilir."
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "Bulundu Olarak İşaretle"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "Hesabınız silinsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "Tüm aygıtlarınızdan çıkış yapılır ve diğer aygıtlarınızdan onlara eşzamanlananlar orada silinir. Bu işlem geri alınamaz."
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "Hesabı Sil"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "“{device}” hesabınızdan kaldırılsın mı?"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "Artık diğer aygıtlarınızdan hiçbir şey almaz ve orada eşzamanlananlar silinir."
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "“{name}” hesabınıza yeniden girmenize yardım edebilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "Sunucunuzla veya güvendiğiniz başka bir kişiyle birlikte hesabınıza girebilir."
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "Yeniden girmek için parola ayarlansın mı?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "Bu parolayı bilen ve e-postalarınızı okuyabilen herkes, aygıtlarınızdan hiçbiri reddetmezse hesabınıza girebilir."
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "Parola Ayarla"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "Hesap kurtarıldıktan sonra yedeklerin okunmasına izin verilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "Tüm aygıtlarınızı kaybederseniz, hesabınıza giren birisi süre dolduğunda ve aygıtlarınızdan hiçbiri reddetmediğinde bu yedekleri okuyabilir."
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "Hesabınızı kurtarmanın ne kadar süreceği değiştirilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "O zamana kadar aygıtlarınız reddedebilir. Daha kısa bir süre ancak şu anki süreden sonra geçerli olur ve diğer aygıtlarınıza bildirilir."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "Uzaktan erişim için parola öbeği seçilsin mi?"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "Bununla diğer aygıtlarınız bu aygıtı uzaktan denetleyebilir."
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "Parola öbekleri aynı değildi."
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "Parola yanlış."
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "Birisi bu aygıtı arıyor"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "Arayan: “{from}”"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "Aradığınız aygıt bu. {from} arıyor."
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "Bu aygıt kayıp olarak bildirildi"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "“{device}” için yanlış parola öbekleri"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "“{device}” aygıtından geldi. Bu siz değildiyseniz o aygıtı kaldırın."
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "“{name}” hesabınıza eklendi"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "Bu siz değildiyseniz onu kaldırın."
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "Birisi hesabınızı kendisinin kurtarmadığını söylüyor"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "Aygıtlarınızdan bir başkası yeniden katılmak istemiyor. Katılmadan önce aygıtlarınızı gözden geçirin."
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "“{device}” eski bir kurtarma anahtarı kullandı"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "O anahtar değiştirilmişti, bu yüzden başka birisinde olabilir. Aygıt bu aygıttan hiçbir şey almaz."
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "{name} adlı kişinin hesabı kurtarıldı"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "{name} adlı kişiye, bunu kendisinin yapıp yapmadığını sorun ve numaraları yeniden karşılaştırın."
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} gün"
+msgstr[1] "{count} gün"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "Şu anki süre: {old}. Yeni süre: {new}. Değişikliğe kalan: {left}."
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "Artık {count} gün sürüyor."
+msgstr[1] "Artık {count} gün sürüyor."
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what} Bu siz değildiyseniz Ayarlar’da eski hâline getirin ve aygıtlarınızı gözden geçirin."
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "Başka bir aygıt"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "“{name}”, hesabınızı kurtarmanın ne kadar süreceğini değiştirdi"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "Güncellemeler yükleniyor"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "“{app}” yükleniyor"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "Günlük yok."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "Güncellemeler için bir program yok."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "Uygulamalar için bir program yok."
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "Ekran kilitlenemiyor."
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program} çalışmıyor: {error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "Açık kalma süresi: {duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "{free}/{total} kullanılabilir"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} saat"
+msgstr[1] "{count} saat"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} dakika"
+msgstr[1] "{count} dakika"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "bir dakikadan az"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "Sistem buna izin vermiyor: {error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "Sistem yanıt vermiyor."
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "Bu bilgisayar başka bir yerden yeniden başlatılamaz."
+
+#~ msgid "Restarted"
+#~ msgstr "Yeniden başlatılma"
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "bu bilgisayarda parolalar denetlenemiyor"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "hiç bağlantı kurulamaz: {error}"

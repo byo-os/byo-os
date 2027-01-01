@@ -6,6 +6,7 @@ use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo_kit::localized::is_mirrored;
 use byo_kit::order;
 use byo_kit::out::val;
 use byo_kit::page::Page;
@@ -231,7 +232,11 @@ impl Launcher {
             self.show_carried(&carried, props);
         }
         if carried.is_moving {
-            let (along, across) = if is_bottom { (x, y) } else { (y, x) };
+            let (along, across) = match is_bottom {
+                true if is_mirrored() => (0.0 - x, y),
+                true => (x, y),
+                false => (y, x),
+            };
             let (along, far) = match self.is_in_columns(&carried.thing) {
                 true => (self.along_columns(x, y), OUT + WIDE),
                 false => (along, OUT),

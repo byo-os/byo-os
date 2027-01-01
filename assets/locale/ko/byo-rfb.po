@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused: {error}"
+msgstr "연결이 거부되었습니다: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused."
+msgstr "연결이 거부되었습니다."
+
+#: libs/rfb/src/client.rs
+msgid "Couldn’t sign in: {error}"
+msgstr "로그인할 수 없습니다: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "Incorrect password"
+msgstr "암호가 올바르지 않음"
+
+#: libs/rfb/src/client.rs
+msgid "The other side doesn’t use the VNC protocol."
+msgstr "상대방이 VNC 프로토콜을 사용하지 않습니다."
+
+#: libs/rfb/src/client.rs
+msgid "The other side requires a way to sign in that isn’t supported."
+msgstr "상대방이 지원되지 않는 로그인 방법을 요구합니다."
+
+#: libs/rfb/src/client.rs
+msgid "The connection was lost: {error}"
+msgstr "연결이 끊어졌습니다: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was closed."
+msgstr "연결이 닫혔습니다."
+
+#. {error} is technical, and in English
+#: libs/rfb/src/client.rs
+msgid "The connection was closed because of invalid data: {error}"
+msgstr "유효하지 않은 데이터로 인해 연결이 닫혔습니다: {error}"

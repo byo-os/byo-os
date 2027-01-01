@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "“{device}” không cho phép việc này."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "Thiết bị kia không cho phép việc này."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "“{device}” chưa xác nhận thiết bị này. Hãy xác nhận trong Cài đặt trên “{device}” rồi thử lại."
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "Thiết bị kia chưa xác nhận thiết bị này. Hãy xác nhận trong Cài đặt trên thiết bị kia rồi thử lại."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "Không có ai trả lời trên “{device}”."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "Không có ai trả lời trên thiết bị kia."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "“{device}” không hỗ trợ việc này."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "Thiết bị kia không hỗ trợ việc này."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "“{device}” đang khóa."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "Thiết bị kia đang khóa."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "“{device}” đang bận."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "Thiết bị kia đang bận."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "“{device}” đang ngoại tuyến."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "Thiết bị kia đang ngoại tuyến."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "“{device}” đang ngủ."
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "Thiết bị kia đang ngủ."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "Đã mất kết nối với “{device}”."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "Đã mất kết nối với thiết bị kia."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "“{device}” đã được báo thất lạc nên không có gì được gửi đến đó."
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "Thiết bị kia đã được báo thất lạc nên không có gì được gửi đến đó."
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "Ứng dụng này không được phép dùng các thiết bị khác."
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "Thiết bị đã kết nối chưa được thiết lập trên máy tính này."
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "Không thể kết nối với “{device}”: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "Không thể kết nối với thiết bị kia: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "Không có ai trả lời trên “{device}”. Hãy thử lại."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "Không có ai trả lời trên thiết bị kia. Hãy thử lại."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "“{device}” đang khóa. Hãy mở khóa rồi thử lại."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "Thiết bị kia đang khóa. Hãy mở khóa rồi thử lại."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "“{device}” đang bận. Hãy thử lại sau giây lát."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "Thiết bị kia đang bận. Hãy thử lại sau giây lát."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "“{device}” đang ngoại tuyến. Hãy chắc chắn rằng thiết bị đã bật và kết nối với mạng."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "Thiết bị kia đang ngoại tuyến. Hãy chắc chắn rằng thiết bị đã bật và kết nối với mạng."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "Đã mất kết nối với “{device}”. Hãy thử lại."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "Đã mất kết nối với thiết bị kia. Hãy thử lại."
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "Dịch vụ cho việc này không chạy."
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "Thiết bị này chưa sẵn sàng. Hãy thử lại sau giây lát."
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "Mục này không còn khả dụng."
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "Quy tắc của gia đình hoặc nhóm bạn không cho phép việc này."
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "Mã đã hết hạn. Hãy tạo mã mới trên thiết bị kia."
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "Mã này đã được sử dụng. Hãy tạo mã mới trên thiết bị kia."
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "Mã này không đúng. Hãy kiểm tra rồi thử lại."
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "Mã đã bị nhập sai quá nhiều lần. Hãy tạo mã mới trên thiết bị kia."
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "Mã này dành cho việc khác. Mã cho thiết bị của bạn và mã cho người khác không giống nhau."
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "Các con số không khớp nên không có gì được kết nối. Có thể ai đó trong mạng này đang can thiệp."
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "Việc này đã bị hủy trên thiết bị kia."
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "Bạn đã kết nối với thiết bị này."
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "Mã này là của thiết bị này. Hãy nhập mã trên thiết bị kia."
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "Cả hai thiết bị đều đã được thiết lập. Chọn “Gỡ bỏ thiết bị này…” trên một trong hai thiết bị rồi thử lại."
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "Chưa thiết bị nào được thiết lập. Chọn “Thiết lập thiết bị này…” trên một trong hai thiết bị rồi thử lại."
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "Mã ngắn chỉ dùng được trong cùng một mạng khi không có máy chủ. Hãy dùng mã QR hoặc văn bản của mã."
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "Nội dung này quá lớn để gửi."
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "Máy chủ không còn chỗ cho nội dung này."
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "Không thể dùng tên này. Hãy chọn tên khác."
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "Người khác đã có tên này. Hãy chọn tên khác."
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "Máy chủ này yêu cầu lời mời. Hãy hỏi người vận hành máy chủ."
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "Không có ai có địa chỉ này. Hãy kiểm tra rồi thử lại."
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "Địa chỉ này dẫn đến một người khác so với trước. Hãy hỏi người đó xem có đúng không."
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "Người này chưa chọn bạn làm người tin cậy."
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "Trước tiên, hãy chọn cụm mật khẩu cho truy cập từ xa."
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "Người ở đó không phải là quản trị viên của thiết bị ấy."
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "Thiết bị này không cho phép bạn quản lý."
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "Trước tiên phải có người lớn cho phép. Họ đã được hỏi."
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "Mật khẩu này quá dễ đoán. Hãy chọn mật khẩu dài hơn."
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "Địa chỉ hoặc mật khẩu không đúng. Hãy kiểm tra cả hai rồi thử lại."
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "Máy chủ này không cho phép đăng nhập bằng mật khẩu."
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "Bạn là người tổ chức duy nhất. Trước tiên hãy chọn một người khác làm người tổ chức."
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "Một trong các thiết bị của bạn đã từ chối việc này."
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "Không có ứng dụng nào mở được mục này."
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "Thiết bị kia có phiên bản BYO/OS khác. Hãy cập nhật cả hai rồi thử lại."
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "Đã xảy ra lỗi. Hãy thử lại."
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "Thiết bị kia không phản hồi."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "“{device}” không phản hồi."

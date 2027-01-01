@@ -6,6 +6,7 @@ use std::thread;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 use byo_kit::uri::encode;
 use zeroize::Zeroizing;
 
@@ -61,7 +62,7 @@ fn server(props: &[Prop], name: &str, old: Option<&Server>) -> Result<Server, St
         (host, _) => {
             let port = text("port").and_then(|p| p.trim().parse().ok());
             let security = text("security").and_then(Security::from_name);
-            let port = port.ok_or("The port must be a number.")?;
+            let port = port.ok_or(tr!("The port must be a number."))?;
             Server::new(host.unwrap_or_default(), port, security.unwrap_or_default())
         }
     };
@@ -172,7 +173,7 @@ impl Mailer {
             Ask::Old(mut keep) => match error {
                 Some("locked") if !keep.has_unlocked => {
                     keep.has_unlocked = true;
-                    let mut props = vec![val("who", "Mail")];
+                    let mut props = vec![val("who", tr!("Mail"))];
                     if !keep.parent.is_empty() {
                         props.push(val("parent", &*keep.parent));
                     }
@@ -213,6 +214,7 @@ impl Mailer {
             return;
         };
         let account = &live.mailbox.account;
+        // Not translated, as these are in the vault, whatever the language is later.
         let mut props = vec![
             val("title", format!("Mail: {}", account.label)),
             val("username", &*account.login),
@@ -233,7 +235,7 @@ impl Mailer {
     }
 
     pub fn unlock(&mut self, asked: &Asked) -> Answer {
-        let mut props = vec![val("who", "Mail")];
+        let mut props = vec![val("who", tr!("Mail"))];
         if let Some(parent) = get(&asked.props, "parent") {
             props.push(val("parent", parent));
         }
@@ -255,7 +257,7 @@ impl Mailer {
         let id = ids(props).into_iter().next().unwrap_or_default();
         self.accounts
             .get(&id)
-            .ok_or_else(|| "The account doesn’t exist.".into())
+            .ok_or_else(|| tr!("The account doesn’t exist.").into())
     }
 
     /// Look for the servers of an address. Nothing but its domain is told to anyone.
@@ -265,7 +267,7 @@ impl Mailer {
             .trim()
             .to_owned();
         if !is_address(&address) {
-            return Err("This isn’t a valid email address.".into());
+            return Err(tr!("This isn’t a valid email address.").into());
         }
         let (input, seq) = (self.input.clone(), asked.seq);
         thread::spawn(move || {
@@ -277,7 +279,7 @@ impl Mailer {
 
     pub fn settings_found(&mut self, seq: u64, found: Option<Found>) {
         let props = match found {
-            None => vec![val("error", "No servers were found for this address.")],
+            None => vec![val("error", tr!("No servers were found for this address."))],
             Some(found) => {
                 let mut all = show_server("imap", &found.imap);
                 all.extend(show_server("smtp", &found.smtp));
@@ -337,7 +339,7 @@ impl Mailer {
             new.signature = codec::lines(text);
         }
         if !is_address(&new.person.address) {
-            return Err("This isn’t a valid email address.".into());
+            return Err(tr!("This isn’t a valid email address.").into());
         }
         if new.label.is_empty() {
             new.label.clone_from(&new.person.address);
@@ -350,7 +352,7 @@ impl Mailer {
             is_new && other.imap.host == new.imap.host && other.login == new.login
         };
         if self.accounts.values().any(is_there) {
-            return Err("This account has already been added.".into());
+            return Err(tr!("This account has already been added.").into());
         }
         let password = get(props, "password").filter(|p| !p.is_empty());
         let same =
@@ -362,7 +364,7 @@ impl Mailer {
         let password = match (password, &known) {
             (Some(password), _) => password,
             (None, Some(known)) => known.as_str(),
-            (None, None) => return Err("Enter the password.".into()),
+            (None, None) => return Err(tr!("Enter the password.").into()),
         };
         self.check(asked, new, password, is_new)
     }
@@ -372,10 +374,10 @@ impl Mailer {
         let live = self
             .accounts
             .get_mut(&id)
-            .ok_or("The account doesn’t exist.")?;
+            .ok_or(tr!("The account doesn’t exist."))?;
         live.mailbox.account = account;
         let saved = live.mailbox.save_account();
-        saved.map_err(|e| format!("Couldn’t write to the disk: {e}"))?;
+        saved.map_err(|e| tr!("Couldn’t write to the disk: {error}", error = e))?;
         self.tell();
         Ok(vec![val("id", id)])
     }
@@ -383,7 +385,7 @@ impl Mailer {
     /// Log in at both servers. What comes of it is told later.
     fn check(&mut self, asked: &Asked, account: Account, password: &str, is_new: bool) -> Answer {
         if password.is_empty() {
-            return Err("Enter the password.".into());
+            return Err(tr!("Enter the password.").into());
         }
         let password: work::Password = Arc::new(Zeroizing::new(password.to_owned()));
         let input = self.input.clone();
@@ -428,7 +430,7 @@ impl Mailer {
                         self.accounts.insert(id.clone(), Live::new(mailbox));
                         id
                     })
-                    .map_err(|e| format!("Couldn’t write to the disk: {e}"))
+                    .map_err(|e| tr!("Couldn’t write to the disk: {error}", error = e))
             }
             false => {
                 let id = account.id.clone();
@@ -460,7 +462,12 @@ impl Mailer {
         if let Some(mut live) = self.accounts.remove(&id) {
             live.stop();
             let gone = live.mailbox.destroy();
-            gone.map_err(|e| format!("Some data of the account couldn’t be deleted: {e}"))?;
+            gone.map_err(|e| {
+                tr!(
+                    "Some data of the account couldn’t be deleted: {error}",
+                    error = e
+                )
+            })?;
         }
         self.undo
             .retain(|step| step.before.iter().all(|b| b.account != id));

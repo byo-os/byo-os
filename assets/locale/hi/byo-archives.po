@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "इस प्रकार के आर्काइव नहीं बनाए जा सकते"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "उसी समय किसी दूसरे प्रोग्राम ने आर्काइव बदल दिया"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "फ़ोल्डर को उसी के अंदर नहीं रखा जा सकता"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "यह आइटम सिर्फ़ किसी दूसरे आइटम का लिंक है"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "डिस्क में पर्याप्त जगह नहीं है। सामग्री के लिए {size} चाहिए।"
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "“{name}” सिर्फ़ {small} का है, लेकिन इसकी सामग्री के लिए {size} या ज़्यादा चाहिए। हो सकता है कि इसे डिस्क भरने के लिए बनाया गया हो।"
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "ZIP आर्काइव"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "7z आर्काइव"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "tar आर्काइव"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "tar आर्काइव, {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "{format} से कंप्रेस किया गया"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "{format} आर्काइव"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "यह फ़ाइल ख़ाली है"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "इस प्रकार का आर्काइव सपोर्ट नहीं किया जाता"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "इस आर्काइव में बहुत ज़्यादा फ़ाइलें हैं"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "इस प्रकार के आर्काइव के लिए libarchive ज़रूरी है, जो इंस्टॉल नहीं है"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "पासवर्ड से सुरक्षित RAR आर्काइव सपोर्ट नहीं किए जाते"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "“{name}” को नहीं बदला जा सकता"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "इस नाम का उपयोग आर्काइव में नहीं किया जा सकता"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "आर्काइव बदल गया है। फिर से कोशिश करें।"
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "यह आर्काइव नहीं है"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "यह आर्काइव ख़राब या अधूरा है"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "इस आर्काइव के लिए पासवर्ड ज़रूरी है"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "ग़लत पासवर्ड"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "कार्रवाई पूरी नहीं हो सकी: {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "यह आर्काइव ऐसी सुविधाओं का उपयोग करता है जो सपोर्ट नहीं की जातीं"

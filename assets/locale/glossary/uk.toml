@@ -1,0 +1,1388 @@
+# Apple Support, macOS and iPhone user guides (support.apple.com/uk-ua): Apple menu, personalizing a Mac, passkeys, keyboard shortcuts (support.apple.com/uk-ua/102650)
+# Mozilla style guide: https://mozilla-l10n.github.io/styleguides/uk/
+# Microsoft, GNOME and KDE usage as known to the author of this file, not checked again
+
+language = "uk"
+name = "Українська"
+
+[style]
+plural_forms = "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
+address = "Formal “ви”, lowercase. Buttons and menu commands are infinitives: “Зберегти”, “Скасувати”; instructions in text are imperatives: “Виберіть”."
+capitals = "Sentence case everywhere, also where English has Title Case: “Нове приватне вікно”. “Смітник” and names of apps are capitalized."
+quotes = "« », with „ “ inside"
+punctuation = "… as one character; dash “ — ” with a space on both sides; apostrophe ’ (U+2019), as in “комп’ютер”."
+numbers = "1 234,5 (no-break space); 50 %; 12 МБ; 24-hour clock; dates 07.06.2026."
+plurals = "Three forms: 1, 21 файл; 2–4, 22 файли; 0, 5–20 файлів. The first form is also for 21 and 101, so keep the number in it. “Скопійовано 5 файлів”."
+gender = "Avoid past-tense verbs about the user or a named person (“додав/додала”). Use impersonal forms ending in -но, -то or a noun: “Додано користувачем {name}”."
+inserted = "A name or number that is put in can’t be declined. Put a noun that takes the case before it and the name in « »: “Не вдалося відкрити файл «{name}»”, “Надіслати на пристрій «{device}»”; or after a colon: “Від: {person}”. Never add endings to a placeholder. Avoid в/у and з/із/зі directly before one, as the choice depends on the sounds."
+mistakes = "Russian calques (“відкрити” for switching something on, “на протязі”, “слідуючий”, “додаток” for app), “Ви впевнені, що” everywhere, “являється”, Russian spellings in terms, English capitals."
+
+[[term]]
+en = "File"
+to = "Файл"
+
+[[term]]
+en = "Edit"
+to = "Редагувати"
+note = "menu; also the verb"
+
+[[term]]
+en = "View"
+to = "Перегляд"
+
+[[term]]
+en = "Window"
+to = "Вікно"
+
+[[term]]
+en = "Help"
+to = "Довідка"
+avoid = ["Допомога"]
+
+[[term]]
+en = "Go"
+to = "Перехід"
+note = "menu"
+
+[[term]]
+en = "Folder"
+to = "Папка"
+avoid = ["Тека", "Каталог"]
+note = "feminine"
+
+[[term]]
+en = "Document"
+to = "Документ"
+
+[[term]]
+en = "Desktop"
+to = "Робочий стіл"
+avoid = ["Стільниця"]
+
+[[term]]
+en = "Dock"
+to = "Dock"
+note = "Latin script, masculine; not declined"
+
+[[term]]
+en = "Taskbar"
+to = "Панель завдань"
+
+[[term]]
+en = "Menu"
+to = "Меню"
+note = "neuter, not declined"
+
+[[term]]
+en = "Menu bar"
+to = "Смуга меню"
+
+[[term]]
+en = "Toolbar"
+to = "Панель інструментів"
+
+[[term]]
+en = "Sidebar"
+to = "Бічна панель"
+
+[[term]]
+en = "Tab"
+to = "Вкладка"
+
+[[term]]
+en = "Button"
+to = "Кнопка"
+
+[[term]]
+en = "Checkbox"
+to = "Прапорець"
+avoid = ["Чекбокс"]
+
+[[term]]
+en = "Slider"
+to = "Повзунок"
+avoid = ["Слайдер"]
+
+[[term]]
+en = "Field"
+to = "Поле"
+
+[[term]]
+en = "Dialog"
+to = "Діалогове вікно"
+
+[[term]]
+en = "Notification"
+to = "Сповіщення"
+
+[[term]]
+en = "Alert"
+to = "Попередження"
+
+[[term]]
+en = "Shortcut"
+to = "Клавіатурне скорочення"
+avoid = ["Гаряча клавіша"]
+
+[[term]]
+en = "Setting"
+to = "Параметр"
+
+[[term]]
+en = "Settings"
+to = "Параметри"
+avoid = ["Налаштування"]
+note = "as on macOS and Windows"
+
+[[term]]
+en = "Defaults"
+to = "Типові параметри"
+avoid = ["За замовчуванням"]
+note = "“Restore Defaults” is “Відновити типові”"
+
+[[term]]
+en = "Preferences"
+to = "Уподобання"
+
+[[term]]
+en = "Appearance"
+to = "Вигляд"
+
+[[term]]
+en = "Theme"
+to = "Тема"
+
+[[term]]
+en = "Accent color"
+to = "Колір акценту"
+
+[[term]]
+en = "Wallpaper"
+to = "Шпалери"
+note = "plural only"
+
+[[term]]
+en = "Icon"
+to = "Іконка"
+avoid = ["Значок"]
+
+[[term]]
+en = "Font"
+to = "Шрифт"
+
+[[term]]
+en = "Typeface"
+to = "Гарнітура"
+
+[[term]]
+en = "Bold"
+to = "Жирний"
+
+[[term]]
+en = "Italic"
+to = "Курсив"
+
+[[term]]
+en = "Underline"
+to = "Підкреслений"
+
+[[term]]
+en = "Clipboard"
+to = "Буфер обміну"
+avoid = ["Кишеня"]
+
+[[term]]
+en = "Cut"
+to = "Вирізати"
+
+[[term]]
+en = "Copy"
+to = "Копіювати"
+
+[[term]]
+en = "Paste"
+to = "Вставити"
+
+[[term]]
+en = "Undo"
+to = "Відмінити"
+note = "GNOME says “Повернути”; “Скасувати” is Cancel"
+
+[[term]]
+en = "Redo"
+to = "Повторити"
+
+[[term]]
+en = "Select"
+to = "Вибрати"
+
+[[term]]
+en = "Select All"
+to = "Вибрати все"
+
+[[term]]
+en = "Find"
+to = "Знайти"
+
+[[term]]
+en = "Replace"
+to = "Замінити"
+
+[[term]]
+en = "Search"
+to = "Пошук"
+note = "the verb is “Шукати”"
+
+[[term]]
+en = "Filter"
+to = "Фільтр"
+
+[[term]]
+en = "Sort"
+to = "Сортувати"
+
+[[term]]
+en = "Delete"
+to = "Видалити"
+
+[[term]]
+en = "Remove"
+to = "Прибрати"
+
+[[term]]
+en = "Move to Trash"
+to = "Перемістити в Смітник"
+
+[[term]]
+en = "Trash"
+to = "Смітник"
+avoid = ["Кошик"]
+
+[[term]]
+en = "Empty Trash"
+to = "Спорожнити Смітник"
+
+[[term]]
+en = "Restore"
+to = "Відновити"
+
+[[term]]
+en = "Rename"
+to = "Перейменувати"
+
+[[term]]
+en = "Duplicate"
+to = "Дублювати"
+
+[[term]]
+en = "New"
+to = "Новий"
+note = "agrees in gender: “Нова папка”, “Нове вікно”"
+
+[[term]]
+en = "Open"
+to = "Відкрити"
+
+[[term]]
+en = "Open With"
+to = "Відкрити за допомогою"
+
+[[term]]
+en = "Close"
+to = "Закрити"
+
+[[term]]
+en = "Save"
+to = "Зберегти"
+
+[[term]]
+en = "Save As…"
+to = "Зберегти як…"
+
+[[term]]
+en = "Don't Save"
+to = "Не зберігати"
+
+[[term]]
+en = "Cancel"
+to = "Скасувати"
+
+[[term]]
+en = "OK"
+to = "Гаразд"
+avoid = ["Добре"]
+
+[[term]]
+en = "Done"
+to = "Готово"
+
+[[term]]
+en = "Apply"
+to = "Застосувати"
+
+[[term]]
+en = "Add"
+to = "Додати"
+
+[[term]]
+en = "Create"
+to = "Створити"
+
+[[term]]
+en = "Continue"
+to = "Продовжити"
+
+[[term]]
+en = "Skip"
+to = "Пропустити"
+
+[[term]]
+en = "Back"
+to = "Назад"
+
+[[term]]
+en = "Next"
+to = "Далі"
+note = "for an item, “Наступний”, agreeing with the noun"
+
+[[term]]
+en = "Previous"
+to = "Попередній"
+note = "agrees with the noun"
+
+[[term]]
+en = "Quit"
+to = "Вийти"
+note = "from an app: “Вийти з «Нотаток»”"
+
+[[term]]
+en = "Force Quit"
+to = "Примусово завершити"
+
+[[term]]
+en = "Restart"
+to = "Перезапустити"
+
+[[term]]
+en = "Shut Down"
+to = "Вимкнути"
+
+[[term]]
+en = "Sleep"
+to = "Сон"
+
+[[term]]
+en = "Lock Screen"
+to = "Замкнути екран"
+note = "noun: “Замкнений екран”"
+
+[[term]]
+en = "Log In"
+to = "Увійти"
+
+[[term]]
+en = "Log Out"
+to = "Вийти із системи"
+
+[[term]]
+en = "User"
+to = "Користувач"
+
+[[term]]
+en = "Account"
+to = "Обліковий запис"
+note = "masculine"
+
+[[term]]
+en = "Administrator"
+to = "Адміністратор"
+
+[[term]]
+en = "Guest"
+to = "Гість"
+
+[[term]]
+en = "Password"
+to = "Пароль"
+note = "masculine"
+
+[[term]]
+en = "Passkey"
+to = "Ключ допуску"
+note = "as on macOS; others say “ключ доступу”"
+
+[[term]]
+en = "Username"
+to = "Ім’я користувача"
+
+[[term]]
+en = "Email"
+to = "Електронна пошта"
+note = "“ел. пошта” where short"
+
+[[term]]
+en = "Email address"
+to = "Адреса ел. пошти"
+note = "feminine"
+
+[[term]]
+en = "Mailbox"
+to = "Поштова скринька"
+
+[[term]]
+en = "Inbox"
+to = "Вхідні"
+
+[[term]]
+en = "Drafts"
+to = "Чернетки"
+
+[[term]]
+en = "Sent"
+to = "Надіслані"
+avoid = ["Відправлені"]
+
+[[term]]
+en = "Junk"
+to = "Спам"
+
+[[term]]
+en = "Attachment"
+to = "Вкладення"
+
+[[term]]
+en = "Reply"
+to = "Відповісти"
+note = "noun: “Відповідь”"
+
+[[term]]
+en = "Forward"
+to = "Переслати"
+
+[[term]]
+en = "Message"
+to = "Повідомлення"
+
+[[term]]
+en = "Chat"
+to = "Чат"
+
+[[term]]
+en = "Contact"
+to = "Контакт"
+
+[[term]]
+en = "Group"
+to = "Група"
+
+[[term]]
+en = "Invite"
+to = "Запросити"
+
+[[term]]
+en = "Share"
+to = "Поширити"
+avoid = ["Поділитися"]
+
+[[term]]
+en = "Shared"
+to = "Спільні"
+note = "agrees with the noun"
+
+[[term]]
+en = "Link"
+to = "Посилання"
+note = "address"
+
+[[term]]
+en = "Link"
+to = "Зв’язати"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "Пристрій"
+
+[[term]]
+en = "Computer"
+to = "Комп’ютер"
+
+[[term]]
+en = "Phone"
+to = "Телефон"
+
+[[term]]
+en = "Tablet"
+to = "Планшет"
+
+[[term]]
+en = "Display"
+to = "Дисплей"
+
+[[term]]
+en = "Screen"
+to = "Екран"
+
+[[term]]
+en = "Resolution"
+to = "Роздільність"
+note = "“роздільна здатність” in full"
+
+[[term]]
+en = "Brightness"
+to = "Яскравість"
+
+[[term]]
+en = "Battery"
+to = "Акумулятор"
+note = "“Батарея” is also usual"
+
+[[term]]
+en = "Charging"
+to = "Заряджається"
+note = "noun: “Заряджання”"
+
+[[term]]
+en = "Power"
+to = "Живлення"
+
+[[term]]
+en = "Network"
+to = "Мережа"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "Під’єднати"
+avoid = ["Підключити"]
+
+[[term]]
+en = "Disconnect"
+to = "Від’єднати"
+
+[[term]]
+en = "Connected"
+to = "Під’єднано"
+
+[[term]]
+en = "Offline"
+to = "Офлайн"
+note = "“Не в мережі” also works"
+
+[[term]]
+en = "Airplane mode"
+to = "Режим польоту"
+note = "as on macOS and iOS"
+
+[[term]]
+en = "Hotspot"
+to = "Точка доступу"
+
+[[term]]
+en = "Router"
+to = "Маршрутизатор"
+
+[[term]]
+en = "Server"
+to = "Сервер"
+
+[[term]]
+en = "Address"
+to = "Адреса"
+note = "feminine"
+
+[[term]]
+en = "Port"
+to = "Порт"
+
+[[term]]
+en = "Proxy"
+to = "Проксі"
+note = "“проксі-сервер” in sentences"
+
+[[term]]
+en = "Firewall"
+to = "Брандмауер"
+
+[[term]]
+en = "Permission"
+to = "Дозвіл"
+
+[[term]]
+en = "Allow"
+to = "Дозволити"
+
+[[term]]
+en = "Don't Allow"
+to = "Не дозволяти"
+
+[[term]]
+en = "Allow Once"
+to = "Дозволити один раз"
+
+[[term]]
+en = "Block"
+to = "Заблокувати"
+
+[[term]]
+en = "Privacy"
+to = "Приватність"
+avoid = ["Конфіденційність"]
+
+[[term]]
+en = "Security"
+to = "Безпека"
+
+[[term]]
+en = "Encryption"
+to = "Шифрування"
+
+[[term]]
+en = "Encrypted"
+to = "Зашифровано"
+note = "agrees with the noun if next to it"
+
+[[term]]
+en = "Certificate"
+to = "Сертифікат"
+
+[[term]]
+en = "Key"
+to = "Ключ"
+
+[[term]]
+en = "Fingerprint"
+to = "Відбиток"
+
+[[term]]
+en = "Update"
+to = "Оновлення"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "Оновити"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "Установити"
+note = "“Встановити” is also usual"
+
+[[term]]
+en = "Uninstall"
+to = "Деінсталювати"
+
+[[term]]
+en = "Version"
+to = "Версія"
+
+[[term]]
+en = "Download"
+to = "Завантаження"
+note = "noun; also the word for loading"
+
+[[term]]
+en = "Download"
+to = "Завантажити"
+note = "verb; also the word for loading"
+
+[[term]]
+en = "Upload"
+to = "Вивантажити"
+note = "or “Відвантажити”"
+
+[[term]]
+en = "Downloads"
+to = "Завантаження"
+
+[[term]]
+en = "Sync"
+to = "Синхронізація"
+note = "verb: “Синхронізувати”"
+
+[[term]]
+en = "Backup"
+to = "Резервна копія"
+
+[[term]]
+en = "Back Up"
+to = "Створити резервну копію"
+
+[[term]]
+en = "Disk"
+to = "Диск"
+
+[[term]]
+en = "Drive"
+to = "Накопичувач"
+
+[[term]]
+en = "Volume"
+to = "Том"
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "Гучність"
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "Розділ"
+
+[[term]]
+en = "Format"
+to = "Форматувати"
+
+[[term]]
+en = "Erase"
+to = "Стерти"
+
+[[term]]
+en = "Mount"
+to = "Змонтувати"
+
+[[term]]
+en = "Eject"
+to = "Вийняти"
+note = "as on macOS; “Витягти” also works"
+
+[[term]]
+en = "Storage"
+to = "Сховище"
+note = "“Пам’ять” on iPhone"
+
+[[term]]
+en = "Memory"
+to = "Пам’ять"
+
+[[term]]
+en = "Processor"
+to = "Процесор"
+
+[[term]]
+en = "Graphics"
+to = "Графіка"
+
+[[term]]
+en = "Process"
+to = "Процес"
+
+[[term]]
+en = "Task"
+to = "Завдання"
+
+[[term]]
+en = "App"
+to = "Програма"
+avoid = ["Додаток"]
+note = "“App” on macOS, feminine"
+
+[[term]]
+en = "Application"
+to = "Програма"
+avoid = ["Додаток"]
+
+[[term]]
+en = "Service"
+to = "Служба"
+
+[[term]]
+en = "Component"
+to = "Компонент"
+
+[[term]]
+en = "Extension"
+to = "Розширення"
+
+[[term]]
+en = "Browser"
+to = "Браузер"
+note = "“Оглядач” is rare"
+
+[[term]]
+en = "Website"
+to = "Вебсайт"
+note = "one word"
+
+[[term]]
+en = "Web page"
+to = "Вебсторінка"
+note = "one word"
+
+[[term]]
+en = "Bookmark"
+to = "Закладка"
+
+[[term]]
+en = "History"
+to = "Історія"
+
+[[term]]
+en = "Private window"
+to = "Приватне вікно"
+
+[[term]]
+en = "Cookie"
+to = "Кукі"
+note = "“файли cookie” in settings"
+
+[[term]]
+en = "Reload"
+to = "Перезавантажити"
+
+[[term]]
+en = "Home page"
+to = "Домашня сторінка"
+
+[[term]]
+en = "Address bar"
+to = "Адресний рядок"
+
+[[term]]
+en = "Terminal"
+to = "Термінал"
+
+[[term]]
+en = "Command"
+to = "Команда"
+
+[[term]]
+en = "Console"
+to = "Консоль"
+
+[[term]]
+en = "Log"
+to = "Журнал"
+avoid = ["Лог"]
+
+[[term]]
+en = "Error"
+to = "Помилка"
+
+[[term]]
+en = "Warning"
+to = "Попередження"
+
+[[term]]
+en = "Crash"
+to = "Збій"
+
+[[term]]
+en = "Report"
+to = "Звіт"
+
+[[term]]
+en = "Feedback"
+to = "Відгук"
+
+[[term]]
+en = "License"
+to = "Ліцензія"
+
+[[term]]
+en = "Source code"
+to = "Вихідний код"
+avoid = ["Сирцевий код"]
+
+[[term]]
+en = "Repository"
+to = "Репозиторій"
+note = "also “сховище” in KDE"
+
+[[term]]
+en = "Branch"
+to = "Гілка"
+
+[[term]]
+en = "Commit"
+to = "Коміт"
+note = "verb: “Зафіксувати”"
+
+[[term]]
+en = "Merge"
+to = "Об’єднати"
+note = "noun: “Злиття”"
+
+[[term]]
+en = "Conflict"
+to = "Конфлікт"
+
+[[term]]
+en = "Container"
+to = "Контейнер"
+
+[[term]]
+en = "Virtual machine"
+to = "Віртуальна машина"
+
+[[term]]
+en = "Image"
+to = "Образ"
+note = "of a container or disk"
+
+[[term]]
+en = "Snapshot"
+to = "Знімок"
+note = "of a state"
+
+[[term]]
+en = "Photo"
+to = "Фото"
+note = "“фотографія” in sentences"
+
+[[term]]
+en = "Picture"
+to = "Зображення"
+
+[[term]]
+en = "Image"
+to = "Зображення"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "Відео"
+note = "neuter, not declined"
+
+[[term]]
+en = "Album"
+to = "Альбом"
+
+[[term]]
+en = "Camera"
+to = "Камера"
+
+[[term]]
+en = "Microphone"
+to = "Мікрофон"
+
+[[term]]
+en = "Screenshot"
+to = "Знімок екрана"
+avoid = ["Скриншот"]
+
+[[term]]
+en = "Screen recording"
+to = "Запис екрана"
+
+[[term]]
+en = "Record"
+to = "Записати"
+
+[[term]]
+en = "Recording"
+to = "Запис"
+
+[[term]]
+en = "Crop"
+to = "Обрізати"
+
+[[term]]
+en = "Rotate"
+to = "Обернути"
+note = "“Повернути” also means “undo” or “return”"
+
+[[term]]
+en = "Flip"
+to = "Віддзеркалити"
+
+[[term]]
+en = "Zoom In"
+to = "Збільшити"
+
+[[term]]
+en = "Zoom Out"
+to = "Зменшити"
+
+[[term]]
+en = "Full Screen"
+to = "Повний екран"
+
+[[term]]
+en = "Play"
+to = "Відтворити"
+
+[[term]]
+en = "Pause"
+to = "Пауза"
+note = "verb: “Призупинити”"
+
+[[term]]
+en = "Stop"
+to = "Зупинити"
+
+[[term]]
+en = "Mute"
+to = "Вимкнути звук"
+
+[[term]]
+en = "Playlist"
+to = "Список відтворення"
+note = "“плейлист” also works"
+
+[[term]]
+en = "Episode"
+to = "Випуск"
+note = "of a series: “Епізод”"
+
+[[term]]
+en = "Podcast"
+to = "Подкаст"
+
+[[term]]
+en = "Audiobook"
+to = "Аудіокнига"
+
+[[term]]
+en = "Chapter"
+to = "Розділ"
+
+[[term]]
+en = "Feed"
+to = "Стрічка"
+
+[[term]]
+en = "Article"
+to = "Стаття"
+
+[[term]]
+en = "Book"
+to = "Книга"
+
+[[term]]
+en = "Dictionary"
+to = "Словник"
+
+[[term]]
+en = "Translation"
+to = "Переклад"
+
+[[term]]
+en = "Calendar"
+to = "Календар"
+
+[[term]]
+en = "Event"
+to = "Подія"
+
+[[term]]
+en = "Reminder"
+to = "Нагадування"
+
+[[term]]
+en = "Due date"
+to = "Термін виконання"
+
+[[term]]
+en = "List"
+to = "Список"
+
+[[term]]
+en = "Note"
+to = "Нотатка"
+
+[[term]]
+en = "Spreadsheet"
+to = "Електронна таблиця"
+
+[[term]]
+en = "Table"
+to = "Таблиця"
+
+[[term]]
+en = "Row"
+to = "Рядок"
+
+[[term]]
+en = "Column"
+to = "Стовпець"
+
+[[term]]
+en = "Cell"
+to = "Клітинка"
+
+[[term]]
+en = "Page"
+to = "Сторінка"
+
+[[term]]
+en = "Print"
+to = "Друкувати"
+
+[[term]]
+en = "Printer"
+to = "Принтер"
+
+[[term]]
+en = "Scanner"
+to = "Сканер"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "Місце"
+note = "of a person: “Місцезнаходження”; of a file: “Розташування”"
+
+[[term]]
+en = "Map"
+to = "Карта"
+avoid = ["Мапа"]
+
+[[term]]
+en = "Directions"
+to = "Маршрут"
+
+[[term]]
+en = "Weather"
+to = "Погода"
+
+[[term]]
+en = "Forecast"
+to = "Прогноз"
+
+[[term]]
+en = "Temperature"
+to = "Температура"
+
+[[term]]
+en = "Language"
+to = "Мова"
+
+[[term]]
+en = "Region"
+to = "Регіон"
+
+[[term]]
+en = "Time zone"
+to = "Часовий пояс"
+
+[[term]]
+en = "Keyboard"
+to = "Клавіатура"
+
+[[term]]
+en = "Keyboard layout"
+to = "Розкладка клавіатури"
+
+[[term]]
+en = "Input method"
+to = "Метод введення"
+
+[[term]]
+en = "Mouse"
+to = "Миша"
+
+[[term]]
+en = "Trackpad"
+to = "Трекпад"
+
+[[term]]
+en = "Pointer"
+to = "Вказівник"
+
+[[term]]
+en = "Scroll"
+to = "Прокручування"
+note = "verb: “Прокручувати”"
+
+[[term]]
+en = "Scroll bar"
+to = "Смуга прокручування"
+
+[[term]]
+en = "Click"
+to = "Клацання"
+
+[[term]]
+en = "Double-click"
+to = "Подвійне клацання"
+
+[[term]]
+en = "Drag"
+to = "Перетягнути"
+
+[[term]]
+en = "Drop"
+to = "Відпустити"
+note = "“скинути” for files onto something"
+
+[[term]]
+en = "Accessibility"
+to = "Доступність"
+
+[[term]]
+en = "Contrast"
+to = "Контраст"
+
+[[term]]
+en = "Dark"
+to = "Темний"
+note = "agrees with the noun"
+
+[[term]]
+en = "Light"
+to = "Світлий"
+note = "agrees with the noun"
+
+[[term]]
+en = "Automatic"
+to = "Автоматично"
+
+[[term]]
+en = "On"
+to = "Увімкнено"
+
+[[term]]
+en = "Off"
+to = "Вимкнено"
+
+[[term]]
+en = "Enabled"
+to = "Увімкнено"
+
+[[term]]
+en = "Disabled"
+to = "Вимкнено"
+
+[[term]]
+en = "None"
+to = "Немає"
+note = "“Жоден” agreeing with a noun"
+
+[[term]]
+en = "All"
+to = "Усі"
+note = "“Усе” without a noun"
+
+[[term]]
+en = "Other"
+to = "Інше"
+note = "agrees with the noun"
+
+[[term]]
+en = "Unknown"
+to = "Невідомо"
+note = "agrees with the noun if next to it"
+
+[[term]]
+en = "Untitled"
+to = "Без назви"
+
+[[term]]
+en = "Loading…"
+to = "Завантаження…"
+
+[[term]]
+en = "Waiting…"
+to = "Очікування…"
+
+[[term]]
+en = "Progress"
+to = "Перебіг"
+
+[[term]]
+en = "Agent"
+to = "Агент"
+
+[[term]]
+en = "Assistant"
+to = "Помічник"
+
+[[term]]
+en = "Model"
+to = "Модель"
+note = "feminine"
+
+[[term]]
+en = "Prompt"
+to = "Запит"
+note = "“промпт” is jargon"
+
+[[term]]
+en = "Provider"
+to = "Постачальник"
+avoid = ["Провайдер"]
+
+[[term]]
+en = "API key"
+to = "Ключ API"
+
+[[term]]
+en = "Plug-in"
+to = "Плагін"
+note = "“модуль” also works"
+
+[[term]]
+en = "Pin"
+to = "Пришпилити"
+note = "“Закріпити” is also usual"
+
+[[term]]
+en = "Archive"
+to = "Архів"
+
+[[term]]
+en = "Extract"
+to = "Видобути"
+note = "“Розпакувати” for a whole archive"
+
+[[term]]
+en = "Compress"
+to = "Стиснути"
+
+[[term]]
+en = "Torrent"
+to = "Торент"
+
+[[term]]
+en = "Seed"
+to = "Роздавати"
+
+[[term]]
+en = "Peer"
+to = "Пір"
+note = "“учасник” in sentences"
+
+[[term]]
+en = "Shelf"
+to = "Полиця"
+
+[[term]]
+en = "Workspace"
+to = "Робочий простір"
+
+[[term]]
+en = "Gallery"
+to = "Галерея"
+
+[[term]]
+en = "Draft"
+to = "Чернетка"
+
+[[term]]
+en = "Template"
+to = "Шаблон"
+
+[[term]]
+en = "Glossary"
+to = "Глосарій"
+
+[[term]]
+en = "String"
+to = "Рядок"
+
+[[term]]
+en = "Fuzzy"
+to = "Неточний"

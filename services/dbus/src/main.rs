@@ -58,10 +58,13 @@ impl Handler for Input {
             .map_err(|e| e.to_string())
             .and_then(|p| parse(p).map_err(|e| e.to_string()));
         match commands {
-            Ok(commands) => commands.into_iter().for_each(|c| {
-                // Nobody listens any more if everything ends.
-                let _ = self.0.send(c);
-            }),
+            Ok(commands) => {
+                byo_kit::formats::hear(&commands);
+                commands.into_iter().for_each(|c| {
+                    // Nobody listens any more if everything ends.
+                    let _ = self.0.send(c);
+                });
+            }
             Err(e) => tracing::warn!("can't parse: {e}"),
         }
     }
@@ -136,6 +139,7 @@ async fn run(connection: Connection) -> zbus::Result<()> {
         }
     });
     tokio::spawn(jobs.clone().watch(connection.clone()));
+    byo_kit::formats::observe(&out);
     out.batch(|em| {
         em.observe_many(&["appearance", "toolkit-theme", "menu-bar", "window-bus"])?;
         em.observe_many(&["vaults", "vault"])?;
