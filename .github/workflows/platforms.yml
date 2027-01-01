@@ -277,12 +277,18 @@ jobs:
             adb shell input tap $at
           }
           adb shell cmd uimode night no
-          start
-          press Search; picture search
-          adb shell input text milk; picture typed
-          # The first one only takes away the keyboard.
-          adb shell input keyevent KEYCODE_BACK; picture back-1
-          adb shell input keyevent KEYCODE_BACK; picture back-2
+          # Some people have turned off that things move. Android tells where the keyboard is in another way then.
+          for moves in 0 1; do
+            for what in window_animation transition_animation animator_duration; do adb shell settings put global ${what}_scale $moves; done
+            start
+            press Search; picture search-$moves
+            adb shell input text milk; picture typed-$moves
+            # The first one only takes away the keyboard.
+            adb shell input keyevent KEYCODE_BACK; picture back-1-$moves
+            adb shell dumpsys window | grep -E "InsetsSource .*(ime|navigationBars)" | sort -u > shots/use-covered-$moves.txt || true
+            adb shell input keyevent KEYCODE_BACK; picture back-2-$moves
+            adb logcat -d -s byo AndroidRuntime > shots/use-$moves.log
+          done
           adb shell pidof -s "$id"
           adb shell settings put system accelerometer_rotation 0
           adb shell settings put system user_rotation 1; picture turned
