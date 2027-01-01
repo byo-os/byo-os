@@ -189,11 +189,20 @@ struct SourceList: NSViewRepresentable {
   private let texts = NSStackView()
   private let line = NSStackView()
   private var start: NSLayoutConstraint?
+  private var iconWidth: NSLayoutConstraint?
   /// What the app has in it
   private var islands: [Island] = []
 
   /// How far in each level of a list with levels is
   private static let indentation: CGFloat = NSOutlineView().indentationPerLevel
+  /// For the widest of the usual symbols. People choose the size of sidebars in the settings of the system.
+  private static func iconRoom(_ style: NSTableView.RowSizeStyle) -> CGFloat {
+    switch style {
+    case .small: return 18
+    case .large: return 26
+    default: return 20
+    }
+  }
   private static let detailFont: NSFont = NSFont.preferredFont(forTextStyle: .subheadline)
   static let detailHeight: CGFloat =
     (detailFont.ascender - detailFont.descender + detailFont.leading).rounded(.up)
@@ -204,6 +213,9 @@ struct SourceList: NSViewRepresentable {
     // The system gives these their sizes and colors, also if the row is selected.
     textField = name
     imageView = icon
+    // Symbols are of different widths, but what is next to them is in line.
+    iconWidth = icon.widthAnchor.constraint(equalToConstant: SourceCell.iconRoom(.medium))
+    iconWidth?.isActive = true
     for text in [name, detail] {
       text.lineBreakMode = .byTruncatingTail
       text.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
@@ -234,6 +246,10 @@ struct SourceList: NSViewRepresentable {
 
   @available(*, unavailable)
   required init?(coder: NSCoder) { fatalError("it isn't in a file") }
+
+  override var rowSizeStyle: NSTableView.RowSizeStyle {
+    didSet { iconWidth?.constant = SourceCell.iconRoom(rowSizeStyle) }
+  }
 
   func show(_ row: SourceRow) {
     let widget: Widget = row.widget

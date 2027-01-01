@@ -105,11 +105,11 @@ import UIKit
   required init?(coder: NSCoder) { fatalError("it isn't in a file") }
 
   func open(in stage: Stage) {
-    let at: CGRect = state.at.rect
+    let at: CGRect = content.at.rect
     let isPoint: Bool = at.width <= 0 && at.height <= 0
     var place = CGRect(
       x: at.minX, y: at.minY, width: max(at.width, 1), height: max(at.height, 1))
-    if state.has("at-pointer") {
+    if content.has("at-pointer") {
       place = CGRect(origin: stage.lastPlace, size: CGSize(width: 1, height: 1))
     } else if isPoint {
       place.size = CGSize(width: 1, height: 1)
