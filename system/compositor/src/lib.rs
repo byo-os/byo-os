@@ -120,10 +120,8 @@ pub fn main() {
             ..default()
         },
     };
-    // Nothing here is for gamepads, and looking for their input all the time costs energy.
     let plugins = DefaultPlugins
         .build()
-        .disable::<bevy::gilrs::GilrsPlugin>()
         .set(windows)
         .set(AssetPlugin {
             file_path: font::assets_dir().to_string_lossy().into_owned(),
