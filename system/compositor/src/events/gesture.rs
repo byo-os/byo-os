@@ -304,7 +304,9 @@ pub fn build(app: &mut App) {
             track_fingers
                 .after(generate_hovermap)
                 .before(pointer_events)
-                .after(PickingSystems::Backend),
+                .after(PickingSystems::Backend)
+                // That says which fingers there are.
+                .after(bevy::input::InputSystems),
         )
         .add_systems(Update, send_pinches);
 }

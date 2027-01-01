@@ -33,7 +33,7 @@ use crate::props::window::WindowProps;
 use crate::scale::DisplaySettingsProps;
 use crate::screens::guests::{self, GuestInput, GuestProps};
 use crate::screens::{
-    self, CopyProps, EdgeProps, OrientationProps, RemoteHand, RemoteInput, RemoteStep,
+    self, CopyProps, EdgeProps, InsetProps, OrientationProps, RemoteHand, RemoteInput, RemoteStep,
     ScreenSettingsProps, Screens, VirtualScreenProps,
 };
 use crate::scroll_message::{Reveal, ScrollMessage};
@@ -178,6 +178,7 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                         target: target.as_ref().to_string(),
                         seq: *seq,
                         index: prop_f32(props, "index").map(|i| i as usize),
+                        is_upstream: props.iter().any(|p| p.key() == "upstream"),
                         is_fit: props.iter().any(|p| p.key() == "fit"),
                     });
                 }
@@ -342,6 +343,9 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                     }
                     if matches!(step, RemoteStep::Press(_)) {
                         world.resource_mut::<RemoteHand>().is_last = is_remote;
+                    }
+                    if matches!(step, RemoteStep::Point(..) | RemoteStep::Move(_)) {
+                        world.resource_mut::<RemoteHand>().is_drawn = prop_flag(props, "shown");
                     }
                     world.resource_mut::<RemoteInput>().0.push(step);
                 }
@@ -637,6 +641,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         "screen-settings" => {
             set_component::<ScreenSettingsProps>(world, entity, props, replace);
         }
+        "screen-inset" => set_component::<InsetProps>(world, entity, props, replace),
         "screen-orientation" | "orientation-sensor" => {
             set_component::<OrientationProps>(world, entity, props, replace);
         }
@@ -750,6 +755,7 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
         "seat" | "clipboard" => world.spawn(node).id(),
         "screen-copy" => world.spawn((node, CopyProps::default())).id(),
         "screen-edge" => world.spawn((node, EdgeProps::default())).id(),
+        "screen-inset" => world.spawn((node, InsetProps::default())).id(),
         "appearance" | "display-settings" | "skin" | "palette" | "shortcut" | "key-bindings"
         | "screen-settings" | "virtual-screen" | "screen-orientation" | "orientation-sensor" => {
             let mut all = world.query::<&Made>();

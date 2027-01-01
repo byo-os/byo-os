@@ -24,6 +24,7 @@ use crate::proxy::Document;
 use crate::pushed::Room;
 use crate::remote::Remote;
 use crate::screens::Return;
+use crate::shrunk::Shrunk;
 use crate::tiles::Tile;
 use crate::views::Shift;
 use crate::{flag, number, prop};
@@ -253,6 +254,8 @@ pub struct Window {
     pub followed: Option<Size>,
     /// Where its content is as it had to be on the screen after the theme has changed, and where it was
     pub pushed: Option<(Point, Point)>,
+    /// What a keyboard has done to it
+    pub shrunk: Option<Shrunk>,
     /// All of it is in the area that panels leave, and should stay there.
     pub is_inside: bool,
     /// It is, so the theme decides what that looks like.
@@ -436,6 +439,7 @@ impl Window {
             usual: None,
             followed: None,
             pushed: None,
+            shrunk: None,
             is_inside: false,
             is_sheet_of: false,
             is_dialog: false,

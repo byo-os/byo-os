@@ -36,7 +36,7 @@ use byo_kit::icons::Picture;
 use byo_kit::keys::KeyStyle;
 use byo_kit::motion::FIRM;
 use byo_kit::out::{Image, SharedOut, flag, val};
-use byo_kit::page::{Page, Parts};
+use byo_kit::page::{Page, Parts, flag_if};
 use byo_kit::props::{get, has, number};
 use byo_kit::wallpaper::{self, Fit};
 
@@ -668,9 +668,15 @@ impl Screen {
             ("keydown", "screen") if !self.is_up => self.raise(),
             ("pointerdown", "enter") => self.type_key(Act::Enter),
             ("pointerdown", _) if id.starts_with("key-") => match self.keys.find(id) {
-                Some(act) => self.type_key(act),
+                Some(act) => {
+                    self.type_key(act);
+                    if matches!(act, Act::Type(_)) && !self.is_busy {
+                        self.keys.press(id, Instant::now());
+                    }
+                }
                 None => return false,
             },
+            ("pointerup" | "pointercancel", _) if id.starts_with("key-") => self.keys.lift(id),
             ("textinput", "typed") => {
                 if !self.is_busy {
                     self.keys.insert(get(props, "text").unwrap_or_default());
@@ -1207,9 +1213,12 @@ impl Screen {
         if !self.is_shown {
             return Duration::from_secs(3600);
         }
+        self.keys.wait(now);
         self.draw();
         let second = jiff::Zoned::now().second();
-        Duration::from_secs(60 - second.clamp(0, 59) as u64)
+        let minute = Duration::from_secs(60 - second.clamp(0, 59) as u64);
+        let due = self.keys.due();
+        due.map_or(minute, |at| minute.min(at.saturating_duration_since(now)))
     }
 
     fn saver_changed(&mut self) {
@@ -1383,13 +1392,11 @@ impl Screen {
                 props,
             } => {
                 let is_handled = self.event(kind.as_str(), &id, &props);
-                self.out.batch(|em| {
-                    em.ack(
-                        kind.as_str(),
-                        seq,
-                        &[val("handled", is_handled.to_string())],
-                    )
-                });
+                let mut answer = vec![val("handled", is_handled.to_string())];
+                // The key hears when the finger is lifted, wherever that is then.
+                let is_key = kind.as_str() == "pointerdown" && id.starts_with("key-");
+                flag_if(&mut answer, "capture", is_handled && is_key);
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
             }
             Command::Message { kind, .. } if kind.as_str() == "lock" => drop(self.lock()),
             // Only `byo-devices` may say this, as the firewall knows.

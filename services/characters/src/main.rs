@@ -8,6 +8,7 @@ mod data;
 mod details;
 mod picker;
 mod search;
+mod sideways;
 mod used;
 mod view;
 

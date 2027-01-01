@@ -1,11 +1,13 @@
 //! What it looks like on a phone: a large clock until someone swipes up, and then keys of our own, as nothing else can be
 //! in front of a lock. What is typed on them stays in this program.
 
+use std::time::{Duration, Instant};
+
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 
 use crate::draw::{asked, avatar, end, message, note_card, other_ways, pattern, people};
-use crate::layouts::{self, LAYOUTS, Layout, large};
+use crate::layouts::{self, Layout};
 use crate::people::Person;
 use crate::talk::Secret;
 use crate::ways::Way;
@@ -14,6 +16,9 @@ use crate::{Mode, Screen};
 /// How far a finger has to go up, or not at all, which is a tap
 pub const UP: f64 = 50.0;
 pub const TAP: f64 = 8.0;
+
+/// How long a key is held until there is what is similar to it
+const HOLD: Duration = Duration::from_millis(400);
 
 /// Nobody has a longer one. There is space for all of it from the start, so that no copies stay behind when it grows.
 const LONGEST: usize = 512;
@@ -56,6 +61,8 @@ impl Board {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Act {
     Type(char),
+    /// It takes the place of the last one.
+    Instead(char),
     Shift,
     Backspace,
     Enter,
@@ -69,9 +76,18 @@ pub enum Act {
 /// How wide a key is, compared with a letter, and what it does
 type Key = (f64, Act);
 
+/// A letter that was typed last, with a finger that may still be on its key
+struct Held {
+    id: String,
+    others: Vec<char>,
+    /// When the others are shown. After that, they stay until something else is pressed.
+    at: Option<Instant>,
+}
+
 /// The keys, and what was typed with them
 pub struct Keys {
     pub typed: Secret,
+    held: Option<Held>,
     pub board: Board,
     /// It is for a PIN, which has nothing but digits.
     pub is_pin: bool,
@@ -84,10 +100,11 @@ impl Default for Keys {
     fn default() -> Self {
         Self {
             typed: empty(),
+            held: None,
             board: Board::Letters,
             is_pin: false,
             is_large: false,
-            layouts: vec![&LAYOUTS[0]],
+            layouts: vec![&layouts::languages()[0]],
             layout: 0,
         }
     }
@@ -101,7 +118,7 @@ impl Keys {
     /// Those of the setting of the keyboard on the screen
     pub fn set_layouts(&mut self, setting: &str) {
         let guess = || layouts::guess(&layouts::of_keyboards(), &layouts::language());
-        self.layouts = layouts::parse(setting).unwrap_or_else(guess);
+        self.layouts = layouts::with_latin(layouts::parse(setting).unwrap_or_else(guess));
         self.layout = 0;
     }
 
@@ -115,16 +132,57 @@ impl Keys {
     }
 
     pub fn take(&mut self) -> Secret {
-        self.is_large = false;
+        (self.is_large, self.held) = (false, None);
         std::mem::replace(&mut self.typed, empty())
+    }
+
+    /// A finger is on a key that has typed a letter. If it stays there, others can be chosen instead of that.
+    pub fn press(&mut self, id: &str, now: Instant) {
+        // Keys with only digits are for those who have only digits.
+        let typed = self.typed.chars().next_back();
+        let typed = typed.filter(|_| self.board != Board::Digits);
+        let others = typed.map(|c| self.layouts[self.layout].variants(c));
+        self.held = others.filter(|o| !o.is_empty()).map(|others| Held {
+            id: id.to_owned(),
+            others,
+            at: Some(now + HOLD),
+        });
+    }
+
+    /// The finger is gone. What is shown already stays, so that one can choose something.
+    pub fn lift(&mut self, id: &str) {
+        self.held.take_if(|h| h.at.is_some() && h.id == id);
+    }
+
+    /// When the others are shown, if that is still to come
+    pub fn due(&self) -> Option<Instant> {
+        self.held.as_ref()?.at
+    }
+
+    /// Show them, if the finger has been there for long enough.
+    pub fn wait(&mut self, now: Instant) {
+        if let Some(held) = &mut self.held {
+            held.at.take_if(|at| *at <= now);
+        }
+    }
+
+    /// What can be chosen instead of the last letter
+    fn others(&self) -> &[char] {
+        let held = self.held.as_ref().filter(|h| h.at.is_none());
+        held.map_or(&[], |h| &h.others)
     }
 
     /// Change the keys, or what is typed. Entering it is up to the caller.
     pub fn act(&mut self, act: Act) {
+        self.held = None;
         match act {
+            Act::Instead(c) => {
+                self.typed.pop();
+                self.insert(c.encode_utf8(&mut [0; 4]));
+            }
             Act::Type(c) => {
                 let c = match self.is_large {
-                    true => large(c).unwrap_or(c),
+                    true => self.layouts[self.layout].with_shift(c),
                     false => c,
                 };
                 self.insert(c.encode_utf8(&mut [0; 4]));
@@ -140,6 +198,12 @@ impl Keys {
 
     /// What a key does, by its ID
     pub fn find(&self, id: &str) -> Option<Act> {
+        if let Some(place) = id.strip_prefix("key-other-") {
+            let others = self.others();
+            return others
+                .get(place.parse::<usize>().ok()?)
+                .map(|c| Act::Instead(*c));
+        }
         let mut parts = id.strip_prefix("key-")?.split('-');
         let board = Board::of_code(parts.next()?.chars().next()?)?;
         let layout = parts.next()?.parse().ok()?;
@@ -169,7 +233,9 @@ impl Keys {
                 let mut rows = vec![signs("1234567890")];
                 rows.extend(letters.iter().map(|r| signs(r)));
                 let last = rows.last_mut()?;
-                last.insert(0, (1.5, Act::Shift));
+                if self.layouts[layout].has_shift {
+                    last.insert(0, (1.5, Act::Shift));
+                }
                 last.push((1.5, Act::Backspace));
                 rows
             }
@@ -202,8 +268,10 @@ impl Keys {
     fn label(&self, act: Act) -> String {
         match act {
             Act::Type(' ') => self.layouts[self.layout].name.to_owned(),
-            Act::Type(c) if self.is_large => large(c).unwrap_or(c).to_string(),
-            Act::Type(c) => c.to_string(),
+            Act::Type(c) if self.is_large => {
+                layouts::label(self.layouts[self.layout].with_shift(c))
+            }
+            Act::Type(c) | Act::Instead(c) => layouts::label(c),
             Act::Shift => "⇧".to_owned(),
             Act::Backspace => "⌫".to_owned(),
             Act::Enter => "↩".to_owned(),
@@ -451,6 +519,34 @@ fn keys(screen: &Screen, id: &str, is_low: bool, ink: &Ink, page: &mut Page) {
         flag("focus-over"),
     ];
     let has_keys = |page: &mut Page| {
+        let others = keys.others();
+        if !others.is_empty() {
+            // Right above the keys, in front of whatever is there
+            let props = [
+                val(
+                    "class",
+                    "absolute left-0 top-0 w-full flex-row justify-center",
+                ),
+                val("translate-y", format!("-{ROW}")),
+                val("order", "1"),
+            ];
+            page.put_with("view", "others", &props, |page| {
+                let most = (width - 6.0) / others.len() as f64;
+                for (i, c) in others.iter().enumerate() {
+                    let act = Act::Instead(*c);
+                    let size = (most.min(44.0), ROW);
+                    key(
+                        &format!("key-other-{i}"),
+                        &keys.label(act),
+                        act,
+                        size,
+                        false,
+                        ink,
+                        page,
+                    );
+                }
+            });
+        }
         let mut place = 0;
         for (i, row) in rows.iter().enumerate() {
             // All letters are as wide as in the longest row.
@@ -506,14 +602,14 @@ fn key(
             "class",
             format!("w-[{wide:.1}px] h-[{high:.0}px] flex-row items-center justify-center"),
         ),
-        val("events", "pointerdown"),
+        val("events", "pointerdown, pointerup, pointercancel"),
     ];
     if act == Act::Nothing {
         return page.view(id, &format!("w-[{wide:.1}px] h-[{high:.0}px]"), |_| ());
     }
     let is_plain = matches!(act, Act::Type(_));
     let (color, text) = match act {
-        Act::Enter => ("bg-accent", "text-on-accent"),
+        Act::Enter | Act::Instead(_) => ("bg-accent", "text-on-accent"),
         _ if is_plain => (ink.key, ink.text),
         _ => (ink.other, ink.text),
     };
@@ -531,7 +627,7 @@ fn key(
     let size = match act {
         Act::Type(' ') => "text-[13px]",
         Act::Type(_) if is_pad => "text-[32px]",
-        Act::Type(_) => "text-[22px]",
+        Act::Type(_) | Act::Instead(_) => "text-[22px]",
         Act::To(_) => "text-[15px]",
         _ => "text-[20px]",
     };
@@ -567,6 +663,7 @@ mod tests {
                 );
             }
         }
+        assert_eq!(keys.find("key-other-0"), None);
         assert_eq!(keys.find("key-l-7-0"), None);
         assert_eq!(keys.find("key-"), None);
         assert_eq!(keys.find("key-row-0"), None);

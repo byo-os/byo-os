@@ -1,0 +1,13 @@
+name = "Common words"
+to = "suggest and correct words on the on-screen keyboard"
+why = "These are lists of how common words are, in about 40 languages. They stay on this computer, and nothing you type is sent anywhere."
+from = "pypi.org/project/wordfreq"
+license = "CC BY-SA 4.0"
+size = "57 MB"
+kind = "dictionary"
+used-by = ["On-Screen Keyboard"]
+there = "words/version"
+files = ["words"]
+
+[download]
+script = "words"

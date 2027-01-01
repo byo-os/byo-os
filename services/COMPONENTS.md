@@ -20,6 +20,8 @@ to get it: `byo_kit::component`.
 | sherpa-onnx and live models | [`byo-dictation`](dictation/DICTATION.md#live), to write while someone speaks | downloads: a library from PyPI, and files from Hugging Face |
 | Dictionaries | [`byo-input`](input/INPUT_METHODS.md) for Japanese and Chinese | a download |
 | Dictionaries to look up words | [`byo-dictionary`](dictionary/DICTIONARY.md). `byo-lexicon` offers them | downloads, one for each |
+| Lists of common words | [`byo-keyboard`](keyboard/KEYBOARD.md#words), to suggest and correct words | a download, one for all languages |
+| A language model for typing | [`byo-inference`](inference/INFERENCE.md), for suggestions of the keyboard that fit the sentence | a download from Hugging Face |
 | Dictionaries for spelling | the text daemon. [`byo-preferences`](../system/compositor/INPUT.md#spelling) offers them | downloads, one for each language |
 | libarchive | [`byo-archives`](archives/ARCHIVES.md) for RAR and CAB | macOS and most Linux systems have it. It only says that it is missing |
 | OpenSSH Server | [`byo-remote-shell`](remote/REMOTE.md#linked-devices) | a package |

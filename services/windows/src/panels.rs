@@ -2,6 +2,7 @@
 //! them. They aren't windows: no dock shows them, and none of them is the active one. See `WINDOWS.md`.
 
 use byo_kit::floating::Rect;
+use byo_kit::motion::FIRM;
 
 use super::*;
 use crate::screens::Display;
@@ -134,6 +135,8 @@ struct Around {
     screen: f64,
     /// What is below its content on a phone
     foot: f64,
+    /// It is above a keyboard that a finger pulls down.
+    is_pulled: bool,
 }
 
 /// An area without this much at each side
@@ -297,12 +300,8 @@ impl Panel {
             (_, true) => window_skin(true),
             _ => "skin-floating-panel",
         };
-        let moves = match self.on_phone && self.hold.is_none() {
-            true => "transition-transform duration-200 ease-out",
-            false => "",
-        };
         let class = format!(
-            "absolute flex-col pointer-events-auto {moves} pb-[{}px] {look}",
+            "absolute flex-col pointer-events-auto pb-[{}px] {look}",
             around.foot
         );
         let mut props = vec![
@@ -323,6 +322,19 @@ impl Panel {
             let away = format!("translate-y-[{}px]", spot.most.round());
             props.push(Prop::val("enter", away.clone()));
             props.push(Prop::val("exit", away));
+            let mut moves = Vec::new();
+            if self.hold.is_none() {
+                moves.push("transform 200ms ease-out".to_owned());
+            }
+            // As the keyboard below it does
+            if !around.is_pulled {
+                moves.push(format!("bottom {}", FIRM.name()));
+            }
+            let moves = match moves.is_empty() {
+                true => "none".to_owned(),
+                false => moves.join(", "),
+            };
+            props.push(Prop::val("transition", moves));
         }
         props
     }
@@ -663,6 +675,7 @@ impl Daemon {
             is_unseen: panel.is_waiting || !self.knows_screen(),
             screens,
             screen: self.size.h,
+            is_pulled: is_phone && self.phone_space(space).is_pulled,
             foot: if is_phone && !has_keyboard {
                 self.home_height()
             } else {

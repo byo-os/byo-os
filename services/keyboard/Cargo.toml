@@ -6,6 +6,7 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
-byo-kit.workspace = true
+byo-kit = { workspace = true, features = ["watch"] }
+byo-words.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true

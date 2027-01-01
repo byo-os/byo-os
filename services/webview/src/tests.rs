@@ -266,6 +266,31 @@ fn field(is_secret: bool) -> Value {
 }
 
 #[test]
+fn what_fields_are_for() {
+    let purpose = |is_enabled: bool, is_sensitive: bool, mode: &str| {
+        let mode = Value::Choice(mode.to_owned(), 0);
+        crate::cards::purpose(&record! {
+            is_enabled: is_enabled, is_sensitive: is_sensitive, input_mode: mode,
+        })
+    };
+    assert_eq!(purpose(true, false, "Email"), "email");
+    assert_eq!(purpose(true, false, "Numeric"), "numeric");
+    assert_eq!(purpose(true, true, "Numeric"), "password");
+    assert_eq!(purpose(true, false, "None"), "");
+    assert_eq!(purpose(false, false, "Email"), "");
+
+    let (mut test, run) = Test::with("url=\"https://a.org/\"");
+    let ime = record! { is_enabled: true, input_mode: Value::Choice("URL".to_owned(), 3) };
+    let state = record! { input_method_state: ime, zoom_level: 1.0 };
+    let shown = test.hear(
+        run,
+        "view_state_changed",
+        record! { view_id: PAGE, state: state },
+    );
+    assert!(shown.contains("input-purpose=url"), "{shown}");
+}
+
+#[test]
 fn what_is_selected() {
     let (mut test, run) = Test::with("url=\"https://a.org/\"");
     test.send(TOOLS);

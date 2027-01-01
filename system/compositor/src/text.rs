@@ -171,8 +171,29 @@ fn emoji(
 
 /// The box of a caret between two characters, in the text
 fn caret_box(layout: &Layout<TextBrush>, byte: usize) -> Rect {
-    let cursor = Cursor::from_byte_index(layout, byte, Affinity::Downstream);
+    caret_box_at(layout, byte, false)
+}
+
+/// The same, at the character before it if `is_upstream`. Where text changes its direction, or wraps, that is
+/// somewhere else.
+fn caret_box_at(layout: &Layout<TextBrush>, byte: usize, is_upstream: bool) -> Rect {
+    let cursor = Cursor::from_byte_index(layout, byte, affinity(is_upstream));
     rect_of(cursor.geometry(layout, 0.0))
+}
+
+fn affinity(is_upstream: bool) -> Affinity {
+    match is_upstream {
+        true => Affinity::Upstream,
+        false => Affinity::Downstream,
+    }
+}
+
+/// Whether a caret is at the character before it, and that is a place of its own in the same line
+fn is_upstream(layout: &Layout<TextBrush>, cursor: Cursor) -> bool {
+    let at = |is_upstream| caret_box_at(layout, cursor.index(), is_upstream);
+    let (up, down) = (at(true), at(false));
+    let is_same_line = (up.center().y - down.center().y).abs() < 1.0;
+    cursor.affinity() == Affinity::Upstream && is_same_line && (up.min.x - down.min.x).abs() > 0.5
 }
 
 fn rect_of(b: BoundingBox) -> Rect {
@@ -222,9 +243,10 @@ pub fn caret_in_window(
     block: &ComputedTextBlock,
     node: &ComputedNode,
     transform: &UiGlobalTransform,
-    index: usize,
+    (index, is_upstream): Caret,
 ) -> Rect {
-    let rect = in_line(block, caret_box(block.buffer(), byte_of(content, index)));
+    let caret = caret_box_at(block.buffer(), byte_of(content, index), is_upstream);
+    let rect = in_line(block, caret);
     let to = Affine2::from(*transform) * Affine2::from_translation(node.content_box().min);
     Rect::from_corners(to.transform_point2(rect.min), to.transform_point2(rect.max))
 }
@@ -249,7 +271,7 @@ pub fn caret_inside(world: &World, outer: Entity) -> Option<Rect> {
             world.get(entity)?,
             world.get(entity)?,
             world.get(entity)?,
-            caret.range.start,
+            (caret.range.start, caret.is_upstream),
         ));
     }
     None
@@ -272,6 +294,8 @@ struct Mark {
     radius: f32,
     /// How wide it is if it is a place, and not a range
     width: f32,
+    /// It is at the character before it, which matters where text changes its direction.
+    is_upstream: bool,
 }
 
 impl Marks {
@@ -316,6 +340,7 @@ impl Mark {
             width: pixels(props.width.as_ref().map(|w| w.0))
                 .or_else(|| crate::style::theme::current().size("caret"))
                 .unwrap_or(2.0),
+            is_upstream: classes.split_whitespace().any(|c| c == "upstream"),
         }
     }
 }
@@ -469,7 +494,7 @@ impl Mark {
             if self.range.is_empty()
                 && let Some(color) = self.color
             {
-                let caret = in_line(block, caret_box(layout, start));
+                let caret = in_line(block, caret_box_at(layout, start, self.is_upstream));
                 let width = (self.width * scale).round().max(1.0);
                 // It takes the place of no letter, so it is half in both.
                 let x = (caret.min.x - width / 2.0).round();
@@ -592,6 +617,8 @@ pub enum Way {
     Page(isize),
     /// To the start or the end of the line
     Edge(bool),
+    /// By one character, to the right or to the left
+    Side(bool),
 }
 
 /// `?text-hit` and `?text-move`, which wait for the layout.
@@ -615,6 +642,8 @@ pub enum TextRequest {
         way: Way,
         /// Where it would like to be in the line, relative to the window
         x: Option<f32>,
+        /// See [`is_upstream`]
+        is_upstream: bool,
     },
 }
 
@@ -627,6 +656,7 @@ impl TextRequest {
                 _ => None,
             })
         };
+        let is_right = get("to") != Some("left");
         let is_down = get("to") != Some("backward");
         let count = get("count").and_then(|c| c.parse().ok()).unwrap_or(1);
         let count = if is_down { count } else { -count };
@@ -639,9 +669,11 @@ impl TextRequest {
                 "line" => Way::Lines(count),
                 "page" => Way::Page(count),
                 "edge" => Way::Edge(is_down),
+                "character" => Way::Side(is_right),
                 _ => return None,
             },
             x: get("x").and_then(|x| x.parse().ok()),
+            is_upstream: props.iter().any(|p| p.key() == "upstream"),
         })
     }
 }
@@ -669,15 +701,16 @@ fn is_fixed(props: &TextProps) -> bool {
 
 /// The character at a point in a line. At its end, the one before the space that it ends with, as
 /// what follows that is in the next line.
-fn index_in_line(text: &LaidItem, line: usize, x: f32) -> usize {
+fn index_in_line(text: &LaidItem, line: usize, x: f32) -> Caret {
     let layout = text.2.buffer();
     let content = content(text);
     let Some(line) = layout.get(line) else {
-        return 0;
+        return (0, false);
     };
     let metrics = line.metrics();
     let y = (metrics.block_min_coord + metrics.block_max_coord) / 2.0;
-    let at = Cursor::from_point(layout, x, y).index();
+    let cursor = Cursor::from_point(layout, x, y);
+    let at = cursor.index();
     let end = line.text_range().end;
     let at = if at >= end && end < content.len() {
         let before = content[..end].chars().next_back();
@@ -685,7 +718,56 @@ fn index_in_line(text: &LaidItem, line: usize, x: f32) -> usize {
     } else {
         at
     };
-    content.get(..at).unwrap_or(content).chars().count()
+    let is_upstream = at == cursor.index() && is_upstream(layout, cursor);
+    (count_to(content, at), is_upstream)
+}
+
+fn count_to(content: &str, byte: usize) -> usize {
+    content.get(..byte).unwrap_or(content).chars().count()
+}
+
+/// Where a caret is: how many characters are before it, and whether it is at the one before it, see [`is_upstream`]
+type Caret = (usize, bool);
+
+/// Where a caret is after going to the left or right by one character, as people see it, whichever way the
+/// text goes there. At the end of a text, that is the next one.
+fn go_aside<'a>(
+    all: &[Entity],
+    texts: &'a Query<Laid>,
+    at: usize,
+    (index, was_upstream): Caret,
+    is_right: bool,
+) -> Option<(&'a str, Caret)> {
+    let text = texts.get(all[at]).ok()?;
+    let layout = text.2.buffer();
+    let byte = byte_of(content(&text), index);
+    let old = Cursor::from_byte_index(layout, byte, affinity(was_upstream));
+    let new = match is_right {
+        true => old.next_visual(layout),
+        false => old.previous_visual(layout),
+    };
+    if new != old {
+        let caret = (
+            count_to(content(&text), new.index()),
+            is_upstream(layout, new),
+        );
+        return Some((text.0.id.as_deref()?, caret));
+    }
+    // To the next one in the order that they are read
+    let is_forwards = is_right != layout.is_rtl();
+    let next = match is_forwards {
+        true => at.checked_add(1),
+        false => at.checked_sub(1),
+    };
+    let Some(next) = next.filter(|n| *n < all.len()) else {
+        return Some((text.0.id.as_deref()?, (index, was_upstream)));
+    };
+    let text = texts.get(all[next]).ok()?;
+    let index = match is_forwards {
+        true => 0,
+        false => content(&text).chars().count(),
+    };
+    Some((text.0.id.as_deref()?, (index, false)))
 }
 
 /// Which line of a text a character is in
@@ -713,9 +795,10 @@ fn answer_requests(
             TextRequest::Hit { seq, point, .. } => {
                 let found = hit(&all, &texts, *point);
                 emitter.frame(|em| match found {
-                    Some((id, index)) => {
-                        byo::byo_write!(em, .text-hit {*seq} target={id} index={index.to_string()})
-                    }
+                    Some((id, (index, is_upstream))) => byo::byo_write!(em,
+                        .text-hit {*seq} target={id} index={index.to_string()}
+                            if is_upstream { upstream }
+                    ),
                     None => byo::byo_write!(em, .text-hit {*seq} error="not-found"),
                 });
             }
@@ -725,11 +808,25 @@ fn answer_requests(
                 index,
                 way,
                 x,
+                is_upstream,
                 ..
             } => {
                 let height = root.and_then(|r| nodes.get(r).ok()).map(|n| n.size().y);
                 let from = id_map.get_entity(text);
                 let from = from.and_then(|e| all.iter().position(|a| *a == e));
+                if let Way::Side(is_right) = *way {
+                    let found = from.and_then(|from| {
+                        go_aside(&all, &texts, from, (*index, *is_upstream), is_right)
+                    });
+                    emitter.frame(|em| match found {
+                        Some((id, (index, is_upstream))) => byo::byo_write!(em,
+                            .text-move {*seq} target={id} index={index.to_string()}
+                                if is_upstream { upstream }
+                        ),
+                        None => byo::byo_write!(em, .text-move {*seq} error="not-found"),
+                    });
+                    continue;
+                }
                 let found = from.and_then(|from| {
                     let height = height.unwrap_or(0.0);
                     go(&all, &texts, from, *index, *way, *x, height)
@@ -748,8 +845,8 @@ fn answer_requests(
 
 /// The text that is closest to a point, and the number of characters before it. Clicks next to a
 /// line or behind its end count, too.
-fn hit<'a>(all: &[Entity], texts: &'a Query<Laid>, point: Vec2) -> Option<(&'a str, usize)> {
-    let mut closest: Option<(f32, &str, usize)> = None;
+fn hit<'a>(all: &[Entity], texts: &'a Query<Laid>, point: Vec2) -> Option<(&'a str, Caret)> {
+    let mut closest: Option<(f32, &str, Caret)> = None;
     for text in all.iter().filter_map(|e| texts.get(*e).ok()) {
         let (object, _, block, node, transform) = text;
         let point = point / node.inverse_scale_factor;
@@ -796,8 +893,9 @@ fn go<'a>(
         Way::Edge(is_end) => {
             let x = if is_end { f32::MAX } else { f32::MIN };
             let x = x / 4.0;
-            return Some((id(&text)?, index_in_line(&text, line, x), here, false));
+            return Some((id(&text)?, index_in_line(&text, line, x).0, here, false));
         }
+        Way::Side(_) => return None,
         Way::Lines(count) => count,
         Way::Page(count) => {
             let lines = (height / caret.height().max(1.0)).floor() as isize - 1;
@@ -834,7 +932,7 @@ fn go<'a>(
     }
     let point = Vec2::new(goal / scale, text.4.translation.y);
     let x = to_window(&text).inverse().transform_point2(point).x;
-    Some((id(&text)?, index_in_line(&text, line, x), goal, is_end))
+    Some((id(&text)?, index_in_line(&text, line, x).0, goal, is_end))
 }
 
 #[cfg(test)]

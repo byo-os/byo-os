@@ -425,7 +425,7 @@ pub fn setup_io(
             #observe seat,keyboard,pointer,ime,buffer,drag,appearance,shortcut
             #observe hold,drag-watcher
             #observe font,font-library,skin,palette,key-bindings,display-settings
-            #observe virtual-screen,screen-copy,screen-settings
+            #observe virtual-screen,screen-copy,screen-settings,screen-inset
             #observe screen-orientation,orientation-sensor,screen-edge
             #handle view?measure,text?measure,layer?measure,window?measure,lock?measure
             #handle view?frame,layer?frame,window?frame,lock?frame

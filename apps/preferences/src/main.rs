@@ -16,6 +16,9 @@ mod gallery;
 mod hardware;
 mod home;
 mod keys;
+#[allow(dead_code)]
+#[path = "../../../services/keyboard/src/layouts.rs"]
+mod layouts;
 mod looks;
 mod matching;
 mod mini;
@@ -28,6 +31,7 @@ mod pointer;
 mod privacy;
 mod programs;
 mod saver;
+mod screen_keys;
 mod screens;
 mod settings;
 mod sheet;
@@ -678,7 +682,8 @@ impl App {
             || matches!(name, privacy::SANDBOXES | pages::GENERAL | pages::WORKSPACE);
         if self.look.id.is_none() && !is_from_others && name != "about" {
             let text = "Settings aren’t available because byo-settings isn’t running";
-            return page.text("nobody", text, "text-sm text-fg-muted");
+            // The page before is there, too.
+            return page.text(&format!("nobody-{name}"), text, "text-sm text-fg-muted");
         }
         match name {
             "looks" => {
@@ -727,7 +732,7 @@ impl App {
                     keys::draw(&self.keys.props, page);
                 }
             }
-            pages::SCREEN_KEYS => home::draw_keyboard(&self.settings, page),
+            pages::SCREEN_KEYS => screen_keys::draw(&self.settings, &self.typing, page),
             pages::INPUT => {
                 self.typing.draw(page);
                 self.components.draw_used("Keyboard", page);
@@ -1060,6 +1065,7 @@ impl App {
             || home::event(kind, id, props, &mut self.settings, out)
             || self.gallery.event(kind, id)
             || saver::event(kind, id, props, &mut self.settings, out)
+            || screen_keys::event(kind, id, props, &mut self.settings, out)
             || desktop::event(kind, id, props, &self.files, &mut self.settings, out)
             || dock::event(kind, id, props, &mut self.settings, out)
             || self.lists.event(kind, id, props, &mut self.settings, out)

@@ -303,7 +303,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 165] = [
+pub static SETTINGS: [Setting; 176] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -367,11 +367,22 @@ pub static SETTINGS: [Setting; 165] = [
     (SPELLING, "spell-add-r", "Spelling languages", "of the dictionary"),
     (SPELLING, "dictionaries-more-r", "Spelling dictionaries", "for the download install languages hunspell"),
     (SCREEN_KEYS, "screen-keys-show-r", "On-screen keyboard", "show touch virtual phone tablet"),
-    (SCREEN_KEYS, "screen-keys-layout-r", "On-screen keyboard layout", "language qwerty azerty qwertz add"),
+    (SCREEN_KEYS, "screen-keys-layout-r", "Add on-screen keyboard", "layout language qwerty azerty qwertz dvorak japanese chinese korean"),
     (SCREEN_KEYS, "screen-keys-size-r", "On-screen key size", "keyboard larger smaller"),
     (SCREEN_KEYS, "screen-capitals-r", "Auto-capitalization", "capital letters sentences on-screen keyboard shift"),
     (SCREEN_KEYS, "screen-full-stops-r", "Period shortcut", "full stop double tap space twice on-screen keyboard"),
     (SCREEN_KEYS, "screen-previews-r", "Character previews", "pop up letters keys on-screen keyboard"),
+    (SCREEN_KEYS, "screen-place-r", "On-screen keyboard position", "one hand left right split floating landscape"),
+    (SCREEN_KEYS, "screen-suggestions-r", "Suggestions while typing", "words predictive completions on-screen keyboard"),
+    (SCREEN_KEYS, "screen-corrections-r", "Auto-correction", "autocorrect typos mistakes on-screen keyboard"),
+    (SCREEN_KEYS, "screen-swipe-r", "Slide to type", "swipe glide gesture on-screen keyboard"),
+    (SCREEN_KEYS, "screen-phrases-r", "Suggest phrases", "predict sentences words ai language model on-screen keyboard"),
+    (SCREEN_KEYS, "screen-smart-punctuation-r", "Smart punctuation", "quotes dashes on-screen keyboard"),
+    (SCREEN_KEYS, "screen-number-row-r", "Number row", "digits on-screen keyboard"),
+    (SCREEN_KEYS, "screen-modifiers-r", "On-screen modifier keys", "control option command escape tab terminal code"),
+    (SCREEN_KEYS, "screen-sounds-r", "Key clicks", "sound of the on-screen keyboard"),
+    (SCREEN_KEYS, "screen-haptics-r", "Vibration of the on-screen keyboard", "haptics haptic feedback touch"),
+    (SCREEN_KEYS, "screen-stickers-r", "Stickers", "on-screen keyboard pictures"),
     (SCREEN_KEYS, "screen-panel-r", "Show keyboard panel", "on-screen virtual desktop mouse window accessibility"),
     (SCREEN_KEYS, "screen-function-keys-r", "Function keys", "f1 f12 escape on-screen keyboard panel"),
     (INPUT, "source-add-r", "Input languages", "for typing input method layout japanese chinese korean"),

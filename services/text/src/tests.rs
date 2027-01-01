@@ -1126,3 +1126,48 @@ fn whoever_shows_a_field_can_edit_its_text() {
     has(&out, "-view app_-f-line");
     has(&out, "value=new");
 }
+
+#[test]
+fn left_and_right_are_for_the_eye() {
+    // All of it is read from the right.
+    let mut t = Test::new("default-value=\"אבג\" events=\"input,selection\"");
+    t.event("focus", "");
+    t.event("keydown", "key=Home");
+    has(&t.event("keydown", "key=ArrowLeft"), "marks=\"1 bg-fg\"");
+    has(&t.event("keydown", "key=ArrowRight"), "marks=\"0 bg-fg\"");
+    // One can also ask for the order of the text.
+    has(
+        &t.send(".move app_-f-root to=forward seat=c:s"),
+        "marks=\"1 bg-fg\"",
+    );
+    has(
+        &t.send(".move app_-f-root to=right seat=c:s"),
+        "marks=\"0 bg-fg\"",
+    );
+
+    // Both: only the compositor knows.
+    let mut t = Test::new("default-value=\"abc אבג def\" events=\"input,selection\"");
+    t.event("focus", "");
+    t.event("keydown", "key=Home");
+    let out = t.event("keydown", "key=ArrowRight");
+    has(&out, "text=text:app_-f-t0 index=0 by=character to=right");
+    has_not(&out, "!ack keydown");
+    let out = t.send(".text-move 0 target=text:app_-f-t0 index=7 upstream");
+    has(&out, "marks=\"7 bg-fg upstream\"");
+    has(&out, "!ack keydown");
+    let out = t.event("keydown", "key=ArrowRight");
+    has(&out, "index=7 by=character to=right upstream");
+    t.send(".text-move 1 target=text:app_-f-t0 index=6");
+    // It stays at what someone types.
+    has(
+        &t.event("textinput", "text=ה"),
+        "marks=\"7 bg-fg upstream\"",
+    );
+    has(
+        &t.send(".move app_-f-root to=backward seat=c:s"),
+        "marks=\"6 bg-fg\"",
+    );
+    // Words are as in the paragraph, which begins at the left.
+    let out = t.event("keydown", "key=ArrowRight mod-ctrl");
+    has_not(&out, "?text-move");
+}

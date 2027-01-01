@@ -138,16 +138,26 @@ fn decode(aff: &[u8], dic: &[u8]) -> (String, String) {
     (text(aff), text(dic))
 }
 
-fn read(path: &PathBuf) -> Option<Language> {
+/// What is in the `.aff` and `.dic` files of a dictionary
+fn texts(path: &PathBuf) -> Option<(String, String)> {
     let files =
         std::fs::read(path.with_extension("aff")).and_then(|a| Ok((a, std::fs::read(path)?)));
-    let (aff, dic) = match files {
-        Ok((aff, dic)) => decode(&aff, &dic),
+    match files {
+        Ok((aff, dic)) => Some(decode(&aff, &dic)),
         Err(e) => {
             tracing::warn!("can't read {}: {e}", path.display());
-            return None;
+            None
         }
-    };
+    }
+}
+
+/// The same for the first of some languages that there is a dictionary for, such as `en_US`. This takes a while.
+pub fn files_of(languages: &[String]) -> Option<(String, String)> {
+    texts(choose(languages, &installed(&folders())).first()?)
+}
+
+fn read(path: &PathBuf) -> Option<Language> {
+    let (aff, dic) = texts(path)?;
     let mut counts: HashMap<u32, usize> = HashMap::new();
     let mut total = 0;
     for c in dic.lines().skip(1).filter_map(|l| l.chars().next()) {

@@ -36,6 +36,11 @@ pub enum AnimatableProp {
     Top,
     Bottom,
     FlexBasis,
+    // What is covered (`safe-area`), for all that is inside
+    SafeTop,
+    SafeRight,
+    SafeBottom,
+    SafeLeft,
     // View colors (Color)
     BackgroundColor,
     BorderColor,
@@ -94,6 +99,14 @@ pub const TRANSFORM_3D_PROPS: &[AnimatableProp] = &[
     AnimatableProp::ScaleX,
     AnimatableProp::ScaleY,
     AnimatableProp::ScaleZ,
+];
+
+/// The edges of a safe area, in the order of [`SafeArea::edges`](crate::style::safe::SafeArea)
+pub const SAFE_AREA_PROPS: [AnimatableProp; 4] = [
+    AnimatableProp::SafeTop,
+    AnimatableProp::SafeRight,
+    AnimatableProp::SafeBottom,
+    AnimatableProp::SafeLeft,
 ];
 
 /// Specifies which properties a transition rule applies to.
@@ -525,6 +538,7 @@ pub fn parse_property_name(s: &str) -> Option<TransitionProperty> {
             AnimatableProp::MarginBottom,
             AnimatableProp::MarginLeft,
         ],
+        "safe-area" => SAFE_AREA_PROPS.to_vec(),
         "border-width" => vec![
             AnimatableProp::BorderWidthTop,
             AnimatableProp::BorderWidthRight,

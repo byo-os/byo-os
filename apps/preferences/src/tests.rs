@@ -1864,14 +1864,64 @@ fn a_phone() {
 #[test]
 fn the_keyboard_on_the_screen() {
     let mut t = Test::with_settings();
-    has(&t.send("!activate 0 to-screen-keys"), "+select screen-add");
+    // What there is without anyone having chosen it is in the list as well.
+    let out = t.send("!activate 0 to-screen-keys");
+    has(&out, "+select screen-add");
+    has(
+        &out,
+        "+form-row screen-layout-en-row label=\"English (US)\"",
+    );
+    let out = t.send("!press 0 screen-remove-en");
+    assert!(!out.contains(".set"), "{out}");
     let out = t.send("!change 0 screen-add value=de");
-    has(&out, ".set set-keyboard-layouts value=de");
+    has(&out, ".set set-keyboard-layouts value=\"en de\"");
     has(&out, "+button screen-remove-de");
+    let order = "screen-layout-de-row\\nscreen-layout-en-row\\nscreen-keys-layout-r-row";
+    let out = t.send(&format!(
+        "!reorder 0 screen-layouts order=\"{order}\" item=screen-layout-de-row"
+    ));
+    has(&out, ".set set-keyboard-layouts value=\"de en\"");
+    has(&t.send("!press 0 screen-remove-en"), "value=de");
     let out = t.send("!change 0 screen-add value=en !press 0 screen-remove-de");
     has(&out, ".set set-keyboard-layouts value=\"de en\"");
-    has(&out, ".set set-keyboard-layouts value=en");
-    has(&t.send("!press 0 screen-remove-en"), "value=auto");
+    has(&out, ".set set-keyboard-layouts value=auto");
+    let out = t.send("!change 0 screen-add value=pt-br !press 0 screen-remove-pt-br");
+    has(&out, "full=ABNT2");
+    // Other places for the letters, or a few large keys
+    let out = t.send("!change 0 screen-keys-of-en value=dvorak");
+    has(&out, ".set set-keyboard-layouts value=en+dvorak");
+    let out = t.send("!change 0 screen-keys-of-en value=pad");
+    has(&out, ".set set-keyboard-layouts value=auto");
+    has(&out, ".set set-keyboard-pads value=en");
+    has(&out, "opt-keyboard-pad-typing");
+    has(
+        &t.send("!press 0 screen-forget"),
+        ".forget keyboard:screen-keys",
+    );
+    // Without Latin letters, English is there as well.
+    let out = t.send("!change 0 screen-add value=ru !press 0 screen-remove-en");
+    has(&out, ".set set-keyboard-layouts value=ru");
+    has(&out, "Always there for addresses");
+    // Those of `byo-input` are in the same list.
+    let out =
+        t.send("+input-methods i:all available=\"abc=ABC\\njapanese=Japanese\" missing=Japanese");
+    has(&out, "japanese=Japanese");
+    let out = t.send("!change 0 screen-add value=japanese");
+    has(
+        &out,
+        ".set set-input-sources value=\"abc\\njapanese\" type=list",
+    );
+    has(&out, "+form-row screen-source-japanese-row");
+    has(&t.send("!press 0 screen-fetch"), ".fetch i:all");
+    let order = "screen-source-japanese-row\\nscreen-layout-ru-row";
+    let out = t.send(&format!(
+        "!reorder 1 screen-layouts order=\"{order}\" item=screen-layout-ru-row"
+    ));
+    has(&out, ".set set-input-sources value=\"japanese\\nabc\"");
+    has(
+        &t.send("!press 0 screen-remove-ru"),
+        ".set set-input-sources value=japanese",
+    );
     let out = t.send("!change 0 opt-keyboard-previews checked=false");
     has(&out, ".set set-keyboard-previews value=false");
     let out = t.send("!change 1 opt-keyboard-panel checked=true");
@@ -1952,4 +2002,14 @@ fn pages_have_an_address() {
     let out = t.send("!navigate 1 nav route=\"/nothing\"");
     has_not(&out, "handled=true");
     assert_eq!(t.0.route(), "/general");
+}
+
+/// Each page is there together with the one before.
+#[test]
+fn a_page_before_anyone_has_said_something() {
+    let (out, take) = test_out();
+    let mut app = App::new(out);
+    app.go_to_address("byo-settings:screen-keys");
+    app.open(None);
+    has(&take(), "+text nobody-screen-keys");
 }

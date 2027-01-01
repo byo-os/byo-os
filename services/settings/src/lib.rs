@@ -56,7 +56,8 @@ fn usual_device(screen: &Screen) -> Option<&'static str> {
     }
     // Old monitors show 640 × 480. Phones have their display built in, and it is high.
     let is_monitor = screen.mode.is_some() && !screen.key().starts_with("dsi") && screen.is_wide();
-    let is_small = screen.place.width.min(screen.place.height) < PHONE_WIDTH;
+    let whole = screen.whole();
+    let is_small = whole.width.min(whole.height) < PHONE_WIDTH;
     (is_small && !is_monitor).then_some("phone")
 }
 

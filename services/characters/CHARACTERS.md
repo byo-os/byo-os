@@ -16,6 +16,7 @@ characters, have a frame with their short name or code. Combining marks are on a
 |---|---|
 | `category` | the ID of one, `emoji-smileys` by default, see below |
 | `text` | something to search for. If it isn't empty, `category` doesn't matter |
+| `sideways` | the IDs of categories, separated by commas, which are next to each other then, and scroll to the side as on phones. `a+b` has two of them under one title. `!navigate` says which one is at the left, and `.navigate` scrolls there |
 | `size` | of a cell in pixels, from 24 to 160, 48 by default |
 | `picks` | one click is enough for `!open`, and the character counts as used, for a panel or keyboard to choose from |
 | `can-share` | the menu of a character has “Share…”, and the app gets `!share` |
