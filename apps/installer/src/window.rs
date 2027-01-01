@@ -644,15 +644,26 @@ impl App {
                     self.choices.keyboard = keyboard;
                 }
             }
-            ("target", "change") => self.choices.target = value.parse().unwrap_or(usize::MAX),
-            ("files", "change") => self.choices.files = Files::parse(value),
+            // These only show what we say.
+            ("target", "change") => {
+                self.choices.target = value.parse().unwrap_or(usize::MAX);
+                self.page(|page| page.patch("radio-group", id, &[val("value", value)]));
+            }
+            ("files", "change") => {
+                self.choices.files = Files::parse(value);
+                self.page(|page| page.patch("select", id, &[val("value", value)]));
+            }
             ("encrypt", "change") => {
                 self.choices.is_encrypted = get(props, "checked") == Some("true");
                 // There are two more rows.
                 self.show();
                 return true;
             }
-            ("logs-in", "change") => self.choices.logs_in = get(props, "checked") == Some("true"),
+            ("logs-in", "change") => {
+                self.choices.logs_in = get(props, "checked") == Some("true");
+                let checked = val("checked", self.choices.logs_in.to_string());
+                self.page(|page| page.patch("switch", id, &[checked]));
+            }
             ("ask-install", "press") => {
                 let is_sure = Answer::of(props).button == "install";
                 self.page(|page| page.remove("alert", "ask-install"));
