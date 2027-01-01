@@ -140,7 +140,7 @@ pub fn equivalents(name: &str) -> Vec<String> {
             .skip(1)
             .map(str::to_owned)
             .collect(),
-        false => of(name).into_iter().map(Into::into).collect(),
+        false => of(name),
     };
     // Those of the other libraries for the same symbol of ours
     let ours = match name.starts_with("sf:") {
