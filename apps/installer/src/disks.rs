@@ -194,7 +194,11 @@ pub fn read(json: &str) -> Result<Vec<Disk>, String> {
             table: text(d, "pttype"),
             is_removable: is(d, "rm") || is(d, "hotplug"),
             is_read_only: is(d, "ro"),
-            is_used: is_used(d) || has_owner(d) || parts.iter().any(|p| p.is_used),
+            // Only partitions are unmounted, so one without them, such as some sticks, can't be used while someone has it open.
+            is_used: is_used(d)
+                || has_owner(d)
+                || mounts(d).next().is_some()
+                || parts.iter().any(|p| p.is_used),
             parts,
         }
     };
@@ -265,7 +269,12 @@ pub mod tests {
                 "{place}"
             );
         }
+        // Without partitions
+        let stick = r#"{"blockdevices":[{"path":"/dev/sdc","type":"disk","size":42949672960,"fstype":"vfat",
+            "mountpoints":["/run/media/live/Photos"]}]}"#;
+        assert_eq!(read(stick).unwrap()[0].problem(), Some("In use"));
     }
+
     #[test]
     fn what_there_is() {
         let all = read(LSBLK).unwrap();
