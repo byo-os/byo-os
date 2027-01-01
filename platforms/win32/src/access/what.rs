@@ -59,6 +59,7 @@ impl Is {
             "slider" => Self::Slider,
             "stepper" => Self::Stepper,
             "progress-bar" => Self::Progress,
+            "tabs" => Self::Tabs,
             _ => Self::Group,
         })
     }
@@ -336,7 +337,7 @@ pub fn shows(state: &State, id: NodeId) -> Option<Shows> {
             }
             Is::Row if can_close(props) => Some(Shows::Expanded(!props.has("collapsed"))),
             Is::Row => Some(Shows::Selected(props.has("selected"))),
-            Is::Group => {
+            Is::Group | Is::Tabs => {
                 let choices = props.choices();
                 let chosen = choices.iter().position(|(own, _)| Some(*own) == value);
                 chosen.map(Shows::Chosen)

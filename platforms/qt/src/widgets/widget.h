@@ -183,6 +183,7 @@ std::unique_ptr<Widget> makeSourceItem(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeCheckbox(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeRadioGroup(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeSegmented(NodeId id, WidgetHost *host);
+std::unique_ptr<Widget> makeTabs(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeSelect(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeSlider(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeStepper(NodeId id, WidgetHost *host);

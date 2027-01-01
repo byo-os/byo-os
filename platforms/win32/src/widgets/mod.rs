@@ -11,6 +11,7 @@ mod select;
 mod slider;
 mod source_item;
 mod stepper;
+mod tabs;
 mod text_frame;
 mod tool;
 
@@ -324,6 +325,7 @@ fn kind(name: &str) -> Option<Kind> {
         "slider" => kind!(slider),
         "source-item" => kind!(source_item),
         "stepper" => kind!(stepper),
+        "tabs" => kind!(tabs),
         "text-frame" => kind!(text_frame),
         _ => None,
     }
@@ -350,6 +352,7 @@ const NEEDED: &[(&str, &Needed)] = &[
     ("checkbox", &[(Class::Button, 3, 1), (Class::Button, 3, 9)]),
     ("radio-group", &[(Class::Button, 2, 5)]),
     ("segmented", &[(Class::Toolbar, 1, 5)]),
+    ("tabs", &[(Class::Tab, 1, 1), (Class::Tab, 1, 3)]),
     ("select", &[(Class::Combobox, 6, 1)]),
     (
         "slider",

@@ -142,7 +142,10 @@ pub fn common(widget: &'static str, props: &HashMap<String, String>) -> Vec<Prop
     for name in ["label", "aria-label", "tooltip"] {
         all.extend(text(props, name).map(|value| Prop::val(name, value)));
     }
-    if matches!(widget, "radio-group" | "segmented" | "select" | "stepper") {
+    if matches!(
+        widget,
+        "radio-group" | "segmented" | "tabs" | "select" | "stepper"
+    ) {
         hide_label(&mut all);
     }
     let size = text(props, "size").filter(|s| matches!(s.as_str(), "sm" | "lg" | "xl"));
@@ -305,6 +308,7 @@ fn button(state: &ControlState) -> Vec<Prop> {
         ),
         ("focused", classes.split_whitespace().any(|c| c == RING)),
         ("opens-menu", toolbar::opens_menu(state)),
+        ("toggles", state.props.contains_key("toggles")),
     ] {
         all.extend(is_so.then(|| Prop::flag(name)));
     }

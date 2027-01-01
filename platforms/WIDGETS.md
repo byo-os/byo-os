@@ -65,21 +65,22 @@ it has the focus.
 | `switch` | `label`, `checked` | `!change checked=` |
 | `radio-group` | `options`, `value` (none is chosen without it), `inline`: next to each other | `!change value=` |
 | `segmented` | `options`, `value` | `!change value=` |
-| `select` | `options`, `value`, `placeholder` if there is no `value`, `icons` (a line for each option that isn't a separator, which can be empty, or a picture such as `$img(3)`), `width` | `!change value=`. The menu is up to the widget, nobody is told about it |
+| `tabs` | The same: only the row of them. The pages are ours, and begin 2 px above its end, so the tab that is chosen can cover the line around them. Without it, they are `segmented`, as they look the same on many platforms | `!change value=` |
+| `select` | `options`, `value`, `placeholder` if there is no `value`, `icons` (a line for each option that isn't a separator, which can be empty, or a picture such as `$img(3)`), `width`, `variant=bubble` in a toolbar | `!change value=`. The menu is up to the widget, nobody is told about it |
 | `slider` | `min`, `max`, `value`, `step` (any value with `0`), `label` above it at the start, `text` above it at the end, `mark` (a value with a line), `ticks` (how many lines, evenly), `from` (it is filled from this value instead of `min`) | `!input value=` while it is dragged, then `!change value=` once. Send values as they are: the daemon rounds them to steps, and has `mark` attract them |
 | `stepper` | `value`, `text` (what is shown between or next to the buttons, with its unit; nothing without it), `min` and `max` (no limit without them), `step` | `!change value=`, each time. If it can't hold a button down by itself, it sends one after 400 ms, and then every 60 ms |
 | `progress-bar` | `value` from 0 to 1 (nobody knows how far it is without it), `label` above it at the start, `detail` above it at the end, `state`: `paused` or `error` | |
 
 `!press` for a `checkbox` or `switch` also works, and turns it over, for a platform that only says that.
 
-A `segmented` with too many options for a phone comes as `widget=select` if that is in `types`.
+A `segmented` or `tabs` with too many options for a phone comes as `widget=select` if that is in `types`.
 
 ### What we still draw
 
 These are always views, also if `button` is in `types`:
 
-- buttons with `variant=row`, and those with `variant=bubble` unless `bubble` is in `types`, as well as a `select` with `variant=bubble`
-- `share-bar`, `tabs`, `tab-view`, `list-view`, `grid-view`, `scroll-view`, `form-group` and `form-row`
+- buttons with `variant=row`, and those with `variant=bubble` unless `bubble` is in `types`
+- `share-bar`, the pages of `tabs`, `tab-view`, `list-view`, `grid-view`, `scroll-view`, `form-group` and `form-row`
 
 Ordinary controls *in* these, such as a `switch` in a `form-row` or a `button` in an item of a list, are widgets. So a backend has to scroll, cut off and hide them with what they are in.
 
@@ -112,7 +113,7 @@ If `toolbar` is in `types`:
 |---|---|---|
 | `toolbar` | `title` and `back`: what is at the start while a `navigation-view` has only space for one page, and that one can go back. Only if `toolbar-title` is in `types`, as they are in the row otherwise. `solid`: it is on top of a picture | `!back` |
 | `button-group` | `toolbar`, `label`, `separators`, `disabled`, `solid`, and `caption` if its `label` is to be seen below it. Most platforms draw nothing for it | |
-| `button` with the flag `toolbar` | `icon`, `label`: with both, one only sees the icon, and the label is for screen readers and the `tooltip`. `caption`: the label is below it. `selected`: it stays down, as what it is about is there. `spot` in a group: `first`, `middle`, `last` or `only`, and `navigation` if all in there go back or forward. `overflow`: it shows what there was no space for. `tone`: `accent`, `danger` or `quiet`. `solid`. `opens-menu` | `!press` |
+| `button` with the flag `toolbar` | `icon`, `label`: with both, one only sees the icon, and the label is for screen readers and the `tooltip`. `caption`: the label is below it. `selected`: it stays down, as what it is about is there. `spot` in a group: `first`, `middle`, `last` or `only`, and `navigation` if all in there go back or forward. `overflow`: it shows what there was no space for. `tone`: `accent`, `danger` or `quiet`. `solid`. `opens-menu`. `toggles`: it shows and hides a sidebar, so it can be above that | `!press` |
 
 Everything in the row that is none of these is a view with what the app has there, such as a title or a field to search in. Things have an `order`, and are `hidden` if there isn't enough space for them, for which the daemon
 goes by the width of the row. So a backend that puts them into a toolbar of its own also has to place the row.
@@ -255,7 +256,6 @@ Each direct child of one of the following is an *island*, with `slot=<name>` tha
 | `widget` | Props | Islands | Events |
 |---|---|---|---|
 | `dialog` | `title`, `parent` (the window that it is about), `modal` | `content`, and `confirm`, `cancel`, `danger`, `extra` with only buttons in them. The backend can place these islands, or make buttons of its own from each `native` with `widget=button` in them, and send `!press` for that object | `!cancel`: Escape, or closed in another way. It stays until the object is gone |
-| `tabs` | `options`, `value` | one for each option, with its value as `slot`. All exist, one is shown | `!change value=` |
 | `list-view` | `count`, `selected` (ranges such as `0-2 5`), `multiple`, `item-size` | the items that there are, with their number as `slot` | `!range from= to=`: which ones are needed. `!select selected=`, `!open item=` |
 | `scroll-view` | `direction`, `scroll-x`, `scroll-y`, `refreshing` | `content` | `!scroll scroll-x= scroll-y=`, `!refresh` |
 

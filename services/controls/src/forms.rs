@@ -302,7 +302,7 @@ impl Form {
     }
 
     fn draw(&self, em: &mut Em) -> io::Result<()> {
-        if let Some(widget) = self.native {
+        if let Some(widget) = self.native.filter(|_| self.kind != "tabs") {
             return em.upsert("native", &self.part("root"), &self.native_props(widget));
         }
         match self.kind.as_str() {
@@ -596,6 +596,9 @@ impl Form {
     }
 
     fn draw_tab_bar(&self, em: &mut Em) -> io::Result<()> {
+        if let Some(widget) = self.native {
+            return em.upsert("native", &self.part("bar"), &self.native_props(widget));
+        }
         match self.is_themed {
             _ if self.is_menu => self.draw_menu(em, ""),
             true => self.draw_folders(em),
@@ -1229,7 +1232,9 @@ impl Forms {
                 form.is_pressed = false;
             }
             ("focus" | "blur", _) => form.has_focus = kind == "focus",
-            ("press" | "change", "root") if form.native.is_some() => value = form.wanted(props),
+            ("press" | "change", "root" | "bar") if form.native.is_some() => {
+                value = form.wanted(props)
+            }
             ("activate", part) => {
                 let index = part.strip_prefix("pick").and_then(|i| i.parse().ok());
                 let chosen = index.and_then(|i: usize| form.offered.get(i));
@@ -1392,7 +1397,7 @@ impl Forms {
 impl Form {
     /// Draw it again, after the theme has changed how it is made, and remove what only the other way needs.
     fn draw_differently(&self, em: &mut Em) -> io::Result<()> {
-        if self.native.is_some() {
+        if self.native.is_some() && self.kind != "tabs" {
             return Ok(());
         }
         if self.kind == "tabs" {
@@ -1401,6 +1406,9 @@ impl Form {
             em.patch("view", &self.part("top"), &top)?;
         }
         self.draw_again(em)?;
+        if self.native.is_some() {
+            return Ok(());
+        }
         if self.kind == "switch" {
             let (kind, gone) = match self.is_pair() {
                 true => ("view", ["track"].as_slice()),

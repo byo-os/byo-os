@@ -18,6 +18,10 @@ impl Form {
             "radio-group" => "radio-group",
             "segmented" if self.is_menu => "select",
             "segmented" => "segmented",
+            "tabs" if self.is_menu => "select",
+            // On some platforms, both are the same.
+            "tabs" if native.has("tabs") => "tabs",
+            "tabs" => "segmented",
             "stepper" => "stepper",
             "progress-bar" => "progress-bar",
             _ => return None,
@@ -27,6 +31,11 @@ impl Form {
 
     pub(super) fn native_props(&self, widget: &'static str) -> Vec<Prop> {
         let mut props = common(widget, &self.props);
+        if self.kind == "tabs" {
+            // Its own is for all of it, with the pages.
+            props.retain(|p| p.key() != "class");
+            props.push(Prop::val("class", "max-w-full min-w-0 shrink-0"));
+        }
         let amount = |name: &'static str, value: f64| Prop::val(name, show(value));
         match self.kind.as_str() {
             "switch" => props.extend(self.is_on().then(|| Prop::flag("checked"))),
@@ -106,7 +115,7 @@ impl Forms {
                 (form.is_open, form.is_pressed) = (false, false);
                 (form.hover, form.room) = (None, None);
                 form.native = widget;
-                form.draw(em)?;
+                form.draw_again(em)?;
                 form.set_sweep(em, has_swept)?;
             }
             Ok(())

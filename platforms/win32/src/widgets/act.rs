@@ -302,6 +302,7 @@ impl Widgets {
                 let all = segmented::places(d).into_iter();
                 all.map(|(x, width)| [x, 0, width, d.size[1]]).collect()
             }
+            Some("tabs") => tabs::places(d),
             _ => Vec::new(),
         });
         places.unwrap_or_default()

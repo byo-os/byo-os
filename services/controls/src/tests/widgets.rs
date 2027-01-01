@@ -87,8 +87,12 @@ fn some_buttons_are_still_drawn() {
     t.send("?expand 0 app:g kind=button-group");
     let out = t.send("?expand 1 app:x kind=button label=A in=app:g");
     has_not(&out, "+native ");
+    // Each platform knows what they look like in a toolbar.
     let out = t.send("?expand 2 app:m kind=select options=a variant=bubble");
-    has_not(&out, "+native ");
+    has(
+        &out,
+        "+native app_-m-root widget=select options=\"a=a\" variant=bubble",
+    );
 }
 
 #[test]
@@ -169,6 +173,26 @@ fn controls_with_options() {
     let out = t.send("!change 2 app_-s-root value=b");
     has(&out, "!change 2 app:s value=b");
     has(&out, "value=a");
+}
+
+#[test]
+fn tabs_have_a_bar_of_the_platform_and_pages_of_ours() {
+    let mut t = on_a_platform();
+    let tabs = "kind=tabs class=w-full options=\"a=First\\nb\"";
+    let out = t.send(&format!("?expand 0 app:t {tabs}"));
+    has(&out, "+view app_-t-root");
+    has(
+        &out,
+        "+native app_-t-bar widget=segmented class=\"max-w-full min-w-0 shrink-0\"",
+    );
+    let out = t.send("!change 0 app_-t-bar value=b");
+    has(&out, "!change 0 app:t value=b");
+    has(&out, "@view app_-t-page0 class=hidden");
+    has(&t.send("+native-widgets host:w types=tabs"), "widget=tabs");
+    // Outside of an expansion, there are no slots.
+    let out = t.send("+native-widgets host:w types=button");
+    has(&out, "+view app_-t-bar");
+    has_not(&out, "::");
 }
 
 #[test]

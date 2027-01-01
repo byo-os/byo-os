@@ -1,8 +1,9 @@
-// Those that show all their options: `radio-group` and `segmented`
+// Those that show all their options: `radio-group`, `segmented` and `tabs`
 #include "widget.h"
 
 #include <QGuiApplication>
 #include <QSizePolicy>
+#include <QTabBar>
 
 namespace {
 
@@ -194,7 +195,89 @@ private:
     }
 };
 
+/// The row of a `QTabBar`. The pages are ours, and begin where the style says that the tabs cover them.
+class Tabs : public Options {
+public:
+    using Options::Options;
+
+    Wanted wanted() const override
+    {
+        QSize all(0, 0);
+        for (int i = 0; i < optionCount(); ++i) {
+            const QSize one = sizeOf(i);
+            all = {all.width() + one.width(), qMax(all.height(), one.height())};
+        }
+        return {all, {}};
+    }
+
+    QRect optionRect(int which) const override
+    {
+        int x = 0;
+        for (int i = 0; i < which; ++i)
+            x += sizeOf(i).width();
+        const QRect rect(x, 0, sizeOf(which).width(), size().height());
+        return QStyle::visualRect(QGuiApplication::layoutDirection(), QRect(QPoint(), size()), rect);
+    }
+
+protected:
+    void paint(QPainter &painter) override
+    {
+        painter.setFont(font(LIKE));
+        // The one that is chosen covers those next to it.
+        for (const bool isFront : {false, true}) {
+            for (int i = 0; i < optionCount(); ++i) {
+                if (isOptionOn(i) != isFront)
+                    continue;
+                const QStyleOptionTab option = look(i, optionRect(i));
+                style()->drawControl(QStyle::CE_TabBarTab, &option, &painter);
+            }
+        }
+    }
+
+private:
+    static constexpr const char *LIKE = "QTabBar";
+
+    QStyleOptionTab look(int i, const QRect &rect) const
+    {
+        QStyleOptionTab option;
+        init(option, rect, LIKE, i);
+        option.text = plain(optionName(i));
+        option.shape = QTabBar::RoundedNorth;
+        option.features = QStyleOptionTab::HasFrame;
+        const int last = optionCount() - 1;
+        option.position = last <= 0   ? QStyleOptionTab::OnlyOneTab
+                          : i == 0    ? QStyleOptionTab::Beginning
+                          : i == last ? QStyleOptionTab::End
+                                      : QStyleOptionTab::Middle;
+        if (isOptionOn(i))
+            option.state |= QStyle::State_Selected;
+        else
+            option.state &= ~(QStyle::State_HasFocus | QStyle::State_KeyboardFocusChange);
+        if (i > 0 && isOptionOn(i - 1))
+            option.selectedPosition = QStyleOptionTab::PreviousIsSelected;
+        else if (i < last && isOptionOn(i + 1))
+            option.selectedPosition = QStyleOptionTab::NextIsSelected;
+        return option;
+    }
+
+    QSize sizeOf(int i) const
+    {
+        // As QTabBar does it
+        const QStyleOptionTab option = look(i, {});
+        const int across = style()->pixelMetric(QStyle::PM_TabBarTabHSpace, &option);
+        const int down = style()->pixelMetric(QStyle::PM_TabBarTabVSpace, &option);
+        const QSize label = option.fontMetrics.size(Qt::TextShowMnemonic, option.text);
+        const QSize inner(label.width() + across, qMax(label.height(), option.iconSize.height()) + down);
+        return style()->sizeFromContents(QStyle::CT_TabBarTab, &option, inner);
+    }
+};
+
 } // namespace
+
+std::unique_ptr<Widget> makeTabs(NodeId id, WidgetHost *host)
+{
+    return std::make_unique<Tabs>(id, host);
+}
 
 std::unique_ptr<Widget> makeRadioGroup(NodeId id, WidgetHost *host)
 {

@@ -167,18 +167,13 @@ impl Select {
         })
     }
 
-    /// Those in toolbars look like our buttons there.
-    fn is_widget(&self, native: &Native) -> bool {
-        native.has("select") && self.props.get("variant").is_none_or(|v| v != "bubble")
-    }
-
     fn native_props(&self) -> Vec<Prop> {
         let mut props = native::common("select", &self.props);
         props.push(native::options(self.lines(), Some(SEPARATOR)));
         if self.options().iter().any(|(v, _)| *v == self.value()) {
             props.push(Prop::val("value", self.value().to_owned()));
         }
-        for name in ["placeholder", "icons", "width", "autofocus"] {
+        for name in ["variant", "placeholder", "icons", "width", "autofocus"] {
             if let Some(value) = self.props.get(name) {
                 props.push(match value.is_empty() {
                     true => Prop::flag(name),
@@ -296,7 +291,7 @@ impl Selects {
             }
         });
         select.props = props;
-        select.is_native = select.is_widget(&self.native);
+        select.is_native = self.native.has("select");
         // Nobody says when the pointer leaves one that is off.
         select.hover &= !select.is_disabled();
         self.prefixes.insert(select.prefix.clone(), id.to_owned());
@@ -311,7 +306,7 @@ impl Selects {
     pub fn set_native(&mut self, out: Out, native: &Native) -> io::Result<()> {
         self.native = native.clone();
         for select in self.selects.values_mut() {
-            let is_native = select.is_widget(native);
+            let is_native = native.has("select");
             if select.is_native == is_native {
                 continue;
             }

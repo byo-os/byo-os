@@ -29,6 +29,7 @@ pub enum Class {
     Edit,
     Progress,
     Toolbar,
+    Tab,
     TreeView,
 }
 
@@ -47,6 +48,7 @@ impl Class {
             (Self::Edit, _) => "Edit",
             (Self::Progress, _) => "Progress",
             (Self::Toolbar, _) => "Toolbar",
+            (Self::Tab, _) => "Tab",
             (Self::TreeView, _) => "Explorer::TreeView",
         }
     }
@@ -655,6 +657,11 @@ fn classic(context: HDC, rect: *mut RECT, class: Class, part: i32, state: i32) {
                     DFCS_SCROLLRIGHT
                 };
                 frame(DFC_SCROLL, way | DFCS_FLAT);
+            }
+            (Class::Tab, _) => {
+                fill(COLOR_BTNFACE);
+                // It goes on in the page below.
+                let _ = DrawEdge(context, rect, EDGE_RAISED, BF_LEFT | BF_TOP | BF_RIGHT);
             }
             (Class::Toolbar, _) => match state {
                 2 => edge(EDGE_ETCHED),
