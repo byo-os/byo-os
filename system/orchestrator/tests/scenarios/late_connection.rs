@@ -224,3 +224,32 @@ async fn late_claim_of_several_types_knows_what_is_inside() {
         "{all}"
     );
 }
+
+/// What someone says about their own objects waits for whoever handles it, and comes after the objects.
+#[tokio::test]
+async fn messages_wait_for_their_handler() {
+    let mut router = Router::new();
+    let (app, mut app_rx) = mock_process(1, "app");
+    let (compositor, mut compositor_rx) = mock_process(2, "compositor");
+    router.add_process(app);
+    router.add_process(compositor);
+
+    let commands = "+view a +view b +view gone .focus gone .focus a .scroll-to a y=5 .focus b";
+    send_byo(&mut router, pid(1), commands).await;
+    send_byo(&mut router, pid(1), "-view gone").await;
+    assert_no_message(&mut app_rx);
+
+    send_byo(&mut router, pid(2), "#observe view #handle view?focus").await;
+    assert_eq!(
+        recv_byo_raw(&mut compositor_rx),
+        "\n+view app:a\n+view app:b"
+    );
+    assert_eq!(recv_byo_raw(&mut compositor_rx), "\n.focus app:a");
+    assert_eq!(recv_byo_raw(&mut compositor_rx), "\n.focus app:b");
+    assert_no_message(&mut compositor_rx);
+
+    // Each is only delivered once.
+    send_byo(&mut router, pid(2), "#handle view?scroll-to").await;
+    assert_eq!(recv_byo_raw(&mut compositor_rx), "\n.scroll-to app:a y=5");
+    assert_no_message(&mut compositor_rx);
+}

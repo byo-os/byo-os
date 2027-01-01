@@ -7,7 +7,7 @@
 mod graphics;
 mod routing;
 
-use std::collections::{BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -184,6 +184,8 @@ pub struct Router {
     request_seqs: HashMap<(ProcessId, String), u64>,
     /// Per (destination, request_kind, forwarded_seq): pending response info.
     pending_responses: HashMap<(ProcessId, String, u64), PendingResponse>,
+    /// Messages for objects of the sender that nobody handles yet, such as `focus` before the compositor is there
+    early: VecDeque<(ProcessId, Command)>,
     /// Per-client current passthrough target. Default: "/" (root tty).
     passthrough_targets: HashMap<ProcessId, String>,
     /// The last passthrough target sent to each `tty` observer (for dedup).
@@ -237,6 +239,7 @@ impl Default for Router {
             pending_acks: HashMap::new(),
             request_seqs: HashMap::new(),
             pending_responses: HashMap::new(),
+            early: VecDeque::new(),
             passthrough_targets: HashMap::new(),
             forwarded_targets: HashMap::new(),
             graphics_maps: HashMap::new(),
@@ -504,10 +507,11 @@ impl Router {
         self.saved.take(&client, &mut commands);
         self.state.name_anonymous(&mut commands);
 
-        let mut resync = false;
+        let (mut resync, mut has_handlers) = (false, false);
         for cmd in &commands {
             if let Command::Pragma(pragma) = cmd {
                 resync |= self.handle_pragma(from, &client, pragma);
+                has_handlers |= matches!(pragma, PragmaKind::Handle(_));
             }
         }
         self.expand_claimed();
@@ -522,6 +526,9 @@ impl Router {
 
         if resync {
             self.resync(from);
+        }
+        if has_handlers {
+            self.deliver_early();
         }
     }
 
@@ -1957,6 +1964,7 @@ impl Router {
         self.pending_acks.retain(|_, ack| ack.sender != process);
         self.pending_responses
             .retain(|_, resp| resp.sender != process);
+        self.early.retain(|(sender, _)| *sender != process);
         let acks = self.pending_acks.extract_if(|(pid, ..), _| *pid == process);
         let mut acks: Vec<_> = acks.map(|((_, kind, _), a)| (a, kind)).collect();
         acks.sort_by_key(|(ack, _)| ack.sender_seq);
