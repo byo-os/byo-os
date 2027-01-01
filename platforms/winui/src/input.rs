@@ -6,11 +6,11 @@ use byo_compositor::engine::{Input, NodeId, Phase};
 use byo_host_win32::widgets::Props;
 use byo_winui_bindings::*;
 use windows_core::{EventRevoker, IInspectable, Interface, Ref, Result};
-use windows_reference::IReference;
 
-use crate::host::{Host, host};
-use crate::widgets::is_native;
-use crate::xaml::{OrSay, Xaml};
+use crate::host::{Happened, Host, host};
+use crate::values::is_scrolling;
+use crate::widgets::{button, takes_pointers};
+use crate::xaml::{OrSay, Xaml, hear_pointer};
 
 /// A finger that goes further than this scrolls, and presses nothing.
 const SLOP: f32 = 10.0;
@@ -29,6 +29,8 @@ struct Finger {
     from: (f32, f32),
     /// The control that it is on, until it goes too far
     native: Option<NodeId>,
+    /// It stays on that, wherever it goes.
+    is_kept: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -60,9 +62,7 @@ pub fn listen(root: &Canvas, window: NodeId) -> Result<Vec<EventRevoker>> {
         (UIElement::PointerPressedEvent()?, What::Pressed),
         (UIElement::PointerReleasedEvent()?, What::Released),
     ] {
-        let handler = PointerEventHandler::new(hear(what));
-        let handler: IInspectable = IReference::<PointerEventHandler>::from(handler).cast()?;
-        ui.AddHandler(&event, &handler, true)?;
+        hear_pointer(&ui, &event, hear(what))?;
     }
     Ok(vec![
         ui.PointerMoved(hear(What::Moved))?,
@@ -90,7 +90,7 @@ impl Host {
         let scene = self.scene.borrow();
         let found = scene.at(window, x, y)?;
         let widget = scene.widget(found)?;
-        is_native(&widget.name).then_some(found)
+        takes_pointers(&widget.name).then_some(found)
     }
 
     fn pointer(
@@ -106,7 +106,16 @@ impl Host {
         let Point { x, y } = point.Position()?;
         let pointer = args.Pointer()?;
         let ui: IUIElement = root.cast()?;
-        if point.PointerDeviceType()? == PointerDeviceType::Touch {
+        let is_finger = point.PointerDeviceType()? == PointerDeviceType::Touch;
+        if self.has_menu() && (!is_finger || what == What::Pressed) {
+            // It is for the menu, which can be larger than the window. What has opened it gets nothing more, either.
+            self.pointers
+                .borrow_mut()
+                .down
+                .retain(|(_, is_ours)| *is_ours);
+            return Ok(());
+        }
+        if is_finger {
             let phase = match what {
                 What::Pressed => Phase::Start,
                 What::Moved => Phase::Move,
@@ -124,6 +133,8 @@ impl Host {
         match what {
             What::Pressed | What::Moved | What::Released => {
                 self.input(Input::Pointer { window, x, y });
+                let row = self.scene.borrow().row_at(window, (x, y));
+                self.over_row(row);
                 let had = self.has_buttons();
                 self.buttons(window, (x, y), &pressed(&now)?);
                 let has = self.has_buttons();
@@ -139,6 +150,7 @@ impl Host {
                 let is_inside = x >= 0.0 && y >= 0.0 && x < size.width && y < size.height;
                 if !is_inside || self.is_on_buttons(window, (x, y)) {
                     self.input(Input::Leave { window });
+                    self.over_row(None);
                 }
             }
             What::Lost | What::Cancelled => self.let_go(window),
@@ -228,12 +240,33 @@ impl Host {
             let scene = self.scene.borrow();
             scene.widget(node).is_some_and(|widget| {
                 let props = Props(&widget.props);
-                let is_plain = props.get("variant") == Some("plain");
-                props.has("focusable") && !props.has("disabled") && !is_plain
+                let is_one = match widget.name.as_str() {
+                    "button" => props.get("variant") != Some("plain") && !button::is_tool(props),
+                    // Its arrows don't without a field.
+                    "stepper" => props.get("text").is_some(),
+                    "segmented" => false,
+                    _ => true,
+                };
+                is_one && props.has("focusable") && !props.has("disabled")
             })
         };
         if takes_it {
             self.input(Input::TakeFocus { node });
+        }
+    }
+
+    fn finger_is_on_slider(&self, finger: u32) -> bool {
+        let pointers = self.pointers.borrow();
+        let native = pointers.fingers.get(&finger).and_then(|f| f.native);
+        let scene = self.scene.borrow();
+        let widget = native.and_then(|id| scene.widget(id));
+        widget.is_some_and(|widget| widget.name == "slider")
+    }
+
+    /// The pointer is in this row of a sidebar now, or in none.
+    fn over_row(&self, row: Option<NodeId>) {
+        if self.row.replace(row) != row {
+            self.happened(Happened::OverRow);
         }
     }
 
@@ -246,17 +279,26 @@ impl Host {
                 self.uses_keys.set(false);
                 let native = self.native_at(window, at);
                 is_ours = native.is_none();
-                let new = Finger { from: at, native };
+                let new = Finger {
+                    from: at,
+                    native,
+                    is_kept: false,
+                };
                 self.pointers.borrow_mut().fingers.insert(finger, new);
             }
             Phase::Move => {
+                let is_slider = self.finger_is_on_slider(finger);
                 let left = {
                     let mut pointers = self.pointers.borrow_mut();
                     let Some(known) = pointers.fingers.get_mut(&finger) else {
                         return false;
                     };
-                    let way = (at.0 - known.from.0).hypot(at.1 - known.from.1);
-                    known.native.take_if(|_| way > SLOP)
+                    let way = [at.0 - known.from.0, at.1 - known.from.1];
+                    let is_kept = known.is_kept;
+                    let scrolls = is_scrolling(way, SLOP, is_slider) && !is_kept;
+                    // Once it drags a slider, it goes on with that.
+                    known.is_kept |= !scrolls && way[0].hypot(way[1]) > SLOP;
+                    known.native.take_if(|_| scrolls)
                 };
                 if let Some(node) = left {
                     // So that it doesn't press it

@@ -9,7 +9,7 @@ use byo_host_win32::widgets::Props;
 use byo_winui_bindings::*;
 use windows_core::{EventRevoker, Interface, Result};
 
-use super::{Env, Native, is_native, style};
+use super::{Env, Native, button, is_native, style};
 use crate::host::{Happened, host};
 use crate::xaml::{OrSay, Xaml, canvas};
 
@@ -89,6 +89,11 @@ impl Bench {
                 controls.entry(key).or_insert(new)
             }
         };
+        let words = |text: &str| self.words(text).or_say("measure words").unwrap_or_default();
+        let usual = native.kind.usual(props, env, &words);
+        if !native.kind.is_measured() {
+            return Ok(usual);
+        }
         native.kind.set(props, env)?;
         let ui = native.element()?.cast::<IUIElement>()?;
         ui.InvalidateMeasure()?;
@@ -96,12 +101,12 @@ impl Bench {
         let size = ui.DesiredSize()?;
         // Without a template, there is nothing in it.
         if size.width >= 8.0 && size.height >= 8.0 {
-            return Ok(native.kind.fitted(props, [size.width, size.height]));
+            return Ok(native.kind.fitted(props, [size.width, size.height], usual));
         }
         if !self.has_said.replace(true) {
             eprintln!("controls have no templates yet, so their sizes are the usual ones");
         }
-        Ok(native.kind.usual(props, env, self.words(props.label())?))
+        Ok(usual)
     }
 }
 
@@ -122,10 +127,18 @@ impl Widgets for Sizes {
         };
         // Less than a pixel less would already cut off a letter.
         let [width, height] = size.map(|v| (v * widget.scale).ceil() / widget.scale);
+        // What isn't in a toolbar any more because of its width is up to the daemon.
+        let can_shrink = match widget.name {
+            "button" => !button::is_tool(props),
+            name => matches!(
+                name,
+                "checkbox" | "switch" | "select" | "slider" | "progress-bar"
+            ),
+        };
         Measured {
             width,
             height,
-            min_width: Some(width.min(40.0)),
+            min_width: can_shrink.then_some(width.min(40.0)),
             ..Default::default()
         }
     }

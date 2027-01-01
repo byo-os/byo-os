@@ -2,7 +2,8 @@
 //! class that has them.
 
 use byo_winui_bindings::*;
-use windows_core::{IInspectable, Interface, Result};
+use windows_core::{IInspectable, Interface, Ref, Result};
+use windows_reference::IReference;
 
 pub trait Xaml: Interface {
     fn ui(&self) -> Result<IUIElement> {
@@ -46,7 +47,41 @@ pub fn canvas() -> Result<Canvas> {
 
 /// Pointers only see what has a background.
 pub fn nothing() -> Result<Brush> {
-    SolidColorBrush::CreateInstanceWithColor(Color::default())?.cast()
+    brush(Color::default())
+}
+
+/// Hear about a pointer, also if a control has used it already.
+pub fn hear_pointer(
+    ui: &IUIElement,
+    event: &RoutedEvent,
+    hear: impl Fn(Ref<IInspectable>, Ref<PointerRoutedEventArgs>) + Send + Sync + 'static,
+) -> Result<()> {
+    let handler = PointerEventHandler::new(hear);
+    let handler: IInspectable = IReference::<PointerEventHandler>::from(handler).cast()?;
+    ui.AddHandler(event, &handler, true)
+}
+
+pub fn brush(color: Color) -> Result<Brush> {
+    SolidColorBrush::CreateInstanceWithColor(color)?.cast()
+}
+
+/// `left top right bottom`
+pub fn edges([left, top, right, bottom]: [f64; 4]) -> Thickness {
+    Thickness {
+        left,
+        top,
+        right,
+        bottom,
+    }
+}
+
+pub fn corners(radius: f64) -> CornerRadius {
+    CornerRadius {
+        top_left: radius,
+        top_right: radius,
+        bottom_right: radius,
+        bottom_left: radius,
+    }
 }
 
 /// Say what didn't work, and go on.

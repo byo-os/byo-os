@@ -70,6 +70,11 @@ fn writes(vk: u16, place: u32) -> Writes {
 
 impl Host {
     fn key(&self, window: NodeId, args: &KeyRoutedEventArgs, down: bool) -> Result<()> {
+        let has_menu = self.has_menu();
+        if has_menu && down {
+            // It has all keys as long as it is open. The engine only hears that the one is released that has opened it.
+            return Ok(());
+        }
         let args: IKeyRoutedEventArgs = args.cast()?;
         let vk = args.Key()?.0 as u16;
         // These are for input methods, and for text without a key.
@@ -105,7 +110,7 @@ impl Host {
             repeat: down && status.was_key_down,
         };
         // XAML only says what it writes if nobody has taken it.
-        let waits = matches!(writes, Writes::Soon(_) | Writes::Dead);
+        let waits = has_menu || matches!(writes, Writes::Soon(_) | Writes::Dead);
         let said = match down {
             true => self.typist.borrow_mut().down(key, writes),
             false => self.typist.borrow_mut().up(key),
@@ -118,6 +123,9 @@ impl Host {
     }
 
     fn letter(&self, window: NodeId, args: &CharacterReceivedRoutedEventArgs) -> Result<()> {
+        if self.has_menu() {
+            return Ok(());
+        }
         let args: ICharacterReceivedRoutedEventArgs = args.cast()?;
         let said = self.typist.borrow_mut().letter(args.Character()?);
         self.type_out(window, said);
@@ -158,9 +166,30 @@ impl Host {
         }
     }
 
+    /// Open the menu of what has the focus, if it has one.
+    fn open_focused(&self) {
+        let focused = self.scene.borrow().focused();
+        let windows = self.windows.borrow();
+        let native = focused.and_then(|id| windows.values().find_map(|w| w.view.native(id)));
+        if let Some(native) = native {
+            native.open().or_say("open a menu");
+        }
+    }
+
     /// Nobody in the app had a use for this key.
     pub fn key_left(&self, key: &KeyLeft) {
-        if key.repeat || key.ctrl || key.meta || !key.alt {
+        if key.repeat || key.ctrl || key.meta {
+            return;
+        }
+        let opens = match key.key.as_str() {
+            "ArrowDown" | "ArrowUp" => true,
+            "Enter" | " " | "F4" => !key.alt,
+            _ => false,
+        };
+        if opens {
+            self.open_focused();
+        }
+        if !key.alt {
             return;
         }
         let (command, letter) = match key.key.as_str() {

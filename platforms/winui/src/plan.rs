@@ -34,6 +34,8 @@ pub struct Node {
     /// Its background is only the color of the window. This is where it draws something apart from that.
     pub base: Option<Option<Rect>>,
     pub is_native: bool,
+    /// Pointers over it are for XAML.
+    pub takes_pointers: bool,
     pub is_inert: bool,
 }
 
@@ -306,7 +308,7 @@ impl Planner<'_> {
             self.below(id, node).filter(|_| !node.is_native),
         );
         let place = to_window.bounds(node.own());
-        if !node.is_inert && !node.is_native && self.covers(place) {
+        if !node.is_inert && !node.takes_pointers && self.covers(place) {
             below.plates.push(node.own());
         }
         self.plan.frames.push(Frame {
@@ -324,7 +326,7 @@ impl Planner<'_> {
             visible,
             visible_inside: node.cut(visible),
         });
-        if node.is_native {
+        if node.takes_pointers {
             self.around.push(self.natives.len());
             self.natives.push(place);
         }
@@ -360,7 +362,7 @@ impl Planner<'_> {
         if !run.is_empty() {
             parts.push(Part::Run(run));
         }
-        if node.is_native {
+        if node.takes_pointers {
             self.around.pop();
         }
         self.plan.frames[at].parts = parts;
@@ -410,6 +412,7 @@ mod tests {
             above: None,
             base: None,
             is_native: false,
+            takes_pointers: false,
             is_inert: false,
         }
     }
@@ -417,6 +420,7 @@ mod tests {
     fn native(rect: Rect) -> Node {
         Node {
             is_native: true,
+            takes_pointers: true,
             ..node(rect, &[])
         }
     }
@@ -508,6 +512,26 @@ mod tests {
             (3, node([0.0, 0.0, 400.0, 100.0], &[])),
         ]);
         assert_eq!(fits.frames.len(), 1);
+    }
+
+    #[test]
+    fn rows_keep_pointers_from_what_is_behind_them() {
+        let row = Node {
+            takes_pointers: false,
+            ..native([20.0, 0.0, 100.0, 32.0])
+        };
+        let plan = split([
+            (1, node([0.0, 0.0, 400.0, 300.0], &[2, 3, 4])),
+            (2, native([10.0, 10.0, 80.0, 32.0])),
+            (3, row.clone()),
+            (4, node([100.0, 0.0, 10.0, 10.0], &[])),
+        ]);
+        assert_eq!(plan.frames[2].below.plates, [row.own()]);
+        // Nothing has to be kept from the row itself.
+        let Part::Run(run) = &plan.frames[0].parts[2] else {
+            panic!()
+        };
+        assert!(run.plates.is_empty());
     }
 
     #[test]

@@ -7,14 +7,18 @@ use byo_host_win32::widgets::Props;
 use byo_winui_bindings::{self as xaml, *};
 use windows_core::{EventRevoker, IInspectable, Interface, Result};
 
-use super::{Env, Kind, recolor, resource, tell};
+use super::colors::{self, Colors};
+use super::{Env, Kind, Words, resource, tell};
 use crate::host::host;
-use crate::xaml::{Xaml, canvas};
+use crate::xaml::{Xaml, canvas, edges};
 
 /// How large an icon is
 pub const ICON: f32 = 16.0;
 /// Between an icon and words
 const GAP: f32 = 8.0;
+/// With the words below the icon
+const TALL_GAP: f32 = 2.0;
+const CAPTION: f64 = 12.0;
 /// An arrow for those that open a menu, as `DropDownButton` has it
 const ARROW: &str = "\u{e70d}";
 const ARROW_SIZE: f32 = 8.0;
@@ -28,67 +32,50 @@ pub struct Button {
     _click: EventRevoker,
 }
 
+/// Whether it is in a toolbar, or above something else. Those only show their name if there is no symbol for them.
+pub fn is_tool(props: Props) -> bool {
+    props.has("toolbar") || is_bubble(props)
+}
+
+/// It is above something else, such as a map.
+fn is_bubble(props: Props) -> bool {
+    !props.has("toolbar") && (props.get("variant") == Some("bubble") || props.get("spot").is_some())
+}
+
 pub fn style(props: Props, env: &Env) -> String {
+    let light = if env.is_dark { "dark" } else { "light" };
+    let words = ["selected", "caption"].into_iter();
+    // Those with a caption have other space around them.
+    let more: String = words
+        .filter(|word| props.has(word))
+        .map(|word| format!(" {word}"))
+        .collect();
+    if is_tool(props) {
+        return match props.get("tone") {
+            Some("accent") => format!("accent {light}{more}"),
+            Some("danger") => format!("danger {light}{more}"),
+            _ if props.has("solid") || is_bubble(props) => format!("covering {light}{more}"),
+            _ => format!("subtle {light}{more}"),
+        };
+    }
     match props.get("variant") {
-        Some(variant @ ("danger" | "plain")) => match env.is_dark {
-            true => format!("{variant} dark"),
-            false => variant.to_owned(),
-        },
+        Some("danger") => format!("danger {light}"),
+        Some("plain") => format!("subtle {light}"),
         Some("primary") => "accent".to_owned(),
         _ if props.has("default") => "accent".to_owned(),
         _ => String::new(),
     }
 }
 
-/// `SystemFillColorCritical`, with black text in the dark as on the accent color
-fn danger(is_dark: bool) -> Vec<(&'static str, Color)> {
-    let [r, g, b] = match is_dark {
-        true => [0xff, 0x99, 0xa4],
-        false => [0xc4, 0x2b, 0x1c],
-    };
-    let back = |a: u8| Color { a, r, g, b };
-    let ink = if is_dark { 0 } else { 0xff };
-    let front = |a: u8| Color {
-        a,
-        r: ink,
-        g: ink,
-        b: ink,
-    };
-    vec![
-        ("AccentButtonBackground", back(0xff)),
-        ("AccentButtonBackgroundPointerOver", back(0xe6)),
-        ("AccentButtonBackgroundPressed", back(0xcc)),
-        ("AccentButtonForeground", front(0xff)),
-        ("AccentButtonForegroundPointerOver", front(0xff)),
-        ("AccentButtonForegroundPressed", front(0xb3)),
-    ]
-}
-
-/// As `SubtleFillColor`, which buttons in toolbars have
-fn plain(is_dark: bool) -> Vec<(&'static str, Color)> {
-    let none = Color::default();
-    let tone = |light: u8, dark: u8| match is_dark {
-        true => Color {
-            a: dark,
-            r: 0xff,
-            g: 0xff,
-            b: 0xff,
-        },
-        false => Color {
-            a: light,
-            ..Color::default()
-        },
-    };
-    vec![
-        ("ButtonBackground", none),
-        ("ButtonBackgroundPointerOver", tone(0x09, 0x0f)),
-        ("ButtonBackgroundPressed", tone(0x06, 0x0a)),
-        ("ButtonBackgroundDisabled", none),
-        ("ButtonBorderBrush", none),
-        ("ButtonBorderBrushPointerOver", none),
-        ("ButtonBorderBrushPressed", none),
-        ("ButtonBorderBrushDisabled", none),
-    ]
+/// The colors that it has instead of those of its style
+fn own_colors(style: &str, env: &Env) -> Option<Colors> {
+    let is_selected = style.split(' ').any(|word| word == "selected");
+    match style.split(' ').next()? {
+        "danger" => Some(colors::danger(env.is_dark)),
+        "covering" => Some(colors::covering(env.is_dark, is_selected)),
+        "subtle" => Some(colors::subtle("Button", env.is_dark, is_selected)),
+        _ => None,
+    }
 }
 
 /// Font and height of those in other sizes
@@ -101,7 +88,7 @@ fn size(props: Props) -> (f64, f32) {
     }
 }
 
-fn symbol(sign: &str, size: f32) -> Result<UIElement> {
+pub fn symbol(sign: &str, size: f32) -> Result<UIElement> {
     let icon = FontIcon::new()?;
     icon.SetGlyph(sign)?;
     icon.SetFontSize(f64::from(size))?;
@@ -112,14 +99,12 @@ impl Button {
     pub fn new(node: NodeId, style: &str, env: &Env) -> Result<Self> {
         let button = xaml::Button::new()?;
         let element = button.element()?;
-        if style == "accent" || style.starts_with("danger") {
+        if style.starts_with("accent") || style.starts_with("danger") {
             let accent: Style = resource("AccentButtonStyle")?;
             button.framework()?.SetStyle(&accent)?;
         }
-        if style.starts_with("danger") {
-            recolor(&element, &danger(env.is_dark))?;
-        } else if style.starts_with("plain") {
-            recolor(&element, &plain(env.is_dark))?;
+        if let Some(colors) = own_colors(style, env) {
+            colors::recolor(&element, &colors)?;
         }
         let click = button.cast::<IButtonBase>()?.Click(move |_, _| {
             let rect = host().and_then(|host| host.place(node));
@@ -147,6 +132,12 @@ impl Button {
         if !content.label.is_empty() {
             let words = TextBlock::new()?;
             words.SetText(&content.label)?;
+            if content.is_tall {
+                words.SetFontSize(CAPTION)?;
+                words
+                    .framework()?
+                    .SetHorizontalAlignment(HorizontalAlignment::Center)?;
+            }
             words.SetTextTrimming(TextTrimming::CharacterEllipsis)?;
             words
                 .framework()?
@@ -165,8 +156,12 @@ impl Button {
             [one] => one.cast()?,
             _ => {
                 let row = StackPanel::new()?;
-                row.SetOrientation(Orientation::Horizontal)?;
-                row.SetSpacing(f64::from(GAP))?;
+                let (way, gap) = match content.is_tall {
+                    true => (Orientation::Vertical, TALL_GAP),
+                    false => (Orientation::Horizontal, GAP),
+                };
+                row.SetOrientation(way)?;
+                row.SetSpacing(f64::from(gap))?;
                 let children = row.children()?;
                 for part in &parts {
                     children.Append(part)?;
@@ -185,22 +180,29 @@ struct Content {
     sign: Option<char>,
     label: String,
     has_arrow: bool,
+    /// The words are below the symbol.
+    is_tall: bool,
 }
 
 impl Content {
     fn of(props: Props, env: &Env) -> Self {
         let has_space = props.has("drawn-icon");
         let sign = sign(props, env).filter(|_| !has_space);
+        let has_sign = sign.is_some() || has_space;
+        let is_tall = is_tool(props) && props.has("caption") && has_sign;
         let label = match props.label() {
             // Without a picture for it, there are words instead.
-            "" if sign.is_none() && !has_space => props.name(),
+            "" if !has_sign => props.name(),
+            _ if is_tool(props) && has_sign && !is_tall => "",
             label => label,
         };
         Self {
             has_space,
             sign,
             label: label.to_owned(),
-            has_arrow: props.has("opens-menu"),
+            // There is only space for one next to the words.
+            has_arrow: props.has("opens-menu") && !is_tall,
+            is_tall,
         }
     }
 }
@@ -220,13 +222,12 @@ impl Kind for Button {
         let control = self.button.control()?;
         control.SetFontSize(font)?;
         self.button.framework()?.SetMinHeight(f64::from(height))?;
-        if font < 14.0 {
-            control.SetPadding(Thickness {
-                left: 8.0,
-                top: 2.0,
-                right: 8.0,
-                bottom: 3.0,
-            })?;
+        let is_tall = is_tool(props) && props.has("caption");
+        if is_tall {
+            control.SetPadding(edges([7.0, 3.0, 7.0, 3.0]))?;
+            control.SetVerticalContentAlignment(VerticalAlignment::Top)?;
+        } else if font < 14.0 {
+            control.SetPadding(edges([8.0, 2.0, 8.0, 3.0]))?;
         }
         let base = self.button.cast::<IButtonBase>()?;
         // A menu comes as soon as the pointer is down.
@@ -251,17 +252,19 @@ impl Kind for Button {
         Ok(())
     }
 
-    fn usual(&self, props: Props, env: &Env, words: [f32; 2]) -> [f32; 2] {
-        let has_icon = props.has("drawn-icon") || sign(props, env).is_some();
-        let parts = [
-            if has_icon { ICON } else { 0.0 },
-            words[0],
-            if props.has("opens-menu") {
-                ARROW_SIZE
-            } else {
-                0.0
-            },
-        ];
+    fn usual(&self, props: Props, env: &Env, words: Words) -> [f32; 2] {
+        let content = Content::of(props, env);
+        let icon = match content.has_space || content.sign.is_some() {
+            true => ICON,
+            false => 0.0,
+        };
+        let label = words(&content.label);
+        if content.is_tall {
+            let height = icon + TALL_GAP + label[1] + 8.0;
+            return [label[0].max(icon) + 16.0, height];
+        }
+        let arrow = if content.has_arrow { ARROW_SIZE } else { 0.0 };
+        let parts = [icon, label[0], arrow];
         let count = parts.iter().filter(|part| **part > 0.0).count();
         let gaps = GAP * count.saturating_sub(1) as f32;
         let (_, height) = size(props);

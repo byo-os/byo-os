@@ -77,6 +77,7 @@ pub fn node(element: &Element) -> Node {
         above: None,
         base: None,
         is_native: false,
+        takes_pointers: false,
         is_inert: element.is_inert,
     };
     match &element.look {
@@ -103,7 +104,10 @@ pub fn node(element: &Element) -> Node {
             node.above = outlines.fold(None, |all, line| union(all, Some(reach(line))));
         }
         Look::Text(text) => node.below = letters(text),
-        Look::Widget(widget) => node.is_native = widgets::is_native(&widget.name),
+        Look::Widget(widget) => {
+            node.is_native = widgets::is_native(&widget.name);
+            node.takes_pointers = widgets::takes_pointers(&widget.name);
+        }
     }
     if matches!(element.look, Look::Nothing) && element.clips_corners {
         node.inner = Rounded::new(own, element.radii);

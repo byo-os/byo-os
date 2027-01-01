@@ -8,6 +8,10 @@ use byo_winui_bindings::*;
 use windows_core::{Interface, Result};
 
 use crate::look::WINDOW;
+use crate::xaml::OrSay;
+
+/// The blue that Windows comes with
+const USUAL: [u8; 3] = [0x00, 0x5f, 0xb8];
 
 /// What the texts of controls are in. Windows 10 doesn't have the first one.
 pub fn font() -> String {
@@ -19,16 +23,28 @@ pub fn font() -> String {
     }
 }
 
+/// Controls don't use the accent color itself, but one that text can be read on.
+fn accent_of(colors: &IUISettings3, is_dark: bool) -> Result<[u8; 3]> {
+    let kind = match is_dark {
+        true => UIColorType::AccentLight2,
+        false => UIColorType::AccentDark1,
+    };
+    let Color { r, g, b, .. } = colors.GetColorValue(kind)?;
+    Ok([r, g, b])
+}
+
+/// The one that controls have
+pub fn accent(settings: &UISettings, is_dark: bool) -> [u8; 3] {
+    let colors = settings.cast::<IUISettings3>();
+    let accent = colors.and_then(|colors| accent_of(&colors, is_dark));
+    accent.or_say("read the accent color").unwrap_or(USUAL)
+}
+
 fn read(settings: &UISettings) -> Result<Input> {
     let colors: IUISettings3 = settings.cast()?;
     let Color { r, g, b, .. } = colors.GetColorValue(UIColorType::Background)?;
     let is_dark = u32::from(r) + u32::from(g) + u32::from(b) < 3 * 128;
-    // Controls don't use the accent color itself, but one that text can be read on.
-    let accent = match is_dark {
-        true => UIColorType::AccentLight2,
-        false => UIColorType::AccentDark1,
-    };
-    let Color { r, g, b, .. } = colors.GetColorValue(accent)?;
+    let accent = accent_of(&colors, is_dark)?;
     let on_accent = if is_dark { [0; 3] } else { [0xff; 3] };
     let color = |[r, g, b]: [u8; 3]| format!("#{r:02x}{g:02x}{b:02x}");
     let palette = [
@@ -42,7 +58,7 @@ fn read(settings: &UISettings) -> Result<Input> {
         .collect();
     Ok(Input::Surroundings {
         is_dark,
-        accent: Some(color([r, g, b])),
+        accent: Some(color(accent)),
         palette,
     })
 }

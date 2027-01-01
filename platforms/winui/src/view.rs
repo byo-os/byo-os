@@ -4,6 +4,7 @@ use std::collections::{HashMap, HashSet};
 
 use byo_compositor::engine::NodeId;
 use byo_host_win32::geometry::{Affine, Rounded};
+use byo_host_win32::scene::Scene;
 use byo_winui_bindings::*;
 use windows_core::{Error, Interface, Result};
 use windows_numerics::Vector2;
@@ -13,7 +14,7 @@ use crate::look::Changed;
 use crate::order::{Step, leaving, steps};
 use crate::plan::{Frame, Part, Plan, Run};
 use crate::sheet::Sheet;
-use crate::widgets::{Env, Native};
+use crate::widgets::{Boxes, Env, Native};
 use crate::xaml::{OrSay, Xaml, canvas, nothing};
 
 /// A child of one of our canvases
@@ -130,7 +131,7 @@ impl Shown {
                 framework.SetHeight(size[1])?;
                 self.size = Some(size);
             }
-            if self.is_inert != frame.is_inert {
+            if self.is_inert != frame.is_inert && native.takes_pointers() {
                 element.ui()?.SetIsHitTestVisible(!frame.is_inert)?;
                 self.is_inert = frame.is_inert;
             }
@@ -355,7 +356,10 @@ impl View {
         if let Some((_, native)) = &shown.native
             && (!is_known || around.natives.contains(&frame.id))
         {
-            native.set(widget, around.env).or_say("change a control");
+            let boxes = boxes(around.subject.scene, frame.id);
+            native
+                .set(widget, &boxes, around.env)
+                .or_say("change a control");
         }
     }
 
@@ -441,6 +445,19 @@ impl View {
             }
         }
         done
+    }
+}
+
+/// Where our layout has space in a widget for what it shows
+fn boxes(scene: &Scene, id: NodeId) -> Boxes {
+    // The app can have something of its own there instead.
+    let free = |name: &str| {
+        let slot = scene.slot(id, name);
+        slot.filter(|e| e.children.is_empty()).map(|e| e.rect)
+    };
+    Boxes {
+        start: free("start"),
+        label: free("label"),
     }
 }
 

@@ -28,6 +28,9 @@ mod tiles;
 #[cfg(any(windows, test))]
 #[cfg_attr(not(windows), allow(dead_code))]
 mod typing;
+#[cfg(any(windows, test))]
+#[cfg_attr(not(windows), allow(dead_code))]
+mod values;
 
 #[cfg(windows)]
 mod sheet;

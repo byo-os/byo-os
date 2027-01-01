@@ -5,7 +5,7 @@ use byo_host_win32::widgets::Props;
 use byo_winui_bindings::*;
 use windows_core::{EventRevoker, IInspectable, Interface, Ref, Result};
 
-use super::{Env, Kind, tell};
+use super::{Env, Kind, Words, tell};
 use crate::host::host;
 use crate::xaml::{Xaml, text};
 
@@ -89,12 +89,13 @@ impl Kind for Checkbox {
         self.check.SetIsChecked(is_on)
     }
 
-    fn usual(&self, _props: Props, _env: &Env, words: [f32; 2]) -> [f32; 2] {
+    fn usual(&self, props: Props, _env: &Env, words: Words) -> [f32; 2] {
+        let words = words(props.label());
         let gap = if words[0] > 0.0 { GAP[0] } else { 0.0 };
         [BOX + gap + words[0], HEIGHT.max(words[1])]
     }
 
-    fn fitted(&self, props: Props, [width, height]: [f32; 2]) -> [f32; 2] {
+    fn fitted(&self, props: Props, [width, height]: [f32; 2], _: [f32; 2]) -> [f32; 2] {
         // It has space for a label even without one.
         match props.label() {
             "" => [BOX, height],
@@ -143,12 +144,13 @@ impl Kind for Switch {
         self.switch.SetIsOn(is_on)
     }
 
-    fn usual(&self, _props: Props, _env: &Env, words: [f32; 2]) -> [f32; 2] {
+    fn usual(&self, props: Props, _env: &Env, words: Words) -> [f32; 2] {
+        let words = words(props.label());
         let gap = if words[0] > 0.0 { GAP[1] } else { 0.0 };
         [SWITCH + gap + words[0], HEIGHT.max(words[1])]
     }
 
-    fn fitted(&self, props: Props, [width, height]: [f32; 2]) -> [f32; 2] {
+    fn fitted(&self, props: Props, [width, height]: [f32; 2], _: [f32; 2]) -> [f32; 2] {
         match props.label() {
             "" => [SWITCH, height],
             _ => [width, height],

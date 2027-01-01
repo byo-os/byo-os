@@ -27,7 +27,7 @@ use crate::typing::Typist;
 use crate::view::Around;
 use crate::widgets::{self, Bench, Env, Sizes};
 use crate::window::Window;
-use crate::xaml::{OrSay, Xaml};
+use crate::xaml::OrSay;
 
 // It is there until the program ends, as XAML may still call us while it does.
 thread_local! {
@@ -48,6 +48,8 @@ pub enum Happened {
     CanMeasure,
     /// The colors of the system are others.
     Recolored,
+    /// The pointer is in another row.
+    OverRow,
     /// The graphics card has forgotten all pictures.
     Lost,
 }
@@ -113,6 +115,11 @@ pub struct Host {
     /// Someone goes through the window with the keyboard, so one sees what has the focus.
     pub uses_keys: Cell<bool>,
     pub takes_text: Cell<bool>,
+    /// The `select` whose menu is open
+    pub menu: Cell<Option<NodeId>>,
+    /// The row of a sidebar that the pointer is in, and the one that shows that
+    pub row: Cell<Option<NodeId>>,
+    shown_row: Cell<Option<NodeId>>,
     pub cursor: RefCell<String>,
     pub is_dark: Cell<Option<bool>>,
     pub has_app_id: Cell<bool>,
@@ -135,9 +142,11 @@ impl Host {
             is_woken: Arc::new(AtomicBool::new(false)),
         };
         let theme = Rc::new(Theme::default());
+        let settings = UISettings::new()?;
         let env = Env {
             theme,
             is_dark: false,
+            accent: surroundings::accent(&settings, false),
         };
         let bench = Rc::new(Bench::new()?);
         let wake = waker.clone();
@@ -155,7 +164,6 @@ impl Host {
             font: Some(surroundings::font()),
             assets: None,
         });
-        let settings = UISettings::new()?;
         engine.input(surroundings::now(&settings));
         let timer: IDispatcherQueueTimer = waker
             .queue
@@ -205,6 +213,9 @@ impl Host {
             active: Cell::new(None),
             uses_keys: Cell::new(false),
             takes_text: Cell::new(false),
+            menu: Cell::new(None),
+            row: Cell::new(None),
+            shown_row: Cell::new(None),
             cursor: RefCell::new("default".to_owned()),
             is_dark: Cell::new(None),
             has_app_id: Cell::new(false),
@@ -323,7 +334,10 @@ impl Host {
                 Happened::Recolored => {
                     let now = surroundings::now(&self.settings);
                     self.inputs.borrow_mut().extend([Input::Restyle, now]);
+                    let is_dark = self.env.borrow().is_dark;
+                    self.recolor(is_dark);
                 }
+                Happened::OverRow => self.show_row(),
                 Happened::Lost => {
                     eprintln!("the graphics card has lost all pictures");
                     self.lose();
@@ -355,6 +369,9 @@ impl Host {
 
     /// Take in what is new. What has to be done with windows comes back.
     fn take(&self, news: News) -> Vec<Deed> {
+        if let Some(is_dark) = news.is_dark {
+            self.recolor(is_dark);
+        }
         let mut scene = self.scene.borrow_mut();
         let scene = &mut *scene;
         let mut nodes = self.nodes.borrow_mut();
@@ -366,8 +383,6 @@ impl Host {
         scene.images.extend(news.images);
         if let Some(is_dark) = news.is_dark {
             self.is_dark.set(Some(is_dark));
-            self.env.borrow_mut().is_dark = is_dark;
-            fresh.windows.extend(self.windows.borrow().keys());
         }
         let mut changed = Vec::new();
         for element in news.changed {
@@ -379,6 +394,9 @@ impl Host {
                 fresh.natives.insert(id);
                 let said = widgets::missing_icon(id, widget, &self.env.borrow());
                 self.inputs.borrow_mut().extend(said);
+            } else if element.slot.is_some() {
+                // Where a widget has space for its own things
+                fresh.natives.extend(element.parent);
             }
             fresh.changed.put(scene, &mut nodes, element);
         }
@@ -388,6 +406,7 @@ impl Host {
         for id in news.removed {
             fresh.changed.remove(scene, &mut nodes, id);
             self.known.borrow_mut().remove(&id);
+            self.menu_closed(id);
         }
         for id in changed {
             fresh.windows.extend(scene.window_of(id));
@@ -404,6 +423,45 @@ impl Host {
         deeds.extend(news.asked.into_iter().map(|(id, ask)| Deed::Ask(id, ask)));
         deeds.extend(news.cursor.map(Deed::Cursor));
         deeds
+    }
+
+    /// Controls in which we chose the colors need others.
+    fn recolor(&self, is_dark: bool) {
+        let accent = surroundings::accent(&self.settings, is_dark);
+        let mut env = self.env.borrow_mut();
+        (env.is_dark, env.accent) = (is_dark, accent);
+        let windows = self.windows.borrow();
+        self.fresh.borrow_mut().windows.extend(windows.keys());
+    }
+
+    /// The pointer has gone from one row to another.
+    fn show_row(&self) {
+        let now = self.row.get();
+        let before = self.shown_row.replace(now);
+        let windows = self.windows.borrow();
+        for (row, is_over) in [(before, false), (now, true)] {
+            let native = row.and_then(|id| windows.values().find_map(|w| w.view.native(id)));
+            if let Some(native) = native {
+                native.hover(is_over).or_say("color a row");
+            }
+        }
+    }
+
+    /// Whether a menu of a control has all keys and pointers
+    pub fn has_menu(&self) -> bool {
+        self.menu.get().is_some()
+    }
+
+    pub fn menu_closed(&self, node: NodeId) {
+        if self.menu.get() == Some(node) {
+            self.menu.set(None);
+            self.waker.wake();
+        }
+    }
+
+    /// Do something once XAML is done with what it does now.
+    pub fn later(&self, what: impl Fn() + Send + Sync + 'static) {
+        enqueue(&self.waker.queue, &DispatcherQueueHandler::new(what));
     }
 
     /// Bring all windows up to date that have something new.
@@ -498,10 +556,7 @@ impl Host {
         };
         let native = windows.values().find_map(|w| w.view.native(node));
         if let Some(native) = native {
-            let done = native
-                .element()
-                .and_then(|element| element.ui()?.ReleasePointerCaptures());
-            done.or_say("take a finger from a control");
+            native.let_go().or_say("take a finger from a control");
         }
     }
 

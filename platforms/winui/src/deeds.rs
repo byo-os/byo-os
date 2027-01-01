@@ -208,7 +208,8 @@ impl Host {
 
     /// XAML sends keys to what has the focus there, and draws the line around it.
     fn focus(&self, scene: &Scene, windows: &HashMap<NodeId, Window>) {
-        let Some(active) = self.active.get() else {
+        // That of a menu that is open must stay there.
+        let Some(active) = self.active.get().filter(|_| !self.has_menu()) else {
             return;
         };
         let Some(window) = windows.get(&active) else {
@@ -230,7 +231,7 @@ impl Host {
             false => FocusState::Programmatic,
         };
         let done = native
-            .and_then(|native| give(native.element(), state).or_say("give a control the focus"));
+            .and_then(|native| give(native.focused(), state).or_say("give a control the focus"));
         if done != Some(true) {
             // One that isn't in the window yet can't have it. The next step tries again, and until then, the window has it.
             let root = window.view.root.element();
