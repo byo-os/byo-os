@@ -906,14 +906,36 @@ fn decode_pixels(data: &[u8]) -> Result<Picture, Box<dyn std::error::Error>> {
     Ok(image.into())
 }
 
+/// A drawing of someone else, an SVG with `size` pixels at its longer side. It can't have pictures in it, as it could say
+/// which files there are otherwise.
+pub fn drawing(svg: &str, size: u32) -> Option<Picture> {
+    let resolvers = usvg::Resolvers {
+        image_href: usvg::ImageHrefResolver {
+            resolve_data: Box::new(|_, _, _, _| None),
+            resolve_string: Box::new(|_, _, _| None),
+        },
+    };
+    let options = usvg::Options::default();
+    let tree = usvg::Tree::from_data(svg.as_bytes(), &options, &resolvers).ok()?;
+    draw_tree(&tree, size, false).ok()
+}
+
 fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn std::error::Error>> {
     let tree = usvg::Tree::from_data(data, &usvg::Options::default(), &Default::default())?;
+    draw_tree(&tree, size, is_symbolic)
+}
+
+fn draw_tree(
+    tree: &usvg::Tree,
+    size: u32,
+    is_symbolic: bool,
+) -> Result<Picture, Box<dyn std::error::Error>> {
     let scale = size as f32 / tree.size().width().max(tree.size().height());
     let side = |length: f32| (length * scale).round().max(1.0) as u32;
     let (width, height) = (side(tree.size().width()), side(tree.size().height()));
     let mut pixels = tiny_skia::Pixmap::new(width, height).ok_or("too large")?;
     let transform = tiny_skia::Transform::from_scale(scale, scale);
-    resvg::render(&tree, transform, &mut pixels.as_mut());
+    resvg::render(tree, transform, &mut pixels.as_mut());
     // Such as one that is only text, which isn't drawn. Something else is better than nothing.
     if pixels.pixels().iter().all(|pixel| pixel.alpha() == 0) {
         return Err("nothing in it can be drawn".into());

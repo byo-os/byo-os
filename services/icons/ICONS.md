@@ -52,6 +52,9 @@ the folder can be `symbolic`, for SVG files in one color, or `scalable`, for SVG
 picture: an app could be on a [tile](#shapes), so whoever wants its icon makes an `icon` object. In Rust, `Page::any_icon` takes both names and pictures
 like `$img(…)`, which windows have if their app isn't known.
 
+Some apps have icons that change by themselves, such as Calendar with its day. `byo-widgets` says which with `live-icon` objects, and draws them in
+a `widget-view` in the place of the picture, see [`WIDGETS.md`](../widgets/WIDGETS.md#icons-of-apps). An icon with an `icon-theme` of its own is always the usual one.
+
 What these are drawn from is in `app-icon` objects of `byo-apps`. Only `byo-icons` may observe them, and only `byo-apps` may make them (`firewall.toml`):
 
 ```

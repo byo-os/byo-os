@@ -126,11 +126,26 @@ name = "together"
 command = "byo-together"
 profile = "together"
 
+# Widgets, and icons of apps that change by themselves. It starts the programs that say what is in them.
+[[process]]
+name = "widgets"
+command = "byo-widgets"
+rules = [
+  "allow claim widget-board,widget-view",
+  "allow make live-icon",
+  "allow observe widget-provider,widget-content,widget-settings,widget-watcher",
+  "allow ask widget-provider?*",
+  "allow event widget-provider!*",
+  "allow start *",
+  "allow end *",
+]
+
 # Icons by name
 [[process]]
 name = "icons"
 command = "byo-icons"
-rules = ["allow claim icon", "allow observe app-icon"]
+profile = "widgets"
+rules = ["allow claim icon", "allow observe app-icon,live-icon"]
 
 # Pictures of what is in files
 [[process]]
@@ -341,7 +356,7 @@ rules = ["allow make orientation-sensor"]
 name = "panel"
 command = "byo-panel"
 rules = ["allow start *", "allow end *", "allow ask status-area?*", "allow ask window-manager?opens", "allow observe device-use"]
-profile = ["hardware", "calendar", "weather"]
+profile = ["hardware", "calendar", "weather", "widgets"]
 
 # Pictures from the web for the desktop. It asks nobody before someone has chosen a source.
 [[process]]

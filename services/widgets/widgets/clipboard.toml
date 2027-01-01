@@ -1,0 +1,8 @@
+command = "byo-widgets-standard clipboard"
+
+[[widget]]
+id = "recent"
+name = "Clipboard"
+about = "What was copied last. Click something to copy it again."
+icon = "sf:doc.on.clipboard fd:edit-paste"
+sizes = ["medium", "large"]

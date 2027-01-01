@@ -222,6 +222,17 @@ const WIDGETS: &[(&str, &str)] = &[
         "px-3 py-1 rounded-2xl bubble mirror-160 film-60 bg-control/50 inside-fg-normal",
     ),
     ("tile-line", "hidden"),
+    // Widgets often have a color of their own on top of this one.
+    (
+        "widget",
+        "bg-linear-to-b from-[#f9fafd] to-[#e6eaf3] dark:from-[#353945] dark:to-[#262932] border border-black/10 dark:border-white/10 relief-[0.25] shadow-md",
+    ),
+    ("widget-shape", "rounded-[20px]"),
+    // The round buttons at the corners of one while widgets are changed
+    (
+        "widget-corner",
+        "w-6 h-6 rounded-full bg-control border border-line relief-[0.1] shadow-md",
+    ),
     // What one pulls down from the top of a phone. With less, all of it is gray if something bright is behind it.
     (
         "pull-down",

@@ -1,0 +1,31 @@
+command = "byo-widgets-standard calendar"
+
+[[widget]]
+id = "month"
+name = "Month"
+about = "The days of this month. The large one also shows when there are events."
+icon = "sf:calendar fd:x-office-calendar"
+sizes = ["small", "large"]
+settings = true
+
+[[widget]]
+id = "next"
+name = "Up Next"
+about = "Today, and the next events in your calendars."
+icon = "sf:calendar.day.timeline.left fd:x-office-calendar"
+sizes = ["small", "medium", "large", "mini"]
+
+[[widget]]
+id = "reminders"
+name = "Reminders"
+about = "What is due. Click a circle to complete a reminder."
+icon = "sf:checklist fd:view-list"
+sizes = ["medium", "small", "large"]
+
+[[icon]]
+app = "byo-agenda"
+widget = "day-icon"
+
+[[icon]]
+app = "byo-reminders"
+widget = "reminders-icon"

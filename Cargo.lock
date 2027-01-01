@@ -4276,6 +4276,42 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-widgets"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "serde",
+ "toml 0.8.23",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-widgets-standard"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "byo-widgets",
+ "jiff",
+ "rustix 1.1.7",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-widgets-tiny"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "byo-widgets",
+ "jiff",
+]
+
+[[package]]
 name = "byo-windows"
 version = "0.1.0"
 dependencies = [

@@ -1,0 +1,22 @@
+command = "byo-widgets-standard controls"
+
+[[widget]]
+id = "switches"
+name = "Quick Controls"
+about = "Wi-Fi, Bluetooth, Do Not Disturb and more."
+icon = "sf:switch.2 fd:preferences-system"
+sizes = ["medium", "small"]
+
+[[widget]]
+id = "sound"
+name = "Sound"
+about = "The volume, and the brightness of the display."
+icon = "sf:speaker.wave.2.fill fd:audio-volume-medium"
+sizes = ["mini", "medium"]
+
+[[widget]]
+id = "network"
+name = "Network"
+about = "What this computer is connected to."
+icon = "sf:wifi fd:network-wireless"
+sizes = ["small", "mini"]

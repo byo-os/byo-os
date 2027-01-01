@@ -281,6 +281,14 @@ pub fn draw(
             });
         }
         draw_tiles(get("app-icon-background"), theme, settings, page);
+        let note = "Such as Calendar with the day on it";
+        row("live-icons-r", "Live app icons", note, page, |page| {
+            switch(
+                "opt-widgets-live-icons",
+                settings.is("widgets-live-icons"),
+                page,
+            );
+        });
         let options = matching::values(SYMBOLS).iter();
         let options = options.map(|(id, name)| format!("{id}={name}"));
         let options = options.collect::<Vec<_>>().join("\n");

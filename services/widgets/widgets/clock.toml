@@ -1,0 +1,49 @@
+command = "byo-widgets-standard clock"
+
+[[widget]]
+id = "analog"
+name = "Clock"
+about = "A clock with hands, here or in another city."
+icon = "sf:clock.fill fd:preferences-system-time"
+sizes = ["small", "large"]
+settings = true
+
+[[widget]]
+id = "digital"
+name = "Digital Clock"
+about = "The time in large digits, with the date."
+icon = "sf:clock fd:preferences-system-time"
+sizes = ["medium", "mini"]
+settings = true
+
+[[widget]]
+id = "world"
+name = "World Clock"
+about = "The time in several cities."
+icon = "sf:globe fd:applications-internet"
+sizes = ["medium", "small"]
+settings = true
+
+[[widget]]
+id = "year"
+name = "Year Progress"
+about = "How much of the year is over."
+icon = "sf:hourglass fd:chronometer"
+sizes = ["small", "medium"]
+
+[[widget]]
+id = "countdown"
+name = "Countdown"
+about = "The days until something that you look forward to."
+icon = "sf:calendar.badge.clock fd:x-office-calendar"
+sizes = ["small"]
+settings = true
+
+# We have no app for the time, but others do.
+[[icon]]
+app = "org_gnome_clocks"
+widget = "icon"
+
+[[icon]]
+app = "org_kde_kclock"
+widget = "icon"

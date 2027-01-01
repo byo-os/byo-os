@@ -835,6 +835,16 @@ anyone can write (see [`services/menus/MENUS.md`](services/menus/MENUS.md)). `by
 [`services/DESKTOP.md`](services/DESKTOP.md) and
 [`services/dbus/DBUS.md`](services/dbus/DBUS.md).
 
+### Widgets, live activities and icons that change
+
+`byo-widgets` shows small pieces of other programs, which say ahead of time what there is to see, and are only started for that: widgets in Control
+Center, icons such as the calendar with its day (wherever there is `app:byo-agenda`), and the `ui` of a `task`, `notification` or `tray-item`. A `task`
+with `ui-leading` and `ui-trailing` is also in the bar, and around the camera of a screen. Each provider has a file in `services/widgets/widgets` or next to the
+person's other settings. In Rust, implement `byo_kit::widgets::Provider`. Ours are in `services/widgets/standard` (a group for each file), `services/widgets/tiny` (a
+program for each) and `widgets.rs` of apps that have a mode `--widgets`. If what an app's widget shows has changed, it says so with `widgets::changed`. Nobody gets to
+know when someone looks at a widget without a `widget-watcher`, which others have to ask for. A new widget that needs something of a daemon needs a profile in `firewall.toml`.
+See [`services/widgets/WIDGETS.md`](services/widgets/WIDGETS.md).
+
 ### GTK, Qt and Wine
 
 `byo-toolkits` makes themes for them that look like our controls, with the colors, corners and

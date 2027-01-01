@@ -1,0 +1,9 @@
+command = "byo-widgets-standard files"
+
+[[widget]]
+id = "recent"
+name = "Recent Files"
+about = "The newest files in a folder."
+icon = "sf:folder.fill fd:folder"
+sizes = ["medium", "large"]
+settings = true

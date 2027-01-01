@@ -1,0 +1,17 @@
+command = "byo-notes --widgets"
+app = "byo-notes"
+
+[[widget]]
+id = "recent"
+name = "Recent Notes"
+about = "Pinned notes and the newest ones."
+icon = "sf:note.text fd:accessories-text-editor"
+sizes = ["medium", "large"]
+
+[[widget]]
+id = "note"
+name = "Note"
+about = "One note, as on paper."
+icon = "sf:note fd:accessories-text-editor"
+sizes = ["small", "large"]
+settings = true

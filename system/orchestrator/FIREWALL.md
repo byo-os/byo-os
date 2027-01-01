@@ -222,6 +222,8 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `shared-folders` | Shows and changes [shared folders](../../services/folders/FOLDERS.md)        |
 | `backup`, `backups` | Backs up files, and shows and changes [that](../../services/backup/BACKUP.md) |
 | `search`, `search-source`, `search-settings` | Finds [files and what apps have](../../services/search/SEARCH.md), has something that can be found, and says what is |
+| `widgets`    | Shows [widgets](../../services/widgets/WIDGETS.md), and what tasks, notifications and icons draw themselves |
+| `widget-backups`, `widget-mail`, `widget-messages` | What only the widgets about these need |
 | `remote-desktop` | Shows screens of others, and this one on theirs                              |
 | `compositor` | May do everything                                                                |
 

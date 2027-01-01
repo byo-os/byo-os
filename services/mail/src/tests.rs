@@ -237,6 +237,11 @@ fn lists_and_mails() {
     assert!(t.send("?list 4 all text=\"tea lund\"").contains("count=2"));
     assert!(t.send("?list 4 all text=nothing").contains("count=0"));
     assert!(t.send("?list 5 all unread").contains("count=2"));
+    let out = t.send("?list 5 all limit=1 summaries");
+    assert!(
+        out.contains("count=3") && out.contains("subjects=Files"),
+        "{out}"
+    );
     let (tea, files) = (t.id("Tea"), t.id("Files"));
     let out = t.send(&format!("?summaries 6 all ids=\"{files}\\na1-99\\n{tea}\""));
     assert!(out.contains("subjects=\"Files\\n\\nTea\""), "{out}");

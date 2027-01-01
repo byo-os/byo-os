@@ -1,0 +1,8 @@
+command = "byo-widgets-standard capture"
+
+[[widget]]
+id = "tools"
+name = "Screenshot"
+about = "Take a picture or a video of the screen."
+icon = "sf:camera.viewfinder fd:applets-screenshooter"
+sizes = ["medium", "small"]

@@ -79,4 +79,5 @@ pub mod wallpaper;
 pub mod watch;
 pub mod weather;
 pub mod web;
+pub mod widgets;
 pub mod windows_symbols;

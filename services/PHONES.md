@@ -149,7 +149,7 @@ a window that is still on its way. Programs go home with `.go-home windows:manag
 ## The status bar
 
 It has the clock at the left, and networks, battery and so on at the right, in the color that fits what is below. The middle stays empty, as many phones have a
-camera there. Each third of it has something else to pull down: the menus of the app at the left, which pressing it shows as well, notifications in the middle, and
+camera there, but what [goes on](widgets/WIDGETS.md#live-activities), such as a timer, is around it. Each third of it has something else to pull down: the menus of the app at the left, which pressing it shows as well, notifications in the middle, and
 the controls at the right, such as brightness, volume and networks. The left third only has menus if there is a small arrow next to the clock. On the home screen, it has
 the notifications, too. The dock and the menu bar aren't there. See
 [`PHONE.md`](../apps/panel/PHONE.md).

@@ -24,6 +24,7 @@ installed. For daemons, programs from a terminal and those that attach themselve
 | `shortcuts`     | Having a `shortcut`, which works wherever the focus is                 | asks |
 | `clipboard`     | `clipboard?paste` and `drag?paste`, and [having it pasted](FIREWALL.md#pasting) into a field of its own, such as with `.paste` | asks, unless someone has clicked in the app or pressed a key with ⌘ or Ctrl in the last 5 seconds. [Apps of other computers](FIREWALL.md#apps-of-other-computers) always have to ask |
 | `nearby`        | `network` and `bluetooth-device` objects. Their names say where someone is | asks |
+| `widget-visibility` | Having a `widget-watcher`, so it gets to know [when someone sees its widgets](../../services/widgets/WIDGETS.md#who-sees-it) | asks |
 | `files`         | Everything in the home folder, for apps in a [sandbox](SANDBOX.md)     | is off, only in Settings |
 | `network`       | Internet and local network, for apps in a sandbox                      | is off, only in Settings |
 

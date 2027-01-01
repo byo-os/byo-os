@@ -1,0 +1,8 @@
+command = "byo-widgets-standard wallpaper"
+
+[[widget]]
+id = "picture"
+name = "Wallpaper"
+about = "The picture on the desktop, who made it, and a button for another one."
+icon = "sf:photo.artframe fd:preferences-desktop-wallpaper"
+sizes = ["medium", "small"]

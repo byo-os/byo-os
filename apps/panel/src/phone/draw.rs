@@ -8,7 +8,7 @@ use byo_kit::motion::SOFT;
 use super::{BANNER_WIDTH, ENDS, Kind, Page, Phone, SHEET_WIDTH};
 use crate::controls::{self, device, first, network, radio, slider};
 use crate::draw::{Look, Part, Places, notification, quote, tray_picture};
-use crate::{Object, Panel, calendar, is, tasks, text};
+use crate::{Object, Panel, calendar, is, live, tasks, text};
 
 /// The bar is in front of everything but the lock screen, also of windows in the full screen, and so is what comes from it.
 /// Notifications that have just come are below the bar.
@@ -112,10 +112,12 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look, now: Instant) -> Pl
         }
     };
     let hint = controls::hint(&panel.controls, &panel.tree, look);
+    let live = live::on_phone(&live::active(panel), phone.middle_cutout(), phone.gap());
     let places = [
         ("phone-over", sheet(phone, now)),
         ("notes", vec![kept("notes-in", banners)]),
         ("phone-left", vec![clock(panel)]),
+        ("phone-gap", live.into_iter().collect()),
         ("phone-third", menus(panel).into_iter().collect()),
         ("phone-right", vec![status(panel)]),
         ("notes-in", banner),
@@ -665,6 +667,9 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
     }
 
     parts.extend(tray(panel, look));
+    let board = "+view phone-widgets class=\"w-full\" {
+        +widget-board ctl-widgets place=control-center class=\"w-full\" }";
+    parts.push(kept("phone-widgets", board.to_owned()));
 
     let battery = first(tree, "battery").map(|b| {
         let level = text(b, "level");

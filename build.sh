@@ -48,8 +48,9 @@ cp apps/*/*.desktop apps/launcher/entries/*.desktop "$entries/"
 
 # What programs look for in the folders of the system, as system/boot/install.sh does
 data=target/share/byo-os
-mkdir -p "$data/menus" "$data/share" "$data/help"
+mkdir -p "$data/menus" "$data/widgets" "$data/share" "$data/help"
 cp services/menus/menus/*.toml "$data/menus/"
+cp services/widgets/widgets/*.toml "$data/widgets/"
 cp services/share/targets/*.toml "$data/share/"
 # The pages of Help: one next to each app, and those about everything else
 rm -f "$data/help/"*.md

@@ -1,6 +1,6 @@
 //! Icons for everyone, by name. See `ICONS.md`.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fs::File;
 use std::io::Write;
 use std::sync::{Arc, Mutex, PoisonError};
@@ -28,7 +28,10 @@ const SPARE: usize = 200;
 /// Names after that aren't looked for.
 const MOST_NAMES: usize = 16;
 
-const OBSERVED: [&str; 2] = ["appearance", apps::KIND];
+const OBSERVED: [&str; 3] = ["appearance", apps::KIND, LIVE];
+
+/// An app that has an icon which `byo-widgets` draws, see `WIDGETS.md`
+const LIVE: &str = "live-icon";
 
 /// The object that others ask about what there is
 const ALL: &str = "all";
@@ -79,6 +82,8 @@ enum Found {
     Text(String),
     /// It is there, but still has to be drawn.
     Later,
+    /// Someone else draws it, and keeps it up to date.
+    Live(String),
 }
 
 struct Icons {
@@ -91,6 +96,12 @@ struct Icons {
     has_own_colors: bool,
     /// What counts of these two
     tint: Option<Tint>,
+    /// The apps whose icons change by themselves, by the IDs of the objects that say so
+    live: HashMap<String, String>,
+    /// The numbers of what is shown with one of these
+    drawn_live: HashSet<u64>,
+    /// What tiles of apps look like
+    shape: String,
     /// By the ID of the object of the app
     shown: HashMap<String, Shown>,
     next: u64,
@@ -129,6 +140,9 @@ impl Icons {
             accent: None,
             has_own_colors: false,
             tint: None,
+            live: HashMap::new(),
+            drawn_live: HashSet::new(),
+            shape: String::new(),
             shown: HashMap::new(),
             next: 0,
             clock: 0,
@@ -172,6 +186,19 @@ impl Icons {
                 self.draw_apps(&gone.0);
                 gone.1.into_iter().for_each(|i| self.out.lock().forget(i));
             }
+            Command::Upsert { kind, id, props } if kind == LIVE => {
+                let app = get(&props, "for").unwrap_or_default().to_owned();
+                let old = self.live.insert(id.to_string(), app.clone());
+                if old.as_ref() != Some(&app) {
+                    old.iter().for_each(|old| self.draw_apps(old));
+                    self.draw_apps(&app);
+                }
+            }
+            Command::Destroy { kind, id } if kind == LIVE => {
+                if let Some(app) = self.live.remove(id.as_ref()) {
+                    self.draw_apps(&app);
+                }
+            }
             Command::Upsert {
                 ref kind,
                 ref props,
@@ -191,6 +218,14 @@ impl Icons {
                 if self.apps.follow(props, is_patch) || has_themes {
                     self.apps.load_again();
                 }
+                let shape = get(props, "app-icon-shape").map(str::to_owned);
+                let shape = shape.or_else(|| (!is_patch).then(String::new));
+                if let Some(shape) = shape.filter(|s| *s != self.shape) {
+                    self.shape = shape;
+                    let live = std::mem::take(&mut self.drawn_live);
+                    self.drawn_live.clone_from(&live);
+                    self.draw_again(|shown| live.contains(&shown.number));
+                }
                 if let Some(accent) = get(props, "accent") {
                     self.accent = Tint::new(accent);
                 }
@@ -207,7 +242,9 @@ impl Icons {
                 }
             }
             Command::Destroy { id, .. } => {
-                self.shown.remove(id.as_ref());
+                if let Some(shown) = self.shown.remove(id.as_ref()) {
+                    self.drawn_live.remove(&shown.number);
+                }
             }
             _ => {}
         }
@@ -313,7 +350,9 @@ impl Icons {
             .collect();
         let mut page = Page::new(());
         for shown in &shown {
-            page.remove("view", &format!("i{}-in", shown.number));
+            let was_live = self.drawn_live.contains(&shown.number);
+            let kind = if was_live { "widget-view" } else { "view" };
+            page.remove(kind, &format!("i{}-in", shown.number));
             self.draw(shown, &mut page);
         }
         page.send(&self.out);
@@ -330,6 +369,11 @@ impl Icons {
         let found = self.find(shown);
         let id = format!("i{}", shown.number);
         let key = self.key_of(shown);
+        match found {
+            Some(Found::Live(_)) => self.drawn_live.insert(shown.number),
+            _ => self.drawn_live.remove(&shown.number),
+        };
+        let shape = shown.shape.as_ref().unwrap_or(&self.shape);
         page.put_with("view", &id, &props, |page| {
             let id = format!("{id}-in");
             let class = "w-full h-full items-center justify-center";
@@ -354,6 +398,15 @@ impl Icons {
                     page.text(&format!("{id}-text"), &text, &class);
                 }),
                 Some(Found::Later) => page.view(&id, class, |_| ()),
+                Some(Found::Live(app)) => {
+                    let props = [
+                        val("icon", app),
+                        val("size", &*size),
+                        val("shape", &**shape),
+                        val("class", class),
+                    ];
+                    page.put("widget-view", &id, &props);
+                }
                 // What whoever wants the icon has put there
                 None => page.view(&id, class, |page| {
                     page.write(|em| {
@@ -386,6 +439,10 @@ impl Icons {
             if let Some(app) = name.strip_prefix("app:") {
                 if !self.apps.has(app) {
                     continue;
+                }
+                // Those of another theme are to see what that looks like.
+                if shown.themes[0].is_none() && self.live.values().any(|l| l == app) {
+                    return Some(Found::Live(app.to_owned()));
                 }
                 let Some(image) = self.apps.picture(app, size, &shown.themes[0], &shown.shape)
                 else {
@@ -456,7 +513,7 @@ impl Icons {
             return;
         }
         let shown: Vec<_> = self.shown.values().cloned().collect();
-        let mut needed = std::collections::HashSet::new();
+        let mut needed = HashSet::new();
         for shown in shown {
             if let Some(Found::Picture { key, .. }) = self.find(&shown) {
                 needed.insert(key);

@@ -1,0 +1,8 @@
+command = "byo-widgets-standard mail"
+
+[[widget]]
+id = "inbox"
+name = "Inbox"
+about = "How many emails are unread, or the newest ones."
+icon = "sf:envelope.fill fd:mail-unread"
+sizes = ["medium", "small", "large"]
