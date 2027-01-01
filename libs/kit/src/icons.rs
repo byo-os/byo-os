@@ -155,12 +155,14 @@ pub fn is_our_theme(theme: &str) -> bool {
 
 /// Whether people have chosen symbols of one color, that of the text around them
 pub fn is_monochrome() -> bool {
-    chosen_symbols() == MONOCHROME || system_symbols().is_some()
+    let name = chosen_symbols();
+    let is_symbolic = |(folder, _): &(PathBuf, u32)| folder.ends_with("symbolic");
+    name == MONOCHROME || system_symbols().is_some() || symbols(&name).iter().any(is_symbolic)
 }
 
 /// The theme that symbols are from, if it isn't one of ours, but one of freedesktop.org. What it lacks is as in ours with one color.
 fn system_symbols() -> Option<String> {
-    Some(chosen_symbols()).filter(|name| !name.starts_with(DEFAULT))
+    Some(chosen_symbols()).filter(|name| !name.starts_with(DEFAULT) && symbols(name).is_empty())
 }
 
 /// Where such a theme has one of these names of an icon, such as `sf:plus fd:list-add`. Those that the program gives count more than
@@ -518,13 +520,13 @@ pub fn themes_for_files() -> Vec<String> {
 
 /// The same for symbols
 pub fn themes_of_symbols() -> Vec<String> {
-    let first = match system_symbols() {
-        Some(_) => MONOCHROME.to_owned(),
-        None => chosen_symbols(),
-    };
-    let mut all = vec![first];
-    if all[0] != DEFAULT {
-        all.push(DEFAULT.to_owned());
+    let mut all = Vec::new();
+    all.extend(system_symbols().is_none().then(chosen_symbols));
+    // What another theme lacks should have one color, too.
+    for (name, counts) in [(MONOCHROME, is_monochrome()), (DEFAULT, true)] {
+        if counts && !all.iter().any(|t| t == name) {
+            all.push(name.to_owned());
+        }
     }
     all
 }

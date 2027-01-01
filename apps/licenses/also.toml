@@ -42,6 +42,16 @@ texts = ["$RUST/licenses/MIT.txt", "$RUST/licenses/Apache-2.0.txt"]
 # Fonts and pictures
 
 [[entry]]
+name = "Material Symbols"
+group = "art"
+license = "Apache-2.0"
+in = ["byo-icons"]
+authors = ["Google"]
+homepage = "https://fonts.google.com/icons"
+summary = "Symbols for apps on Android."
+texts = ["assets/symbols/Material/LICENSE"]
+
+[[entry]]
 name = "Comfortaa"
 group = "art"
 license = "OFL-1.1"
