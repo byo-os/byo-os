@@ -76,6 +76,7 @@ entry() {
 
 # The same for a snapshot. `$1` is its name, and its title the time.
 write_entry() {
+  local name block title file key kept need
   name=$1
   block=$(entry "$2" "$3")
   [ -n "$block" ] || { say "the boot loader has no entry for “$3”"; return 1; }
@@ -105,6 +106,7 @@ write_entry() {
 
 # What is in the menu, in the folder of the boot loader, and only those kernels that something needs
 write_menu() {
+  local name kept
   : >"$1/snapshots.new"
   for name in $(names); do
     [ ! -f "$all/$name.cfg" ] || cat "$all/$name.cfg" >>"$1/snapshots.new"
@@ -118,6 +120,7 @@ write_menu() {
 }
 
 before_update() {
+  local newest since name image status old
   # Someone who looks at an old one and updates that has the others to go back to.
   [ "$own" = /@ ] || return 0
   [ -f /boot/grub/grub.cfg ] || return 0
@@ -151,6 +154,7 @@ before_update() {
 }
 
 restore() {
+  local name now grub new key kernel version here folder
   name=${1:-${own#/@snapshots/}}
   case $name in */* | @* | .* | '') say "which one?"; return 1 ;; esac
   [ -d "$all/$name" ] && [ -f "$all/$name.cfg" ] || { say "there is no “$name”"; return 1; }
