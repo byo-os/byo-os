@@ -32,7 +32,11 @@ const STRUCTURE: [(&str, &[&str]); 40] = [
     (APP_ACCENTS, &["multicolor", "off"]),
     // Those that come with us. People can also choose others.
     ("icon-theme", &["Nudge", "NudgeFlat"]),
-    ("symbol-theme", &["Nudge", "NudgeFlat", "NudgeMonochrome"]),
+    // The last one is for the looks of platforms: what there is on macOS, iOS and Windows
+    (
+        "symbol-theme",
+        &["Nudge", "NudgeFlat", "NudgeMonochrome", "System"],
+    ),
     // The first one is without tiles behind them.
     ("app-icon-shape", &["none", "rounded", "squircle", "circle"]),
     ("app-icon-shading", &["on", "off"]),
@@ -248,7 +252,7 @@ const TOLD: [&str; 12] = [
 ];
 
 /// The least and the most that they can be, in pixels
-const SIZES: [(&str, f64, f64); 51] = [
+const SIZES: [(&str, f64, f64); 52] = [
     ("font-weight", 300.0, 500.0),
     ("control-radius", 0.0, 24.0),
     ("check-radius", 0.0, 12.0),
@@ -295,6 +299,7 @@ const SIZES: [(&str, f64, f64); 51] = [
     ("toolbar-sm-size", 28.0, 72.0),
     ("tool-size", 18.0, 44.0),
     ("tool-wide-size", 20.0, 56.0),
+    ("tool-field-size", 18.0, 44.0),
     // Icons of buttons that are alone in a toolbar
     ("tool-icon-size", 16.0, 40.0),
     ("document-bar-size", 22.0, 48.0),

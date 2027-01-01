@@ -3,23 +3,18 @@
 
 #[cfg(any(windows, test))]
 #[cfg_attr(not(windows), allow(dead_code))]
-mod blur;
-#[cfg(any(windows, test))]
-#[cfg_attr(not(windows), allow(dead_code))]
-mod geometry;
-#[cfg(any(windows, test))]
-#[cfg_attr(not(windows), allow(dead_code))]
-mod keys;
-#[cfg(any(windows, test))]
-#[cfg_attr(not(windows), allow(dead_code))]
-mod signs;
-
 #[cfg(windows)]
 mod access;
+#[cfg(any(windows, test))]
+#[cfg_attr(not(windows), allow(dead_code))]
+mod blur;
 #[cfg(windows)]
 mod dialogs;
 #[cfg(windows)]
 mod draw;
+#[cfg(any(windows, test))]
+#[cfg_attr(not(windows), allow(dead_code))]
+mod geometry;
 #[cfg(windows)]
 mod gpu;
 #[cfg(windows)]
@@ -30,6 +25,9 @@ mod host;
 mod ime;
 #[cfg(windows)]
 mod input;
+#[cfg(any(windows, test))]
+#[cfg_attr(not(windows), allow(dead_code))]
+mod keys;
 #[cfg(windows)]
 mod menus;
 #[cfg(windows)]

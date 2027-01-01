@@ -5,7 +5,7 @@ name = "iOS"
 # What isn't here is as in our own look on phones.
 
 [appearance]
-symbol-theme = "NudgeMonochrome"
+symbol-theme = "System"
 
 [palette]
 # How far the text of a UITextField is from its edge

@@ -61,6 +61,8 @@ pub mod routes;
 pub mod same_icons;
 pub mod scrolls;
 pub mod settings;
+#[cfg(target_vendor = "apple")]
+mod sf_symbols;
 pub mod share;
 pub mod slide;
 pub mod spelling;
@@ -77,3 +79,4 @@ pub mod wallpaper;
 pub mod watch;
 pub mod weather;
 pub mod web;
+pub mod windows_symbols;

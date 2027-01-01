@@ -10,14 +10,13 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use byo_compositor::engine::Rgba;
+use byo_kit::windows_symbols;
 use windows::Win32::Foundation::{COLORREF, RECT, SIZE};
 use windows::Win32::Graphics::Gdi::*;
 use windows::Win32::UI::Controls::*;
 use windows::Win32::UI::HiDpi::{OpenThemeDataForDpi, SystemParametersInfoForDpi};
 use windows::Win32::UI::WindowsAndMessaging::{NONCLIENTMETRICSW, SPI_GETNONCLIENTMETRICS};
 use windows::core::PCWSTR;
-
-use crate::signs;
 
 /// What Windows calls a kind of control
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -75,7 +74,7 @@ pub enum What {
         color: [u8; 3],
         align: Align,
     },
-    /// A symbol of `signs.rs`, as high as the picture
+    /// A symbol of `windows_symbols`, as high as the picture
     Sign { sign: char, color: [u8; 3] },
     /// The dots around what has the focus
     Focus { color: [u8; 3] },
@@ -371,7 +370,7 @@ impl Theme {
 
     /// The symbol that stands for an icon, if there is a font that has one
     pub fn sign(&self, icon: &str, dpi: u32) -> Option<char> {
-        signs::of(icon).find(|sign| self.has_sign(*sign, dpi))
+        windows_symbols::of(icon).find(|sign| self.has_sign(*sign, dpi))
     }
 
     fn has_sign(&self, sign: char, dpi: u32) -> bool {

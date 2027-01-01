@@ -41,3 +41,13 @@ windows = { version = "0.62", features = [
 
 [target.'cfg(not(target_os = "wasi"))'.dependencies]
 notify = { version = "8", optional = true }
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSData", "NSDictionary", "NSGeometry", "NSString", "objc2-core-foundation"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSBitmapImageRep", "NSFontDescriptor", "NSGraphics", "NSGraphicsContext", "NSImage", "NSImageRep", "objc2-core-foundation"] }
+
+[target.'cfg(all(target_vendor = "apple", not(target_os = "macos")))'.dependencies]
+objc2-ui-kit = { version = "0.3", default-features = false, features = ["std", "UIGraphics", "UIImage", "UIImageConfiguration", "UIImageSymbolConfiguration", "objc2-core-foundation"] }

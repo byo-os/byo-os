@@ -5,7 +5,7 @@ name = "macOS"
 # What isn't here is as in our own look, which has the shapes and sizes of a Mac already.
 
 [appearance]
-symbol-theme = "NudgeMonochrome"
+symbol-theme = "System"
 menu-look = "plain"
 search-sign = "left"
 

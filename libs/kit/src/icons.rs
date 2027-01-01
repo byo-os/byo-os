@@ -46,6 +46,9 @@ const FLAT: &str = "NudgeFlat";
 /// Symbols of one color, that of the text around them
 const MONOCHROME: &str = "NudgeMonochrome";
 
+/// The symbols that the system itself has, which are in no files that we could ship
+const SYSTEM: &str = "System";
+
 /// Use what the `appearance` object says in `icon-theme` and `symbol-theme`, if it does. Returns whether icons are
 /// different now.
 pub fn follow(look: &[Prop]) -> bool {
@@ -593,6 +596,14 @@ pub fn load(icon: &str, own: Option<&Path>, size: u32) -> Option<Picture> {
     }
 }
 
+/// A symbol of the system
+fn of_system(names: &str, size: u32) -> Option<Picture> {
+    #[cfg(target_vendor = "apple")]
+    return decode(&crate::sf_symbols::draw(names, size)?, size);
+    #[cfg(not(target_vendor = "apple"))]
+    decode(crate::windows_symbols::draw(names)?.as_bytes(), size)
+}
+
 /// An icon by a name that says which set it is from: `sf:arrow.left` for symbols, `fd:go-previous`
 /// for those of icon themes, or `mime:image/png` for kinds of files. There can be several of
 /// `mime:`, and others after one of `sf:`, which only count if symbols are from a theme that doesn't know these. Without a
@@ -607,6 +618,11 @@ pub fn by_name(name: &str, size: u32) -> Option<Picture> {
     };
     match name.split_once(':') {
         Some(("sf", names)) => {
+            if chosen_symbols() == SYSTEM
+                && let Some(picture) = of_system(name, size)
+            {
+                return Some(picture);
+            }
             let file = system_symbol(name, size);
             let system = file.and_then(|file| read(&file, size).ok());
             system.or_else(|| symbol(names.split(' ').next()?, size))

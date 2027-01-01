@@ -8,7 +8,7 @@
   (`blur.rs`). DirectWrite gets the bytes of our fonts, and puts letters where the engine says. In the look of Windows, the engine uses the font of its messages, usually Segoe UI.
 - **Controls** (`theme.rs`, `widgets/`): UxTheme draws their parts, on black and on white, which gives their transparency. They fade as the visual style says. Without visual styles, they look as in Windows 95. What they do is the same for
   all of them, in `widgets/act.rs`. Those that can't be drawn aren't in `types`, and there is no `switch`, as Win32 has none.
-- **Toolbars** (`widgets/tool.rs`, `signs.rs`): they have the color of the content and a line below, as in Explorer. Our layout puts everything into them. Their buttons are those of toolbars of the visual style, or like rows of lists in the
+- **Toolbars** (`widgets/tool.rs`, and `windows_symbols` of `libs/kit`): they have the color of the content and a line below, as in Explorer. Our layout puts everything into them. Their buttons are those of toolbars of the visual style, or like rows of lists in the
   dark, which it has no toolbars for. Symbols are from `Segoe Fluent Icons` or `Segoe MDL2 Assets`, and where there is none for an icon, one reads the name. `tone=accent` has the color of links, and other tones look like all others.
 - **Sidebars** (`widgets/source_item.rs`): each row is one of `Explorer::TreeView`, in our own list, so the engine gets its pointers. What is selected is gray while someone uses another window.
 - **Menus** (`menus.rs`): those of Windows, which has a loop of its own while one is open. Messages and the timer of the host still come through that, so everything goes on. Items are changed one by one, also in an open menu. A

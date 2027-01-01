@@ -4,7 +4,7 @@
 name = "Windows"
 
 [appearance]
-symbol-theme = "NudgeMonochrome"
+symbol-theme = "System"
 toolbar-look = "icons"
 # What a dialog about one window is
 sheet-look = "window"

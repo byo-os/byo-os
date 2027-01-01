@@ -90,6 +90,9 @@ People choose icons for two things in the settings, which are in the [`appearanc
 - A symbol theme can be any that is installed, too, such as Adwaita or Breeze. All symbols have one color then. These themes don't know `sf:` names,
   so the `fd:` names that come after one count first, and then those that mean the same (`same_icons`), each as `<name>-symbolic` or an action.
   Apps in GTK and Qt take the theme of the system for both, unless someone has chosen another one.
+- On macOS and iOS, `symbol-theme=System` has the SF Symbols of the system, which that draws for us (`sf_symbols` in `libs/kit`). Apps there use it in the look
+  of the platform. None of them are in our files, as Apple only allows them on its own systems. On Windows, it has those of the font `Segoe Fluent Icons`
+  (`windows_symbols`), in the same way.
 - Symbols that a theme doesn't have are those of Nudge, in one color if the theme isn't ours.
 - If the icon theme isn't ours, and has the action that an `fd:` name means, that is shown. Otherwise it is the symbol that means the same
   (`same_icons` in `libs/kit`).
