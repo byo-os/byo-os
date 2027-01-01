@@ -2889,6 +2889,10 @@ fn moving_where_text_changes_its_direction() {
         "+view v width=300 height=200 class=\"flex-col items-stretch\" {
             +text a class=\"text-sm text-start\" content=\"abc אבג def\" marks=\"2-6 bg-selected\"
             +text b class=\"text-sm text-start\" content=\"אבג abc דה\"
+        }
+        +view r width=300 height=200 class=\"flex-col items-stretch dir-rtl\" {
+            +text c class=\"text-sm text-start\" content=\"abc אבג\"
+            +text d class=\"text-sm text-start\" content=\"12\"
         }",
     );
     for _ in 0..60 {
@@ -2909,6 +2913,11 @@ fn moving_where_text_changes_its_direction() {
     // The start of a paragraph is where one begins to read it.
     assert!(place("a", (0, "")) < 5.0);
     assert!(place("b", (0, "")) > 295.0);
+    // So it is in a layout from right to left, where what has no letters begins as the rest does.
+    assert!(place("c", (0, "")) < 5.0);
+    // Digits go to the right, so the place before them is at their left.
+    let d = place("d", (0, ""));
+    assert!(d > 270.0 && d < 295.0, "{d}");
     let mut walk = |text: &str, from: (usize, &'static str), to: &str, count: usize| {
         let mut at = from;
         let mut places = vec![];
