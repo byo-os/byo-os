@@ -196,8 +196,9 @@ function compositor({ root, look, base, inFragment, files, write }: PageOptions)
     const types = look === "native" ? ["window", "text-edit", ...nativeWidgets] : ["window", "text-edit"];
     // Whether it is dark is chosen in the browser, unless someone has chosen something else in the app.
     const dark = matchMedia("(prefers-color-scheme: dark)");
+    const keys = /Mac|iPhone|iPad/.test(navigator.platform) ? "mac" : "pc";
     const announce = () =>
-        send(`+native-widgets widgets${written({ types: types.join(" "), "color-scheme": dark.matches ? "dark" : "light" })}`);
+        send(`+native-widgets widgets${written({ types: types.join(" "), keys, "color-scheme": dark.matches ? "dark" : "light" })}`);
     dark.addEventListener("change", announce);
     announce();
     send(`#observe ${observedTypes}

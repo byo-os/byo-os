@@ -154,14 +154,15 @@ const fields = `+app-window t title=Fields width=360 height=420 { +view b class=
 
         // The address is where someone is, and leads there.
         const at = (route) => until(`the address isn't ${route}`, (route) => (location.hash.slice(1) || "/") === route, route);
+        // All of this is also asked before the page has started.
         await page.goto(`${address}/notes/index.html`);
-        await until("Notes has no route", () => [...byo.tree.items.values()].some((i) => i.props.route !== undefined));
+        await until("Notes has no route", () => [...window.byo?.tree?.items.values() ?? []].some((i) => i.props.route !== undefined));
         await page.goto(`${address}/notes/index.html#/deleted`);
         await page.reload();
         await at("/deleted");
-        await until("Notes isn't there", () => [...byo.tree.items.values()].some((i) => i.props.route === "/deleted"));
+        await until("Notes isn't there", () => [...window.byo?.tree?.items.values() ?? []].some((i) => i.props.route === "/deleted"));
         await page.evaluate(() => (location.hash = "/folders"));
-        await until("Notes doesn't go there", () => [...byo.tree.items.values()].some((i) => i.props.route === "/folders"));
+        await until("Notes doesn't go there", () => [...window.byo?.tree?.items.values() ?? []].some((i) => i.props.route === "/folders"));
         await page.goBack();
         await at("/deleted");
         // What isn't there doesn't stay in the address.
