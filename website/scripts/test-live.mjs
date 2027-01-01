@@ -31,9 +31,11 @@ try {
   await page.waitForFunction(() => document.querySelector("[data-error]").textContent, null, { timeout: 10000 });
   await page.getByRole("button", { name: "Controls", exact: true }).click();
   await inside.getByRole("switch", { name: "Wi-Fi" }).waitFor({ timeout: 10000 });
-  assert.equal(await page.locator("[data-error]").textContent(), "");
+  await page.waitForFunction(() => !document.querySelector("[data-error]").textContent, null, { timeout: 5000 });
+  // What the other text has made is gone.
+  assert.equal(await inside.getByRole("button", { name: "Add One" }).count(), 0);
   await page.screenshot({ path: join(dist, "../live.png") });
-  for (const app of ["calculator", "notes"]) {
+  for (const app of ["calculator", "notes", "solitaire"]) {
     await page.locator(`[data-app=${app}]`).click();
     await page.waitForFunction(() => !document.querySelector("byo-live").classList.contains("loading"), null, { timeout: 90000 });
     await inside.getByRole("button").first().waitFor({ timeout: 20000 });

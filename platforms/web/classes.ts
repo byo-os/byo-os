@@ -39,7 +39,8 @@ const classWords: Record<string, Declarations> = {
     "flex-initial": { flex: "0 1 auto" }, "flex-none": { flex: "0 0 auto" },
     "pointer-events-none": { "pointer-events": "none" }, "pointer-events-auto": { "pointer-events": "auto" },
     "text-left": { "text-align": "left" }, "text-center": { "text-align": "center" },
-    "text-right": { "text-align": "right" }, "text-justify": { "text-align": "justify" },
+    "text-right": { "text-align": "right" }, "text-start": { "text-align": "start" }, "text-end": { "text-align": "end" },
+    "text-auto": { "unicode-bidi": "plaintext", "text-align": "start" }, "text-justify": { "text-align": "justify" },
     "whitespace-normal": { "white-space": "pre-wrap", "text-overflow": "clip" },
     "whitespace-nowrap": { "white-space": "pre" },
     "break-words": { "white-space": "pre-wrap", "overflow-wrap": "anywhere" },
@@ -95,14 +96,18 @@ const classDirections: Record<string, string> = {
 };
 const boxSides: Record<string, string[]> = {
     "": ["top", "right", "bottom", "left"], x: ["right", "left"], y: ["top", "bottom"],
-    t: ["top"], r: ["right"], b: ["bottom"], l: ["left"],
+    t: ["top"], r: ["right"], b: ["bottom"], l: ["left"], s: ["inline-start"], e: ["inline-end"],
 };
 const boxCorners: Record<string, string[]> = {
     "": ["top-left", "top-right", "bottom-right", "bottom-left"],
     t: ["top-left", "top-right"], r: ["top-right", "bottom-right"],
     b: ["bottom-right", "bottom-left"], l: ["top-left", "bottom-left"],
     tl: ["top-left"], tr: ["top-right"], br: ["bottom-right"], bl: ["bottom-left"],
+    s: ["start-start", "end-start"], e: ["start-end", "end-end"],
+    ss: ["start-start"], se: ["start-end"], es: ["end-start"], ee: ["end-end"],
 };
+/** Where lines begin and end, which is on the other side from right to left. `--byo-sign` is -1 then, see page.css. */
+const places: Record<string, string> = { start: "inset-inline-start", end: "inset-inline-end" };
 const each = (names: string[], prefix: string, value: string, suffix = "") =>
     Object.fromEntries(names.map((name) => [prefix + name + suffix, value]));
 const bracketed = (value: string) => /^\[(.*)\]$/.exec(value)?.[1];
@@ -228,7 +233,7 @@ function classDeclarations(word: string): Declarations | undefined {
             const value = classSize(amount, axis === "h");
             return one(limit + (axis === "h" ? "height" : "width"), limit === "max-" && value === "auto" ? "none" : value);
         }
-        const padded = /^p([xytrbl]?)$/.exec(key);
+        const padded = /^p([xytrblse]?)$/.exec(key);
         if (padded) {
             const value = classSpacing(rest);
             return value === undefined ? undefined : each(boxSides[padded[1]], "padding-", value);
@@ -270,7 +275,7 @@ function classDeclarations(word: string): Declarations | undefined {
             return length && length !== "auto" ? { "font-size": length } : one("color", classColor(rest));
         }
         if (key === "rounded") {
-            const [, corners = "", size = ""] = /^(?:(tl|tr|br|bl|t|r|b|l)(?:-|$))?(.*)$/.exec(rest)!;
+            const [, corners = "", size = ""] = /^(?:(tl|tr|br|bl|ss|se|es|ee|t|r|b|l|s|e)(?:-|$))?(.*)$/.exec(rest)!;
             // Those follow the corners around them, which needs a layout first.
             if (size.startsWith("concentric")) return {};
             const pixels = own(classRadii, size);
@@ -278,7 +283,7 @@ function classDeclarations(word: string): Declarations | undefined {
             return value ? each(boxCorners[corners], "border-", value, "-radius") : undefined;
         }
         if (key === "border") {
-            const [, side = "", size = ""] = /^(?:([trblxy])(?:-|$))?(.*)$/.exec(rest)!;
+            const [, side = "", size = ""] = /^(?:([trblxyse])(?:-|$))?(.*)$/.exec(rest)!;
             const inner = bracketed(size);
             const pixels = size === "" ? 1 : classNumber(size);
             const width = pixels !== undefined ? pixels + "px" : layoutLength(inner);
@@ -337,13 +342,13 @@ function classDeclarations(word: string): Declarations | undefined {
         if (key === "ease") return one("transition-timing-function", own(classEasing, rest) ?? (rest.includes("spring") ? classEasing.spring : undefined));
     }
 
-    const placed = /^(m[xytrbl]?|inset(?:-[xy](?=-))?|top|right|bottom|left)-(.+)$/.exec(name);
+    const placed = /^(m[xytrblse]?|inset(?:-[xy](?=-))?|top|right|bottom|left|start|end)-(.+)$/.exec(name);
     if (placed) {
         const value = placed[2] === "auto" && sign > 0 ? "auto" : negative(classSpacing(placed[2]), sign);
         if (value === undefined) return;
         if (placed[1].startsWith("m")) return each(boxSides[placed[1].slice(1)], "margin-", value);
         if (placed[1].startsWith("inset")) return each(boxSides[placed[1].slice(6)], "", value);
-        return { [placed[1]]: value };
+        return { [places[placed[1]] ?? placed[1]]: value };
     }
     if (key === "order") {
         const amount = { first: -9999, last: 9999, none: 0 }[rest] ?? layoutNumber(bracketed(rest) ?? rest);
@@ -351,6 +356,10 @@ function classDeclarations(word: string): Declarations | undefined {
     }
     const moved = /^translate-([xy])-(.+)$/.exec(name);
     if (moved) return one("--byo-" + moved[1], negative(classSpacing(moved[2]), sign));
+    if (name.startsWith("translate-start-")) {
+        const far = negative(classSpacing(name.slice(16)), sign);
+        return one("--byo-x", far && `calc(${far}*var(--byo-sign))`);
+    }
     const scaled = /^scale-(?:([xy])-)?(.+)$/.exec(name);
     if (scaled) {
         const inner = bracketed(scaled[2]);
@@ -368,7 +377,7 @@ function classDeclarations(word: string): Declarations | undefined {
 // What several classes make together. Custom properties are inherited, so
 // each element that uses one of them starts with its own.
 const classParts: [RegExp, Declarations][] = [
-    [/^border-(?:top|right|bottom|left)-width$/, { "border-style": "solid", "border-width": "0", "border-color": "transparent" }],
+    [/^border-(?:top|right|bottom|left|inline-start|inline-end)-width$/, { "border-style": "solid", "border-width": "0", "border-color": "transparent" }],
     [/^--byo-(?:shadow|edge|ring-)/, {
         "--byo-shadow": "0 0 #0000", "--byo-edge": "0 0 #0000", "--byo-ring-width": "0px", "--byo-ring-color": "",
         "box-shadow": "var(--byo-edge),0 0 0 var(--byo-ring-width) var(--byo-ring-color),var(--byo-shadow)",
@@ -401,6 +410,7 @@ function classVariant(word: string): { where: string; media: string[]; word: str
         if (name === "phone") where += ":where([data-phone])";
         else if (name === "desktop") where += ":where(:not([data-phone]))";
         else if (name === "dark" || name === "light") where += `:where([data-scheme=${name}] *)`;
+        else if (name === "rtl" || name === "ltr") where += `:dir(${name})`;
         else if (name === "contrast-more") media.push("@media(prefers-contrast:more)");
         else if (name === "motion-reduce") media.push("@media(prefers-reduced-motion:reduce)");
         else if (name === "motion-safe") media.push("@media(prefers-reduced-motion:no-preference)");

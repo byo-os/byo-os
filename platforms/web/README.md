@@ -29,6 +29,7 @@ share memory.
 | `tree.ts` | Objects as elements, with transitions and roles |
 | `classes.ts`, `layout.ts`, `text.ts`, `safe.ts` | What they look like. `names.py` reads skins, colors and sizes from the code of the compositor |
 | `icons.ts` | `icon`, with the files of our themes |
+| `images.ts` | Pictures that programs send, as in the graphics protocol of kitty |
 | `input.ts` | Events, which go down and up as in `system/compositor/src/events`, and the focus |
 | `edit.ts` | `text-edit`, as an `<input>` or `<textarea>` |
 | `native.ts` | [`native`](../WIDGETS.md) objects, as `<button>`, `<select>` and so on |

@@ -7,9 +7,12 @@ html, body { margin: 0; height: 100%; overflow: hidden; }
     container: byo-window / inline-size; color-scheme: light dark;
     /* The usual accent color of the compositor, in light mode, too */
     --accent: #3b82f6;
+    --byo-sign: 1;
     background: light-dark(#d3d9e4, #1c1f26); touch-action: manipulation; user-select: none; -webkit-user-select: none;
     font: 400 20px/1.2 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
 }
+#byo [dir=ltr] { --byo-sign: 1; }
+#byo [dir=rtl] { --byo-sign: -1; }
 :where(#byo) [data-kind] {
     box-sizing: border-box; display: flex; position: relative; z-index: 0; margin: 0; padding: 0; border: 0 solid;
     scrollbar-width: none; outline: none;

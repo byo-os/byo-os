@@ -1,6 +1,6 @@
 """Photos for the demo, all in the public domain (CC0) unless it says something else:
 
-- people are from StockSnap (https://stocksnap.io/license), only adults, in clothes for every day,
+- people are from StockSnap (https://stocksnap.io/license) and PxHere, only adults, in clothes for every day,
 - Brazil is from PxHere, where the page of each photo says that it is CC0 (https://pxhere.com/en/photo/<number>),
 - the others are views out of panoramas of Poly Haven (https://polyhaven.com),
 - “Serra” was taken by the maintainer of BYO/OS, and is next to this file.
@@ -15,7 +15,7 @@ from PIL import Image
 # The newest first. Without an address, it is in the folder `photos`.
 PHOTOS = [
     ("Cable Car", "https://c.pxhere.com/photos/02/9c/rio_view_from_sugarloaf_stunning_corcovado_views_of_corcovado_outlook_view_landmark-1292396.jpg!d"),
-    ("Hilltop", "https://cdn.stocksnap.io/img-thumbs/960w/group-friends_M16QHPDGYJ.jpg"),
+    ("All of Us", "https://c.pxhere.com/images/5e/62/402953eeac68b16bcd193ff98767-1449059.jpg!d"),
     ("Blue Doors", "https://c.pxhere.com/photos/64/73/paraty_rio_de_janeiro_architecture_colonial_historic_centre_high_tide_eventide-709292.jpg!d"),
     ("Iguaçu", "https://c.pxhere.com/photos/9b/af/iguazu_cascade_falls_waterfall_brazil-975261.jpg!d"),
     ("On the Trail", "https://cdn.stocksnap.io/img-thumbs/960w/hiking-couple_BF7WW6HVDH.jpg"),

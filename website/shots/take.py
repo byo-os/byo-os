@@ -100,15 +100,17 @@ def modes():
             save(d, f"modes/{name}", small=True, wait=1.5)
 
 
-def themes():
+def themes(only=None):
     with Desk(home=home(), settings=LIGHT) as d:
         small(d)
-        save(d, "themes/default", quality=90)
-        for name in THEMES:
+        if not only:
+            save(d, "themes/default", quality=90)
+        for name in only or THEMES:
             d.set("appearance.theme", name)
             time.sleep(2.5)
             for app, where in (("Photos", (30, 44)), ("Notes", (300, 150)), ("Calculator", (70, 190))):
-                d.place(f"org.byo.{app}", *where, grip=165 if app == "Calculator" else None)
+                d.place(f"org.byo.{app}", *where, grip=50 if name == "menlo-classic" else 165 if app == "Calculator" else None)  # Its title is only a tab
+            d.at(600, 30)  # Away from the dock, which has tooltips
             save(d, f"themes/{name}", quality=90, wait=1.2)
 
 

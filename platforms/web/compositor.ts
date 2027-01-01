@@ -1,6 +1,6 @@
 // A compositor made of elements: what Bevy does in system/compositor, for a page. It is an ordinary client of the
 // orchestrator, and gets what the daemons have already drawn, as `view` and `text`, and what the browser has as `native`.
-const observedTypes = "view,text,layer,window,icon,text-edit,native,native-window,appearance";
+const observedTypes = "view,text,layer,window,icon,text-edit,native,native-window,appearance,G";
 
 interface PageOptions {
     root: HTMLElement;
@@ -30,6 +30,7 @@ function compositor({ root, look, base, inFragment, files, links, write }: PageO
         said.push(text);
     };
 
+    const picture = pictures(root, write);
     const resized = new ResizeObserver(() => sizes());
     const watched = new Set<Item>();
     const icon = iconService(files, links);
@@ -162,12 +163,18 @@ function compositor({ root, look, base, inFragment, files, links, write }: PageO
     }
 
     const read = apcReader((kind, payload) => {
+        if (kind === "G") return picture(payload);
         if (kind !== "B") return;
         const commands = parseCommands(payload);
         // For `dark:`, `light:` and all colors
-        for (const { op, type, props } of commands)
-            if (type === "appearance" && (op === "+" || op === "@") && props.has("color-scheme"))
-                root.dataset.scheme = String(props.get("color-scheme"));
+        for (const { op, type, props } of commands) {
+            if (type !== "appearance" || (op !== "+" && op !== "@")) continue;
+            if (props.has("color-scheme")) root.dataset.scheme = String(props.get("color-scheme"));
+            if (op === "+" || props.has("direction")) {
+                root.dataset.dir = props.get("direction") === "rtl" ? "rtl" : "ltr";
+                for (const el of root.querySelectorAll<HTMLElement>("[data-dir-auto]")) el.dir = root.dataset.dir;
+            }
+        }
         tree.apply(commands.filter((c) => c.type !== "appearance" && (c.op === "+" || c.op === "@" || c.op === "-")));
         for (const item of tree.items.values()) {
             item.edit?.update(item.props);

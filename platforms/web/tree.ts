@@ -63,7 +63,7 @@ function transitions(value: Prop) {
         const [, name, how] = /^\s*([a-z-]+)\s+(.+?)\s*$/.exec(part) ?? [];
         if (!name) continue;
         // One property of CSS has all of these. The first one says how it moves.
-        const property = /^(translate|scale|rotate)(-[xyz])?$/.test(name) ? "transform" : name;
+        const property = /^(translate|scale|rotate)(-[xyz]|-start)?$/.test(name) ? "transform" : places[name] ?? name;
         const spring = /^(?:physics-)?spring\(\s*([\d.]+)\s*,\s*([\d.]+)\s*\)$/.exec(how);
         const time = /^\d+(?:\.\d+)?m?s(?: (?:linear|ease|ease-in|ease-out|ease-in-out))?(?: \d+(?:\.\d+)?m?s)?$/.test(how) && how;
         const timing = spring ? springEasing(Number(spring[1]), Number(spring[2])) : time;
@@ -117,6 +117,14 @@ function objectTree(root: HTMLElement, icon: IconService, host: TreeHost) {
         return el;
     }
 
+    /** From right to left or not, for it and what is inside, see services/localization/LOCALIZATION.md */
+    function direct(el: HTMLElement, classes: string) {
+        const way = /(?:^|\s)dir-(auto|ltr|rtl)(?=\s|$)/.exec(classes)?.[1];
+        el.toggleAttribute("data-dir-auto", way === "auto");
+        if (way) el.dir = way === "auto" ? root.dataset.dir ?? "ltr" : way;
+        else el.removeAttribute("dir");
+    }
+
     function draw(item: Item) {
         const { props, type } = item;
         const wanted = type === "view" ? nativeRoles[String(props.role)] ?? "div" : "div";
@@ -131,6 +139,7 @@ function objectTree(root: HTMLElement, icon: IconService, host: TreeHost) {
         el.id = item.id;
         el.style.cssText = "";
         applyClasses(el, (type === "native-window" ? windowClass : "") + words(props.class));
+        direct(el, words(props.class));
         if (props.focusable !== undefined) el.tabIndex = -1;
         else if (el.localName === "div") el.removeAttribute("tabindex");
         // The widget says these itself.

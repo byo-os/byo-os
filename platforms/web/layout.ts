@@ -41,7 +41,8 @@ const layoutKeywords: Record<string, string> = {
 };
 
 function layoutTransform(style: CSSStyleDeclaration, props: Props, spatial: boolean) {
-    const x = layoutLength(props["translate-x"]),
+    const far = layoutLength(props["translate-start"]);
+    const x = far && far !== "auto" ? `calc(${far}*var(--byo-sign))` : layoutLength(props["translate-x"]),
         y = layoutLength(props["translate-y"]);
     const z = layoutNumber(props["translate-z"]);
     const rx = layoutAngle(props["rotate-x"]),
@@ -87,6 +88,10 @@ function compositorLayout(el: HTMLElement, props: Props) {
     ]) {
         const length = layoutLength(props[key]);
         if (length) style.setProperty(key, length);
+    }
+    for (const [key, place] of Object.entries(places)) {
+        const length = layoutLength(props[key]);
+        if (length) style.setProperty(place, length);
     }
     for (const key of ["margin", "padding", "border-width"]) {
         const value = props[key];
@@ -307,6 +312,8 @@ function compositorPaint(style: CSSStyleDeclaration, props: Props) {
     if (border) style.borderColor = border;
     const gradient = compositorGradient(props["background-gradient"]);
     if (gradient) style.backgroundImage = gradient;
+    const picture = /^\$img\((\d+)\)$/.exec(String(props["background-image"]))?.[1];
+    if (picture) style.background = `var(--img-${picture}) 0 0 / 100% 100% no-repeat ${background ?? ""}`;
     const shadows: string[] = [];
     for (const { lengths, color, inset } of shadowParts(props.outline)) {
         if (lengths.length === 1) shadows.push(`${inset ? "inset " : ""}0 0 0 ${lengths[0]} ${color}`);
