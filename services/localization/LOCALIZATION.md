@@ -126,6 +126,7 @@ Views with the class `dir-auto`, and all that is inside, go in the direction of 
 | `start-0`, `end-0` | Places. As props, they are `start=12` and `end=12`, for those that someone computes |
 | `border-s`, `border-e`, `rounded-s`, `rounded-ss` and so on | Borders and corners |
 | `text-start`, `text-end` | Text |
+| `text-auto` | Text that begins where its own direction does, such as what someone types, also if it isn't in the language of the rest |
 | `rtl:` and `ltr:` | Only in this direction, such as `rtl:hidden` |
 
 `flex-row` begins at the right there, `items-start` in a `flex-col` is at the right, and text is at the right unless it says something else, also if it is a time or an untranslated word. `pl-4`,
