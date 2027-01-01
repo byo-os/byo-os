@@ -9,7 +9,7 @@ const { name, alt, flip, phone } = Astro.props;
 <style is:global>
   .rs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 76px); align-items: center; padding-block: clamp(44px, 6vw, 84px); }
   .rs.flip .body { order: 1; } .rs.flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-  .rs h2 { font: 700 clamp(1.8rem, 3.4vw, 2.7rem)/1.06 var(--display); letter-spacing: -.015em; margin-bottom: 14px; color: var(--ink); } .rs .body { color: var(--soft); } .rs .body a { color: var(--ink); }
+  .rs h2 { font: 820 clamp(1.8rem, 3.4vw, 2.7rem)/1.06 var(--display); letter-spacing: -.015em; margin-bottom: 14px; color: var(--ink); } .rs .body { color: var(--soft); } .rs .body a { color: var(--ink); }
   .rs .narrow { max-width: 280px; margin-inline: auto; }
   @media (max-width: 860px) { .rs, .rs.flip { grid-template-columns: minmax(0, 1fr); } .rs.flip .body { order: 0; } }
 </style>

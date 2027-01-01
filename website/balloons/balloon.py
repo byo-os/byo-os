@@ -31,6 +31,10 @@ RIM = 0.016
 # Foil doesn't stretch, so a letter gets narrower as it gets thicker. They are cut this much wider to make up for it.
 WIDER = {"B": 0.02, "Y": 0.05, "O": 0.012}
 AIR = {"B": 9, "Y": 9, "O": 12}
+# How round corners to the inside are cut. All the strain is in there, and if they are sharp, the letter folds.
+ROUND = {"B": 0, "Y": 0.05, "O": 0}
+# How much the seam is held where it was cut, so that a letter with arms doesn't bend
+HOLD = {"B": 0, "Y": 0.4, "O": 0}
 # Where the tab is that it is filled through, from the middle, and the directions of the corners with ears
 EARS = {"B": [(-0.75, 1), (0.9, 0.95)], "Y": [(-0.9, 1), (0.9, 1)], "O": [(0, 1)]}
 TAB = {"B": -0.06, "Y": -0.17, "O": 0.0}
@@ -88,6 +92,8 @@ def sheets(name):
             points.reverse()
         # Holes get smaller by less, as they do so by themselves.
         cut = Polygon(points).buffer(WIDER[name] if n == 0 else -WIDER[name] * 0.3)
+        if n == 0 and ROUND[name]:
+            cut = cut.buffer(ROUND[name], 32).buffer(-ROUND[name], 32)
         points = even(list(cut.exterior.coords)[:-1], STEP)
         if (area(points) > 0) != (n == 0):
             points.reverse()
@@ -166,6 +172,10 @@ def inflate(name, file):
     air.add(sorted({i for f in faces for i in f}), 1, "REPLACE")
     s.vertex_group_pressure = "Air"
     s.use_pressure, s.uniform_pressure_force = True, AIR[name]
+    if HOLD[name]:
+        seam = made.vertex_groups.new(name="Seam")
+        seam.add(sorted({i for f in rim for i in f}), 1, "REPLACE")
+        s.vertex_group_mass, s.pin_stiffness = "Seam", HOLD[name]
     s.effector_weights.gravity = 0
     cloth.collision_settings.use_collision = False
     frames = 70

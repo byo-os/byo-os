@@ -48,6 +48,6 @@ const out = !!newest?.data.files.length;
   .state { max-width: 44rem; border-inline-start: 4px solid var(--yellow); padding-inline-start: 16px; }
   .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 5vw, 76px); align-items: center; } .words, .own { display: grid; gap: 18px; } .stack { display: grid; gap: 12px; }
   .steps { list-style: none; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 30px 48px; }
-  .steps li { counter-increment: s; } .steps li::before { content: counter(s); font: 700 3.4rem/1 var(--display); } .steps p { color: var(--soft); margin-top: 6px; } .steps a { color: var(--ink); }
+  .steps li { counter-increment: s; } .steps li::before { content: counter(s); font: 820 3.4rem/1 var(--display); } .steps p { color: var(--soft); margin-top: 6px; } .steps a { color: var(--ink); }
   @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
 </style>

@@ -28,6 +28,7 @@ def quote(text):
 class Desk:
     def __init__(self, size=(1024, 640), scale=2, settings=None, flags="--software", without=(), also=(), home=None, env=None, wait=6):
         self.size, self.scale, self.flags, self.wait = size, scale, flags, wait
+        self.mirrored = (settings or {}).get("region.language", "")[:2] in ("ar", "he", "fa")
         self.settings = {"appearance.reduced-motion": True, "desktop.icons": False, **(settings or {})}
         self.without = (WITHOUT | set(without)) - set(also)
         self.home_from, self.more_env = home, env or {}
@@ -174,21 +175,32 @@ class Desk:
                 return got["x"], got["y"], got["width"], got["height"]
 
     def place(self, app, x, y, width=None, height=None, grip=None):
-        """Move the window of an app, and resize it at its corner, as hands would do that"""
-        view = self.windows().get(app)
+        """Move the window of an app, and resize it at its corner, as hands would do that. From right to left, it is as far from the other side."""
+        for _ in range(12):
+            view = self.windows().get(app)
+            if view:
+                break
+            time.sleep(1)
+        # It comes out of its icon.
+        last = None
+        while view and last != (last := self.measure(view)):
+            time.sleep(0.3)
         if not view:
             print("no window of", app, self.windows(), file=sys.stderr)
             return
-        for _ in range(3):
+        given = x
+        for _ in range(6):
             # The size first, as its corner could be outside of the screen otherwise
             left, top, wide, high = self.measure(view)
+            if self.mirrored:
+                x = self.size[0] - given - (width or wide)
             if width and (abs(wide - width) > 7 or abs(high - height) > 7):
-                corner = left + wide - 1.5, top + high - 1.5
-                self.drag(*corner, corner[0] + width - wide, corner[1] + height - high)
+                corner = left + (1.5 if self.mirrored else wide - 1.5), top + high - 1.5
+                self.drag(*corner, corner[0] + (wide - width if self.mirrored else width - wide), corner[1] + height - high)
                 left, top, wide, high = self.measure(view)
             if abs(left - x) > 0.6 or abs(top - y) > 0.6:
                 # Above the buttons of its toolbar
-                hold = left + (grip or wide * 0.42), top + 6
+                hold = left + (wide - grip if grip and self.mirrored else grip or wide * 0.42), top + 6
                 self.drag(*hold, hold[0] + x - left, hold[1] + y - top)
                 left, top, wide, high = self.measure(view)
             if abs(left - x) < 0.7 and abs(top - y) < 0.7 and (not width or abs(wide - width) <= 7 and abs(high - height) <= 7):
@@ -211,7 +223,8 @@ class Desk:
         subprocess.run(["xdotool", *map(str, args)], env=self.env, check=True, capture_output=True)
 
     def at(self, x, y):
-        self.x("mousemove", round(x * self.scale), round(y * self.scale))
+        # xdotool takes a minus for an option.
+        self.x("mousemove", max(0, round(x * self.scale)), max(0, round(y * self.scale)))
         time.sleep(0.12)
 
     def press(self, x, y, button=1, times=1, wait=0.6):

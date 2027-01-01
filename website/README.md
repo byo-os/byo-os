@@ -78,4 +78,4 @@ Programs there need threads, which browsers only allow with two headers. `public
 
 ## What others made
 
-Jost, Inter and JetBrains Mono are under the SIL Open Font License. Light on the balloons and some landscapes are from [Poly Haven](https://polyhaven.com) (CC0), other photos from StockSnap and PxHere (CC0). `shots/photos.py` lists each.
+Urbanist, Inter and JetBrains Mono are under the SIL Open Font License. Light on the balloons and some landscapes are from [Poly Haven](https://polyhaven.com) (CC0), other photos from StockSnap and PxHere (CC0). `shots/photos.py` lists each.
