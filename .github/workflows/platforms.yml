@@ -267,7 +267,8 @@ jobs:
           is_good=true
           cd target/native/winui/gallery
           for one in byo-orchestrator byo-attach byo-host-winui byo-text; do
-            timeout -k 5 40 /c/mingw64/bin/gdb -q -batch -ex "set width 200" -ex run -ex bt -ex "info registers" -ex "x/12i \$pc-24" -ex "info files" bin/$one.exe 2>&1 < /dev/null > $GITHUB_WORKSPACE/shots/$one-gdb.log || true
+            printf '%s\n' "set width 200" run bt "info registers" "x/12i \$pc-24" "info sharedlibrary" "info files" > $one.gdb
+            timeout -k 5 40 gdb -q -batch -x $one.gdb bin/$one.exe > $GITHUB_WORKSPACE/shots/$one-gdb.log 2>&1 < /dev/null || true
             taskkill //F //IM $one.exe || true
           done
           cd -
