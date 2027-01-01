@@ -1,0 +1,428 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/forecast/src/consent.rs
+msgid "Search online?"
+msgstr "要在線上搜尋嗎？"
+
+#: apps/forecast/src/consent.rs
+msgid "Get forecasts online?"
+msgstr "要在線上取得預報嗎？"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap Foundation. Nothing is sent until you agree."
+msgstr "你的搜尋文字「{text}」和 IP 位址會傳送到 {host}，這是 OpenStreetMap Foundation 的伺服器。在你同意之前不會傳送任何內容。"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "你的搜尋文字「{text}」和 IP 位址會傳送到 {host}。在你同意之前不會傳送任何內容。"
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a server of the Norwegian Meteorological Institute. Nothing is sent until you agree."
+msgstr "{place}的位置（精確到約一公里）和你的 IP 位址會傳送到 {host}，這是挪威氣象研究所的伺服器。在你同意之前不會傳送任何內容。"
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "{place}的位置（精確到約一公里）和你的 IP 位址會傳送到 {host}。在你同意之前不會傳送任何內容。"
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Each request includes the languages you read and the name of this app. Nothing is sent while you type."
+msgstr "如果你同意，此伺服器也會收到你之後的搜尋。每個要求都包含你閱讀的語言和此 App 的名稱。輸入時不會傳送任何內容。"
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, forecasts are requested from this server for each place while it’s shown here or in the menu bar, at most every half hour. Requests include the name of this app. The names of your places aren’t sent, and your own location isn’t looked up."
+msgstr "如果你同意，當地點顯示在這裡或選單列中時，會向此伺服器要求各地點的預報，最多每半小時一次。要求會包含此 App 的名稱。不會傳送地點的名稱，也不會查詢你自己的位置。"
+
+#: apps/forecast/src/consent.rs
+msgid "Get Forecast"
+msgstr "取得預報"
+
+#: apps/forecast/src/draw.rs
+msgid "Add Place"
+msgstr "加入地點"
+
+#: apps/forecast/src/draw.rs
+msgid "Remove Place"
+msgstr "移除地點"
+
+#: apps/forecast/src/draw.rs
+msgctxt "menu"
+msgid "Place"
+msgstr "地點"
+
+#: apps/forecast/src/draw.rs
+msgid "Full Screen"
+msgstr "全螢幕"
+
+#: apps/forecast/src/draw.rs
+msgid "Show in Menu Bar"
+msgstr "在選單列中顯示"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/main.rs
+msgid "Weather"
+msgstr "天氣"
+
+#: apps/forecast/src/draw.rs
+msgid "The weather service isn’t running"
+msgstr "天氣服務未執行"
+
+#: apps/forecast/src/draw.rs
+msgid "No Forecast"
+msgstr "沒有預報"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecasts come from an online server. You have to allow this first."
+msgstr "預報來自線上伺服器。你必須先允許。"
+
+#: apps/forecast/src/draw.rs
+msgid "Get Forecast…"
+msgstr "取得預報…"
+
+#: apps/forecast/src/draw.rs
+msgid "Loading forecast…"
+msgstr "正在載入預報…"
+
+#: apps/forecast/src/draw.rs
+msgid "Feels like {temperature}"
+msgstr "體感溫度 {temperature}"
+
+#: apps/forecast/src/draw.rs
+msgid "Low {low}, high {high}"
+msgstr "最低 {low}，最高 {high}"
+
+#: apps/forecast/src/draw.rs
+msgid "{trouble} This is the forecast from {since}."
+msgstr "{trouble} 這是 {since}的預報。"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecast updates are turned off."
+msgstr "預報更新已關閉。"
+
+#: apps/forecast/src/draw.rs
+msgid "Allow…"
+msgstr "允許…"
+
+#: apps/forecast/src/draw.rs
+msgid "Hourly forecast"
+msgstr "每小時預報"
+
+#: apps/forecast/src/draw.rs
+msgid "Now"
+msgstr "現在"
+
+#: apps/forecast/src/draw.rs
+msgid "Daily forecast"
+msgstr "每日預報"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/settings.rs
+msgid "Wind"
+msgstr "風"
+
+#: apps/forecast/src/draw.rs
+msgid "Rain"
+msgstr "雨"
+
+#: apps/forecast/src/draw.rs
+msgid "Humidity"
+msgstr "濕度"
+
+#: apps/forecast/src/draw.rs
+msgid "Pressure"
+msgstr "氣壓"
+
+#: apps/forecast/src/draw.rs
+msgid "Clear-sky UV index"
+msgstr "晴空紫外線指數"
+
+#: apps/forecast/src/draw.rs
+msgid "Current conditions"
+msgstr "目前天氣狀況"
+
+#: apps/forecast/src/draw.rs
+msgid "As of {since}. Values are rounded and summarized by day."
+msgstr "截至 {since}。數值經過四捨五入，並按日彙整。"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place to see its weather"
+msgstr "加入地點即可查看其天氣"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place"
+msgstr "加入地點"
+
+#: apps/forecast/src/draw.rs
+msgid "Enter the name of a town and press Enter. Nothing is sent while you type."
+msgstr "輸入城鎮名稱並按 Enter。輸入時不會傳送任何內容。"
+
+#: apps/forecast/src/draw.rs
+msgid "Lisbon"
+msgstr "台北"
+
+#: apps/forecast/src/draw.rs
+msgid "Place"
+msgstr "地點"
+
+#: apps/forecast/src/draw.rs
+msgid "Results"
+msgstr "結果"
+
+#: apps/forecast/src/main.rs
+msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
+msgstr "天氣服務未執行，或不允許「天氣」使用它。"
+
+#: apps/forecast/src/main.rs
+msgid "This is no longer allowed in Settings."
+msgstr "「設定」中已不再允許此功能。"
+
+#: apps/forecast/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "無法完成此動作"
+
+#: apps/forecast/src/main.rs
+msgid "Next update at {time}."
+msgstr "下次更新時間為 {time}。"
+
+#: apps/forecast/src/main.rs
+msgid "Allowed"
+msgstr "已允許"
+
+#: apps/forecast/src/main.rs
+msgid "The forecast is up to date. {next}"
+msgstr "預報已是最新。{next}"
+
+#: apps/forecast/src/main.rs
+msgid "No results for “{text}”"
+msgstr "沒有「{text}」的結果"
+
+#: apps/forecast/src/main.rs
+msgid "No server is configured for this."
+msgstr "未設定此功能的伺服器。"
+
+#: apps/forecast/src/main.rs
+msgid "Nothing was sent."
+msgstr "未傳送任何內容。"
+
+#: apps/forecast/src/main.rs
+msgid "Weather in {place}"
+msgstr "{place}的天氣"
+
+#: apps/forecast/src/settings.rs
+msgid "Celsius"
+msgstr "攝氏"
+
+#: apps/forecast/src/settings.rs
+msgid "Fahrenheit"
+msgstr "華氏"
+
+#: apps/forecast/src/settings.rs
+msgid "Knots"
+msgstr "節"
+
+#: apps/forecast/src/settings.rs
+msgid "Ask first"
+msgstr "先詢問"
+
+#: apps/forecast/src/settings.rs
+msgid "Units"
+msgstr "單位"
+
+#: apps/forecast/src/settings.rs
+msgid "Temperature"
+msgstr "溫度"
+
+#: apps/forecast/src/settings.rs
+msgid "Show weather in the menu bar"
+msgstr "在選單列中顯示天氣"
+
+#: apps/forecast/src/settings.rs
+msgid "After you’ve added a place"
+msgstr "在你加入地點後"
+
+#: apps/forecast/src/settings.rs
+msgid "Forecast provider"
+msgstr "預報供應商"
+
+#: apps/forecast/src/settings.rs
+msgid "Get forecasts online"
+msgstr "在線上取得預報"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends the approximate location of your places to a server"
+msgstr "將你地點的大致位置傳送到伺服器"
+
+#: apps/forecast/src/settings.rs
+msgid "Search for places online"
+msgstr "在線上搜尋地點"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends your search text to a server"
+msgstr "將你的搜尋文字傳送到伺服器"
+
+#: apps/forecast/src/words.rs
+msgid "yesterday at {time}"
+msgstr "昨天 {time}"
+
+#: apps/forecast/src/words.rs
+msgid "The server can’t be reached."
+msgstr "無法連接伺服器。"
+
+#: apps/forecast/src/words.rs
+msgid "The server is busy."
+msgstr "伺服器忙碌中。"
+
+#: apps/forecast/src/words.rs
+msgid "The server rejected the request."
+msgstr "伺服器拒絕了要求。"
+
+#: apps/forecast/src/words.rs
+msgid "The server sent an invalid response."
+msgstr "伺服器傳回無效的回應。"
+
+#: apps/forecast/src/words.rs
+msgid "No new forecast is available."
+msgstr "沒有新的預報。"
+
+#: apps/forecast/src/words.rs
+msgid "km/h"
+msgstr "公里/小時"
+
+#: apps/forecast/src/words.rs
+msgid "mph"
+msgstr "英里/小時"
+
+#: apps/forecast/src/words.rs
+msgid "m/s"
+msgstr "公尺/秒"
+
+#. Knots
+#: apps/forecast/src/words.rs
+msgid "kn"
+msgstr "節"
+
+#: apps/forecast/src/words.rs
+msgid "mm"
+msgstr "毫米"
+
+#. Inches
+#: apps/forecast/src/words.rs
+msgid "in"
+msgstr "英吋"
+
+#: apps/forecast/src/words.rs
+msgid "hPa"
+msgstr "百帕"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "N"
+msgstr "北"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NE"
+msgstr "東北"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "E"
+msgstr "東"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SE"
+msgstr "東南"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "S"
+msgstr "南"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SW"
+msgstr "西南"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "W"
+msgstr "西"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NW"
+msgstr "西北"
+
+#: apps/forecast/src/words.rs
+msgid "Calm"
+msgstr "無風"
+
+#. {wind} is a speed, and {from} a direction such as SW.
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}, gusts of {gust}"
+msgstr "{from}風 {wind}，陣風 {gust}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}"
+msgstr "{from}風 {wind}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind}, gusts of {gust}"
+msgstr "{wind}，陣風 {gust}"
+
+#: apps/forecast/src/words.rs
+msgctxt "rain"
+msgid "None"
+msgstr "無"
+
+#: apps/forecast/src/words.rs
+msgid "{chance} likely"
+msgstr "機率 {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "{amount}, {chance} likely"
+msgstr "{amount}，機率 {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "Sunrise"
+msgstr "日出"
+
+#: apps/forecast/src/words.rs
+msgid "Sunset"
+msgstr "日落"
+
+#: apps/forecast/src/words.rs
+msgid "Sun"
+msgstr "太陽"
+
+#: apps/forecast/src/words.rs
+msgid "Up all day"
+msgstr "永晝"
+
+#: apps/forecast/src/words.rs
+msgid "Down all day"
+msgstr "永夜"
+
+#: apps/forecast/src/words.rs
+msgid "Times are in this computer’s time zone, because the time zone of {place} is unknown."
+msgstr "由於{place}的時區不明，因此時間以這部電腦的時區顯示。"
+
+#: apps/forecast/src/words.rs
+msgid "Times are local to {place}."
+msgstr "時間為{place}當地時間。"
+
+#: apps/forecast/src/words.rs
+msgid "Today between {low} and {high}"
+msgstr "今天 {low} 到 {high}"
+
+#: apps/forecast/src/words.rs
+msgid "Tomorrow between {low} and {high}, {text}"
+msgstr "明天 {low} 到 {high}，{text}"

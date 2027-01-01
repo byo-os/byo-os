@@ -1,0 +1,239 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "新增掃描"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "掃描資料夾…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "重新掃描"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "停止掃描"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "重新掃描所選資料夾"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "複製路徑"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "列表和地圖"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "僅地圖"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "僅列表"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "選取上層資料夾"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "切換側邊欄"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "磁碟用量"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "種類"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "檔案地圖"
+
+#: apps/disk-usage/src/draw.rs
+msgid "View"
+msgstr "檢視"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "磁碟區"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "找不到磁碟區"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "資料夾"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "個人資料夾"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "掃描"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "其他資料夾"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free} 可用，共 {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "正在掃描「{name}」"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "無法讀取「{name}」。"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "無法讀取部分資料夾，因此未包含其大小。"
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "掃描已停止，因此大小不完整。"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "無法讀取"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "其他磁碟區"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "已在其他地方計算"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "在雲端"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "未掃描"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Link"
+msgstr "連結"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "{path} 中的小型檔案"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "復原丟到垃圾桶"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "重做丟到垃圾桶"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "無法還原「{name}」"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "無法將「{name}」丟到垃圾桶"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "音訊"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "影像"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "壓縮檔和磁碟映像檔"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "應用程式"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "原始碼"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "資料"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "無法打開「{name}」"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "其名稱包含不支援的字元。"
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "選擇資料夾"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "已將「{name}」丟到垃圾桶。清空垃圾桶即可釋放其空間。"
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "沒有適用於此類檔案的 App。"
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "無法打開項目"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "大小"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "磁碟上的大小"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "檔案大小"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "包含其他磁碟區"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "下次掃描時套用"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} 個檔案"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"

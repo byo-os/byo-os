@@ -1,0 +1,725 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "缺少磁碟「{name}」。"
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "無法打開磁碟「{name}」：{error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "「{name}」不是 QCOW2 格式的磁碟映像檔。"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "磁碟「{name}」相依於另一個檔案，不支援此功能。"
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "未知的磁碟格式"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "有數個快照使用此名稱。請啟動虛擬機器來刪除其中一個。"
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "此映像檔相依於其他資料夾中的檔案，不支援此功能。"
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "不支援「{format}」格式的映像檔。"
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "未提供原因。"
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "光碟映像檔"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "所有檔案"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "磁碟映像檔"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "新增虛擬機器…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "丟到垃圾桶…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "虛擬機器"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "開始"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "關機"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "重新啟動…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "強制停止…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "選擇光碟映像檔…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "退出光碟映像檔"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "拍攝快照…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "傳送 Ctrl+Alt+Delete"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "顯示虛擬機器設定"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "全螢幕"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "虛擬機器"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "顯示螢幕"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "虛擬機器設定"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "新增虛擬機器"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "正在尋找虛擬機器…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "未選取虛擬機器"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "沒有虛擬機器"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "建立虛擬機器，或將光碟或磁碟映像檔拖到這裡。"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "正在啟動…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "無法打開此虛擬機器"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "按 {keys} 來釋放鍵盤"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "選取螢幕來使用虛擬機器"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "此虛擬機器的處理器種類與這部電腦不同，因此速度會很慢。"
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "此虛擬機器的速度會很慢。{reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "安裝 {arch} 版的 QEMU 即可執行此虛擬機器。"
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "更動會在下次啟動時生效。"
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "選擇系統有驅動程式的裝置"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "系統"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "硬體"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "架構"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "處理器"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "已安裝的系統通常只能使用安裝時的韌體啟動。"
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "韌體"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "在高解析度顯示器上較清晰，但速度較慢"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "完整解析度"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}，已使用 {used}"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "磁碟"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "放大…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "光碟映像檔"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "退出"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "從光碟映像檔啟動"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "快照包含磁碟，但不包含記憶體中打開的內容。"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "快照"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "還原…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "先輸入這部電腦的連接埠，再輸入虛擬機器中的連接埠。只有這部電腦可以使用。"
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "轉送的連接埠"
+
+#: apps/machines/src/draw.rs
+msgid "Sharing"
+msgstr "分享"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "虛擬機器中需要「spice-vdagent」"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "此版本的 QEMU 不支援。"
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "共用剪貼簿"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "共用資料夾"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "允許更改"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "在虛擬機器中執行此指令，即可在「/mnt」中打開：{command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "指令"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "光碟映像檔"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "磁碟映像檔"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "空的磁碟"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "從 ISO 檔案安裝系統。"
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "複製已有系統的磁碟。原始磁碟會維持原狀。"
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "建立沒有系統的虛擬機器。"
+
+#: apps/machines/src/draw.rs
+msgid "Image"
+msgstr "影像"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "實際使用後才會佔用這部電腦的空間"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "磁碟大小"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11 需要 TPM，但這些虛擬機器沒有 TPM。"
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "新增虛擬機器"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "正在建立「{name}」…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "拍攝快照"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "你之後可以將磁碟還原到此狀態。最好先將虛擬機器關機。"
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "要還原「{name}」嗎？"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "「{name}」磁碟上的所有內容都會回到當時的狀態。之後的更動將會遺失。"
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "還原"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "要刪除快照「{name}」嗎？"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "「{name}」本身會維持原狀。此動作無法復原。"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "放大磁碟"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "請輸入新的大小（GB）。之後無法縮小。虛擬機器中的系統必須自行放大其分割區。"
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "大小（GB）"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "放大"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "要強制「{name}」停止嗎？"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "這就像拔掉電源線一樣。尚未儲存的工作將會遺失。"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "強制停止"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "要在不關機的情況下重新啟動「{name}」嗎？"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "尚未儲存的工作將會遺失。"
+
+#: apps/machines/src/draw.rs
+msgid "Restart"
+msgstr "重新啟動"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "要將「{name}」丟到垃圾桶嗎？"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "包括其磁碟和所有快照。"
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "要讓「{name}」繼續執行嗎？"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "要讓 {count} 部虛擬機器繼續執行嗎？"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "再次打開「虛擬機器」時，繼續執行的虛擬機器仍會在這裡。"
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "不再詢問"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "繼續執行"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "無法將「{name}」丟到垃圾桶：{error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "無法建立資料夾：{error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "它已在執行。"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "無法設定韌體：{error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "無法啟動 QEMU：{error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU 沒有回應。"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "無法連接 QEMU：{error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "這部電腦的連接埠 {port} 已在使用中。"
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "其磁碟正由其他程式使用。"
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "可用的記憶體不足。"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "無法拍攝快照：{error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "無法還原快照：{error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "無法刪除快照：{error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "無法放大磁碟：{error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel 或 AMD（x86_64）"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM（aarch64）"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "「{file}」中的「{key}」無效。可用的值：{values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "「{file}」中的「{key}」必須是同一資料夾中的檔案名稱。"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "「{file}」中的「{key}」必須是列表，例如 {list}。"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "無法讀取「{file}」：{error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "無法儲存「{file}」：{error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "「{file}」中的「{key}」必須是文字。"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "「{file}」中的「{key}」必須是 true 或 false。"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "「{file}」中的「{key}」必須是從 {least} 到 {most} 的數字。"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "「{file}」中的「{key}」必須是完整路徑。"
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "「{file}」無效：{error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "虛擬機器"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "無法打開"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "正在關機…"
+
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "執行中"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "「{name}」尚未關機。如果它沒有回應，請選擇「虛擬機器」>「強制停止」。"
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "部分虛擬機器尚未關機。"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "無法啟動「{name}」：{error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "「{name}」意外停止：{error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "「{name}」無法更改快照：{error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "「{name}」無法插入光碟映像檔：{error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "「{name}」無法退出光碟映像檔：{error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "「{name}」無法暫停：{error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "「{name}」無法關機：{error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "安裝 QEMU 即可建立虛擬機器。"
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "正在建立虛擬機器"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "無法建立虛擬機器：{error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "「{name}」不是光碟或磁碟映像檔。"
+
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "快照"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "新的大小必須大於目前的大小。"
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "選擇光碟映像檔"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "選擇共用資料夾"
+
+#: apps/machines/src/main.rs
+msgid "Choose Image"
+msgstr "選擇映像檔"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "這部電腦的每個連接埠只能使用一次。"
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "「{text}」無效。請以「2222:22」或「5353:53/udp」的格式輸入連接埠。"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "無法顯示資料夾：{error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "此版本的 QEMU 不支援硬體虛擬化。"
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "由於名稱的關係，無法使用「{path}」。"
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "未安裝此架構的 UEFI 韌體。"
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "缺少光碟映像檔「{name}」。請將它退出或選擇其他映像檔。"
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "缺少共用資料夾「{path}」。"
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "虛擬機器資料夾"
+
+#: apps/machines/src/settings.rs
+msgid "Usual folder"
+msgstr "預設資料夾"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "在虛擬機器執行時關閉視窗"
+
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "詢問"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "讓它們繼續執行"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "將它們關機"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "將 ⌘ 傳送到虛擬機器時使用"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "Command 或 Windows 鍵"
+
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "其他人可以打開「{path}」"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "這部 Mac 不支援硬體虛擬化。"
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "你沒有使用 KVM 的權限。請將你的帳號加入「kvm」群組，然後重新登入。"
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "無法使用 KVM。硬體虛擬化可能已在這部電腦的韌體設定中關閉。"

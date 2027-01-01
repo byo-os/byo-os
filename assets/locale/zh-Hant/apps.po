@@ -9,1270 +9,1290 @@ msgstr ""
 #. The name of an app
 #: apps/about/app.toml
 msgid "About This Computer"
-msgstr ""
+msgstr "關於這部電腦"
 
 #. What an app is for
 #: apps/about/app.toml
 msgid "Show details about this computer and its version of BYO/OS"
-msgstr ""
+msgstr "顯示這部電腦及其 BYO/OS 版本的詳細資訊"
 
 #. The name of an app
 #: apps/contacts/app.toml
 msgid "Contacts"
-msgstr ""
+msgstr "聯絡人"
 
 #. What kind of app it is
 #: apps/contacts/app.toml
 msgid "Address Book"
-msgstr ""
+msgstr "通訊錄"
 
 #. What an app is for
 #: apps/contacts/app.toml
 msgid "Addresses, phone numbers, and birthdays"
-msgstr ""
+msgstr "地址、電話號碼和生日"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/contacts/app.toml
 msgid "contact;address;phone;mail;people;vcard;birthday"
-msgstr ""
+msgstr "聯絡人;通訊錄;地址;電話;郵件;人;名片;生日;vcard;contact"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/agenda/app.toml
 msgid "Calendar"
-msgstr ""
+msgstr "行事曆"
 
 #. What an app is for
 #: apps/agenda/app.toml
 msgid "Events, birthdays, and schedules"
-msgstr ""
+msgstr "行程、生日和排程"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/agenda/app.toml
 msgid "calendar;events;birthday;agenda;appointment;event;date;schedule"
-msgstr ""
+msgstr "行事曆;日曆;行程;生日;議程;約會;活動;日期;排程;calendar"
 
 #. The name of an app
 #: apps/agents/app.toml
 msgid "Agents"
-msgstr ""
+msgstr "代理程式"
 
 #. What kind of app it is
 #: apps/agents/app.toml
 msgid "Coding Agents"
-msgstr ""
+msgstr "程式設計代理程式"
 
 #. What an app is for
 #: apps/agents/app.toml
 msgid "Work with Claude Code, Codex, Antigravity, Grok Build, OpenCode and other coding agents"
-msgstr ""
+msgstr "搭配 Claude Code、Codex、Antigravity、Grok Build、OpenCode 和其他程式設計代理程式工作"
 
 #. An item in the menu of an app’s icon
 #: apps/agents/app.toml
 msgid "New Session"
-msgstr ""
+msgstr "新增工作階段"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/agents/app.toml
 msgid "ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;opencode"
-msgstr ""
+msgstr "ai;人工智慧;助理;代理;代理程式;agent;acp;程式碼;聊天;claude;codex;antigravity;agy;gemini;grok;opencode"
 
 #. The name of an app
 #: apps/audio-recorder/app.toml
 msgid "Audio Recorder"
-msgstr ""
+msgstr "錄音機"
 
 #. What kind of app it is
 #: apps/audio-recorder/app.toml
 msgid "Voice and Sound Recorder"
-msgstr ""
+msgstr "語音和聲音錄製程式"
 
 #. What an app is for
 #: apps/audio-recorder/app.toml
 msgid "Record with a microphone, and play and trim your recordings"
-msgstr ""
+msgstr "使用麥克風錄音，並播放和剪輯錄製項目"
 
 #. An item in the menu of an app’s icon
 #: apps/audio-recorder/app.toml
 msgid "New Recording"
-msgstr ""
+msgstr "新增錄音"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/audio-recorder/app.toml
 msgid "voice;memo;microphone;record;recording;sound;audio;dictaphone;wav"
-msgstr ""
+msgstr "語音;備忘;麥克風;錄音;錄製;聲音;音訊;錄音筆;wav;voice;record"
 
 #. The name of an app
 #: apps/backup/app.toml
 msgid "Backups"
-msgstr ""
+msgstr "備份"
 
 #. What kind of app it is
 #: apps/backup/app.toml
 msgid "Backup"
-msgstr ""
+msgstr "備份"
 
 #. What an app is for
 #: apps/backup/app.toml
 msgid "Back up your files, and restore earlier versions"
-msgstr ""
+msgstr "備份檔案，並還原較早的版本"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/backup/app.toml
 msgid "backup;restore;history;version;snapshot;recovery;disk;restic"
-msgstr ""
+msgstr "備份;還原;歷史;版本;快照;復原;救援;磁碟;restic;backup"
 
 #. The name of an app
 #: apps/browser/app.toml
 msgid "Browser"
-msgstr ""
+msgstr "瀏覽器"
 
 #. What kind of app it is
 #: apps/browser/app.toml
 msgid "Web Browser"
-msgstr ""
+msgstr "網頁瀏覽器"
 
 #. What an app is for
 #: apps/browser/app.toml
 msgid "Browse the web with the Ladybird engine"
-msgstr ""
+msgstr "使用 Ladybird 引擎瀏覽網頁"
 
 #. An item in the menu of an app’s icon
 #: apps/browser/app.toml
 msgid "New Private Window"
-msgstr ""
+msgstr "新增私密瀏覽視窗"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/browser/app.toml
 msgid "web;internet;www;website;ladybird;html"
-msgstr ""
+msgstr "網頁;網際網路;上網;www;網站;瀏覽器;ladybird;html;browser"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/calculator/app.toml
 msgid "Calculator"
-msgstr ""
+msgstr "計算機"
 
 #. What an app is for
 #: apps/calculator/app.toml
 msgid "Basic, scientific and programmer calculations"
-msgstr ""
+msgstr "基本、科學和程式設計師計算"
 
 #. An item in the menu of an app’s icon
 #: apps/calculator/app.toml
 msgid "Basic"
-msgstr ""
+msgstr "基本"
 
 #. An item in the menu of an app’s icon
 #: apps/calculator/app.toml
 msgid "Scientific"
-msgstr ""
+msgstr "科學"
 
 #. An item in the menu of an app’s icon
 #: apps/calculator/app.toml
 msgid "Programmer"
-msgstr ""
+msgstr "程式設計師"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/calculator/app.toml
 msgid "math;arithmetic;scientific;hexadecimal;binary;octal;sum"
-msgstr ""
+msgstr "數學;算術;計算;科學;十六進位;二進位;八進位;加總;calculator"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/camera/app.toml
 msgid "Camera"
-msgstr ""
+msgstr "相機"
 
 #. What an app is for
 #: apps/camera/app.toml
 msgid "Take photos and videos"
-msgstr ""
+msgstr "拍攝照片和影片"
 
 #. An item in the menu of an app’s icon
 #: apps/camera/app.toml
 msgid "Take Photo"
-msgstr ""
+msgstr "拍照"
 
 #. An item in the menu of an app’s icon
 #: apps/camera/app.toml
 msgid "Record Video"
-msgstr ""
+msgstr "錄影"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/camera/app.toml
 msgid "photo;picture;video;webcam;selfie;booth;record"
-msgstr ""
+msgstr "照片;圖片;影片;相機;攝影機;網路攝影機;自拍;錄影;webcam;camera"
 
 #. The name of an app
 #: apps/character-map/app.toml
 msgid "Character Map"
-msgstr ""
+msgstr "字元表"
 
 #. What kind of app it is
 #: apps/character-map/app.toml
 msgid "Characters and Emoji"
-msgstr ""
+msgstr "字元與表情符號"
 
 #. What an app is for
 #: apps/character-map/app.toml
 msgid "Find and copy emoji, symbols and letters"
-msgstr ""
+msgstr "尋找並複製表情符號、符號和字母"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/character-map/app.toml
 msgid "emoji;symbol;unicode;character;letter;arrow;accent;font;smiley"
-msgstr ""
+msgstr "表情符號;emoji;符號;unicode;字元;字母;箭頭;重音;字型;笑臉;顏文字"
 
 #. The name of an app
 #: apps/chat/app.toml
 msgid "Chat"
-msgstr ""
+msgstr "聊天"
 
 #. What kind of app it is
 #: apps/chat/app.toml
 msgid "Messages"
-msgstr ""
+msgstr "訊息"
 
 #. What an app is for
 #: apps/chat/app.toml
 msgid "Write to family, friends and groups"
-msgstr ""
+msgstr "傳訊息給家人、朋友和群組"
 
 #. An item in the menu of an app’s icon
 #: apps/chat/app.toml
 msgid "New Conversation…"
-msgstr ""
+msgstr "新增對話…"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/chat/app.toml
 msgid "chat;message;messages;messenger;conversation;group;family;friends;write;text"
-msgstr ""
+msgstr "聊天;訊息;簡訊;即時通;對話;群組;家人;朋友;傳訊;文字;chat"
 
 #. The name of an app
 #: apps/clipboard-history/app.toml
 msgid "Clipboard"
-msgstr ""
+msgstr "剪貼簿"
 
 #. What kind of app it is
 #: apps/clipboard-history/app.toml
 msgid "Clipboard Manager"
-msgstr ""
+msgstr "剪貼簿管理程式"
 
 #. What an app is for
 #: apps/clipboard-history/app.toml
 msgid "Find and reuse copied items"
-msgstr ""
+msgstr "尋找並重複使用複製過的項目"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/clipboard-history/app.toml
 msgid "clipboard;copy;paste;history;snippets"
-msgstr ""
+msgstr "剪貼簿;複製;貼上;記錄;歷史;片段;clipboard"
 
 #. The name of an app
 #: apps/color-meter/app.toml
 msgid "Color Meter"
-msgstr ""
+msgstr "測色計"
 
 #. What kind of app it is
 #: apps/color-meter/app.toml
 msgid "Screen Color Picker"
-msgstr ""
+msgstr "螢幕檢色器"
 
 #. What an app is for
 #: apps/color-meter/app.toml
 msgid "View and copy the color of anything on the screen"
-msgstr ""
+msgstr "檢視並複製螢幕上任何位置的顏色"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/color-meter/app.toml
 msgid "color;colour;hex;rgb;eyedropper;pixel;magnifier;contrast"
-msgstr ""
+msgstr "顏色;色彩;hex;rgb;滴管;取色;檢色;像素;放大鏡;對比;color"
 
 #. The name of an app
 #: apps/commands/app.toml
 msgid "Commands"
-msgstr ""
+msgstr "指令"
 
 #. What an app is for
 #: apps/commands/app.toml
 msgid "Finds what the active app can do"
-msgstr ""
+msgstr "尋找使用中 App 的功能"
 
 #. The name of an app
 #. An item in the menu of an app’s icon
 #: apps/config-editor/app.toml
 #: apps/preferences/app.toml
 msgid "Config Editor"
-msgstr ""
+msgstr "組態編輯器"
 
 #. What kind of app it is
 #: apps/config-editor/app.toml
 msgid "Settings Editor"
-msgstr ""
+msgstr "設定編輯器"
 
 #. What an app is for
 #: apps/config-editor/app.toml
 msgid "View and edit the settings of all apps"
-msgstr ""
+msgstr "檢視和編輯所有 App 的設定"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/config-editor/app.toml
 msgid "settings;registry;defaults;preferences;config;toml"
-msgstr ""
+msgstr "設定;登錄;登錄檔;預設值;偏好設定;組態;config;toml"
 
 #. The name of an app
 #: apps/containers/app.toml
 msgid "Containers"
-msgstr ""
+msgstr "容器"
 
 #. What kind of app it is
 #: apps/containers/app.toml
 msgid "Container Manager"
-msgstr ""
+msgstr "容器管理程式"
 
 #. What an app is for
 #: apps/containers/app.toml
 msgid "Run and manage containers, images and volumes"
-msgstr ""
+msgstr "執行和管理容器、映像檔和磁碟區"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/containers/app.toml
 msgid "docker;podman;compose;container;image;volume;orbstack;colima"
-msgstr ""
+msgstr "docker;podman;compose;容器;映像檔;磁碟區;container;orbstack;colima"
 
 #. The name of an app
 #: apps/gallery/app.toml
 msgid "Control Gallery"
-msgstr ""
+msgstr "控制項圖庫"
 
 #. What kind of app it is
 #: apps/gallery/app.toml
 msgid "Controls"
-msgstr ""
+msgstr "控制項"
 
 #. What an app is for
 #: apps/gallery/app.toml
 msgid "See and try all controls, lists and dialogs"
-msgstr ""
+msgstr "檢視和試用所有控制項、列表和對話框"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/gallery/app.toml
 msgid "button;widget;theme;design;developer"
-msgstr ""
+msgstr "按鈕;小工具;佈景主題;主題;設計;開發者"
 
 #. What an app is for
 #: apps/desktop/app.toml
 msgid "The wallpaper, and the files on it"
-msgstr ""
+msgstr "背景圖片，以及上面的檔案"
 
 #. What kind of app it is
 #: apps/devices/app.toml
 msgid "Connected Devices"
-msgstr ""
+msgstr "連結的裝置"
 
 #. What an app is for
 #: apps/devices/app.toml
 msgid "Use your other devices from this one"
-msgstr ""
+msgstr "從這部裝置使用你的其他裝置"
 
 #. An item in the menu of an app’s icon
 #: apps/devices/app.toml
 msgid "Add Device…"
-msgstr ""
+msgstr "加入裝置…"
 
 #. An item in the menu of an app’s icon
 #: apps/devices/app.toml
 msgid "Add Person…"
-msgstr ""
+msgstr "加入人員…"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/devices/app.toml
 msgid "devices;pair;phone;laptop;tablet;sharing;send;remote;screen;lost"
-msgstr ""
+msgstr "裝置;配對;手機;筆電;筆記型電腦;平板;分享;傳送;遠端;螢幕;遺失"
 
 #. The name of an app
 #: apps/device-info/app.toml
 msgid "Device Info"
-msgstr ""
+msgstr "裝置資訊"
 
 #. What kind of app it is
 #: apps/device-info/app.toml
 msgid "System Information"
-msgstr ""
+msgstr "系統資訊"
 
 #. What an app is for
 #: apps/device-info/app.toml
 msgid "View details about this computer’s hardware and software"
-msgstr ""
+msgstr "檢視這部電腦軟硬體的詳細資訊"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/device-info/app.toml
 msgid "system;info;specs;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report"
-msgstr ""
+msgstr "系統;資訊;規格;硬體;關於;處理器;cpu;記憶體;圖形;顯示卡;gpu;磁碟;硬碟;電池;溫度;usb;pci;報告"
 
 #. The name of an app
 #: apps/disk-usage/app.toml
 msgid "Disk Usage"
-msgstr ""
+msgstr "磁碟用量"
 
 #. What kind of app it is
 #: apps/disk-usage/app.toml
 msgid "Disk Space Analyzer"
-msgstr ""
+msgstr "磁碟空間分析程式"
 
 #. What an app is for
 #: apps/disk-usage/app.toml
 msgid "See which files and folders take up space"
-msgstr ""
+msgstr "查看哪些檔案和資料夾佔用空間"
 
 #. An item in the menu of an app’s icon
 #: apps/disk-usage/app.toml
 msgid "New Scan"
-msgstr ""
+msgstr "新增掃描"
 
 #. An item in the menu of an app’s icon
 #: apps/disk-usage/app.toml
 msgid "Scan Home Folder"
-msgstr ""
+msgstr "掃描個人資料夾"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/disk-usage/app.toml
 msgid "disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective"
-msgstr ""
+msgstr "磁碟;硬碟;用量;空間;儲存空間;大小;已滿;可用;清理;大型;檔案;資料夾;樹狀圖;分析;windirstat;baobab;grandperspective"
 
 #. The name of an app
 #: apps/disk-utility/app.toml
 msgid "Disk Utility"
-msgstr ""
+msgstr "磁碟工具程式"
 
 #. What kind of app it is
 #: apps/disk-utility/app.toml
 msgid "Partition Manager"
-msgstr ""
+msgstr "分割區管理程式"
 
 #. What an app is for
 #: apps/disk-utility/app.toml
 msgid "Erase, partition and repair disks"
-msgstr ""
+msgstr "清除、分割和修復磁碟"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/disk-utility/app.toml
 msgid "disk;drive;partition;format;erase;mount;eject;usb;image;iso;smart;repair"
-msgstr ""
+msgstr "磁碟;硬碟;磁碟機;分割;分割區;格式化;清除;掛載;退出;usb;隨身碟;映像檔;iso;smart;修復"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/editor/app.toml
 msgid "Text Editor"
-msgstr ""
+msgstr "文字編輯器"
 
 #. What an app is for
 #: apps/editor/app.toml
 msgid "Edit text files and rich text documents"
-msgstr ""
+msgstr "編輯文字檔和多格式文字文件"
 
 #. An item in the menu of an app’s icon
 #: apps/editor/app.toml
 msgid "New Text Document"
-msgstr ""
+msgstr "新增純文字文件"
 
 #. An item in the menu of an app’s icon
 #: apps/editor/app.toml
 msgid "New Rich Text Document"
-msgstr ""
+msgstr "新增多格式文字文件"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/editor/app.toml
 msgid "text;edit;write;document;rtf;note;code"
-msgstr ""
+msgstr "文字;編輯;撰寫;寫作;文件;rtf;筆記;程式碼;記事本"
 
 #. What kind of app it is
 #: apps/explorer/app.toml
 msgid "File Manager"
-msgstr ""
+msgstr "檔案管理程式"
 
 #. What an app is for
 #: apps/explorer/app.toml
 msgid "Browse and organize your files"
-msgstr ""
+msgstr "瀏覽和整理檔案"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/explorer/app.toml
 msgid "folder;explorer;finder;directory;browse;copy;move;delete;trash"
-msgstr ""
+msgstr "資料夾;檔案;檔案總管;finder;目錄;瀏覽;複製;搬移;移動;刪除;垃圾桶"
 
 #. The name of an app
 #: apps/feedback/app.toml
 msgid "Feedback Assistant"
-msgstr ""
+msgstr "意見回饋助理"
 
 #. What kind of app it is
 #: apps/feedback/app.toml
 msgid "Problem Reports"
-msgstr ""
+msgstr "問題報告"
 
 #. What an app is for
 #: apps/feedback/app.toml
 msgid "Report a problem or suggest an improvement"
-msgstr ""
+msgstr "回報問題或提出改進建議"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/feedback/app.toml
 msgid "feedback;bug;crash;report;issue;problem;suggestion"
-msgstr ""
+msgstr "意見回饋;回饋;錯誤;bug;當機;報告;回報;問題;建議"
 
 #. The name of an app
 #: apps/font-book/app.toml
 msgid "Font Book"
-msgstr ""
+msgstr "字型簿"
 
 #. What kind of app it is
 #: apps/font-book/app.toml
 msgid "Fonts"
-msgstr ""
+msgstr "字型"
 
 #. What an app is for
 #: apps/font-book/app.toml
 msgid "View and install fonts"
-msgstr ""
+msgstr "檢視和安裝字型"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/font-book/app.toml
 msgid "font;typeface;character;glyph;symbol;install"
-msgstr ""
+msgstr "字型;字體;字元;字符;符號;安裝;font"
 
 #. The name of an app
 #: apps/forecast/app.toml
 msgid "Weather"
-msgstr ""
+msgstr "天氣"
 
 #. What kind of app it is
 #: apps/forecast/app.toml
 msgid "Weather Forecast"
-msgstr ""
+msgstr "天氣預報"
 
 #. What an app is for
 #: apps/forecast/app.toml
 msgid "Forecasts for your places"
-msgstr ""
+msgstr "你所在地點的天氣預報"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/forecast/app.toml
 msgid "weather;forecast;rain;sun;temperature;wind"
-msgstr ""
+msgstr "天氣;氣象;預報;下雨;晴天;太陽;溫度;氣溫;風"
 
 #. What kind of app it is
 #: apps/help/app.toml
 msgid "Help and Manuals"
-msgstr ""
+msgstr "說明與手冊"
 
 #. What an app is for
 #: apps/help/app.toml
 msgid "Learn how to use this computer and its apps, and read manual pages"
-msgstr ""
+msgstr "瞭解如何使用這部電腦和其中的 App，並閱讀使用手冊頁面"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/help/app.toml
 msgid "help;manual;man;guide;documentation;how to;support;learn;handbook;instructions;tips"
-msgstr ""
+msgstr "說明;幫助;手冊;man;指南;文件;使用方法;教學;支援;學習;操作;提示;help"
 
 #. The name of an app
 #: apps/icon-browser/app.toml
 msgid "Icon Browser"
-msgstr ""
+msgstr "圖示瀏覽器"
 
 #. What kind of app it is
 #: apps/icon-browser/app.toml
 msgid "Icons and Symbols"
-msgstr ""
+msgstr "圖示與符號"
 
 #. What an app is for
 #: apps/icon-browser/app.toml
 msgid "Browse the icons and symbols that apps can use, and find their names"
-msgstr ""
+msgstr "瀏覽 App 可用的圖示和符號，並查詢其名稱"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/icon-browser/app.toml
 msgid "icons;symbols;pictograms;theme;names;design"
-msgstr ""
+msgstr "圖示;符號;圖像;佈景主題;主題;名稱;設計;icon"
 
 #. The name of an app
 #: apps/keyring/app.toml
 msgid "Passwords"
-msgstr ""
+msgstr "密碼"
 
 #. What kind of app it is
 #: apps/keyring/app.toml
 msgid "Password Manager"
-msgstr ""
+msgstr "密碼管理程式"
 
 #. What an app is for
 #: apps/keyring/app.toml
 msgid "Store passwords and verification codes securely"
-msgstr ""
+msgstr "安全地儲存密碼和驗證碼"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/keyring/app.toml
 msgid "password;login;account;security;code;otp;2fa;keepass;keyring"
-msgstr ""
+msgstr "密碼;登入;帳號;安全性;驗證碼;otp;2fa;兩步驟驗證;雙重認證;keepass;鑰匙圈"
 
 #. The name of an app
 #: apps/launcher/app.toml
 msgid "Launcher"
-msgstr ""
+msgstr "啟動器"
 
 #. What an app is for
 #: apps/launcher/app.toml
 msgid "The dock and the menu with all apps"
-msgstr ""
+msgstr "Dock 和列出所有 App 的選單"
 
 #. The name of an app
 #: apps/lexicon/app.toml
 msgid "Dictionary"
-msgstr ""
+msgstr "辭典"
 
 #. What kind of app it is
 #: apps/lexicon/app.toml
 msgid "Dictionary and Thesaurus"
-msgstr ""
+msgstr "辭典與同義詞詞典"
 
 #. What an app is for
 #: apps/lexicon/app.toml
 msgid "Look up definitions, synonyms and translations"
-msgstr ""
+msgstr "查詢釋義、同義詞和翻譯"
 
 #. An item in the menu of an app’s icon
 #: apps/lexicon/app.toml
 msgid "Dictionaries"
-msgstr ""
+msgstr "辭典"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/lexicon/app.toml
 msgid "dictionary;thesaurus;word;definition;synonym;antonym;meaning;translate;translation;lexicon"
-msgstr ""
+msgstr "辭典;字典;詞典;同義詞;單字;定義;釋義;反義詞;意思;翻譯;詞彙;dictionary"
 
 #. The name of an app
 #: apps/licenses/app.toml
 msgid "Licenses"
-msgstr ""
+msgstr "授權條款"
 
 #. What kind of app it is
 #: apps/licenses/app.toml
 msgid "Open Source Credits"
-msgstr ""
+msgstr "開放原始碼致謝"
 
 #. What an app is for
 #: apps/licenses/app.toml
 msgid "See who made the software and fonts on this computer, and their licenses"
-msgstr ""
+msgstr "查看這部電腦上軟體和字型的作者及其授權條款"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/licenses/app.toml
 msgid "license;licence;copyright;credits;open source;free software;legal;about;attribution"
-msgstr ""
+msgstr "授權;授權條款;版權;著作權;致謝;開放原始碼;開源;自由軟體;法律;關於;license"
 
 #. The name of an app
 #: apps/machines/app.toml
 msgid "Virtual Machines"
-msgstr ""
+msgstr "虛擬機器"
 
 #. What kind of app it is
 #: apps/machines/app.toml
 msgid "Virtual Machine Manager"
-msgstr ""
+msgstr "虛擬機器管理程式"
 
 #. What an app is for
 #: apps/machines/app.toml
 msgid "Run other operating systems in windows"
-msgstr ""
+msgstr "在視窗中執行其他作業系統"
 
 #. An item in the menu of an app’s icon
 #: apps/machines/app.toml
 msgid "New Virtual Machine…"
-msgstr ""
+msgstr "新增虛擬機器…"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/machines/app.toml
 msgid "vm;virtual;machine;qemu;kvm;emulator;boxes;linux;windows;iso"
-msgstr ""
+msgstr "vm;虛擬;虛擬機;虛擬機器;qemu;kvm;模擬器;boxes;linux;windows;iso"
 
 #. The name of an app
 #: apps/mail/app.toml
 msgid "Mail"
-msgstr ""
+msgstr "郵件"
 
 #. What kind of app it is
 #: apps/mail/app.toml
 msgid "Mail Client"
-msgstr ""
+msgstr "郵件用戶端"
 
 #. What an app is for
 #: apps/mail/app.toml
 msgid "Send and receive email"
-msgstr ""
+msgstr "收發電子郵件"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/mail/app.toml
 msgid "mail;email;message;inbox;imap;newsletter"
-msgstr ""
+msgstr "郵件;電子郵件;信件;email;訊息;收件匣;imap;電子報;mail"
 
 #. The name of an app
 #: apps/maps/app.toml
 msgid "Maps"
-msgstr ""
+msgstr "地圖"
 
 #. What kind of app it is
 #: apps/maps/app.toml
 msgid "Map"
-msgstr ""
+msgstr "地圖"
 
 #. What an app is for
 #: apps/maps/app.toml
 msgid "Find places and get directions with OpenStreetMap"
-msgstr ""
+msgstr "使用 OpenStreetMap 尋找地點和取得路線"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/maps/app.toml
 msgid "map;route;directions;place;address;navigation;osm;openstreetmap"
-msgstr ""
+msgstr "地圖;路線;導航;地點;地址;osm;openstreetmap;map"
 
 #. The name of an app
 #: apps/minefield/app.toml
 msgid "Minefield"
-msgstr ""
+msgstr "踩地雷"
 
 #. What kind of app it is
 #: apps/minefield/app.toml
 msgid "Logic Game"
-msgstr ""
+msgstr "邏輯遊戲"
 
 #. What an app is for
 #: apps/minefield/app.toml
 msgid "Find all the mines without hitting one"
-msgstr ""
+msgstr "找出所有地雷，而且不踩到任何一顆"
 
 #. An item in the menu of an app’s icon
 #: apps/minefield/app.toml
 msgid "Beginner"
-msgstr ""
+msgstr "初級"
 
 #. An item in the menu of an app’s icon
 #: apps/minefield/app.toml
 msgid "Intermediate"
-msgstr ""
+msgstr "中級"
 
 #. An item in the menu of an app’s icon
 #: apps/minefield/app.toml
 msgid "Expert"
-msgstr ""
+msgstr "高級"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/minefield/app.toml
 msgid "game;mines;bombs;puzzle;logic"
-msgstr ""
+msgstr "遊戲;地雷;踩地雷;炸彈;益智;邏輯"
 
 #. The name of an app
 #: apps/mixer/app.toml
 msgid "Audio Mixer"
-msgstr ""
+msgstr "混音器"
 
 #. What kind of app it is
 #: apps/mixer/app.toml
 msgid "Volume Control"
-msgstr ""
+msgstr "音量控制"
 
 #. What an app is for
 #: apps/mixer/app.toml
 msgid "Volume, input and output for each app"
-msgstr ""
+msgstr "每個 App 的音量、輸入和輸出"
 
 #. An item in the menu of an app’s icon
 #: apps/mixer/app.toml
 msgid "Switchboard"
-msgstr ""
+msgstr "接線台"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/mixer/app.toml
 msgid "sound;audio;volume;mixer;mute;output;input;loudspeaker;microphone;headphones;patchbay;pipewire"
-msgstr ""
+msgstr "聲音;音訊;音量;混音;混音器;靜音;輸出;輸入;喇叭;揚聲器;麥克風;耳機;接線;pipewire"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/notes/app.toml
 msgid "Notes"
-msgstr ""
+msgstr "備忘錄"
 
 #. What an app is for
 #: apps/notes/app.toml
 msgid "Write and organize notes"
-msgstr ""
+msgstr "撰寫和整理備忘錄"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/notes/app.toml
 msgid "note;text;write;list;markdown;memo"
-msgstr ""
+msgstr "備忘錄;筆記;記事;文字;撰寫;列表;清單;markdown;便條"
 
 #. The name of an app
 #: apps/paint/app.toml
 msgid "Paint"
-msgstr ""
+msgstr "小畫家"
 
 #. What kind of app it is
 #: apps/paint/app.toml
 msgid "Image Editor"
-msgstr ""
+msgstr "影像編輯器"
 
 #. What an app is for
 #: apps/paint/app.toml
 msgid "Draw, and edit images"
-msgstr ""
+msgstr "繪圖和編輯影像"
 
 #. An item in the menu of an app’s icon
 #: apps/paint/app.toml
 msgid "New Image"
-msgstr ""
+msgstr "新增影像"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/paint/app.toml
 msgid "draw;paint;picture;image;bitmap;brush;pencil;color;crop;resize;canvas;pixel;png;jpeg;bmp;webp"
-msgstr ""
+msgstr "繪圖;畫圖;小畫家;圖片;影像;點陣圖;筆刷;鉛筆;顏色;裁切;調整大小;畫布;像素;png;jpeg;bmp;webp;paint"
 
 #. The name of an app
 #: apps/panel/app.toml
 msgid "Panel"
-msgstr ""
+msgstr "面板"
 
 #. What an app is for
 #: apps/panel/app.toml
 msgid "The clock, notifications, and what the computer is doing"
-msgstr ""
+msgstr "時鐘、通知，以及電腦目前的活動"
 
 #. The name of an app
 #: apps/photos/app.toml
 msgid "Photos"
-msgstr ""
+msgstr "照片"
 
 #. What kind of app it is
 #: apps/photos/app.toml
 msgid "Photo Library"
-msgstr ""
+msgstr "照片圖庫"
 
 #. What an app is for
 #: apps/photos/app.toml
 msgid "Your photos and videos by date, album and place"
-msgstr ""
+msgstr "依日期、相簿和地點整理的照片和影片"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/photos/app.toml
 msgid "photo;picture;image;gallery;album;camera;import;slideshow;video"
-msgstr ""
+msgstr "照片;相片;圖片;影像;圖庫;相簿;相機;輸入;匯入;幻燈片;影片;photo"
 
 #. The name of an app
 #: apps/player/app.toml
 msgid "Player"
-msgstr ""
+msgstr "播放器"
 
 #. What kind of app it is
 #: apps/player/app.toml
 msgid "Video and Music Player"
-msgstr ""
+msgstr "影片和音樂播放器"
 
 #. What an app is for
 #: apps/player/app.toml
 msgid "Watch videos and listen to music"
-msgstr ""
+msgstr "觀看影片和聆聽音樂"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/player/app.toml
 msgid "video;music;audio;movie;film;song;sound"
-msgstr ""
+msgstr "影片;音樂;音訊;電影;歌曲;聲音;播放;video;music"
 
 #. The name of an app
 #: apps/podcasts/app.toml
 msgid "Podcasts"
-msgstr ""
+msgstr "Podcast"
 
 #. What kind of app it is
 #: apps/podcasts/app.toml
 msgid "Podcasts and Audiobooks"
-msgstr ""
+msgstr "Podcast 與有聲書"
 
 #. What an app is for
 #: apps/podcasts/app.toml
 msgid "Listen to podcasts and audiobooks"
-msgstr ""
+msgstr "收聽 Podcast 和有聲書"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/podcasts/app.toml
 msgid "podcast;episode;audiobook;book;listen;audio;radio;show"
-msgstr ""
+msgstr "podcast;播客;單集;有聲書;書籍;收聽;音訊;廣播;節目"
 
 #. What kind of app it is
 #: apps/preferences/app.toml
 msgid "System Settings"
-msgstr ""
+msgstr "系統設定"
 
 #. What an app is for
 #: apps/preferences/app.toml
 msgid "Customize your system"
-msgstr ""
+msgstr "自訂你的系統"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
-msgstr ""
+msgstr "設定;偏好設定;帳號;家人;人員;群組;同步;佈景主題;主題;深色;淺色;強調色;對比;動態效果;鍵盤;快速鍵;背景圖片;桌布;dock;指標;滑鼠;網路;藍牙;聲音;電池;截圖"
 
 #. The name of an app
 #: apps/reader/app.toml
 msgid "Reader"
-msgstr ""
+msgstr "閱讀器"
 
 #. What kind of app it is
 #: apps/reader/app.toml
 msgid "Feeds and Books"
-msgstr ""
+msgstr "訂閱來源與書籍"
 
 #. What an app is for
 #: apps/reader/app.toml
 msgid "Articles of websites you follow, and books"
-msgstr ""
+msgstr "你所追蹤網站的文章，以及書籍"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/reader/app.toml
 msgid "reader;rss;atom;feeds;news;articles;blogs;opml;books;ebooks;epub;library;reading"
-msgstr ""
+msgstr "閱讀器;rss;atom;訂閱;新聞;文章;部落格;opml;書籍;電子書;epub;書庫;閱讀"
 
 #. The name of an app
 #: apps/reminders/app.toml
 msgid "Reminders"
-msgstr ""
+msgstr "提醒事項"
 
 #. What kind of app it is
 #. An item in the menu of an app’s icon
 #: apps/reminders/app.toml
 #: apps/task-manager/app.toml
 msgid "Tasks"
-msgstr ""
+msgstr "工作"
 
 #. What an app is for
 #: apps/reminders/app.toml
 msgid "To-do lists with due dates"
-msgstr ""
+msgstr "附有到期日的待辦事項列表"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/reminders/app.toml
 msgid "reminder;task;todo;to-do;list;shopping;due"
-msgstr ""
+msgstr "提醒;提醒事項;工作;待辦;待辦事項;todo;列表;清單;購物;到期"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/remote-apps/app.toml
 msgid "Remote Apps"
-msgstr ""
+msgstr "遠端 App"
 
 #. What an app is for
 #: apps/remote-apps/app.toml
 msgid "Apps and files on other computers"
-msgstr ""
+msgstr "其他電腦上的 App 和檔案"
 
 #. An item in the menu of an app’s icon
 #: apps/remote-apps/app.toml
 msgid "Add Computer…"
-msgstr ""
+msgstr "加入電腦…"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/remote-apps/app.toml
 msgid "remote;ssh;server;computer;sftp;network"
-msgstr ""
+msgstr "遠端;ssh;伺服器;電腦;sftp;網路;remote"
 
 #. The name of an app
 #: apps/remote-desktop/app.toml
 msgid "Remote Desktop"
-msgstr ""
+msgstr "遠端桌面"
 
 #. What kind of app it is
 #: apps/remote-desktop/app.toml
 msgid "Remote Desktop Viewer"
-msgstr ""
+msgstr "遠端桌面檢視器"
 
 #. What an app is for
 #: apps/remote-desktop/app.toml
 msgid "View and control the screens of other computers"
-msgstr ""
+msgstr "檢視和控制其他電腦的螢幕"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/remote-desktop/app.toml
 msgid "remote;desktop;screen;sharing;vnc;ssh;control;viewer"
-msgstr ""
+msgstr "遠端;桌面;螢幕;螢幕分享;vnc;ssh;控制;檢視器"
 
 #. The name of an app
 #: apps/rules/app.toml
 msgid "Firewall"
-msgstr ""
+msgstr "防火牆"
 
 #. What kind of app it is
 #: apps/rules/app.toml
 msgid "Security"
-msgstr ""
+msgstr "安全性"
 
 #. What an app is for
 #: apps/rules/app.toml
 msgid "Control network connections, and what apps may do to each other"
-msgstr ""
+msgstr "控制網路連線，以及 App 彼此之間可以執行的操作"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/rules/app.toml
 msgid "firewall;network;connections;ports;firewalld;ufw;opensnitch;rules;security;permissions;protocol;profiles;allow;deny;block"
-msgstr ""
+msgstr "防火牆;網路;連線;連接埠;firewalld;ufw;opensnitch;規則;安全性;權限;協定;描述檔;允許;拒絕;封鎖"
 
 #. The name of an app
 #: apps/screenshot/app.toml
 msgid "Screenshot"
-msgstr ""
+msgstr "截圖"
 
 #. What kind of app it is
 #: apps/screenshot/app.toml
 msgid "Screenshots and Screen Recording"
-msgstr ""
+msgstr "截圖與螢幕錄影"
 
 #. What an app is for
 #: apps/screenshot/app.toml
 msgid "Take screenshots and record the screen"
-msgstr ""
+msgstr "擷取和錄製螢幕畫面"
 
 #. An item in the menu of an app’s icon
 #: apps/screenshot/app.toml
 msgid "Capture Entire Screen"
-msgstr ""
+msgstr "擷取整個螢幕"
 
 #. An item in the menu of an app’s icon
 #: apps/screenshot/app.toml
 msgid "Capture Selected Window"
-msgstr ""
+msgstr "擷取所選視窗"
 
 #. An item in the menu of an app’s icon
 #: apps/screenshot/app.toml
 msgid "Capture Selected Portion"
-msgstr ""
+msgstr "擷取所選部分"
 
 #. An item in the menu of an app’s icon
 #: apps/screenshot/app.toml
 msgid "Record Entire Screen"
-msgstr ""
+msgstr "錄製整個螢幕"
 
 #. An item in the menu of an app’s icon
 #: apps/screenshot/app.toml
 msgid "Record Selected Portion"
-msgstr ""
+msgstr "錄製所選部分"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/screenshot/app.toml
 msgid "screenshot;screen;capture;record;recorder;recording;video;snapshot;picture"
-msgstr ""
+msgstr "截圖;螢幕截圖;螢幕快照;螢幕;擷取;錄製;錄影;螢幕錄影;影片;圖片;screenshot"
 
 #. The name of an app
 #: apps/solitaire/app.toml
 msgid "Solitaire"
-msgstr ""
+msgstr "接龍"
 
 #. What kind of app it is
 #: apps/solitaire/app.toml
 msgid "Card Game"
-msgstr ""
+msgstr "紙牌遊戲"
 
 #. What an app is for
 #: apps/solitaire/app.toml
 msgid "The classic Klondike card game"
-msgstr ""
+msgstr "經典的 Klondike 接龍紙牌遊戲"
 
 #. An item in the menu of an app’s icon
 #: apps/solitaire/app.toml
 msgid "New Game"
-msgstr ""
+msgstr "新遊戲"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/solitaire/app.toml
 msgid "game;cards;klondike;patience;vegas"
-msgstr ""
+msgstr "遊戲;紙牌;撲克牌;接龍;klondike;solitaire;vegas"
 
 #. The name of an app
 #: apps/stocks/app.toml
 msgid "Stocks"
-msgstr ""
+msgstr "股市"
 
 #. What kind of app it is
 #: apps/stocks/app.toml
 msgid "Stock Prices"
-msgstr ""
+msgstr "股價"
 
 #. What an app is for
 #: apps/stocks/app.toml
 msgid "Prices of shares, funds, currencies and crypto"
-msgstr ""
+msgstr "股票、基金、貨幣和加密貨幣的價格"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/stocks/app.toml
 msgid "stocks;shares;funds;etf;currency;exchange rate;crypto;bitcoin;market;prices;finance"
-msgstr ""
+msgstr "股票;股市;股份;基金;etf;貨幣;匯率;加密貨幣;比特幣;市場;價格;金融;理財"
 
 #. The name of an app
 #: apps/task-manager/app.toml
 msgid "Task Manager"
-msgstr ""
+msgstr "工作管理員"
 
 #. What kind of app it is
 #: apps/task-manager/app.toml
 msgid "System Monitor"
-msgstr ""
+msgstr "系統監視器"
 
 #. What an app is for
 #: apps/task-manager/app.toml
 msgid "View running apps and processes, and quit them"
-msgstr ""
+msgstr "檢視執行中的 App 和處理程序，並加以結束"
 
 #. An item in the menu of an app’s icon
 #: apps/task-manager/app.toml
 msgid "Processes"
-msgstr ""
+msgstr "處理程序"
 
 #. An item in the menu of an app’s icon
 #: apps/task-manager/app.toml
 msgid "Performance"
-msgstr ""
+msgstr "效能"
 
 #. An item in the menu of an app’s icon
 #: apps/task-manager/app.toml
 msgid "Energy"
-msgstr ""
+msgstr "能源"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/task-manager/app.toml
 msgid "process;cpu;memory;gpu;energy;battery;network;disk;kill;quit;force quit;end;activity;monitor;performance"
-msgstr ""
+msgstr "處理程序;cpu;記憶體;gpu;能源;電池;網路;磁碟;結束;強制結束;活動;監視器;效能;工作管理員"
 
 #. The name of an app
 #. What kind of app it is
 #: apps/terminal/app.toml
 msgid "Terminal"
-msgstr ""
+msgstr "終端機"
 
 #. What an app is for
 #: apps/terminal/app.toml
 msgid "Use the command line"
-msgstr ""
+msgstr "使用指令列"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/terminal/app.toml
 msgid "shell;prompt;command;commandline;console;run;programs"
-msgstr ""
+msgstr "shell;提示字元;命令提示字元;指令;指令列;命令列;主控台;執行;程式;terminal"
 
 #. The name of an app
 #: apps/torrents/app.toml
 msgid "Torrents"
-msgstr ""
+msgstr "Torrent"
 
 #. What kind of app it is
 #: apps/torrents/app.toml
 msgid "BitTorrent Client"
-msgstr ""
+msgstr "BitTorrent 用戶端"
 
 #. What an app is for
 #: apps/torrents/app.toml
 msgid "Download and share files over BitTorrent"
-msgstr ""
+msgstr "透過 BitTorrent 下載和分享檔案"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/torrents/app.toml
 msgid "torrent;bittorrent;magnet;download;p2p;share"
-msgstr ""
+msgstr "torrent;bittorrent;種子;magnet;磁力連結;下載;p2p;分享"
 
 #. The name of an app
 #: apps/trackpad/app.toml
 msgid "Trackpad"
-msgstr ""
+msgstr "觸控板"
 
 #. What kind of app it is
 #: apps/trackpad/app.toml
 msgid "Remote Trackpad and Keyboard"
-msgstr ""
+msgstr "遙控觸控板和鍵盤"
 
 #. What an app is for
 #: apps/trackpad/app.toml
 msgid "Control the pointer and keyboard of your other devices"
-msgstr ""
+msgstr "控制其他裝置的指標和鍵盤"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
 msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr ""
+msgstr "觸控板;滑鼠;指標;鍵盤;遙控;遠端;控制;簡報;音量"
 
 #. The name of an app
 #: apps/translate/app.toml
 msgid "Translate"
-msgstr ""
+msgstr "翻譯"
 
 #. What kind of app it is
 #: apps/translate/app.toml
 msgid "Translator"
-msgstr ""
+msgstr "翻譯程式"
 
 #. What an app is for
 #: apps/translate/app.toml
 msgid "Translate text into another language"
-msgstr ""
+msgstr "將文字翻譯成另一種語言"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/translate/app.toml
 msgid "translate;translation;translator;language;foreign;phrases;interpreter"
-msgstr ""
+msgstr "翻譯;譯者;語言;外語;片語;口譯;translate"
+
+#. The name of an app
+#: apps/translations/app.toml
+msgid "Translations"
+msgstr "譯文"
+
+#. What kind of app it is
+#: apps/translations/app.toml
+msgid "Translation Editor"
+msgstr "譯文編輯器"
+
+#. What an app is for
+#: apps/translations/app.toml
+msgid "Translate the texts of apps in PO files"
+msgstr "翻譯 PO 檔案中的 App 文字"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translations/app.toml
+msgid "translation;translate;localization;gettext;po;pot;catalog;language;strings"
+msgstr "翻譯;譯文;在地化;本地化;gettext;po;pot;目錄;語言;字串"
 
 #. The name of an app
 #: apps/video-editor/app.toml
 msgid "Video Editor"
-msgstr ""
+msgstr "影片編輯器"
 
 #. What kind of app it is
 #: apps/video-editor/app.toml
 msgid "Cut and Convert Videos"
-msgstr ""
+msgstr "剪輯和轉換影片"
 
 #. What an app is for
 #: apps/video-editor/app.toml
 msgid "Cut, crop, combine and convert videos, and extract their audio"
-msgstr ""
+msgstr "剪輯、裁切、合併和轉換影片，並擷取其音訊"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/video-editor/app.toml
 msgid "video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg"
-msgstr ""
+msgstr "影片;剪輯;剪接;修剪;裁切;分割;接合;合併;轉換;轉檔;編碼;壓縮;擷取;聲音;音訊;gif;ffmpeg"
 
 #. The name of an app
 #: apps/viewer/app.toml
 msgid "Viewer"
-msgstr ""
+msgstr "檢視器"
 
 #. What kind of app it is
 #: apps/viewer/app.toml
 msgid "Image and Document Viewer"
-msgstr ""
+msgstr "影像和文件檢視器"
 
 #. What an app is for
 #: apps/viewer/app.toml
 msgid "View images and PDF files"
-msgstr ""
+msgstr "檢視影像和 PDF 檔案"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/viewer/app.toml
 msgid "image;picture;photo;pdf;preview;document"
-msgstr ""
+msgstr "影像;圖片;照片;pdf;預覽;文件;看圖"
 
 #. The name of an app
 #: apps/web-app/app.toml
 msgid "Web App"
-msgstr ""
+msgstr "網頁 App"
 
 #. What an app is for
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
-msgstr ""
+msgstr "執行安裝為 App 的網站"

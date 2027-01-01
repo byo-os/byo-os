@@ -1,0 +1,914 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "選取"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "筆"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "螢光筆"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "橡皮擦"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "直線"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "箭頭"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "矩形"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "橢圓形"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "文字"
+
+#: services/pickers/src/annotate.rs
+msgid "Note"
+msgstr "附註"
+
+#: services/pickers/src/annotate.rs
+msgid "Number"
+msgstr "數字"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "簽名"
+
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "模糊"
+
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "像素化"
+
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "塗黑"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "極細"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "細"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "中"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "粗"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "很粗"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "無法打開此檔案：{error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "影像只能儲存為 PNG、JPEG 或 WebP"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "動態影像只能儲存為副本"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "無法儲存檔案：{error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "繪圖"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "形狀"
+
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "遮蔽"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "線條寬度"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "填滿的形狀"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "新增簽名…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "在此簽名"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "沒有打開的檔案"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "路徑必須是絕對路徑"
+
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "色輪"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "滑桿"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "調色盤"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "影像"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "蠟筆"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgid "Gray"
+msgstr "灰階"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "更多"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "色相和飽和度"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "光譜"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "打開影像…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "無法打開"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "選擇蠟筆"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "要換一盒新的蠟筆嗎？"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "在所有 App 中，所有蠟筆都會恢復原來的長度。"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "換新盒"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "將顏色加入調色盤"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "顏色"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "沒有顏色"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "從螢幕選取顏色"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "上一個顏色"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "儲存顏色"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "新增調色盤"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "重新命名調色盤"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "刪除調色盤"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "換一盒新的蠟筆…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "我的顏色"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "選擇映像檔"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "選擇"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "選擇顏色"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "顯示顏色…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "消防車"
+
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "紅椒粉"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "營火"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "杏桃果醬"
+
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "萬壽菊"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "計程車"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "檸檬皮"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "梨子皮"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "青蘋果"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "網球場"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "玫瑰果"
+
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "覆盆子"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "紅鶴"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "鮭魚洄游"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "蜜桃絨毛"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "卡士達"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "萊姆汽水"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "春天的嫩葉"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "薄荷茶"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "松針"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "甜菜根"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "吊鐘花籬"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "泡泡糖"
+
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "蘭花"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "紫藤"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "薰衣草田"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "紫色時分"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "葡萄汽水"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "茄子"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "李子蛋糕"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "午夜列車"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "學校制服"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "藍圖"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "矢車菊"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "游泳池"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "晴空"
+
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "冰川"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "港口薄霧"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "潟湖"
+
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "孔雀"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "太妃糖"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "赤陶"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "肉桂棒"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "可可粉"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "咖啡豆"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "餅乾"
+
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "沙堡"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "草帽"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "卡其帳篷"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "橄欖罐"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "黑板"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "煤窖"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "潮濕石板"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "鉛筆芯"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "雨雲"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "錫罐"
+
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "鵝卵石"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "瓷器"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "新雪"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "蠟燭"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "自由比例"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "原始比例"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "正方形"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "資料夾"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "沒有最近使用過的影像"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "水平翻轉"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "垂直翻轉"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "拉直"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "縮放"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "正在打開…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "正在儲存…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "選擇其他影像…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "無法儲存影像：{error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "沒有可列印的內容"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "無法打開檔案：{error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "此頁面不存在"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "此影像不存在"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "已取消"
+
+#: services/pickers/src/main.rs
+msgid "Images"
+msgstr "影像"
+
+#: services/pickers/src/main.rs
+msgid "All files"
+msgstr "所有檔案"
+
+#: services/pickers/src/palettes.rs
+msgid "Basic"
+msgstr "基本"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "粉彩"
+
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "已儲存"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "無法準備頁面：{error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "無法顯示此頁面"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "顯示 PDF 需要「pdftoppm」，它是 Poppler 的一部分"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "無法打開此文件"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "這不是有效的 PDF"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "此文件受密碼保護"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "此文件沒有第 {number} 頁"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "記憶體不足"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "此文件使用不支援的功能"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "此文件已損壞"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "檔案不存在"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "此檔案不是影像，或太大"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "無法打開影像：{error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "不支援此影像格式"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "輸入頁碼，例如 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "第 {number, number} 張，共 {count, number} 張"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "上一張"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "下一張"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "印表機"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "儲存為 PDF"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "找不到印表機"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "預設組合"
+
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "份數"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "逐份列印"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "頁面"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "第 {number, number} 頁"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "範圍"
+
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "列印面"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "單面"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "雙面，長邊"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "雙面，短邊"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "紙張"
+
+#: services/pickers/src/print.rs
+msgid "Orientation"
+msgstr "方向"
+
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "直向"
+
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "橫向"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "每張頁數"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} 頁"
+
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "縮放比例"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "符合紙張大小"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "黑白"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "預設組合名稱"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "儲存為預設組合…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "刪除預設組合"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "儲存為 PDF…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "文件"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "無法準備列印工作：{error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "正在列印「{name}」"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "正在儲存「{name}」"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "目前無法使用其他裝置的印表機"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "已傳送到印表機"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "列印服務沒有回應"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "列印服務未接受工作"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "找不到相機。"
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "條碼掃描器"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "下一部相機"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "10 號信封"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "「{part}」不是頁碼或頁面範圍"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "只有 {count} 頁"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "範圍中的頁面過多"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "範圍中沒有頁面"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "紅色"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "綠色"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "藍色"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "色相"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "飽和度"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "亮度"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "青色"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "洋紅色"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "黃色"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "黑色"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "不透明度"

@@ -1,0 +1,234 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "新增錄音"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "修剪"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "播放"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "播放或暫停"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "倒退 10 秒"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "快轉 10 秒"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "前往開頭"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "錄音機"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "匯出"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Record"
+msgstr "錄製"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "預設麥克風"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "語音（單聲道，16 位元）"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "音樂（立體聲，24 位元）"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "沒有錄製項目"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "按下紅色按鈕即可開始。錄製內容會隨時儲存。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "選擇「錄製」即可開始。錄製內容會隨時儲存。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "未選取錄製項目"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "正在儲存…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "正在等待麥克風…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Recording"
+msgstr "錄音中"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "麥克風沒有聲音。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "麥克風沒有聲音。它可能已設為靜音，或選取了其他麥克風。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "拖曳控點來選取要保留的部分。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "保留 {length}。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "正在修剪…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Stop Recording"
+msgstr "停止錄製"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV（原始）"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "不支援「.{kind}」格式。"
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "沒有它也可以匯出 WAV 檔案。"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "無法啟動 ffmpeg：{error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg 失敗，且沒有錯誤訊息。"
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "此錄製項目曾中斷，現已復原。其中包含中斷前的所有內容。"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "無法重新命名錄製項目：{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "無法將錄製項目丟到垃圾桶：{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "匯出錄製項目"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "無法匯出「{name}」。{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "錄音 {date} {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "無法開始錄製：{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "無法打開「檔案」：{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "無法修剪錄製項目：{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "正在匯出「{name}」"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "語音"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "App 資料夾"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "麥克風"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "品質"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "錄製項目儲存位置"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "復原丟到垃圾桶"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "復原修剪"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "重做丟到垃圾桶"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "重做修剪"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "它已不在垃圾桶中。"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "無法還原「{name}」。{error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "已達到 WAV 檔案的長度上限"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "不是 WAV 檔案"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "不是使用此 App 錄製"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "將沒有任何內容保留"

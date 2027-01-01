@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/text/src/menu.rs
+msgid "No Guesses Found"
+msgstr "找不到建議的拼字"
+
+#: services/text/src/menu.rs
+msgid "Learn Spelling"
+msgstr "學習拼字"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Normal"
+msgstr "一般"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Insert"
+msgstr "插入"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Replace"
+msgstr "取代"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual"
+msgstr "選取"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual line"
+msgstr "整列選取"
+
+#: services/text/src/writing.rs
+msgid "Copy New Text"
+msgstr "複製新文字"

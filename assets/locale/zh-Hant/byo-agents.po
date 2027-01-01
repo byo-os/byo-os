@@ -1,0 +1,559 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "新增工作階段…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "在相同資料夾中新增工作階段"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "顯示較早的工作階段"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "附加檔案…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "從列表移除"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "複製上一個回答"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "複製對話"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "貼上影像或檔案"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "尋找工作階段…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "工作階段"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "前往等待中的工作階段"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "下一個工作階段"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "上一個工作階段"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "捲動到結尾"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "代理程式"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "加入代理程式…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "從目錄加入…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "管理代理程式"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "顯示思考過程"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "代理程式"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "新增工作階段"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent}，位於「{folder}」"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "較早的工作階段"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "正在等待你"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "工作中…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "正在啟動…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "需要登入"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "已結束"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "顯示較早的內容"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "開始工作階段"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Claude Code 和 Codex 等代理程式會處理資料夾中的檔案。"
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "代理程式完成後將傳送 {count} 則訊息。下一則：{first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "傳訊息給 {name}。輸入 @ 即可加入檔案"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "附加檔案"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used}，共 {total}"
+
+#: apps/agents/src/draw.rs
+msgid "Queue"
+msgstr "加入佇列"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "加入代理程式"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "從目錄加入"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "打開連結"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "將會下載 {name}。"
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "或 {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "未安裝 {name}。"
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "選擇代理程式"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "代理程式可以讀取和更改此資料夾中的檔案，並可執行程式。"
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "較少資訊"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "開始"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "代理程式"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} 正在等待。如果瀏覽器視窗已打開，請在該處繼續。"
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} 會自行處理登入並儲存所需的資料。此 App 絕不會看到你的密碼或金鑰。"
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "此代理程式沒有說明如何登入。請在終端機中執行一次來登入。"
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "沒有引數"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "在終端機中：{command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "在終端機中：{command}，使用 {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "加入任何透過 stdin 和 stdout 支援 Agent Client Protocol 的程式。其網站應該會列出指令。"
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "指令，例如 my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "環境變數，例如 NAME=value，每行一個"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "從目錄…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "來自 Agent Client Protocol 目錄的代理程式。它們由第三方製作，BYO/OS 未曾審查。啟動時會下載。"
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "正在載入列表…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "無法載入列表：{error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "啟動時下載"
+
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "已安裝"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "未安裝"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "此連結由代理程式撰寫，通往："
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "此連結由代理程式撰寫。它不是網站，因此只能複製："
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "代理程式的服務未執行"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "選擇資料夾"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "此資料夾不存在"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "無法完成此操作"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "代理程式的服務沒有回應。"
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "選擇代理程式的資料夾"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "上次使用的"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "新工作階段"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "代理程式"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "顯示代理程式的思考過程"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "代理程式完成或等待時通知"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "僅在看不到其工作階段時"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "還有 {count} 行"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "無法顯示此影像（{kind}）"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "新增，{count} 行"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "第 {number} 行"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "還有 {count} 行未在此顯示"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "終端機輸出已無法使用"
+
+#: apps/agents/src/stage.rs
+msgid "Finished"
+msgstr "已完成"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "已結束，狀態為 {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "因訊號 {signal} 而結束"
+
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "等待中"
+
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "執行中"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "失敗"
+
+#: apps/agents/src/stage.rs
+msgid "Stopped"
+msgstr "已停止"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "某項操作"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "使用 {name}"
+
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "思考過程"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "（{seconds} 秒）"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "（{minutes} 分鐘）"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "此工作階段已關閉"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "此工作階段尚未開始"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "正在啟動 {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "如果尚未安裝，會先下載，可能需要一些時間。"
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "正在停止 {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} 正在等待你的回覆"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} 正在工作…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "登入 {name} 以繼續"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "重新啟動"
+
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "計畫"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "計畫，已完成 {done} / {total}"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "要允許 {name} 執行指令嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "要允許 {name} 讀取內容嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "要允許 {name} 進行更動嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "要允許 {name} 刪除內容嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "要允許 {name} 移動內容嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "要允許 {name} 進行搜尋嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "要允許 {name} 執行程式碼嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "要允許 {name} 取用網路嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "要允許 {name} 切換到其他模式嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "要允許 {name} 使用工具嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "要允許 {name} 讀取其資料夾以外的檔案嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "要允許 {name} 更改控制程式權限的檔案嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "要允許 {name} 更改其資料夾以外的檔案嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} 有問題要問你"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "要允許 {name} 打開網站嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "指令"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "代理程式的描述"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "連結"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}，從第 {line} 行開始"
+
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "行"
+
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "變數"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name}（選填）"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "在此工作階段允許「{folder}」"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "在此工作階段允許檔案"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "在此工作階段允許指令"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "拒絕"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "在瀏覽器中打開"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "不打開"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "還有 {count} 個"

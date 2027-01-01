@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "無法製作此類型的壓縮檔"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "其他程式同時更動了此壓縮檔"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "資料夾不能放入自己裡面"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "此項目只是指向其他項目的連結"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "磁碟空間不足。內容需要 {size}。"
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "「{name}」只有 {small}，但其內容需要 {size} 或更多空間。它可能是為了塞滿磁碟而製作的。"
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "ZIP 壓縮檔"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "7z 壓縮檔"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "tar 壓縮檔"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "tar 壓縮檔，{format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "使用 {format} 壓縮"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "{format} 壓縮檔"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "此檔案是空的"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "不支援此類型的壓縮檔"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "此壓縮檔包含過多檔案"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "此類型的壓縮檔需要 libarchive，但尚未安裝"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "不支援受密碼保護的 RAR 壓縮檔"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "無法修改「{name}」"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "此名稱無法用於壓縮檔"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "壓縮檔已更動。請再試一次。"
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "這不是壓縮檔"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "此壓縮檔已損毀或不完整"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "此壓縮檔需要密碼"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "密碼不正確"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "無法完成操作：{error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "此壓縮檔使用了不支援的功能"

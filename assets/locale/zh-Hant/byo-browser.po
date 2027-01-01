@@ -1,0 +1,411 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "瀏覽器"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "沒有為 {site} 儲存的密碼"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "請先選取使用者名稱或密碼欄位"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "打開網站"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "使用 {engine} 搜尋"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "瀏覽器引擎已多次當機。"
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "網頁和影像"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "所有檔案"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "「{name}」已安裝為 App"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "若要移除，請打開它並選擇「檔案」> 移除 App…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "無法安裝 App：{error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "無法使用密碼服務"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "新增私密瀏覽視窗"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "打開位置…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "打開檔案…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "重新打開關閉的分頁"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "安裝為 App…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "貼上並符合樣式"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "填入密碼…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "重新載入頁面"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "強制重新載入"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "停止載入"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "全螢幕"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "在側邊欄顯示分頁"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "將分頁靜音"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "顯示網頁原始碼"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "記錄"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "顯示所有瀏覽記錄"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "重新打開上次的分頁"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "清除瀏覽記錄"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "書籤"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "將此頁加入書籤"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "顯示上一個分頁"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "顯示下一個分頁"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "顯示所有分頁"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "釘選分頁"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "上一頁和下一頁"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "移除書籤"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "加入書籤"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "私密瀏覽：搜尋或輸入網址"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "搜尋或輸入網址"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "在頁面中尋找"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "找不到"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} / {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "無法顯示頁面"
+
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "私密瀏覽"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "不會保留瀏覽記錄和 Cookie。網站、你的雇主和網際網路供應商仍可看到你瀏覽的內容。"
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "你的書籤和經常造訪的網站會顯示在這裡"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "書籤"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "經常造訪"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "重新打開上次的 {count} 個分頁"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "瀏覽記錄"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "找不到瀏覽記錄"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "安裝為 App"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "正在檢查 {site}…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "此 App 已安裝。其名稱、圖示和其他詳細資訊將會更新。"
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "此 App 會有自己的視窗和圖示。"
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "此網站並非設計為 App，但仍可擁有自己的視窗和圖示。"
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "你可能需要重新登入，因為 App 不會與瀏覽器共用資料。"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "在新分頁中打開連結"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "在新視窗中打開連結"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "在私密瀏覽視窗中打開連結"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "複製連結"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "將連結儲存為…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "在新分頁中打開影像"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "將影像儲存為…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "複製影像"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "取消靜音"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "停止重複播放"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "重複"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "隱藏控制項目"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "顯示控制項目"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "在新分頁中打開"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "在網路上搜尋「{words}」"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "查詢所選範圍"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "開始朗讀"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "停止朗讀"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "開始聽寫"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "新分頁"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "上次的分頁"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "首頁"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "與桌面一致"
+
+#: apps/browser/src/settings.rs
+msgid "Standard"
+msgstr "標準"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "移動頁面"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "顯示箭頭"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "啟動時打開"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "在側邊欄顯示分頁"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "滑動來返回或前往下一頁"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "下載項目儲存位置"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "「下載項目」資料夾"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "搜尋引擎"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "顯示搜尋建議"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "將你輸入的內容傳送給搜尋引擎"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "網站"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "封鎖彈出式視窗"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "啟用 JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "許多網站沒有它就無法運作"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "按鈕和文字欄位"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "讓網站偵測你的佈景主題，私密瀏覽視窗除外"

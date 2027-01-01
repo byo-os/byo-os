@@ -1,0 +1,205 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "你尚未登入 {name}。請在「代理程式」中登入 {name}。"
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name} 使用其他版本的通訊協定。"
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name} 拒絕執行此操作。"
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "回答太長。"
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name} 在完成前就已停止。"
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "未安裝 {name}。"
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "代理程式已結束。"
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "{name} 耗時過長。"
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "插入於下方"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "描述想要的更動"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "工作中…"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "沒有發現錯誤"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "回答是空的"
+
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "校對"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "改寫"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "更精簡"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "更親切"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "更專業"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "摘要"
+
+#: services/assistant/src/prompts.rs
+msgid "Translate"
+msgstr "翻譯"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "描述想要的更動"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "此模型在 Ollama（ollama.com）的伺服器上執行，而非在這部電腦上。"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "它會透過 {name} 傳送，使用你在 {company} 的帳號，或你在其中設定的供應商。"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "它會傳送到 {name} 所設定的供應商。"
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name} 在這部電腦上執行，但視模型及其設定而定，可能會將文字傳送給其他公司。"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "它會透過加密連線傳送。"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "傳送時未加密，因此網路中的其他人可以讀取。"
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name} 沒有回應。"
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "{name} 未在這部電腦上執行，或其伺服器已關閉。"
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "{name} 在這部電腦上沒有模型。請先在 {name} 中下載。"
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "{name} 中沒有模型「{wanted}」。請在「設定」中選擇其他模型。"
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "視其設定而定，它可能會將文字傳送給其他公司。"
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "它在這部電腦上執行。"
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "它在這部電腦上還沒有模型。"
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "文字會傳送到 {name} 所設定的供應商。"
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "文字會傳送到 {name}。"
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "伺服器需要金鑰，但尚不支援。"
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "伺服器回應的狀態為 {status}。"
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "這需要 curl，但尚未安裝。"
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "回答是空的。"
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "「書寫工具」已關閉。"
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "你翻譯的文字會傳送到 {name}。"
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "這也會允許「書寫工具」在你選擇其中一項工具時傳送文字。"
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "「書寫工具」會將你選取的文字傳送到 {name}；如果沒有選取，則會傳送欄位中的所有文字。"
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "只有在你選擇書寫工具或進行翻譯時才會傳送文字。"
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "若要將文字保留在這部電腦上，請在 Ollama 或 LM Studio 等 App 中選擇模型。"
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "要將文字傳送到 {name} 嗎？"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "傳送文字"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "在這部電腦上使用 {name}"

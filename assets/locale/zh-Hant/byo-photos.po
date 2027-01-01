@@ -1,0 +1,586 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/photos/src/crop.rs
+msgid "Freeform"
+msgstr "自由比例"
+
+#: apps/photos/src/crop.rs
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "原始檔案"
+
+#: apps/photos/src/crop.rs
+msgid "Square"
+msgstr "正方形"
+
+#: apps/photos/src/decode.rs
+msgid "The file no longer exists."
+msgstr "檔案已不存在。"
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be read: {error}"
+msgstr "無法讀取檔案：{error}"
+
+#: apps/photos/src/decode.rs
+msgid "The item isn’t a file."
+msgstr "此項目不是檔案。"
+
+#: apps/photos/src/decode.rs
+msgid "The file is too large."
+msgstr "檔案太大。"
+
+#: apps/photos/src/decode.rs
+msgid "You don’t have permission to open the file."
+msgstr "你沒有打開此檔案的權限。"
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be converted."
+msgstr "無法轉換檔案。"
+
+#: apps/photos/src/decode.rs
+msgid "This image format isn’t supported."
+msgstr "不支援此影像格式。"
+
+#: apps/photos/src/decode.rs
+msgid "Install FFmpeg to edit images of this format."
+msgstr "安裝 FFmpeg 即可編輯此格式的影像。"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Album"
+msgstr "加入相簿"
+
+#: apps/photos/src/draw.rs
+msgid "New Album"
+msgstr "新增相簿"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Add Folder…"
+msgstr "加入資料夾…"
+
+#: apps/photos/src/draw.rs
+msgctxt "menu"
+msgid "Photo"
+msgstr "照片"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/edit.rs
+msgid "Revert to Original"
+msgstr "回復為原始檔"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Favorites"
+msgstr "加入喜好項目"
+
+#: apps/photos/src/draw.rs
+msgid "Remove from Album"
+msgstr "從相簿移除"
+
+#: apps/photos/src/draw.rs
+msgid "Show in Maps"
+msgstr "在「地圖」中顯示"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Years"
+msgstr "年"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Months"
+msgstr "月"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Days"
+msgstr "日"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "All Photos"
+msgstr "所有照片"
+
+#: apps/photos/src/draw.rs
+msgid "Play Slideshow"
+msgstr "播放幻燈片"
+
+#: apps/photos/src/draw.rs
+msgid "Delete Album"
+msgstr "刪除相簿"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Photos"
+msgstr "照片"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Remove from Favorites"
+msgstr "從喜好項目移除"
+
+#: apps/photos/src/draw.rs
+msgid "Group By"
+msgstr "分組方式"
+
+#: apps/photos/src/draw.rs
+msgid "Import Selected"
+msgstr "匯入所選項目"
+
+#: apps/photos/src/draw.rs
+msgid "Import All New Items"
+msgstr "匯入所有新項目"
+
+#: apps/photos/src/draw.rs
+msgid "Import {count} New Item"
+msgid_plural "Import {count} New Items"
+msgstr[0] "匯入 {count} 個新項目"
+
+#: apps/photos/src/draw.rs
+msgid "Info"
+msgstr "資訊"
+
+#: apps/photos/src/draw.rs
+msgid "Albums"
+msgstr "相簿"
+
+#: apps/photos/src/draw.rs
+msgid "Video"
+msgstr "影片"
+
+#: apps/photos/src/draw.rs
+msgid "Imported"
+msgstr "已匯入"
+
+#: apps/photos/src/draw.rs
+msgid "Dimensions"
+msgstr "尺寸"
+
+#: apps/photos/src/draw.rs
+msgid "Duration"
+msgstr "時間長度"
+
+#: apps/photos/src/draw.rs
+msgid "Camera"
+msgstr "相機"
+
+#: apps/photos/src/draw.rs
+msgid "Lens"
+msgstr "鏡頭"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "曝光"
+
+#: apps/photos/src/draw.rs
+msgid "Aperture"
+msgstr "取樣範圍"
+
+#: apps/photos/src/draw.rs
+msgid "Focal length"
+msgstr "焦距"
+
+#: apps/photos/src/draw.rs
+msgid "{length} mm"
+msgstr "{length} mm"
+
+#: apps/photos/src/draw.rs
+msgid "Location"
+msgstr "位置"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/settings.rs
+msgid "Folders"
+msgstr "資料夾"
+
+#: apps/photos/src/edit.rs
+msgid "Adjust"
+msgstr "調整"
+
+#: apps/photos/src/edit.rs
+msgid "Filters"
+msgstr "濾鏡"
+
+#: apps/photos/src/edit.rs
+msgid "Crop"
+msgstr "裁切"
+
+#: apps/photos/src/edit.rs
+msgid "Tools"
+msgstr "工具"
+
+#: apps/photos/src/edit.rs
+msgid "Enhance"
+msgstr "增強"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Adjustments"
+msgstr "重置調整"
+
+#: apps/photos/src/edit.rs
+msgid "Straighten"
+msgstr "拉直"
+
+#: apps/photos/src/edit.rs
+msgid "Aspect ratio"
+msgstr "長寬比"
+
+#: apps/photos/src/edit.rs
+msgid "Flip"
+msgstr "翻轉"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Crop"
+msgstr "重置裁切"
+
+#: apps/photos/src/import.rs
+msgid "There isn’t enough free space."
+msgstr "可用空間不足。"
+
+#: apps/photos/src/import.rs
+msgid "“{name}” can’t be copied. {why}"
+msgstr "無法複製「{name}」。{why}"
+
+#: apps/photos/src/library.rs
+msgid "Undo Favorite"
+msgstr "復原喜好項目"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album Change"
+msgstr "復原更改相簿"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album"
+msgstr "復原相簿"
+
+#: apps/photos/src/library.rs
+msgid "Undo Rename"
+msgstr "復原重新命名"
+
+#: apps/photos/src/library.rs
+msgid "Undo Edit"
+msgstr "復原編輯"
+
+#: apps/photos/src/library.rs
+msgid "Undo Move to Trash"
+msgstr "復原丟到垃圾桶"
+
+#: apps/photos/src/library.rs
+msgid "Redo Favorite"
+msgstr "重做喜好項目"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album Change"
+msgstr "重做更改相簿"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album"
+msgstr "重做相簿"
+
+#: apps/photos/src/library.rs
+msgid "Redo Rename"
+msgstr "重做重新命名"
+
+#: apps/photos/src/library.rs
+msgid "Redo Edit"
+msgstr "重做編輯"
+
+#: apps/photos/src/library.rs
+msgid "Redo Move to Trash"
+msgstr "重做丟到垃圾桶"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album"
+msgstr "未命名相簿"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album {n}"
+msgstr "未命名相簿 {n}"
+
+#: apps/photos/src/look.rs
+msgid "Contrast"
+msgstr "對比度"
+
+#: apps/photos/src/look.rs
+msgid "Highlights"
+msgstr "亮部"
+
+#: apps/photos/src/look.rs
+msgid "Shadows"
+msgstr "陰影"
+
+#: apps/photos/src/look.rs
+msgid "Saturation"
+msgstr "飽和度"
+
+#: apps/photos/src/look.rs
+msgid "Warmth"
+msgstr "暖色調"
+
+#: apps/photos/src/look.rs
+msgid "Tint"
+msgstr "色調"
+
+#: apps/photos/src/look.rs
+msgid "Vivid"
+msgstr "鮮豔"
+
+#: apps/photos/src/look.rs
+msgid "Warm"
+msgstr "暖色"
+
+#: apps/photos/src/look.rs
+msgid "Cool"
+msgstr "冷色"
+
+#: apps/photos/src/look.rs
+msgid "Fade"
+msgstr "褪色"
+
+#: apps/photos/src/look.rs
+msgid "Dramatic"
+msgstr "戲劇"
+
+#: apps/photos/src/look.rs
+msgid "Mono"
+msgstr "黑白"
+
+#: apps/photos/src/look.rs
+msgid "Noir"
+msgstr "黑色電影"
+
+#: apps/photos/src/look.rs
+msgid "Sepia"
+msgstr "懷舊"
+
+#: apps/photos/src/main.rs
+msgid "Library"
+msgstr "圖書館"
+
+#: apps/photos/src/main.rs
+msgid "Edited"
+msgstr "已編輯"
+
+#: apps/photos/src/main.rs
+msgid "Places"
+msgstr "地點"
+
+#: apps/photos/src/main.rs
+msgid "Hide Info"
+msgstr "隱藏資訊"
+
+#: apps/photos/src/main.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "正在匯出 {count} 個項目…"
+
+#: apps/photos/src/main.rs
+msgid "Importing…"
+msgstr "匯入中…"
+
+#: apps/photos/src/main.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "正在載入照片：{done, number} / {all, number}"
+
+#: apps/photos/src/main.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "無法使用資料夾「{folder}」。"
+
+#: apps/photos/src/main.rs
+msgid "No Photos on This Device"
+msgstr "這部裝置上沒有照片"
+
+#: apps/photos/src/main.rs
+msgid "Loading Photos…"
+msgstr "正在載入照片…"
+
+#: apps/photos/src/main.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "加入包含照片的資料夾，或從相機匯入照片。"
+
+#: apps/photos/src/main.rs
+msgid "No Photos"
+msgstr "沒有照片"
+
+#: apps/photos/src/main.rs
+msgid "No Favorites"
+msgstr "沒有喜好項目"
+
+#: apps/photos/src/main.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "選取照片並按愛心，即可加到這裡。"
+
+#: apps/photos/src/main.rs
+msgid "No Videos"
+msgstr "沒有影片"
+
+#: apps/photos/src/main.rs
+msgid "No Edited Photos"
+msgstr "沒有編輯過的照片"
+
+#: apps/photos/src/main.rs
+msgid "No Places"
+msgstr "沒有地點"
+
+#: apps/photos/src/main.rs
+msgid "Photos that contain a location appear here."
+msgstr "包含位置資訊的照片會顯示在這裡。"
+
+#: apps/photos/src/main.rs
+msgid "Drag photos here to add them to this album."
+msgstr "將照片拖到這裡即可加入此相簿。"
+
+#: apps/photos/src/main.rs
+msgid "The photos couldn’t be imported"
+msgstr "無法匯入照片"
+
+#: apps/photos/src/main.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "正在匯入 {count} 個項目"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be imported"
+msgstr "部分項目無法匯入"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still there. {why}"
+msgstr "「{name}」仍在原處。{why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "部分項目無法丟到垃圾桶"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "「{name}」仍在垃圾桶中。{why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be put back"
+msgstr "部分項目無法放回原處"
+
+#: apps/photos/src/main.rs
+msgid "The photo couldn’t be edited"
+msgstr "無法編輯照片"
+
+#: apps/photos/src/main.rs
+msgid "Save your changes to this photo?"
+msgstr "要儲存對此照片的更動嗎？"
+
+#: apps/photos/src/main.rs
+msgid "The original photo isn’t changed."
+msgstr "原始照片不會更動。"
+
+#: apps/photos/src/main.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "請稍後再試。如果仍無法解決，請將無法編輯的照片回復為原始檔。"
+
+#: apps/photos/src/main.rs
+msgid "Some edits aren’t finished yet"
+msgstr "部分編輯尚未完成"
+
+#: apps/photos/src/main.rs
+msgid "Add a Folder to Photos"
+msgstr "將資料夾加入「照片」"
+
+#: apps/photos/src/main.rs
+msgid "Choose Where to Import From"
+msgstr "選擇匯入來源"
+
+#: apps/photos/src/main.rs
+msgid "Choose"
+msgstr "選擇"
+
+#: apps/photos/src/main.rs
+msgid "Export To"
+msgstr "匯出至"
+
+#: apps/photos/src/main.rs
+msgid "Export"
+msgstr "匯出"
+
+#: apps/photos/src/main.rs
+msgid "Rename this place"
+msgstr "重新命名此地點"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be exported"
+msgstr "部分項目無法匯出"
+
+#: apps/photos/src/painter.rs
+msgid "There isn’t enough memory to edit this photo."
+msgstr "記憶體不足，無法編輯此照片。"
+
+#: apps/photos/src/render.rs
+msgid "The photo is too large."
+msgstr "照片太大。"
+
+#: apps/photos/src/settings.rs
+msgid "Newest first"
+msgstr "最新的在前"
+
+#: apps/photos/src/settings.rs
+msgid "Oldest first"
+msgstr "最舊的在前"
+
+#: apps/photos/src/settings.rs
+msgid "By day"
+msgstr "依日"
+
+#: apps/photos/src/settings.rs
+msgid "By month"
+msgstr "依月"
+
+#: apps/photos/src/settings.rs
+msgid "No subfolders"
+msgstr "沒有子資料夾"
+
+#: apps/photos/src/settings.rs
+msgid "Sort photos"
+msgstr "照片排序方式"
+
+#: apps/photos/src/settings.rs
+msgid "Show each slide for"
+msgstr "每張幻燈片的顯示時間"
+
+#: apps/photos/src/settings.rs
+msgid "Organize imported photos"
+msgstr "整理匯入的照片"
+
+#: apps/photos/src/words.rs
+msgid "No items"
+msgstr "沒有項目"
+
+#: apps/photos/src/words.rs
+msgid "{count} photo"
+msgid_plural "{count} photos"
+msgstr[0] "{count} 張照片"
+
+#: apps/photos/src/words.rs
+msgid "{count} video"
+msgid_plural "{count} videos"
+msgstr[0] "{count} 部影片"
+
+#: apps/photos/src/words.rs
+msgid "{photos, plural, one {# photo} other {# photos}}, {videos, plural, one {# video} other {# videos}}"
+msgstr "{photos, plural, other {# 張照片}}、{videos, plural, other {# 部影片}}"
+
+#: apps/photos/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} 個項目"
+
+#. How long the light came into a camera, in seconds: “1/250 s”
+#: apps/photos/src/words.rs
+msgid "1/{part} s"
+msgstr "1/{part} 秒"
+
+#: apps/photos/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} 秒"

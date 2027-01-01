@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "在新分頁中打開"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "壓縮"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "壓縮為 tar.gz"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "立即刪除"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "關閉所有視窗"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "重新打開關閉的分頁"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "複製為路徑"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "將項目移到這裡"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "圖示"
+
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "樹狀"
+
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "直欄"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "放大圖示"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "縮小圖示"
+
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "堆疊"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "顯示隱藏檔案"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "上一層"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "個人資料夾"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "前往資料夾…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "上次打開日期"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "加入日期"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "修改日期"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "建立日期"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "標籤"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "應用程式"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "這是檔案，不是資料夾。"
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "你沒有打開它的權限。"
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "沒有此路徑的資料夾。"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "前往資料夾"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "沒有可以打開此檔案的 App"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "無法打開檔案"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} 或 {other}"
+
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "前往"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "無法打開檔案，因為 byo-apps 未執行"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "解壓縮"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "顯示內容"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "新視窗打開的位置"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "個人資料夾"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "打開壓縮檔時"

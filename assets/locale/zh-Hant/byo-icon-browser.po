@@ -1,0 +1,337 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "符號"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "圖示佈景主題"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "檔案類型"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "App"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "箭頭"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "通訊"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "編輯"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "檔案和資料夾"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Health"
+msgstr "健康度"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Home"
+msgstr "個人資料夾"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "媒體"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "金錢與購物"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "自然"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "People"
+msgstr "人員"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "文字"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "交通"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "天氣"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "字母和數字"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "形狀"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "單色"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "介面元素"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "臉孔"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "影像"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "字型"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "3D 模型"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "App 文件"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "資料夾和裝置"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "特殊資料夾"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "磁碟和記憶卡"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "所有圖示"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "不在 {theme} 中"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "打開資料夾…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "打開影像…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "儲存影像…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "複製名稱"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "複製為指令"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "複製影像"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "較大圖示"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "較小圖示"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "圖示"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} 個圖示"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "打開資料夾"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "顯示 {count} 個圖示"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "無法使用圖示服務（byo-icons）。"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "沒有圖示"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "未選取圖示"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "常用大小"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Usage"
+msgstr "使用率"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "來源"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "相同用途的圖示"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Export"
+msgstr "匯出"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "影像檔"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "不在「{theme}」中，顯示自「{other}」"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "不在「{theme}」中，顯示自其他佈景主題"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "強調色背景上的強調色"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "強調色"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "路徑"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "指令"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "任意"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "由 App 提供"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "不在任何佈景主題中，由系統繪製"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "圖示"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "大小（像素）"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "包含於"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "未包含於"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "其他名稱"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "無法使用"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "圖示瀏覽器"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "儲存影像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "打開影像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "無法打開資料夾"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "找不到影像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "此資料夾非常大"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "僅顯示 {count} 張影像。"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "無法顯示檔案"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "沒有可以打開資料夾的 App。"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "無法儲存影像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "無法分享影像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "無法建立影像"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "圖示服務未提供影像。"

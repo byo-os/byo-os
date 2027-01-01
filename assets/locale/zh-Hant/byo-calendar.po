@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "開始和結束必須同為日期或同為時間。"
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "結束必須在開始之後。"
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "到期日無效。"
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "優先順序必須是高、中、低或無。"
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day} {time}"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "行事曆"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "提醒事項"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "提醒事項不存在。"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "行程不存在。"
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "行程"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "延後 5 分鐘"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "提醒事項"
+
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "完成"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "延後 1 小時"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "此行程沒有開始時間。"
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "沒有可以更改的行事曆。"
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "無法讀取檔案。"
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "行事曆不存在。"
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "檔案不存在。"
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "重複的提醒事項需要到期日。"
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "提醒事項不能是自己的子工作。"
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "此列表也包含行程，因此無法在「提醒事項」中刪除。"

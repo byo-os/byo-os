@@ -1,0 +1,4922 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "這部電腦"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "硬體詳細資訊"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "裝置資訊"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "軟體授權條款"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "授權條款"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "進階設定"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "組態編輯器"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "更多"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "無法連接此裝置。請稍後再試。"
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "目前無法分享設定。請再試一次。"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "帳號"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "設定帳號"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "連接你的裝置"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "接收檔案"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "貼上過去兩分鐘內在其他裝置上複製的內容"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "共用剪貼簿"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "你在其他裝置上進行的活動會顯示在 Dock 尾端"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "在其他裝置上繼續"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "媒體控制"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "印表機"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "在我的其他裝置上顯示通知"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "此裝置目前的設定會保留 30 天。"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "設定和佈景主題"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "復原更改{setting}"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "重做更改{setting}"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "視窗和按鈕"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "文字"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "欄位和列表"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "標題列"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "非使用中的標題列"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "非使用中的標題"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "選取範圍"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "選取的文字"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "工具提示"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "配色"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "自訂…"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "非使用中"
+
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "使用中"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "已選取"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "按鈕"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "工具提示"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color}（右側）"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "配色"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "要刪除「{name}」嗎？"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "此動作無法復原。"
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "儲存配色"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "管理元件…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "已安裝 {count} 個"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "可用的辭典"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "可用的語音"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "可用的語音模型"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "可用的字型"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "可用的程式"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "元件"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "未安裝任何項目"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "正在檢查元件…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "顯示、加入和移除你的字型"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "字型"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "打開「字型簿」"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "App 使用的程式、辭典和語音"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "較舊的版本"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what}。若要安裝，請在終端機執行此指令：{command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "顯示較少"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "顯示全部"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count} 個可用"
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "網頁瀏覽器"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "行事曆"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "影像"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "PDF 文件"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "文字檔"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "資料夾"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "壓縮檔"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "預設 App："
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "設為預設"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "無法更改預設 App"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "無法列出 App，因為 byo-apps 未執行"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "填滿螢幕"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "符合螢幕大小"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "並排"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "特小"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "特大"
+
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "特大"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "修改日期"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "上次打開日期"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "加入日期"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "建立日期"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "標籤"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "應用程式"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "黑色"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "白色"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "灰階"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "藍色"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "綠色"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "紅色"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "背景圖片"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image"
+msgstr "影像"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "使用預設值"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "相同影像"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "深色模式中的影像"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "使用相同影像"
+
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "縮放"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "背景顏色"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "在桌面上顯示檔案"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "圖示大小"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "排序方式"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "反向排序"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "按堆疊即可展開"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "堆疊分組依據"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "選擇背景圖片"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "辭典"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "來自 LibreOffice 專案"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "更多語言"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "更多空間"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "放大"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "縮放比例"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "無法使用此縮放比例，因為需要的像素過多"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "在此縮放比例下沒有作用"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "所有內容會先以較大尺寸繪製再縮小，因此線條粗細一致"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "文字和控制項很清晰。只有 App 自行繪製的內容會縮小。"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "非整數縮放"
+
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "清晰"
+
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "一致"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "樣式"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "工作列"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "桌面上的圖示"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "位置"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "自動隱藏工作列"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "若要顯示工作列，請將指標移到它所在的螢幕邊緣"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "自動隱藏 Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "若要顯示 Dock，請將指標移到它所在的螢幕邊緣"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "將視窗最小化至 App 圖示"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "顯示背景"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "顯示視窗預覽"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "將指標停在 App 上即可查看其視窗"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "選單列"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "App 選單"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "螢幕頂端"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "在視窗中"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Floating"
+msgstr "浮動"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "將 App 選單顯示為按鈕"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "若要顯示選單列，請將指標移到螢幕頂端"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "自動隱藏選單列"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "在全螢幕中"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "以彩色顯示標誌"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "用於「行事曆」和選單列的行事曆"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "選單"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "兩欄"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "全螢幕"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "所有 App"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "在桌面上顯示已釘選的 App"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "桌面上的檔案已隱藏"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "已釘選的 App"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "每週的第一天"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "星期一"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "星期日"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "依 App 將視窗分組"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "工作列已滿時"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "顯示保留在工作列上的 App"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "因磁碟空間即將用盡而暫停"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "只會搜尋名稱，因為此系統無法安全地打開檔案"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "索引已滿，因此只會搜尋新檔案的名稱"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} 個檔案"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "電腦較不忙碌時會繼續"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "電腦充電時會繼續"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "正在尋找檔案…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "剩下 {count} 個檔案"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "密碼不正確"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "不支援此類型的安全性"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "沒有回應"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "配對遭到拒絕"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "無法連接"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} 分鐘"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} 小時"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} 小時 {minutes} 分鐘"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "藍牙"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "搜尋裝置"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "我的裝置"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "附近的裝置"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "電池 {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "詳細資訊…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "已靜音"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "音量"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "取消靜音"
+
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "輸出"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/system.rs
+msgid "Input"
+msgstr "輸入"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "輸入音量"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "App 的音量和連線"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "打開「混音器」"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "App"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "充電中，{time}後充滿"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "充電中"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "已充滿"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "已接上電源，未充電"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "剩下 {time}"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "使用電池電源"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "速度較慢，電池續航力較長"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "耗用較多電力"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "電源模式"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "低耗電"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "平衡"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "高效能"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "亮度"
+
+#: apps/preferences/src/home.rs
+msgid "English (US)"
+msgstr "英文（美國）"
+
+#: apps/preferences/src/home.rs
+msgid "English (UK)"
+msgstr "英文（英國）"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "會顯示保留在 Dock 上的前幾個 App"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "Dock 上的 App"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "將所有 App 移回原位並移除資料夾"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "預設版面"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "重置主畫面"
+
+#: apps/preferences/src/home.rs
+msgid "For phones and touchscreens"
+msgstr "適用於手機和觸控螢幕"
+
+#: apps/preferences/src/home.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "在手機上，以及在其他裝置上選取文字欄位時"
+
+#: apps/preferences/src/home.rs
+msgid "Layout"
+msgstr "版面配置"
+
+#: apps/preferences/src/home.rs
+msgid "Automatic follows the keyboard and language of the system"
+msgstr "「自動」會依照系統的鍵盤和語言"
+
+#: apps/preferences/src/home.rs
+msgid "Add layout"
+msgstr "加入配置"
+
+#: apps/preferences/src/home.rs
+msgid "Key size"
+msgstr "按鍵大小"
+
+#: apps/preferences/src/home.rs
+msgid "Auto-capitalization"
+msgstr "自動大寫"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Period shortcut"
+msgstr "句點快速鍵"
+
+#: apps/preferences/src/home.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "按兩下空白鍵來插入句點"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Character previews"
+msgstr "字元預覽"
+
+#: apps/preferences/src/home.rs
+msgid "A keyboard for the mouse, in a panel that you can move and resize"
+msgstr "使用滑鼠操作的鍵盤，位於可移動和調整大小的面板中"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Show keyboard panel"
+msgstr "顯示鍵盤面板"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Function keys"
+msgstr "功能鍵"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "要重置主畫面嗎？"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "所有 App 會回到最初的位置，資料夾會被移除。App 仍會保持安裝。"
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "實體鍵盤"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "⌘C 複製，⌘Q 結束，⌘Tab 切換 App"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Ctrl+C 複製，Alt+F4 結束，Alt+Tab 切換 App"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "鍵盤快速鍵"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "Cupertino 風格"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "Redmond 風格"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Tab 鍵會在所有控制項之間移動。按 ⌃F7 即可關閉。"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Tab 鍵只會在文字欄位和列表之間移動。按 ⌃F7 即可開啟。"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "鍵盤導覽"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "⌃K 剪除，⌃Y 貼回，⌃Space 設定標記"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "單行欄位一開始為插入模式"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "文字編輯"
+
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "標準"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "多色"
+
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "紫色"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "粉紅色"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "橙色"
+
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "黃色"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "捲軸"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "捲動時"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "捲動到底時"
+
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "回彈"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "拉伸"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "光暈"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "標題列"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "僅在需要時"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "工具列"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "僅圖示"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "圖示和文字"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "視窗動畫"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "淡化和縮放"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "褪色"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "淡化和傾斜"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "外框"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "最小化時顯示外框"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "移動標題列"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "最大化按鈕"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "最大化"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "符合內容大小"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "「{name}」只有淺色外觀"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "「{name}」只有深色外觀"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "由「{name}」設定"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "強調色"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "App 強調色"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "重新打開 App 即可看到新圖示"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "App 和檔案圖示"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "工具列圖示"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "彩色工具列圖示"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "App 圖示形狀"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "App 圖示背景"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "根據圖示"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "加入光線和陰影"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "App 圖示立體效果"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "無障礙"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "文字大小"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "增加對比度"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "減少動態效果"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "無法使用設定，因為 byo-settings 未執行"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge Flat"
+
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "原始檔案"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "圓角"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "方圓形"
+
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "圓形"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge Monochrome"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "Dock 樣式"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "「所有 App」的樣式"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "兩欄"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "全螢幕"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "Dock 位置"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "App 選單樣式"
+
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "標題"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "時鐘和選單列圖示"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "在選單列中"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "在角落"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "在工作列中"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "桌面背景"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "預設背景圖片"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "佈景主題的背景圖片"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "全部相同"
+
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "各自不同"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "按鈕位置"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "對話框"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "附加在視窗上"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "個別視窗"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "螢幕中央"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "捲軸位置"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "兩側"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "最小化、關閉"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "關閉、最大化"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "選單按鈕"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "僅選單"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "顏色與圖示"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "桌面與 Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "選單"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "視窗"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "捲動"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "要讓其他設定配合「{theme}」嗎？"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "讓設定配合「{theme}」"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "全部配合"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "保留目前設定"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "配合佈景主題"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "此佈景主題建議更改{a}、{b}和其他 {count} 項設定。"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "此佈景主題建議更改{settings}的設定。"
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "配合佈景主題"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "建議：{value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "備忘錄"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "收件匣"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "照片"
+
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "個人資料夾"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "發票"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "食譜"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "旅行"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "所有備忘錄"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "購物"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "蘋果"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "麵包"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "咖啡"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "橄欖油"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "番茄"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "不在旁邊"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "上方"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "下方"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "不在相同的網路上"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "已鎖定"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "不允許控制"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "將指標推向顯示器邊緣，即可移到旁邊的裝置"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "鍵盤與指標"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "所有裝置共用一組鍵盤和指標"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "搜尋網路"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "已知的網路"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "不在範圍內的網路"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "其他網路"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "隱藏的網路"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "加入其他網路…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "乙太網路"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard 或 OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "從檔案加入"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "不在範圍內"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "網路線未插上"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "不安全：其他人可以看到未加密的資料"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "這不是 WireGuard 或 OpenVPN 檔案"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "請先重新命名檔案：最多 15 個字母、數字和連字號，後面加上 .conf"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "未安裝此類型 VPN 的支援功能"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "無法在這部電腦上匯入 VPN 檔案"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "無法匯入檔案"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "打開壓縮檔"
+
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "解壓縮"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "顯示內容"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "關閉時，只會搜尋檔案名稱"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "搜尋檔案內容"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "搜尋你的其他裝置"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "僅在裝置上線時"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "暫停建立索引"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "索引"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "重建索引"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "截圖和錄製項目"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "錄製項目會儲存到桌面"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "儲存位置"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "剪貼簿"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "顯示指標"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "顯示浮動縮圖"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "在角落顯示幾秒。按下即可打開，也可以拖曳到其他位置。"
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "包含視窗陰影"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "錄製項目"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "錄製電腦音訊"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "影格率"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 fps"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 fps"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 fps"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "1 分鐘後"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "5 分鐘後"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "10 分鐘後"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "30 分鐘後"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "1 小時後"
+
+#: apps/preferences/src/others.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "{count} 分鐘後"
+
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "鎖定螢幕"
+
+#: apps/preferences/src/others.rs
+msgid "When the computer isn’t in use"
+msgstr "電腦閒置時"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "自動鎖定"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "睡眠前鎖定"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "密碼"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "密碼庫閒置時"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "只有緊急通知會彈出。其他通知會直接進入列表。"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "勿擾模式"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "與主機系統共用"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "如果 BYO/OS 在視窗中執行，你可以在它和外部系統之間複製和貼上"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "瀏覽記錄"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "關閉此功能會刪除記錄，包括已釘選的項目"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "保留剪貼簿記錄"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "關閉時，只會複製你選擇的項目"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "立即貼上所選項目"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "更多選項"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "項目"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "不計入已釘選的項目"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "數量上限"
+
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "保留時間"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "1 天"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7 天"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30 天"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "1 年"
+
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "永久"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} 天"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "包含影像"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "檔案未加密。關閉時，記錄會在你登出時刪除。"
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "將記錄儲存到磁碟"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "硬體"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "系統"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "設定 登入 登出 裝置 家人 朋友 人員 群組 同步 分享 共用 資料夾 復原 找回 密碼 遺失 配對 連接"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "登入與復原"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "復原 找回 遺失 忘記 密碼 電子郵件 密語 復原套件 信任的人 伺服器 裝置"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "在我的裝置之間共用"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "同步 分享 剪貼簿 通知 繼續 設定 佈景主題 主題 印表機 媒體 手機 筆電 其他裝置 暫停"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "共用資料夾"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "同步 分享 共用 檔案 連結 人員 裝置"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "家人"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "兒童 小孩 孩子 家長監護 分級保護 成人 成員 組織者"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "人員與群組"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "朋友 聯絡人 列表 名單 團隊 家庭 封鎖 訪客 通行證 權限"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "佈景主題 主題 外觀 深色 淺色 暗色 亮色"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "背景圖片 桌布 視窗 選單列"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "背景圖片 桌布 檔案 背景"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "Dock 與選單列"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "面板 工作列"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "角落熱點 熱點"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "主畫面"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "App 應用程式 資料夾 dock 重置 桌面"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "安靜 勿擾 提示 訊息 權限"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "無線 無線網路 wifi wlan 網際網路 網路 密碼 隱藏"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "網際網路 乙太網路 網路線 有線 vpn wireguard openvpn ip 位址 dhcp dns 路由器 代理伺服器 proxy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "裝置 耳機"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "音訊 音效"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "螢幕 顯示器 監視器 解析度 排列"
+
+#: apps/preferences/src/pages.rs
+msgid "Power"
+msgstr "電源"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "能源 省電 電力"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "打字 輸入 語言 快速鍵 快捷鍵"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "螢幕鍵盤"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "觸控 虛擬 手機 平板"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "輸入來源"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "輸入法 語言 鍵盤配置 打字 注音 倉頡 拼音 日文 中文 韓文"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "拼字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "辭典 字典 錯誤 錯字 文字"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "聽寫"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "語音 說話 語音轉文字 語音輸入 麥克風 whisper 無障礙"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "滑鼠指標"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "游標 滑鼠游標"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "列印 佇列 工作 掃描器 掃描"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "系統 電腦"
+
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "關於"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "版本 電腦 處理器 記憶體 授權條款"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "語言與地區"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "國家 格式 單位 攝氏 華氏 公制 地區設定 語系"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "日期和時間"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "時鐘 時區 24 小時制 行事曆 自動 校時 ntp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "磁碟 硬碟 空間 可用 已滿 磁碟區 容量"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "使用者"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "帳號 名稱 圖片 大頭貼 頭像"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "檔案與搜尋"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "壓縮檔"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "複製 貼上 記錄 歷史"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "截圖"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "錄製 錄影 影片 螢幕截圖 擷取螢幕"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools"
+msgstr "書寫工具"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "ai 人工智慧 語言模型 助理 校對 改寫 摘要 翻譯 ollama lm studio 代理程式"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "協助與管理"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "取得協助 支援 遠端 管理者 管理員 管理 設定碼 團隊"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "程式 應用程式 設定 權限 地圖 播放器 檢視器 提醒事項 聯絡人 torrent 虛擬機器 代理程式 遠端桌面 螢幕分享"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "預設 App"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "打開檔案 開啟方式 瀏覽器 郵件 音樂 圖片 影片 文字 pdf 資料夾 壓縮檔 行事曆"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "安裝 已安裝 解除安裝 移除 相依套件 套件 下載 已下載 儲存空間 大小 選用 擴充功能 引擎 辭典 字典 語音 模型 聽寫 拼字 字型 ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "隱私權與安全性"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "權限 App 應用程式 沙箱 聯絡人 行事曆 通知 錄製"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "沙箱"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "沙箱 沙盒 限制 檔案 網路 取用 App 應用程式"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "鎖定螢幕"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking passwords security privacy"
+msgstr "鎖定 密碼 安全性 隱私權"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "文字大小 對比度 動態效果 縮放 指標 放大 鍵盤 聽寫"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "朗讀文字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "語音 聲音 朗讀 唸出 文字轉語音 piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "佈景主題"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "樣式 風格 外觀 皮膚 復古 經典 主題 redmond cupertino paper 配合"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "顏色 佈景主題 組合 自訂 表面 按鈕 desert brick 高對比"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "深色 淺色 暗色 顏色 模式 佈景主題 夜間"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "反白 醒目提示 主題色"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "圖示佈景主題"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "圖示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "圖示 方塊 圓角 方圓形 圓形 ios android 方形 邊角"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "圖示 方塊 顏色 白色 黑色"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "圖示 方塊 光線 陰影 立體 漸層 扁平"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "永遠顯示 隱藏 捲動 重疊"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "捲動到底 到頂 回彈 彈跳 橡皮筋 彈簧 拉伸 光暈 停止 無"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "視窗 永遠 標題"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "打開 關閉 最小化 效果 縮放 淡化 玻璃 外框 標題列 無"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "縮放 綠色 全螢幕 符合內容 填滿 大小 option 視窗 按兩下 標題列"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "字型 字體 放大 縮小 比例 縮放"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "更多 高對比 無障礙"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "減少 動畫 無障礙"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "背景 圖片 影像 桌布"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "背景圖片來源"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "線上 網路 網際網路 照片 繪畫 博物館 美術館 wikimedia 每日圖片"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "背景圖片主題"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "風景 動物 城市 線上影像"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "自動更換背景圖片"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "每小時 每天 每週 下一張 輪播 幻燈片"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "深色模式中的背景圖片"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "深色 背景 圖片 影像 桌布"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "背景圖片縮放"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "背景大小 填滿 符合 置中 並排 拉伸"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "背景圖片的背景顏色"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "周圍 四周"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "圖示 隱藏"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "桌面圖示大小"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "桌面圖示大小 放大 縮小"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "排序桌面上的檔案"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "順序 排列"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "反向排序檔案"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "相反 遞減 桌面"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "將檔案分組為堆疊"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "桌面堆疊 種類"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "主畫面 數量"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "預設版面 順序 資料夾 排列"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "Dock 的位置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "側邊 左側 右側 底部"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "顯示 自動隱藏"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "Dock 的樣式"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "工作列 按鈕 視窗 開始 外觀"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "縮圖 預覽 指標停在 App dock 工作列"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the of their dock application"
+msgstr "dock 應用程式"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "顯示 Dock 背景"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "透明 圖示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "啟動器 選單 列表 兩欄 全螢幕 開始"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "啟動器 主畫面 圖示 檔案 背景圖片"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "重置已釘選的 App"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "啟動器 預設 資料夾 順序 全部"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "選單列位置 全域 視窗中 浮動 直式 面板 撕下"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "選單列 漢堡選單 隱藏 標題"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "顯示 全螢幕 面板 自動隱藏"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "彩色 顏色 選單列"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "行事曆 星期一 星期日 週一 週日"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "Dock 上 App 的順序"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "移動 排列 重新排列 圖示"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "選單列圖示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "系統匣 顯示 隱藏 順序 移動 剪貼簿 天氣 工作 聲音 電池"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "視窗按鈕位置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "視窗按鈕 左側 右側 關閉 最小化 標題列"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "手勢列"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "視窗底部 觸控 控點 手指 滑動 主畫面"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "角落熱點"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "螢幕角落 概覽 顯示桌面 所有視窗"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "顯示暫存架"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "拖放 拖曳 暫存 邊緣 搖動"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "暫存架位置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "拖放 左側 右側 螢幕邊緣"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "通知 安靜 靜音 專注"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "按鍵 mac pc command control"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "tab 焦點 按鈕 控制項 無障礙"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "編輯 emacs vim 按鍵"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "檢查拼字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "錯誤 錯字 辭典 字典"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "拼字語言"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "辭典 字典"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "拼字辭典"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "下載 安裝 語言 hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "螢幕鍵盤"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "顯示 觸控 虛擬 手機 平板"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard layout"
+msgstr "螢幕鍵盤配置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language qwerty azerty qwertz add"
+msgstr "語言 注音 倉頡 qwerty azerty qwertz 加入"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "螢幕鍵盤按鍵大小"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "鍵盤 放大 縮小"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "大寫字母 句子 螢幕鍵盤 shift"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "句點 句號 點兩下 空白鍵 螢幕鍵盤"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "彈出 字母 按鍵 螢幕鍵盤"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "螢幕鍵盤 虛擬 桌面 滑鼠 視窗 無障礙"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "f1 f12 escape 螢幕鍵盤 面板"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "輸入語言"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "打字 輸入法 配置 注音 日文 中文 韓文"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "從你的選擇學習"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "記住 選字 日文 中文 輸入"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "指標大小"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "滑鼠游標 放大 無障礙"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "指標顏色"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "滑鼠游標"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "搖動指標來尋找"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "尋找滑鼠游標 放大"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "使用系統指標"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "游標 佈景主題 滑鼠"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "說話 語音 語音辨識 語音轉文字 語音輸入 麥克風 打字 whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "聽寫快速鍵"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "按鍵 開始 control 兩下 麥克風"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "聽寫語言"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "語音辨識"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "語音辨識"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "聽寫引擎 即時 串流 線上 openai 伺服器 whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "聽寫辨識模型"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "準確度 whisper 快速 準確 平衡"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "朗讀文字的語音"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "朗讀 唸出 文字轉語音"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "朗讀速度"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "語速 語音速度 加快 減慢 朗讀"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "朗讀時顯示控制項目"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "朗讀 暫停 停止"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "無線 無線網路 wifi wlan 網際網路"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "加入隱藏的網路"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "其他 wi-fi 無線網路 密碼"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "加入 VPN"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "輸入 匯入 wireguard openvpn 檔案"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "列印 佇列 文件"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "自動設定日期和時間"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "ntp 伺服器 網路校時 時鐘"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "時區"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "城市 時區 時鐘"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "在選單列顯示星期"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "時鐘 星期一 週一"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "在選單列顯示日期"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "時鐘 日期"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "在選單列顯示秒數"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "時鐘 時間"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "12 小時制 時鐘格式 上午 下午 am pm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "語系 翻譯 中文"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "系統語言"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "語系 翻譯"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "短日期"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "格式 年份"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "數字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "小數點 分隔符號 逗號 千分位"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "貨幣"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "金錢 貨幣 新台幣 歐元 美元"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "國家 格式 地區設定 語系"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "日期格式"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "日 月 年 先後 順序"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "溫度單位"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "攝氏 華氏 天氣"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "度量單位"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "公制 英制 英里 公里"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "你的名稱"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "全名 帳號 使用者"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "查看佔用空間的項目"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "磁碟用量 可用 已滿"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "麥克風 音量 測試"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "App 音量"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "混音器 連線"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "無線 裝置"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "輸出裝置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "喇叭 揚聲器 耳機 聲音"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "輸入裝置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "麥克風 聲音"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "顯示器縮放比例"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "所有內容大小 放大 縮小 更多空間 縮放 解析度 百分比 建議 retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "主顯示器"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "螢幕 顯示器 dock 排列 識別 編號 工作區 個別 共用 一起"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "滑鼠 觸控板 共用 控制 筆電 電腦 旁邊 邊緣 排列"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "手機 桌面 自動 模式 平板 行動裝置 觸控"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "中間大小 清晰 一致 模糊"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "高動態範圍"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr 比白色更亮 xdr edr 廣色域 顏色 影片"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "充電 電量"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "速度 低耗電 省電 高效能 平衡 快速 電池"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "螢幕 顯示器 亮度"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "預設網頁瀏覽器"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "網站 網際網路"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "預設電子郵件 App"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "郵件 信件"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "複製 貼上 其他裝置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "手機 筆電 允許"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "暫停與這部裝置分享"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "停止 所有其他裝置 離線"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "音樂 影片 播放 暫停 其他裝置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "繼續 dock App 視窗"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "同步 相同 背景圖片 外觀 其他裝置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "分享 共用 列印 其他裝置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "壓縮檔 zip 解壓縮"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "檔案內容 索引"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "檔案 筆電 手機"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "停止 索引 電池"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "重建 搜尋 找不到 結果"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "截圖儲存位置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "截圖 位置 資料夾 剪貼簿"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "在截圖中顯示指標"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "滑鼠游標"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "截圖後 縮圖 預覽"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "在截圖中包含視窗陰影"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "視窗陰影"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "影片聲音 系統聲音"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "錄影影格率"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "每秒影格數 影片 fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "複製的內容"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "從剪貼簿記錄立即貼上"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "選擇後 立即 馬上"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "剪貼簿記錄大小"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "保留數量 項目數量"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "剪貼簿記錄保留時間"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "保留多久 天數"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "剪貼簿記錄中的影像"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "圖片"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "將剪貼簿記錄儲存到磁碟"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep the on"
+msgstr "保留 磁碟"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "與主機系統共用剪貼簿"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "外部 mac 視窗 複製 貼上"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "「書寫工具」供應商"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "ai 人工智慧 語言模型 本機 ollama 代理程式 claude codex"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "「翻譯」選單中的語言"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "翻譯 加入 語言"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "接收附近任何人傳送的項目"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "檔案 傳送 陌生人 localsend 未知"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "自動鎖定螢幕"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "自動 分鐘 閒置時間"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "睡眠前鎖定螢幕"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "睡眠 休眠 暫停"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "自動鎖定密碼"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "自動 分鐘 鑰匙圈 時間"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "電腦內容 裝置資訊 硬體 處理器 記憶體"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "開放原始碼 開源 致謝"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "所有 組態編輯器 預設值 專家"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "滑鼠指標"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "快速來回移動指標，即可將它放大"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "搖動來尋找"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "無法更改其大小和顏色"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "剛剛使用過"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "{count} 分鐘前使用過"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "{count} 小時前使用過"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "{count} 天前使用過"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "檔案"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "網路"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "其他程式"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "App 會在首次需要這些權限時詢問。"
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "權限"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} 個 App"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "沒有 App 要求過此權限"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "沙箱"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "沙箱中的 App 只能取用自己的檔案，除非你允許，否則無法取用其他內容。"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "每次打開 App 時詢問"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "下次詢問"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "再次詢問"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "可以取用你能取用的所有內容"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "在沙箱中執行"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "這部電腦無法限制取用{things}"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "這部電腦不支援沙箱，因此 App 可以取用所有內容"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "下次打開 App 時生效"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "結束 App 以套用此更動。"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "結束 App"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "導覽"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "App 顯示區段的位置"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "側邊欄"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "根據 App"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "底部的分頁"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "個別頁面"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "搜尋 App"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "排列方式"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "拖曳顯示器來排列"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "顯示器"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "工作區"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "共用的工作區會在所有顯示器上同時切換"
+
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "個別"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared"
+msgstr "共用"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "在每部顯示器上顯示其編號和名稱"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "顯示器編號"
+
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "識別"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "每部顯示器都是一個視窗。關閉視窗即可移除顯示器。"
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "顯示器視窗"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "加入顯示器"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "手機有主畫面，且 App 會填滿螢幕"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "用作"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "手機有主畫面，且 App 會填滿螢幕。它們不會與其他顯示器一起排列。"
+
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "直向"
+
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "橫向"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "方向"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "{display}的方向"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "影片和圖片的明亮部分會比白色更亮"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "出現支援的影片或圖片時使用"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "影片和圖片的明亮部分不會比白色更亮"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "{display}的高動態範圍"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "已加密，無密碼"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP（不安全）"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA 企業級"
+
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "弱"
+
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "普通"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "良好"
+
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "極佳"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "IP 位址無效"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "子網路遮罩無效"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "路由器位址無效"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "DNS 伺服器必須是 IP 位址"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "有搜尋網域無效"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "代理伺服器設定必須以 http:// 或 https:// 開頭"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "網路名稱必須為 1 到 32 個字元"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "請輸入你的使用者名稱"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "請檢查使用者名稱和密碼"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "請輸入伺服器的網域，或關閉「驗證伺服器」"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "你沒有更改此網路的權限"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "無法使用這些設定連接。已還原先前的設定。"
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "請先確認上一次的更動"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "無法套用更動"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "自動（DHCP）"
+
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "手動"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "設定 IPv4"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "IP 位址"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "子網路遮罩"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "路由器"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "設定 IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS 和代理伺服器"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "DNS 伺服器"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "搜尋網域"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "代理伺服器設定 URL"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "網路名稱"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 個人級"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 個人級"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 企業級"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "安全性"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "認證"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "使用者名稱"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "匿名身分"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "選填"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "他人可能會假冒此網路並取得你的密碼"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "驗證伺服器"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "伺服器網域"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "最近的城市"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "選擇"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "自動連接"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "App 在計量付費網路上可以減少數據用量"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "計量付費網路"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "連線"
+
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "訊號"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel}（{band} GHz）"
+
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "頻道"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "速度"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "IPv6 位址"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "硬體位址"
+
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "介面"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "移除 VPN…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "忘記此網路…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "取消配對…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join"
+msgstr "加入"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set"
+msgstr "已設定"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "加入「{name}」"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "加入其他網路"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "時區"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "設定日期與時間"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "除非你保留新設定，否則將在 {seconds} 秒後還原先前的設定。"
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "要保留新的網路設定嗎？"
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "保留"
+
+#: apps/preferences/src/sheet.rs
+msgid "Restore"
+msgstr "還原"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "無法加入網路"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "日期或時間無效"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "取消配對"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "若要再次使用，你需要重新配對。"
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "其設定將會刪除。"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "忘記"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "你需要密碼才能再次加入此網路。"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "耳機麥克風"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "耳機"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "揚聲器"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "滑鼠"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "遊戲控制器"
+
+#: apps/preferences/src/sheet.rs
+msgid "Tablet"
+msgstr "平板電腦"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "印表機"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "相機"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "上一頁"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "下一頁"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "敏捷的棕色狐狸跳過了懶惰的狗，接著在一棵老樹的樹蔭下休息了一會兒，想著回家的路。"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "按兩下 Control 鍵"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "按兩下 Alt 鍵"
+
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "即時"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "線上服務"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "快速"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "準確"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "你說的內容會傳送到 {server}"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "你說的內容會在這部電腦上轉為文字，不會傳送到任何地方"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "使用麥克風聽寫"
+
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "快速鍵"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "系統語言"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "自動偵測"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "文字會在你說話時出現"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "需要該服務的帳號"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "如果電腦夠快，文字會在你說話時出現，否則會在每句話結束後出現"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Model"
+msgstr "機型"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "「快速」僅適用於英文、德文和西班牙文。其他語言一律使用「準確」。"
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "伺服器"
+
+#: apps/preferences/src/speech.rs
+msgid "Set Up…"
+msgstr "設定…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "「準確」需要速度較快的電腦"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "語音"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "未安裝"
+
+#: apps/preferences/src/speech.rs
+msgid "Sample"
+msgstr "範例"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "未安裝辭典。請在下方下載。"
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "不在辭典中的字詞會加上底線"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "語言"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "在你加入其他語言之前，會使用系統語言"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "加入語言"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "日期和時間"
+
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "設定…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "選單列時鐘"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "顯示星期"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "顯示日期"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "顯示秒數"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "格式"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "根據地區"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24 小時制"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12 小時制"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "時間格式"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "星期六"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "適用於 BYO/OS 和遵循此設定的 App，會立即更改"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "與系統相同（{language}）"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "更動會在下次登入時生效"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "根據語言"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "日在前"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "月在前"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "數字"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "攝氏"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "華氏"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "溫度"
+
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "公制"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "美制"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "英制"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "你網路上的印表機會自動出現"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "找不到印表機"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "列印中"
+
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "已就緒"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "來自 {name} 的文件"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "取消列印"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "我的帳號"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "更改圖片…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "全名"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "其他使用者"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "打開「磁碟用量」"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "管理磁碟和磁碟區"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "打開「磁碟工具程式」"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "打開「系統設定」"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "VPN 檔案"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "現代"
+
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "工作站"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "其他"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme}。此佈景主題檔案的部分內容無效，已忽略。{reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "讓設定配合佈景主題…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "如果空間不足，會先隱藏頂端的圖示"
+
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "順序"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "在「{name}」中"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "輸入時建議字詞"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "日文"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "全形空格"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "適用於日文。按住 Shift 可輸入一般空格。"
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "使用 Shift 切換為英文"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "輸入中文時單獨按 Shift"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "中文標點符號"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr "以，。？取代 ,.?"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "模糊拼音"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "將相似的發音視為相同，例如 z 和 zh，或 n 和 ng"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "優先建議你先前選過的字詞"
+
+#. {languages} is such as “Japanese, Chinese”.
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "輸入 {languages} 時需要"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Space 切換為上一個語言，⌃⌥Space 切換為下一個語言。"
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "日文和中文"
+
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "已學習的字詞"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "強調色"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "文字大小"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "App 和檔案圖示"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "工具列圖示"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "App 圖示形狀"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "App 圖示背景"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "App 圖示立體效果"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "工具列圖示顏色"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "App 強調色"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "對比度"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "減少動態效果"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "指標大小"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "指標顏色"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "搖動來尋找"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "指標"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "捲軸"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "捲軸位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "標題列"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "工具列樣式"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "視窗動畫"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "最大化按鈕"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "按鈕位置"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "App 選單"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "App 選單樣式"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "時鐘位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "Dock 樣式"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "「所有 App」樣式"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "Dock 位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "桌面背景"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "背景圖片縮放"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "桌面顏色"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "桌面上的檔案"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "圖示大小"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "排序順序"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "堆疊"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "背景圖片來源"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "背景圖片主題"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "背景圖片更換間隔"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "非整數縮放"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "高動態範圍"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "隱藏 Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "最小化"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "Dock 背景"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "工作列上的 App"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "視窗群組"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "視窗預覽"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "桌面上的 App"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "已釘選的 App"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "Dock 上的 App"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "選單列圖示"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "隱藏選單列"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "標誌顏色"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "時鐘"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "短日期"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "時間格式"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "日期格式"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "溫度單位"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "度量單位"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "每週的第一天"
+
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "分頁"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "鍵盤配置"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "按鍵大小"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "自動大寫"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "句點快速鍵"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "字元預覽"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "鍵盤面板"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "功能鍵"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "鍵盤快速鍵"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "文字編輯"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "鍵盤導覽"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "暫存架"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "暫存架位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "手勢列"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "角落熱點"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "聽寫快速鍵"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "聽寫語言"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "語音辨識"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "辨識模型"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "聽寫伺服器"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "朗讀速度"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "朗讀控制項目"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "打開壓縮檔"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "搜尋你的其他裝置"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "暫停建立索引"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "鎖定時間"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "睡眠前鎖定"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "密碼鎖定時間"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "截圖位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "截圖中的指標"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "浮動縮圖"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "視窗陰影"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "電腦音訊"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "影格率"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "剪貼簿記錄"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "剪貼簿共用"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "在我的其他裝置上顯示通知"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "媒體控制"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "建議"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "全形空格"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "使用 Shift 切換"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "中文標點符號"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "學習"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "供應商"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "思考程度"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "每小時"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "每天"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "每週"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "手動"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "影像來自 {server}，該伺服器可以看到你的 IP 位址"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "線上來源可以看到你的 IP 位址"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "來源"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Own Image"
+msgstr "你自己的影像"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "主題"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "更換影像"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "深色模式中使用深色影像"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "每部顯示器使用不同影像"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "正在下載…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "下一張影像"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "下一張圖片"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "網頁"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "授權條款"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "所有視窗"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "App 視窗"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "顯示桌面"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "在全螢幕中，向上滑動可顯示所有視窗，向側邊滑動可切換工作區"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "在觸控螢幕上"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "將指標移到螢幕角落時執行的動作"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "將項目放在暫存架上暫時保留，稍後再拖出來"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "在螢幕邊緣，或搖動拖曳中的項目時"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "拖曳到螢幕邊緣時"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "每次拖曳時"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "最低"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "低"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "中"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "高"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "最高"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "若要使用這部電腦上的模型，請安裝並打開 Ollama（ollama.com）或 LM Studio（lmstudio.ai）等 App。"
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "從文字欄位的快速選單校對、改寫、摘要和翻譯文字"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "伺服器位址"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "任何提供 OpenAI 相容 API 的伺服器"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "正在尋找模型…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "此供應商沒有列出可選擇的模型"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "若要選擇模型，請先允許此供應商接收文字"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "允許…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "較高的程度耗時較長，而且對短文字很少有更好的效果"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "最低"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "只有在你選擇書寫工具時才會傳送文字"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "已允許接收文字"

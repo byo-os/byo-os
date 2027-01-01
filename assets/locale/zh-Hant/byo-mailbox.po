@@ -1,0 +1,770 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "無法打開草稿"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "此郵件已寄出"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "「郵件」正在再次嘗試將它加入「寄件備份」資料夾。"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "無法儲存草稿"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "郵件服務未執行。更動會在服務可用時儲存。"
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "無法儲存更動。{error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "請至少輸入一位收件人。"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "傳送中…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "正在寄送「{subject}」…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "郵件"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "取消寄送"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "無法傳送訊息"
+
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "附加檔案"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "新郵件"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "取得新郵件"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "儲存附件…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "加入帳號…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "帳號"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "清空資料夾"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "在伺服器上搜尋"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "郵件"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "編輯草稿"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "回覆"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "全部回覆"
+
+#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "已讀"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "已標旗"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "摘要"
+
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "封存"
+
+#: apps/mail/src/draw.rs
+msgid "Junk"
+msgstr "垃圾郵件"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "非垃圾郵件"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "移到"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "依對話整理"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "僅未讀"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "載入影像"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "以純文字顯示"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "顯示所有收件人"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "重新載入郵件"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "全螢幕"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "資料夾"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "轉寄"
+
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "標旗"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "回覆與轉寄"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "封存與刪除"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "所有收件匣"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "收件匣"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "草稿"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "寄件匣"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "離線"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "需要登入"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "密碼…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "不安全"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "檢視…"
+
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "已鎖定"
+
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "解鎖"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "伺服器上的結果"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "結果"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "顯示全部"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "郵件服務未執行，或不允許「郵件」使用它。"
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "沒有帳號"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "沒有未讀郵件"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "沒有訊息"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "沒有收件人"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "收件人：{people}"
+
+#: apps/mail/src/draw.rs
+msgid "Unread"
+msgstr "未讀"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "沒有主旨"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "等待寄送"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "未選取郵件"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} 封郵件"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "標示為未讀"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "標示為已讀"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "無法寄送此郵件。{error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "等待寄送。{error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "取消並編輯"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "副本：{people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "顯示較少"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "寄件人的名稱看起來像電子郵件地址，但此郵件是從 {address} 寄出。"
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "地址 {address} 包含外觀相似的字元。寄件人可能不是你所想的人。"
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "回覆會寄到與寄件人不同的網域。"
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "此郵件已加密，無法顯示。"
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "有 {count} 張遠端影像未載入。載入影像可能會讓寄件人知道你已閱讀此郵件。"
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "全部儲存…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}，可作為程式執行"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "這會從這部電腦和伺服器刪除郵件。此動作無法復原。"
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "要打開此連結嗎？"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "此網址包含不尋常的字元，可能是在模仿你熟悉的網站。"
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "此網站未加密。網路上的其他人可以讀取你輸入的內容。"
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "儲存草稿"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "附加檔案…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "刪除草稿"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "多格式文字"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "粗體"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "斜體"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "底線"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "項目符號列表"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "編號列表"
+
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "引言"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "加入連結…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "移除連結"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "顯示副本和密件副本"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "附加檔案"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "加入連結"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "文字樣式"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "列表"
+
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "插入"
+
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "收件人"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "副本"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "密件副本"
+
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "主旨"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "副本、密件副本"
+
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "寄件人"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "正在附加…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "連結網址"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "已刪除 {count} 封郵件"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "已封存 {count} 封郵件"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "已移動 {count} 封郵件"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "已將 {count} 封郵件移到「垃圾郵件」"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "已將 {count} 封郵件移到「收件匣」"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "郵件尚未送達這裡"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "這部裝置上的「郵件」可能尚未收到它，或沒有該帳號。"
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "無法在伺服器上搜尋"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "沒有可以打開此項目的 App，或不允許「郵件」打開其他 App。"
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "無法打開此項目"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "文字太長。"
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "「書寫工具」已在「設定」中關閉。"
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "「書寫工具」的服務未執行，或不允許「郵件」使用它。"
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "無法摘要此郵件"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "無法打開附件"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "無法儲存附件"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "無法附加檔案"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "無法完成此動作"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "要刪除這 {count} 封郵件嗎？"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "無法打開此連結"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "它並非通往網站。"
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "打開檔案和連結的服務未執行。"
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "儲存在這裡"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "無法連接伺服器"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "要刪除此資料夾中的 {count} 封郵件嗎？"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "每分鐘"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "每 5 分鐘"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "每 15 分鐘"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "每 30 分鐘"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "每小時"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 秒"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 秒"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 秒"
+
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "詢問"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "檢查新郵件"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "適用於不會主動通知新郵件的伺服器"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "新郵件通知"
+
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "正在讀取"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "依對話整理"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "載入遠端影像"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "寄件人可以得知你閱讀郵件的時間"
+
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "撰寫"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "取消寄送的時限"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "帳號"
+
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "不變"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "加密"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "加入帳號"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "檢查伺服器"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "無法驗證伺服器的身分"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "要移除此帳號嗎？"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "輸入 {address} 的密碼。它會儲存在「密碼」中。"
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "正在移除…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "仍要信任"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "「郵件」會使用你地址中「@」後面的部分查詢伺服器。在傳送密碼之前，你可以先檢查伺服器。"
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "會顯示給收件人"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "電子郵件地址"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "這些是此供應商已知的伺服器。"
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "供應商列出了這些伺服器。"
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "網域列出了這些伺服器。"
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "此地址沒有列出伺服器。這些是推測的結果，請仔細檢查。"
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "請向你的供應商詢問要輸入哪些伺服器。"
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source}你的密碼會傳送到這些伺服器。"
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "打開 {website}"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "接收郵件"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "寄送郵件"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "使用者名稱"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "若未加密，網路上的任何人都能讀取你的郵件和密碼。僅允許用於這部電腦上的伺服器。"
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "這部電腦不信任 {server} 的憑證。可能有人正在攔截連線，並會取得你的密碼。只有在這是你自己的伺服器，且這是其指紋（SHA-256）時才繼續："
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "你先前信任的是另一個憑證。除非你知道它已更換，否則請勿繼續。"
+
+#: apps/mail/src/setup.rs
+msgid "Signature"
+msgstr "簽名"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "帳號名稱"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "來自 {address} 的郵件將會從這部電腦刪除，包括尚未傳送到伺服器的更動。伺服器上的郵件會保留。"
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "同時刪除已儲存的密碼"

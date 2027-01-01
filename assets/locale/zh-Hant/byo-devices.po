@@ -1,0 +1,1028 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can't be checked on this computer"
+msgstr "無法在這部電腦上檢查密碼"
+
+#: services/devices/src/main.rs
+msgid "there can't be any connections: {error}"
+msgstr "無法建立任何連線：{error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "請以帳號所屬的使用者身分使用 sudo 執行"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "連結裝置的服務沒有回應：{error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "連結裝置的服務已結束"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "沒有具有該 ID 或名稱且正在等待此操作的裝置，或有多部符合。請使用其 ID。"
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "不允許此操作。請使用這部電腦本機上的終端機，而非透過網路，並檢查密碼。"
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "發生錯誤。"
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "未指定裝置"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "{count} 部裝置失敗"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "它不允許你執行此操作，或沒有具有該 ID 或名稱的裝置，或有多部符合。"
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "沒有此工作，或需要 App 的 ID。"
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "它未連接。"
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "請先在「設定」中選擇遠端取用的密語。"
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "它正忙於其他工作。"
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "沒有人輸入密語。"
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "連線已中斷。"
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "它已回報為遺失。"
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "耗時過長。"
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "操作失敗。"
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "此使用者的 byo-devices 未執行。"
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "密碼只能在終端機中輸入。"
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "此操作由你的另一部裝置執行。可以重新加入它。"
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "這部裝置已登出"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "它屬於舊的復原金鑰。請選擇新密碼。"
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "使用密碼復原已關閉"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "持有此帳號裝置的某人已拒絕。"
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "你無法取回帳號"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "你的其他裝置必須逐一重新加入。每部裝置都必須由某人同意。"
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "你已取回帳號"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "「{name}」需要協助才能取回帳號"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "請撥打電話給對方。如果確實是本人，請輸入對方告訴你的數字。"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "「{name}」不需要協助"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "有人在對方的其中一部裝置上拒絕了，因此沒有提供任何內容給新裝置。"
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "「{device}」正在嘗試取回你的帳號"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "如果不是你本人，請拒絕。"
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "請在該裝置上登出，然後像新裝置一樣重新加入。"
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "這部裝置無法重新加入你的帳號"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "這部裝置已重新加入你的帳號"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "它不會從這部裝置取得任何內容。如果你的帳號有密碼，請選擇新密碼，並查看你的裝置。"
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "已拒絕另一部裝置"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "如果你遺失所有裝置並復原帳號，新裝置可以立即讀取你在這裡的備份。"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "如果你遺失所有裝置並復原帳號，新裝置可以在 {count} 天後讀取你在這裡的備份。"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "復原的帳號必須先由某人在這裡確認，才能讀取你的備份。"
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "「{name}」更改了帳號復原後可執行的操作"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "它已復原你的帳號。"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "它已復原你的帳號。如果沒有任何裝置拒絕，它可以在 {count} 天後讀取你在這裡的備份。"
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "「{name}」想要讀取你的備份"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "復原的帳號無法讀取你的備份"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "有人已在「{name}」上拒絕。"
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "這部裝置未設定給兒童使用"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "家庭沒有回應。請再試一次。"
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "你在家庭中不再是兒童"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "此帳號現在只屬於你。"
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "某人"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "「{by}」想要更改你在「{name}」中的角色"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "「{by}」邀請你加入「{name}」"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "請接受或婉拒。"
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "你已不在「{name}」中"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "兒童"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "「{child}」想要與「{about}」連接"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "「{child}」想要加入「{about}」"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "「{child}」想要離開「{name}」"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "「{child}」提出了要求"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "請允許或拒絕。"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "成人已允許你的要求：「{what}」"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "成人不允許你的要求：「{what}」"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "請立即再試一次。"
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "要更改「{child}」的限制嗎？"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "這些限制會套用至你們都加入的所有家庭。"
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "更改"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "要以兒童身分加入「{group}」嗎？"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "之後會由其中的成人決定你可以與誰連接，以及可以加入或離開哪些群組。他們也可以協助你取回帳號。"
+
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "加入"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "要從「{group}」中移除「{person}」嗎？"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "對方將無法再使用群組可在成員裝置上使用的功能。"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "要將「{person}」設為「{group}」的組織者嗎？"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "組織者可以邀請和移除所有人，以及更改其角色。"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "要將「{person}」設為「{group}」的管理者嗎？"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "管理者可以取得權限，管理允許管理的成員的裝置。"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "要將「{person}」設為「{group}」中的成人嗎？"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "成人決定兒童可以執行的操作。"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "要將「{person}」設為「{group}」中的兒童嗎？"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "由成人決定兒童可以與誰連接。對方必須先同意。"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "要將「{person}」設為「{group}」的成員嗎？"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "對方無法更改群組。"
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "未命名的裝置"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "「{name}」現在無法提供協助"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "你可以請其他人協助。"
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "「{name}」想要與你連接"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "請接受或婉拒要求。"
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "你已與「{name}」連接"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "取得管理者權限"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "管理者權限遭到拒絕"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "檢視了狀態"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "檢視了記錄檔"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "安裝了更新項目"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "安裝了「{about}」"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "鎖定了螢幕"
+
+#: services/devices/src/service/manage.rs
+msgid "Restarted"
+msgstr "重新啟動次數"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "執行了「{text}」"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "按下了「{text}」"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "你的其他裝置"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "「{team}」的管理者"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {要停止讓你的其他裝置管理這部裝置嗎？} team {要停止讓「{name}」的管理者管理這部裝置嗎？} other {要停止讓「{name}」管理這部裝置嗎？}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "要停止讓你不再認識的人管理這部裝置嗎？"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "對方將無法再在這裡執行任何需要管理者權限的操作。"
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "即使沒有人在場，對方也可以控制這部裝置、安裝 App、讀取記錄檔，以及重新啟動裝置。指令碼可以隨時檢視其狀態和安裝更新項目。"
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "即使沒有人在場，對方也可以控制這部裝置、安裝 App 和更新項目、讀取記錄檔，以及重新啟動裝置。"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {要讓你的其他裝置管理這部裝置嗎？} team {要讓「{name}」的管理者管理這部裝置嗎？} other {要讓「{name}」管理這部裝置嗎？}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "這部裝置正在接受管理"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "由「{name}」管理。你可以在「設定」>「說明與管理」中結束。"
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "提供給管理這部裝置的人"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "要管理「{device}」嗎？"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "要管理 {count} 部裝置嗎？"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "密語不正確，或輸入錯誤的次數過多。"
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "「{name}」的記錄檔已更改"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "記錄檔會顯示誰管理過該裝置。該裝置上可能有人移除了部分內容。"
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "這部裝置的管理記錄檔已更改"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "可能有人移除了部分內容。已開始新的記錄檔，並保留舊的記錄檔。"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "要允許「{name}」使用你的剪貼簿嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "要允許「{name}」傳送內容給你嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "要允許「{name}」接續你正在進行的工作嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "要允許「{name}」查看你的通知嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "要允許「{name}」使用相同的設定嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "要允許「{name}」在這裡列印嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "要允許「{name}」使用你的共用資料夾嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "要允許「{name}」與這部裝置同步資料夾嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "要允許「{name}」控制正在播放的內容嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "要允許「{name}」在這裡播放內容嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "要允許「{name}」查看你的螢幕嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "要允許「{name}」控制這部裝置嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "要允許「{name}」與你一起使用 App 嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "要允許「{name}」使用你的檔案、App 和終端機嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "要允許「{name}」使用你的代理程式嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "要允許「{name}」搜尋你的檔案嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "要允許「{name}」在這裡存放備份嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "要允許「{name}」傳送訊息給你嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "要允許「{name}」查看你何時在線上嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "要允許「{name}」使用這部裝置嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "為了顯示此問題，已停止螢幕分享。"
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "這是你的其中一部裝置。"
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "來自裝置「{device}」。"
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "此網路可能會收取數據費用。"
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "對方已輸入你的代碼。只有在認識對方時才允許。"
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "只有在兩部裝置顯示相同的數字時才允許。"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "請輸入遠端取用的密語。密語不會傳送到另一部裝置。你也可以在該裝置上允許。"
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "要從這裡使用「{name}」嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "密語"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "在另一部裝置上詢問"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "當你的其中一部裝置想要遠端控制另一部時，會要求輸入此密語。請勿使用帳號密碼。"
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "選擇遠端取用的密語"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "再次輸入密語"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "設定密語"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "要為「{name}」設定「{device}」嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "設定"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "要為「{name}」的兒童設定這部裝置嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "要與「{name}」連接嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "要將「{device}」加入你的裝置嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "加入裝置"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "兩部裝置必須顯示相同的數字。"
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "必須顯示相同的數字。如果你沒有在加入裝置，可能有其他人知道你的密碼。"
+
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "數字相符"
+
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "數字不相符"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "請輸入遠端取用的密語。你執行的操作會寫入該裝置的記錄檔。"
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "你可以看到對方裝置的螢幕，直到其中一方結束為止。如果你也需要控制裝置，會先詢問對方。"
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "要協助「{name}」嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "要允許「{name}」進行管理者更動嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "對方之後可以按下平常僅限這部裝置前的人使用的所有項目，但更改誰能進入裝置的項目除外。"
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text}請輸入這部電腦的密碼來繼續。"
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "僅限這一次"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "僅限此工作階段"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "要讓「{name}」管理這部裝置嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "即使沒有人在場，其管理者也可以安裝 App 和更新項目、讀取記錄檔，以及重新啟動這部裝置。"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "即使沒有人在場，對方也可以控制這部裝置、安裝 App 和更新項目、讀取記錄檔，以及重新啟動裝置。建議用於兒童的裝置。"
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "「{device}」是你的裝置嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "它之後可以使用你自己的裝置在這裡可以使用的所有內容。"
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "確認"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "要建立復原套件嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "任何擁有它的人都可以進入你的帳號。"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "要重新加入你的帳號嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "這部裝置和用來復原帳號的裝置可以再次互相使用。"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "重新加入"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "{name}的帳號已在「{device}」上復原"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "在這部裝置重新加入之前，它不會提供任何內容給另一部裝置。如果不是你執行的，可能有其他人進入了你的帳號。"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "重新加入…"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "不是我本人"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "要讓「{name}」重新加入你的帳號嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "在你復原帳號之前，它已在帳號中。如果你遺失了該裝置，請勿允許。"
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "你的帳號已在「{name}」上復原。它現在可以讀取你的備份，但無法更改。如果不是你本人，請勿允許。"
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "你的帳號已在「{name}」上復原。它可以在 {count} 天後讀取你的備份，但無法更改。如果不是你本人，請勿允許。"
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "「{name}」想要讀取你在「{there}」上的備份"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "要將「{device}」視為遺失的裝置並鎖定嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "它一上線就會鎖定，在你表示已找到它之前，你的其他裝置不會提供任何內容給它。"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "鎖定"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "找到「{device}」了嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "它可以再次使用你的其他裝置。"
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "標示為已找到"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "要刪除你的帳號嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "你的所有裝置都會登出，從其他裝置同步到這些裝置的內容也會在其中刪除。此動作無法復原。"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "刪除帳號"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "要從你的帳號移除「{device}」嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "它將不再從你的其他裝置取得任何內容，已同步到其中的內容也會刪除。"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "要讓「{name}」協助你取回帳號嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "對方與你的伺服器或另一位你信任的人一起，就可以進入你的帳號。"
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "要設定用來取回帳號的密碼嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "如果你的裝置都沒有拒絕，任何知道密碼並能閱讀你電子郵件的人都可以進入你的帳號。"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "設定密碼"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "要允許在帳號復原後讀取備份嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "如果你遺失所有裝置，進入你帳號的人可以在等待時間結束且你的裝置都沒有拒絕時讀取這些備份。"
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "要更改復原帳號所需的時間嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "在那之前，你的裝置可以拒絕。較短的時間會在目前的時間過後才生效，並會通知你的其他裝置。"
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "要選擇遠端取用的密語嗎？"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "有了密語，你的其他裝置就可以遠端控制這部裝置。"
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "密語不相同。"
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "密碼不正確。"
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "有人正在尋找這部裝置"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "來自「{from}」"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "這就是你正在尋找的裝置。{from} 正在呼叫。"
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "這部裝置已回報為遺失"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "「{device}」的密語錯誤"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "這些密語來自「{device}」。如果不是你本人，請移除該裝置。"
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "「{name}」已加入你的帳號"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "如果不是你本人，請移除它。"
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "有人表示自己並未復原你的帳號"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "你的另一部裝置不想重新加入。請先查看你的裝置，再重新加入。"
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "「{device}」使用了舊的復原金鑰"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "該金鑰已更換，因此可能有其他人持有舊的金鑰。該裝置不會從這部裝置取得任何內容。"
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "{name}的帳號已復原"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "請向{name}確認是否為本人，然後再次比對數字。"
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} 天"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "將在 {left} 後從 {old} 改為 {new}。"
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "現在為 {count} 天。"
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what}如果不是你本人，請在「設定」中改回來，並查看你的裝置。"
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "另一部裝置"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "「{name}」更改了復原帳號所需的時間"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "正在安裝更新項目"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "正在安裝「{app}」"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "沒有記錄檔。"
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "沒有用於更新的程式。"
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "沒有用於 App 的程式。"
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "無法鎖定螢幕。"
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program} 無法運作：{error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "已開機 {duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "{free} 可用，共 {total}"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} 小時"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} 分鐘"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "不到一分鐘"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "系統不允許：{error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "系統沒有回應。"
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "無法從其他地方重新啟動這部電腦。"

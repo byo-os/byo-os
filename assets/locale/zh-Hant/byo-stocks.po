@@ -1,0 +1,645 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "加入代號"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "新增列表…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "Alpha Vantage 金鑰…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "移除代號"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "列表"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "重新命名列表…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "刪除列表"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "將代號上移"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "將代號下移"
+
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "股市"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "加入 Alpha Vantage 金鑰即可查看股價"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "輸入金鑰…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "沒有價格"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "價格來自線上伺服器。你必須先允許。"
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "取得價格…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "更改金鑰…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "價格更新已關閉。"
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "允許…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "更新價格需要 Alpha Vantage 金鑰。"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change}，過去 24 小時"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change}，過去一週"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change}，過去一個月"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change}，過去 3 個月"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change}，過去一年"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change}，過去 5 年"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change}，自 {start}起"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "時間範圍"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "沒有圖表"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "此圖表已依股票分割和股利調整。"
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "僅供參考，不作為交易依據。"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "加入代號即可查看其價格"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "加入代號"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "請輸入貨幣，或 USD/EUR 之類的貨幣組合。"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "請輸入名稱或代號。在你按下 Enter 之前，不會傳送任何內容。"
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "名稱或代號"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "結果"
+
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "已加入"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "股票和基金"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "貨幣"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "加密貨幣"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "1日"
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "1週"
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "1月"
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3月"
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "1年"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5年"
+
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "觀察名單"
+
+#: apps/stocks/src/main.rs
+msgid "Allowed"
+msgstr "已允許"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "無法完成此動作"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "無法將你的更動儲存到磁碟。"
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "下次嘗試時間：{time}。"
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "價格已是最新。"
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "沒有「{text}」的結果"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "請輸入你收到的金鑰的字母和數字。"
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "未傳送任何內容。"
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "要刪除「{name}」嗎？"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "此列表有 {count} 個代號。"
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "新列表"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "重新命名列表"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "美元"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "歐元"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "英鎊"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "日圓"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "瑞士法郎"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "澳幣"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "巴西里亞爾"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "加幣"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "人民幣"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "捷克克朗"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "丹麥克朗"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "印度盧比"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "韓元"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "墨西哥披索"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "挪威克朗"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "波蘭茲羅提"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "瑞典克朗"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "綠色"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "紅色"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "先詢問"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "貨幣"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "用於加密貨幣和匯率"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "上漲的顏色"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "在線上取得股價"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "將你追蹤的代號傳送到 Alpha Vantage"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "在線上取得匯率"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "不會傳送你追蹤的貨幣"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "在線上取得加密貨幣價格"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "將你追蹤的加密貨幣傳送到 CoinGecko"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "請輸入你的 Alpha Vantage 金鑰"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "Alpha Vantage 需要免費金鑰，供個人非商業用途使用。每天允許 25 次要求。"
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "金鑰儲存在這部電腦上只有你可以讀取的檔案中。"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "要在線上取得股價嗎？"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "如果你同意，「股市」打開時會向此伺服器要求價格，每個代號每天最多一次。要求中包含此 App 的名稱。絕不會詢問或傳送你持有的股數。"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "取得價格"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "要在線上取得匯率嗎？"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "如果你同意，「股市」打開時會從此伺服器下載包含所有貨幣匯率的檔案，通常每天一次。要求中包含此 App 的名稱。"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "取得匯率"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "要在線上取得加密貨幣價格嗎？"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "如果你同意，在你打開或使用「股市」時會向此伺服器要求價格，最多每幾分鐘一次。要求中包含此 App 的名稱和你選擇的貨幣。"
+
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "金鑰"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "Alpha Vantage 金鑰"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "移除金鑰"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "取得免費金鑰"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "你追蹤或搜尋的代號、你的金鑰和 IP 位址會傳送到 Alpha Vantage 的伺服器 {host}。在你同意之前，不會傳送任何內容。"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "資料來自 Alpha Vantage"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "High"
+msgstr "高"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Low"
+msgstr "低"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "前一個收盤價"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Volume"
+msgstr "音量"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "自 {day}起"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "你追蹤或搜尋的加密貨幣和你的 IP 位址會傳送到 CoinGecko 的伺服器 {host}。在你同意之前，不會傳送任何內容。"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "由 CoinGecko 提供"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "24 小時最高"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "24 小時最低"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "24 小時成交量"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "市值"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "歷史最高"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "歐元"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "港幣"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr "匈牙利福林"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "印尼盾"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "以色列謝克爾"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "冰島克朗"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "馬來西亞令吉"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "紐西蘭元"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "菲律賓披索"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "羅馬尼亞列伊"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "新加坡元"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "泰銖"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "土耳其里拉"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "南非蘭特"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from}兌{to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "歐洲中央銀行"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "你的 IP 位址會傳送到歐洲中央銀行的伺服器 {host}，但不會傳送你追蹤的貨幣。在你同意之前，不會傳送任何內容。"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "來源：歐洲中央銀行"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "反向匯率"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "90 天最高"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "90 天最低"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "前一個匯率"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr "{number}兆"
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr "{number}十億"
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number}百萬"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "截至 {time}"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "{day}收盤價"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "{day}參考匯率"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "無法連接 {label}。"
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label} 目前正在限制要求。"
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "你今天已達到 {label} 的要求上限。"
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label} 不接受你的金鑰。"
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label} 拒絕了要求。"
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "{label} 沒有此代號的價格。"
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "{label} 傳送了無法讀取的回應。"

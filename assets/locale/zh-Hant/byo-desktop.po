@@ -1,0 +1,119 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "關於這張圖片"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "下一張圖片"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "保留這張圖片"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "不再顯示"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "新增「檔案」視窗"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "壓縮"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "複製為路徑"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "將項目移到這裡"
+
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "堆疊"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "放大圖示"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "縮小圖示"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "預設圖示大小"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "顯示隱藏檔案"
+
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "手動"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "修改日期"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "上次打開日期"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "加入日期"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "建立日期"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "標籤"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "應用程式"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "更改背景圖片…"
+
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "個人資料夾"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "顯示網頁"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "顯示授權條款"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "無法打開檔案，因為 byo-apps 未執行"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "無法使用線上影像"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "影像已儲存到「圖片」"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "沒有安裝可以打開此檔案的 App"

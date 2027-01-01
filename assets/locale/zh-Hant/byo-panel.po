@@ -1,0 +1,305 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "整日"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "行程"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "沒有行程"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "打開「行事曆」"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} 分鐘"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} 小時"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} 小時 {minutes} 分鐘"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "{time}後充滿"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "充電中"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "已充滿"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "已接上電源，未充電"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "剩下 {time}"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "使用電池電源"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "正在連接 {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "藍牙"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "勿擾模式"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "低耗電"
+
+#: apps/panel/src/controls.rs
+msgid "Balanced"
+msgstr "平衡"
+
+#: apps/panel/src/controls.rs
+msgid "Performance"
+msgstr "效能"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "相機正在使用中"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "「{name}」正在使用中"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "沒有通知"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "未播放"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "應用程式"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "選單"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "「{app}」的選單"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "深色模式"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "簡約"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "旋轉"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "橫向"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "截圖"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "錄製"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "睡眠"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "重新啟動…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "關機…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "登出…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "關於這部電腦"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "強制結束…"
+
+#: apps/panel/src/system.rs
+msgid "Lock Screen"
+msgstr "鎖定螢幕"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "要重新啟動電腦嗎？"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "所有 App 都會關閉。未儲存的更動將會遺失。"
+
+#: apps/panel/src/system.rs
+msgid "Restart"
+msgstr "重新啟動"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "要將電腦關機嗎？"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "關機"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "要登出嗎？"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "登出"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "強制結束"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "如果 App 沒有回應，請選取它並選擇「強制結束」。"
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app}（沒有回應）"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done}，共 {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} / {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "已暫停"
+
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "等待中"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/秒"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "沒有工作"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "打開「工作管理員」"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "播放中"
+
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "工作"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "工作區"
+
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "視窗"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "快速設定"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "天氣"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "剪貼簿"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "輸入法"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "打開「天氣」"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "最低 {low}，最高 {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "更新時間：{time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "顯示所有視窗"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "顯示此 App 的視窗"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "顯示桌面"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "新增工作區"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "全螢幕"

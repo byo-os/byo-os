@@ -1,0 +1,681 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "New Project"
+msgstr "新增專案"
+
+#: apps/video-editor/src/draw.rs
+msgid "Open Project…"
+msgstr "打開專案…"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Save Project"
+msgstr "儲存專案"
+
+#: apps/video-editor/src/draw.rs
+msgid "Save Project As…"
+msgstr "專案另存新檔…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos or Audio…"
+msgstr "加入影片或音訊…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio Only…"
+msgstr "僅匯出音訊…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Share Last Export…"
+msgstr "分享上次的匯出…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Split at Playhead"
+msgstr "在播放磁頭處分割"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim Start to Playhead"
+msgstr "將開頭修剪至播放磁頭"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim End to Playhead"
+msgstr "將結尾修剪至播放磁頭"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Clip"
+msgstr "片段"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop"
+msgstr "裁切"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Horizontally"
+msgstr "水平翻轉"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Vertically"
+msgstr "垂直翻轉"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate Missing File…"
+msgstr "尋找遺失的檔案…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Audio…"
+msgstr "加入音訊…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Remove Added Audio"
+msgstr "移除加入的音訊"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original Audio"
+msgstr "原始音訊"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "播放"
+
+#: apps/video-editor/src/draw.rs
+msgid "Play or Pause"
+msgstr "播放或暫停"
+
+#: apps/video-editor/src/draw.rs
+msgid "Rewind"
+msgstr "倒轉"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fast Forward"
+msgstr "快轉"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Frame"
+msgstr "上一個影格"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Frame"
+msgstr "下一個影格"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Cut"
+msgstr "上一個剪輯點"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Cut"
+msgstr "下一個剪輯點"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to Start"
+msgstr "前往開頭"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to End"
+msgstr "前往結尾"
+
+#: apps/video-editor/src/draw.rs
+msgid "Show Details"
+msgstr "顯示詳細資訊"
+
+#: apps/video-editor/src/draw.rs
+msgid "Free"
+msgstr "可用"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original"
+msgstr "原始檔案"
+
+#: apps/video-editor/src/draw.rs
+msgid "16:9 (widescreen)"
+msgstr "16:9（寬螢幕）"
+
+#: apps/video-editor/src/draw.rs
+msgid "9:16 (portrait)"
+msgstr "9:16（直向）"
+
+#: apps/video-editor/src/draw.rs
+msgid "1:1 (square)"
+msgstr "1:1（正方形）"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Video Editor"
+msgstr "影片編輯器"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Export"
+msgstr "匯出"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Add Videos or Audio"
+msgstr "加入影片或音訊"
+
+#: apps/video-editor/src/draw.rs
+msgid "Delete Clip"
+msgstr "刪除片段"
+
+#: apps/video-editor/src/draw.rs
+msgid "The file may have been moved, renamed or deleted, or can’t be read."
+msgstr "檔案可能已移動、重新命名或刪除，或無法讀取。"
+
+#: apps/video-editor/src/draw.rs
+msgid "Preview unavailable"
+msgstr "無法使用預覽"
+
+#: apps/video-editor/src/draw.rs
+msgid "You may still be able to export it."
+msgstr "你可能仍可以匯出它。"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/export.rs
+msgid "Audio only"
+msgstr "僅音訊"
+
+#: apps/video-editor/src/draw.rs
+msgid "The picture is black here."
+msgstr "此處的畫面為黑色。"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate…"
+msgstr "尋找…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Opening…"
+msgstr "正在打開…"
+
+#: apps/video-editor/src/draw.rs
+msgid "No Videos"
+msgstr "沒有影片"
+
+#: apps/video-editor/src/draw.rs
+msgid "Drop videos here"
+msgstr "將影片拖到這裡"
+
+#: apps/video-editor/src/draw.rs
+msgid "Cut, combine and crop videos, and convert them to other formats. The original files aren’t changed."
+msgstr "剪輯、合併和裁切影片，並轉換為其他格式。原始檔案不會更改。"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos…"
+msgstr "加入影片…"
+
+#: apps/video-editor/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} 像素"
+
+#: apps/video-editor/src/draw.rs
+msgid "Aspect ratio"
+msgstr "長寬比"
+
+#: apps/video-editor/src/draw.rs
+msgid "Apply to All Clips"
+msgstr "套用到所有片段"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/video-editor/src/draw.rs
+msgid "Change Crop…"
+msgstr "更改裁切…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop…"
+msgstr "裁切…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Clip audio"
+msgstr "片段音訊"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume"
+msgstr "音量"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume above 100% can only be heard in the exported file."
+msgstr "超過 100% 的音量只能在匯出的檔案中聽到。"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio track"
+msgstr "音軌"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade in"
+msgstr "淡入"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade out"
+msgstr "淡出"
+
+#: apps/video-editor/src/draw.rs
+msgid "Normal"
+msgstr "一般"
+
+#: apps/video-editor/src/draw.rs
+msgid "Speed"
+msgstr "速度"
+
+#: apps/video-editor/src/draw.rs
+msgid "Project audio"
+msgstr "專案音訊"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio…"
+msgstr "匯出音訊…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Reading files…"
+msgstr "正在讀取檔案…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Exported “{name}” ({size})"
+msgstr "已匯出「{name}」（{size}）"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "正在匯出「{name}」"
+
+#: apps/video-editor/src/draw.rs
+msgid "Do you want to save this project?"
+msgstr "要儲存此專案嗎？"
+
+#: apps/video-editor/src/draw.rs
+msgid "Your edits will be lost if you don’t save them. The original videos aren’t changed."
+msgstr "如果不儲存，你的編輯將會遺失。原始影片不會更改。"
+
+#: apps/video-editor/src/draw.rs
+msgid "About {size}"
+msgstr "約 {size}"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "部分片段為 HDR，此版本的 ffmpeg 無法妥善轉換（沒有 zscale）。顏色看起來會較淡。"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fewer Options"
+msgstr "較少選項"
+
+#: apps/video-editor/src/draw.rs
+msgid "More Options"
+msgstr "更多選項"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/s"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio bit rate"
+msgstr "音訊位元率"
+
+#: apps/video-editor/src/draw.rs
+msgid "Format"
+msgstr "格式"
+
+#: apps/video-editor/src/draw.rs
+msgid "Resolution"
+msgstr "解析度"
+
+#: apps/video-editor/src/draw.rs
+msgid "Frame rate"
+msgstr "影格率"
+
+#: apps/video-editor/src/draw.rs
+msgid "Codec"
+msgstr "編解碼器"
+
+#: apps/video-editor/src/draw.rs
+msgid "Target"
+msgstr "目標"
+
+#: apps/video-editor/src/draw.rs
+msgid "Quality"
+msgstr "品質"
+
+#: apps/video-editor/src/draw.rs
+msgid "File size"
+msgstr "檔案大小"
+
+#: apps/video-editor/src/draw.rs
+msgid "Use hardware encoding if available"
+msgstr "可用時使用硬體編碼"
+
+#: apps/video-editor/src/draw.rs
+msgid "Much faster, but the file is slightly larger."
+msgstr "速度快很多，但檔案會稍大。"
+
+#: apps/video-editor/src/draw.rs
+msgid "WebM uses Opus audio."
+msgstr "WebM 使用 Opus 音訊。"
+
+#: apps/video-editor/src/export.rs
+msgid "High quality, almost no visible loss"
+msgstr "高品質，幾乎看不出損失"
+
+#: apps/video-editor/src/export.rs
+msgid "Web, plays everywhere"
+msgstr "網頁，可在任何地方播放"
+
+#: apps/video-editor/src/export.rs
+msgid "Smallest file size"
+msgstr "檔案最小"
+
+#: apps/video-editor/src/export.rs
+msgid "Animated GIF, without sound"
+msgstr "動畫 GIF，沒有聲音"
+
+#: apps/video-editor/src/export.rs
+msgid "Without encoding, fast and lossless"
+msgstr "不重新編碼，快速且無損"
+
+#: apps/video-editor/src/export.rs
+msgid "H.264 (most compatible)"
+msgstr "H.264（相容性最佳）"
+
+#: apps/video-editor/src/export.rs
+msgid "HEVC (about half the size)"
+msgstr "HEVC（約一半大小）"
+
+#: apps/video-editor/src/export.rs
+msgid "AV1 (even smaller, but slow)"
+msgstr "AV1（更小，但速度慢）"
+
+#: apps/video-editor/src/export.rs
+msgid "QuickTime (MOV)"
+msgstr "QuickTime（MOV）"
+
+#: apps/video-editor/src/export.rs
+msgid "Matroska (MKV)"
+msgstr "Matroska（MKV）"
+
+#: apps/video-editor/src/export.rs
+msgid "FLAC (lossless)"
+msgstr "FLAC（無損）"
+
+#: apps/video-editor/src/export.rs
+msgid "WAV (lossless)"
+msgstr "WAV（無損）"
+
+#: apps/video-editor/src/export.rs
+msgid "Same as original"
+msgstr "與原始檔案相同"
+
+#: apps/video-editor/src/export.rs
+msgid "There’s nothing to export."
+msgstr "沒有可匯出的內容。"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips from different files requires encoding."
+msgstr "合併來自不同檔案的片段需要編碼。"
+
+#: apps/video-editor/src/export.rs
+msgid "The clips use different audio tracks."
+msgstr "片段使用不同的音軌。"
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "裁切、旋轉、淡入淡出，以及更改速度或音量需要編碼。"
+
+#: apps/video-editor/src/export.rs
+msgid "Added audio requires encoding."
+msgstr "加入的音訊需要編碼。"
+
+#: apps/video-editor/src/export.rs
+msgid "This project has no picture. Choose “Audio only” instead."
+msgstr "此專案沒有畫面。請改為選擇「僅音訊」。"
+
+#: apps/video-editor/src/export.rs
+msgid "This format can’t be cut precisely without encoding."
+msgstr "不編碼時無法精確剪輯此格式。"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips of a rotated video requires encoding."
+msgstr "合併已旋轉影片的片段需要編碼。"
+
+#: apps/video-editor/src/export.rs
+msgid "Still checking where this video can be cut."
+msgstr "仍在檢查此影片可以剪輯的位置。"
+
+#: apps/video-editor/src/export.rs
+msgid "All cuts are exact."
+msgstr "所有剪輯點都精確。"
+
+#: apps/video-editor/src/export.rs
+msgid "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "影片會{way, select, earlier {提早} other {延後}} {much} 秒開始，從 {there} 而非 {wanted}。"
+
+#: apps/video-editor/src/export.rs
+msgid "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "有一個片段會{way, select, earlier {提早} other {延後}} {much} 秒開始，從 {there} 而非 {wanted}。"
+
+#: apps/video-editor/src/export.rs
+msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "有 {count} 個片段會比你剪輯的位置提早開始。第一個會{way, select, earlier {提早} other {延後}} {much} 秒開始，從 {there} 而非 {wanted}。"
+
+#: apps/video-editor/src/export.rs
+msgid "Exact cuts require encoding."
+msgstr "精確剪輯需要編碼。"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining several clips requires encoding."
+msgstr "合併數個片段需要編碼。"
+
+#: apps/video-editor/src/export.rs
+msgid "Fades and speed or volume changes require encoding."
+msgstr "淡入淡出，以及更改速度或音量需要編碼。"
+
+#: apps/video-editor/src/export.rs
+msgid "The project’s audio differs from the file’s audio."
+msgstr "專案的音訊與檔案的音訊不同。"
+
+#: apps/video-editor/src/export.rs
+msgid "This clip has no audio."
+msgstr "此片段沒有音訊。"
+
+#: apps/video-editor/src/export.rs
+msgid "No audio format supports {codec}."
+msgstr "沒有支援 {codec} 的音訊格式。"
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/job.rs
+#: apps/video-editor/src/main.rs
+msgid "“{name}” no longer exists."
+msgstr "「{name}」已不存在。"
+
+#: apps/video-editor/src/export.rs
+msgid "You can export up to {most} clips at once. Export the project in parts, then combine them."
+msgstr "一次最多可以匯出 {most} 個片段。請分批匯出專案，然後再合併。"
+
+#: apps/video-editor/src/export.rs
+msgid "This folder’s name contains unsupported characters."
+msgstr "此資料夾的名稱包含不支援的字元。"
+
+#: apps/video-editor/src/export.rs
+msgid "No file format supports this audio."
+msgstr "沒有支援此音訊的檔案格式。"
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/main.rs
+msgid "This project has no audio."
+msgstr "此專案沒有音訊。"
+
+#: apps/video-editor/src/export.rs
+msgid "This version of ffmpeg doesn’t include “{encoder}”."
+msgstr "此版本的 ffmpeg 不包含「{encoder}」。"
+
+#: apps/video-editor/src/export.rs
+msgid "{size} MB is too small for {length} of video."
+msgstr "{size} MB 對長度為 {length} 的影片來說太小。"
+
+#: apps/video-editor/src/job.rs
+msgid "This file is used in the project. Choose another name."
+msgstr "此檔案正在專案中使用。請選擇其他名稱。"
+
+#: apps/video-editor/src/job.rs
+msgid "This version of ffmpeg can’t encode {codec} video."
+msgstr "此版本的 ffmpeg 無法編碼 {codec} 影片。"
+
+#: apps/video-editor/src/job.rs
+msgid "No suitable encoder is available."
+msgstr "沒有合適的編碼器可用。"
+
+#: apps/video-editor/src/job.rs
+msgid "The file can’t be written: {error}"
+msgstr "無法寫入檔案：{error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t save the project: {error}"
+msgstr "無法儲存專案：{error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open “{name}”. {error}"
+msgstr "無法打開「{name}」。{error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t add “{name}”. {error}"
+msgstr "無法加入「{name}」。{error}"
+
+#: apps/video-editor/src/main.rs
+msgid "{count} other file also failed."
+msgid_plural "{count} other files also failed."
+msgstr[0] "其他 {count} 個檔案也失敗。"
+
+#: apps/video-editor/src/main.rs
+msgid "Video"
+msgstr "影片"
+
+#: apps/video-editor/src/main.rs
+msgid "Videos and audio"
+msgstr "影片和音訊"
+
+#: apps/video-editor/src/main.rs
+msgid "All files"
+msgstr "所有檔案"
+
+#: apps/video-editor/src/main.rs
+msgid "Open Project"
+msgstr "打開專案"
+
+#: apps/video-editor/src/main.rs
+msgid "Projects"
+msgstr "專案"
+
+#: apps/video-editor/src/main.rs
+msgid "Add Audio"
+msgstr "加入音訊"
+
+#: apps/video-editor/src/main.rs
+msgid "Audio"
+msgstr "音訊"
+
+#: apps/video-editor/src/main.rs
+msgid "{name} (edited)"
+msgstr "{name}（已編輯）"
+
+#: apps/video-editor/src/main.rs
+msgid "Locate “{name}”"
+msgstr "尋找「{name}」"
+
+#: apps/video-editor/src/main.rs
+msgid "Checking ffmpeg…"
+msgstr "正在檢查 ffmpeg…"
+
+#: apps/video-editor/src/main.rs
+msgid "Exported “{name}”"
+msgstr "已匯出「{name}」"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "無法匯出「{name}」。{error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Export failed"
+msgstr "匯出失敗"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open another app: {error}"
+msgstr "無法打開另一個 App：{error}"
+
+#: apps/video-editor/src/media.rs
+msgid "This file has no video or audio."
+msgstr "此檔案沒有影片或音訊。"
+
+#: apps/video-editor/src/media.rs
+msgid "Its duration is unknown. The file may be incomplete or still recording."
+msgstr "其時間長度未知。檔案可能不完整或仍在錄製。"
+
+#: apps/video-editor/src/media.rs
+msgid "Track {number}"
+msgstr "音軌 {number}"
+
+#: apps/video-editor/src/project.rs
+msgid "This project was created by a newer version of Video Editor."
+msgstr "此專案由較新版本的「影片編輯器」建立。"
+
+#: apps/video-editor/src/project.rs
+#: apps/video-editor/src/store.rs
+msgid "This isn’t a Video Editor project."
+msgstr "這不是「影片編輯器」專案。"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg isn’t installed"
+msgstr "未安裝 ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Install the Homebrew version: brew install ffmpeg"
+msgstr "請安裝 Homebrew 版本：brew install ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman (openSUSE) include it."
+msgstr "部分 Linux 發行版未包含此功能。RPM Fusion（Fedora）和 Packman（openSUSE）的版本則有包含。"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg is installed but isn’t working. Try reinstalling it."
+msgstr "已安裝 ffmpeg，但無法運作。請嘗試重新安裝。"
+
+#: apps/video-editor/src/tools.rs
+msgid "Couldn’t start ffmpeg: {error}"
+msgstr "無法啟動 ffmpeg：{error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "The file can’t be found."
+msgstr "找不到檔案。"
+
+#: apps/video-editor/src/tools.rs
+msgid "Reading the file took too long."
+msgstr "讀取檔案的時間過長。"
+
+#: apps/video-editor/src/tools.rs
+msgid "The disk is full."
+msgstr "磁碟已滿。"
+
+#: apps/video-editor/src/tools.rs
+msgid "You don’t have permission to read or write one of the files."
+msgstr "你沒有讀取或寫入其中一個檔案的權限。"
+
+#: apps/video-editor/src/tools.rs
+msgid "This version of ffmpeg doesn’t support this."
+msgstr "此版本的 ffmpeg 不支援此功能。"
+
+#: apps/video-editor/src/tools.rs
+msgid "One of the files is damaged or incomplete."
+msgstr "其中一個檔案已損壞或不完整。"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg reported: {error}"
+msgstr "ffmpeg 回報：{error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg 失敗，且沒有錯誤訊息。"

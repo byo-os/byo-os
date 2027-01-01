@@ -1,0 +1,3121 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Files"
+msgstr "打開檔案"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the files"
+msgstr "無法打開檔案"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Terminal"
+msgstr "打開終端機"
+
+#: services/devices/pages/src/actions.rs
+msgid "Terminal"
+msgstr "終端機"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the terminal"
+msgstr "無法打開終端機"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Apps"
+msgstr "打開 App"
+
+#: services/devices/pages/src/actions.rs
+msgid "Apps"
+msgstr "App"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the apps"
+msgstr "無法打開 App"
+
+#: services/devices/pages/src/actions.rs
+msgid "Show Screen"
+msgstr "顯示螢幕"
+
+#: services/devices/pages/src/actions.rs
+msgid "Screen"
+msgstr "螢幕"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t show the screen"
+msgstr "無法顯示螢幕"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t send the files"
+msgstr "無法傳送檔案"
+
+#: services/devices/pages/src/actions.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "用作觸控板和鍵盤"
+
+#: services/devices/pages/src/actions.rs
+msgid "Trackpad"
+msgstr "觸控板"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t control this device"
+msgstr "無法控制此裝置"
+
+#: services/devices/pages/src/actions.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Ring"
+msgstr "響鈴"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t ring this device"
+msgstr "無法讓此裝置響鈴"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t unlock this device"
+msgstr "無法解鎖此裝置"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change who can send you files"
+msgstr "無法更改誰可以傳送檔案給你"
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your Name"
+msgstr "你的名稱"
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. To sign in again, you need another device or a way to recover your account."
+msgstr "檔案會保留在裝置上。若要再次登入，你需要另一部裝置或復原帳號的方式。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. This is your only device, so you can only sign in again by recovering your account."
+msgstr "檔案會保留在裝置上。這是你唯一的裝置，因此只能透過復原帳號來再次登入。"
+
+#: services/devices/pages/src/acts.rs
+msgid "This is your only device, and recovery isn’t set up. Your account is lost if you sign out. Files stay on this device."
+msgstr "這是你唯一的裝置，而且尚未設定復原。如果登出，你的帳號將會遺失。檔案會保留在此裝置上。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Sign out on this device?"
+msgstr "要在此裝置上登出嗎？"
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete your account?"
+msgstr "要刪除你的帳號嗎？"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices are no longer connected with each other, or with the people that you know. A server forgets everything about you. Files on your devices stay. You can’t undo this."
+msgstr "你的裝置之間，以及與你認識的人之間，將不再連接。伺服器會清除關於你的所有資料。裝置上的檔案會保留。此動作無法復原。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete Account"
+msgstr "刪除帳號"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the email address and password?"
+msgstr "要移除電子郵件地址和密碼嗎？"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can’t recover your account with them any more. The server forgets both."
+msgstr "你將無法再用它們復原帳號。伺服器會將兩者清除。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t set the passphrase"
+msgstr "無法設定密語"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the passphrase for remote access?"
+msgstr "要移除遠端取用的密語嗎？"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can then only allow a device to control another one at that one itself."
+msgstr "之後只能在裝置本機上允許其他裝置控制它。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Stop using this server?"
+msgstr "要停止使用此伺服器嗎？"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices only find each other in the same network then. Trusted people alone may not be enough to recover your account."
+msgstr "之後你的裝置只能在相同的網路上找到彼此。僅靠信任的人可能不足以復原你的帳號。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Refuse the new device?"
+msgstr "要拒絕新裝置嗎？"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can’t use your account then. Do this if you haven’t lost a device, or don’t know who this is."
+msgstr "它將無法使用你的帳號。如果你沒有遺失裝置，或不知道這是誰，請拒絕。"
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/rare.rs
+msgid "Refuse"
+msgstr "拒絕"
+
+#: services/devices/pages/src/acts.rs
+msgid "New List"
+msgstr "新增列表"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Group"
+msgstr "新增群組"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Team"
+msgstr "新增團隊"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Group"
+msgstr "重新命名群組"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Device"
+msgstr "重新命名裝置"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename This Device"
+msgstr "重新命名這部裝置"
+
+#: services/devices/pages/src/acts.rs
+msgid "This person can’t connect to your devices or see when you’re online, and isn’t told. What they have already received stays with them."
+msgstr "此人無法連接你的裝置，也看不到你是否在線上，而且不會收到告知。對方已收到的內容會保留。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Block “{title}”?"
+msgstr "要封鎖「{title}」嗎？"
+
+#: services/devices/pages/src/acts.rs
+msgid "Block"
+msgstr "區塊"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change sharing"
+msgstr "無法更改分享設定"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your other devices, or to the people that you know. Files aren’t changed."
+msgstr "它將無法再連接你的其他裝置或你認識的人。檔案不會更動。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove this device from your account?"
+msgstr "要從你的帳號移除此裝置嗎？"
+
+#: services/devices/pages/src/acts.rs
+msgid "It gets nothing from this device then. Your other devices decide by themselves, so do the same on them."
+msgstr "之後它不會從這部裝置取得任何內容。你的其他裝置會自行決定，因此請在那些裝置上執行相同的操作。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}” from your devices?"
+msgstr "要從你的裝置中移除「{name}」嗎？"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your devices, or use your account. Files that are already on it stay there. To add it again, you have to pair it."
+msgstr "它將無法再連接你的裝置或使用你的帳號。已在該裝置上的檔案會保留。若要再次加入，必須重新配對。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices can no longer connect to those of this person. Shared folders are no longer shared, but copies stay with both of you."
+msgstr "你的裝置將無法再連接此人的裝置。共用資料夾會停止共用，但雙方都會保留副本。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}”?"
+msgstr "要移除「{name}」嗎？"
+
+#: services/devices/pages/src/acts.rs
+msgid "The people in it stay connected, but can no longer do what only this list allowed."
+msgstr "列表中的人仍會保持連接，但無法再執行僅由此列表允許的動作。"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the list “{name}”?"
+msgstr "要移除列表「{name}」嗎？"
+
+#: services/devices/pages/src/acts.rs
+msgid "Send to “{name}”"
+msgstr "傳送給「{name}」"
+
+#: services/devices/pages/src/answers.rs
+msgid "This address can’t be used. Check it, then try again."
+msgstr "無法使用此位址。請檢查後再試一次。"
+
+#: services/devices/pages/src/answers.rs
+msgid "These words are incorrect. Check them, then try again."
+msgstr "這些字詞不正確。請檢查後再試一次。"
+
+#: services/devices/pages/src/answers.rs
+msgid "This server has no account for this recovery kit. Check its address, then try again."
+msgstr "此伺服器沒有與此復原套件對應的帳號。請檢查位址，然後再試一次。"
+
+#: services/devices/pages/src/answers.rs
+msgid "One of these addresses can’t be found. Check them, then try again."
+msgstr "找不到其中一個位址。請檢查後再試一次。"
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t make a recovery kit"
+msgstr "無法製作復原套件"
+
+#: services/devices/pages/src/answers.rs
+msgid "If nobody else helps, they may have to wait until they can use their account."
+msgstr "如果沒有其他人協助，對方可能需要等待才能使用帳號。"
+
+#: services/devices/pages/src/answers.rs
+msgid "You’ve helped “{name}”"
+msgstr "你已協助「{name}」"
+
+#: services/devices/pages/src/answers.rs
+msgid "The code has expired. Sign in again."
+msgstr "代碼已過期。請重新登入。"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t choose this person for recovery"
+msgstr "無法選擇此人協助復原"
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "The service gave an answer that this app doesn’t understand."
+msgstr "服務傳回此 App 無法理解的回應。"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t change what is allowed"
+msgstr "無法更改允許的項目"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t open this"
+msgstr "無法打開"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t make this change"
+msgstr "無法進行此更動"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t allow these things without asking. Clear the checkboxes, then try again."
+msgstr "無法不經詢問就允許這些項目。請取消勾選核取方塊，然後再試一次。"
+
+#: services/devices/pages/src/begin.rs
+msgid "Test Server"
+msgstr "測試伺服器"
+
+#: services/devices/pages/src/begin.rs
+msgid "Other…"
+msgstr "其他…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Local Account"
+msgstr "本機帳號"
+
+#: services/devices/pages/src/begin.rs
+msgid "Provider"
+msgstr "供應商"
+
+#: services/devices/pages/src/begin.rs
+msgid "Address of the provider"
+msgstr "供應商的位址"
+
+#: services/devices/pages/src/begin.rs
+msgid "Step {step} of {count}"
+msgstr "第 {step} 步，共 {count} 步"
+
+#: services/devices/pages/src/begin.rs
+msgid "e.g. ana"
+msgstr "例如 ana"
+
+#: services/devices/pages/src/begin.rs
+msgid "Only letters from a to z, digits, dots, and dashes"
+msgstr "僅限字母 a 到 z、數字、句點和連字號"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your devices only find each other in the same network."
+msgstr "你的裝置只能在相同的網路上找到彼此。"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Invitation"
+msgstr "邀請"
+
+#: services/devices/pages/src/begin.rs
+msgid "New accounts need one here. Ask whoever runs it."
+msgstr "在這裡建立新帳號需要邀請。請詢問伺服器的管理者。"
+
+#: services/devices/pages/src/begin.rs
+msgid "Create Account"
+msgstr "建立帳號"
+
+#: services/devices/pages/src/begin.rs
+msgid "Choose how you get back in if you lose all of your devices."
+msgstr "選擇遺失所有裝置時重新登入的方式。"
+
+#: services/devices/pages/src/begin.rs
+msgid "You also get a code by email."
+msgstr "你也會透過電子郵件收到代碼。"
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up…"
+msgstr "設定…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Email and password"
+msgstr "電子郵件和密碼"
+
+#: services/devices/pages/src/begin.rs
+msgid "A page or file for a safe place"
+msgstr "可存放在安全地方的頁面或檔案"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/paper.rs
+#: services/devices/pages/src/recovery.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Recovery Kit"
+msgstr "復原套件"
+
+#: services/devices/pages/src/begin.rs
+msgid "Someone confirms that it’s you"
+msgstr "由某人確認是你本人"
+
+#: services/devices/pages/src/begin.rs
+msgid "Trusted person"
+msgstr "信任的人"
+
+#: services/devices/pages/src/begin.rs
+msgid "Recovery"
+msgstr "復原"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share files, the clipboard, and notifications between them."
+msgstr "在裝置之間分享檔案、剪貼簿和通知。"
+
+#: services/devices/pages/src/begin.rs
+msgid "Without a second device, your account is lost if you lose this one."
+msgstr "如果沒有第二部裝置，遺失這部裝置時，你的帳號也會遺失。"
+
+#: services/devices/pages/src/begin.rs
+msgid "Have it turned on and with you"
+msgstr "請將它開機並帶在身邊"
+
+#: services/devices/pages/src/begin.rs
+msgid "Another device"
+msgstr "另一部裝置"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Add Device…"
+msgstr "加入裝置…"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your Devices"
+msgstr "你的裝置"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share folders and calendars, and help each other."
+msgstr "分享資料夾和行事曆，並互相協助。"
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up Family"
+msgstr "設定家庭"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/family.rs
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/groups.rs
+msgid "Family"
+msgstr "家人"
+
+#: services/devices/pages/src/begin.rs
+msgid "An adult"
+msgstr "成人"
+
+#: services/devices/pages/src/begin.rs
+msgid "Has their own account"
+msgstr "擁有自己的帳號"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+msgid "A child"
+msgstr "兒童"
+
+#: services/devices/pages/src/begin.rs
+msgid "Adults approve who they get to know"
+msgstr "由成人核准他們可以認識的人"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your account already has:"
+msgstr "你的帳號已有："
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "People"
+msgstr "人員"
+
+#: services/devices/pages/src/begin.rs
+msgid "You’re Signed In"
+msgstr "你已登入"
+
+#: services/devices/pages/src/begin.rs
+msgid "One moment…"
+msgstr "請稍候…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A new device wants to use your account"
+msgstr "有新裝置想使用你的帳號"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now. It can use your account from {time}."
+msgstr "除非是你自己正在操作，否則請拒絕。它可以從{time}起使用你的帳號。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now."
+msgstr "除非是你自己正在操作，否則請拒絕。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse…"
+msgstr "拒絕…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changes to recovery"
+msgstr "復原方式的更動"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Trusted people"
+msgstr "信任的人"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Something else"
+msgstr "其他項目"
+
+#. The word is in “It counts from tomorrow”.
+#: services/devices/pages/src/draw/account.rs
+msgid "tomorrow"
+msgstr "明天"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on this device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "已在這部裝置上更改，從{time}起生效。如果不是你本人操作，請拒絕。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on “{device}”. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "已在「{device}」上更改，從{time}起生效。如果不是你本人操作，請拒絕。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on another device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "已在其他裝置上更改，從{time}起生效。如果不是你本人操作，請拒絕。"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Sign-In and Recovery"
+msgstr "登入與復原"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Shared Between My Devices"
+msgstr "在我的裝置之間共用"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Shared Folders"
+msgstr "共用資料夾"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "What Adults Decide"
+msgstr "由成人決定的項目"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "My devices"
+msgstr "我的裝置"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/words.rs
+msgid "This device"
+msgstr "這部裝置"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Sign Out…"
+msgstr "登出…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "This is your only device. If you lose it, you can’t recover your account without a trusted person, a password, or a Recovery Kit."
+msgstr "這是你唯一的裝置。如果遺失，必須有信任的人、密碼或「復原套件」才能復原帳號。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Delete Account…"
+msgstr "刪除帳號…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ways to recover your account"
+msgstr "復原帳號的方式"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not available without a server"
+msgstr "沒有伺服器時無法使用"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "If you lose all of your devices, you can’t recover your account."
+msgstr "如果遺失所有裝置，你將無法復原帳號。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Set…"
+msgstr "設定…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "On. Anyone who has this page can use your account."
+msgstr "已開啟。任何擁有此頁面的人都可以使用你的帳號。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "They can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "他們可以確認是你本人，但無法看到你的檔案或使用你的帳號。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No waiting"
+msgstr "不需等待"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} week"
+msgid_plural "{count} weeks"
+msgstr[0] "{count} 週"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} 天"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery."
+msgstr "你的裝置可以拒絕復原的期限。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery. Your server always uses this time."
+msgstr "你的裝置可以拒絕復原的期限。你的伺服器一律使用這段時間。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Waiting time"
+msgstr "等待時間"
+
+#. {duration} is such as “1 week”, and {time} is when that is the new waiting time.
+#: services/devices/pages/src/draw/account.rs
+msgid "“{duration}” from {time}"
+msgstr "從{time}起為「{duration}」"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A shorter time only counts once the current one has passed."
+msgstr "較短的時間要在目前的等待時間過後才會生效。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Cancel Change"
+msgstr "取消更動"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No server"
+msgstr "沒有伺服器"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/sheets.rs
+#: services/devices/pages/src/words.rs
+msgid "Server"
+msgstr "伺服器"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Use a Server…"
+msgstr "使用伺服器…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Even someone who gets a device into your account can’t control the others without it. It is never sent to a server."
+msgstr "即使有人將裝置加入你的帳號，沒有密語也無法控制其他裝置。密語絕不會傳送到伺服器。"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Remote access"
+msgstr "遠端取用"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Set"
+msgstr "已設定"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not set"
+msgstr "未設定"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Passphrase"
+msgstr "密語"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ask for it"
+msgstr "要求輸入"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Can’t find out what is allowed. The service gave no answer that this app understands."
+msgstr "無法得知允許的項目。服務沒有傳回此 App 能理解的回應。"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What my devices may do here"
+msgstr "我的裝置在這裡可以執行的操作"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What “{name}” may do here"
+msgstr "「{name}」在這裡可以執行的操作"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What members can do on my devices"
+msgstr "成員在我的裝置上可以執行的操作"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "New choices last"
+msgstr "新選擇的有效期限"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Until changed"
+msgstr "直到更改"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 hour"
+msgstr "1 小時"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 day"
+msgstr "1 天"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 week"
+msgstr "1 週"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "30 days"
+msgstr "30 天"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Only you decide this. The others don’t see it."
+msgstr "只有你能決定，其他人看不到。"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Who this is for"
+msgstr "適用對象"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Different for Children…"
+msgstr "為兒童個別設定…"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Members"
+msgstr "成員"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Children"
+msgstr "兒童"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "For All My Devices"
+msgstr "適用於我的所有裝置"
+
+#: services/devices/pages/src/draw/allowed.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/words.rs
+msgid "Until {time}"
+msgstr "直到 {time}"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used recently"
+msgstr "最近使用過"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Managed this device"
+msgstr "管理過這部裝置"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used something else"
+msgstr "使用過其他項目"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Not allowed"
+msgstr "不允許"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Allow…"
+msgstr "允許…"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Guest passes"
+msgstr "訪客通行證"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Waiting for a Trusted Person"
+msgstr "正在等待信任的人"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "They have to enter digits that you tell them."
+msgstr "他們必須輸入你告知的數字。"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Show Digits…"
+msgstr "顯示數字…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Another Way…"
+msgstr "使用其他方式…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You Can Use Your Account From {time}"
+msgstr "你可以從{time}起使用帳號"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "This Device Was Removed"
+msgstr "這部裝置已被移除"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Your Devices Together"
+msgstr "讓你的裝置一起運作"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can sign in again."
+msgstr "你可以重新登入。"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Works everywhere, and can be recovered"
+msgstr "在任何地方都能使用，而且可以復原"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Cloud Account"
+msgstr "雲端帳號"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Only in the same network, without a server"
+msgstr "僅限相同的網路，不使用伺服器"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Set Up for a Child…"
+msgstr "為兒童設定…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost"
+msgstr "已遺失"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not confirmed"
+msgstr "未確認"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not rejoined"
+msgstr "尚未重新加入"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you have confirmed it here."
+msgstr "在你於這裡確認之前，它不會從這部裝置取得任何內容。"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Review…"
+msgstr "檢視…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm it there. Until then, it doesn’t share anything with this one."
+msgstr "請在該裝置上確認。在此之前，它不會與這部裝置分享任何內容。"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Remove This Device…"
+msgstr "移除這部裝置…"
+
+#. {list} is what a guest may do there, such as “Play and Print”.
+#: services/devices/pages/src/draw/devices.rs
+msgid "You’re a guest here: {list}"
+msgstr "你在這裡是訪客：{list}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Belongs to {name}"
+msgstr "屬於 {name}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Also used by {names}"
+msgstr "{names} 也在使用"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you confirm it here, at this device. If this wasn’t you, someone else is in your account. Remove it."
+msgstr "在你於這部裝置上確認之前，它不會從這部裝置取得任何內容。如果不是你本人操作，代表有其他人進入了你的帳號。請移除它。"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm…"
+msgstr "確認…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Locked, because it’s lost"
+msgstr "因遺失而鎖定"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It’s locked as soon as it is online"
+msgstr "它一上線就會鎖定"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "I Found It"
+msgstr "已找到"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "“{device}” hasn’t rejoined"
+msgstr "「{device}」尚未重新加入"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/grants.rs
+msgid "Permissions"
+msgstr "權限"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost Device…"
+msgstr "遺失裝置…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can manage this device"
+msgstr "你可以管理這部裝置"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "What you do is in a log that its users can read."
+msgstr "你的操作會記錄在記錄檔中，該裝置的使用者可以閱讀。"
+
+#. The title of a list of what it can do. The device asks before everything else.
+#: services/devices/pages/src/draw/devices.rs
+msgid "Without asking, “{device}” can"
+msgstr "「{device}」不需詢問即可"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Otherwise, this device asks first."
+msgstr "除此之外，這部裝置會先詢問。"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "More…"
+msgstr "更多…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that you manage"
+msgstr "你管理的裝置"
+
+#. {names} are people who use a device, and {state} is such as “Online”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{names}. {state}"
+msgstr "{names}。{state}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that this group knows"
+msgstr "此群組知道的裝置"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Of the others, members only see that there are more."
+msgstr "對於其餘的裝置，成員只會知道還有更多。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What members can do"
+msgstr "成員可以執行的操作"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Only you can see this list."
+msgstr "只有你可以看到這個列表。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You’re invited to “{name}”"
+msgstr "你受邀加入「{name}」"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Share folders and calendars, and set limits for children."
+msgstr "分享資料夾和行事曆，並為兒童設定限制。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Add Member…"
+msgstr "加入成員…"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Invited"
+msgstr "已邀請"
+
+#. {role} is such as “Adult”. It was checked that it’s really this person.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{role}, verified"
+msgstr "{role}，已驗證"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone sees the same members"
+msgstr "所有人看到的成員都相同"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You"
+msgstr "你"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone in it sees who else is. What the others can do on your devices is still up to you."
+msgstr "其中的每個人都能看到還有誰。其他人在你的裝置上可以執行哪些操作，仍由你決定。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The others see which devices you have."
+msgstr "其他人可以看到你有哪些裝置。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You choose which of your devices the others know."
+msgstr "由你選擇讓其他人知道哪些裝置。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "As a child, adults in it decide who you get to know outside of it, and you need one of them to leave."
+msgstr "身為兒童，由其中的成人決定你可以在家庭以外認識哪些人，而且需要其中一位成人才能離開。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You always see in Settings what they have decided. Nobody can secretly see your screen, files, or messages."
+msgstr "你隨時可以在「設定」中查看他們的決定。沒有人可以偷偷查看你的螢幕、檔案或訊息。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You help to decide who the children in it get to know."
+msgstr "你可以協助決定其中的兒童能認識哪些人。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You can leave at any time."
+msgstr "你可以隨時離開。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Someone"
+msgstr "某人"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Decline"
+msgstr "拒絕"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Join"
+msgstr "加入"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept"
+msgstr "接受"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Create Setup Code…"
+msgstr "建立設定碼…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Family…"
+msgstr "離開家庭…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Team…"
+msgstr "離開團隊…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Group…"
+msgstr "離開群組…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "To leave, make someone else an organizer first."
+msgstr "若要離開，請先讓其他人成為組織者。"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Requests"
+msgstr "要求"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees what you decide."
+msgstr "兒童會看到你的決定。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Update BYO/OS to allow this."
+msgstr "請更新 BYO/OS 以允許此項目。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Decided"
+msgstr "已決定"
+
+#. {what} is such as “Join other groups”, and {time} such as “5 minutes ago” or “on 3 May 2026”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by {name}, {time}."
+msgstr "{what}。已由「{name}」允許，{time}。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by {name}, {time}."
+msgstr "{what}。「{name}」不允許，{time}。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by you, {time}."
+msgstr "{what}。你已允許，{time}。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by you, {time}."
+msgstr "{what}。你不允許，{time}。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed, {time}."
+msgstr "{what}。已允許，{time}。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed, {time}."
+msgstr "{what}。不允許，{time}。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What “{name}” can do"
+msgstr "「{name}」可以執行的操作"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees all of this. If the child is in two families, the stricter answer counts. Someone who can reinstall the device can get around it."
+msgstr "兒童可以看到這所有內容。如果兒童屬於兩個家庭，會以較嚴格的決定為準。能夠重新安裝裝置的人可以規避這些限制。"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults who decide"
+msgstr "負責決定的成人"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What you can do"
+msgstr "你可以執行的操作"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults can also help you recover your account. They can’t see your screen, files, or messages without this device showing it while it happens."
+msgstr "成人也可以協助你復原帳號。他們無法看到你的螢幕、檔案或訊息，除非這部裝置同時顯示正在進行這項操作。"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Whoever has your code"
+msgstr "擁有你代碼的任何人"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Waiting for an answer"
+msgstr "正在等待回覆"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can make administrator changes"
+msgstr "可以進行管理者更動"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees and controls this device"
+msgstr "可以查看和控制這部裝置"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees your screen"
+msgstr "可以查看你的螢幕"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Someone sees your screen, for as long as you want."
+msgstr "在你希望的時間內，讓某人查看你的螢幕。"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help with this device"
+msgstr "這部裝置的協助"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Get Help…"
+msgstr "取得協助…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help someone else"
+msgstr "協助他人"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help Someone…"
+msgstr "協助某人…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "New Team…"
+msgstr "新增團隊…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "They can change settings, install apps, and restart this device, also when nobody is here."
+msgstr "即使沒有人在場，他們也可以更改設定、安裝 App 和重新啟動這部裝置。"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Who can manage this device"
+msgstr "可以管理這部裝置的人"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your device"
+msgstr "你的裝置"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Administrators of this team"
+msgstr "此團隊的管理者"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Nobody"
+msgstr "沒有人"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Someone else"
+msgstr "其他人"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Enter Setup Code…"
+msgstr "輸入設定碼…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Allow Management By…"
+msgstr "允許管理…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "What administrators did here"
+msgstr "管理者在這裡執行過的操作"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can’t show this"
+msgstr "無法顯示"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Once for each device"
+msgstr "每部裝置一次"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "After 30 days"
+msgstr "30 天後"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Every time"
+msgstr "每次"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Only at the computer itself"
+msgstr "僅限在電腦本機上"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "The service for connected devices isn’t running"
+msgstr "連結裝置的服務未執行"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Pause sharing with this device"
+msgstr "暫停與這部裝置分享"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "It appears offline to all others, which can still share with each other"
+msgstr "對其他所有裝置而言，它會顯示為離線；其他裝置之間仍可互相分享"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "For files from someone who isn’t one of your contacts. You’re always asked."
+msgstr "適用於來自非聯絡人的檔案。每次都會詢問你。"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Allow for 10 Minutes"
+msgstr "允許 10 分鐘"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Receive from anyone nearby"
+msgstr "接收附近任何人傳送的項目"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect"
+msgstr "想要連接"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Needs help"
+msgstr "需要協助"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Recovered"
+msgstr "已復原"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New role"
+msgstr "新角色"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Asked"
+msgstr "已詢問"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Verified"
+msgstr "已驗證"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Groups"
+msgstr "群組"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "已封鎖"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Guest Pass…"
+msgstr "新增訪客通行證…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New List…"
+msgstr "新增列表…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Group…"
+msgstr "新增群組…"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person…"
+msgstr "加入人員…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "End"
+msgstr "結束"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other device…"
+msgstr "正在等待另一部裝置…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This is the new device of a child."
+msgstr "這是兒童的新裝置。"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This person wants to connect with you."
+msgstr "此人想要與你連接。"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This device wants to be added to your devices."
+msgstr "這部裝置想要加入你的裝置。"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Continue…"
+msgstr "繼續…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept only if you know who this is. They can then see when you’re online, write to you, and ask to send you files."
+msgstr "只有在你知道對方是誰時才接受。之後對方可以看到你是否在線上、傳訊息給你，以及要求傳送檔案給你。"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect with you"
+msgstr "想要與你連接"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Block…"
+msgstr "封鎖…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to recover their account"
+msgstr "想要復原帳號"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You’ve confirmed that it’s them. Their other devices can still refuse it."
+msgstr "你已確認是對方本人。對方的其他裝置仍可以拒絕。"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "They have chosen you to confirm that it’s them."
+msgstr "對方選擇由你來確認其身分。"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Help…"
+msgstr "協助…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "The account of “{name}” was recovered"
+msgstr "「{name}」的帳號已復原"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare the numbers with “{name}” again, in person or in a call. Until then, you’re asked about everything."
+msgstr "請親自或在通話中再次與「{name}」核對號碼。在此之前，所有操作都會詢問你。"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare Numbers…"
+msgstr "核對號碼…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Unblock"
+msgstr "解除封鎖"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Custom Permissions"
+msgstr "自訂權限"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Messages and files only"
+msgstr "僅訊息和檔案"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Also shared folders and printers"
+msgstr "還有共用資料夾和印表機"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Make sure that these are really their devices. You both have to be there, or in a call."
+msgstr "請確認這些確實是對方的裝置。你們必須都在場或正在通話。"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Not verified"
+msgstr "未驗證"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "No contact chosen"
+msgstr "未選擇聯絡人"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Name and photo are from a contact"
+msgstr "名稱和照片來自聯絡人"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Choose Contact…"
+msgstr "選擇聯絡人…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You can help to recover this account"
+msgstr "你可以協助復原此帳號"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "If {name} loses all devices, tell them the address of their account ({theirs}) and yours ({yours})."
+msgstr "如果 {name} 遺失所有裝置，請告知對方其帳號位址（{theirs}）和你的帳號位址（{yours}）。"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Only you can see these lists."
+msgstr "只有你可以看到這些列表。"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Lists"
+msgstr "列表"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t change when the passphrase is asked for"
+msgstr "無法更改詢問密語的時機"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t stop the session"
+msgstr "無法停止工作階段"
+
+#: services/devices/pages/src/family.rs
+msgid "Organizer"
+msgstr "組織者"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also invite and remove people, and change roles."
+msgstr "也可以邀請和移除人員，以及更改角色。"
+
+#: services/devices/pages/src/family.rs
+msgid "Adult"
+msgstr "成人"
+
+#: services/devices/pages/src/family.rs
+msgid "Has their own account, and helps to decide for the children."
+msgstr "擁有自己的帳號，並協助為兒童做決定。"
+
+#: services/devices/pages/src/family.rs
+msgid "Child"
+msgstr "兒童"
+
+#: services/devices/pages/src/family.rs
+msgid "Adults approve who they get to know, and who can send them files or see their screen. The child sees these rules."
+msgstr "由成人核准他們可以認識誰，以及誰可以傳送檔案給他們或查看他們的螢幕。兒童可以看到這些規則。"
+
+#: services/devices/pages/src/family.rs
+msgid "Administrator"
+msgstr "管理者"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also manage devices that allow it."
+msgstr "也可以管理允許管理的裝置。"
+
+#: services/devices/pages/src/family.rs
+msgid "Member"
+msgstr "成員"
+
+#: services/devices/pages/src/family.rs
+msgid "Uses what the team shares."
+msgstr "使用團隊共用的內容。"
+
+#: services/devices/pages/src/family.rs
+msgid "Group"
+msgstr "群組"
+
+#: services/devices/pages/src/family.rs
+msgid "Team"
+msgstr "團隊"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an organizer} team {{name} invites you to the team “{group}” as an organizer} other {{name} invites you to the group “{group}” as an organizer}}"
+msgstr "{kind, select, family {{name} 邀請你以組織者身分加入家庭「{group}」} team {{name} 邀請你以組織者身分加入團隊「{group}」} other {{name} 邀請你以組織者身分加入群組「{group}」}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an adult} team {{name} invites you to the team “{group}” as an adult} other {{name} invites you to the group “{group}” as an adult}}"
+msgstr "{kind, select, family {{name} 邀請你以成人身分加入家庭「{group}」} team {{name} 邀請你以成人身分加入團隊「{group}」} other {{name} 邀請你以成人身分加入群組「{group}」}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a child} team {{name} invites you to the team “{group}” as a child} other {{name} invites you to the group “{group}” as a child}}"
+msgstr "{kind, select, family {{name} 邀請你以兒童身分加入家庭「{group}」} team {{name} 邀請你以兒童身分加入團隊「{group}」} other {{name} 邀請你以兒童身分加入群組「{group}」}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an administrator} team {{name} invites you to the team “{group}” as an administrator} other {{name} invites you to the group “{group}” as an administrator}}"
+msgstr "{kind, select, family {{name} 邀請你以管理者身分加入家庭「{group}」} team {{name} 邀請你以管理者身分加入團隊「{group}」} other {{name} 邀請你以管理者身分加入群組「{group}」}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a member} team {{name} invites you to the team “{group}” as a member} other {{name} invites you to the group “{group}” as a member}}"
+msgstr "{kind, select, family {{name} 邀請你以成員身分加入家庭「{group}」} team {{name} 邀請你以成員身分加入團隊「{group}」} other {{name} 邀請你以成員身分加入群組「{group}」}}"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an organizer"
+msgstr "組織者希望你成為組織者"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an adult"
+msgstr "組織者希望將你設為成人"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a child"
+msgstr "組織者希望將你設為兒童"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an administrator"
+msgstr "組織者希望你成為管理者"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a member"
+msgstr "組織者希望將你設為成員"
+
+#: services/devices/pages/src/family.rs
+msgid "Get to know people outside the family"
+msgstr "認識家庭以外的人"
+
+#: services/devices/pages/src/family.rs
+msgid "Join other groups"
+msgstr "加入其他群組"
+
+#: services/devices/pages/src/family.rs
+msgid "Leave the family"
+msgstr "離開家庭"
+
+#: services/devices/pages/src/family.rs
+msgid "Get files from people outside the family"
+msgstr "接收家庭以外的人傳送的檔案"
+
+#: services/devices/pages/src/family.rs
+msgid "Show their screen to people outside the family"
+msgstr "將螢幕顯示給家庭以外的人"
+
+#: services/devices/pages/src/family.rs
+msgid "Let people outside the family control their devices"
+msgstr "讓家庭以外的人控制其裝置"
+
+#: services/devices/pages/src/family.rs
+msgid "Ask an adult"
+msgstr "詢問成人"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to add “{name}”"
+msgstr "「{child}」想要加入「{name}」為聯絡對象"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to join “{name}”"
+msgstr "「{child}」想要加入「{name}」群組"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "「{child}」想要離開「{name}」"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to get files from “{name}”"
+msgstr "「{child}」想要接收「{name}」傳送的檔案"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to show their screen to “{name}”"
+msgstr "「{child}」想要將螢幕顯示給「{name}」"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to let their devices be controlled by “{name}”"
+msgstr "「{child}」想要讓「{name}」控制其裝置"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants something that this version doesn’t know: “{name}”"
+msgstr "「{child}」想要執行此版本不認識的操作：「{name}」"
+
+#: services/devices/pages/src/family.rs
+msgid "Something that this version doesn’t know"
+msgstr "此版本不認識的項目"
+
+#: services/devices/pages/src/features.rs
+msgid "Ask the first time"
+msgstr "第一次時詢問"
+
+#: services/devices/pages/src/features.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Ask"
+msgstr "詢問"
+
+#: services/devices/pages/src/features.rs
+msgid "Everyday"
+msgstr "日常"
+
+#: services/devices/pages/src/features.rs
+msgid "See when I’m online"
+msgstr "查看我是否在線上"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw that you’re online"
+msgstr "查看了你是否在線上"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me files, links, and text"
+msgstr "傳送檔案、連結和文字給我"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you something"
+msgstr "傳送了項目給你"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me messages"
+msgstr "傳送訊息給我"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you a message"
+msgstr "傳送了訊息給你"
+
+#: services/devices/pages/src/features.rs
+msgid "Shared clipboard"
+msgstr "共用剪貼簿"
+
+#: services/devices/pages/src/features.rs
+msgid "Passwords are never shared."
+msgstr "絕不會分享密碼。"
+
+#: services/devices/pages/src/features.rs
+msgid "Used the clipboard"
+msgstr "使用了剪貼簿"
+
+#: services/devices/pages/src/features.rs
+msgid "Continue on other devices"
+msgstr "在其他裝置上繼續"
+
+#: services/devices/pages/src/features.rs
+msgid "What you are working on can be continued on them."
+msgstr "你正在進行的工作可以在這些裝置上繼續。"
+
+#: services/devices/pages/src/features.rs
+msgid "Continued in an app"
+msgstr "在 App 中繼續了工作"
+
+#: services/devices/pages/src/features.rs
+msgid "Show and answer my notifications"
+msgstr "顯示和回應我的通知"
+
+#: services/devices/pages/src/features.rs
+msgid "Showed notifications"
+msgstr "顯示了通知"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronize settings and themes"
+msgstr "同步設定和佈景主題"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronized settings"
+msgstr "同步了設定"
+
+#: services/devices/pages/src/features.rs
+msgid "Files and printing"
+msgstr "檔案和列印"
+
+#: services/devices/pages/src/features.rs
+msgid "Open shared folders"
+msgstr "打開共用資料夾"
+
+#: services/devices/pages/src/features.rs
+msgid "Only folders that you share with them"
+msgstr "僅限你與他們共用的資料夾"
+
+#: services/devices/pages/src/features.rs
+msgid "Opened a shared folder"
+msgstr "打開了共用資料夾"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep shared folders on their devices"
+msgstr "將共用資料夾保留在他們的裝置上"
+
+#: services/devices/pages/src/features.rs
+msgid "Updated a copy of a shared folder"
+msgstr "更新了共用資料夾的副本"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my printers"
+msgstr "使用我的印表機"
+
+#: services/devices/pages/src/features.rs
+msgid "Printed"
+msgstr "列印了文件"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep encrypted backups here"
+msgstr "在這裡存放加密備份"
+
+#: services/devices/pages/src/features.rs
+msgid "You can’t see what is in them."
+msgstr "你無法看到其中的內容。"
+
+#: services/devices/pages/src/features.rs
+msgid "Stored a backup"
+msgstr "存放了備份"
+
+#: services/devices/pages/src/features.rs
+msgid "Search my files"
+msgstr "搜尋我的檔案"
+
+#: services/devices/pages/src/features.rs
+msgid "Searched your files"
+msgstr "搜尋了你的檔案"
+
+#: services/devices/pages/src/features.rs
+msgid "Sound and video"
+msgstr "聲音和影片"
+
+#: services/devices/pages/src/features.rs
+msgid "See and control what is playing"
+msgstr "查看和控制播放中的內容"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled what is playing"
+msgstr "控制了播放中的內容"
+
+#: services/devices/pages/src/features.rs
+msgid "Play sound and videos here"
+msgstr "在這裡播放聲音和影片"
+
+#: services/devices/pages/src/features.rs
+msgid "Played something here"
+msgstr "在這裡播放了內容"
+
+#: services/devices/pages/src/features.rs
+msgid "Screen and control"
+msgstr "螢幕和控制"
+
+#: services/devices/pages/src/features.rs
+msgid "See my screen"
+msgstr "查看我的螢幕"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw your screen"
+msgstr "查看了你的螢幕"
+
+#: services/devices/pages/src/features.rs
+msgid "Control the pointer and keyboard"
+msgstr "控制指標和鍵盤"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled the pointer and keyboard"
+msgstr "控制了指標和鍵盤"
+
+#: services/devices/pages/src/features.rs
+msgid "Use an app together with me"
+msgstr "與我一起使用 App"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an app with you"
+msgstr "與你一起使用了 App"
+
+#: services/devices/pages/src/features.rs
+msgid "Use the terminal, apps, and all files"
+msgstr "使用終端機、App 和所有檔案"
+
+#: services/devices/pages/src/features.rs
+msgid "This allows everything that you can do yourself."
+msgstr "這會允許你自己能執行的所有操作。"
+
+#: services/devices/pages/src/features.rs
+msgid "Used the terminal, apps, or files"
+msgstr "使用了終端機、App 或檔案"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my agents"
+msgstr "使用我的代理程式"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an agent"
+msgstr "使用了代理程式"
+
+#. {answer} is what counts if nobody chooses anything, such as “Ask”.
+#: services/devices/pages/src/features.rs
+msgid "{answer} (default)"
+msgstr "{answer}（預設）"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow children in “{name}” to do this?"
+msgstr "要永遠允許「{name}」中的兒童執行此操作嗎？"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow “{name}” to do this?"
+msgstr "要永遠允許「{name}」執行此操作嗎？"
+
+#. {feature} is such as “Use my agents”.
+#: services/devices/pages/src/grants.rs
+msgid "“{feature}” is allowed without asking you, also while you aren’t at this device."
+msgstr "不會詢問你就允許「{feature}」，即使你不在這部裝置旁。"
+
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/rare.rs
+msgid "Always Allow"
+msgstr "永遠允許"
+
+#: services/devices/pages/src/grants.rs
+msgid "Account"
+msgstr "帳號"
+
+#: services/devices/pages/src/grants.rs
+msgid "People and Groups"
+msgstr "人員與群組"
+
+#: services/devices/pages/src/grants.rs
+msgid "Help and Management"
+msgstr "協助與管理"
+
+#: services/devices/pages/src/grants.rs
+msgid "This Device"
+msgstr "這部裝置"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” a child in the family?} team {Make “{name}” a child in the team?} other {Make “{name}” a child in the group?}}"
+msgstr "{kind, select, family {要將「{name}」設為家庭中的兒童嗎？} team {要將「{name}」設為團隊中的兒童嗎？} other {要將「{name}」設為群組中的兒童嗎？}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "Adults then decide who “{name}” gets to know. “{name}” has to accept this first."
+msgstr "之後會由成人決定「{name}」可以認識哪些人。「{name}」必須先接受。"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an administrator of the family?} team {Make “{name}” an administrator of the team?} other {Make “{name}” an administrator of the group?}}"
+msgstr "{kind, select, family {要將「{name}」設為家庭的管理者嗎？} team {要將「{name}」設為團隊的管理者嗎？} other {要將「{name}」設為群組的管理者嗎？}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then manage devices that allow it, and give out codes for new ones."
+msgstr "「{name}」之後可以管理允許管理的裝置，並為新裝置發放代碼。"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an organizer of the family?} team {Make “{name}” an organizer of the team?} other {Make “{name}” an organizer of the group?}}"
+msgstr "{kind, select, family {要將「{name}」設為家庭的組織者嗎？} team {要將「{name}」設為團隊的組織者嗎？} other {要將「{name}」設為群組的組織者嗎？}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then invite and remove people, and change roles, also yours."
+msgstr "「{name}」之後可以邀請和移除人員，以及更改角色，包括你的角色。"
+
+#: services/devices/pages/src/groups.rs
+msgid "Change Role"
+msgstr "更改角色"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the role"
+msgstr "無法更改角色"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Remove “{name}” from the family?} team {Remove “{name}” from the team?} other {Remove “{name}” from the group?}}"
+msgstr "{kind, select, family {要從家庭中移除「{name}」嗎？} team {要從團隊中移除「{name}」嗎？} other {要從群組中移除「{name}」嗎？}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "This counts for everyone in it. “{name}” can no longer open what it shares, but stays one of your contacts."
+msgstr "這會套用至其中的所有人。「{name}」將無法再打開共用的內容，但仍是你的聯絡人。"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t join this group"
+msgstr "無法加入此群組"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t decline the invitation"
+msgstr "無法婉拒邀請"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t refuse this role"
+msgstr "無法拒絕此角色"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Leave the family “{name}”?} team {Leave the team “{name}”?} other {Leave the group “{name}”?}}"
+msgstr "{kind, select, family {要離開家庭「{name}」嗎？} team {要離開團隊「{name}」嗎？} other {要離開群組「{name}」嗎？}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "An adult has to allow this first."
+msgstr "必須先由成人允許。"
+
+#: services/devices/pages/src/groups.rs
+msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
+msgstr "你將無法再打開共用的內容。其他人仍是你的聯絡人。若要重新加入，必須由某人邀請你。"
+
+#: services/devices/pages/src/groups.rs
+msgid "Leave"
+msgstr "離開"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t answer this"
+msgstr "無法回覆"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change what this child can do"
+msgstr "無法更改此兒童可以執行的操作"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the lists"
+msgstr "無法更改列表"
+
+#: services/devices/pages/src/management.rs
+msgid "Don’t allow “{name}” to manage this device any more?"
+msgstr "不再允許「{name}」管理這部裝置嗎？"
+
+#: services/devices/pages/src/management.rs
+msgid "What was changed stays as it is."
+msgstr "已更改的內容會維持原狀。"
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on “{device}”"
+msgstr "在「{device}」上安裝 App"
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on {count} device"
+msgid_plural "Install an app on {count} devices"
+msgstr[0] "在 {count} 部裝置上安裝 App"
+
+#: services/devices/pages/src/management.rs
+msgid "Name of the app"
+msgstr "App 名稱"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart “{device}”?"
+msgstr "要重新啟動「{device}」嗎？"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart {count} device?"
+msgid_plural "Restart {count} devices?"
+msgstr[0] "要重新啟動 {count} 部裝置嗎？"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on “{device}”?"
+msgstr "要在「{device}」上安裝更新項目嗎？"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on {count} device?"
+msgid_plural "Install updates on {count} devices?"
+msgstr[0] "要在 {count} 部裝置上安裝更新項目嗎？"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Device"
+msgstr "未命名的裝置"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Person"
+msgstr "未命名的人員"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Group"
+msgstr "未命名的群組"
+
+#: services/devices/pages/src/model.rs
+msgid "someone without a name"
+msgstr "沒有名稱的人"
+
+#: services/devices/pages/src/model.rs
+msgid "Friends"
+msgstr "朋友"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Administrator"
+msgstr "未命名的管理者"
+
+#: services/devices/pages/src/pairing.rs
+#: services/devices/pages/src/recovery.rs
+msgid "This code is for something else."
+msgstr "此代碼用於其他用途。"
+
+#: services/devices/pages/src/paper.rs
+msgid "With this page, you can recover your BYO/OS account if you lose all of your devices."
+msgstr "如果遺失所有裝置，你可以使用此頁面復原 BYO/OS 帳號。"
+
+#: services/devices/pages/src/paper.rs
+msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgstr "在新裝置上，打開「設定」，然後選擇「設定帳號」和「登入…」。"
+
+#: services/devices/pages/src/paper.rs
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+msgstr "任何擁有此頁面的人都可以使用你的帳號。請妥善保管，切勿"
+
+#: services/devices/pages/src/paper.rs
+msgid "enter what is on it on a website, and never tell it to anyone."
+msgstr "在網站上輸入其中的內容，也切勿告訴任何人。"
+
+#: services/devices/pages/src/paper.rs
+msgid "The same as words:"
+msgstr "相同內容的文字形式："
+
+#: services/devices/pages/src/paper.rs
+msgid "Server of the account:"
+msgstr "帳號的伺服器："
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t choose this contact"
+msgstr "無法選擇此聯絡人"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t accept the request"
+msgstr "無法接受要求"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t decline the request"
+msgstr "無法婉拒要求"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t unblock this person"
+msgstr "無法解除封鎖此人"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this device"
+msgstr "無法重新命名此裝置"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this device"
+msgstr "無法移除此裝置"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this person"
+msgstr "無法移除此人"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t block this person"
+msgstr "無法封鎖此人"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t change your name"
+msgstr "無法更改你的名稱"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t sign out"
+msgstr "無法登出"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the group"
+msgstr "無法建立群組"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the list"
+msgstr "無法建立列表"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this group"
+msgstr "無法重新命名此群組"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this"
+msgstr "無法重新命名"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the list"
+msgstr "無法移除列表"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t leave this group"
+msgstr "無法離開此群組"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the server"
+msgstr "無法移除伺服器"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t end management"
+msgstr "無法結束管理"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the change"
+msgstr "無法拒絕更動"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t delete your account"
+msgstr "無法刪除你的帳號"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the new device"
+msgstr "無法拒絕新裝置"
+
+#: services/devices/pages/src/rare.rs
+msgid "Replace “{name}” with this device?"
+msgstr "要以這部裝置取代「{name}」嗎？"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{name}” is no longer one of your devices. Files that are on it stay there."
+msgstr "「{name}」將不再是你的裝置。其中的檔案會保留。"
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change this"
+msgstr "無法更改"
+
+#: services/devices/pages/src/rare.rs
+msgid "Removed Device"
+msgstr "已移除的裝置"
+
+#: services/devices/pages/src/rare.rs
+msgid "Allow “{name}” to do this?"
+msgstr "要允許「{name}」執行此操作嗎？"
+
+#: services/devices/pages/src/rare.rs
+msgid "This version doesn’t know what it wanted"
+msgstr "此版本不知道它要求的內容"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{what}”. If you’re asked again, you can decide each time."
+msgstr "「{what}」。如果選擇再次詢問，你可以每次自行決定。"
+
+#: services/devices/pages/src/rare.rs
+msgid "Ask Me Again"
+msgstr "再次詢問我"
+
+#: services/devices/pages/src/rare.rs
+msgid "Everything stays as it was before. If you didn’t change this yourself, someone else may be using one of your devices."
+msgstr "所有內容會維持原狀。如果不是你本人更改的，可能有其他人正在使用你的裝置。"
+
+#: services/devices/pages/src/rare.rs
+msgid "Refuse this change?"
+msgstr "要拒絕此更動嗎？"
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change what this group knows"
+msgstr "無法更改此群組知道的內容"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Save Recovery Kit"
+msgstr "儲存復原套件"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t print the recovery kit"
+msgstr "無法列印復原套件"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file isn’t a recovery kit, or was changed. Enter the words instead."
+msgstr "此檔案不是復原套件，或已被更動。請改為輸入字詞。"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file doesn’t say where your account is. Enter the address of your server."
+msgstr "此檔案沒有說明你的帳號位置。請輸入伺服器的位址。"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t choose this person"
+msgstr "無法選擇此人"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t change the waiting time"
+msgstr "無法更改等待時間"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t save the recovery kit"
+msgstr "無法儲存復原套件"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Choose a folder on this device."
+msgstr "請選擇這部裝置上的資料夾。"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This code doesn’t say where your account is. Enter the words and the address of your server."
+msgstr "此代碼沒有說明你的帳號位置。請輸入字詞和伺服器的位址。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Play videos and music here"
+msgstr "在這裡播放影片和音樂"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Send files to this device"
+msgstr "傳送檔案到這部裝置"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your name"
+msgstr "你的名稱"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ana Silva"
+msgstr "例如 王小明"
+
+#: services/devices/pages/src/sheets.rs
+msgid "People you connect with see this name."
+msgstr "與你連接的人會看到此名稱。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Another Device"
+msgstr "其他裝置"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter a code that it shows"
+msgstr "輸入它顯示的代碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Then confirm on a device or by email"
+msgstr "然後在裝置上或透過電子郵件確認"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you’ve lost all of your devices"
+msgstr "如果你遺失了所有裝置"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of your account"
+msgstr "你的帳號位址"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Turn on one of your other devices. It asks you to confirm."
+msgstr "將你的其他裝置開機。它會要求你確認。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm if both show the same numbers:"
+msgstr "只有在兩部裝置顯示相同的數字時才確認："
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the other device."
+msgstr "請在另一部裝置上確認。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Match"
+msgstr "數字相符"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on Another Device"
+msgstr "在其他裝置上確認"
+
+#: services/devices/pages/src/sheets.rs
+msgid "I’ve Lost Them…"
+msgstr "裝置已遺失…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
+msgstr "請輸入傳送到你電子郵件地址的代碼。如果你還有其他裝置，必須在每部裝置上確認這部裝置。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Code"
+msgstr "代碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Check Your Email"
+msgstr "查看你的電子郵件"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can use your account from {time}."
+msgstr "你可以從{time}起使用帳號。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recover Account"
+msgstr "復原帳號"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, you can sign in with these on a new one, and enter a code that comes by email."
+msgstr "如果遺失所有裝置，你可以在新裝置上使用這些資料登入，並輸入透過電子郵件收到的代碼。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email address"
+msgstr "電子郵件地址"
+
+#: services/devices/pages/src/sheets.rs
+msgid "New password"
+msgstr "新密碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Repeat the password"
+msgstr "重複輸入密碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The passwords are different."
+msgstr "兩次輸入的密碼不同。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email and Password"
+msgstr "電子郵件和密碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Password"
+msgstr "設定密碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the page in front of the camera."
+msgstr "將頁面放在相機前方。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recovering…"
+msgstr "正在復原…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Words…"
+msgstr "輸入字詞…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open the file that you saved, or enter what is on the page."
+msgstr "打開你儲存的檔案，或輸入頁面上的內容。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "24 words"
+msgstr "24 個字詞"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Server of the account"
+msgstr "帳號的伺服器"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open File…"
+msgstr "打開檔案…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Have the child’s device in front of you."
+msgstr "請準備好兒童的裝置。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Name of the child"
+msgstr "兒童的名稱"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ben"
+msgstr "例如 小華"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Child’s Name"
+msgstr "兒童的名稱"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Someone wants to recover the account of “{name}”. Call them on a number that you know, or meet them."
+msgstr "有人想要復原「{name}」的帳號。請撥打你已知的電話號碼，或與對方見面。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if you’re sure that it’s them. Messages can be from someone else, who could then use the account."
+msgstr "只有在確定是對方本人時才繼續。訊息可能來自其他人，而對方可能會藉此使用該帳號。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The six digits that they tell you"
+msgstr "對方告訴你的六位數字"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Is This “{name}”?"
+msgstr "這是「{name}」嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It’s Them"
+msgstr "是本人"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person opens Settings, chooses General, Help and Management, and Get Help…, and tells you the code. You see their screen once they have agreed."
+msgstr "請對方打開「設定」，依序選擇「一般」、「協助與管理」和「取得協助…」，然後將代碼告訴你。對方同意後，你就會看到其螢幕。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Help Someone"
+msgstr "協助某人"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other person to allow it…"
+msgstr "正在等待對方允許…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An administrator of your team has this code. They can then change settings, install apps, and restart this device, also when nobody is here."
+msgstr "你團隊的管理者擁有此代碼。之後即使沒有人在場，他們也可以更改設定、安裝 App 和重新啟動這部裝置。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Setup Code"
+msgstr "輸入設定碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your devices also find each other elsewhere. The server sees their network addresses, which of them connect, when, and how much they send. It can’t read what they send, or add a device, unless whoever runs it guesses a password that you have set for your account."
+msgstr "你的裝置在其他地方也能找到彼此。伺服器會看到它們的網路位址、哪些裝置互相連接、連接時間和傳送量。伺服器無法讀取傳送的內容或加入裝置，除非其管理者猜出你為帳號設定的密碼。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the server"
+msgstr "伺服器的位址"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The name and photo of the contact are shown for this person. It doesn’t change what they can do."
+msgstr "此人會顯示該聯絡人的名稱和照片。這不會更改對方可以執行的操作。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Contact"
+msgstr "聯絡人"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose"
+msgstr "選擇"
+
+#: services/devices/pages/src/sheets.rs
+msgid "No contacts found"
+msgstr "找不到聯絡人"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose Contact"
+msgstr "選擇聯絡人"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever runs the server could try to guess the password. Choose a long one that you don’t use anywhere else."
+msgstr "伺服器的管理者可能會嘗試猜測密碼。請選擇一組沒有在其他地方使用的長密碼。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your other devices are told, and can refuse this until then."
+msgstr "會通知你的其他裝置，在此之前它們都可以拒絕。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The page or file that you’ve kept"
+msgstr "你保存的頁面或檔案"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Trusted Person"
+msgstr "信任的人"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They confirm that it’s you"
+msgstr "對方確認是你本人"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Call a person you trust, or meet them, and tell them these digits, not in a message. They open Settings, choose People and Groups, and then you."
+msgstr "請撥打電話給你信任的人或與對方見面，並告知這些數字，不要透過訊息傳送。對方打開「設定」，選擇「人員與群組」，然後選擇你。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You may have to wait after that. Your other devices are told, and can refuse it."
+msgstr "之後你可能需要等待。你的其他裝置會收到通知，並且可以拒絕。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The person you trust finds both addresses in Settings: they choose People and Groups, and then you."
+msgstr "你信任的人可以在「設定」中找到這兩個位址：選擇「人員與群組」，然後選擇你。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the person you trust"
+msgstr "你信任的人的位址"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for one of their devices to answer…"
+msgstr "正在等待對方的裝置回應…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, they can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "如果遺失所有裝置，他們可以確認是你本人。他們無法看到你的檔案或使用你的帳號。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two of them together, or one of them and whoever runs your server, can recover your account, so they could also use it without you. Choose people that you trust."
+msgstr "其中兩人一起，或其中一人與你伺服器的管理者一起，就能復原你的帳號，因此他們也可能在沒有你的情況下使用它。請選擇你信任的人。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person to choose them here."
+msgstr "加入人員即可在這裡選擇。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Adult in “{family}”"
+msgstr "「{family}」中的成人"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose a Trusted Person"
+msgstr "選擇信任的人"
+
+#: services/devices/pages/src/sheets.rs
+msgid "A child without an account"
+msgstr "沒有帳號的兒童"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Can help me recover my account"
+msgstr "可以協助我復原帳號"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two trusted people together, or one and whoever runs your server, can recover your account."
+msgstr "兩位信任的人一起，或其中一位與你伺服器的管理者一起，可以復原你的帳號。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Member"
+msgstr "加入成員"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Tell this code only to someone you know. Nobody from a bank, a store, or a software company calls to ask for this."
+msgstr "只將此代碼告訴你認識的人。銀行、商店或軟體公司的人員不會來電索取此代碼。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They go to Settings > General > Help and Management, and choose Help Someone."
+msgstr "對方前往「設定」>「一般」>「協助與管理」，然後選擇「協助某人」。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Creating a code…"
+msgstr "正在建立代碼…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Or ask"
+msgstr "或詢問"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Get Help"
+msgstr "取得協助"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the device, go to Settings > General > Help and Management, and choose Enter Setup Code. Your team’s administrators can then manage it. The code can be used for a week, on one device."
+msgstr "在該裝置上，前往「設定」>「一般」>「協助與管理」，然後選擇「輸入設定碼」。之後你團隊的管理者就可以管理它。此代碼可在一週內用於一部裝置。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Setup Code"
+msgstr "設定碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever you choose can change settings, install apps, and restart this device, also when nobody is here. You see what they did, and can end this at any time."
+msgstr "即使沒有人在場，你選擇的人也可以更改設定、安裝 App 和重新啟動這部裝置。你可以看到對方執行過的操作，並可隨時結束。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person or another device first."
+msgstr "請先加入人員或其他裝置。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Allow Management"
+msgstr "允許管理"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device gets the shared folders and backups of the old one, and may do what that was allowed. The old one is removed. Some things are asked again."
+msgstr "這部裝置會取得舊裝置的共用資料夾和備份，並可執行舊裝置獲准的操作。舊裝置會被移除。部分項目會再次詢問。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Which one does this device replace?"
+msgstr "這部裝置要取代哪一部裝置？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Replace a Device"
+msgstr "取代裝置"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Lost Device"
+msgstr "遺失的裝置"
+
+#. The title of a window about a device that someone has lost
+#: services/devices/pages/src/sheets.rs
+msgid "Lost “{device}”"
+msgstr "遺失「{device}」"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Message on its lock screen"
+msgstr "鎖定螢幕上的訊息"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Phone number or message"
+msgstr "電話號碼或訊息"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It isn’t online, and is locked as soon as it is."
+msgstr "它不在線上，一上線就會鎖定。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Remove from Account…"
+msgstr "從帳號移除…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Lock"
+msgstr "鎖定"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever has the pass can do this without being asked who they are. They don’t become one of your contacts."
+msgstr "擁有此通行證的人不需表明身分，就可以執行這些操作。他們不會成為你的聯絡人。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until"
+msgstr "有效期限"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of today"
+msgstr "今天結束時"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of tomorrow"
+msgstr "明天結束時"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Guest Pass"
+msgstr "訪客通行證"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The guest opens Devices, chooses Add Device…, and scans this code, or enters it as text. Everyone who has it can use it."
+msgstr "訪客打開「裝置」，選擇「加入裝置…」，然後掃描此條碼或以文字輸入。任何擁有它的人都可以使用。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until {time}"
+msgstr "有效期限至 {time}"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Copy as Text"
+msgstr "複製為文字"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for an answer…"
+msgstr "正在等待回覆…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use files, apps and the terminal"
+msgstr "使用檔案、App 和終端機"
+
+#: services/devices/pages/src/sheets.rs
+msgid "See this screen"
+msgstr "查看這個螢幕"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Control this device"
+msgstr "控制這部裝置"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, “{device}” can:"
+msgstr "「{device}」不需詢問即可："
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, the other device can:"
+msgstr "另一部裝置不需詢問即可："
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can change this later in Settings."
+msgstr "你稍後可以在「設定」中更改。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your child’s device, open Settings, and choose Set Up Account and Set Up for a Child…. Then enter this code."
+msgstr "在兒童的裝置上，打開「設定」，選擇「設定帳號」和「為兒童設定…」，然後輸入此代碼。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your own device, add a child in Settings > Family. Then enter the code that you get."
+msgstr "在你自己的裝置上，於「設定」>「家人」中加入兒童，然後輸入你取得的代碼。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person chooses Add Person… and Enter Code… in Settings > People and Groups."
+msgstr "對方在「設定」>「人員與群組」中選擇「加入人員…」和「輸入代碼…」。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code or the address of the other person."
+msgstr "輸入對方的代碼或位址。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the other device, open Settings, and choose Set Up Account, Sign In…, and Another Device. Never give this code to someone else."
+msgstr "在另一部裝置上，打開「設定」，選擇「設定帳號」、「登入…」和「其他裝置」。切勿將此代碼提供給他人。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On a device with your account, choose Add Device… in Settings > Account. Then enter the code that it shows."
+msgstr "在已登入你帳號的裝置上，於「設定」>「帳號」中選擇「加入裝置…」，然後輸入它顯示的代碼。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Both devices have to be in the same network."
+msgstr "兩部裝置必須位於相同的網路上。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "With different providers, both devices have to be in the same network."
+msgstr "如果供應商不同，兩部裝置必須位於相同的網路上。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Compare Numbers"
+msgstr "核對號碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up a Child’s Device"
+msgstr "設定兒童的裝置"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person"
+msgstr "加入人員"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Device"
+msgstr "加入裝置"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter your name on the other device."
+msgstr "在另一部裝置上輸入你的名稱。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Answer the question that this device shows in another window."
+msgstr "請回答這部裝置在另一個視窗中顯示的問題。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Their code or address"
+msgstr "對方的代碼或位址"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Code from the other device"
+msgstr "來自另一部裝置的代碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Looking for the other device… Both have to be on, and in the same network."
+msgstr "正在尋找另一部裝置… 兩部裝置都必須開機，並位於相同的網路上。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Show a Code Instead"
+msgstr "改為顯示代碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Code…"
+msgstr "輸入代碼…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan Code…"
+msgstr "掃描條碼…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the code of the other device in front of the camera."
+msgstr "將另一部裝置的條碼放在相機前方。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "QR code"
+msgstr "QR 碼"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan this code there, or copy it as text."
+msgstr "在另一部裝置上掃描此條碼，或複製為文字。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Nearby devices"
+msgstr "附近的裝置"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An adult has to confirm this on their device."
+msgstr "必須由成人在其裝置上確認。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the child’s device."
+msgstr "請在兒童的裝置上確認。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” has to confirm this, too."
+msgstr "「{name}」也必須確認。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up this device for a child?"
+msgstr "要為兒童設定這部裝置嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” and the other adults in the family decide who the child gets to know. The child sees all of that."
+msgstr "「{name}」和家庭中的其他成人會決定兒童可以認識哪些人。兒童可以看到所有決定。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up"
+msgstr "設定"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add this device to “{name}”?"
+msgstr "要將這部裝置加入「{name}」嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if that is you. Your other devices can then use its clipboard and send files to it."
+msgstr "只有在那是你本人時才繼續。之後你的其他裝置可以使用它的剪貼簿並傳送檔案給它。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device can then do what the pass allows on the other one, until it ends. The other device sees the name of this one."
+msgstr "在通行證到期之前，這部裝置可以在另一部裝置上執行通行證允許的操作。另一部裝置會看到這部裝置的名稱。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use this guest pass?"
+msgstr "要使用此訪客通行證嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use Pass"
+msgstr "使用通行證"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass has ended. Ask for a new one."
+msgstr "此訪客通行證已結束。請索取新的通行證。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Too many devices have used this guest pass. Ask for a new one."
+msgstr "已有太多裝置使用過此訪客通行證。請索取新的通行證。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass can’t be used any more. Ask for a new one."
+msgstr "此訪客通行證已無法使用。請索取新的通行證。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This took too long. Try again."
+msgstr "耗時過長。請再試一次。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This code was used already."
+msgstr "此代碼已使用過。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The code was entered incorrectly too many times. This is a new one."
+msgstr "代碼輸入錯誤次數過多。這是新的代碼。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to the other account?"
+msgstr "要將這部裝置移到另一個帳號嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to {name}’s account?"
+msgstr "要將這部裝置移到「{name}」的帳號嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if the other device is yours, too. For someone else’s, choose “Add Person” instead."
+msgstr "只有在另一部裝置也是你的時才繼續。如果是他人的裝置，請改為選擇「加入人員」。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The people, groups, and shared folders that you have here come along. The account that this device has now ends if no other device uses it."
+msgstr "你在這裡的人員、群組和共用資料夾會一併移轉。如果沒有其他裝置使用，這部裝置目前的帳號將會結束。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Move"
+msgstr "不移動"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move"
+msgstr "移動"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Does “{name}” see the same numbers? Ask in person or in a call, not in a message."
+msgstr "「{name}」看到的數字相同嗎？請親自或在通話中詢問，不要透過訊息。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Do both devices show these numbers?"
+msgstr "兩部裝置都顯示這些數字嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Don’t Match"
+msgstr "數字不相符"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can install apps and updates, and restart it. The child sees this."
+msgstr "他們可以安裝 App 和更新項目，以及重新啟動裝置。兒童可以看到這些操作。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Let adults manage this device"
+msgstr "讓成人管理這部裝置"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for a child?"
+msgstr "要為兒童設定「{name}」嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for “{child}”?"
+msgstr "要為「{child}」設定「{name}」嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The child gets an account of their own, and sees what adults decide. Someone who can reinstall the device can get around these rules."
+msgstr "兒童會有自己的帳號，並可看到成人的決定。能夠重新安裝裝置的人可以規避這些規則。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Set Up"
+msgstr "不設定"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Connect with “{name}”?"
+msgstr "要與「{name}」連接嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can see when you’re online, write to you, and ask to send you files. Everything else is asked first, or isn’t allowed."
+msgstr "對方可以看到你是否在線上、傳訊息給你，以及要求傳送檔案給你。其他所有操作都會先詢問，或不允許。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Connect"
+msgstr "不連接"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add “{name}” to your devices?"
+msgstr "要將「{name}」加入你的裝置嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only add a device that is yours, and in front of you."
+msgstr "只加入屬於你且在你面前的裝置。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Add"
+msgstr "不加入"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm it if you have added it yourself. It then gets your messages, clipboard and shared settings from this device."
+msgstr "只有在你親自加入時才確認。之後它會從這部裝置取得你的訊息、剪貼簿和共用設定。"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm “{name}”?"
+msgstr "要確認「{name}」嗎？"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm"
+msgstr "確認"
+
+#: services/devices/pages/src/state.rs
+msgid "Nobody has approved this in time. Sign in again."
+msgstr "沒有人及時核准。請重新登入。"
+
+#: services/devices/pages/src/steps.rs
+msgid "Enter an address such as devices.example.org."
+msgstr "請輸入位址，例如 devices.example.org。"
+
+#: services/devices/pages/src/steps.rs
+msgid "Open Recovery Kit"
+msgstr "打開復原套件"
+
+#: services/devices/pages/src/steps.rs
+msgid "Remove “{device}” from your account?"
+msgstr "要從你的帳號移除「{device}」嗎？"
+
+#: services/devices/pages/src/steps.rs
+msgid "It can’t connect to your devices any more, and loses everything that is synchronized. You can’t ring or lock this device afterwards."
+msgstr "它將無法再連接你的裝置，並會失去所有同步的內容。之後你無法讓此裝置響鈴或將其鎖定。"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Status"
+msgstr "顯示狀態"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Logs"
+msgstr "顯示記錄檔"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Logs"
+msgstr "記錄檔"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Updates"
+msgstr "安裝更新項目"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Apps may close, and the device may have to be restarted afterward."
+msgstr "App 可能會關閉，之後裝置可能需要重新啟動。"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Pages…"
+msgstr "安裝 App…"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Pages"
+msgstr "安裝 App"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Lock Screen"
+msgstr "鎖定螢幕"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Restart"
+msgstr "重新啟動"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Whoever uses the device can lose what isn’t saved."
+msgstr "正在使用該裝置的人可能會失去未儲存的內容。"
+
+#: services/devices/pages/src/words.rs
+msgid "Laptop"
+msgstr "筆記型電腦"
+
+#: services/devices/pages/src/words.rs
+msgid "Desktop computer"
+msgstr "桌上型電腦"
+
+#: services/devices/pages/src/words.rs
+msgid "Tablet"
+msgstr "平板電腦"
+
+#: services/devices/pages/src/words.rs
+msgid "TV"
+msgstr "電視"
+
+#: services/devices/pages/src/words.rs
+msgid "a long time ago"
+msgstr "很久以前"
+
+#. When something was, such as after “Last seen”
+#: services/devices/pages/src/words.rs
+msgid "on {date}"
+msgstr "於 {date}"
+
+#: services/devices/pages/src/words.rs
+msgid "As a guest"
+msgstr "以訪客身分"
+
+#: services/devices/pages/src/words.rs
+msgid "Online"
+msgstr "在線上"
+
+#: services/devices/pages/src/words.rs
+msgid "Asleep"
+msgstr "睡眠中"
+
+#. “Last seen 5 minutes ago” or “Last seen on 3 May 2026”
+#: services/devices/pages/src/words.rs
+msgid "Last seen {time}"
+msgstr "上次上線：{time}"
+
+#: services/devices/pages/src/words.rs
+msgid "Offline"
+msgstr "離線"
+
+#: services/devices/pages/src/words.rs
+msgid "Local network only"
+msgstr "僅限區域網路"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect without a valid invitation"
+msgstr "沒有有效的邀請就無法連接"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect"
+msgstr "無法連接"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with email and password"
+msgstr "已使用電子郵件和密碼加入「{device}」"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with the help of a trusted person"
+msgstr "已在信任的人協助下加入「{device}」"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with a recovery kit"
+msgstr "已使用復原套件加入「{device}」"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added without your other devices"
+msgstr "已在沒有你其他裝置的情況下加入「{device}」"
+
+#: services/devices/pages/src/words.rs
+msgid "Something went wrong. Try again."
+msgstr "發生錯誤。請再試一次。"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device didn’t allow this."
+msgstr "另一部裝置不允許此操作。"
+
+#: services/devices/pages/src/words.rs
+msgid "The service for this isn’t running."
+msgstr "此功能的服務未執行。"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "另一部裝置已鎖定。請將它解鎖，然後再試一次。"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "另一部裝置忙碌中。請稍後再試。"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device can’t be reached. Make sure that it is on and connected to a network."
+msgstr "無法連接另一部裝置。請確認它已開機並連接網路。"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is asleep."
+msgstr "另一部裝置處於睡眠狀態。"
+
+#: services/devices/pages/src/words.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "代碼已過期。請在另一部裝置上建立新的代碼。"
+
+#: services/devices/pages/src/words.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "此代碼已使用過。請在另一部裝置上建立新的代碼。"
+
+#: services/devices/pages/src/words.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "此代碼不正確。請檢查後再試一次。"
+
+#: services/devices/pages/src/words.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "代碼輸入錯誤次數過多。請在另一部裝置上建立新的代碼。"
+
+#: services/devices/pages/src/words.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "此代碼用於其他用途。你自己的裝置和人員所用的代碼不同。"
+
+#: services/devices/pages/src/words.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "號碼不相符，因此沒有建立任何連接。此網路中可能有人從中干擾。"
+
+#: services/devices/pages/src/words.rs
+msgid "This was canceled on the other device."
+msgstr "已在另一部裝置上取消。"
+
+#: services/devices/pages/src/words.rs
+msgid "The connection was lost. Try again."
+msgstr "連線已中斷。請再試一次。"
+
+#: services/devices/pages/src/words.rs
+msgid "This device was reported as lost."
+msgstr "這部裝置已回報為遺失。"
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody answered. Try again."
+msgstr "沒有人回應。請再試一次。"
+
+#: services/devices/pages/src/words.rs
+msgid "You’re already connected with this device."
+msgstr "你已與此裝置連接。"
+
+#: services/devices/pages/src/words.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "此代碼來自這部裝置。請在另一部裝置上輸入。"
+
+#: services/devices/pages/src/words.rs
+msgid "Both devices have an account already. Open Devices on one of them, and choose “Remove This Device…”, then try again."
+msgstr "兩部裝置都已有帳號。請在其中一部打開「裝置」，選擇「移除這部裝置…」，然後再試一次。"
+
+#: services/devices/pages/src/words.rs
+msgid "Neither device has an account yet. Try again, and enter your name on one of them."
+msgstr "兩部裝置都還沒有帳號。請再試一次，並在其中一部輸入你的名稱。"
+
+#: services/devices/pages/src/words.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "沒有伺服器時，短代碼只能在相同的網路上使用。請使用 QR 碼或其文字。"
+
+#: services/devices/pages/src/words.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "這部裝置尚未準備就緒。請稍後再試。"
+
+#: services/devices/pages/src/words.rs
+msgid "This is no longer available."
+msgstr "此項目已無法使用。"
+
+#: services/devices/pages/src/words.rs
+msgid "This is too large to be sent."
+msgstr "太大而無法傳送。"
+
+#: services/devices/pages/src/words.rs
+msgid "The server has no more room for this."
+msgstr "伺服器沒有足夠的空間。"
+
+#: services/devices/pages/src/words.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "無法使用此名稱。請選擇其他名稱。"
+
+#: services/devices/pages/src/words.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "已有其他人使用此名稱。請選擇其他名稱。"
+
+#: services/devices/pages/src/words.rs
+msgid "This server requires an invitation. Ask the person who runs it for one."
+msgstr "此伺服器需要邀請。請向其管理者索取。"
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "沒有人使用此位址。請檢查後再試一次。"
+
+#: services/devices/pages/src/words.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "此位址現在指向與先前不同的人。請向對方確認是否正確。"
+
+#: services/devices/pages/src/words.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "此人沒有選擇你作為信任的人。"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device hasn’t confirmed this one. Confirm it there, then try again."
+msgstr "另一部裝置尚未確認這部裝置。請在該裝置上確認，然後再試一次。"
+
+#: services/devices/pages/src/words.rs
+msgid "Set a passphrase for remote access first."
+msgstr "請先設定遠端取用的密語。"
+
+#: services/devices/pages/src/words.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "該使用者不是該裝置的管理者。"
+
+#: services/devices/pages/src/words.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "此裝置不允許你管理。"
+
+#: services/devices/pages/src/words.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "你家庭或群組的規則不允許此操作。"
+
+#: services/devices/pages/src/words.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "必須先由成人允許。已詢問他們。"
+
+#: services/devices/pages/src/words.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "此密碼太容易猜到。請選擇更長的密碼。"
+
+#: services/devices/pages/src/words.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "位址或密碼不正確。請檢查兩者後再試一次。"
+
+#: services/devices/pages/src/words.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "此伺服器不允許任何人使用密碼登入。"
+
+#: services/devices/pages/src/words.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "你是唯一的組織者。請先讓其他人成為組織者。"
+
+#: services/devices/pages/src/words.rs
+msgid "One of your devices has refused this."
+msgstr "你的其中一部裝置已拒絕。"
+
+#: services/devices/pages/src/words.rs
+msgid "No app can open this."
+msgstr "沒有可以打開此項目的 App。"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device isn’t responding."
+msgstr "另一部裝置沒有回應。"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "另一部裝置的 BYO/OS 版本不同。請更新兩部裝置，然後再試一次。"
