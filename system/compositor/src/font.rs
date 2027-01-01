@@ -1138,6 +1138,14 @@ mod tests {
         assert!(families.iter().any(|f| f == "BYO Symbols"));
     }
 
+    /// Noto Sans Math has Arabic letters, too, which it can't join.
+    #[test]
+    fn arabic_is_not_from_a_font_for_formulas() {
+        let families = test_store().fallback.families;
+        let place = |name| families.iter().position(|f| f == name);
+        assert!(place("Noto Sans Arabic") < place("Noto Sans Math"));
+    }
+
     #[test]
     fn defaults_resolved() {
         let store = test_store();

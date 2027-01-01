@@ -12,12 +12,13 @@ families = [
   "Nudge Emoji",
   "Noto Color Emoji",
   "Apple Color Emoji",
+  # Before that for formulas, which also has Arabic letters, but can't join them as text needs it
+  "Noto Sans Arabic",
   "Noto Sans Symbols",
   "Noto Sans Symbols 2",
   "Noto Sans Math",
   # A small part of these three, which is always there, as our own programs need it
   "BYO Symbols",
-  "Noto Sans Arabic",
   "Noto Sans Hebrew",
   "Noto Sans Thai",
   "Noto Sans Devanagari",

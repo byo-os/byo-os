@@ -567,6 +567,13 @@ impl App {
                     page.scroll(&inner, "w-full h-full", CONTENT, |_| ());
                 });
             });
+        } else {
+            // In another language, perhaps
+            page.patch(
+                "navigation-view",
+                &steps,
+                &[val("sidebar-title", root.shown_title())],
+            );
         }
         // Pages of `account.rs` can have the same objects, and only know about one place at a time. So the other of the two is
         // empty, and is so first.
