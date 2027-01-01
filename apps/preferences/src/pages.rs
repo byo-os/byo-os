@@ -299,7 +299,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 148] = [
+pub static SETTINGS: [Setting; 150] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),

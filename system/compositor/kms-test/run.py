@@ -242,20 +242,21 @@ class Machine:
         for down in [True, False]:
             self.point({"type": "btn", "data": {"button": name, "down": down}})
 
-    def picture(self, name):
+    def picture(self, name, **screen):
+        """`screen` can have `device` and `head`, if it isn't the first one."""
         self.count += 1
         path = self.folder / f"{self.count}-{name}.ppm"
-        self.ask("screendump", filename=str(path))
+        self.ask("screendump", filename=str(path), **screen)
         found = Picture(path)
         write_png(path.with_suffix(".png"), found.width, found.height, found.pixels)
         path.unlink()
         return found
 
-    def until(self, name, is_right, seconds=30):
+    def until(self, name, is_right, seconds=30, **screen):
         """A picture that is right, which may take a moment"""
         end = time.time() + seconds
         while True:
-            found = self.picture(name)
+            found = self.picture(name, **screen)
             if is_right(found):
                 return found
             if time.time() > end:
@@ -363,6 +364,85 @@ def modes(machine):
     machine.until("turned", lambda p: close(p.mean(1 - 110 / p.width, 0.1), (239, 68, 68)) or close(p.mean(110 / p.width, 0.9), (239, 68, 68)))
 
 
+BACKGROUND = (9, 9, 11)
+
+
+def two_cards(machine):
+    """A screen on each card, and the mouse goes from one to the other."""
+    machine.wait_for("byo-test:")
+    machine.until("first", shows_app)
+    dark = lambda p: close(p.mean(0.5, 0.5), BACKGROUND)  # noqa: E731
+    machine.until("second", dark, device="b")
+    at = machine.length()
+    machine.move(10, 10)
+    machine.wait_for("pointermove", 20, at)
+    for _ in range(5):
+        machine.move(200, 0)
+    # White, as the pointer has an edge of that color
+    machine.until("pointer", lambda p: max(p.pixels) > 200, device="b")
+
+
+def plugged(machine):
+    """A second screen is plugged in and out while it runs."""
+    machine.wait_for("byo-test:")
+    machine.until("app", shows_app)
+    screen = {"device": "a", "head": 1}
+    status = "/sys/class/drm/card0-Virtual-2/status"
+    for state in ["on", "off", "on"]:
+        at = machine.length()
+        machine.run(f"echo {state} > {status}; echo change > /sys/class/drm/card0/uevent")
+        if state == "on":
+            machine.wait_for("screen compositor:virtual-2 ", 20, at)
+            machine.until("second", lambda p: close(p.mean(0.5, 0.5), BACKGROUND), **screen)
+        else:
+            machine.wait_for("Virtual-2 is gone", 20, at)
+        machine.keys("a")
+        machine.wait_for("key a", 20, at)
+    machine.until("still-there", shows_app)
+
+
+def unplugged(machine):
+    """The only screen is gone for a while. The desktop goes on, and is there again with it."""
+    machine.wait_for("byo-test:")
+    machine.until("app", shows_app)
+    status = "/sys/class/drm/card0-Virtual-1/status"
+    change = "echo change > /sys/class/drm/card0/uevent"
+    machine.run(f"echo off > {status}; {change}")
+    time.sleep(1)
+    at = machine.length()
+    machine.keys("a")
+    machine.wait_for("key a", 20, at)
+    machine.run(f"echo detect > {status}; {change}")
+    time.sleep(1)
+    machine.keys("ret")
+    machine.until("amber", lambda p: close(p.mean(0.5, 0.9), (253, 230, 138)))
+
+
+def tablet(machine):
+    """A tablet that knows where it is"""
+    machine.wait_for("byo-test:")
+    machine.until("app", shows_app)
+    place = lambda kind, axis, value, **more: {"type": kind, "data": {"axis": axis, "value": value, **more}}  # noqa: E731
+    at = machine.length()
+    machine.point(place("abs", "x", 16384), place("abs", "y", 24576))
+    machine.wait_for(r"pointermove .*client-x=6[34]\d.* client-y=(599|600|60[0-9])", 20, at)
+    at = machine.length()
+    machine.button()
+    machine.wait_for("click", 20, at)
+
+
+def touch(machine):
+    """A finger on a screen"""
+    machine.wait_for("byo-test:")
+    machine.until("app", shows_app)
+    at = machine.length()
+    step = lambda kind, **more: {"type": "mtt", "data": {"type": kind, "slot": 0, "tracking-id": 5, "axis": "x", "value": 0, **more}}  # noqa: E731
+    places = [step("data", axis="x", value=16384), step("data", axis="y", value=24576)]
+    machine.point(step("begin"), *places)
+    machine.point(step("end", **{"tracking-id": -1}))
+    machine.wait_for(r"click .*client-x=6[34]\d.* client-y=(599|600|60[0-9])", 20, at)
+
+
 def seatd(machine):
     machine.wait_for("seatd started")
     everything(machine)
@@ -378,6 +458,13 @@ TESTS = {
     "modes": (["-device", "VGA"], ["--kms"], "bochs psmouse", modes),
     "modes-virtio": (["-device", "virtio-vga"], ["--kms"], "virtio-gpu psmouse", modes),
     "modes-flips": (["-device", "VGA"], ["--kms"], "bochs psmouse", modes, "byo.env=BYO_KMS_COPIES=0"),
+    "two-cards": (
+        ["-device", "VGA,id=a", "-device", "secondary-vga,id=b"], ["--kms"], "bochs psmouse", two_cards,
+    ),
+    "plugged": (["-device", "virtio-vga,id=a,max_outputs=2"], ["--kms"], "virtio-gpu psmouse", plugged),
+    "unplugged": (["-device", "virtio-vga"], ["--kms"], "virtio-gpu psmouse", unplugged),
+    "tablet": (["-device", "VGA", "-device", "virtio-tablet-pci"], ["--kms"], "bochs virtio_input", tablet),
+    "touch": (["-device", "VGA", "-device", "virtio-multitouch-pci"], ["--kms"], "bochs virtio_input", touch),
     "flips": (["-device", "VGA"], ["--kms"], "bochs psmouse", everything, "byo.env=BYO_KMS_COPIES=0"),
     "seatd": (["-device", "VGA"], ["--kms"], "bochs psmouse", seatd, "byo.seatd=1"),
 }

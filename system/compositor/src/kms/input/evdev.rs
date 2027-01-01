@@ -42,7 +42,7 @@ const BTN_MOUSE: u16 = 0x110;
 const BTN_TASK: u16 = 0x117;
 const BTN_TOOL_FINGER: u16 = 0x145;
 const BTN_TOUCH: u16 = 0x14a;
-/// Whoever reads the device gets what has happened when the program was asleep.
+/// One touches what one sees.
 const INPUT_PROP_DIRECT: usize = 1;
 
 /// `EVIOC…`: how the kernel makes numbers for requests that read `size` bytes
@@ -113,10 +113,11 @@ fn kind_of(keys: &Bits, relative: &Bits, absolute: &Bits, props: &Bits) -> Optio
     let is_direct = props.has(INPUT_PROP_DIRECT as u16);
     if has_place && keys.has(BTN_TOOL_FINGER) && !is_direct {
         Some(Kind::Touchpad)
+    } else if has_place && !is_direct && keys.has(BTN_MOUSE) {
+        // Those of QEMU can be touched, too.
+        Some(Kind::Tablet)
     } else if has_place && (is_direct || keys.has(BTN_TOUCH)) {
         Some(Kind::Touchscreen)
-    } else if has_place && keys.has(BTN_MOUSE) {
-        Some(Kind::Tablet)
     } else if relative.has(REL_X) && relative.has(REL_Y) {
         Some(Kind::Mouse)
     } else if (1..0x100).any(|k| keys.has(k)) {
@@ -604,6 +605,8 @@ mod tests {
             kind(&[BTN_TOUCH], &[], &[0, 1], &[]),
             Some(Kind::Touchscreen)
         );
+        let both = [BTN_MOUSE, BTN_TOUCH];
+        assert_eq!(kind(&both, &[8], &[0, 1], &[]), Some(Kind::Tablet));
         let pad = [BTN_MOUSE, BTN_TOUCH, BTN_TOOL_FINGER];
         assert_eq!(
             kind(&pad, &[], &[0, 1, 0x35, 0x36], &[0]),
