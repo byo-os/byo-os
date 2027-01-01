@@ -1,6 +1,7 @@
 //! What someone does on a page or in a sheet. IDs come without the `dp-` that all of ours have.
 
 use super::*;
+use byo_kit::tr;
 
 impl Pages {
     pub(crate) fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
@@ -54,7 +55,7 @@ impl Pages {
                     return false;
                 }
                 let props = [val("ask", value)];
-                let title = "Can’t change when the passphrase is asked for";
+                let title = tr!("Can’t change when the passphrase is asked for");
                 self.ask(LINK, "remote-access", &props, Asked::Other(title));
             }
             "lasts" => {
@@ -208,7 +209,7 @@ impl Pages {
             let Some(help) = self.model.help.get(at).map(|h| h.id.clone()) else {
                 return false;
             };
-            let title = "Can’t stop the session";
+            let title = tr!("Can’t stop the session");
             self.ask(
                 LINK,
                 "end-help",

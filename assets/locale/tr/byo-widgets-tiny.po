@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "New Moon"
+msgstr "Yeni Ay"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Crescent"
+msgstr "Büyüyen Hilal"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "First Quarter"
+msgstr "İlk Dördün"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Gibbous"
+msgstr "Büyüyen Şişkin Ay"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full Moon"
+msgstr "Dolunay"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Gibbous"
+msgstr "Küçülen Şişkin Ay"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Last Quarter"
+msgstr "Son Dördün"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Crescent"
+msgstr "Küçülen Hilal"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "{share} illuminated"
+msgstr "{share} aydınlık"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full moon in {count} day"
+msgid_plural "Full moon in {count} days"
+msgstr[0] "Dolunaya {count} gün var"
+msgstr[1] "Dolunaya {count} gün var"
+
+#: services/widgets/tiny/src/photo.rs
+msgid "No Photos"
+msgstr "Fotoğraf Yok"
+
+#. Counts down a time and then rings
+#: services/widgets/tiny/src/timer.rs
+msgid "Timer"
+msgstr "Zamanlayıcı"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "The timer for {count} minute has ended."
+msgid_plural "The timer for {count} minutes has ended."
+msgstr[0] "{count} dakikalık zamanlayıcı sona erdi."
+msgstr[1] "{count} dakikalık zamanlayıcı sona erdi."
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Time’s Up"
+msgstr "Süre Doldu"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Start Again"
+msgstr "Yeniden Başlat"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Button {number, number}"
+msgstr "Düğme {number, number}"
+
+#: services/widgets/tiny/src/timer.rs
+msgctxt "minutes"
+msgid "min"
+msgstr "dk"
+
+#: services/widgets/tiny/src/word.rs
+msgid "WORD OF THE DAY"
+msgstr "GÜNÜN SÖZCÜĞÜ"
+
+#: services/widgets/tiny/src/word.rs
+msgid "Get a dictionary in the app Dictionary to see what it means."
+msgstr "Anlamını görmek için Sözlük uygulamasında bir sözlük edinin."

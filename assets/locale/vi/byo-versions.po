@@ -1,0 +1,230 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "Đây không phải là tệp."
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "tác giả không xác định"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} – Phiên bản"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "Phiên bản"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "Duyệt các phiên bản"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "Khôi phục bản sao"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "Khôi phục"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "Chỉ hiển thị {count} phiên bản gần nhất."
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "Phiên bản hiện tại"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "Chưa commit"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "Không có mô tả"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "Đổi tên từ “{name}”"
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state} từ “{name}”"
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "Nội dung không thay đổi"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "Không thể hiển thị các thay đổi trong tệp này."
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "Tệp đã bị xóa trong phiên bản này."
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "Tất cả các mục trong thư mục này đều mới."
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "Thay đổi từ commit gần nhất"
+
+#. A noun: what was changed in a file
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "Thay đổi"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "Dòng {number}"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "{count} dòng khác không được hiển thị"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "Chưa chọn mục nào"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "Không có thay đổi"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "Tất cả thay đổi trong “{name}” đã được commit."
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "Không có phiên bản"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "“{name}” chưa được commit."
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "Phiên bản không khả dụng"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "Tệp đã thay đổi trong lúc đó. Hãy thử lại."
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Bạn không có quyền thay đổi thư mục này."
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "Đĩa này chỉ cho phép đọc."
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "Không đủ dung lượng trên đĩa."
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "Thư mục không còn tồn tại."
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "Không thể lưu tệp: {error}"
+
+#. The state of a file that differs from the last version
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "Đã sửa đổi"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "Không được theo dõi"
+
+#. The state of a file
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "Đã đổi tên"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Deleted"
+msgstr "Đã xóa"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Added"
+msgstr "Đã thêm"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "Xung đột"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "Mục này không thuộc hệ thống quản lý phiên bản."
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "{app} chưa được cài đặt."
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "Cần có {app} {version} trở lên."
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "Thư mục này thuộc về người dùng khác nên Git không tin cậy."
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "Lịch sử phiên bản mất quá nhiều thời gian để tải."
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "Phiên bản này quá lớn để hiển thị."
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "Nội dung của phiên bản này được lưu trên máy chủ, không phải trên máy tính này."
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "Không thể đọc lịch sử phiên bản."
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "Thay thế “{name}” bằng một phiên bản trước?"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "Phiên bản của {author} từ {day} sẽ thay thế phiên bản hiện tại, các thay đổi chưa commit của phiên bản hiện tại sẽ bị mất. Bạn không thể hoàn tác tác vụ này."
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "Phiên bản của {author} từ {day} sẽ thay thế phiên bản hiện tại. Phiên bản hiện tại vẫn có trong lịch sử phiên bản."
+
+#. The file is as it was in an older version
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "Đã khôi phục"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "Đã lưu dưới tên “{name}”"
+
+#~ msgid "Deleted"
+#~ msgstr "Đã xóa"
+
+#~ msgid "Added"
+#~ msgstr "Đã thêm"

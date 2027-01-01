@@ -1,0 +1,94 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "Installationen avbröts."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "Paketet installerades inte eftersom systemet inte litar på dess signatur."
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "Paketet kräver att du godkänner en licens. Installera det i en terminal i stället."
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit rapporterade ett okänt fel."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "Paketet installerades inte eftersom det skulle ta bort ”{name}”."
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "Läser paketkällorna"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "Hämtar"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "Installerar"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "Löser beroenden"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "Kontrollerar signaturer"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "Väntar på att en annan installation ska bli klar"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "Väntar på ditt lösenord"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} paket"
+msgstr[1] "{count} paket"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} paket, {size}"
+msgstr[1] "{count} paket, {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit svarar inte: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit avslutades oväntat."
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr "”{name}” hittades inte i systemets paketkällor."
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "Det går inte att ansluta till systemets D-Bus: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "En app"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "Lösenord"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "”{name}” hittades inte i systemets paketkällor. Uppdatera källorna och försök igen."

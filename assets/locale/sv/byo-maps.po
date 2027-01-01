@@ -1,0 +1,985 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "Tillåtet"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "Ingen server har angetts för detta i inställningarna"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "Hämtar vägbeskrivning …"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "Inget skickades"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}, en server som drivs av OpenStreetMap Foundation"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}, en server som drivs av FOSSGIS, en tysk OpenStreetMap-förening. Den loggar förfrågningar"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "Vill du söka online?"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "Vill du hämta vägbeskrivningar online?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "”{text}” skickas till {server}. Inget skickas förrän du godkänner det."
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "”{text}” och ungefär vilken del av kartan du visar skickas till {server}. Inget skickas förrän du godkänner det."
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "Den exakta platsen skickas till {server}. Inget skickas förrän du godkänner det."
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "Den exakta startpunkten och destinationen skickas till {server}. Inget skickas förrän du godkänner det."
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "Den exakta platsen för {count} ställe skickas till {server}. Inget skickas förrän du godkänner det."
+msgstr[1] "De exakta platserna för alla {count} ställen skickas till {server}. Inget skickas förrän du godkänner det."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "Om du godkänner det skickas även senare sökningar till servern, och den exakta platsen för ”Vad finns här?”. Varje förfrågan innehåller dina språk, kartans del i hela grader, appens namn och datorns IP-adress. Inget skickas medan du skriver."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "Om du godkänner det skickas även platserna för senare vägbeskrivningar till servern. Varje förfrågan innehåller hur du reser, appens namn och datorns IP-adress. Platsernas namn skickas inte."
+
+#: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Sök"
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "Hämta vägbeskrivning"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Lägg till i favoriter"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "Rensa senaste platser"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "Kopiera länk"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "Kopiera koordinater"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "Visa hela världen"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "Luta mer"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "Luta mindre"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "Återställ rotation och lutning"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "Kartstil"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "Intressanta platser"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "Mörk karta"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "Byggnader"
+
+#. Names of places on the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "Etiketter"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "Vänd på rutten"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "Lägg till stopp"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "Starta navigering"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "Nästa steg"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "Föregående steg"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "Nuvarande plats"
+
+#. The ordinary look of the map, next to “Quiet”
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Standard"
+msgstr "Standard"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Quiet"
+msgstr "Dämpad"
+
+#. A style of the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "Klassisk"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "Få"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "Automatiskt"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "Kartor"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "Sidofält"
+
+#. Adds this to the favorites, or removes it
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "Favorit"
+
+#. How to get to a place, a route
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "Vägbeskrivning"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "Sök efter en plats eller adress"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "Dina favoritplatser visas här"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "Platser som du har sökt efter visas här"
+
+#: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr "Senaste platser"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Ta bort från favoriter"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "From"
+msgstr "Från"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "To"
+msgstr "Till"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "Stopp"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "Via {roads}"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "Vägbeskrivning från OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "Rapportera ett kartproblem"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "Starta"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "Nu"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "Om {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "Efter {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "Sedan: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "Steg {number} av {count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "Nästa"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "Ny rutt härifrån"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "Avsluta navigering"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "Kompass"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "Vad finns här?"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "Vägbeskrivning härifrån"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "Lägg till stopp här"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "Vägbeskrivning hit"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "Din plats är inte tillgänglig. Använd Nästa och Tillbaka för att gå igenom stegen."
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "Din plats är bara ungefärlig"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "Du har lämnat rutten"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "Servern skickade ett ogiltigt svar"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "Dina platser kan inte sparas"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} fot"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} mi"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} tim"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} tim {minutes} min"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "Kartservern kan inte nås"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "Kartservern är upptagen"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "Kartservern nekade appen åtkomst"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "Din plats är inte tillgänglig för appen på det här systemet"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "Din plats kan inte fastställas"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "Appen har inte tillåtelse att använda din plats"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "GeoClue krävs för att hitta din plats, men är inte installerat eller fungerar inte"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "Standardkartan är inte tillgänglig, så den klassiska kartan visas"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "Sedan {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "Hittar din plats …"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "Ändra panelens storlek"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "Förfrågan kan inte skickas"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "Kilometer"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "Engelska mil"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "Flytta kartan"
+
+#. What the mouse wheel does: “Move the map” or “Zoom”
+#: apps/maps/src/settings.rs
+msgctxt "button"
+msgid "Zoom"
+msgstr "Zooma"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "Fråga först"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "Karta"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "Kartstil"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap kan se vilka platser du visar. Med Klassisk kan OpenStreetMap Foundation se dem."
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "Mörk karta"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "Intressanta platser"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "”Få” visar stationer, sjukhus och sevärdheter"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "Visas vid inzoomning"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "Avstånd"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "Rullningshjul"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "Rullning med Ctrl zoomar alltid"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "Cachens storlek"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "Platser som du har visat tidigare läses in snabbare"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "Sökning online"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "Skickar dina sökningar till en server"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "Vägbeskrivningar online"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "Skickar exakta platser till en server"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "Flygplats"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "Flygfält"
+
+#. A railway or bus station on the map
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "Station"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "Busstation"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "Färja"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "Sjukhus"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "Museum"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "Slott"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "Monument"
+
+#. A sight for tourists, on a map
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "Sevärdhet"
+
+#. A place on the map with a nice view
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "Utsiktsplats"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "Stadion"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "Teater"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "Berg"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "Busshållplats"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "Spårvagnshållplats"
+
+#: apps/maps/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "Bibliotek"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "Myndighetsbyggnad"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "Gudstjänstlokal"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "Skola"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "Polis"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "Brandstation"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "Apotek"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "Läkare"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "Biograf"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "Konstgalleri"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "Hotell"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "Restaurang"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "Kafé"
+
+#. A place where people drink, on a map
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "Bar"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "Mataffär"
+
+#. A kind of place on the map
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "Butik"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "Postkontor"
+
+#. A bank for money, on a map
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "Bank"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "Bensinstation"
+
+#. A kind of place on the map: where cars can park
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "Parkering"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "Sport"
+
+#. A swimming pool on the map
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "Bad"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "Lekplats"
+
+#. The verb: go by car
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "Kör"
+
+#. The verb: go by bicycle
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "Cykla"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "Gå"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction} mot {places}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "Framme vid stopp {stop}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "Framme vid målet"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "Framme vid målet på vänster sida"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "Framme vid målet på höger sida"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "Ta färjan"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "Ta färjan ”{road}”"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "Lämna färjan"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "Lämna färjan och kör in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "Led cykeln"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "Led cykeln på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "Gör en U-sväng"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "Gör en U-sväng in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "Fortsätt rakt fram"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "Fortsätt rakt fram på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "Sväng svagt åt vänster"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "Sväng svagt åt vänster in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "Sväng svagt åt höger"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "Sväng svagt åt höger in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "Sväng skarpt åt vänster"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "Sväng skarpt åt vänster in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "Sväng skarpt åt höger"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "Sväng skarpt åt höger in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "Sväng vänster"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "Sväng vänster in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "Sväng höger"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "Sväng höger in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "Starta på {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "Vid rondellen"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "Vid rondellen {name}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "Ta avfart {exit} i rondellen"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "Ta avfart {exit} i rondellen in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "Ta avfart {exit} i rondellen {name}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "Ta avfart {exit} i rondellen {name} in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "Lämna rondellen"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "Lämna rondellen in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "Sväng vänster i rondellen"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "Sväng vänster i rondellen in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "Sväng höger i rondellen"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "Sväng höger i rondellen in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "Gör en U-sväng i rondellen"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "Gör en U-sväng i rondellen in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "Fortsätt rakt fram i rondellen"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "Fortsätt rakt fram i rondellen in på {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "road"
+msgid "Merge"
+msgstr "Kör in i trafiken"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "Kör in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "Ta påfarten"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "Ta påfarten in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "Ta avfarten"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "Ta avfarten in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "Ta avfart {number}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "Ta avfart {number} in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "Håll till vänster"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "Håll till vänster in på {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "Håll till höger"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "Håll till höger in på {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "Fortsätt"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "Fortsätt på {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "Sväng vänster vid vägens slut"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "Sväng vänster in på {road} vid vägens slut"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "Sväng höger vid vägens slut"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "Sväng höger in på {road} vid vägens slut"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "Ingen rutt hittades"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "Rutten är för lång för servern"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "Serveradressen är inte krypterad"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "Servern kan inte nås"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "Servern finns inte längre på den här adressen"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "Servern nekade appen åtkomst"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "Servern är upptagen. Försök igen senare."
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "Servern rapporterade ett fel ({status})"
+
+#~ msgid "Standard"
+#~ msgstr "Standard"
+
+#~ msgid "From"
+#~ msgstr "Från"
+
+#~ msgid "Zoom"
+#~ msgstr "Zooma"
+
+#~ msgid "Library"
+#~ msgstr "Bibliotek"
+
+#~ msgid "Quiet"
+#~ msgstr "Lugn"
+
+#~ msgid "To"
+#~ msgstr "Till"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap kan se vilka platser du visar. Med Klassisk kan OpenStreetMap Foundation göra det"
+
+#~ msgid "Merge"
+#~ msgstr "Slå ihop"

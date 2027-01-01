@@ -276,7 +276,7 @@ fn folders_in_the_dock() {
     t.send("+opener apps:opener !resize 0 bar width=1000 height=100");
     let out = t.send("!click 0 stack-0 client-x=980 button=0");
     has(&out, "+file-view stack-view path=\"/x/Downloads\"");
-    has(&out, "left-[532px]");
+    has(&out, "start-[532px]");
     assert!(!t.send("!pointerdown 0 stack-panel").contains("-view stack"));
     let out = t.send("!open 0 stack-view path=/x/Downloads/a.png from=\"1 2 3 4\"");
     has(
@@ -515,13 +515,13 @@ fn panels_come_out_of_the_dock() {
     let mut t = start();
     t.send("!resize 0 bar width=1000 height=800");
     let out = t.send("!activate 0 key seat=c:s");
-    has(&out, "exit=\"translate-x-[");
+    has(&out, "exit=\"translate-start-[");
     t.launcher.stacks = vec!["/x/Downloads".into()];
     let out = t.send("!click 0 stack-0 client-x=500 button=0");
     // Right above its place, and from the middle of the icons
     has(
         &out,
-        "enter=\"translate-x-[0px] translate-y-[238px] scale-[0.1] opacity-0\"",
+        "enter=\"translate-start-[0px] translate-y-[238px] scale-[0.1] opacity-0\"",
     );
 }
 
@@ -588,19 +588,19 @@ fn apps_get_another_place() {
 
     let out = t.drag(&f, 60.0, 5.0);
     has(&out, "+drag carried types=application/x-byo-dock-item");
-    has(&out, "translate-x=56 ");
-    has(&out, "translate-x=-56 ");
+    has(&out, "translate-start=56 ");
+    has(&out, "translate-start=-56 ");
     assert_eq!(t.dock(), "f0 a0 b0");
     // What another seat does isn't about it.
     let out = t.send(&format!("!pointermove 0 {f} client-x=900 seat=c:other"));
-    assert!(!out.contains("translate-x"), "{out}");
+    assert!(!out.contains("translate-start"), "{out}");
     let out = t.send(&format!(
         "!pointerup 0 {f} client-x=560 client-y=705 seat=c:s"
     ));
     has(&out, "-drag carried");
     has(&out, ".set dock-apps value=\"a\\nf\" type=list");
     has(&out, "+dock-entry entry-0 name=a label=Alpha order=0");
-    assert!(!out.contains("translate-x"), "{out}");
+    assert!(!out.contains("translate-start"), "{out}");
     assert_eq!(t.dock(), "a0 f0 b0");
     assert!(!t.send(&click).contains("?launch"));
 
@@ -614,7 +614,7 @@ fn apps_get_another_place() {
     // The escape key, and somewhere else
     t.drag(&a, 60.0, 0.0);
     let out = t.send("!dragend 0 carried");
-    has(&out, "translate-x=0 ");
+    has(&out, "translate-start=0 ");
     t.drag(&a, 60.0, -200.0);
     let out = t.send(&format!(
         "!pointerup 0 {a} client-x=560 client-y=500 seat=c:s"
@@ -729,7 +729,7 @@ fn a_taskbar_instead_of_the_dock() {
     has(&out, "-view slot-all");
     has(
         &out,
-        "+view tasks class=\"absolute left-0 bottom-0 w-full h-[40px] skin-taskbar\"",
+        "+view tasks class=\"absolute dir-auto left-0 bottom-0 w-full h-[40px] skin-taskbar\"",
     );
     has(&out, "+view all class=");
     has(&out, "content=One");
@@ -781,7 +781,7 @@ fn the_end_of_the_taskbar_is_for_others() {
     let out = t.send("!change 1 dock-position value=bottom");
     assert!(!out.contains("status-area"), "it is there already: {out}");
     let out = t.send("!resize 0 status-place width=200 height=40");
-    has(&out, "left=764");
+    has(&out, "start=764");
     // It stays while something there is open, and says if something else is pressed.
     t.send("!activate 0 key");
     let out = t.send(".hold launcher:status on=true seat=c:s");
@@ -865,7 +865,7 @@ fn buttons_of_windows() {
     // They can be put in another order.
     let out = t.drag(&format!("task-{one}"), 200.0, 5.0);
     has(&out, "+drag carried");
-    has(&out, "translate-x=-183");
+    has(&out, "translate-start=-183");
     t.send(&format!(
         "!pointerup 0 task-{one} client-x=700 client-y=705 seat=c:s"
     ));

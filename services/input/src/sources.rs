@@ -7,6 +7,7 @@ use crate::korean::Korean;
 use crate::pinyin::Pinyin;
 use crate::words::Words;
 use crate::zhuyin::Zhuyin;
+use byo_kit::{tr, tr_later};
 
 /// A dictionary that has to be downloaded
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -18,8 +19,9 @@ pub enum Needs {
 impl Needs {
     pub fn name(self) -> &'static str {
         match self {
-            Self::Japanese => "Japanese",
-            Self::Chinese => "Chinese",
+            // Translators: Shown as “The Japanese dictionary isn’t installed”, and in lists
+            Self::Japanese => tr!("Japanese"),
+            Self::Chinese => tr!("Chinese"),
         }
     }
 
@@ -52,43 +54,43 @@ pub static SOURCES: [Source; 8] = [
     },
     Source {
         id: "us-international",
-        name: "U.S. International",
+        name: tr_later!("U.S. International"),
         lang: "",
         needs: None,
     },
     Source {
         id: "korean",
-        name: "Korean (2-Set)",
+        name: tr_later!("Korean (2-Set)"),
         lang: "ko",
         needs: None,
     },
     Source {
         id: "korean-3",
-        name: "Korean (3-Set)",
+        name: tr_later!("Korean (3-Set)"),
         lang: "ko",
         needs: None,
     },
     Source {
         id: "japanese",
-        name: "Japanese",
+        name: tr_later!("Japanese"),
         lang: "ja",
         needs: Some(Needs::Japanese),
     },
     Source {
         id: "pinyin",
-        name: "Chinese, Simplified (Pinyin)",
+        name: tr_later!("Chinese, Simplified (Pinyin)"),
         lang: "zh-Hans",
         needs: Some(Needs::Chinese),
     },
     Source {
         id: "pinyin-traditional",
-        name: "Chinese, Traditional (Pinyin)",
+        name: tr_later!("Chinese, Traditional (Pinyin)"),
         lang: "zh-Hant",
         needs: Some(Needs::Chinese),
     },
     Source {
         id: "zhuyin",
-        name: "Chinese, Traditional (Zhuyin)",
+        name: tr_later!("Chinese, Traditional (Zhuyin)"),
         lang: "zh-Hant",
         needs: Some(Needs::Chinese),
     },

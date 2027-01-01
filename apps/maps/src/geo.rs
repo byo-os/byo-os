@@ -3,6 +3,8 @@
 //! The map is a square, as everyone does it on the web (EPSG:3857): 0 to 1 from the left to the
 //! right and from the top to the bottom. Further to the right or left it repeats.
 
+use byo_kit::formats;
+use byo_kit::tr;
 use std::f64::consts::{PI, TAU};
 
 /// How large the whole world is without zoom, in pixels
@@ -420,18 +422,23 @@ const FOOT: f64 = 0.3048;
 
 /// How far something is, for people
 pub fn distance(meters: f64, is_imperial: bool) -> String {
-    let (large, small, name, small_name, limit) = match is_imperial {
-        true => (MILE, FOOT, "mi", "ft", 0.1 * MILE),
-        false => (1000.0, 1.0, "km", "m", 1000.0),
+    let (large, small, limit) = match is_imperial {
+        true => (MILE, FOOT, 0.1 * MILE),
+        false => (1000.0, 1.0, 1000.0),
     };
     if meters < limit {
         let step = if meters / small < 100.0 { 5.0 } else { 10.0 };
-        let shown = (meters / small / step).round() * step;
-        return format!("{shown:.0} {small_name}");
+        let length = formats::number((meters / small / step).round() * step, 0);
+        return match is_imperial {
+            true => tr!("{length} ft", length),
+            false => tr!("{length} m", length),
+        };
     }
-    match meters / large {
-        far if far < 10.0 => format!("{far:.1} {name}"),
-        far => format!("{far:.0} {name}"),
+    let far = meters / large;
+    let length = formats::fixed(far, if far < 10.0 { 1 } else { 0 });
+    match is_imperial {
+        true => tr!("{length} mi", length),
+        false => tr!("{length} km", length),
     }
 }
 
@@ -439,9 +446,9 @@ pub fn distance(meters: f64, is_imperial: bool) -> String {
 pub fn duration(seconds: f64) -> String {
     let minutes = (seconds / 60.0).round().max(1.0) as u64;
     match (minutes / 60, minutes % 60) {
-        (0, minutes) => format!("{minutes} min"),
-        (hours, 0) => format!("{hours} h"),
-        (hours, minutes) => format!("{hours} h {minutes} min"),
+        (0, minutes) => tr!("{minutes} min", minutes),
+        (hours, 0) => tr!("{hours} h", hours),
+        (hours, minutes) => tr!("{hours} h {minutes} min", hours, minutes),
     }
 }
 

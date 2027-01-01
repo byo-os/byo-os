@@ -8,6 +8,7 @@ use byo_kit::linked::Device;
 use byo_kit::out::{SharedOut, clean, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 
 use crate::arm::{Arm, Heard, State};
 use crate::cross::{Crossing, FARTHEST, Pushed, Ready};
@@ -544,9 +545,10 @@ impl Service {
         page.put_with("view", "grab", &props, |page| {
             let class = "flex-row items-center gap-2 px-3 py-1.5 rounded-full bg-raised border border-line shadow-lg";
             page.view("grab-note", class, |page| {
-                page.text("grab-name", &format!("Controlling “{name}”"), "text-sm text-fg");
+                page.text("grab-name", &tr!("Controlling “{name}”", name), "text-sm text-fg");
                 let keys = style.show("Control+Alt+Meta+Backspace");
-                page.text("grab-keys", &format!("{keys} to stop"), "text-sm text-fg-muted");
+                // Translators: {keys} is a keyboard shortcut
+                page.text("grab-keys", &tr!("{keys} to stop", keys), "text-sm text-fg-muted");
             });
         });
         page.focus("grab", "");
@@ -578,7 +580,8 @@ impl Service {
     /// What others do here now
     fn signs(&self) -> Vec<String> {
         let control = self.guests.who();
-        let control = control.map(|who| format!("“{}” is controlling this device", who.name));
+        let control =
+            control.map(|who| tr!("“{device}” is controlling this device", device = who.name));
         control.into_iter().chain(self.sounds.signs()).collect()
     }
 
@@ -595,7 +598,7 @@ impl Service {
                     page.put("menu-item", &format!("sign-{i}"), &props);
                 }
                 page.put("menu-item", "sign-line", &[val("type", "separator")]);
-                page.put("menu-item", "stop", &[val("label", "Stop")]);
+                page.put("menu-item", "stop", &[val("label", tr!("Stop"))]);
             });
         });
     }
@@ -829,7 +832,7 @@ impl Service {
             let screen = screens.find(|s| s.key() == neighbor.of && s.of.is_none());
             let mut props = vec![
                 val("device", neighbor.device.as_str()),
-                val("name", name.unwrap_or_else(|| "Unknown Device".into())),
+                val("name", name.unwrap_or_else(|| tr!("Unknown Device").into())),
                 val("side", neighbor.side.name()),
                 val("offset", neighbor.offset.to_string()),
                 val("width", width.to_string()),
@@ -894,24 +897,28 @@ impl Service {
         let stranger = self.guests.who().filter(|who| !who.is_own);
         if let Some(who) = stranger.filter(|_| is_there && !was_there) {
             let body = match who.person.is_empty() {
-                true => format!("“{}” is using the pointer and keyboard.", who.name),
+                true => tr!(
+                    "“{device}” is using the pointer and keyboard.",
+                    device = who.name
+                ),
                 false => {
                     let person = clean(&who.person, 60);
-                    format!(
-                        "{person} is using the pointer and keyboard with “{}”.",
-                        who.name
+                    tr!(
+                        "{person} is using the pointer and keyboard with “{device}”.",
+                        person,
+                        device = who.name
                     )
                 }
             };
             let note = [
-                val("app", "Trackpad"),
+                val("app", tr!("Trackpad")),
                 val("app-id", APP),
-                val("summary", "This device is being controlled"),
+                val("summary", tr!("This device is being controlled")),
                 val("body", body),
                 flag("transient"),
             ];
             page.put_with("notification", "note", &note, |page| {
-                page.put("action", "stop-now", &[val("label", "Stop")]);
+                page.put("action", "stop-now", &[val("label", tr!("Stop"))]);
             });
         } else if was_there && !is_there {
             page.remove("notification", "note");

@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "השמעה"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "ניגון או השהיה"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "דילוג 10 שניות קדימה"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "דילוג 10 שניות לאחור"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "מהר יותר"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "לאט יותר"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "מהירות רגילה"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "השמעה חוזרת"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "רשימת השמעה"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "פתחו סרטונים או מוזיקה כדי לנגן אותם"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "שמע"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "כתוביות"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "הגברת עוצמת השמע"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "הנמכת עוצמת השמע"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "נגן"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "סרטונים ומוזיקה"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "ניגון אוטומטי של הקובץ הבא"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "התאמת גודל החלון לסרטון"

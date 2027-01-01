@@ -6,6 +6,7 @@
 use std::time::Duration;
 
 use byo_kit::web::{Curl, Fetch, Hosts, Request};
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::dns;
 use crate::net::{Security, Server};
@@ -54,7 +55,9 @@ const NONE: Provider = Provider {
     is_impossible: false,
 };
 
-const TURN_ON: &str = "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website.";
+const TURN_ON: &str = tr_later!(
+    "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+);
 
 const PROVIDERS: [Provider; 14] = [
     Provider {
@@ -63,8 +66,10 @@ const PROVIDERS: [Provider; 14] = [
         exchanges: &["google.com", "googlemail.com"],
         imap: "imap.gmail.com",
         smtp: ("smtp.gmail.com", 465),
-        note: "Google requires an app password instead of your usual password. To create one, you \
-               need 2-Step Verification.",
+        note: tr_later!(
+            "Google requires an app password instead of your usual password. To create one, you \
+               need 2-Step Verification."
+        ),
         help: "https://myaccount.google.com/apppasswords",
         ..NONE
     },
@@ -74,7 +79,7 @@ const PROVIDERS: [Provider; 14] = [
         exchanges: &["icloud.com"],
         imap: "imap.mail.me.com",
         smtp: ("smtp.mail.me.com", 587),
-        note: "Apple requires an app-specific password instead of your usual password.",
+        note: tr_later!("Apple requires an app-specific password instead of your usual password."),
         help: "https://support.apple.com/102654",
         ..NONE
     },
@@ -92,8 +97,10 @@ const PROVIDERS: [Provider; 14] = [
         exchanges: &["outlook.com"],
         imap: "outlook.office365.com",
         smtp: ("smtp.office365.com", 587),
-        note: "Microsoft accepts only apps that are registered with it, and no passwords from \
-               others. Mail isn’t registered.",
+        note: tr_later!(
+            "Microsoft accepts only apps that are registered with it, and no passwords from \
+               others. Mail isn’t registered."
+        ),
         is_impossible: true,
         ..NONE
     },
@@ -112,8 +119,10 @@ const PROVIDERS: [Provider; 14] = [
         exchanges: &["yahoodns.net"],
         imap: "imap.mail.yahoo.com",
         smtp: ("smtp.mail.yahoo.com", 465),
-        note: "Yahoo requires an app password instead of your usual password. Create one in your \
-               account settings.",
+        note: tr_later!(
+            "Yahoo requires an app password instead of your usual password. Create one in your \
+               account settings."
+        ),
         help: "https://help.yahoo.com/kb/SLN15241.html",
         ..NONE
     },
@@ -122,8 +131,10 @@ const PROVIDERS: [Provider; 14] = [
         domains: &["aol.com"],
         imap: "imap.aol.com",
         smtp: ("smtp.aol.com", 465),
-        note: "AOL requires an app password instead of your usual password. Create one in your \
-               account settings.",
+        note: tr_later!(
+            "AOL requires an app password instead of your usual password. Create one in your \
+               account settings."
+        ),
         ..NONE
     },
     Provider {
@@ -132,7 +143,9 @@ const PROVIDERS: [Provider; 14] = [
         exchanges: &["messagingengine.com"],
         imap: "imap.fastmail.com",
         smtp: ("smtp.fastmail.com", 465),
-        note: "Fastmail requires an app password instead of your usual password. Create one in its settings.",
+        note: tr_later!(
+            "Fastmail requires an app password instead of your usual password. Create one in its settings."
+        ),
         ..NONE
     },
     Provider {
@@ -180,7 +193,9 @@ const PROVIDERS: [Provider; 14] = [
         domains: &["t-online.de", "magenta.de"],
         imap: "secureimap.t-online.de",
         smtp: ("securesmtp.t-online.de", 465),
-        note: "T-Online requires its separate password for email apps, which you can set in the customer center.",
+        note: tr_later!(
+            "T-Online requires its separate password for email apps, which you can set in the customer center."
+        ),
         ..NONE
     },
     Provider {
@@ -195,8 +210,10 @@ const PROVIDERS: [Provider; 14] = [
         name: "Proton Mail",
         domains: &["proton.me", "protonmail.com", "pm.me"],
         exchanges: &["protonmail.ch"],
-        note: "Other apps can connect only through Proton Mail Bridge. If it’s running on this \
-               computer, enter the servers and password that it shows.",
+        note: tr_later!(
+            "Other apps can connect only through Proton Mail Bridge. If it’s running on this \
+               computer, enter the servers and password that it shows."
+        ),
         ..NONE
     },
 ];
@@ -216,7 +233,7 @@ impl Provider {
             smtp: secure(self.smtp.0, self.smtp.1),
             name: address.to_owned(),
             provider: self.name.into(),
-            note: self.note.into(),
+            note: tr_now!(self.note).into(),
             help: self.help.into(),
             source: "list",
             is_impossible: self.is_impossible,
@@ -306,7 +323,7 @@ fn read_config(data: &[u8], address: &str) -> Option<Found> {
         provider: crate::codec::line(label, 60),
         note: match takes {
             true => String::new(),
-            false => "This provider may not allow sign-in with a password.".into(),
+            false => tr!("This provider may not allow sign-in with a password.").into(),
         },
         source: "provider",
         ..Found::default()

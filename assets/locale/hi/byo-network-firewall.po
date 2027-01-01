@@ -1,0 +1,187 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/network-firewall/src/ask.rs
+msgid "Sending mail"
+msgstr "मेल भेजना"
+
+#: services/network-firewall/src/ask.rs
+msgctxt "port"
+msgid "Time"
+msgstr "समय"
+
+#: services/network-firewall/src/ask.rs
+msgid "Encrypted DNS"
+msgstr "एन्क्रिप्ट किया गया DNS"
+
+#: services/network-firewall/src/ask.rs
+msgid "{protocol} port {number}"
+msgstr "{protocol} पोर्ट {number}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow an unknown program to connect to {to}?"
+msgstr "किसी अज्ञात प्रोग्राम को {to} से कनेक्ट करने की अनुमति दें?"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow “{name}” to connect to {to}?"
+msgstr "“{name}” को {to} से कनेक्ट करने की अनुमति दें?"
+
+#. How long an answer counts: only this time
+#: services/network-firewall/src/ask.rs
+msgid "Once"
+msgstr "एक बार"
+
+#: services/network-firewall/src/ask.rs
+msgid "Until restart"
+msgstr "रीस्टार्ट होने तक"
+
+#: services/network-firewall/src/ask.rs
+msgid "Only connections to {to}"
+msgstr "सिर्फ़ {to} से कनेक्शन"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allowed if you don’t answer"
+msgstr "जवाब न देने पर अनुमति दी जाती है"
+
+#: services/network-firewall/src/ask.rs
+msgid "Denied if you don’t answer"
+msgstr "जवाब न देने पर अनुमति नहीं दी जाती"
+
+#: services/network-firewall/src/ask.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "{count} और अनुरोध"
+msgstr[1] "{count} और अनुरोध"
+
+#: services/network-firewall/src/ask.rs
+msgid "Deny"
+msgstr "अनुमति न दें"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld isn’t responding."
+msgstr "firewalld जवाब नहीं दे रहा है।"
+
+#: services/network-firewall/src/firewalld.rs
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "An administrator password is required."
+msgstr "ऐडमिनिस्ट्रेटर का पासवर्ड ज़रूरी है।"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld doesn’t know this service."
+msgstr "firewalld इस सेवा को नहीं जानता।"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "This port isn’t valid."
+msgstr "यह पोर्ट मान्य नहीं है।"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld can’t do this."
+msgstr "firewalld यह नहीं कर सकता।"
+
+#: services/network-firewall/src/incoming.rs
+msgid "This system doesn’t use systemd."
+msgstr "यह सिस्टम systemd का उपयोग नहीं करता।"
+
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "Unknown error"
+msgstr "अज्ञात त्रुटि"
+
+#: services/network-firewall/src/incoming.rs
+msgid "Use System Settings to change the firewall."
+msgstr "फ़ायरवॉल बदलने के लिए System Settings का उपयोग करें।"
+
+#: services/network-firewall/src/incoming.rs
+msgid "OpenSnitch isn’t installed."
+msgstr "OpenSnitch इंस्टॉल नहीं है।"
+
+#: services/network-firewall/src/mac.rs
+msgid "System Settings couldn’t be opened."
+msgstr "System Settings नहीं खोला जा सका।"
+
+#: services/network-firewall/src/main.rs
+msgid "This zone doesn’t exist."
+msgstr "यह ज़ोन मौजूद नहीं है।"
+
+#: services/network-firewall/src/main.rs
+msgid "This rule doesn’t exist anymore."
+msgstr "यह नियम अब मौजूद नहीं है।"
+
+#: services/network-firewall/src/main.rs
+msgid "“{typed}” isn’t a known service or port."
+msgstr "“{typed}” कोई जानी-पहचानी सेवा या पोर्ट नहीं है।"
+
+#: services/network-firewall/src/main.rs
+msgid "Another installation is in progress."
+msgstr "दूसरा इंस्टॉलेशन चल रहा है।"
+
+#: services/network-firewall/src/main.rs
+msgid "OpenSnitch isn’t running."
+msgstr "OpenSnitch नहीं चल रहा है।"
+
+#: services/network-firewall/src/main.rs
+msgid "This connection isn’t in the list anymore."
+msgstr "यह कनेक्शन अब सूची में नहीं है।"
+
+#: services/network-firewall/src/main.rs
+msgid "The rule “{name}” blocks this. Turn it off first."
+msgstr "नियम “{name}” इसे ब्लॉक करता है। पहले उसे बंद करें।"
+
+#. these follow the name of an app in a rule for its connections, such as “curl to example.org, on port 443”
+#: services/network-firewall/src/snitch.rs
+msgid "to {data}"
+msgstr "गंतव्य {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to the network {data}"
+msgstr "नेटवर्क {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on port {data}"
+msgstr "पोर्ट {data} पर"
+
+#: services/network-firewall/src/snitch.rs
+msgid "with {protocol}"
+msgstr "{protocol} से"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the command “{data}”"
+msgstr "कमांड “{data}” के लिए"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the user {data}"
+msgstr "यूज़र {data} के लिए"
+
+#: services/network-firewall/src/snitch.rs
+msgid "over {data}"
+msgstr "{data} के ज़रिए"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to hosts that match {data}"
+msgstr "{data} से मेल खाने वाले होस्ट"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on the list {data}"
+msgstr "सूची {data} में मौजूद"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Forwarded: {rule}"
+msgstr "फ़ॉरवर्ड किया गया: {rule}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw isn’t installed."
+msgstr "ufw इंस्टॉल नहीं है।"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw can’t do this."
+msgstr "ufw यह नहीं कर सकता।"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "आपके सिस्टम में यहाँ पासवर्ड पूछने का कोई तरीक़ा नहीं है।"

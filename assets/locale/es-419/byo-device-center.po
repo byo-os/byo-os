@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_419\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "Agregar dispositivo…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "Agregar persona…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "Dispositivo"
+
+#. The verb: shows the files of another device
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "Abrir archivos"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "Abrir terminal"
+
+#. The verb: shows the apps of another device
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "Abrir apps"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "Mostrar pantalla"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "Usar como trackpad y teclado"
+
+#. Makes the other device play a sound so that it can be found
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "Hacer sonar"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "Dispositivo perdido…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "Pantalla completa"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "Este dispositivo"
+
+#. The state of a device
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "Sin confirmar"
+
+#. The state of a device that its owner can’t find
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "Perdido"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "Mis dispositivos"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "Compartidos conmigo"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "Cerca"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "Cuenta…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "Agregar dispositivo"

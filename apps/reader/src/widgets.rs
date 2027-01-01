@@ -2,6 +2,7 @@
 
 use byo::tree::ObjectTree;
 use byo_kit::out::{flag, val};
+use byo_kit::tr;
 use byo_kit::widgets::{Answers, Ask, Draw, Provider, Size, Timeline};
 use byo_kit::{folders, plain};
 
@@ -33,7 +34,7 @@ fn draw(ask: &Ask, books: &[(Entry, State)], cache: &std::path::Path) -> Timelin
                 );
                 page.text(
                     "nothing-text",
-                    "Open a book in Reader",
+                    tr!("Open a book in Reader"),
                     "text-xs text-center text-fg-muted",
                 );
             });

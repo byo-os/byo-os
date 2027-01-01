@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr "คอลเลกชัน BYO/OS"
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr "สถานที่คุ้นตา"
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr "แคลิฟอร์เนีย"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr "รูปภาพตัวอย่าง"
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr "ทะเลทราย"
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr "อวกาศ"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr "ท้องฟ้าและสภาพอากาศ"
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr "ทิวทัศน์อันเงียบสงบ"
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr "สัตว์มีเอกลักษณ์"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "ไม่ทราบผู้สร้าง"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "ภาพประจำวัน"
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "ทิวทัศน์"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "น้ำ"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "ท้องฟ้าและอวกาศ"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "สัตว์เลี้ยงลูกด้วยนม"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "นก"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "เมือง"
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr "สถาปัตยกรรม"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "กลางคืน"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "ติดต่อ {who} ไม่ได้"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} ไม่ว่าง ลองอีกครั้งภายหลัง"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} ปฏิเสธคำขอ ลองอีกครั้งพรุ่งนี้"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} ส่งคำตอบที่ไม่ถูกต้อง"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} ไม่มีรูปภาพอื่นที่พอดีกับหน้าจอนี้"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "ไม่ได้เลือกแหล่งที่มาออนไลน์"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "รูปภาพนี้ไม่ได้เป็นภาพพื้นหลังแล้ว"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "บันทึกรูปภาพไม่ได้: {error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr "ไม่รู้จักแหล่งที่มานี้"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr "รูปภาพไม่อยู่ที่นั่นแล้ว"
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr "มีการเลือกรูปภาพอื่นแล้ว"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "รูปภาพ"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title} โดย {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "สาธารณสมบัติ"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "ไม่ทราบศิลปิน"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "ดอกไม้"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "สัตว์"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "ลัทธิประทับใจ"
+
+#~ msgid "Space"
+#~ msgstr "อวกาศ"
+
+#~ msgid "Architecture"
+#~ msgstr "สถาปัตยกรรม"

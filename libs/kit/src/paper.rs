@@ -11,6 +11,8 @@ use crate::qr::Code;
 
 /// Where lines begin
 pub const LEFT: f64 = 72.0;
+/// About so many letters are in a line of a paragraph.
+const MOST: usize = 88;
 
 /// Those that every program for PDFs has
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -24,7 +26,32 @@ pub enum Font {
 pub struct Paper {
     content: String,
     comments: String,
+    free: f64,
 }
+
+/// Letters of Windows-1252 that have another number in Unicode
+const OTHERS: [(char, u8); 20] = [
+    ('€', 0x80),
+    ('‚', 0x82),
+    ('„', 0x84),
+    ('…', 0x85),
+    ('Š', 0x8a),
+    ('‹', 0x8b),
+    ('Œ', 0x8c),
+    ('Ž', 0x8e),
+    ('‘', 0x91),
+    ('’', 0x92),
+    ('“', 0x93),
+    ('”', 0x94),
+    ('•', 0x95),
+    ('–', 0x96),
+    ('—', 0x97),
+    ('š', 0x9a),
+    ('›', 0x9b),
+    ('œ', 0x9c),
+    ('ž', 0x9e),
+    ('Ÿ', 0x9f),
+];
 
 /// As the text of a PDF, whose fonts know the letters of Windows-1252. `None` if there is one that they don't have.
 fn escaped(text: &str) -> Option<String> {
@@ -36,7 +63,10 @@ fn escaped(text: &str) -> Option<String> {
             '\u{a1}'..='\u{ff}' => {
                 let _ = write!(out, "\\{:03o}", u32::from(c));
             }
-            _ => return None,
+            _ => {
+                let (_, code) = OTHERS.iter().find(|(other, _)| *other == c)?;
+                let _ = write!(out, "\\{code:03o}");
+            }
         }
     }
     Some(out)
@@ -47,21 +77,62 @@ pub fn can_show(text: &str) -> bool {
     escaped(text).is_some()
 }
 
+/// With usual spaces, as the fonts have no others. Not for passwords.
+fn with_spaces(text: &str) -> String {
+    text.replace(['\u{a0}', '\u{202f}'], " ")
+}
+
+/// Do something in the language of the person, or in English if one of these translations has letters that can't be on a page. Half of a page that
+/// someone needs in an emergency would be worse than one in another language.
+pub fn in_words<T>(translations: &[&str], f: impl FnOnce() -> T) -> T {
+    match translations.iter().all(|t| can_show(&with_spaces(t))) {
+        true => f(),
+        false => crate::localized::within("en", f),
+    }
+}
+
+/// Lines that are short enough for a page
+fn in_lines(text: &str) -> Vec<String> {
+    let mut lines = vec![String::new()];
+    for word in text.split(' ') {
+        let line = lines.last_mut().expect("there is always one");
+        if !line.is_empty() && line.chars().count() + word.chars().count() >= MOST {
+            lines.push(word.to_owned());
+            continue;
+        }
+        if !line.is_empty() {
+            line.push(' ');
+        }
+        line.push_str(word);
+    }
+    lines
+}
+
 impl Paper {
-    /// A page with a title at the top, and some lines below it. There is space for others from 640 on, if there are four.
+    /// A page with a title at the top, and some paragraphs below it. There is space for others from [`Self::free`] on.
     pub fn new(title: &str, notes: &[&str]) -> Self {
         let mut paper = Self::default();
         paper.text(Font::Bold, 22, (LEFT, 760.0), title);
-        for (i, note) in notes.iter().enumerate() {
-            let place = (LEFT, 730.0 - i as f64 * 16.0);
-            paper.text(Font::Plain, 11, place, note);
+        paper.free = 730.0;
+        for line in notes.iter().flat_map(|n| in_lines(n)) {
+            paper.text(Font::Plain, 11, (LEFT, paper.free), &line);
+            paper.free -= 15.0;
         }
         paper
     }
 
+    /// The first line that is free below the paragraphs
+    pub fn free(&self) -> f64 {
+        self.free
+    }
+
     /// A line of text. Nothing is written if a character of it can't be, see [`can_show`].
     pub fn text(&mut self, font: Font, size: u32, (x, y): (f64, f64), text: &str) {
-        let Some(text) = escaped(text) else {
+        let text = match font {
+            Font::Fixed => escaped(text),
+            _ => escaped(&with_spaces(text)),
+        };
+        let Some(text) = text else {
             tracing::warn!("a line can't be written on paper");
             return;
         };
@@ -168,7 +239,7 @@ mod tests {
         let pdf = String::from_utf8(paper.pdf()).unwrap();
         assert!(pdf.starts_with("%PDF-1.4\n%words: a b\n1 0 obj\n"));
         assert!(pdf.contains("BT /F1 22 Tf 72 760 Td (Kit) Tj ET\n"));
-        assert!(pdf.contains("BT /F2 11 Tf 72 714 Td (Two) Tj ET\n"));
+        assert!(pdf.contains("BT /F2 11 Tf 72 715 Td (Two) Tj ET\n"));
         assert!(pdf.contains("(a \\(b\\) \\\\ \\374) Tj") && pdf.contains(" re f\n"));
         assert_eq!(pdf.matches(" Tj").count(), 4);
         // Everything is where the table at the end says.

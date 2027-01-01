@@ -10,8 +10,10 @@ use std::time::Instant;
 
 use byo::protocol::Prop;
 use byo_kit::device;
+use byo_kit::mirror;
 use byo_kit::motion::Point;
 use byo_kit::native::Native;
+use byo_kit::tr;
 
 use crate::bars::{Answer, Em, Head, Out};
 use crate::bottom::{Compact, Tabs, Target};
@@ -36,7 +38,7 @@ const MOVES: &str = "motion-safe:transition-all duration-200 ease-out";
 const GONE: u64 = 260;
 
 /// A page over all of it while it moves, and the soft shadow at its edge
-const OVER: &str = "absolute left-0 top-0 w-full";
+const OVER: &str = "absolute start-0 top-0 w-full";
 const SHADOW: &str = "shadow-[-4px_0_24px_rgba(0,0,0,0.18)]";
 
 /// On both sides of the line, so that one doesn't have to hit it exactly
@@ -373,8 +375,8 @@ impl Side {
         let moves = if self.moves { MOVES } else { "" };
         // What is in it doesn't get narrower while it closes. It moves out of sight at its side.
         let (end, line) = match self.is_right() {
-            true => ("justify-start", "border-l"),
-            false => ("justify-end", "border-r"),
+            true => ("justify-start", "border-s"),
+            false => ("justify-end", "border-e"),
         };
         // The content may be what has a width, and the sidebar gets the rest.
         let rest = self.length("content-width");
@@ -409,7 +411,7 @@ impl Side {
         let side = match (panes, shown) {
             _ if slides => format!("flex {OVER} {side_over} {side_at}"),
             (Panes::Auto, Page::Content) => {
-                format!("hidden {side_at} @2xl:flex @2xl:w-[{now}px] @2xl:translate-x-0")
+                format!("hidden {side_at} @2xl:flex @2xl:w-[{now}px] @2xl:translate-start-0")
             }
             (Panes::Auto, Page::Side) => format!("flex w-full @2xl:w-[{now}px]"),
             (Panes::Both, _) if rest.is_some() => "flex flex-1 min-w-0".to_owned(),
@@ -433,7 +435,7 @@ impl Side {
         let content = match (panes, shown) {
             _ if slides => format!("flex {OVER} {content_over} {content_at}"),
             (Panes::Auto, Page::Side) => {
-                format!("hidden {content_at} @2xl:flex @2xl:flex-1 @2xl:translate-x-0")
+                format!("hidden {content_at} @2xl:flex @2xl:flex-1 @2xl:translate-start-0")
             }
             (Panes::Both, _) => rest.map_or_else(
                 || "flex flex-1".to_owned(),
@@ -449,8 +451,8 @@ impl Side {
         // The buttons of the window are over the sidebar, if it is there.
         if panes != Panes::Auto {
             let corners = match (panes, self.is_collapsed, self.is_right()) {
-                (Panes::Both, false, false) => "0 inherit inherit inherit",
-                (Panes::Both, false, true) => "inherit 0 inherit inherit",
+                (Panes::Both, false, false) => "start 0 inherit inherit inherit",
+                (Panes::Both, false, true) => "start inherit 0 inherit inherit",
                 _ => "inherit",
             };
             content.push(Prop::val("safe-corners", corners));
@@ -463,7 +465,7 @@ impl Side {
             (Panes::Both, true) => "flex",
             _ => "hidden",
         };
-        let at = if self.is_right() { "right" } else { "left" };
+        let at = if self.is_right() { "end" } else { "start" };
         let from = width - GRIP / 2.0;
         let grip = format!("absolute top-0 {at}-[{from}px] w-[{GRIP}px] h-full {grip} {moves}");
         let (root, over) = match slides {
@@ -623,7 +625,7 @@ impl Side {
                 em.upsert_with("view", &self.part("bar"), &[bar], |em| {
                     let mut props = vec![
                         Prop::val("icon", "sf:arrow.left fd:go-previous"),
-                        Prop::val("label", "Back"),
+                        Prop::val("label", tr!("Back")),
                         Prop::val("variant", "bubble"),
                     ];
                     props.extend(self.tabs.as_ref().map(|_| back));
@@ -1027,7 +1029,7 @@ impl Sidebars {
         // On a phone, it is the edge of the screen that counts, wherever the view is.
         let is_on_phone = self.sides.get(id).is_some_and(Side::is_on_phone);
         let (is_finger, x, edge) = match is_on_phone {
-            true => (is_primary, device::from_left(props), phone::EDGE),
+            true => (is_primary, device::from_edge(props), phone::EDGE),
             false => (get(props, "pointer-type") == Some("touch"), at("x"), EDGE),
         };
         let is_at_edge = x.is_some_and(|x| (0.0..edge).contains(&x));
@@ -1043,7 +1045,7 @@ impl Sidebars {
             pointer: pointer.to_owned(),
             ids: Vec::new(),
             at: Point {
-                x: at("client-x").unwrap_or(0.0),
+                x: mirror::across(props).unwrap_or(0.0),
                 y: at("client-y").unwrap_or(0.0),
             },
         });
@@ -1092,7 +1094,7 @@ impl Sidebars {
         }
         let at = |name| get(props, name).and_then(number);
         let at = Point {
-            x: at("client-x").unwrap_or(finger.at.x),
+            x: mirror::across(props).unwrap_or(finger.at.x),
             y: at("client-y").unwrap_or(finger.at.y),
         };
         let by = Point {
@@ -1147,7 +1149,7 @@ impl Sidebars {
         let Some(side) = self.sides.get_mut(id) else {
             return Ok(false.into());
         };
-        let at = || get(props, "client-x").and_then(number).unwrap_or(0.0);
+        let at = || mirror::across(props).unwrap_or(0.0);
         let goes_back = match (kind, part.as_str()) {
             ("press", "back") => true,
             ("keydown", "root") => is_back(props),

@@ -1,0 +1,933 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/files/src/banner.rs
+msgid "{size} free"
+msgstr "{size} ख़ाली"
+
+#. About the disk or folder that is shown
+#: services/files/src/banner.rs
+msgid "read-only"
+msgstr "केवल पढ़ने योग्य"
+
+#: services/files/src/banner.rs
+msgid "Extract…"
+msgstr "एक्स्ट्रैक्ट करें…"
+
+#: services/files/src/banner.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "ख़ाली"
+
+#: services/files/src/banner.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} आइटम, {size}"
+msgstr[1] "{count} आइटम, {size}"
+
+#. below the first items of a list
+#: services/files/src/banner.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "और {count} अन्य"
+msgstr[1] "और {count} अन्य"
+
+#. Files in a stack below the one that is shown
+#: services/files/src/desk.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} और"
+msgstr[1] "{count} और"
+
+#: services/files/src/devices.rs
+msgid "Open Terminal"
+msgstr "टर्मिनल खोलें"
+
+#: services/files/src/devices.rs
+msgid "Show Screen"
+msgstr "स्क्रीन दिखाएँ"
+
+#: services/files/src/devices.rs
+msgid "Device Settings…"
+msgstr "डिवाइस सेटिंग्ज़…"
+
+#: services/files/src/devices.rs
+msgid "The service for sending files isn’t running."
+msgstr "फ़ाइलें भेजने की सेवा नहीं चल रही है।"
+
+#: services/files/src/devices.rs
+msgid "The files couldn’t be sent"
+msgstr "फ़ाइलें नहीं भेजी जा सकीं"
+
+#: services/files/src/devices.rs
+msgid "Not connected to “{name}”."
+msgstr "“{name}” से कनेक्टेड नहीं।"
+
+#: services/files/src/devices.rs
+msgid "This device is no longer linked with this one."
+msgstr "यह डिवाइस अब इस डिवाइस से लिंक नहीं है।"
+
+#: services/files/src/devices.rs
+msgid "this device"
+msgstr "यह डिवाइस"
+
+#: services/files/src/devices.rs
+msgid "Connecting to “{name}”…"
+msgstr "“{name}” से कनेक्ट हो रहा है…"
+
+#: services/files/src/devices.rs
+msgid "The files on “{name}” aren’t available."
+msgstr "“{name}” की फ़ाइलें उपलब्ध नहीं हैं।"
+
+#: services/files/src/devices.rs
+msgid "Waiting for the passphrase…"
+msgstr "पासफ़्रेज़ की प्रतीक्षा हो रही है…"
+
+#: services/files/src/devices.rs
+msgid ""
+"Waiting for “{name}”\n"
+"Allow access on “{name}” to see its files."
+msgstr ""
+"“{name}” की प्रतीक्षा हो रही है\n"
+"फ़ाइलें देखने के लिए “{name}” पर ऐक्सेस की अनुमति दें।"
+
+#: services/files/src/devices.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "“{name}” से कनेक्ट नहीं किया जा सका।"
+
+#: services/files/src/dialog.rs
+msgid "Choose a Folder"
+msgstr "फ़ोल्डर चुनें"
+
+#: services/files/src/dialog.rs
+msgid "Choose"
+msgstr "चुनें"
+
+#. Files and folders
+#: services/files/src/dialog.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} चुना गया"
+msgstr[1] "{count} चुने गए"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "“{name}” पहले से मौजूद है। इसे बदलें?"
+
+#: services/files/src/dialog.rs
+msgid "Folder name"
+msgstr "फ़ोल्डर का नाम"
+
+#: services/files/src/dialog.rs
+msgid "This name can’t be used for a folder"
+msgstr "इस नाम का उपयोग फ़ोल्डर के लिए नहीं किया जा सकता"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists"
+msgstr "“{name}” पहले से मौजूद है"
+
+#: services/files/src/dialog.rs
+msgid "You don’t have permission to create folders here"
+msgstr "आपको यहाँ फ़ोल्डर बनाने की अनुमति नहीं है"
+
+#: services/files/src/dialog.rs
+msgid "Can’t create the folder: {error}"
+msgstr "फ़ोल्डर नहीं बनाया जा सकता: {error}"
+
+#: services/files/src/edit.rs
+msgid "Open in New Tab"
+msgstr "नए टैब में खोलें"
+
+#: services/files/src/edit.rs
+msgid "Show Contents"
+msgstr "सामग्री दिखाएँ"
+
+#: services/files/src/edit.rs
+msgid "Extract Here"
+msgstr "यहीं एक्स्ट्रैक्ट करें"
+
+#: services/files/src/edit.rs
+msgid "Extract To…"
+msgstr "यहाँ एक्स्ट्रैक्ट करें…"
+
+#: services/files/src/edit.rs
+msgid "Copy as Path"
+msgstr "पाथ के रूप में कॉपी करें"
+
+#: services/files/src/edit.rs
+msgid "Compress"
+msgstr "कंप्रेस करें"
+
+#: services/files/src/edit.rs
+msgid "Compress as tar.gz"
+msgstr "tar.gz के रूप में कंप्रेस करें"
+
+#: services/files/src/edit.rs
+msgid "Send To"
+msgstr "इन्हें भेजें"
+
+#: services/files/src/edit.rs
+msgid "Delete Immediately"
+msgstr "तुरंत डिलीट करें"
+
+#: services/files/src/edit.rs
+msgid "Browse Versions"
+msgstr "संस्करण ब्राउज़ करें"
+
+#: services/files/src/edit.rs
+msgid "Add to Sidebar"
+msgstr "साइडबार में जोड़ें"
+
+#: services/files/src/edit.rs
+msgid "Move Item Here"
+msgstr "आइटम यहाँ ले आएँ"
+
+#. Shows files of the same kind as one pile
+#: services/files/src/edit.rs
+msgid "Stacks"
+msgstr "स्टैक"
+
+#: services/files/src/edit.rs
+msgid "Icon Size"
+msgstr "आइकन का आकार"
+
+#: services/files/src/edit.rs
+msgid "Show Columns"
+msgstr "कॉलम दिखाएँ"
+
+#: services/files/src/edit.rs
+#: services/files/src/view/drawing.rs
+msgid "Show Hidden Files"
+msgstr "छिपी फ़ाइलें दिखाएँ"
+
+#: services/files/src/edit.rs
+msgid "Show Changes"
+msgstr "बदलाव दिखाएँ"
+
+#: services/files/src/edit.rs
+msgid "Copy To…"
+msgstr "यहाँ कॉपी करें…"
+
+#: services/files/src/edit.rs
+msgid "Put Back"
+msgstr "वापस रखें"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "रद्दी ख़ाली करें"
+
+#: services/files/src/edit.rs
+#: services/files/src/groups.rs
+msgid "Date Modified"
+msgstr "बदलने की तारीख़"
+
+#: services/files/src/edit.rs
+#: services/files/src/sources.rs
+msgid "This location is read-only"
+msgstr "यह स्थान केवल पढ़ने योग्य है"
+
+#: services/files/src/edit.rs
+msgid "Unlock “{name}”"
+msgstr "“{name}” को अनलॉक करें"
+
+#: services/files/src/edit.rs
+msgid "Unlock"
+msgstr "अनलॉक करें"
+
+#: services/files/src/edit.rs
+msgid "You can’t undo this action."
+msgstr "इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: services/files/src/edit.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” को डिलीट करें?"
+
+#: services/files/src/edit.rs
+msgid "Delete {count} item?"
+msgid_plural "Delete {count} items?"
+msgstr[0] "{count} आइटम डिलीट करें?"
+msgstr[1] "{count} आइटम डिलीट करें?"
+
+#. Files are sorted by hand
+#: services/files/src/edit.rs
+msgid "Manual"
+msgstr "मैनुअल"
+
+#: services/files/src/edit.rs
+msgid "No Apps Available"
+msgstr "कोई ऐप उपलब्ध नहीं"
+
+#: services/files/src/folder.rs
+msgid "This folder doesn’t exist"
+msgstr "यह फ़ोल्डर मौजूद नहीं है"
+
+#: services/files/src/folder.rs
+msgid "You don’t have permission to open this folder"
+msgstr "आपको यह फ़ोल्डर खोलने की अनुमति नहीं है"
+
+#: services/files/src/folder.rs
+msgid "This isn’t a folder"
+msgstr "यह फ़ोल्डर नहीं है"
+
+#: services/files/src/folder.rs
+msgid "This folder can’t be opened: {error}"
+msgstr "यह फ़ोल्डर नहीं खोला जा सकता: {error}"
+
+#: services/files/src/folder.rs
+msgid "Plain text"
+msgstr "प्लेन टेक्स्ट"
+
+#: services/files/src/folder.rs
+msgid "PDF document"
+msgstr "PDF दस्तावेज़"
+
+#: services/files/src/folder.rs
+msgid "Executable file"
+msgstr "एक्ज़ीक्यूटेबल फ़ाइल"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Application"
+msgstr "ऐप्लिकेशन"
+
+#: services/files/src/folder.rs
+msgid "Text document"
+msgstr "टेक्स्ट दस्तावेज़"
+
+#: services/files/src/folder.rs
+msgid "Spreadsheet"
+msgstr "स्प्रेडशीट"
+
+#: services/files/src/folder.rs
+msgid "Presentation"
+msgstr "प्रेज़ेंटेशन"
+
+#: services/files/src/folder.rs
+#: services/files/src/transfer.rs
+msgctxt "file"
+msgid "Archive"
+msgstr "आर्काइव"
+
+#. {format} is something like PNG or MP4
+#: services/files/src/folder.rs
+msgid "{format} image"
+msgstr "{format} इमेज"
+
+#: services/files/src/folder.rs
+msgid "{format} video"
+msgstr "{format} वीडियो"
+
+#: services/files/src/folder.rs
+msgid "{format} audio"
+msgstr "{format} ऑडियो"
+
+#: services/files/src/folder.rs
+msgid "{format} font"
+msgstr "{format} फ़ॉन्ट"
+
+#: services/files/src/folder.rs
+msgid "{format} text file"
+msgstr "{format} टेक्स्ट फ़ाइल"
+
+#: services/files/src/folder.rs
+msgid "{format} file"
+msgstr "{format} फ़ाइल"
+
+#: services/files/src/folder.rs
+msgid "Image"
+msgstr "इमेज"
+
+#: services/files/src/folder.rs
+msgid "Video"
+msgstr "वीडियो"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Audio"
+msgstr "ऑडियो"
+
+#: services/files/src/folder.rs
+msgid "Text file"
+msgstr "टेक्स्ट फ़ाइल"
+
+#: services/files/src/folder.rs
+msgid "Today at {time}"
+msgstr "आज {time} बजे"
+
+#: services/files/src/folder.rs
+msgid "Yesterday at {time}"
+msgstr "बीते कल {time} बजे"
+
+#. The folder with all files of a person
+#: services/files/src/folder.rs
+#: services/files/src/place.rs
+#: services/files/src/view.rs
+msgid "Home"
+msgstr "होम"
+
+#: services/files/src/groups.rs
+msgid "Date Last Opened"
+msgstr "पिछली बार खोलने की तारीख़"
+
+#: services/files/src/groups.rs
+msgid "Date Added"
+msgstr "जोड़ने की तारीख़"
+
+#: services/files/src/groups.rs
+msgid "Date Created"
+msgstr "बनाने की तारीख़"
+
+#: services/files/src/groups.rs
+msgid "Tags"
+msgstr "टैग"
+
+#: services/files/src/groups.rs
+msgid "Images"
+msgstr "इमेज"
+
+#: services/files/src/groups.rs
+msgid "Fonts"
+msgstr "फ़ॉन्ट"
+
+#: services/files/src/groups.rs
+msgid "Archives"
+msgstr "आर्काइव"
+
+#: services/files/src/groups.rs
+msgid "Up to 1 KB"
+msgstr "1 KB तक"
+
+#: services/files/src/groups.rs
+msgid "1 KB to 1 MB"
+msgstr "1 KB से 1 MB"
+
+#: services/files/src/groups.rs
+msgid "1 to 100 MB"
+msgstr "1 से 100 MB"
+
+#: services/files/src/groups.rs
+msgid "100 MB to 1 GB"
+msgstr "100 MB से 1 GB"
+
+#: services/files/src/groups.rs
+msgid "More than 1 GB"
+msgstr "1 GB से ज़्यादा"
+
+#: services/files/src/groups.rs
+msgid "No date"
+msgstr "कोई तारीख़ नहीं"
+
+#: services/files/src/groups.rs
+msgid "Previous 7 days"
+msgstr "पिछले 7 दिन"
+
+#: services/files/src/groups.rs
+msgid "Previous 30 days"
+msgstr "पिछले 30 दिन"
+
+#: services/files/src/groups.rs
+msgid "No tags"
+msgstr "कोई टैग नहीं"
+
+#: services/files/src/groups.rs
+msgid "Unknown app"
+msgstr "अज्ञात ऐप"
+
+#: services/files/src/lib.rs
+msgid "Only folders on this computer can be searched"
+msgstr "सिर्फ़ इस कंप्यूटर के फ़ोल्डर में खोजा जा सकता है"
+
+#: services/files/src/lib.rs
+msgid "Search isn’t available. The search service isn’t running."
+msgstr "खोज उपलब्ध नहीं है। खोज सेवा नहीं चल रही है।"
+
+#: services/files/src/lib.rs
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Untitled Folder"
+msgstr "बिना शीर्षक फ़ोल्डर"
+
+#. {name} is the folder in which one searches
+#: services/files/src/lib.rs
+#: services/files/src/view/drawing.rs
+msgid "Search “{name}”"
+msgstr "“{name}” में खोजें"
+
+#. what was searched for, and the name of the folder
+#: services/files/src/lib.rs
+msgid "“{text}” in {name}"
+msgstr "{name} में “{text}”"
+
+#: services/files/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "“{name}” को नहीं खोला जा सकता"
+
+#: services/files/src/ops.rs
+msgid "Copying"
+msgstr "कॉपी हो रहा है"
+
+#: services/files/src/ops.rs
+msgid "Moving"
+msgstr "स्थानांतरित हो रहा है"
+
+#: services/files/src/ops.rs
+msgid "Deleting"
+msgstr "डिलीट हो रहा है"
+
+#: services/files/src/ops.rs
+msgid "Extracting"
+msgstr "एक्स्ट्रैक्ट हो रहा है"
+
+#: services/files/src/ops.rs
+msgid "Compressing"
+msgstr "कंप्रेस हो रहा है"
+
+#: services/files/src/ops.rs
+msgid "Creating a folder"
+msgstr "फ़ोल्डर बनाया जा रहा है"
+
+#: services/files/src/ops.rs
+msgid "In “{folder}”"
+msgstr "“{folder}” में"
+
+#: services/files/src/ops.rs
+msgid "To Home"
+msgstr "होम में"
+
+#: services/files/src/ops.rs
+msgid "To “{folder}”"
+msgstr "“{folder}” में"
+
+#: services/files/src/ops.rs
+msgid "Copying “{name}”"
+msgstr "“{name}” को कॉपी किया जा रहा है"
+
+#: services/files/src/ops.rs
+msgid "Moving “{name}”"
+msgstr "“{name}” को स्थानांतरित किया जा रहा है"
+
+#: services/files/src/ops.rs
+msgid "Deleting “{name}”"
+msgstr "“{name}” को डिलीट किया जा रहा है"
+
+#: services/files/src/ops.rs
+msgid "Extracting “{name}”"
+msgstr "“{name}” को एक्स्ट्रैक्ट किया जा रहा है"
+
+#: services/files/src/ops.rs
+msgid "Compressing “{name}”"
+msgstr "“{name}” को कंप्रेस किया जा रहा है"
+
+#: services/files/src/ops.rs
+msgid "Copying {count} item"
+msgid_plural "Copying {count} items"
+msgstr[0] "{count} आइटम कॉपी हो रहा है"
+msgstr[1] "{count} आइटम कॉपी हो रहे हैं"
+
+#: services/files/src/ops.rs
+msgid "Moving {count} item"
+msgid_plural "Moving {count} items"
+msgstr[0] "{count} आइटम स्थानांतरित हो रहा है"
+msgstr[1] "{count} आइटम स्थानांतरित हो रहे हैं"
+
+#: services/files/src/ops.rs
+msgid "Deleting {count} item"
+msgid_plural "Deleting {count} items"
+msgstr[0] "{count} आइटम डिलीट हो रहा है"
+msgstr[1] "{count} आइटम डिलीट हो रहे हैं"
+
+#: services/files/src/ops.rs
+msgid "Extracting {count} item"
+msgid_plural "Extracting {count} items"
+msgstr[0] "{count} आइटम एक्स्ट्रैक्ट हो रहा है"
+msgstr[1] "{count} आइटम एक्स्ट्रैक्ट हो रहे हैं"
+
+#: services/files/src/ops.rs
+msgid "Compressing {count} item"
+msgid_plural "Compressing {count} items"
+msgstr[0] "{count} आइटम कंप्रेस हो रहा है"
+msgstr[1] "{count} आइटम कंप्रेस हो रहे हैं"
+
+#. {what} is “Copying”, “Moving 3 items” and so on
+#: services/files/src/ops.rs
+msgid "{what}…"
+msgstr "{what}…"
+
+#: services/files/src/ops.rs
+msgid "{what}, {size} so far…"
+msgstr "{what}, अब तक {size}…"
+
+#: services/files/src/ops.rs
+msgid "Can’t move “{name}”: {error}"
+msgstr "“{name}” को स्थानांतरित नहीं किया जा सकता: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t rename “{name}”: {error}"
+msgstr "“{name}” का नाम नहीं बदला जा सकता: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t delete “{name}”: {error}"
+msgstr "“{name}” को डिलीट नहीं किया जा सकता: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t copy “{name}”: {error}"
+msgstr "“{name}” को कॉपी नहीं किया जा सकता: {error}"
+
+#: services/files/src/ops.rs
+msgid "you don’t have permission"
+msgstr "आपके पास अनुमति नहीं है"
+
+#: services/files/src/ops.rs
+msgid "the item no longer exists"
+msgstr "आइटम अब मौजूद नहीं है"
+
+#: services/files/src/ops.rs
+msgid "there isn’t enough disk space"
+msgstr "डिस्क में पर्याप्त जगह नहीं है"
+
+#: services/files/src/ops.rs
+msgid "the disk is read-only"
+msgstr "डिस्क केवल पढ़ने योग्य है"
+
+#: services/files/src/ops.rs
+msgid "an item with this name already exists"
+msgstr "इस नाम का आइटम पहले से मौजूद है"
+
+#: services/files/src/ops.rs
+msgid "this name isn’t allowed"
+msgstr "इस नाम की अनुमति नहीं है"
+
+#: services/files/src/ops.rs
+msgid "its name isn’t valid"
+msgstr "इसका नाम मान्य नहीं है"
+
+#: services/files/src/ops.rs
+msgid "a folder can’t be placed inside itself"
+msgstr "फ़ोल्डर को उसी के अंदर नहीं रखा जा सकता"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied"
+msgstr "कॉपी होते समय यह बदल गया"
+
+#: services/files/src/ops.rs
+msgid "it isn’t a regular file"
+msgstr "यह सामान्य फ़ाइल नहीं है"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied, so the original was kept"
+msgstr "कॉपी होते समय यह बदल गया, इसलिए मूल आइटम रखा गया"
+
+#: services/files/src/panel.rs
+msgid "Extra Small"
+msgstr "बहुत छोटा"
+
+#: services/files/src/panel.rs
+msgid "Extra Large"
+msgstr "बहुत बड़ा"
+
+#: services/files/src/panel.rs
+msgid "Huge"
+msgstr "बहुत बड़ा"
+
+#: services/files/src/panel.rs
+#: services/files/src/work.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} फ़ाइल"
+msgstr[1] "{count} फ़ाइलें"
+
+#. When a file was changed last
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgctxt "date"
+msgid "Modified"
+msgstr "बदलने की तारीख़"
+
+#: services/files/src/panel.rs
+msgctxt "date"
+msgid "Created"
+msgstr "बनाया गया"
+
+#. the folder that a file is in
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Where"
+msgstr "कहाँ"
+
+#. the file that an alias leads to
+#: services/files/src/panel.rs
+msgctxt "file"
+msgid "Original"
+msgstr "मूल फ़ाइल"
+
+#: services/files/src/panel.rs
+msgid "Can’t change this file: {error}"
+msgstr "यह फ़ाइल नहीं बदली जा सकती: {error}"
+
+#: services/files/src/panel.rs
+msgid "Remove from Sidebar"
+msgstr "साइडबार से हटाएँ"
+
+#: services/files/src/panel.rs
+msgid "Restore Default Folders"
+msgstr "डिफ़ॉल्ट फ़ोल्डर रीस्टोर करें"
+
+#: services/files/src/panel.rs
+msgid "Locations"
+msgstr "स्थान"
+
+#: services/files/src/panel.rs
+msgid "{size}, {count} file"
+msgid_plural "{size}, {count} files"
+msgstr[0] "{size}, {count} फ़ाइल"
+msgstr[1] "{size}, {count} फ़ाइलें"
+
+#. more files are still being counted
+#: services/files/src/panel.rs
+msgid "{size}, {count} file…"
+msgid_plural "{size}, {count} files…"
+msgstr[0] "{size}, {count} फ़ाइल…"
+msgstr[1] "{size}, {count} फ़ाइलें…"
+
+#: services/files/src/sources.rs
+msgid "A name and password are required"
+msgstr "नाम और पासवर्ड ज़रूरी हैं"
+
+#: services/files/src/sources.rs
+msgid "A password is required"
+msgstr "पासवर्ड ज़रूरी है"
+
+#: services/files/src/sources.rs
+msgid "This action might not be safe"
+msgstr "हो सकता है कि यह कार्रवाई सुरक्षित न हो"
+
+#: services/files/src/sources.rs
+msgid "The item no longer exists"
+msgstr "आइटम अब मौजूद नहीं है"
+
+#: services/files/src/sources.rs
+msgid "You don’t have permission to do this"
+msgstr "आपको यह करने की अनुमति नहीं है"
+
+#: services/files/src/sources.rs
+msgid "No connection"
+msgstr "कोई कनेक्शन नहीं"
+
+#: services/files/src/sources.rs
+msgid "An item with this name already exists"
+msgstr "इस नाम का आइटम पहले से मौजूद है"
+
+#: services/files/src/sources.rs
+msgid "Not enough disk space"
+msgstr "डिस्क में पर्याप्त जगह नहीं"
+
+#: services/files/src/sources.rs
+msgid "This location doesn’t support this action"
+msgstr "यह स्थान इस कार्रवाई को सपोर्ट नहीं करता"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "रद्द किया गया"
+
+#: services/files/src/sources.rs
+msgid "The file is damaged"
+msgstr "फ़ाइल ख़राब है"
+
+#: services/files/src/sources.rs
+msgid "The service that provides these files quit"
+msgstr "ये फ़ाइलें देने वाली सेवा बंद हो गई"
+
+#: services/files/src/sources.rs
+msgid "The operation couldn’t be completed"
+msgstr "कार्रवाई पूरी नहीं हो सकी"
+
+#: services/files/src/sources.rs
+msgid "The service for this location isn’t running"
+msgstr "इस स्थान की सेवा नहीं चल रही है"
+
+#: services/files/src/sources.rs
+msgid "Incorrect password"
+msgstr "ग़लत पासवर्ड"
+
+#: services/files/src/sources.rs
+msgid "The service that creates archives isn’t running"
+msgstr "आर्काइव बनाने वाली सेवा नहीं चल रही है"
+
+#: services/files/src/system.rs
+msgctxt "file"
+msgid "Locked"
+msgstr "लॉक की गई"
+
+#: services/files/src/system.rs
+msgctxt "state"
+msgid "Executable"
+msgstr "चलाने योग्य"
+
+#: services/files/src/system.rs
+msgid "Windows only allows links to be created in Developer Mode"
+msgstr "Windows में लिंक सिर्फ़ डेवलपर मोड में बनाए जा सकते हैं"
+
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Pasting"
+msgstr "पेस्ट हो रहा है"
+
+#: services/files/src/transfer.rs
+msgid "{count} item skipped: special files, or files that belong outside this folder"
+msgid_plural "{count} items skipped: special files, or files that belong outside this folder"
+msgstr[0] "{count} आइटम छोड़ा गया: विशेष फ़ाइलें या इस फ़ोल्डर से बाहर की फ़ाइलें"
+msgstr[1] "{count} आइटम छोड़े गए: विशेष फ़ाइलें या इस फ़ोल्डर से बाहर की फ़ाइलें"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "इस स्थान में रद्दी नहीं है"
+
+#: services/files/src/transfer.rs
+msgid "“{name}” can’t be modified"
+msgstr "“{name}” को नहीं बदला जा सकता"
+
+#: services/files/src/transfer.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "फ़ोल्डर को उसी के अंदर नहीं रखा जा सकता"
+
+#: services/files/src/transfer.rs
+msgid "Some items couldn’t be copied, so the originals were kept"
+msgstr "कुछ आइटम कॉपी नहीं किए जा सके, इसलिए मूल आइटम रखे गए"
+
+#: services/files/src/transfer.rs
+msgid "Items can’t be moved between these locations"
+msgstr "इन स्थानों के बीच आइटम स्थानांतरित नहीं किए जा सकते"
+
+#: services/files/src/transfer.rs
+msgid "It contains items that can’t be copied"
+msgstr "इसमें ऐसे आइटम हैं जिन्हें कॉपी नहीं किया जा सकता"
+
+#: services/files/src/transfer.rs
+msgid "This type of archive isn’t supported"
+msgstr "इस प्रकार का आर्काइव सपोर्ट नहीं किया जाता"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be extracted to a folder on this computer"
+msgstr "आर्काइव सिर्फ़ इस कंप्यूटर के फ़ोल्डर में एक्स्ट्रैक्ट किए जा सकते हैं"
+
+#: services/files/src/transfer.rs
+msgid "This archive is empty"
+msgstr "यह आर्काइव ख़ाली है"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be created on this computer"
+msgstr "आर्काइव सिर्फ़ इस कंप्यूटर पर बनाए जा सकते हैं"
+
+#: services/files/src/transfer.rs
+msgid "Copy these items to this computer first"
+msgstr "पहले ये आइटम इस कंप्यूटर पर कॉपी करें"
+
+#: services/files/src/view/drawing.rs
+msgid "Sidebar"
+msgstr "साइडबार"
+
+#: services/files/src/view/drawing.rs
+msgid "Back and Forward"
+msgstr "पीछे और आगे"
+
+#. a button that goes to the folder that this one is in
+#: services/files/src/view/drawing.rs
+msgid "Enclosing Folder"
+msgstr "ऊपर का फ़ोल्डर"
+
+#: services/files/src/view/drawing.rs
+msgid "Path"
+msgstr "पाथ"
+
+#. as icons, a list and so on
+#: services/files/src/view/drawing.rs
+msgctxt "noun"
+msgid "View"
+msgstr "दृश्य"
+
+#: services/files/src/view/drawing.rs
+msgid "Icons"
+msgstr "आइकन"
+
+#. Shows folders in a list that can be opened in place
+#: services/files/src/view/drawing.rs
+msgid "Tree"
+msgstr "ट्री"
+
+#. A view of files with one column for each folder
+#: services/files/src/view/drawing.rs
+msgid "Columns"
+msgstr "कॉलम"
+
+#: services/files/src/view.rs
+msgid "Type to search"
+msgstr "खोजने के लिए टाइप करें"
+
+#: services/files/src/view.rs
+msgid "No matching items"
+msgstr "कोई मिलता-जुलता आइटम नहीं"
+
+#: services/files/src/view.rs
+msgid "This folder is empty"
+msgstr "यह फ़ोल्डर ख़ाली है"
+
+#: services/files/src/work.rs
+msgid "This is a copy. Changes aren’t saved to “{root}”."
+msgstr "यह कॉपी है। बदलाव “{root}” में सेव नहीं होते।"
+
+#: services/files/src/work.rs
+msgid "No new folder: {error}"
+msgstr "नया फ़ोल्डर नहीं बना: {error}"
+
+#: services/files/src/work.rs
+msgid "The original location is unknown. Copy the item to a folder instead."
+msgstr "मूल स्थान अज्ञात है। इसके बजाय आइटम को किसी फ़ोल्डर में कॉपी करें।"
+
+#: services/files/src/work.rs
+msgid "Extract To"
+msgstr "यहाँ एक्स्ट्रैक्ट करें"
+
+#: services/files/src/work.rs
+msgid "Extract"
+msgstr "एक्स्ट्रैक्ट करें"
+
+#: services/files/src/work.rs
+msgid "Can’t change the sidebar: {error}"
+msgstr "साइडबार नहीं बदला जा सकता: {error}"
+
+#: services/files/src/work.rs
+msgid "Can’t paste: {error}"
+msgstr "पेस्ट नहीं किया जा सकता: {error}"
+
+#: services/files/src/work.rs
+msgid "it is empty"
+msgstr "यह ख़ाली है"
+
+#: services/files/src/work.rs
+msgid "it contains no files"
+msgstr "इसमें कोई फ़ाइल नहीं है"
+
+#: services/files/src/work.rs
+msgid "Can’t create “{name}”: {error}"
+msgstr "“{name}” को नहीं बनाया जा सकता: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "बदला गया"
+
+#~ msgid "Created"
+#~ msgstr "बनाया गया"
+
+#~ msgid "Original"
+#~ msgstr "मूल"
+
+#~ msgid "Locked"
+#~ msgstr "लॉक किया गया"
+
+#~ msgid "Executable"
+#~ msgstr "एक्ज़ीक्यूटेबल"

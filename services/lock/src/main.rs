@@ -39,6 +39,7 @@ use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, flag_if};
 use byo_kit::props::{get, has, number};
 use byo_kit::wallpaper::{self, Fit};
+use byo_kit::{tr, trc};
 
 use bus::{Event, Tell};
 use pattern::{Drawn, Pattern};
@@ -229,6 +230,7 @@ impl Screen {
                 "wallpaper",
                 "window-manager",
             ])?;
+            byo_kit::formats::begin();
             em.observe(byo_kit::formats::OBSERVED)?;
             for (id, domain, key, default) in SETTINGS {
                 em.upsert(
@@ -499,9 +501,10 @@ impl Screen {
         if self.is_broken || self.people.is_empty() {
             tracing::error!("the screen can't be locked, as nobody could open it again");
             let note = [
-                val("title", "The screen can’t be locked"),
-                val("body", "Passwords can’t be checked on this computer."),
-                val("app-name", "Lock"),
+                val("title", tr!("The screen can’t be locked")),
+                val("body", tr!("Passwords can’t be checked on this computer.")),
+                // Translators: The name of the program that locks the screen
+                val("app-name", trc!("noun", "Lock")),
             ];
             self.page(|page| page.put("notification", "broken", &note));
             return false;
@@ -775,7 +778,7 @@ impl Screen {
             Say::End(Ok(())) => (self.is_ready, self.is_busy) = (true, false),
             Say::End(Err(error)) => {
                 self.message = match &*error {
-                    "" => ("Incorrect password".to_owned(), true),
+                    "" => (tr!("Incorrect password").to_owned(), true),
                     _ => (error, true),
                 };
                 (self.is_busy, self.early, self.talk) = (false, None, None);
@@ -867,7 +870,7 @@ impl Screen {
         };
         if way == Way::Pin && !text.bytes().all(|b| b.is_ascii_digit()) {
             // It was meant for something else.
-            self.message = ("A PIN has only digits".to_owned(), true);
+            self.message = (tr!("A PIN has only digits").to_owned(), true);
             self.field += 1;
             self.draw();
             return self.focus();
@@ -891,8 +894,8 @@ impl Screen {
             return self.open();
         }
         let message = match self.way {
-            Way::Pattern => "Incorrect pattern",
-            _ => "Incorrect PIN",
+            Way::Pattern => tr!("Incorrect pattern"),
+            _ => tr!("Incorrect PIN"),
         };
         self.was_wrong(message);
     }
@@ -907,7 +910,10 @@ impl Screen {
         if self.ways.is_shut() {
             self.stop_readers();
             self.switch_to(Way::Password);
-            self.message = ("Too many attempts. Enter your password.".to_owned(), true);
+            self.message = (
+                tr!("Too many attempts. Enter your password.").to_owned(),
+                true,
+            );
         }
         self.draw();
         self.focus();
@@ -972,7 +978,8 @@ impl Screen {
 
     /// Everyone can see that it is on, as long as it is.
     fn camera_is_on(&self, name: &str) {
-        let props = [val("camera", name), val("app-name", "Lock Screen")];
+        // Translators: What is shown while the screen is locked. A noun
+        let props = [val("camera", name), val("app-name", tr!("Lock Screen"))];
         self.page(|page| page.put("camera-use", "camera", &props));
     }
 
@@ -1004,12 +1011,12 @@ impl Screen {
                 }
                 let message = match (way, self.allows(way)) {
                     (_, false) => match self.way {
-                        Way::Pin => "Too many attempts. Enter your PIN.",
-                        Way::Pattern => "Too many attempts. Draw your pattern.",
-                        _ => "Too many attempts. Enter your password.",
+                        Way::Pin => tr!("Too many attempts. Enter your PIN."),
+                        Way::Pattern => tr!("Too many attempts. Draw your pattern."),
+                        _ => tr!("Too many attempts. Enter your password."),
                     },
-                    (Way::Face, _) => "Face not recognized",
-                    _ => "Fingerprint not recognized",
+                    (Way::Face, _) => tr!("Face not recognized"),
+                    _ => tr!("Fingerprint not recognized"),
                 };
                 // What someone types meanwhile stays.
                 self.message = (message.to_owned(), true);
@@ -1036,10 +1043,10 @@ impl Screen {
     pub fn hint(&self) -> &'static str {
         let waits = |way| self.waits.contains(&way);
         match (waits(Way::Fingerprint), waits(Way::Key)) {
-            _ if self.is_looking() => "Looking for your face…",
-            (true, true) => "Touch the fingerprint reader or your security key",
-            (true, false) => "Touch the fingerprint reader",
-            (false, true) => "Touch your security key",
+            _ if self.is_looking() => tr!("Looking for your face…"),
+            (true, true) => tr!("Touch the fingerprint reader or your security key"),
+            (true, false) => tr!("Touch the fingerprint reader"),
+            (false, true) => tr!("Touch your security key"),
             (false, false) => "",
         }
     }
@@ -1294,7 +1301,13 @@ impl Screen {
     /// Returns whether there can be more.
     pub fn input(&mut self, input: Input) -> bool {
         match input {
-            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Commands(commands) => {
+                let is_new = byo_kit::formats::is_new(&commands);
+                commands.into_iter().for_each(|c| self.command(c));
+                if is_new {
+                    self.draw();
+                }
+            }
             Input::Say(number, say) => self.heard(number, say),
             Input::Bus(event) => self.bus(&event),
             Input::Wall(wall, picture) => self.painted(&wall, &picture),

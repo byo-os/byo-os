@@ -6,68 +6,14 @@ use byo::Prop;
 use byo_kit::out::SharedOut;
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use crate::dictionaries::{Dictionaries, Said, language_of};
 use crate::parts::{card, row, select, switch};
 
-const LANGUAGES: [(&str, &str); 46] = [
-    ("af", "Afrikaans"),
-    ("ar", "Arabic"),
-    ("be", "Belarusian"),
-    ("bg", "Bulgarian"),
-    ("bn", "Bengali"),
-    ("br", "Breton"),
-    ("ca", "Catalan"),
-    ("cs", "Czech"),
-    ("cy", "Welsh"),
-    ("da", "Danish"),
-    ("de", "German"),
-    ("el", "Greek"),
-    ("en", "English"),
-    ("eo", "Esperanto"),
-    ("es", "Spanish"),
-    ("et", "Estonian"),
-    ("eu", "Basque"),
-    ("fa", "Persian"),
-    ("fr", "French"),
-    ("ga", "Irish"),
-    ("gd", "Scottish Gaelic"),
-    ("gl", "Galician"),
-    ("he", "Hebrew"),
-    ("hi", "Hindi"),
-    ("hr", "Croatian"),
-    ("hu", "Hungarian"),
-    ("id", "Indonesian"),
-    ("is", "Icelandic"),
-    ("it", "Italian"),
-    ("ko", "Korean"),
-    ("la", "Latin"),
-    ("lt", "Lithuanian"),
-    ("lv", "Latvian"),
-    ("nb", "Norwegian Bokmål"),
-    ("nl", "Dutch"),
-    ("nn", "Norwegian Nynorsk"),
-    ("pl", "Polish"),
-    ("pt", "Portuguese"),
-    ("ro", "Romanian"),
-    ("ru", "Russian"),
-    ("sk", "Slovak"),
-    ("sl", "Slovenian"),
-    ("sr", "Serbian"),
-    ("sv", "Swedish"),
-    ("tr", "Turkish"),
-    ("uk", "Ukrainian"),
-];
-
 /// What people call a dictionary such as `en_US`
 pub fn name_of(code: &str) -> String {
-    let (language, rest) = code.split_once(['_', '-']).unwrap_or((code, ""));
-    let found = LANGUAGES.iter().find(|(c, _)| *c == language);
-    match (found, rest) {
-        (None, _) => code.to_owned(),
-        (Some((_, name)), "") => (*name).to_owned(),
-        (Some((_, name)), rest) => format!("{name} ({})", rest.replace('_', ", ")),
-    }
+    byo_kit::language::shown(code)
 }
 
 /// The names of the dictionaries in the folders that `services/text/src/spelling.rs` looks into
@@ -194,10 +140,10 @@ impl Spelling {
         let is_on = !matches!(value, "off" | "false");
         card("spell", "", page, |page| {
             let note = match self.installed.is_empty() {
-                true => "No dictionaries are installed. Download one below.",
-                false => "Words that aren’t in a dictionary are underlined",
+                true => tr!("No dictionaries are installed. Download one below."),
+                false => tr!("Words that aren’t in a dictionary are underlined"),
             };
-            row("spelling-r", "Check spelling", note, page, |page| {
+            row("spelling-r", tr!("Check spelling"), note, page, |page| {
                 switch("spelling", is_on, page);
             });
             if !is_on || self.installed.is_empty() {
@@ -221,10 +167,10 @@ impl Spelling {
             }
             let (label, note) = match chosen.is_empty() {
                 true => (
-                    "Languages",
-                    "Your system languages are used until you add others",
+                    tr!("Languages"),
+                    tr!("Your system languages are used until you add others"),
                 ),
-                false => ("Add language", ""),
+                false => (tr!("Add language"), ""),
             };
             row("spell-add-r", label, note, page, |page| {
                 select("spell-add", &others.join("\n"), "", page);
@@ -287,9 +233,9 @@ mod tests {
         }
         assert_eq!(installed(&[&folder]), ["de_DE"]);
         std::fs::remove_dir_all(folder).unwrap();
-        assert_eq!(name_of("de_DE"), "German (DE)");
+        assert_eq!(name_of("de_DE"), "German (Germany)");
         assert_eq!(name_of("eo"), "Esperanto");
-        assert_eq!(name_of("xx_YY"), "xx_YY");
+        assert_eq!(name_of("xx_YY"), "xx-YY");
     }
 
     #[test]

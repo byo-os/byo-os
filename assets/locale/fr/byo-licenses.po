@@ -1,0 +1,296 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/licenses/src/catalog.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Code"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "Polices et images"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "Données"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "Logiciels facultatifs"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Paquets Debian"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Paquets Alpine"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (texte standard)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "Sert à {to}."
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "le fichier est incomplet"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "le fichier est trop volumineux"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "Ouvrir le site web"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "Copier le texte de la licence"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "Vue d’ensemble"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "Effacer tous les filtres"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} paquet"
+msgstr[1] "{count} paquets"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "Tout"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "Cet ordinateur"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} paquet, chargement…"
+msgstr[1] "{count} paquets, chargement…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "Site web"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "Afficher {count} paquet"
+msgstr[1] "Afficher {count} paquets"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "Tout effacer"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "La liste des composants de BYO/OS est manquante."
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "Création de la liste des composants de BYO/OS…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "Impossible de créer la liste : {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "Créer la liste"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "Pour la créer, exécutez byo-licenses-collect dans le dossier des sources."
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "Licence inconnue"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "Probablement {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "Aucune information de licence trouvée sur cet ordinateur."
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "Aucun paquet ne correspond aux filtres."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "Ce paquet ne contient pas de texte de licence."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "Impossible de lire le fichier de licence."
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} paquet utilise ce texte."
+msgstr[1] "{count} paquets utilisent ce texte."
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "Seul le début est affiché car le texte est très long."
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "Utilisé dans tous les programmes de BYO/OS"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "Utilisé dans {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "Utilisé dans {programs} et {count} autre"
+msgstr[1] "Utilisé dans {programs} et {count} autres"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "Copyright"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "et {count} autre"
+msgstr[1] "et {count} autres"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "de {count} titulaire de droits"
+msgstr[1] "de {count} titulaires de droits"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "Principaux titulaires de droits"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#. Title of the window with information about an app
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "À propos"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "Version {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "À propos de {name}"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "Crédits open source"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "Licences"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "Impossible de démarrer {program} : {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "Aucune raison n’a été indiquée."
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "Aucune app ne peut ouvrir ce site web"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Impossible d’afficher le fichier"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "Aucune app ne peut ouvrir de dossiers."
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "Création de la liste des licences"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "Impossible d’ouvrir l’élément"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "Titulaires de droits"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "Plus…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "Utilisé dans"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "Domaine public"
+
+#. A kind of software licenses that allow almost everything
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "Permissive"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "Copyleft faible"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "Copyleft fort"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "Aucune condition"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "Peu de conditions, comme conserver les mentions"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "Les modifications doivent rester open source"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "Les œuvres qui l’incluent doivent rester open source"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "Conditions inconnues ou particulières"
+
+#~ msgid "Code"
+#~ msgstr "Code"

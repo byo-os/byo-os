@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr "Tillgängliga"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "Visa färre"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "Visa alla"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "Andra hämtningar"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "Hantera komponenter …"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "Fler språk"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "Ordböcker"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "Ordbok"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "Bakåt och framåt"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "Ordbokstjänsten körs inte"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "Skriv ett ord för att slå upp det"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Inga resultat för ”{text}”"
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr "Installerade"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Vill du ta bort ”{name}”?"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "Filerna raderas."
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "Det gick inte att ta bort ”{name}”: {error}"
+
+#~ msgid "Available"
+#~ msgstr "Tillgängligt"
+
+#~ msgid "Installed"
+#~ msgstr "Installerad"

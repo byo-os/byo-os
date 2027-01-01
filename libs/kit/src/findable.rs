@@ -6,6 +6,7 @@ use std::hash::{Hash as _, Hasher as _};
 
 use byo::Prop;
 
+use crate::localized::Domain;
 use crate::out::{SharedOut, flag, val};
 use crate::props::{get, has, number};
 
@@ -60,6 +61,7 @@ impl Item {
 pub struct Findable {
     out: SharedOut,
     id: &'static str,
+    texts: Domain,
     label: &'static str,
     app: &'static str,
     /// Another one each time that the program runs, as the numbers begin again
@@ -73,12 +75,14 @@ pub struct Findable {
 
 impl Findable {
     /// `app` is the ID of the one that opens what is in it.
-    pub fn new(out: SharedOut, label: &'static str, app: &'static str) -> Self {
+    /// `label` is marked with [`tr_later!`](crate::tr_later) by the program whose `texts` it is: `here!()`.
+    pub fn new(out: SharedOut, texts: Domain, label: &'static str, app: &'static str) -> Self {
         let mut hash = std::hash::DefaultHasher::new();
         (std::process::id(), std::time::SystemTime::now()).hash(&mut hash);
         Self {
             out,
             id: ID,
+            texts,
             label,
             app,
             run: hash.finish(),
@@ -124,7 +128,7 @@ impl Findable {
         if version != self.version {
             self.version = version;
             let props = [
-                val("label", self.label),
+                val("label", self.texts.of(self.label)),
                 val("app-id", self.app),
                 val("version", format!("{version:x}")),
             ];
@@ -206,7 +210,7 @@ mod tests {
     #[test]
     fn tells_what_has_changed() {
         let (out, take) = test_out();
-        let mut all = Findable::new(out, "Contacts", "a");
+        let mut all = Findable::new(out, crate::here!(), "Contacts", "a");
         all.set([
             item("1", "Ana \"A\"\nLee"),
             item("2", "Bo"),

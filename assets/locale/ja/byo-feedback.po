@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "新規フィードバック"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "ファイルに保存…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "問題のレポート"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "フィードバックアシスタント"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "関連するアプリ"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "レポートに含まれる内容です。ここで自由に変更または削除できます。"
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "問題が起きたときにしていたこと"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "行った操作、期待した結果、実際に起きたこと"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "したいこと、改善できそうなこと"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "問題"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "提案"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "詳細を収集中…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "サービス「{name}」が予期せず終了しました"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "「{app}」が予期せず終了しました"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "この問題の修正に役立つよう、何が起きたかを説明してください。"
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "レポートをファイルに保存する場合だけ含まれます"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "スクリーンショットを取り除く"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "このレポートはGitHubには長すぎます。{count}文字ほど短くするか、ファイルに保存してください。"
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "確認するまで何も送信されません。"
+
+#. A button that opens the app again that has crashed
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "もう一度開く"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "GitHubで報告"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "このレポートを破棄しますか？"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "変更内容は失われます。"
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "破棄"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "アプリを開けませんでした。"
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "ページを開けませんでした。代わりにレポートをファイルに保存してください。"
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "ブラウザで開きました。そこでレポートを送信してください。"
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "「{name}」として保存しました。"
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "ブラウザでページが開くときに、タイトル、説明、詳細がGitHubに送信されます。そこで送信すると、レポートは公開されます。送信にはGitHubアカウントが必要です。"
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "スクリーンショットは含まれません。"
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "このレポートをGitHubで開きますか？"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "ウェブサイトを開けるアプリがありません。代わりにレポートをファイルに保存してください。"
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "レポートを保存"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "スクリーンショットを追加"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "画像"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "追加できるのは画像だけです。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "スクリーンショットが画像ではありません。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "スクリーンショットはもうありません。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "スクリーンショットが大きすぎます。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "スクリーンショットを開けません。"
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "このフォルダーに保存する権限がありません。"
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "レポートを保存する空き領域が足りません。"
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "レポートを保存できませんでした：{error}"

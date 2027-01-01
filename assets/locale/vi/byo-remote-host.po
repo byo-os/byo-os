@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Stands in for the name of a screen that is shown on another computer
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "Từ xa"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "Màn hình {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "Một thiết bị khác"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "Một máy tính khác"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "Mọi thứ trên màn hình này sẽ hiển thị cho máy tính kia. Nếu có quyền điều khiển, máy đó cũng có thể dùng tất cả ứng dụng và tệp của bạn. Bạn có thể dừng chia sẻ trong thanh menu bất cứ lúc nào."
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "Cho phép “{name}” điều khiển màn hình này?"
+
+#. A button that lets someone see the screen, but not control it
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "Chỉ xem"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "Máy tính từ xa"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "Đã bắt đầu quyền truy cập quản trị viên"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "Đã bắt đầu chia sẻ màn hình"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "“{name}” có quyền truy cập quản trị viên"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "“{name}” có thể xem và điều khiển màn hình này"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "“{name}” có thể xem màn hình này"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "Ngắt kết nối “{name}”"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "Đang hiển thị màn hình"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "Đang kết nối với “{name}”…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "Đang đợi chấp thuận trên “{name}”…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "“{name}” hiển thị một màn hình của máy tính này"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "Đang chờ “{name}”…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "Dừng hiển thị trên “{name}”"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "Dừng chia sẻ"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "Màn hình đang được chia sẻ với {count} thiết bị"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "Chia sẻ màn hình"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "Không thể hiển thị màn hình"

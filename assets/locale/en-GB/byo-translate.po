@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Adds this to the favorites, or removes it
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "Favourite"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Remove from Favourites"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Add to Favourites"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "Favourites are kept."
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "I’d like a ticket to the city centre."
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "The bill, please."

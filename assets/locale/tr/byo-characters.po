@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "Gülen Yüzler ve Duygular"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "İnsanlar ve Vücut"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "Hayvanlar ve Doğa"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "Yiyecek ve İçecek"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "Seyahat ve Yerler"
+
+#. A group of emoji, such as sports and games
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "Etkinlikler"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "Nesneler"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "Semboller ve İşaretler"
+
+#. A group of emoji: flags of countries
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "Bayraklar"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "Oklar"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "Matematik"
+
+#: services/characters/src/categories.rs
+msgctxt "characters"
+msgid "Currency"
+msgstr "Para birimi"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "Noktalama"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "Sayılar"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "Harf Benzeri Simgeler"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "Şekiller"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "Yıldızlar ve Süsler"
+
+#. A category of characters, such as ⌘
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "Teknik"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "Çizgiler ve Bloklar"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "Oyunlar"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "Braille"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "Fonetik"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "Birleşen Aksanlar"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "Boşluklar ve Görünmez Karakterler"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "Son Kullanılanlar"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "Yaygın Simgeler"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "Denetim karakteri"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "Özel kullanım"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "Vekil (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "Karakter olmayan"
+
+#. There is no character with this number in Unicode
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "Atanmamış"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "Büyük harf"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "Küçük harf"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "Başlık harfi"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "Değiştirici harf"
+
+#. A kind of character, such as in an alphabet
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "Harf"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "Boşluksuz işaret"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "Boşluklu işaret"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "Çevreleyen işaret"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "Rakam"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "Harf sayı"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "Diğer sayı"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "Bağlayıcı noktalama"
+
+#. A kind of character, such as –
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "Çizgi"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "Açma parantezi"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "Kapatma parantezi"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "Açma tırnağı"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "Kapatma tırnağı"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "Matematik simgesi"
+
+#: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "Para birimi simgesi"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "Değiştirici simge"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "Simge"
+
+#. The category of characters such as the space between words
+#: services/characters/src/details.rs
+msgctxt "characters"
+msgid "Space"
+msgstr "Boşluk"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "Satır ayırıcı"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "Paragraf ayırıcı"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "Biçim karakteri"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "Emoji: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "Karakterler"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "Karakter Haritası’nda Aç"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "Sarı"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "Açık"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "Orta Açık"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "Orta"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "Orta Koyu"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "Koyu"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "Favorileriniz burada görünür"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "Kullandığınız karakterler burada görünür"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "Favorilerden Çıkar"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "Favorilere Ekle"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "Ten Rengi"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "Blokta Göster"
+
+#~ msgid "Currency"
+#~ msgstr "Para Birimi"
+
+#~ msgid "Space"
+#~ msgstr "Boşluk"

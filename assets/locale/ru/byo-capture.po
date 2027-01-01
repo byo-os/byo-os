@@ -1,0 +1,306 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/capture/src/draw.rs
+msgid "Capture Entire Screen"
+msgstr "Снять весь экран"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Window"
+msgstr "Снять выбранное окно"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Portion"
+msgstr "Снять выбранную область"
+
+#: services/capture/src/draw.rs
+msgid "Record Entire Screen"
+msgstr "Записать весь экран"
+
+#: services/capture/src/draw.rs
+msgid "Record Selected Portion"
+msgstr "Записать выбранную область"
+
+#: services/capture/src/draw.rs
+msgid "Manage Components…"
+msgstr "Управление компонентами…"
+
+#. A button that starts recording a video of the screen
+#: services/capture/src/draw.rs
+msgid "Record"
+msgstr "Записать"
+
+#. The verb, on a button: take a picture of the screen
+#: services/capture/src/draw.rs
+msgid "Capture"
+msgstr "Снять"
+
+#: services/capture/src/draw.rs
+msgid "Capture in {seconds} s"
+msgstr "Съемка через {seconds} с"
+
+#: services/capture/src/draw.rs
+msgid "Save To"
+msgstr "Сохранять в"
+
+#: services/capture/src/draw.rs
+msgid "Clipboard"
+msgstr "Буфер обмена"
+
+#: services/capture/src/draw.rs
+msgid "Other Folder…"
+msgstr "Другая папка…"
+
+#. Waits some seconds before the picture is taken
+#: services/capture/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "Таймер"
+
+#: services/capture/src/draw.rs
+msgid "5 Seconds"
+msgstr "5 секунд"
+
+#: services/capture/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 секунд"
+
+#: services/capture/src/draw.rs
+msgid "Microphone"
+msgstr "Микрофон"
+
+#: services/capture/src/draw.rs
+msgid "Default Microphone"
+msgstr "Микрофон по умолчанию"
+
+#: services/capture/src/draw.rs
+msgid "Record Computer Audio"
+msgstr "Записывать звук компьютера"
+
+#: services/capture/src/draw.rs
+msgid "Show Pointer"
+msgstr "Показывать указатель"
+
+#: services/capture/src/draw.rs
+msgid "Include Window Shadows"
+msgstr "Включать тени окон"
+
+#: services/capture/src/draw.rs
+msgid "Show Floating Thumbnail"
+msgstr "Показывать плавающую миниатюру"
+
+#: services/capture/src/draw.rs
+#: services/capture/src/main.rs
+msgid "Stop Recording"
+msgstr "Остановить запись"
+
+#: services/capture/src/draw.rs
+msgid "Discard Recording"
+msgstr "Удалить запись"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "Не удалось запустить ffmpeg: {error}"
+
+#: services/capture/src/encoder.rs
+msgid "The installed version of ffmpeg can’t encode H.264 or MPEG-4"
+msgstr "Установленная версия ffmpeg не может кодировать H.264 или MPEG-4"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg doesn’t accept input"
+msgstr "ffmpeg не принимает входные данные"
+
+#: services/capture/src/encoder.rs
+#: services/capture/src/record.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "Не удалось сохранить видео: {error}"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be saved: {error}"
+msgstr "Не удалось сохранить снимок экрана: {error}"
+
+#: services/capture/src/main.rs
+msgid "Screenshot"
+msgstr "Снимок экрана"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be taken"
+msgstr "Не удалось сделать снимок экрана"
+
+#: services/capture/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "Нет установленного приложения, которое может открыть этот файл"
+
+#: services/capture/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "Не удалось открыть «Файлы»"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be copied"
+msgstr "Не удалось скопировать снимок экрана"
+
+#: services/capture/src/main.rs
+msgid "The file couldn’t be moved to the Trash"
+msgstr "Не удалось переместить файл в Корзину"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be copied"
+msgstr "Не удалось скопировать запись"
+
+#: services/capture/src/main.rs
+msgid "A recording is already in progress"
+msgstr "Запись уже идет"
+
+#: services/capture/src/main.rs
+msgid "Stop it before you start a new one."
+msgstr "Прежде чем начать новую, остановите ее."
+
+#: services/capture/src/main.rs
+msgid "Screen recording"
+msgstr "Запись экрана"
+
+#: services/capture/src/main.rs
+msgid "The screen can’t be recorded"
+msgstr "Не удалось записать экран"
+
+#: services/capture/src/main.rs
+msgid "The recording was stopped"
+msgstr "Запись остановлена"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be saved"
+msgstr "Не удалось сохранить запись"
+
+#: services/capture/src/main.rs
+msgid "Recording Paused"
+msgstr "Запись приостановлена"
+
+#: services/capture/src/main.rs
+msgid "A program sees what is on the screen"
+msgstr "Одна из программ видит содержимое экрана"
+
+#: services/capture/src/main.rs
+msgid "Choose a Folder for Screenshots and Recordings"
+msgstr "Выберите папку для снимков и записей экрана"
+
+#: services/capture/src/main.rs
+msgid "“{name}” contains everything up to the interruption."
+msgstr "«{name}» содержит все до момента прерывания."
+
+#: services/capture/src/main.rs
+msgid "Screen recording recovered"
+msgstr "Запись экрана восстановлена"
+
+#: services/capture/src/main.rs
+msgid "Saving screen recording"
+msgstr "Сохранение записи экрана"
+
+#: services/capture/src/names.rs
+msgid "{what} {date} at {time}"
+msgstr "{what} {date} в {time}"
+
+#: services/capture/src/picture.rs
+msgid "The screen is locked"
+msgstr "Экран заблокирован"
+
+#: services/capture/src/picture.rs
+msgid "The window is no longer open"
+msgstr "Окно больше не открыто"
+
+#: services/capture/src/picture.rs
+msgid "byo-capture isn’t allowed to capture the screen. It requires the profile “screen”."
+msgstr "byo-capture не разрешено снимать экран. Для этого нужен профиль «screen»."
+
+#: services/capture/src/picture.rs
+#: services/capture/src/record.rs
+msgid "The screen couldn’t be captured: {error}"
+msgstr "Не удалось снять экран: {error}"
+
+#: services/capture/src/picture.rs
+msgid "The screen couldn’t be captured: invalid response"
+msgstr "Не удалось снять экран: недопустимый ответ"
+
+#: services/capture/src/picture.rs
+msgid "the image is incomplete"
+msgstr "изображение неполное"
+
+#: services/capture/src/record.rs
+#: services/capture/src/videos.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "Не удалось записать в «{folder}»: {error}"
+
+#: services/capture/src/record.rs
+msgid "The recording ended early. {error}"
+msgstr "Запись закончилась раньше времени. {error}"
+
+#: services/capture/src/record.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "Звук больше не записывается. {why}"
+
+#: services/capture/src/record.rs
+msgid "Computer audio isn’t being recorded."
+msgstr "Звук компьютера не записывается."
+
+#: services/capture/src/record.rs
+msgid "The microphone isn’t being recorded."
+msgstr "Звук с микрофона не записывается."
+
+#: services/capture/src/sound.rs
+msgid "macOS asks only once whether the app that started this one, such as Terminal, may use the microphone. You can change this in System Settings > Privacy & Security > Microphone."
+msgstr "macOS только один раз спрашивает, может ли приложение, запустившее это (например, Терминал), использовать микрофон. Это можно изменить в меню Системные настройки > Конфиденциальность и безопасность > Микрофон."
+
+#: services/capture/src/sound.rs
+msgid "No microphone found. Connect one and try again."
+msgstr "Микрофон не найден. Подключите его и повторите попытку."
+
+#: services/capture/src/sound.rs
+msgid "Computer audio"
+msgstr "Звук компьютера"
+
+#: services/capture/src/sound.rs
+msgid "The microphone"
+msgstr "Микрофон"
+
+#: services/capture/src/sound.rs
+msgid "{what} is no longer available"
+msgstr "{what} больше недоступен"
+
+#: services/capture/src/sound.rs
+msgid "{what} can’t be recorded. Sound may not be working on this computer."
+msgstr "Не удалось выполнить запись: {what}. Возможно, на этом компьютере не работает звук."
+
+#: services/capture/src/sound.rs
+msgid "This input device is no longer available"
+msgstr "Это устройство ввода больше недоступно"
+
+#: services/capture/src/sound.rs
+msgid "Recording computer audio requires PipeWire"
+msgstr "Для записи звука компьютера нужен PipeWire"
+
+#: services/capture/src/sound.rs
+msgid "This input device can’t be used: {error}"
+msgstr "Не удалось использовать это устройство ввода: {error}"
+
+#: services/capture/src/sound.rs
+msgid "The audio format {format} isn’t supported"
+msgstr "Формат звука {format} не поддерживается"
+
+#: services/capture/src/sound.rs
+msgid "The microphone isn’t responding"
+msgstr "Микрофон не отвечает"
+
+#: services/capture/src/sound.rs
+msgid "Sound isn’t available because PipeWire isn’t running"
+msgstr "Звук недоступен, так как PipeWire не запущен"
+
+#: services/capture/src/sound.rs
+msgid "PipeWire couldn’t start recording: {error}"
+msgstr "PipeWire не удалось начать запись: {error}"
+
+#~ msgid "Timer"
+#~ msgstr "Таймер"

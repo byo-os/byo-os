@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "Vill du spara ändringarna i ”{name}”?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "Anteckningarna i dokumentet går förlorade om du inte sparar dem."
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "Vill du ersätta ”{name}”?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "Allt utanför beskärningen raderas. Du kan inte ångra den här åtgärden."
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "Spara en kopia …"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "Navigering"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "Sida {number, number} av {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number} av {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "Zoomnivå"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "Zooma"
+
+#. Drawing and writing on a picture or PDF
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "Märkning"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "Sidofält"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "Beskär …"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "Bilder och dokument"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "Alla filer"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "Radera märkning"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "Genomskinlighetsrutnät"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "Fyllda former"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "Ny signatur …"
+
+#. Goes to the first page
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "Första"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "Sista"
+
+#. The name of the app for pictures and PDFs, not a person
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "Visare"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "Öppna bilder eller dokument för att visa dem"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "Spara en kopia"
+
+#. The name of a copy of a file
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} kopia"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "Kopian måste vara av samma filtyp som ”{name}”."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "Det gick inte att spara kopian"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "Märkningstjänsten körs inte."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "Det gick inte att spara filen"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "Beskär"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "Det gick inte att spara bilden"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "Anpassa till fönstret"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "Verklig storlek"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "Förvald zoom"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "Visa dokumentsidor i sidofältet"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "Visa ett rutnät bakom genomskinliga bilder"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "Markera"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "Penna"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "Överstrykningspenna"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "Suddgummi"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "Linje"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "Pil"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "Rektangel"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "Oval"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/viewer/src/tools.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "Anteckning"
+
+#: apps/viewer/src/tools.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "Nummer"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "Signatur"
+
+#. A tool that makes a part of a page unreadable
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "Gör oskarp"
+
+#. A tool that hides a part of a picture under large squares
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "Pixla"
+
+#. The verb: a tool that covers a part of a page with black
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "Svärta över"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "Hårfin"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "Tunn"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Medel"
+
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "Tjock"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "Mycket tjock"
+
+#. The activity, not a picture: a group of tools
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "Rita"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "Former"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "Maskering"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "Linjebredd"
+
+#~ msgid "Note"
+#~ msgstr "Anteckning"
+
+#~ msgid "Number"
+#~ msgstr "Tal"

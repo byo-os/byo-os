@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr "Копіювати сторінку"
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr "Шукати в усіх темах"
+
+#. Goes to the first page of the help
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr "Вітаємо"
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr "Теми"
+
+#. The table of contents
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr "Зміст"
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr "Сторінки посібників"
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr "Не знайдено"
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} із {total}"
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "Знайдено {count}"
+msgstr[1] "Знайдено {count}"
+msgstr[2] "Знайдено {count}"
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr "Знайти на цій сторінці"
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Немає результатів для «{text}»"
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr "Немає сторінок"
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} результат"
+msgstr[1] "{count} результати"
+msgstr[2] "{count} результатів"
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr "Результати пошуку"
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} сторінка"
+msgstr[1] "{count} сторінки"
+msgstr[2] "{count} сторінок"
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr "Основи"
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr "Програми"
+
+#: apps/help/src/lib.rs
+msgctxt "book"
+msgid "Manual"
+msgstr "Посібник"
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Не вдалося відкрити програму «{name}»"
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr "Можливо, сторінка відсутня або пошкоджена."
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr "Виберіть тему на бічній панелі або скористайтеся пошуком."
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr "Немає довідки з цієї теми"
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr "Команди"
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr "Системне адміністрування"
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr "Формати файлів"
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr "Огляди та домовленості"
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr "Ігри"
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr "Системні виклики"
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr "Функції бібліотек"
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr "Функції ядра"
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr "Команди Tcl"
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr "Локальні сторінки"
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr "Такої сторінки немає"
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr "Такого файлу немає"
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr "Сторінка відсутня або порожня"
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr "Це тривало задовго"
+
+#~ msgid "Go"
+#~ msgstr "Перейти"
+
+#~ msgid "Manual"
+#~ msgstr "Вручну"

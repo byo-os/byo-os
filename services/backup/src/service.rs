@@ -15,6 +15,7 @@ use byo_kit::folders;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, clean, val};
 use byo_kit::props::{get, has};
+use byo_kit::{tr, tr_later, trn};
 
 use crate::config::{Config, Files, Kind, Memory, Offer, Place, State, free_id};
 use crate::engine::{Found, Progress, Stop, unstoppable};
@@ -45,7 +46,7 @@ const QUIET: u64 = 60;
 /// Nobody has to know the sizes better than that.
 const MEASURED: u64 = HOUR;
 /// The offer for one's own devices
-const OWN_NAME: &str = "My Devices";
+pub const OWN_NAME: &str = tr_later!("My Devices");
 const MOST_RESTORES: usize = 1000;
 
 static SETTINGS: [(&str, &str); 7] = [
@@ -208,6 +209,7 @@ impl<O: Outside> Service<O> {
                 tracing::error!("can't save the state: {e}");
             }
         }
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&TYPES)?;
             for (key, value) in SETTINGS {
@@ -496,7 +498,7 @@ impl<O: Outside> Service<O> {
         };
         let Some(password) = self.passwords.load(place.password()) else {
             self.asked.remove(&place.id);
-            let text = "The password of the backups can’t be read.";
+            let text = tr!("The password of the backups can’t be read.");
             let now = self.now;
             let memory = self.memory(&place.id);
             memory.trouble = text.to_owned();
@@ -553,7 +555,12 @@ impl<O: Outside> Service<O> {
             let past = &mut self.memory(&place.id).past;
             past.warned = past.last_good.max(past.since);
             self.save_state();
-            let title = format!("No backup to “{}” for {days} days", place.name);
+            let title = trn!(
+                "No backup to “{name}” for {count} day",
+                "No backup to “{name}” for {count} days",
+                days,
+                name = place.name
+            );
             let why = self.why(&place);
             self.notify(&place.id, &title, &why);
         }
@@ -710,17 +717,22 @@ impl<O: Outside> Service<O> {
         let told = self.told.get(id).is_some_and(|t| *t == memory.trouble);
         if !memory.trouble.is_empty() && !told {
             self.told.insert(id.to_owned(), memory.trouble.clone());
-            let title = format!("Can’t back up to “{name}”");
+            let title = tr!("Can’t back up to “{name}”", name);
             self.notify(id, &title, &memory.trouble);
         } else if memory.lost > before.lost {
-            let count = (memory.lost - before.lost) as usize;
-            let count = byo_kit::formats::count(count, "earlier backup");
-            let title = format!("{count} on “{name}” disappeared");
+            let title = trn!(
+                "{count} earlier backup on “{name}” disappeared",
+                "{count} earlier backups on “{name}” disappeared",
+                memory.lost - before.lost,
+                name
+            );
             let text = match kind {
                 Kind::Device => {
-                    "They were deleted there. For 30 days, they can be restored on the device that stores them."
+                    tr!(
+                        "They were deleted there. For 30 days, they can be restored on the device that stores them."
+                    )
                 }
-                _ => "They were deleted by something else than Backups.",
+                _ => tr!("They were deleted by something else than Backups."),
             };
             self.notify(id, &title, text);
         } else if result.is_ok() && self.told.remove(id).is_some() {
@@ -877,7 +889,7 @@ impl<O: Outside> Service<O> {
             "space" => {
                 let device = of("device");
                 if !link::is_device(device) {
-                    return Some(failed("gone", "The device no longer exists."));
+                    return Some(failed("gone", tr!("The device no longer exists.")));
                 }
                 self.outside.begin(Work::Info {
                     seq,
@@ -1051,7 +1063,7 @@ impl<O: Outside> Service<O> {
         if self.config.places.iter().any(|p| !p.read_only) || !self.setting_up.is_empty() {
             return failed(
                 "exists",
-                "The password can only be chosen before the first backup is set up.",
+                tr!("The password can only be chosen before the first backup is set up."),
             );
         }
         let Some(password) = Password::choose(text) else {
@@ -1062,7 +1074,10 @@ impl<O: Outside> Service<O> {
                 self.sealed_at = None;
                 Vec::new()
             }
-            Err(e) => failed("failed", &format!("The password can’t be saved: {e}")),
+            Err(e) => failed(
+                "failed",
+                &tr!("The password can’t be saved: {error}", error = e),
+            ),
         }
     }
 
@@ -1070,7 +1085,7 @@ impl<O: Outside> Service<O> {
     fn add(&mut self, seq: u64, props: &[Prop]) -> Result<(), Vec<Prop>> {
         let of = |name| get(props, name).unwrap_or_default();
         let is_read_only = has(props, "read-only");
-        let gone = || failed("gone", "The device no longer exists.");
+        let gone = || failed("gone", tr!("The device no longer exists."));
         let mut place = Place {
             name: clean(&of("name").replace('\n', " "), 64),
             read_only: is_read_only,
@@ -1078,12 +1093,12 @@ impl<O: Outside> Service<O> {
         };
         if of("device").is_empty() {
             if !of("path").starts_with('/') {
-                return Err(failed("gone", "The folder doesn’t exist."));
+                return Err(failed("gone", tr!("The folder doesn’t exist.")));
             }
             place.path = of("path").to_owned();
             if place.name.is_empty() {
                 let name = place.path.trim_end_matches('/').rsplit('/').next();
-                place.name = clean(name.unwrap_or("Disk"), 64);
+                place.name = clean(name.unwrap_or(tr!("Disk")), 64);
             }
         } else {
             let source = self.source(of("device")).filter(|_| is_read_only);
@@ -1108,7 +1123,7 @@ impl<O: Outside> Service<O> {
             if let Some(there) = there.filter(|p| !self.is_broken(&p.id)) {
                 return Err(failed(
                     "exists",
-                    &format!("Backups already go to “{}”.", there.name),
+                    &tr!("Backups already go to “{name}”.", name = there.name),
                 ));
             }
         }
@@ -1173,7 +1188,7 @@ impl<O: Outside> Service<O> {
                 self.asked.insert(id, asked);
                 return;
             }
-            let text = format!("Backups already go to “{}”.", there.name);
+            let text = tr!("Backups already go to “{name}”.", name = there.name);
             return self.answer("add", seq, &failed("exists", &text));
         }
         // What was there before is gone, or this one couldn't have been made.
@@ -1187,7 +1202,7 @@ impl<O: Outside> Service<O> {
         if place.read_only
             && let Err(e) = self.passwords.save(&place.id, &password)
         {
-            let text = format!("The password can’t be saved: {e}");
+            let text = tr!("The password can’t be saved: {error}", error = e);
             return self.answer("add", seq, &failed("failed", &text));
         }
         let mut memory = Memory::default();
@@ -1224,12 +1239,12 @@ impl<O: Outside> Service<O> {
     // -- Restoring ---------------------------------------------------------------------------------
 
     fn restore(&mut self, seq: u64, props: &[Prop]) -> Result<(), Vec<Prop>> {
-        let gone = || failed("gone", "The item isn’t in the backup.");
+        let gone = || failed("gone", tr!("The item isn’t in the backup."));
         let to = get(props, "to")
             .filter(|t| !t.is_empty())
             .map(PathBuf::from);
         if to.as_ref().is_some_and(|t| !t.is_absolute()) {
-            return Err(failed("gone", "The folder doesn’t exist."));
+            return Err(failed("gone", tr!("The folder doesn’t exist.")));
         }
         let mut restore = Restore {
             seq,
@@ -1240,7 +1255,7 @@ impl<O: Outside> Service<O> {
             is_content: false,
             stop: unstoppable(),
         };
-        let mut title = "Restoring files".to_owned();
+        let mut title = tr!("Restoring files").to_owned();
         if let Some(id) = get(props, "all-of") {
             // The whole home folder, on a new computer
             let memory = self.state.places.get(id).ok_or_else(gone)?;
@@ -1256,7 +1271,7 @@ impl<O: Outside> Service<O> {
             restore.to.get_or_insert_with(folders::home);
             restore.how = If::NewComputer;
             restore.is_content = true;
-            title = "Restoring your files".to_owned();
+            title = tr!("Restoring your files").to_owned();
         } else {
             let places = get(props, "places").unwrap_or_default();
             let places = places.lines().take(MOST_RESTORES);
@@ -1267,9 +1282,9 @@ impl<O: Outside> Service<O> {
             if let [one] = &restore.from[..]
                 && let Some((_, name)) = one.split()
             {
-                title = format!(
-                    "Restoring “{}”",
-                    byo_kit::page::shorten(&clean(name, 200), 40)
+                title = tr!(
+                    "Restoring “{name}”",
+                    name = byo_kit::page::shorten(&clean(name, 200), 40)
                 );
             }
         }
@@ -1323,18 +1338,21 @@ impl<O: Outside> Service<O> {
         let name = match person {
             _ if to == OWN => OWN_NAME.to_owned(),
             Some(person) => clean(&text(person, "name").replace('\n', " "), 64),
-            None => return failed("gone", "This person isn’t connected with you."),
+            None => return failed("gone", tr!("This person isn’t connected with you.")),
         };
         if self.config.offers.iter().any(|o| o.to == to) {
-            return failed("exists", &format!("There’s already storage for “{name}”."));
+            return failed(
+                "exists",
+                &tr!("There’s already storage for “{name}”.", name),
+            );
         }
         let bytes = of("bytes").parse().unwrap_or(0);
         if bytes < SMALLEST_OFFER {
-            return failed("short", "The storage must be at least 1 GB.");
+            return failed("short", tr!("The storage must be at least 1 GB."));
         }
         let folder = of("folder");
         if !folder.is_empty() && !folder.starts_with('/') {
-            return failed("gone", "The folder doesn’t exist.");
+            return failed("gone", tr!("The folder doesn’t exist."));
         }
         vec![val("offer", self.add_offer(to, name, bytes, folder))]
     }

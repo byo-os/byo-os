@@ -13,6 +13,7 @@ use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::{get, has, number};
+use byo_kit::{tr, trn};
 use byo_peers::{Asker, Error};
 use serde_json::{Value, json};
 
@@ -122,13 +123,13 @@ fn lines<T: AsRef<str>>(name: &str, all: impl IntoIterator<Item = T>) -> Prop {
 fn preview(message: &Message) -> String {
     let text = line(&message.text, PREVIEW);
     if message.is_gone {
-        return "Message deleted".into();
+        return tr!("Message deleted").into();
     }
     match &message.files[..] {
         _ if !text.is_empty() => text,
         [] => String::new(),
         [file] => file.name.clone(),
-        all => byo_kit::formats::count(all.len(), "file"),
+        all => trn!("{count} file", "{count} files", all.len()),
     }
 }
 
@@ -198,6 +199,7 @@ impl Desk {
     }
 
     pub fn start(&mut self, now: i64) {
+        byo_kit::formats::observe(&self.out);
         // After a restart, it is another version than before.
         self.version = now;
         self.out.batch(|em| {
@@ -356,7 +358,7 @@ impl Desk {
                 };
                 let done = self.core.store.set_flags(&talk, new);
                 self.stale.insert(talk);
-                done.map_err(|e| format!("The conversation couldn’t be changed: {e}"))?;
+                done.map_err(|e| tr!("The conversation couldn’t be changed: {error}", error = e))?;
                 Ok(Vec::new())
             }
             "look" => {
@@ -380,7 +382,7 @@ impl Desk {
         let last = self.core.store.last(talk).ok().flatten();
         match last.is_some() || self.core.roster.talks().iter().any(|t| t == talk) {
             true => Ok(last.is_some()),
-            false => Err("This conversation doesn’t exist.".into()),
+            false => Err(tr!("This conversation doesn’t exist.").into()),
         }
     }
 
@@ -523,7 +525,7 @@ impl Desk {
         let talk = Some(talk).filter(|t| !t.is_empty());
         let found = self.core.store.search(text, talk, limit).map_err(|e| {
             tracing::error!("can't search: {e}");
-            "The messages couldn’t be searched.".to_owned()
+            tr!("The messages couldn’t be searched.").to_owned()
         })?;
         let found = found.iter().map(|message| {
             json!({
@@ -602,9 +604,11 @@ impl Desk {
         let all = self.transfers.get(&place);
         if !all.is_some_and(|all| all.iter().any(|t| t.is_incoming)) {
             let message = self.core.store.message(message).ok().flatten();
-            let device = message.map(|m| self.core.roster.device_name(&m.spot.1));
-            let device = device.unwrap_or_else(|| "the other device".into());
-            return Err(format!("“{device}” doesn’t offer this file anymore."));
+            let device = message.and_then(|m| self.core.roster.device_name(&m.spot.1));
+            return Err(match device {
+                Some(device) => tr!("“{device}” doesn’t offer this file anymore.", device),
+                None => tr!("The other device doesn’t offer this file anymore.").to_owned(),
+            });
         }
         self.wanted.insert(place);
         self.accept();
@@ -705,11 +709,11 @@ impl Desk {
         if from > 0 {
             body.insert(
                 0,
-                format!("{} earlier", byo_kit::formats::count(from, "message")),
+                trn!("{count} message earlier", "{count} messages earlier", from),
             );
         }
         let mut props = vec![
-            val("app", "Chat"),
+            val("app", tr!("Chat")),
             val("app-id", APP),
             val("summary", self.core.title(talk)),
             val("body", body.join("\n")),
@@ -723,11 +727,15 @@ impl Desk {
         let id = format!("new-{talk}");
         self.out.batch(|em| {
             em.upsert_with("notification", &id, &props, |em| {
-                em.upsert("action", &format!("reply-{talk}"), &[val("label", "Reply")])?;
+                em.upsert(
+                    "action",
+                    &format!("reply-{talk}"),
+                    &[val("label", tr!("Reply"))],
+                )?;
                 em.upsert(
                     "action",
                     &format!("read-{talk}"),
-                    &[val("label", "Mark as Read")],
+                    &[val("label", tr!("Mark as Read"))],
                 )
             })
         });
@@ -993,6 +1001,10 @@ impl Desk {
     pub fn take(&mut self, input: Input, now: i64) {
         match input {
             Input::Commands(commands) => {
+                // What was deleted, and those without a name
+                if byo_kit::formats::is_new(&commands) {
+                    self.stale.extend(self.told.keys().cloned());
+                }
                 // Only objects of others go into the tree. All else is for us.
                 let is_object = |c: &Command| {
                     !matches!(

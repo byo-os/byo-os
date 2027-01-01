@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "“{device}” tidak mengizinkan ini."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "Perangkat lain tidak mengizinkan ini."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "“{device}” belum mengonfirmasi perangkat ini. Konfirmasi di Pengaturan di “{device}”, lalu coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "Perangkat lain belum mengonfirmasi perangkat ini. Konfirmasi di Pengaturan di perangkat itu, lalu coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "Tidak ada yang menjawab di “{device}”."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "Tidak ada yang menjawab di perangkat lain."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "“{device}” tidak mendukung ini."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "Perangkat lain tidak mendukung ini."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "“{device}” terkunci."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "Perangkat lain terkunci."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "“{device}” sedang sibuk."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "Perangkat lain sedang sibuk."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "“{device}” sedang luring."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "Perangkat lain sedang luring."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "“{device}” sedang tidur."
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "Perangkat lain sedang tidur."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "Sambungan ke “{device}” terputus."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "Sambungan ke perangkat lain terputus."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "“{device}” dilaporkan hilang, jadi tidak ada yang dikirim ke sana."
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "Perangkat lain dilaporkan hilang, jadi tidak ada yang dikirim ke sana."
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "Aplikasi ini tidak diizinkan menggunakan perangkat lain."
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "Perangkat tersambung belum disiapkan di komputer ini."
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "Tidak dapat menyambung ke “{device}”: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "Tidak dapat menyambung ke perangkat lain: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "Tidak ada yang menjawab di “{device}”. Coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "Tidak ada yang menjawab di perangkat lain. Coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "“{device}” terkunci. Buka kuncinya, lalu coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "Perangkat lain terkunci. Buka kuncinya, lalu coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "“{device}” sedang sibuk. Coba lagi sebentar lagi."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "Perangkat lain sedang sibuk. Coba lagi sebentar lagi."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "“{device}” sedang luring. Pastikan perangkat menyala dan tersambung ke jaringan."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "Perangkat lain sedang luring. Pastikan perangkat itu menyala dan tersambung ke jaringan."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "Sambungan ke “{device}” terputus. Coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "Sambungan ke perangkat lain terputus. Coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "Layanan untuk ini tidak berjalan."
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "Perangkat ini belum siap untuk ini. Coba lagi sebentar lagi."
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "Ini tidak lagi tersedia."
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "Aturan keluarga atau grup Anda tidak mengizinkan ini."
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "Kode telah kedaluwarsa. Buat yang baru di perangkat lain."
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "Kode ini sudah digunakan. Buat yang baru di perangkat lain."
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "Kode ini salah. Periksa, lalu coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "Kode terlalu sering salah dimasukkan. Buat yang baru di perangkat lain."
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "Kode ini untuk hal lain. Kode untuk perangkat Anda sendiri berbeda dengan kode untuk orang."
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "Angka tidak cocok, jadi tidak ada yang disambungkan. Seseorang di jaringan ini mungkin sedang mengganggu."
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "Ini dibatalkan di perangkat lain."
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "Anda sudah tersambung dengan perangkat ini."
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "Kode ini berasal dari perangkat ini. Masukkan di perangkat lain."
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "Kedua perangkat sudah disiapkan. Pilih “Hapus Perangkat Ini…” di salah satunya, lalu coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "Kedua perangkat belum disiapkan. Pilih “Siapkan Perangkat Ini…” di salah satunya, lalu coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "Kode pendek hanya berfungsi di jaringan yang sama tanpa server. Gunakan kode QR atau teksnya."
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "Ini terlalu besar untuk dikirim."
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "Server tidak memiliki ruang lagi untuk ini."
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "Nama ini tidak dapat digunakan. Pilih nama lain."
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "Nama ini sudah digunakan orang lain. Pilih nama lain."
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "Server ini memerlukan undangan. Tanyakan kepada orang yang menjalankannya."
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "Tidak ada yang memiliki alamat ini. Periksa, lalu coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "Alamat ini mengarah ke orang yang berbeda dari sebelumnya. Tanyakan kepada orangnya apakah itu benar."
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "Orang ini tidak memilih Anda sebagai orang tepercaya."
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "Pilih frasa sandi untuk akses jarak jauh terlebih dahulu."
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "Orang di sana bukan administrator perangkat tersebut."
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "Perangkat ini tidak mengizinkan Anda mengelolanya."
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "Orang dewasa harus mengizinkan ini terlebih dahulu. Permintaan sudah dikirim."
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "Kata sandi ini terlalu mudah ditebak. Pilih yang lebih panjang."
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "Alamat atau kata sandi salah. Periksa keduanya, lalu coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "Server ini tidak mengizinkan siapa pun masuk dengan kata sandi."
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "Anda satu-satunya penyelenggara. Jadikan orang lain penyelenggara terlebih dahulu."
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "Salah satu perangkat Anda telah menolak ini."
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "Tidak ada aplikasi yang dapat membuka ini."
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "Perangkat lain memiliki versi BYO/OS yang berbeda. Perbarui keduanya, lalu coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "Terjadi kesalahan. Coba lagi."
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "Perangkat lain tidak merespons."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "“{device}” tidak merespons."

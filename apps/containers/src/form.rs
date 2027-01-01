@@ -1,6 +1,6 @@
 //! What someone enters to run an image.
 
-use crate::model::count;
+use byo_kit::{tr, tr_later, tr_now};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Form {
@@ -60,7 +60,9 @@ pub fn is_name(name: &str) -> bool {
         && name.bytes().all(is_plain)
 }
 
-pub const WRONG_NAME: &str = "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit.";
+pub const WRONG_NAME: &str = tr_later!(
+    "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+);
 
 /// Of an image, which can have a server and a tag. It must never look like an option of a program.
 pub fn is_image(name: &str) -> bool {
@@ -85,14 +87,14 @@ impl Form {
     pub fn read(&self, home: &str) -> Result<New, String> {
         let image = self.image.trim();
         if image.is_empty() {
-            return Err("Enter the name of an image.".to_owned());
+            return Err(tr!("Enter the name of an image.").to_owned());
         }
         if !is_image(image) {
-            return Err(format!("“{image}” isn’t a valid image name."));
+            return Err(tr!("“{image}” isn’t a valid image name.", image));
         }
         let name = self.name.trim();
         if !name.is_empty() && !is_name(name) {
-            return Err(WRONG_NAME.to_owned());
+            return Err(tr_now!(WRONG_NAME).to_owned());
         }
         let ports = self.ports.split([',', ' ', '\n', '\t']);
         let ports = ports.map(str::trim).filter(|p| !p.is_empty());
@@ -112,13 +114,13 @@ impl Form {
         };
         if let Some(at) = variables.iter().position(|v| is_wrong(&v)) {
             // What is in it may be a secret.
-            return Err(format!(
-                "Variable {} isn’t valid. Enter one per line, such as NAME=value.",
-                at + 1
+            return Err(tr!(
+                "Variable {number} isn’t valid. Enter one per line, such as NAME=value.",
+                number = at + 1
             ));
         }
         let command = shlex::split(&self.command)
-            .ok_or("A quotation mark in the command isn’t closed.".to_owned())?;
+            .ok_or(tr!("A quotation mark in the command isn’t closed.").to_owned())?;
         Ok(New {
             image: with_tag(image),
             name: name.to_owned(),
@@ -131,7 +133,12 @@ impl Form {
     }
 
     fn port(&self, text: &str) -> Result<Published, String> {
-        let wrong = || format!("“{text}” isn’t a valid port. Enter ports such as 8080:80.");
+        let wrong = || {
+            tr!(
+                "“{text}” isn’t a valid port. Enter ports such as 8080:80.",
+                text
+            )
+        };
         let (rest, protocol) = text.split_once('/').unwrap_or((text, "tcp"));
         if !matches!(protocol, "tcp" | "udp") {
             return Err(wrong());
@@ -163,7 +170,10 @@ impl Form {
 
 fn mount(line: &str, home: &str) -> Result<(String, String, bool), String> {
     let wrong = || {
-        format!("“{line}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv.")
+        tr!(
+            "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv.",
+            text = line
+        )
     };
     let (rest, is_read_only) = match line.strip_suffix(":ro") {
         Some(rest) => (rest, true),
@@ -179,17 +189,6 @@ fn mount(line: &str, home: &str) -> Result<(String, String, bool), String> {
         return Err(wrong());
     }
     Ok((source, target.to_owned(), is_read_only))
-}
-
-/// What is said about something that was deleted, such as “2 containers and 1 volume”
-pub fn list(all: &[(usize, &str)]) -> String {
-    let all: Vec<_> = all.iter().filter(|(n, _)| *n > 0).collect();
-    let words: Vec<_> = all.iter().map(|(n, one)| count(*n, one)).collect();
-    match &words[..] {
-        [] => String::new(),
-        [one] => one.clone(),
-        [start @ .., last] => format!("{} and {last}", start.join(", ")),
-    }
 }
 
 #[cfg(test)]
@@ -263,10 +262,5 @@ mod tests {
         assert_eq!(with_tag("a:5000/b"), "a:5000/b:latest");
         assert_eq!(with_tag("a/b:1"), "a/b:1");
         assert!(is_name("my-data.1") && !is_name("a/b") && !is_name("ü1"));
-        assert_eq!(
-            list(&[(2, "container"), (0, "image"), (1, "volume")]),
-            "2 containers and 1 volume"
-        );
-        assert_eq!(list(&[]), "");
     }
 }

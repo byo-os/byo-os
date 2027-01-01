@@ -1,0 +1,424 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "Browser"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "Tidak ada kata sandi tersimpan untuk {site}"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "Pilih bidang nama pengguna atau kata sandi terlebih dahulu"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "Buka situs web"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "Cari dengan {engine}"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "Mesin browser berhenti tiba-tiba beberapa kali."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "Halaman web dan gambar"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "Semua file"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "“{name}” kini diinstal sebagai aplikasi"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "Untuk menghapusnya, buka aplikasi lalu pilih File > Hapus Aplikasi…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "Aplikasi tidak dapat diinstal: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "Layanan kata sandi tidak tersedia"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "Jendela Pribadi Baru"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "Buka Lokasi…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "Buka File…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "Buka Lagi Tab yang Ditutup"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "Instal sebagai Aplikasi…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "Tempel dan Cocokkan Gaya"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "Isi Kata Sandi…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "Muat Ulang Halaman"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "Paksa Muat Ulang"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "Berhenti Memuat"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "Tampilkan Tab di Bar Samping"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "Bisukan Tab"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "Tampilkan Sumber Halaman"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Riwayat"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "Tampilkan Semua Riwayat"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "Buka Lagi Tab dari Sesi Terakhir"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "Bersihkan Riwayat"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "Markah"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "Tandai Halaman Ini"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "Tampilkan Tab Sebelumnya"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "Tampilkan Tab Berikutnya"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "Tampilkan Semua Tab"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "Sematkan Tab"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "Mundur dan Maju"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "Hapus Markah"
+
+#. The verb, on a button: bookmark this page
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "Tambah Markah"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "Pribadi: cari atau masukkan alamat"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "Cari atau masukkan alamat"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "Cari di halaman"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "Tidak ditemukan"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} dari {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "Halaman tidak dapat ditampilkan"
+
+#. The title of an empty tab in a private window
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "Pribadi"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "Riwayat dan cookie Anda tidak disimpan. Situs web, tempat kerja, dan penyedia internet Anda tetap dapat melihat apa yang Anda kunjungi."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "Markah dan situs web yang sering Anda kunjungi muncul di sini"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "Markah"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "Sering Dikunjungi"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "Buka Lagi {count} Tab dari Sesi Terakhir"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "Riwayat"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "Riwayat tidak ditemukan"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "Instal sebagai Aplikasi"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "Memeriksa {site}…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "Aplikasi ini sudah diinstal. Nama, ikon, dan detail lainnya akan diperbarui."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "Aplikasi akan memiliki jendela dan ikonnya sendiri."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "Situs web ini tidak dirancang sebagai aplikasi, tetapi tetap dapat memiliki jendela dan ikonnya sendiri."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "Anda mungkin harus masuk lagi, karena aplikasi tidak berbagi data dengan browser."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "Buka Tautan di Tab Baru"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "Buka Tautan di Jendela Baru"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "Buka Tautan di Jendela Pribadi"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "Salin Tautan"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "Simpan Tautan Sebagai…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "Buka Gambar di Tab Baru"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "Simpan Gambar Sebagai…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Salin Gambar"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "Bunyikan"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "Berhenti Mengulang"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "Ulangi"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "Sembunyikan Kontrol"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "Tampilkan Kontrol"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "Buka di Tab Baru"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "Cari “{words}” di Web"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "Cari Arti Pilihan"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "Mulai Berbicara"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Berhenti Berbicara"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "Mulai Dikte"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "Tab baru"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "Tab dari sesi terakhir"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "Halaman utama"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "Cocokkan dengan desktop"
+
+#. The ordinary look of the browser, next to “Match the desktop”
+#: apps/browser/src/settings.rs
+msgctxt "look"
+msgid "Standard"
+msgstr "Standar"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "Geser halaman"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "Tampilkan panah"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "Saat dimulai, buka"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "Tampilkan tab di bar samping"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "Gesek untuk mundur atau maju"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "Simpan unduhan ke"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "Folder Unduhan"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "Pencarian"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "Mesin pencari"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "Tampilkan saran pencarian"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "Mengirim apa yang Anda ketik ke mesin pencari"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "Situs web"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "Blokir jendela pop-up"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "Aktifkan JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "Banyak situs web tidak berfungsi tanpanya"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "Tombol dan bidang teks"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "Memungkinkan situs web mendeteksi tema Anda, kecuali di jendela pribadi"
+
+#~ msgid "Standard"
+#~ msgstr "Standar"

@@ -1,0 +1,1384 @@
+# Apple Support, macOS and iPhone user guides (support.apple.com/pl-pl): Apple menu, personalizing a Mac, passkeys, keyboard shortcuts (support.apple.com/pl-pl/102650)
+# Microsoft, GNOME and KDE usage as known to the author of this file, not checked again
+
+language = "pl"
+name = "Polski"
+
+[style]
+plural_forms = "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
+address = "Informal “ty”, lowercase, as Apple does, but mostly without any pronoun. Buttons and menu commands are imperatives: “Zachowaj”, “Anuluj”; menu titles are nouns: “Plik”, “Edycja”."
+capitals = "Sentence case everywhere, also where English has Title Case: “Nowe okno prywatne”. Names of apps and places such as “Kosz” and “Biurko” are capitalized."
+quotes = "„ ”, with « » inside"
+punctuation = "… as one character without a space before it. En dash with spaces “ – ”. No space before : ; ? !. Don’t copy the serial comma of English."
+numbers = "1 234,5 (no-break space; none in four digits: 1234); 50%; 12 MB; 24-hour clock."
+plurals = "Three forms: 1 plik; 2–4, 22–24 pliki; 0, 5–21, 25 plików (genitive). The verb agrees too: “Skopiowano 5 plików”, “2 pliki są”."
+gender = "Don’t use past-tense forms that give the gender of the user or a named person (“zrobiłeś”, “Anna udostępniła”). Use impersonal forms or nouns: “Udostępniono przez: {name}”."
+inserted = "A name or number that is put in can’t be declined. Put a noun with the case before it and the name in quotes, or put the name after a colon: “Nie można otworzyć pliku „{name}””, “Wyślij na urządzenie „{device}””, “Od: {person}”. Never add an ending to a placeholder. Avoid w/we and z/ze directly before one. Write counts so that each plural form is a whole sentence."
+mistakes = "Calques: “Dedykowany” for dedicated, “aplikować” for apply, “wydaje się być”; “your” translated everywhere; English capitals; “Czy na pewno chcesz” where “Usunąć „{name}”?” is enough."
+
+[[term]]
+en = "File"
+to = "Plik"
+
+[[term]]
+en = "Edit"
+to = "Edycja"
+note = "menu; the verb is “Edytuj”"
+
+[[term]]
+en = "View"
+to = "Widok"
+
+[[term]]
+en = "Window"
+to = "Okno"
+
+[[term]]
+en = "Help"
+to = "Pomoc"
+
+[[term]]
+en = "Go"
+to = "Idź"
+note = "menu"
+
+[[term]]
+en = "Folder"
+to = "Folder"
+avoid = ["Katalog"]
+note = "masculine"
+
+[[term]]
+en = "Document"
+to = "Dokument"
+
+[[term]]
+en = "Desktop"
+to = "Biurko"
+avoid = ["Pulpit"]
+note = "on macOS; “Pulpit” is the Windows and GNOME word"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+note = "Latin script, masculine"
+
+[[term]]
+en = "Taskbar"
+to = "Pasek zadań"
+
+[[term]]
+en = "Menu"
+to = "Menu"
+note = "neuter, not declined"
+
+[[term]]
+en = "Menu bar"
+to = "Pasek menu"
+
+[[term]]
+en = "Toolbar"
+to = "Pasek narzędzi"
+
+[[term]]
+en = "Sidebar"
+to = "Pasek boczny"
+
+[[term]]
+en = "Tab"
+to = "Karta"
+avoid = ["Zakładka"]
+note = "feminine"
+
+[[term]]
+en = "Button"
+to = "Przycisk"
+
+[[term]]
+en = "Checkbox"
+to = "Pole wyboru"
+
+[[term]]
+en = "Slider"
+to = "Suwak"
+
+[[term]]
+en = "Field"
+to = "Pole"
+
+[[term]]
+en = "Dialog"
+to = "Okno dialogowe"
+
+[[term]]
+en = "Notification"
+to = "Powiadomienie"
+
+[[term]]
+en = "Alert"
+to = "Alert"
+avoid = ["Alarm"]
+
+[[term]]
+en = "Shortcut"
+to = "Skrót klawiszowy"
+
+[[term]]
+en = "Setting"
+to = "Ustawienie"
+
+[[term]]
+en = "Settings"
+to = "Ustawienia"
+
+[[term]]
+en = "Defaults"
+to = "Domyślne"
+note = "“Restore Defaults” is “Przywróć domyślne”"
+
+[[term]]
+en = "Preferences"
+to = "Preferencje"
+
+[[term]]
+en = "Appearance"
+to = "Wygląd"
+
+[[term]]
+en = "Theme"
+to = "Motyw"
+
+[[term]]
+en = "Accent color"
+to = "Kolor akcentu"
+
+[[term]]
+en = "Wallpaper"
+to = "Tapeta"
+
+[[term]]
+en = "Icon"
+to = "Ikona"
+
+[[term]]
+en = "Font"
+to = "Czcionka"
+avoid = ["Font"]
+
+[[term]]
+en = "Typeface"
+to = "Krój pisma"
+
+[[term]]
+en = "Bold"
+to = "Pogrubienie"
+
+[[term]]
+en = "Italic"
+to = "Kursywa"
+
+[[term]]
+en = "Underline"
+to = "Podkreślenie"
+
+[[term]]
+en = "Clipboard"
+to = "Schowek"
+
+[[term]]
+en = "Cut"
+to = "Wytnij"
+
+[[term]]
+en = "Copy"
+to = "Kopiuj"
+
+[[term]]
+en = "Paste"
+to = "Wklej"
+
+[[term]]
+en = "Undo"
+to = "Cofnij"
+
+[[term]]
+en = "Redo"
+to = "Ponów"
+
+[[term]]
+en = "Select"
+to = "Wybierz"
+note = "to choose; to mark text or items is “Zaznacz”"
+
+[[term]]
+en = "Select All"
+to = "Zaznacz wszystko"
+
+[[term]]
+en = "Find"
+to = "Znajdź"
+
+[[term]]
+en = "Replace"
+to = "Zastąp"
+
+[[term]]
+en = "Search"
+to = "Szukaj"
+note = "button and field; the noun is “Wyszukiwanie”"
+
+[[term]]
+en = "Filter"
+to = "Filtruj"
+note = "noun: “Filtr”"
+
+[[term]]
+en = "Sort"
+to = "Sortuj"
+
+[[term]]
+en = "Delete"
+to = "Usuń"
+
+[[term]]
+en = "Remove"
+to = "Usuń"
+note = "off a list; where “Delete” is near, “Usuń z listy”"
+
+[[term]]
+en = "Move to Trash"
+to = "Przenieś do Kosza"
+
+[[term]]
+en = "Trash"
+to = "Kosz"
+
+[[term]]
+en = "Empty Trash"
+to = "Opróżnij Kosz"
+
+[[term]]
+en = "Restore"
+to = "Przywróć"
+
+[[term]]
+en = "Rename"
+to = "Zmień nazwę"
+
+[[term]]
+en = "Duplicate"
+to = "Powiel"
+avoid = ["Duplikuj"]
+
+[[term]]
+en = "New"
+to = "Nowy"
+note = "agrees in gender: “Nowa karta”, “Nowe okno”"
+
+[[term]]
+en = "Open"
+to = "Otwórz"
+
+[[term]]
+en = "Open With"
+to = "Otwórz w programie"
+note = "“Program” is usual here; “Otwórz za pomocą” also works"
+
+[[term]]
+en = "Close"
+to = "Zamknij"
+
+[[term]]
+en = "Save"
+to = "Zachowaj"
+note = "as on macOS; Windows and GNOME say “Zapisz”"
+
+[[term]]
+en = "Save As…"
+to = "Zachowaj jako…"
+
+[[term]]
+en = "Don't Save"
+to = "Nie zachowuj"
+
+[[term]]
+en = "Cancel"
+to = "Anuluj"
+
+[[term]]
+en = "OK"
+to = "OK"
+
+[[term]]
+en = "Done"
+to = "Gotowe"
+
+[[term]]
+en = "Apply"
+to = "Zastosuj"
+
+[[term]]
+en = "Add"
+to = "Dodaj"
+
+[[term]]
+en = "Create"
+to = "Utwórz"
+avoid = ["Stwórz"]
+
+[[term]]
+en = "Continue"
+to = "Dalej"
+note = "as on macOS; “Kontynuuj” where something resumes"
+
+[[term]]
+en = "Skip"
+to = "Pomiń"
+
+[[term]]
+en = "Back"
+to = "Wstecz"
+
+[[term]]
+en = "Next"
+to = "Następne"
+note = "buttons of a wizard: “Dalej”; agrees with a noun"
+
+[[term]]
+en = "Previous"
+to = "Poprzednie"
+note = "agrees with a noun"
+
+[[term]]
+en = "Quit"
+to = "Zakończ"
+note = "“Zakończ Notatki”"
+
+[[term]]
+en = "Force Quit"
+to = "Wymuś koniec"
+
+[[term]]
+en = "Restart"
+to = "Uruchom ponownie"
+
+[[term]]
+en = "Shut Down"
+to = "Wyłącz"
+
+[[term]]
+en = "Sleep"
+to = "Uśpij"
+note = "noun: “Usypianie”"
+
+[[term]]
+en = "Lock Screen"
+to = "Zablokuj ekran"
+note = "noun: “Ekran blokady”"
+
+[[term]]
+en = "Log In"
+to = "Zaloguj się"
+
+[[term]]
+en = "Log Out"
+to = "Wyloguj"
+note = "with a name: “Wyloguj użytkownika Anna”"
+
+[[term]]
+en = "User"
+to = "Użytkownik"
+
+[[term]]
+en = "Account"
+to = "Konto"
+
+[[term]]
+en = "Administrator"
+to = "Administrator"
+
+[[term]]
+en = "Guest"
+to = "Gość"
+
+[[term]]
+en = "Password"
+to = "Hasło"
+
+[[term]]
+en = "Passkey"
+to = "Klucz dostępu"
+note = "as Google and Microsoft; Apple says “klucz”"
+
+[[term]]
+en = "Username"
+to = "Nazwa użytkownika"
+
+[[term]]
+en = "Email"
+to = "E-mail"
+
+[[term]]
+en = "Email address"
+to = "Adres e-mail"
+
+[[term]]
+en = "Mailbox"
+to = "Skrzynka pocztowa"
+
+[[term]]
+en = "Inbox"
+to = "Przychodzące"
+
+[[term]]
+en = "Drafts"
+to = "Szkice"
+avoid = ["Wersje robocze"]
+
+[[term]]
+en = "Sent"
+to = "Wysłane"
+
+[[term]]
+en = "Junk"
+to = "Niechciane"
+
+[[term]]
+en = "Attachment"
+to = "Załącznik"
+
+[[term]]
+en = "Reply"
+to = "Odpowiedz"
+note = "noun: “Odpowiedź”"
+
+[[term]]
+en = "Forward"
+to = "Przekaż"
+note = "mail; not “do przodu”"
+
+[[term]]
+en = "Message"
+to = "Wiadomość"
+
+[[term]]
+en = "Chat"
+to = "Czat"
+
+[[term]]
+en = "Contact"
+to = "Kontakt"
+
+[[term]]
+en = "Group"
+to = "Grupa"
+
+[[term]]
+en = "Invite"
+to = "Zaproś"
+
+[[term]]
+en = "Share"
+to = "Udostępnij"
+
+[[term]]
+en = "Shared"
+to = "Udostępnione"
+
+[[term]]
+en = "Link"
+to = "Łącze"
+note = "address; as on macOS; “Link” is also usual"
+
+[[term]]
+en = "Link"
+to = "Połącz"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "Urządzenie"
+
+[[term]]
+en = "Computer"
+to = "Komputer"
+
+[[term]]
+en = "Phone"
+to = "Telefon"
+
+[[term]]
+en = "Tablet"
+to = "Tablet"
+
+[[term]]
+en = "Display"
+to = "Monitor"
+note = "“Wyświetlacz” for a built-in one"
+
+[[term]]
+en = "Screen"
+to = "Ekran"
+
+[[term]]
+en = "Resolution"
+to = "Rozdzielczość"
+
+[[term]]
+en = "Brightness"
+to = "Jasność"
+
+[[term]]
+en = "Battery"
+to = "Bateria"
+
+[[term]]
+en = "Charging"
+to = "Ładowanie"
+
+[[term]]
+en = "Power"
+to = "Zasilanie"
+avoid = ["Moc"]
+
+[[term]]
+en = "Network"
+to = "Sieć"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "Połącz"
+
+[[term]]
+en = "Disconnect"
+to = "Rozłącz"
+
+[[term]]
+en = "Connected"
+to = "Połączono"
+note = "agrees if next to a noun: “Połączone”"
+
+[[term]]
+en = "Offline"
+to = "Offline"
+note = "“Brak połączenia” in sentences"
+
+[[term]]
+en = "Airplane mode"
+to = "Tryb samolotowy"
+
+[[term]]
+en = "Hotspot"
+to = "Hotspot"
+note = "“Hotspot osobisty” is the phone’s"
+
+[[term]]
+en = "Router"
+to = "Router"
+
+[[term]]
+en = "Server"
+to = "Serwer"
+
+[[term]]
+en = "Address"
+to = "Adres"
+
+[[term]]
+en = "Port"
+to = "Port"
+
+[[term]]
+en = "Proxy"
+to = "Proxy"
+note = "“serwer proxy” in sentences"
+
+[[term]]
+en = "Firewall"
+to = "Zapora sieciowa"
+note = "“Zapora” where short"
+
+[[term]]
+en = "Permission"
+to = "Uprawnienie"
+
+[[term]]
+en = "Allow"
+to = "Pozwól"
+note = "as on macOS; “Zezwól” is also usual"
+
+[[term]]
+en = "Don't Allow"
+to = "Nie pozwalaj"
+
+[[term]]
+en = "Allow Once"
+to = "Pozwól raz"
+
+[[term]]
+en = "Block"
+to = "Zablokuj"
+
+[[term]]
+en = "Privacy"
+to = "Prywatność"
+
+[[term]]
+en = "Security"
+to = "Ochrona"
+note = "as in “Prywatność i ochrona” on macOS; “Bezpieczeństwo” elsewhere"
+
+[[term]]
+en = "Encryption"
+to = "Szyfrowanie"
+
+[[term]]
+en = "Encrypted"
+to = "Zaszyfrowane"
+note = "agrees with the noun"
+
+[[term]]
+en = "Certificate"
+to = "Certyfikat"
+
+[[term]]
+en = "Key"
+to = "Klucz"
+
+[[term]]
+en = "Fingerprint"
+to = "Odcisk palca"
+note = "of a key: “Odcisk klucza”"
+
+[[term]]
+en = "Update"
+to = "Uaktualnienie"
+note = "noun; as on macOS; “Aktualizacja” elsewhere"
+
+[[term]]
+en = "Update"
+to = "Uaktualnij"
+note = "verb; as on macOS; “Aktualizuj” elsewhere"
+
+[[term]]
+en = "Install"
+to = "Zainstaluj"
+
+[[term]]
+en = "Uninstall"
+to = "Odinstaluj"
+
+[[term]]
+en = "Version"
+to = "Wersja"
+
+[[term]]
+en = "Download"
+to = "Pobranie"
+note = "noun; “Pobieranie” while it runs"
+
+[[term]]
+en = "Download"
+to = "Pobierz"
+avoid = ["Ściągnij"]
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "Prześlij"
+
+[[term]]
+en = "Downloads"
+to = "Pobrane rzeczy"
+note = "as on macOS; “Pobrane” where short"
+
+[[term]]
+en = "Sync"
+to = "Synchronizuj"
+note = "noun: “Synchronizacja”"
+
+[[term]]
+en = "Backup"
+to = "Kopia zapasowa"
+
+[[term]]
+en = "Back Up"
+to = "Utwórz kopię zapasową"
+
+[[term]]
+en = "Disk"
+to = "Dysk"
+
+[[term]]
+en = "Drive"
+to = "Napęd"
+note = "a USB stick: “Pendrive” or “Dysk USB”"
+
+[[term]]
+en = "Volume"
+to = "Wolumin"
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "Głośność"
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "Partycja"
+
+[[term]]
+en = "Format"
+to = "Formatuj"
+
+[[term]]
+en = "Erase"
+to = "Wymaż"
+
+[[term]]
+en = "Mount"
+to = "Zamontuj"
+
+[[term]]
+en = "Eject"
+to = "Wysuń"
+
+[[term]]
+en = "Storage"
+to = "Pamięć masowa"
+note = "“Miejsce” for space"
+
+[[term]]
+en = "Memory"
+to = "Pamięć"
+
+[[term]]
+en = "Processor"
+to = "Procesor"
+
+[[term]]
+en = "Graphics"
+to = "Grafika"
+
+[[term]]
+en = "Process"
+to = "Proces"
+
+[[term]]
+en = "Task"
+to = "Zadanie"
+
+[[term]]
+en = "App"
+to = "Aplikacja"
+
+[[term]]
+en = "Application"
+to = "Aplikacja"
+note = "“Program” also works"
+
+[[term]]
+en = "Service"
+to = "Usługa"
+
+[[term]]
+en = "Component"
+to = "Składnik"
+
+[[term]]
+en = "Extension"
+to = "Rozszerzenie"
+
+[[term]]
+en = "Browser"
+to = "Przeglądarka"
+
+[[term]]
+en = "Website"
+to = "Witryna"
+note = "“Strona” also works"
+
+[[term]]
+en = "Web page"
+to = "Strona internetowa"
+
+[[term]]
+en = "Bookmark"
+to = "Zakładka"
+
+[[term]]
+en = "History"
+to = "Historia"
+
+[[term]]
+en = "Private window"
+to = "Okno prywatne"
+
+[[term]]
+en = "Cookie"
+to = "Ciasteczko"
+note = "“pliki cookie” in settings"
+
+[[term]]
+en = "Reload"
+to = "Odśwież"
+
+[[term]]
+en = "Home page"
+to = "Strona startowa"
+
+[[term]]
+en = "Address bar"
+to = "Pasek adresu"
+
+[[term]]
+en = "Terminal"
+to = "Terminal"
+
+[[term]]
+en = "Command"
+to = "Polecenie"
+avoid = ["Komenda"]
+
+[[term]]
+en = "Console"
+to = "Konsola"
+
+[[term]]
+en = "Log"
+to = "Dziennik"
+avoid = ["Log"]
+
+[[term]]
+en = "Error"
+to = "Błąd"
+
+[[term]]
+en = "Warning"
+to = "Ostrzeżenie"
+
+[[term]]
+en = "Crash"
+to = "Awaria"
+note = "“Aplikacja uległa awarii”"
+
+[[term]]
+en = "Report"
+to = "Raport"
+
+[[term]]
+en = "Feedback"
+to = "Opinia"
+
+[[term]]
+en = "License"
+to = "Licencja"
+
+[[term]]
+en = "Source code"
+to = "Kod źródłowy"
+
+[[term]]
+en = "Repository"
+to = "Repozytorium"
+
+[[term]]
+en = "Branch"
+to = "Gałąź"
+
+[[term]]
+en = "Commit"
+to = "Commit"
+note = "“Zatwierdź” for the verb"
+
+[[term]]
+en = "Merge"
+to = "Scal"
+
+[[term]]
+en = "Conflict"
+to = "Konflikt"
+
+[[term]]
+en = "Container"
+to = "Kontener"
+
+[[term]]
+en = "Virtual machine"
+to = "Maszyna wirtualna"
+
+[[term]]
+en = "Image"
+to = "Obraz"
+note = "of a container or disk; of a disk or container"
+
+[[term]]
+en = "Snapshot"
+to = "Migawka"
+
+[[term]]
+en = "Photo"
+to = "Zdjęcie"
+
+[[term]]
+en = "Picture"
+to = "Obrazek"
+note = "“Zdjęcie” for a photo"
+
+[[term]]
+en = "Image"
+to = "Obraz"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "Wideo"
+note = "“Film” for one file"
+
+[[term]]
+en = "Album"
+to = "Album"
+
+[[term]]
+en = "Camera"
+to = "Aparat"
+note = "a webcam: “Kamera”"
+
+[[term]]
+en = "Microphone"
+to = "Mikrofon"
+
+[[term]]
+en = "Screenshot"
+to = "Zrzut ekranu"
+
+[[term]]
+en = "Screen recording"
+to = "Nagranie ekranu"
+note = "the action: “Nagrywanie ekranu”"
+
+[[term]]
+en = "Record"
+to = "Nagraj"
+
+[[term]]
+en = "Recording"
+to = "Nagranie"
+note = "while it runs: “Nagrywanie”"
+
+[[term]]
+en = "Crop"
+to = "Przytnij"
+
+[[term]]
+en = "Rotate"
+to = "Obróć"
+
+[[term]]
+en = "Flip"
+to = "Odwróć"
+
+[[term]]
+en = "Zoom In"
+to = "Powiększ"
+
+[[term]]
+en = "Zoom Out"
+to = "Pomniejsz"
+
+[[term]]
+en = "Full Screen"
+to = "Pełny ekran"
+
+[[term]]
+en = "Play"
+to = "Odtwarzaj"
+note = "once: “Odtwórz”"
+
+[[term]]
+en = "Pause"
+to = "Wstrzymaj"
+note = "noun: “Pauza”"
+
+[[term]]
+en = "Stop"
+to = "Zatrzymaj"
+
+[[term]]
+en = "Mute"
+to = "Wycisz"
+
+[[term]]
+en = "Playlist"
+to = "Playlista"
+
+[[term]]
+en = "Episode"
+to = "Odcinek"
+
+[[term]]
+en = "Podcast"
+to = "Podcast"
+
+[[term]]
+en = "Audiobook"
+to = "Audiobook"
+
+[[term]]
+en = "Chapter"
+to = "Rozdział"
+
+[[term]]
+en = "Feed"
+to = "Kanał"
+
+[[term]]
+en = "Article"
+to = "Artykuł"
+
+[[term]]
+en = "Book"
+to = "Książka"
+
+[[term]]
+en = "Dictionary"
+to = "Słownik"
+
+[[term]]
+en = "Translation"
+to = "Tłumaczenie"
+
+[[term]]
+en = "Calendar"
+to = "Kalendarz"
+
+[[term]]
+en = "Event"
+to = "Wydarzenie"
+note = "in a calendar"
+
+[[term]]
+en = "Reminder"
+to = "Przypomnienie"
+
+[[term]]
+en = "Due date"
+to = "Termin"
+
+[[term]]
+en = "List"
+to = "Lista"
+
+[[term]]
+en = "Note"
+to = "Notatka"
+
+[[term]]
+en = "Spreadsheet"
+to = "Arkusz kalkulacyjny"
+
+[[term]]
+en = "Table"
+to = "Tabela"
+
+[[term]]
+en = "Row"
+to = "Wiersz"
+
+[[term]]
+en = "Column"
+to = "Kolumna"
+
+[[term]]
+en = "Cell"
+to = "Komórka"
+
+[[term]]
+en = "Page"
+to = "Strona"
+
+[[term]]
+en = "Print"
+to = "Drukuj"
+
+[[term]]
+en = "Printer"
+to = "Drukarka"
+
+[[term]]
+en = "Scanner"
+to = "Skaner"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "Położenie"
+note = "of a person or device: “Lokalizacja”"
+
+[[term]]
+en = "Map"
+to = "Mapa"
+
+[[term]]
+en = "Directions"
+to = "Trasa"
+avoid = ["Kierunki"]
+
+[[term]]
+en = "Weather"
+to = "Pogoda"
+
+[[term]]
+en = "Forecast"
+to = "Prognoza"
+
+[[term]]
+en = "Temperature"
+to = "Temperatura"
+
+[[term]]
+en = "Language"
+to = "Język"
+
+[[term]]
+en = "Region"
+to = "Region"
+note = "on macOS also “Rejon”"
+
+[[term]]
+en = "Time zone"
+to = "Strefa czasowa"
+
+[[term]]
+en = "Keyboard"
+to = "Klawiatura"
+
+[[term]]
+en = "Keyboard layout"
+to = "Układ klawiatury"
+
+[[term]]
+en = "Input method"
+to = "Metoda wprowadzania"
+
+[[term]]
+en = "Mouse"
+to = "Mysz"
+
+[[term]]
+en = "Trackpad"
+to = "Gładzik"
+note = "“Trackpad” is Apple’s device"
+
+[[term]]
+en = "Pointer"
+to = "Wskaźnik"
+
+[[term]]
+en = "Scroll"
+to = "Przewijanie"
+note = "verb: “Przewijaj”"
+
+[[term]]
+en = "Scroll bar"
+to = "Pasek przewijania"
+
+[[term]]
+en = "Click"
+to = "Kliknięcie"
+
+[[term]]
+en = "Double-click"
+to = "Dwukrotne kliknięcie"
+
+[[term]]
+en = "Drag"
+to = "Przeciągnij"
+
+[[term]]
+en = "Drop"
+to = "Upuść"
+
+[[term]]
+en = "Accessibility"
+to = "Dostępność"
+
+[[term]]
+en = "Contrast"
+to = "Kontrast"
+
+[[term]]
+en = "Dark"
+to = "Ciemny"
+note = "agrees with the noun"
+
+[[term]]
+en = "Light"
+to = "Jasny"
+note = "agrees with the noun"
+
+[[term]]
+en = "Automatic"
+to = "Automatycznie"
+note = "as an adjective: “Automatyczny”"
+
+[[term]]
+en = "On"
+to = "Włączone"
+note = "state of a switch; agrees with the noun"
+
+[[term]]
+en = "Off"
+to = "Wyłączone"
+note = "state of a switch"
+
+[[term]]
+en = "Enabled"
+to = "Włączone"
+
+[[term]]
+en = "Disabled"
+to = "Wyłączone"
+
+[[term]]
+en = "None"
+to = "Brak"
+
+[[term]]
+en = "All"
+to = "Wszystkie"
+note = "“Wszystko” without a noun"
+
+[[term]]
+en = "Other"
+to = "Inne"
+
+[[term]]
+en = "Unknown"
+to = "Nieznane"
+note = "agrees with the noun"
+
+[[term]]
+en = "Untitled"
+to = "Bez tytułu"
+
+[[term]]
+en = "Loading…"
+to = "Wczytywanie…"
+
+[[term]]
+en = "Waiting…"
+to = "Oczekiwanie…"
+
+[[term]]
+en = "Progress"
+to = "Postęp"
+
+[[term]]
+en = "Agent"
+to = "Agent"
+
+[[term]]
+en = "Assistant"
+to = "Asystent"
+
+[[term]]
+en = "Model"
+to = "Model"
+
+[[term]]
+en = "Prompt"
+to = "Polecenie"
+note = "“prompt” is also usual"
+
+[[term]]
+en = "Provider"
+to = "Dostawca"
+
+[[term]]
+en = "API key"
+to = "Klucz API"
+
+[[term]]
+en = "Plug-in"
+to = "Wtyczka"
+
+[[term]]
+en = "Pin"
+to = "Przypnij"
+
+[[term]]
+en = "Archive"
+to = "Archiwum"
+note = "neuter, not declined in the singular"
+
+[[term]]
+en = "Extract"
+to = "Rozpakuj"
+avoid = ["Wyodrębnij"]
+
+[[term]]
+en = "Compress"
+to = "Skompresuj"
+
+[[term]]
+en = "Torrent"
+to = "Torrent"
+
+[[term]]
+en = "Seed"
+to = "Seeduj"
+note = "“Udostępniaj” where clearer"
+
+[[term]]
+en = "Peer"
+to = "Peer"
+note = "“uczestnik” in sentences"
+
+[[term]]
+en = "Shelf"
+to = "Półka"
+
+[[term]]
+en = "Workspace"
+to = "Przestrzeń robocza"
+note = "on macOS “Biurko 2” (Space)"
+
+[[term]]
+en = "Gallery"
+to = "Galeria"
+
+[[term]]
+en = "Draft"
+to = "Szkic"
+
+[[term]]
+en = "Template"
+to = "Szablon"
+
+[[term]]
+en = "Glossary"
+to = "Glosariusz"
+note = "“Słowniczek” also works"
+
+[[term]]
+en = "String"
+to = "Ciąg"
+note = "“tekst do przetłumaczenia” where clearer"
+
+[[term]]
+en = "Fuzzy"
+to = "Niepewne"
+note = "a translation that needs work"

@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "Penginstalan dibatalkan."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "Paket tidak diinstal karena tanda tangannya tidak dipercaya oleh sistem Anda."
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "Paket ini mengharuskan Anda menerima lisensi. Instal di terminal sebagai gantinya."
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit melaporkan kesalahan yang tidak diketahui."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "Paket tidak diinstal karena akan menghapus “{name}”."
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "Membaca sumber paket"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "Mengunduh"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "Menginstal"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "Menyelesaikan dependensi"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "Memeriksa tanda tangan"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "Menunggu penginstalan lain selesai"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "Menunggu kata sandi Anda"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} paket"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} paket, {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit tidak merespons: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit berhenti tiba-tiba."
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr "“{name}” tidak ditemukan di sumber paket sistem Anda."
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "Tidak dapat menyambung ke D-Bus sistem: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "Sebuah aplikasi"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "Kata Sandi"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "“{name}” tidak ditemukan di sumber paket sistem Anda. Segarkan sumber, lalu coba lagi."

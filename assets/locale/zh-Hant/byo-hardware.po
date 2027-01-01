@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Unknown device"
+msgstr "未知的裝置"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Make sure that the device shows the code {code}."
+msgstr "請確定裝置顯示代碼 {code}。"
+
+#. The verb: connects a Bluetooth device for the first time
+#: services/hardware/src/bluetooth.rs
+msgid "Pair"
+msgstr "配對"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”?"
+msgstr "要與「{name}」配對嗎？"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Allow “{name}” to connect?"
+msgstr "要允許「{name}」連接嗎？"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Type {code} on the device, then press Enter."
+msgstr "在裝置上輸入 {code}，然後按 Enter。"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”"
+msgstr "與「{name}」配對"
+
+#: services/hardware/src/host.rs
+msgid "Wi-Fi network"
+msgstr "Wi-Fi 網路"
+
+#: services/hardware/src/host.rs
+msgid "System Settings"
+msgstr "系統設定"
+
+#: services/hardware/src/host.rs
+#: services/hardware/src/main.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: services/hardware/src/mac.rs
+msgid "Web Content"
+msgstr "網頁內容"
+
+#: services/hardware/src/network.rs
+msgid "Ethernet"
+msgstr "乙太網路"
+
+#. The disk with the system on it
+#: services/hardware/src/storage.rs
+msgctxt "disk"
+msgid "System"
+msgstr "系統"

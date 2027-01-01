@@ -1,0 +1,349 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "शेयर किए गए फ़ोल्डर"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "फ़ोल्डर की सूची सेव नहीं की जा सकती: {error}।"
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "यह फ़ोल्डर “{folder}” के साथ ओवरलैप करता है।"
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "कोई दूसरी सेवा पहले से इस फ़ोल्डर को सिंक करती है।"
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "इस नाम का कोई व्यक्ति नहीं मिला।"
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "यह दूसरे डिवाइस के फ़ोल्डर की कॉपी है। मूल फ़ोल्डर शेयर करें।"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing इंस्टॉल नहीं है।"
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "दूसरों के साथ फ़ोल्डर के लिए Syncthing 2.2 या बाद का ज़रूरी है।"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Syncthing शुरू नहीं किया जा सकता।"
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "एन्क्रिप्ट की गई कॉपी का पासवर्ड नहीं पढ़ा जा सकता: {error}।"
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "वहाँ एन्क्रिप्ट की गई कॉपी नहीं चाहिए।"
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "वहाँ एन्क्रिप्ट की गई कॉपी के लिए पर्याप्त जगह नहीं है।"
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "वहाँ एन्क्रिप्ट की गई कॉपी की अनुमति नहीं है।"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing नहीं चल रहा है"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "फ़ोल्डर वहाँ नहीं है। क्या उसकी डिस्क कनेक्टेड है?"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "इस एन्क्रिप्ट की गई कॉपी की जगह भर गई है।"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” की प्रतीक्षा हो रही है"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "“{device}” अब यह फ़ोल्डर शेयर नहीं करता। यहाँ की फ़ाइलें बनी रहती हैं।"
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "डिवाइस अब यह फ़ोल्डर शेयर नहीं करता। यहाँ की फ़ाइलें बनी रहती हैं।"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "डिवाइस की प्रतीक्षा हो रही है"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "“{device}” की प्रतीक्षा हो रही है, जो ऑफ़लाइन है"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "डिवाइस की प्रतीक्षा हो रही है, जो ऑफ़लाइन है"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "यह फ़ोल्डर मौजूद नहीं है।"
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "यह फ़ोल्डर नहीं है।"
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "आपके होम फ़ोल्डर में ऐप की निजी फ़ाइलें हैं। उसके अंदर का कोई फ़ोल्डर चुनें।"
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "इस फ़ोल्डर में ऐप की निजी फ़ाइलें हैं।"
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "यह फ़ोल्डर सिस्टम का है।"
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "इस फ़ोल्डर के पाथ में ऐसे वर्ण हैं जो सपोर्ट नहीं किए जाते।"
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "फ़ाइलें रीस्टोर की गईं"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} फ़ाइल “{folder}” में वापस आ गई।"
+msgstr[1] "{count} फ़ाइलें “{folder}” में वापस आ गईं।"
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "फ़ाइलें रीस्टोर नहीं की जा सकीं"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "वे अब भी “{folder}” के फ़ोल्डर “.stversions” में हैं: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "ऐसा कोई फ़ोल्डर नहीं है।"
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "{name} के लिए एन्क्रिप्ट की गई कॉपी"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "“{name}” अपडेट हो रहा है"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "लोगों को ऐसा करने की अनुमति नहीं है।"
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "यह फ़ोल्डर इस कंप्यूटर पर नहीं है।"
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "यह फ़ोल्डर अब शेयर नहीं किया जाता।"
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "यह डिवाइस अब लिंक नहीं है।"
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "आपके अपने डिवाइस सीधे फ़ोल्डर ही रख सकते हैं।"
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "इस डिवाइस पर अभी कोई एन्क्रिप्ट की गई कॉपी नहीं है।"
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "इस फ़ोल्डर के साथ यह संभव नहीं है।"
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "यह फ़ोल्डर सिर्फ़ दूर से खोला जा सकता है।"
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "यह फ़ोल्डर पहले से इस डिवाइस पर है।"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "फ़ोल्डर नहीं बनाया जा सकता: {error}।"
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "इस फ़ोल्डर में पहले से कुछ है। कोई ख़ाली फ़ोल्डर चुनें।"
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} ने आपके साथ “{folder}” को शेयर किया"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "आप इसे खोल और बदल सकते हैं।"
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "आप इसे खोल सकते हैं और फ़ाइलें जोड़ सकते हैं।"
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "आप इसे खोल सकते हैं।"
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "इस डिवाइस पर रखें"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} ने आपके साथ {count} फ़ोल्डर शेयर किया"
+msgstr[1] "{name} ने आपके साथ {count} फ़ोल्डर शेयर किए"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "“{folder}” से {count} फ़ाइल डिलीट की गई"
+msgstr[1] "“{folder}” से {count} फ़ाइलें डिलीट की गईं"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "किसी ने उन्हें दूसरे डिवाइस पर डिलीट किया। उन्हें 30 दिन तक रीस्टोर किया जा सकता है।"
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "रीस्टोर करें"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "शेयर किए गए फ़ोल्डर"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "फ़ोल्डर पॉज़ नहीं किया जा सका"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "फ़ोल्डर यहाँ नहीं रखा जा सकता"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"“{folder}” की रिकवरी शीट\n"
+"\n"
+"इस फ़ोल्डर की एन्क्रिप्ट की गई कॉपी “{device}” पर है। अगर आपके सभी डिवाइस खो जाएँ, तो इसे पढ़ने का एकमात्र तरीक़ा यह शीट है। इसे ऐसी जगह रखें जहाँ यह किसी और को न मिले, और उसी डिवाइस पर न रखें।\n"
+"\n"
+"फ़ोल्डर ID:  {id}\n"
+"पासवर्ड:   {password}\n"
+"\n"
+"अपनी फ़ाइलें वापस पाने के लिए एन्क्रिप्ट किए गए फ़ोल्डर को Syncthing वाले किसी कंप्यूटर पर कॉपी करें, और यह कमांड टर्मिनल में चलाएँ। यह और कुछ नहीं पूछता। पासवर्ड बिना स्पेस के लिखें:\n"
+"\n"
+"FOLDER_PASSWORD=<पासवर्ड> syncthing decrypt --folder-id={id} --to=<new folder> <एन्क्रिप्ट किया गया फ़ोल्डर>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "{name} के लिए एन्क्रिप्ट की गई कॉपी रखें?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "इसके लिए अभी {size} चाहिए, और इसे ज़्यादा से ज़्यादा {largest} मिलता है। आप इसे नहीं पढ़ सकते, और {name} को आपका कुछ नहीं दिखता।"
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "यह वह फ़ोल्डर नहीं है जो वहाँ था। क्या उसकी डिस्क कनेक्टेड है?"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "इस डिस्क पर पर्याप्त जगह नहीं है।"
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "आपको यह फ़ोल्डर बदलने की अनुमति नहीं है।"
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing जारी नहीं रह सकता: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "मोबाइल डेटा पर पॉज़ किया गया"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "शुरू हो रहा है…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "बदलाव देखे जा रहे हैं"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "{count} आइटम अपडेट नहीं किया जा सका"
+msgstr[1] "{count} आइटम अपडेट नहीं किए जा सके"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "अभी दूसरे डिवाइस पर नहीं"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} ऑफ़लाइन है"
+msgstr[1] "{names} ऑफ़लाइन हैं"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "पिछला अपडेट: {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "{count} आइटम डाउनलोड हो रहा है"
+msgstr[1] "{count} आइटम डाउनलोड हो रहे हैं"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} फ़ाइल के दो संस्करण हैं"
+msgstr[1] "{count} फ़ाइलों के दो संस्करण हैं"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "अप-टू-डेट"

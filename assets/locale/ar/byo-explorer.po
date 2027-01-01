@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "فتح في علامة تبويب جديدة"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "ضغط"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "ضغط بتنسيق tar.gz"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "حذف فورًا"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "إغلاق جميع النوافذ"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "إعادة فتح علامة التبويب المغلقة"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "نسخ كمسار"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "نقل العنصر إلى هنا"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "أيقونات"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "شجرة"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "أعمدة"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "زيادة حجم الأيقونات"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "تقليل حجم الأيقونات"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "المجموعات"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "إظهار الملفات المخفية"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "لأعلى"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "المجلد الرئيسي"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "الانتقال إلى مجلد…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "تاريخ آخر فتح"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "تاريخ الإضافة"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "تاريخ التعديل"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "تاريخ الإنشاء"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "العلامات"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "التطبيق"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "هذا ملف وليس مجلدًا."
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "ليس لديك إذن بفتحه."
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "لا يوجد مجلد بهذا المسار."
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "الانتقال إلى مجلد"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "لا يوجد تطبيق يمكنه فتح هذا الملف"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "لا يمكن فتح الملف"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} أو {other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "انتقال"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "لا يمكن فتح الملف لأن byo-apps لا يعمل"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "استخراجها"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "إظهار المحتويات"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "تُفتح النوافذ الجديدة في"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "المجلد الرئيسي"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "عند فتح الأرشيفات"

@@ -1,0 +1,803 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "Quy tắc mới…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "Áp dụng thay đổi"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "Hoàn nguyên thay đổi"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "Tìm kiếm chương trình"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "Quy tắc mới"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Hoàn tác và làm lại"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "Hoàn nguyên"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "Không phản hồi"
+
+#. What was allowed and blocked recently
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "Hoạt động"
+
+#. The name of a page where one can try out which rule applies
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "Kiểm tra"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "Kết nối đến"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "Kết nối của ứng dụng"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "Quy tắc ứng dụng"
+
+#. The verb: hide a message
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "Bỏ qua"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "Các thay đổi có hiệu lực sau khi bạn cho phép."
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "Đang đợi xác nhận…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "“log-only” đang bật trong system.toml. Các quy tắc được kiểm tra và hiển thị trong Hoạt động nhưng không được thực thi."
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "Không có gì bị chặn"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "Phiên này được khởi động bằng --safe. Các quy tắc của bạn có hiệu lực trở lại sau lần khởi động bình thường tiếp theo."
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "Các quy tắc của bạn đã tắt"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "Không thể đọc một số quy tắc của bạn nên chúng không được sử dụng"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "Không có quy tắc"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "Không có hoạt động"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "Các tác vụ bị quy tắc chặn xuất hiện tại đây."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "Không có kết quả nào cho “{query}”"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "Quy tắc của bạn"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "Quy tắc của bạn cho hồ sơ “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "Áp dụng cho mọi chương trình có hồ sơ này"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "Quy tắc cho chương trình này"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "Từ system.toml"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "Hồ sơ “{name}”"
+
+#. The state of a program
+#: apps/rules/src/draw.rs
+msgid "Running"
+msgstr "Đang chạy"
+
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "Không chạy"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "Trong system.toml"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "Hồ sơ được gán theo tên: {names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "Bao gồm các hồ sơ {include}"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "Không được chương trình nào sử dụng"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "Được sử dụng bởi {programs}"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "Quy tắc ở vị trí cao hơn trong danh sách được ưu tiên."
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "Môi trường làm việc phụ thuộc vào chương trình này nên quy tắc của bạn không thể từ chối chương trình này bất cứ điều gì."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Deny"
+msgstr "Từ chối"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "Cho mọi chương trình có tên {name}"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "Không có hiệu lực với chương trình này"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "Thêm"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "Quy tắc mới cho mọi chương trình có tên {name}"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "Quy tắc cho mọi chương trình có tên {name}"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "Quy tắc mới cho “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "Quy tắc cho “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "Quy tắc mới cho mọi chương trình có hồ sơ “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "Quy tắc cho mọi chương trình có hồ sơ “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "Các chương trình đang chạy phải được mở lại để áp dụng quy tắc này."
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "Chỉ áp dụng cho {program}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "Được cho phép"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "Chỉ ghi nhật ký"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "Đã chặn"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "Chương trình"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "Tác vụ"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "Kết quả"
+
+#. Column: how often something has happened
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "Số lần"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "Từ chối…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "Cho phép…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "Quy tắc: {rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "Hiển thị quy tắc"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "Bao gồm các tác vụ được cho phép"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "Cho biết quy tắc nào quyết định một tác vụ. Bao gồm cả các thay đổi chưa áp dụng của bạn."
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "Cho biết quy tắc nào quyết định một tác vụ."
+
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr "Kiểm tra"
+
+#. The program that gets a message, event or request
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "Bên nhận"
+
+#. In an empty field: objects of any program
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "Bất kỳ"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "Dùng * cho tất cả"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "Sửa quy tắc"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "Quy tắc"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "Loại quy tắc"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "Tường lửa"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "Giao thức của môi trường làm việc"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr "Đang chạy"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "Không chạy"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "Hồ sơ"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "Không thể đọc các quy tắc"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "Hãy mở Tường lửa từ Trình khởi chạy hoặc Dock. Tường lửa không được phép xem các quy tắc khi được khởi động từ terminal."
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "Orchestrator không phản hồi."
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "Không thể tải các quy tắc"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "Quy tắc không thể mô tả chính xác tác vụ này."
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "Chỉ system.toml mới có thể cho phép việc này."
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "Áp dụng các thay đổi trước khi đóng?"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "Các thay đổi đối với quy tắc sẽ bị mất nếu bạn không áp dụng."
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "Không áp dụng"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "Không thể chạy kiểm tra"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "Orchestrator đã báo cáo: {error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "Hỏi để xin phép"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "Không được phép"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "Cho phép dịch vụ hoặc cổng"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "Dịch vụ tường lửa mạng không chạy."
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "Hãy mở Tường lửa từ Trình khởi chạy hoặc Dock rồi thử lại."
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "Nhập tên của một dịch vụ hoặc một cổng, chẳng hạn 8080/tcp."
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "Gỡ bỏ quy tắc cho SSH?"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "Có thể bạn sẽ không kết nối được với máy tính này từ máy tính khác nữa."
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "Xóa “{name}”?"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "Xóa quy tắc cho “{program}”?"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "Bạn sẽ được hỏi lại vào lần tiếp theo khi cần."
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "Không thể thực hiện thay đổi"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "Đang cài đặt {name}…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "Tường lửa không khả dụng"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "Không thể tải các quy tắc của tường lửa"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "Được quản lý bởi {by}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "Các kết nối đến khác"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "Cho các mạng không được gán cho vùng khác"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "Vùng mặc định"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "Chặn tất cả kết nối đến"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "Chế độ ẩn"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "Mở Cài đặt hệ thống…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "Ứng dụng"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "Quy tắc"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "Được phép trong vùng “{zone}”"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "Cần có mật khẩu quản trị viên."
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "Không có ứng dụng"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "Cho phép dịch vụ hoặc cổng…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "Cho tất cả các mạng"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "Trong vùng “{zone}”"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "Dịch vụ hoặc cổng"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "ssh hoặc 8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "OpenSnitch đã tắt"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "Bật OpenSnitch để kiểm soát những gì ứng dụng kết nối đến."
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "Thoát ứng dụng OpenSnitch để xem các kết nối và quy tắc của ứng dụng đó tại đây."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "OpenSnitch đang mở"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "Cấu hình của OpenSnitch có địa chỉ của một máy tính khác."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "OpenSnitch được quản lý từ xa"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "Không có kết nối"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "Các kết nối do ứng dụng tạo xuất hiện tại đây."
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "Câu trả lời của bạn cho các câu hỏi về kết nối xuất hiện tại đây."
+
+#: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "Ứng dụng"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "Máy chủ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "Luôn từ chối"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "Luôn cho phép"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "Không có quy tắc"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "Mọi ứng dụng"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app} {details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "Cho đến khi khởi động lại"
+
+#: apps/rules/src/network_draw.rs
+msgid "Remove the rule for “{app}”"
+msgstr "Gỡ bỏ quy tắc cho “{app}”"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "Cho phép mọi thứ, kể cả gõ trong các ứng dụng khác và xem màn hình của bạn."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "Cho phép đọc mật khẩu của bạn khi chúng được mở khóa."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "Cho phép đọc hoặc mô phỏng những gì bạn gõ và bấm."
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "Cho phép thấy những gì trên màn hình của bạn."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "Cho phép đọc nội dung bạn đã sao chép."
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "Cho phép khởi động, thoát hoặc thay đổi các chương trình khác."
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "Cho phép thay đổi những gì máy khác có thể kết nối tới trên máy tính này."
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "Áp dụng cho nhiều chương trình."
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "Một số phần của môi trường làm việc có thể ngừng hoạt động."
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "Tạo đối tượng"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "Loại đối tượng"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "Xem đối tượng"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "Kết xuất đối tượng"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "Gửi sự kiện"
+
+#: apps/rules/src/words.rs
+msgctxt "program"
+msgid "Event"
+msgstr "Sự kiện"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "Đọc sự kiện"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "Gửi yêu cầu"
+
+#. The kind of request that a program sends to another one
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "Yêu cầu"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "Trả lời yêu cầu"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "Khởi động chương trình"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "Thoát chương trình"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "Đặt biến môi trường"
+
+#. An environment variable of a program
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "Biến"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "Tất cả"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {Tạo đối tượng thuộc mọi loại} other {Tạo đối tượng thuộc loại {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {Xem đối tượng thuộc mọi loại} other {Xem đối tượng thuộc loại {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {Kết xuất đối tượng thuộc mọi loại} other {Kết xuất đối tượng thuộc loại {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Gửi mọi sự kiện} other {Gửi sự kiện {names}}} đến {objects, select, all {mọi loại} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Đọc mọi sự kiện} other {Đọc sự kiện {names}}} của {objects, select, all {mọi loại} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Gửi mọi yêu cầu} other {Gửi yêu cầu {names}}} đến {objects, select, all {mọi loại} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Trả lời mọi yêu cầu} other {Trả lời yêu cầu {names}}} cho {objects, select, all {mọi loại} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {Khởi động mọi chương trình} other {Khởi động {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {Thoát mọi chương trình} other {Thoát {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {Đặt mọi biến môi trường} other {Đặt {objects}}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "{action} trong mọi chương trình"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{action} trong {programs}"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "Quy tắc này không hợp lệ: {error}."
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "Các thay đổi không được cho phép"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "Một thay đổi khác đang chờ xác nhận."
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "Các quy tắc đã thay đổi trong lúc đó. Hãy kiểm tra các thay đổi của bạn rồi áp dụng lại."
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "Không thể ghi tệp chứa các quy tắc của bạn."
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "Các thay đổi cần được xác nhận nhưng byo-permissions không chạy."
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "Không thể áp dụng các thay đổi"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "Chương trình luôn có thể gửi nội dung này đến các đối tượng của chính mình."
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "Quyền “{name}” trong Cài đặt quyết định."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "Được quyết định bởi “{rule}” mà system.toml đặt cho chương trình này."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "Được quyết định bởi “{rule}” trong hồ sơ “{name}”."
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "Được quyết định bởi quy tắc “{rule}” của bạn."
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "Không có quy tắc nào áp dụng cho việc này."
+
+#~ msgid "Event"
+#~ msgstr "Sự kiện"
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "quy tắc cho “{app}”"

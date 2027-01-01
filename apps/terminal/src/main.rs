@@ -28,6 +28,7 @@ use byo_kit::page::{Page, cut, flag_if};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::{device, share, uri};
+use byo_kit::{formats, tr, tr_later, tr_now, trc_later, trn};
 
 use keys::{Modes, Mods, Mouse, Press};
 use pty::{Console, Output, Program, Pty, Size};
@@ -65,51 +66,61 @@ const TOO_SOON: Duration = Duration::from_secs(1);
 type Item = (&'static str, &'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "", "");
 /// What is selected, which only the compositor knows
-const SHARE: Item = ("share", "Share Selection…", "", "");
+const SHARE: Item = ("share", tr_later!("Share Selection…"), "", "");
 const MENUS: [(&str, &[Item]); 4] = [
     (
-        "Shell",
+        trc_later!("menu", "Shell"),
         &[
-            ("window", "New Window", "Ctrl+N", "Ctrl+Shift+N"),
-            ("tab", "New Tab", "Ctrl+T", "Ctrl+Shift+T"),
+            ("window", tr_later!("New Window"), "Ctrl+N", "Ctrl+Shift+N"),
+            ("tab", tr_later!("New Tab"), "Ctrl+T", "Ctrl+Shift+T"),
             LINE,
             SHARE,
-            ("secure", "Secure Keyboard Entry", "", ""),
+            ("secure", tr_later!("Secure Keyboard Entry"), "", ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,", "Ctrl+,"),
-            ("close", "Close", "Ctrl+W", "Ctrl+Shift+W"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,", "Ctrl+,"),
+            ("close", tr_later!("Close"), "Ctrl+W", "Ctrl+Shift+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("copy", "Copy", "Ctrl+C", "Ctrl+Shift+C"),
-            ("paste", "Paste", "Ctrl+V", "Ctrl+Shift+V"),
-            ("all", "Select All", "Ctrl+A", "Ctrl+Shift+A"),
+            ("copy", tr_later!("Copy"), "Ctrl+C", "Ctrl+Shift+C"),
+            ("paste", tr_later!("Paste"), "Ctrl+V", "Ctrl+Shift+V"),
+            ("all", tr_later!("Select All"), "Ctrl+A", "Ctrl+Shift+A"),
             LINE,
-            ("clear", "Clear", "Ctrl+K", "Ctrl+Shift+K"),
+            ("clear", tr_later!("Clear"), "Ctrl+K", "Ctrl+Shift+K"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("larger", "Bigger", "Ctrl++", "Ctrl++"),
-            ("smaller", "Smaller", "Ctrl+-", "Ctrl+-"),
-            ("normal", "Default Size", "Ctrl+0", "Ctrl+0"),
+            ("larger", tr_later!("Bigger"), "Ctrl++", "Ctrl++"),
+            ("smaller", tr_later!("Smaller"), "Ctrl+-", "Ctrl+-"),
+            ("normal", tr_later!("Default Size"), "Ctrl+0", "Ctrl+0"),
         ],
     ),
     (
-        "Window",
+        trc_later!("menu", "Window"),
         &[
             (
                 "previous",
-                "Show Previous Tab",
+                tr_later!("Show Previous Tab"),
                 "Ctrl+Shift+[",
                 "Ctrl+PageUp",
             ),
-            ("next", "Show Next Tab", "Ctrl+Shift+]", "Ctrl+PageDown"),
+            (
+                "next",
+                tr_later!("Show Next Tab"),
+                "Ctrl+Shift+]",
+                "Ctrl+PageDown",
+            ),
             // It would be a signal for the program otherwise.
-            ("tabs", "Show All Tabs", "Ctrl+Shift+\\", "Ctrl+Shift+\\"),
+            (
+                "tabs",
+                tr_later!("Show All Tabs"),
+                "Ctrl+Shift+\\",
+                "Ctrl+Shift+\\",
+            ),
         ],
     ),
 ];
@@ -370,6 +381,11 @@ fn split(id: &str) -> Option<(u64, u64)> {
     window.parse().ok().zip(tab.parse().ok())
 }
 
+/// What is over a terminal while nobody else gets what is typed
+fn locked() -> String {
+    format!("🔒 {}", tr!("Secure entry"))
+}
+
 impl Terminal {
     fn new(out: SharedOut, sender: Sender<Input>, client: String) -> Self {
         out.batch(|em| {
@@ -378,7 +394,14 @@ impl Terminal {
             // There is only one of us, which is told when someone wants something of it.
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Terminal", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Terminal"),
+            &settings::CARDS,
+        );
+        formats::observe(&out);
         settings.start(&out);
         Self {
             out,
@@ -497,7 +520,7 @@ impl Terminal {
         self.next += 1;
         let n = self.next;
         let mut props = vec![
-            val("title", "Terminal"),
+            val("title", tr!("Terminal")),
             val("app-id", APP),
             val("zoom", "fill"),
             val("width", size.0.to_string()),
@@ -522,7 +545,7 @@ impl Terminal {
         };
         self.page(|page| {
             page.put_with("app-window", &format!("w{n}"), &props, |page| {
-                let class = "relative w-full h-full flex flex-col skin-window-content rounded-b-concentric \
+                let class = "relative w-full h-full flex flex-col skin-window-content dir-auto rounded-b-concentric \
                              overflow-clip";
                 page.view(&format!("body{n}"), class, |page| {
                     let class = "w-full flex-1 min-h-0 flex flex-col";
@@ -582,7 +605,7 @@ impl Terminal {
                 });
                 page.view(&format!("lock{id}"), "hidden", |page| {
                     let class = "text-xs text-zinc-300";
-                    page.text(&format!("locktext{id}"), "🔒 Secure entry", class);
+                    page.text(&format!("locktext{id}"), &locked(), class);
                 });
             });
             if let Some(console) = &session.program.console {
@@ -626,7 +649,7 @@ impl Terminal {
         };
         page.patch("tab-view", &format!("tabs{n}"), &window.props(n));
         let title = self.sessions.get(&window.active).map(|s| s.title.as_str());
-        let title = title.filter(|t| !t.is_empty()).unwrap_or("Terminal");
+        let title = title.filter(|t| !t.is_empty()).unwrap_or(tr!("Terminal"));
         page.patch("app-window", &format!("w{n}"), &[val("title", title)]);
         if window.is_phone {
             page.patch("text", &format!("title{n}"), &[val("content", title)]);
@@ -718,19 +741,24 @@ impl Terminal {
             page.put_with("menu", &format!("bar{n}"), &bar, |page| {
                 for (title, items) in MENUS {
                     let id = format!("title{n}-{title}");
-                    page.put_with("menu-item", &id, &byo_kit::bar::title(title), |page| {
-                        for (i, item) in items.iter().enumerate() {
-                            self.draw_item(
-                                item,
-                                &format!("{n}-{title}-{i}"),
-                                &format!("do{n}"),
-                                page,
-                            );
-                            if item.0 == "window" {
-                                self.draw_devices(n, page);
+                    page.put_with(
+                        "menu-item",
+                        &id,
+                        &byo_kit::bar::title(byo_kit::here!(), title),
+                        |page| {
+                            for (i, item) in items.iter().enumerate() {
+                                self.draw_item(
+                                    item,
+                                    &format!("{n}-{title}-{i}"),
+                                    &format!("do{n}"),
+                                    page,
+                                );
+                                if item.0 == "window" {
+                                    self.draw_devices(n, page);
+                                }
                             }
-                        }
-                    });
+                        },
+                    );
                 }
             });
         });
@@ -741,7 +769,7 @@ impl Terminal {
         if self.devices.is_empty() {
             return;
         }
-        let props = [val("label", "New Window On")];
+        let props = [val("label", tr!("New Window On"))];
         page.put_with("menu-item", &format!("on{n}"), &props, |page| {
             for (id, name) in &self.devices {
                 let props = [val("label", name.as_str())];
@@ -757,7 +785,7 @@ impl Terminal {
             return page.put("menu-item", &format!("line{line}"), &props);
         }
         let keys = if self.style == KeyStyle::Mac { mac } else { pc };
-        let mut props = vec![val("label", label)];
+        let mut props = vec![val("label", tr_now!(label))];
         props.extend((!keys.is_empty()).then(|| val("shortcut", keys)));
         // What is standard in one menu isn't in another.
         props.extend(match name {
@@ -806,14 +834,18 @@ impl Terminal {
         let was_asking = window.asking.replace(what).is_some();
         let (title, text) = match &busy[..] {
             [one] => (
-                format!("Close while “{one}” is running?"),
-                "Closing will quit this program.".into(),
+                tr!("Close while “{one}” is running?", one),
+                tr!("Closing will quit this program.").into(),
             ),
             all => (
-                format!("Close while {} programs are running?", all.len()),
-                format!(
-                    "Closing will quit these programs: {}",
-                    cut(&all.join(", "), 120)
+                trn!(
+                    "Close while {count} program is running?",
+                    "Close while {count} programs are running?",
+                    all.len()
+                ),
+                tr!(
+                    "Closing will quit these programs: {programs}",
+                    programs = cut(&formats::list(all), 120)
                 ),
             ),
         };
@@ -824,7 +856,7 @@ impl Terminal {
             }
             Alert::new(&title)
                 .text(&text)
-                .danger("yes", "Close")
+                .danger("yes", tr!("Close"))
                 .cancel()
                 .with("app-id", APP)
                 .with("seat", seat)
@@ -960,15 +992,18 @@ impl Terminal {
         }
         session.has_ended = true;
         let n = session.window;
-        let how = match (get(props, "ended"), get(props, "error")) {
+        let text = match (get(props, "ended"), get(props, "error")) {
             (Some("done"), _) => return self.close_now(n, Close::Tab(id), ""),
-            (Some(how), _) => format!("Crashed: {}", clean(how, 200)),
-            (None, error) => format!("No console available: {}", error.unwrap_or("failed")),
+            (Some(how), _) => tr!(
+                "Crashed: {reason}. Press any key to close.",
+                reason = clean(how, 200)
+            ),
+            (None, error) => tr!(
+                "No console available: {error}. Press any key to close.",
+                error = error.unwrap_or("failed")
+            ),
         };
-        self.show(
-            id,
-            format!("\r\n[{how}. Press any key to close.]").as_bytes(),
-        );
+        self.show(id, format!("\r\n[{text}]").as_bytes());
     }
 
     // Shells on other devices
@@ -1036,14 +1071,15 @@ impl Terminal {
                 let name = clean(&there.name, 200);
                 // If nobody there is asked, it is `byo-devices` here that wants the passphrase.
                 let text = match device.is_some_and(|d| d.has_granted(linked::SHELL)) {
-                    true => "Waiting for the passphrase…\r\n".to_owned(),
-                    false => format!(
-                        "Waiting for “{name}”. Allow access on “{name}” to open a terminal.\r\n"
+                    true => tr!("Waiting for the passphrase…").to_owned(),
+                    false => tr!(
+                        "Waiting for “{name}”. Allow access on “{name}” to open a terminal.",
+                        name
                     ),
                 };
                 let has_said = true;
                 self.set_stage(id, Stage::Reaching { seq, has_said });
-                self.show(id, text.as_bytes());
+                self.show(id, format!("{text}\r\n").as_bytes());
             }
             _ => {}
         }
@@ -1063,10 +1099,10 @@ impl Terminal {
         let Some(there) = &session.program.there else {
             return;
         };
-        let text = format!("Connecting to “{}”…\r\n", clean(&there.name, 200));
+        let text = tr!("Connecting to “{name}”…", name = clean(&there.name, 200));
         session.pty = None;
         session.has_ended = false;
-        self.show(id, text.as_bytes());
+        self.show(id, format!("{text}\r\n").as_bytes());
         self.reach(id);
     }
 
@@ -1130,8 +1166,9 @@ impl Terminal {
         session.has_ended = true;
         // What the program there wanted of the terminal, such as the mouse, is over. So one sees what is said now.
         let text = format!(
-            "\x1b[?1049l\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?2004l\x1b[?25h\x1b[0m\r\n[{} Press Return to reconnect.]\r\n",
-            clean(why, 500).replace('\n', " ")
+            "\x1b[?1049l\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?2004l\x1b[?25h\x1b[0m\r\n[{} {}]\r\n",
+            clean(why, 500).replace('\n', " "),
+            tr!("Press Return to reconnect.")
         );
         self.show(id, text.as_bytes());
     }
@@ -1206,12 +1243,16 @@ impl Terminal {
         match Pty::start(program, size, tell) {
             Ok(pty) => session.pty = Some(pty),
             Err(e) if session.program.there.is_some() => {
-                self.fail(id, &format!("Can’t start ssh: {e}."));
+                self.fail(id, &tr!("Can’t start ssh: {error}.", error = e));
             }
             Err(e) => {
                 session.has_ended = true;
                 let name = clean(&shell_name(&session.program, shell), 200);
-                let text = format!("Can’t start {name}: {e}\r\n\r\n[Press any key to close]");
+                let text = format!(
+                    "{}\r\n\r\n[{}]",
+                    tr!("Can’t start {name}: {error}", name, error = e),
+                    tr!("Press any key to close")
+                );
                 self.show(id, text.as_bytes());
             }
         }
@@ -1233,13 +1274,18 @@ impl Terminal {
                 if let Some(there) = &session.program.there
                     && code == Some(255)
                 {
-                    let text = format!("Connection to “{}” lost.", there.name);
+                    let text = tr!("Connection to “{name}” lost.", name = there.name);
                     return self.fail(id, &text);
                 }
                 if now < session.started + TOO_SOON && code != Some(0) {
-                    let code = code.map_or(String::new(), |c| format!(" with code {c}"));
-                    let text = format!("\r\n[Process ended{code}. Press any key to close.]");
-                    self.show(id, text.as_bytes());
+                    let text = match code {
+                        Some(code) => tr!(
+                            "Process ended with code {code}. Press any key to close.",
+                            code = code.to_string()
+                        ),
+                        None => tr!("Process ended. Press any key to close.").to_owned(),
+                    };
+                    self.show(id, format!("\r\n[{text}]").as_bytes());
                 } else {
                     let n = session.window;
                     self.close_now(n, Close::Tab(id), "");
@@ -1289,7 +1335,7 @@ impl Terminal {
         };
         let class = match is_secret {
             true => {
-                "absolute right-2 top-2 px-2 py-0.5 rounded-full bg-zinc-800/90 border \
+                "absolute end-2 top-2 px-2 py-0.5 rounded-full bg-zinc-800/90 border \
                  border-zinc-600 pointer-events-none"
             }
             false => "hidden",
@@ -1549,6 +1595,26 @@ impl Terminal {
         for (n, _) in &self.windows {
             self.draw_menus(*n);
         }
+    }
+
+    /// The language is another one. What is written in a terminal stays.
+    fn language_changed(&self) {
+        self.redraw_menus();
+        self.page(|page| {
+            for id in self.sessions.keys() {
+                page.patch(
+                    "text",
+                    &format!("locktext{id}"),
+                    &[val("content", locked())],
+                );
+            }
+            for (n, window) in &self.windows {
+                if window.is_phone {
+                    touch::draw(*n, true, page);
+                }
+                self.renew(*n, page);
+            }
+        });
     }
 
     /// Returns whether it was for us.
@@ -2022,7 +2088,7 @@ impl Terminal {
                 if state != "none" {
                     let mut new = vec![
                         val("title", session.title.as_str()),
-                        val("status", "In Terminal"),
+                        val("status", tr!("In Terminal")),
                         val("app-id", "byo-terminal"),
                         val("state", state),
                         val("can", "cancel"),
@@ -2287,6 +2353,9 @@ fn main() {
         let now = Instant::now();
         match input {
             Ok(Input::Commands(commands)) => {
+                if formats::is_new(&commands) {
+                    terminal.language_changed();
+                }
                 for command in commands {
                     terminal.update(command, now);
                 }

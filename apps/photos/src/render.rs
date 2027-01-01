@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, Sender};
 
 use byo_kit::icons::Picture;
+use byo_kit::tr;
 use image::ExtendedColorType;
 use image::codecs::jpeg::JpegEncoder;
 
@@ -70,7 +71,7 @@ fn jpeg(picture: &Picture) -> Result<Vec<u8>, String> {
         )
         .map_err(|e| {
             tracing::error!("can't write a JPEG: {e}");
-            "The photo is too large.".to_owned()
+            tr!("The photo is too large.").to_owned()
         })?;
     Ok(data)
 }

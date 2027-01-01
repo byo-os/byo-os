@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "Minimalkan"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "Zoom"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#. The state of a window, with a check mark
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "Dimaksimalkan"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "Setengah Kiri"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "Setengah Kanan"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "Setengah Atas"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "Setengah Bawah"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "Pindahkan ke Ruang Kerja Sebelumnya"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "Pindahkan ke Ruang Kerja Berikutnya"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "Pindahkan ke Ruang Kerja Baru"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "Tampilkan Semua Jendela"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "Bar Menu"
+
+#: services/windows/src/proxy.rs
+msgctxt "document"
+msgid "Edited"
+msgstr "Diedit"
+
+#. Stands in for the name of another computer
+#: services/windows/src/remote.rs
+msgctxt "computer"
+msgid "Remote"
+msgstr "Komputer jarak jauh"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "Menyambungkan lagi…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "Aplikasi masih berjalan di komputer itu."
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "Sambungkan Lagi"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "Sambungan ke “{name}” terputus"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "Buka Lagi"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "Aplikasi tidak lagi berjalan di “{name}”"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "Pindahkan ke {screen}"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "Desktop {number}"
+
+#~ msgid "Edited"
+#~ msgstr "Diedit"
+
+#~ msgid "Remote"
+#~ msgstr "Jarak jauh"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"

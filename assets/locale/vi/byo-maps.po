@@ -1,0 +1,984 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "Được cho phép"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "Chưa đặt máy chủ nào cho việc này trong cài đặt"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "Đang tìm đường đi…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "Không có gì được gửi"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}, máy chủ do OpenStreetMap Foundation vận hành"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}, máy chủ do FOSSGIS, một hiệp hội OpenStreetMap của Đức, vận hành. Máy chủ này ghi nhật ký các yêu cầu"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "Tìm kiếm trực tuyến?"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "Tìm đường đi trực tuyến?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” được gửi đến {server}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” và khu vực gần đúng trên bản đồ mà bạn đang xem được gửi đến {server}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "Vị trí chính xác này được gửi đến {server}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "Điểm xuất phát và điểm đến chính xác được gửi đến {server}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "Vị trí chính xác của {count} địa điểm được gửi đến {server}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "Nếu bạn đồng ý, các tìm kiếm sau này cũng được gửi đến máy chủ này, cùng với vị trí chính xác khi dùng “Ở đây có gì?”. Mỗi yêu cầu bao gồm các ngôn ngữ của bạn, khu vực bản đồ làm tròn theo độ, tên ứng dụng này và địa chỉ IP của máy tính. Không có gì được gửi trong khi bạn nhập."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "Nếu bạn đồng ý, các địa điểm trong những lần chỉ đường sau này cũng được gửi đến máy chủ này. Mỗi yêu cầu bao gồm cách bạn di chuyển, tên ứng dụng này và địa chỉ IP của máy tính. Tên của các địa điểm không được gửi."
+
+#: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "Chỉ đường"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Thêm vào mục ưa thích"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "Xóa địa điểm gần đây"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "Sao chép liên kết"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "Sao chép tọa độ"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "Hiển thị toàn thế giới"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "Nghiêng thêm"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "Nghiêng bớt"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "Đặt lại góc xoay và độ nghiêng"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "Kiểu bản đồ"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "Điểm quan tâm"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "Bản đồ tối"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "Tòa nhà"
+
+#. Names of places on the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "Nhãn"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "Đảo ngược lộ trình"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "Thêm điểm dừng"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "Bắt đầu dẫn đường"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "Bước tiếp theo"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "Bước trước"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "Vị trí hiện tại"
+
+#. The ordinary look of the map, next to “Quiet”
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Standard"
+msgstr "Tiêu chuẩn"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Quiet"
+msgstr "Đơn giản"
+
+#. A style of the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "Cổ điển"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "Ít"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "Tự động"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "Bản đồ"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "Thanh bên"
+
+#. Adds this to the favorites, or removes it
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "Ưa thích"
+
+#. How to get to a place, a route
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "Chỉ đường"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "Tìm kiếm địa điểm hoặc địa chỉ"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "Các địa điểm ưa thích của bạn xuất hiện tại đây"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "Các địa điểm bạn đã tìm kiếm xuất hiện tại đây"
+
+#: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr "Gần đây"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Gỡ bỏ khỏi mục ưa thích"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "From"
+msgstr "Từ"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "To"
+msgstr "Đến"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "Điểm dừng"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "Qua {roads}"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "Chỉ đường bởi OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "Báo cáo vấn đề về bản đồ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "Bắt đầu"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "Bây giờ"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "Sau {distance} nữa"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "Sau {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "Tiếp theo: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "Bước {number}/{count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "Tiếp theo"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "Tìm lại đường từ đây"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "Kết thúc dẫn đường"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "La bàn"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "Ở đây có gì?"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "Chỉ đường từ đây"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "Thêm điểm dừng tại đây"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "Chỉ đường đến đây"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "Vị trí của bạn không khả dụng. Dùng Tiếp theo và Quay lại để đi qua các bước."
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "Vị trí của bạn chỉ là gần đúng"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "Bạn đã đi chệch lộ trình"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "Máy chủ đã gửi phản hồi không hợp lệ"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "Không thể lưu các địa điểm của bạn"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} ft"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} dặm"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} phút"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} giờ"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} giờ {minutes} phút"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "Không thể liên lạc với máy chủ bản đồ"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "Máy chủ bản đồ đang bận"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "Máy chủ bản đồ đã từ chối quyền truy cập của ứng dụng này"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "Vị trí của bạn không khả dụng với ứng dụng này trên hệ thống này"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "Không thể xác định vị trí của bạn"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "Ứng dụng này không được phép sử dụng vị trí của bạn"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "Để tìm vị trí của bạn, cần có GeoClue. Chương trình này chưa được cài đặt hoặc không hoạt động"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "Bản đồ tiêu chuẩn không khả dụng nên bản đồ cổ điển được hiển thị"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "Sau đó {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "Đang tìm vị trí của bạn…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "Đổi kích cỡ bảng"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "Không thể gửi yêu cầu"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "Kilômét"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "Dặm"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "Di chuyển bản đồ"
+
+#. What the mouse wheel does: “Move the map” or “Zoom”
+#: apps/maps/src/settings.rs
+msgctxt "button"
+msgid "Zoom"
+msgstr "Thu phóng"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "Hỏi trước"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "Bản đồ"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "Kiểu bản đồ"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap có thể thấy những địa điểm bạn xem. Với kiểu Cổ điển, OpenStreetMap Foundation có thể thấy chúng."
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "Bản đồ tối"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "Điểm quan tâm"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "“Ít” hiển thị nhà ga, bệnh viện và điểm tham quan"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "Hiển thị khi phóng to"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "Khoảng cách"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "Con lăn chuột"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "Cuộn khi giữ Ctrl luôn thu phóng"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "Kích cỡ bộ nhớ đệm"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "Các địa điểm bạn đã xem trước đây tải nhanh hơn"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "Tìm kiếm trực tuyến"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "Gửi các tìm kiếm của bạn đến máy chủ"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "Chỉ đường trực tuyến"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "Gửi vị trí chính xác đến máy chủ"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "Sân bay"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "Sân bay nhỏ"
+
+#. A railway or bus station on the map
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "Nhà ga"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "Bến xe buýt"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "Phà"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "Bệnh viện"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "Bảo tàng"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "Lâu đài"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "Đài tưởng niệm"
+
+#. A sight for tourists, on a map
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "Điểm tham quan"
+
+#. A place on the map with a nice view
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "Điểm ngắm cảnh"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "Sân vận động"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "Nhà hát"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "Núi"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "Trạm xe buýt"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "Trạm xe điện"
+
+#: apps/maps/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "Thư viện"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "Tòa nhà chính phủ"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "Nơi thờ tự"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "Trường học"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "Công an"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "Trạm cứu hỏa"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "Nhà thuốc"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "Bác sĩ"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "Rạp chiếu phim"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "Phòng trưng bày nghệ thuật"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "Khách sạn"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "Nhà hàng"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "Quán cà phê"
+
+#. A place where people drink, on a map
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "Quán bar"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "Thực phẩm"
+
+#. A kind of place on the map
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "Cửa hàng"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "Bưu điện"
+
+#. A bank for money, on a map
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "Ngân hàng"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "Trạm xăng"
+
+#. A kind of place on the map: where cars can park
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "Bãi đỗ xe"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "Thể thao"
+
+#. A swimming pool on the map
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "Bơi lội"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "Sân chơi"
+
+#. The verb: go by car
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "Lái xe"
+
+#. The verb: go by bicycle
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "Đạp xe"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "Đi bộ"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction} về hướng {places}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "Đến điểm dừng {stop}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "Đến điểm đến của bạn"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "Đến điểm đến của bạn ở bên trái"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "Đến điểm đến của bạn ở bên phải"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "Đi phà"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "Đi phà “{road}”"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "Rời phà"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "Rời phà vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "Dắt xe đạp"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "Dắt xe đạp trên {road}"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "Quay đầu"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "Quay đầu vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "Đi thẳng"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "Đi thẳng trên {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "Chếch sang trái"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "Chếch sang trái vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "Chếch sang phải"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "Chếch sang phải vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "Rẽ ngoặt sang trái"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "Rẽ ngoặt sang trái vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "Rẽ ngoặt sang phải"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "Rẽ ngoặt sang phải vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "Rẽ trái"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "Rẽ trái vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "Rẽ phải"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "Rẽ phải vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "Xuất phát trên {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "Tại vòng xuyến"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "Tại vòng xuyến {name}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "Tại vòng xuyến, đi theo lối ra {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "Tại vòng xuyến, đi theo lối ra {exit} vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "Tại vòng xuyến {name}, đi theo lối ra {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "Tại vòng xuyến {name}, đi theo lối ra {exit} vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "Ra khỏi vòng xuyến"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "Ra khỏi vòng xuyến vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "Tại vòng xuyến, rẽ trái"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "Tại vòng xuyến, rẽ trái vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "Tại vòng xuyến, rẽ phải"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "Tại vòng xuyến, rẽ phải vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "Tại vòng xuyến, quay đầu"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "Tại vòng xuyến, quay đầu vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "Tại vòng xuyến, đi thẳng"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "Tại vòng xuyến, đi thẳng vào {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "road"
+msgid "Merge"
+msgstr "Nhập làn"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "Nhập làn vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "Đi theo đường dẫn"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "Đi theo đường dẫn vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "Đi theo lối ra"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "Đi theo lối ra vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "Đi theo lối ra {number}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "Đi theo lối ra {number} vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "Đi về bên trái"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "Đi về bên trái vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "Đi về bên phải"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "Đi về bên phải vào {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "Đi tiếp"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "Đi tiếp trên {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "Đến cuối đường, rẽ trái"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "Đến cuối đường, rẽ trái vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "Đến cuối đường, rẽ phải"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "Đến cuối đường, rẽ phải vào {road}"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "Không tìm thấy lộ trình"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "Lộ trình quá dài đối với máy chủ"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "Địa chỉ máy chủ không được mã hóa"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "Không thể liên lạc với máy chủ"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "Máy chủ không còn ở địa chỉ này"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "Máy chủ đã từ chối quyền truy cập của ứng dụng này"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "Máy chủ đang bận. Hãy thử lại sau."
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "Máy chủ báo lỗi ({status})"
+
+#~ msgid "Standard"
+#~ msgstr "Tiêu chuẩn"
+
+#~ msgid "From"
+#~ msgstr "Từ"
+
+#~ msgid "Zoom"
+#~ msgstr "Thu phóng"
+
+#~ msgid "Library"
+#~ msgstr "Thư viện"
+
+#~ msgid "Quiet"
+#~ msgstr "Dịu"
+
+#~ msgid "To"
+#~ msgstr "Đến"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap có thể thấy những địa điểm bạn xem. Với kiểu Cổ điển, OpenStreetMap Foundation có thể thấy"
+
+#~ msgid "Merge"
+#~ msgstr "Hợp nhất"

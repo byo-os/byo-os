@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr ""
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr ""
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr ""
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr ""
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr ""
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr ""
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr ""
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr ""

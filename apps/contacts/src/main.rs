@@ -27,6 +27,7 @@ use byo_kit::props::{get, number};
 use byo_kit::ranges;
 use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::{tr, trn};
 use jiff::Zoned;
 use jiff::civil::Date;
 
@@ -156,8 +157,10 @@ enum Asked {
 fn in_words(error: &str) -> &str {
     match error {
         // Nobody has answered.
-        "unhandled" => "The contacts service isn’t running, or Contacts isn’t allowed to use it.",
-        "permission denied" => "You don’t have permission to make this change.",
+        "unhandled" => {
+            tr!("The contacts service isn’t running, or Contacts isn’t allowed to use it.")
+        }
+        "permission denied" => tr!("You don’t have permission to make this change."),
         error => error,
     }
 }
@@ -239,11 +242,18 @@ fn two(id: &str) -> Option<(usize, usize)> {
 
 impl Contacts {
     fn new(out: SharedOut, client: String, today: Date) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Contacts", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Contacts"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         Self {
             out,
@@ -335,7 +345,7 @@ impl Contacts {
 
     fn tell(&self, summary: &str, body: &str) {
         let note = [
-            val("app", "Contacts"),
+            val("app", tr!("Contacts")),
             val("app-id", APP),
             val("summary", summary),
             val("body", in_words(body)),
@@ -407,17 +417,17 @@ impl Contacts {
         let mut all = vec![Side::Place(Place::All)];
         let groups = self.all_groups();
         if !groups.is_empty() {
-            all.push(Side::Heading("Groups"));
+            all.push(Side::Heading(tr!("Groups")));
         }
         all.extend(groups.into_iter().map(Place::Group).map(Side::Place));
         // With only one, it would be the same as everyone.
         if self.books.len() > 1 {
-            all.push(Side::Heading("Address books"));
+            all.push(Side::Heading(tr!("Address books")));
             let books = self.books.iter().map(|b| Place::Book(b.id.clone()));
             all.extend(books.map(Side::Place));
         }
         if self.sets.iter().any(|s| s.len() > 1) || self.place == Place::Duplicates {
-            all.push(Side::Heading("Cleanup"));
+            all.push(Side::Heading(tr!("Cleanup")));
             all.push(Side::Place(Place::Duplicates));
         }
         all
@@ -650,11 +660,13 @@ impl Contacts {
                 None => {
                     let error = match error {
                         "unhandled" => {
-                            "No app can open links, or Contacts isn’t allowed to open other apps."
+                            tr!(
+                                "No app can open links, or Contacts isn’t allowed to open other apps."
+                            )
                         }
                         error => error,
                     };
-                    self.tell("This item couldn’t be opened", error);
+                    self.tell(tr!("This item couldn’t be opened"), error);
                 }
             },
             Asked::Export(id) => return self.exported(&id, None),
@@ -662,13 +674,13 @@ impl Contacts {
                 self.page(|page| page.message("dropped", &drag, &[]));
             }
             Asked::Saved(typed, _) => {
-                self.tell("The contact couldn’t be saved", error);
+                self.tell(tr!("The contact couldn’t be saved"), error);
                 // What was typed is still there, to try it again.
                 self.unsaved.push_back(typed);
                 self.recover();
             }
             Asked::Renamed(old, new) => {
-                self.tell("The group couldn’t be renamed", error);
+                self.tell(tr!("The group couldn’t be renamed"), error);
                 self.new_groups.retain(|g| *g != new);
                 if self.place == Place::Group(new.clone()) {
                     self.place = Place::Group(old.clone());
@@ -679,7 +691,7 @@ impl Contacts {
                     self.rename(old, "");
                 }
             }
-            _ => self.tell("The action couldn’t be completed", error),
+            _ => self.tell(tr!("The action couldn’t be completed"), error),
         }
         self.draw();
     }
@@ -893,7 +905,7 @@ impl Contacts {
         }
         if self.service.is_none() {
             // It is shown again once someone can save it.
-            self.tell("The contact couldn’t be saved", "unhandled");
+            self.tell(tr!("The contact couldn’t be saved"), "unhandled");
             self.unsaved.push_back(form.keep());
             return true;
         }
@@ -908,7 +920,7 @@ impl Contacts {
 
     fn finish(&mut self) {
         if self.service.is_none() {
-            return self.tell("The contact couldn’t be saved", "unhandled");
+            return self.tell(tr!("The contact couldn’t be saved"), "unhandled");
         }
         let is_saved = self.save(true);
         if !is_saved && self.chosen.is_empty() && self.is_narrow() {
@@ -1015,8 +1027,8 @@ impl Contacts {
     fn add_group(&mut self) {
         let all = self.all_groups();
         let names = (1..).map(|n| match n {
-            1 => "New Group".to_owned(),
-            n => format!("New Group {n}"),
+            1 => tr!("New Group").to_owned(),
+            n => tr!("New Group {n}", n),
         });
         let mut names = names.filter(|name| !all.contains(name));
         let Some(name) = names.next() else { return };
@@ -1115,8 +1127,8 @@ impl Contacts {
     fn open_url(&mut self, url: &str) {
         let Some(opener) = self.opener.clone() else {
             return self.tell(
-                "This item couldn’t be opened",
-                "The service that opens files and links isn’t running.",
+                tr!("This item couldn’t be opened"),
+                tr!("The service that opens files and links isn’t running."),
             );
         };
         let asked = Asked::Open(url.to_owned());
@@ -1208,7 +1220,7 @@ impl Contacts {
         let title = match &self.chosen[..] {
             [] => return,
             [id] => self.person(id).map_or("", Person::title).to_owned(),
-            all => format!("{} contacts", all.len()),
+            all => trn!("{count} contact", "{count} contacts", all.len()),
         };
         let ids = [val("ids", self.chosen.join("\n"))];
         self.ask("export", &ids, Asked::Share(title, seat.to_owned()));
@@ -1254,7 +1266,7 @@ impl Contacts {
         let drag = format!("drag{}", self.next);
         let title = match &ids[..] {
             [id] => self.person(id).map_or("", Person::title).to_owned(),
-            all => format!("{} contacts", all.len()),
+            all => trn!("{count} contact", "{count} contacts", all.len()),
         };
         self.page(|page| draw::dragged(&drag, &title, seat, page));
         let props = [val("ids", ids.join("\n"))];
@@ -1463,8 +1475,12 @@ impl Contacts {
             "newgroup" => self.add_group(),
             "import" | "photo" => {
                 let filters = match name {
-                    "import" => "Contacts:*.vcf *.vcard;All:*",
-                    _ => "Images:*.png *.jpg *.jpeg *.webp *.gif;All:*",
+                    "import" => format!("{}:*.vcf *.vcard;{}:*", tr!("Contacts"), tr!("All")),
+                    _ => format!(
+                        "{}:*.png *.jpg *.jpeg *.webp *.gif;{}:*",
+                        tr!("Images"),
+                        tr!("All")
+                    ),
                 };
                 let mut props = vec![
                     val("mode", "open"),
@@ -1477,11 +1493,11 @@ impl Contacts {
             "export" | "exportall" => {
                 self.exports_all = name == "exportall";
                 let one = self.card.as_ref().filter(|_| !self.exports_all);
-                let name = one.map_or("Contacts".to_owned(), |c| c.title().replace('/', "-"));
+                let name = one.map_or(tr!("Contacts").to_owned(), |c| c.title().replace('/', "-"));
                 let props = [
                     val("mode", "save"),
                     val("parent", "w"),
-                    val("filters", "Contacts:*.vcf"),
+                    val("filters", format!("{}:*.vcf", tr!("Contacts"))),
                     val("name", format!("{name}.vcf")),
                 ];
                 self.page(|page| page.put("file-dialog", "export", &props));
@@ -1881,6 +1897,10 @@ impl Contacts {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
+        if byo_kit::formats::is_new(&commands) && self.is_open {
+            self.page(draw::translate);
+            self.draw();
+        }
         let is_ours = |c: &Command| match c {
             Command::Upsert { kind, .. }
             | Command::Patch { kind, .. }

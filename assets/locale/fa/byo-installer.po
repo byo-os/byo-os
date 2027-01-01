@@ -1,0 +1,341 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/installer/src/disks.rs
+msgid "External disk"
+msgstr "دیسک خارجی"
+
+#: apps/installer/src/disks.rs
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Disk"
+msgstr "دیسک"
+
+#. Why a disk can’t be chosen
+#: apps/installer/src/disks.rs
+msgid "In use"
+msgstr "در حال استفاده"
+
+#: apps/installer/src/disks.rs
+msgid "Too small"
+msgstr "بیش از حد کوچک"
+
+#: apps/installer/src/engine.rs
+msgid "Preparing the disk"
+msgstr "آماده‌سازی دیسک"
+
+#: apps/installer/src/engine.rs
+msgid "Installing the system"
+msgstr "نصب سامانه"
+
+#: apps/installer/src/engine.rs
+msgid "Copying the system"
+msgstr "رونوشت از سامانه"
+
+#: apps/installer/src/engine.rs
+msgid "Setting up your account"
+msgstr "راه‌اندازی حساب شما"
+
+#: apps/installer/src/engine.rs
+msgid "Making the disk start up"
+msgstr "راه‌اندازی‌پذیر کردن دیسک"
+
+#: apps/installer/src/plan.rs
+msgid "Enter an account name"
+msgstr "نام حساب را وارد کنید"
+
+#: apps/installer/src/plan.rs
+msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
+msgstr "فقط از حروف کوچک لاتین، رقم، - و _ استفاده کنید، و با حرف شروع کنید"
+
+#: apps/installer/src/plan.rs
+msgid "The account name is too long"
+msgstr "نام حساب بیش از حد طولانی است"
+
+#: apps/installer/src/plan.rs
+msgid "The system uses this account name"
+msgstr "سامانه از این نام حساب استفاده می‌کند"
+
+#: apps/installer/src/plan.rs
+msgid "Use only letters, digits and - in the computer name"
+msgstr "در نام رایانه فقط از حروف لاتین، رقم و - استفاده کنید"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "The name can’t contain “:”, “,” or “=”"
+msgstr "نام نمی‌تواند «:»، «,» یا «=» داشته باشد"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "Enter a password"
+msgstr "گذرواژه‌ای وارد کنید"
+
+#: apps/installer/src/plan.rs
+msgid "The disk is no longer connected"
+msgstr "دیسک دیگر متصل نیست"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” can’t be used: {why}"
+msgstr "نمی‌توان از «{name}» استفاده کرد: {why}"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” has changed since you chose it. Nothing was written to it."
+msgstr "«{name}» از زمانی که آن را انتخاب کردید تغییر کرده است. چیزی روی آن نوشته نشد."
+
+#: apps/installer/src/plan.rs
+msgid "There is no longer enough free space on the disk"
+msgstr "دیگر فضای آزاد کافی روی دیسک نیست"
+
+#: apps/installer/src/window/draw.rs
+msgid "Install {system}"
+msgstr "نصب {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Welcome to {system}"
+msgstr "به {system} خوش آمدید"
+
+#: apps/installer/src/window/draw.rs
+msgid "Time Zone"
+msgstr "منطقهٔ زمانی"
+
+#: apps/installer/src/window/draw.rs
+msgid "Your Account"
+msgstr "حساب شما"
+
+#: apps/installer/src/window/draw.rs
+msgid "Ready to Install"
+msgstr "آمادهٔ نصب"
+
+#: apps/installer/src/window/draw.rs
+msgid "Installing {system}"
+msgstr "در حال نصب {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Is Installed"
+msgstr "{system} نصب شد"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Couldn’t Be Installed"
+msgstr "{system} نصب نشد"
+
+#: apps/installer/src/window/draw.rs
+msgid "Try {system}"
+msgstr "امتحان کردن {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep Trying"
+msgstr "ادامهٔ امتحان"
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart Now"
+msgstr "راه‌اندازی دوباره"
+
+#: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "باز کردن ابزار دیسک"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
+msgstr "رایانه را روشن و متصل به برق نگه دارید. در این مدت می‌توانید از برنامه‌های دیگر استفاده کنید."
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
+msgstr "برای استفاده از آن، رایانه را دوباره راه‌اندازی کنید. وقتی صفحه تاریک شد، دیسک نوری یا درایو USB را بردارید."
+
+#: apps/installer/src/window/draw.rs
+msgid "You can also continue to try the system. Changes that you make are lost when you restart."
+msgstr "همچنین می‌توانید به امتحان کردن سامانه ادامه دهید. تغییراتی که می‌دهید با راه‌اندازی دوباره از دست می‌روند."
+
+#: apps/installer/src/window/draw.rs
+msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+msgstr "می‌توانید {system} را بدون تغییر چیزی در این رایانه امتحان کنید، یا آن را روی دیسکی نصب کنید. هر کاری که هنگام امتحان انجام دهید با راه‌اندازی دوباره از دست می‌رود."
+
+#: apps/installer/src/window/draw.rs
+msgid "The language of the system and its apps, and how dates and numbers are written"
+msgstr "زبان سامانه و برنامه‌های آن، و شیوهٔ نوشتن تاریخ‌ها و عددها"
+
+#: apps/installer/src/window/draw.rs
+msgid "Language and region"
+msgstr "زبان و منطقه"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose the layout that matches what is printed on your keyboard."
+msgstr "چیدمانی را انتخاب کنید که با نوشته‌های روی صفحه‌کلید شما یکی باشد."
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Layouts"
+msgstr "جستجوی چیدمان‌ها"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose a city in your time zone."
+msgstr "شهری در منطقهٔ زمانی خود انتخاب کنید."
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Cities"
+msgstr "جستجوی شهرها"
+
+#: apps/installer/src/window/draw.rs
+msgid "Type here to try the current layout"
+msgstr "برای امتحان چیدمان کنونی اینجا تایپ کنید"
+
+#: apps/installer/src/window/draw.rs
+msgid "Erase {name}"
+msgstr "پاک کردن {name}"
+
+#: apps/installer/src/window/draw.rs
+msgid "{name}, erased"
+msgstr "{name}، پاک‌شده"
+
+#: apps/installer/src/window/draw.rs
+msgid "{size} of free space on {name}"
+msgstr "{size} فضای آزاد روی {name}"
+
+#: apps/installer/src/window/draw.rs
+msgid "{path} has no partitions."
+msgstr "{path} پارتیشنی ندارد."
+
+#: apps/installer/src/window/draw.rs
+msgid "This deletes everything on {path}: {names}."
+msgstr "همه‌چیز روی {path} حذف می‌شود: {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "What is on {path} stays there: {names}."
+msgstr "آنچه روی {path} است باقی می‌ماند: {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
+msgstr "دیسکی نیست که بتوان از آن استفاده کرد. دیسکی با دست‌کم ۲۶ GB لازم است و چیزی روی آن نباید در حال استفاده باشد. دیسک دیگری وصل کنید و «تازه‌سازی» را انتخاب کنید."
+
+#: apps/installer/src/window/draw.rs
+msgid "Where to install {system}"
+msgstr "محل نصب {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
+msgstr "هیچ‌کس نمی‌تواند پرونده‌ها را بدون گذرواژه بخواند، حتی اگر دیسک به رایانهٔ دیگری منتقل شود."
+
+#: apps/installer/src/window/draw.rs
+msgid "Security"
+msgstr "امنیت"
+
+#: apps/installer/src/window/draw.rs
+msgid "Encrypt the disk"
+msgstr "رمزنگاری دیسک"
+
+#: apps/installer/src/window/draw.rs
+msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
+msgstr "هر بار که رایانه روشن می‌شود آن را وارد می‌کنید. اگر آن را فراموش کنید، پرونده‌هایتان قابل بازیابی نیستند."
+
+#: apps/installer/src/window/draw.rs
+msgid "Repeat password"
+msgstr "تکرار گذرواژه"
+
+#: apps/installer/src/window/draw.rs
+msgid "Full name"
+msgstr "نام کامل"
+
+#: apps/installer/src/window/draw.rs
+msgid "Also the name of your home folder"
+msgstr "نام پوشهٔ خانهٔ شما نیز هست"
+
+#: apps/installer/src/window/draw.rs
+msgid "Account name"
+msgstr "نام حساب"
+
+#: apps/installer/src/window/draw.rs
+msgid "How other devices see this computer"
+msgstr "نامی که دستگاه‌های دیگر این رایانه را با آن می‌بینند"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Computer name"
+msgstr "نام رایانه"
+
+#: apps/installer/src/window/draw.rs
+msgid "Without asking for the password when the computer starts"
+msgstr "بدون پرسیدن گذرواژه هنگام روشن شدن رایانه"
+
+#: apps/installer/src/window/draw.rs
+msgid "Log in automatically"
+msgstr "ورود خودکار"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nothing has been changed on the disk yet."
+msgstr "هنوز چیزی روی دیسک تغییر نکرده است."
+
+#: apps/installer/src/window/draw.rs
+msgid "Starting"
+msgstr "در حال شروع"
+
+#: apps/installer/src/window/work.rs
+msgid "The installer can’t be started: {reason}"
+msgstr "نمی‌توان نصب‌کننده را شروع کرد: {reason}"
+
+#: apps/installer/src/window/work.rs
+msgid "The installation ended unexpectedly."
+msgstr "نصب به‌طور غیرمنتظره پایان یافت."
+
+#: apps/installer/src/window.rs
+msgid "The passwords don’t match"
+msgstr "گذرواژه‌ها یکسان نیستند"
+
+#: apps/installer/src/window.rs
+msgid "The keyboard layout couldn’t be changed."
+msgstr "چیدمان صفحه‌کلید تغییر نکرد."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "ابزار دیسک باز نشد."
+
+#: apps/installer/src/window.rs
+msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
+msgstr "میزکار با این چیدمان دوباره شروع می‌شود. نخست کارتان را در برنامه‌های دیگر ذخیره کنید. سپس نصب‌کننده از همین‌جا ادامه می‌دهد."
+
+#: apps/installer/src/window.rs
+msgid "Use this keyboard layout?"
+msgstr "از این چیدمان صفحه‌کلید استفاده شود؟"
+
+#: apps/installer/src/window.rs
+msgid "Use Layout"
+msgstr "استفاده از چیدمان"
+
+#: apps/installer/src/window.rs
+msgid "Erase “{name}” and install {system}?"
+msgstr "«{name}» پاک و {system} نصب شود؟"
+
+#: apps/installer/src/window.rs
+msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+msgstr "همهٔ پرونده‌ها و سامانه‌های روی این دیسک حذف می‌شوند. این کار قابل واگرد نیست."
+
+#: apps/installer/src/window.rs
+msgid "Erase and Install"
+msgstr "پاک کردن و نصب"
+
+#: apps/installer/src/window.rs
+msgid "Install {system} on “{name}”?"
+msgstr "{system} روی «{name}» نصب شود؟"
+
+#: apps/installer/src/window.rs
+msgid "New partitions are made in the free space. What else is on the disk stays there."
+msgstr "پارتیشن‌های جدید در فضای آزاد ایجاد می‌شوند. چیزهای دیگر روی دیسک باقی می‌مانند."
+
+#: apps/installer/src/window.rs
+msgid "Time zone"
+msgstr "منطقهٔ زمانی"
+
+#: apps/installer/src/window.rs
+msgid "Encryption"
+msgstr "رمزنگاری"
+
+#: apps/installer/src/window.rs
+msgid "Account"
+msgstr "حساب کاربری"
+
+#: apps/installer/src/window.rs
+msgid "Start the computer from a disc or USB drive to install the system."
+msgstr "برای نصب سامانه، رایانه را از دیسک نوری یا درایو USB راه‌اندازی کنید."

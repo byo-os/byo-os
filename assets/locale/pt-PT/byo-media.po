@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/media/src/draw.rs
+msgid "Full Screen"
+msgstr "Ecrã completo"
+
+#: services/media/src/draw.rs
+msgid "Playlist"
+msgstr "Lista de reprodução"
+
+#: services/media/src/main.rs
+msgid "Media"
+msgstr "Multimédia"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv isn’t supported: {error}"
+msgstr "Esta versão do libmpv não é suportada: {error}"
+
+#: services/media/src/mpv.rs
+msgid "Couldn’t start libmpv."
+msgstr "Não foi possível iniciar o libmpv."
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv can’t draw into memory."
+msgstr "Esta versão do libmpv não consegue desenhar na memória."
+
+#: services/media/src/view.rs
+msgid "Track {id}"
+msgstr "Faixa {id}"
+
+#: services/media/src/view.rs
+msgid "This isn’t a file or a valid address."
+msgstr "Isto não é um ficheiro nem um endereço válido."
+
+#: services/media/src/view.rs
+msgid "This file can’t be played: {error}"
+msgstr "Não é possível reproduzir este ficheiro: {error}"

@@ -1,0 +1,255 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "イエロー"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "薄い"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "やや薄い"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "中間"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "やや濃い"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "濃い"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "picture"
+msgid "Castle"
+msgstr "城"
+
+#. A pattern on the back of playing cards, not the suit
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "ダイヤ"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "魚"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "葉"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "夜"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "ロボット"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "波"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "ゲーム"
+
+#. The verb: deal the cards for a new game
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "配る"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "このゲームをやり直す"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "カードの裏面…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "山札からめくる"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "すべてを組札へ移動"
+
+#. Shows a move that is possible in the game
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "ヒント"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "ステータスバー"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "輪郭でドラッグ"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "遊び方"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "ソリティア"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "取り消す/やり直す"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "組札へ移動"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "カードの裏面"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "得点：{score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "時間：{seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "カードの裏面"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "肌の色"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "タイムボーナス：{points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "時間：{count}秒"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "クリアしました"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "もう一度配る"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "右上の4つの組札に、同じマークのカードをAからKまで順番にすべて移動します。"
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "7つの列では、1つ大きい数字で色の違うカードの上にカードを重ねられます。順番に並んでいれば、複数のカードをまとめて動かせます。空の列に置けるのはKだけです。"
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "山札を押すとカードをめくります。カードをダブルクリックすると組札へ移動し、どこかを右クリックすると、移動できるカードがすべて組札へ移動します。"
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "標準の得点方式：カードを組札へ移動すると10点、山札から列へ移動するかカードをめくると5点です。組札からカードを戻すと15点、10秒ごとに2点減ります。山札の2巡目以降は、1枚めくりでは1巡を超えると100点、3枚めくりでは3巡を超えると20点、1巡ごとに減ります。クリアするとタイムボーナスがもらえます。"
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "ベガス方式の得点：1ゲームの参加料は$52で、組札のカード1枚につき$5を獲得します。山札は1巡だけ、3枚めくりでは3巡まで使えます。"
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "キーボード：矢印キーでカードを選択し、上矢印キーで列のカードを続けて選択します。スペースキーまたはEnterキーで持ち上げたり置いたりします。Dでめくる、Fで組札へ移動、Aですべて移動、Hでヒントを表示します。"
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "動かせるカードがありません。もう一度配るか、手を取り消してください。"
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "これらのカードはそこに置けません。"
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "次のゲームから適用されます"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "山札からめくる枚数"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "1枚"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "3枚"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "得点方式"
+
+#. The ordinary way to count points, next to “Vegas”
+#: apps/solitaire/src/settings.rs
+msgctxt "scoring"
+msgid "Standard"
+msgstr "標準"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "ベガス"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "時間制ゲーム"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "ベガス方式の得点を累計"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "次のゲームに引き継がれます"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "カードを自動的にめくる"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "上に何もなくなったとき"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "ステータスバーを表示"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "輪郭でドラッグ"
+
+#~ msgid "Castle"
+#~ msgstr "城"
+
+#~ msgid "Standard"
+#~ msgstr "標準"

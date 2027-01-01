@@ -13,6 +13,7 @@ use byo::pty::Size;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 
 use crate::backend::{Flow, Output, Shell, Stop};
 use crate::keys::{self, Modes, Mods, Press};
@@ -99,8 +100,8 @@ impl Term {
     pub fn note(&self) -> Option<String> {
         match &self.kind {
             Kind::Logs { problem, .. } if !problem.is_empty() => Some(problem.clone()),
-            Kind::Logs { logs, .. } if logs.is_empty() => Some("No log entries".to_owned()),
-            Kind::Logs { logs, .. } if !logs.has_found() => Some("No results".to_owned()),
+            Kind::Logs { logs, .. } if logs.is_empty() => Some(tr!("No log entries").to_owned()),
+            Kind::Logs { logs, .. } if !logs.has_found() => Some(tr!("No results").to_owned()),
             _ => None,
         }
     }
@@ -329,9 +330,12 @@ impl App {
     fn shell_ended(&mut self, n: u64, why: Option<String>) {
         if let Some(term) = self.term(n) {
             term.has_ended = true;
-            let why = why.unwrap_or_else(|| "The session has ended.".to_owned());
+            let why = why.unwrap_or_else(|| tr!("The session has ended.").to_owned());
             let why = cut(&shown(&why), 400);
-            let text = format!("\x1b[0m\r\n{why}\r\nPress Enter to start a new session.");
+            let text = format!(
+                "\x1b[0m\r\n{why}\r\n{}",
+                tr!("Press Enter to start a new session.")
+            );
             self.say(n, text.as_bytes());
         }
     }

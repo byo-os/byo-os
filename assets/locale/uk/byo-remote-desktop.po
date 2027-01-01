@@ -1,0 +1,430 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Separate session"
+msgstr "Окремий сеанс"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Shared screen"
+msgstr "Спільний екран"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "The port must be a number from 1 to 65535"
+msgstr "Порт має бути числом від 1 до 65535"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Used as second display"
+msgstr "Використовується як другий дисплей"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Shows this screen"
+msgstr "Показує цей екран"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Linked device"
+msgstr "Зв’язаний пристрій"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer…"
+msgstr "Додати комп’ютер…"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "Комп’ютер"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Open Separate Session"
+msgstr "Відкрити окремий сеанс"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Show My Screen There"
+msgstr "Показати там мій екран"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Use as Second Display"
+msgstr "Використовувати як другий дисплей"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Connection"
+msgstr "З’єднання"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect"
+msgstr "З’єднатися знову"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Request Control"
+msgstr "Попросити керування"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session…"
+msgstr "Завершити сеанс…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Match Window Size"
+msgstr "Відповідати розміру вікна"
+
+#. Shows the other computer without controlling it
+#: apps/remote-desktop/src/draw.rs
+msgid "View Only"
+msgstr "Лише перегляд"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Remote Desktop"
+msgstr "Віддалений робочий стіл"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "No Computers"
+msgstr "Немає комп’ютерів"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add a computer to view and control its screen."
+msgstr "Додайте комп’ютер, щоб переглядати його екран і керувати ним."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer"
+msgstr "Додати комп’ютер"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Edit Computer"
+msgstr "Редагування комп’ютера"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "A desktop of your own on a computer with BYO/OS. Its apps keep running while you’re disconnected."
+msgstr "Ваш власний робочий стіл на комп’ютері з BYO/OS. Його програми продовжують працювати, поки ви від’єднані."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen that people see on a computer with BYO/OS. Someone there has to allow it."
+msgstr "Екран, який бачать люди на комп’ютері з BYO/OS. Хтось там має це дозволити."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen of a Mac or another computer with a VNC server"
+msgstr "Екран комп’ютера Mac або іншого комп’ютера із сервером VNC"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Same as address"
+msgstr "Як адреса"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "VNC port"
+msgstr "Порт VNC"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "SSH port"
+msgstr "Порт SSH"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Without SSH, the screen and everything you type are sent unencrypted"
+msgstr "Без SSH екран і все, що ви вводите, надсилаються незашифрованими"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect through SSH"
+msgstr "З’єднуватися через SSH"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only"
+msgstr "Лише перегляд"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Прибрати «{name}»?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The computer will be removed from the list. A session that is running there isn’t ended."
+msgstr "Комп’ютер буде прибрано зі списку. Запущений на ньому сеанс не завершиться."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen"
+msgstr "Екран"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen {number}"
+msgstr "Екран {number}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Waiting for it to reconnect…"
+msgstr "Очікування повторного з’єднання…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Повторне з’єднання…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect Now"
+msgstr "З’єднатися знову зараз"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and faster screen, update BYO/OS on this computer."
+msgstr "«{name}» має новішу версію BYO/OS, тому екран надсилається у вигляді зображень. Щоб екран був чіткішим і швидшим, оновіть BYO/OS на цьому комп’ютері."
+
+#: apps/remote-desktop/src/draw.rs
+msgid ""
+"You haven’t connected to this computer before, so its identity can’t be verified. Compare the fingerprint with the one that the computer shows.\n"
+"{kind}: {fingerprint}"
+msgstr ""
+"Ви ще не з’єднувалися із цим комп’ютером, тому його справжність неможливо перевірити. Порівняйте відбиток із тим, який показує комп’ютер.\n"
+"{kind}: {fingerprint}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect to “{name}”?"
+msgstr "З’єднатися з «{name}»?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the password for “{name}”"
+msgstr "Введіть пароль для «{name}»"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The key is saved in {path}."
+msgstr "Ключ збережено в {path}."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the passphrase for your SSH key"
+msgstr "Введіть парольну фразу для вашого ключа SSH"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” requires more information"
+msgstr "«{name}» потребує додаткової інформації"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Continue connecting to “{name}”?"
+msgstr "Продовжити з’єднання з «{name}»?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End the session on “{name}”?"
+msgstr "Завершити сеанс на «{name}»?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "All apps in the session will quit, and unsaved changes will be lost. To keep it running, disconnect instead."
+msgstr "Усі програми в сеансі завершаться, а незбережені зміни буде втрачено. Щоб він продовжував працювати, натомість від’єднайтеся."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session"
+msgstr "Завершити сеанс"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers can’t be read because of a mistake in “{path}”."
+msgstr "Список комп’ютерів неможливо прочитати через помилку в «{path}»."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers couldn’t be saved."
+msgstr "Не вдалося зберегти список комп’ютерів."
+
+#: apps/remote-desktop/src/main.rs
+msgid "“{name}” doesn’t let you see its screen."
+msgstr "«{name}» не дозволяє вам бачити екран."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The device can’t be reached."
+msgstr "Пристрій недосяжний."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Another device"
+msgstr "Інший пристрій"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Too many screens are open. Close one to connect to another computer."
+msgstr "Відкрито забагато екранів. Закрийте один, щоб з’єднатися з іншим комп’ютером."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Showing My Screen There"
+msgstr "Більше не показувати там мій екран"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Using as Second Display"
+msgstr "Більше не використовувати як другий дисплей"
+
+#: apps/remote-desktop/src/main.rs
+msgid "This screen can’t be shown on “{name}”."
+msgstr "Цей екран не вдалося показати на «{name}»."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Enter the address of the computer"
+msgstr "Введіть адресу комп’ютера"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The address can’t contain spaces or special characters"
+msgstr "Адреса не може містити пробілів або спеціальних символів"
+
+#: apps/remote-desktop/src/main.rs
+msgid "{person} on {computer}"
+msgstr "{person} на {computer}"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Share the clipboard"
+msgstr "Спільний буфер обміну"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Text and images that you copy can be pasted on the other computer while you use its screen, and the other way around"
+msgstr "Скопійовані вами текст і зображення можна вставляти на іншому комп’ютері, поки ви користуєтеся його екраном, і навпаки"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Show the last screen in the list"
+msgstr "Показувати останній екран у списку"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Saves a small picture of each screen on this computer"
+msgstr "Зберігає на цьому комп’ютері маленьке зображення кожного екрана"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "This computer"
+msgstr "Цей комп’ютер"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "When another computer requests this screen"
+msgstr "Коли інший комп’ютер просить показати цей екран"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Only people who can log in to this computer over SSH can send requests"
+msgstr "Надсилати запити можуть лише люди, які можуть увійти на цей комп’ютер через SSH"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Ask"
+msgstr "Запитувати"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Decline"
+msgstr "Відхилити"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "OpenSSH не встановлено на цьому комп’ютері"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "BYO/OS isn’t installed on “{name}”. To use its built-in screen sharing, edit the connection and choose VNC."
+msgstr "BYO/OS не встановлено на «{name}». Щоб скористатися вбудованим показом екрана, відредагуйте з’єднання та виберіть VNC."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "Can’t find “{name}”. Check the address."
+msgstr "Не вдалося знайти «{name}». Перевірте адресу."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure screen sharing is turned on there."
+msgstr "«{name}» відмовляє у з’єднанні. Переконайтеся, що там увімкнено показ екрана."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure an SSH server is running there."
+msgstr "«{name}» відмовляє у з’єднанні. Переконайтеся, що там працює сервер SSH."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "«{name}» не відповідає"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "«{name}» недосяжний із цієї мережі"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "Ключ хоста «{name}» змінився. Можливо, хтось перехоплює з’єднання або комп’ютер налаштовано заново. Якщо ви цього очікували, приберіть його старий ключ із ~/.ssh/known_hosts."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "Особу «{name}» не підтверджено"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "«{name}» відхиляє ім’я користувача, пароль або ключ"
+
+#: apps/remote-desktop/src/ssh.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "Can’t connect to “{name}”"
+msgstr "Не вдалося з’єднатися з «{name}»"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Uses this device as a display"
+msgstr "Використовує цей пристрій як дисплей"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Shows its screen here"
+msgstr "Показує тут свій екран"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Requesting control…"
+msgstr "Запит на керування…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Not responding"
+msgstr "Не відповідає"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "< 1 ms"
+msgstr "< 1 мс"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "{number} ms"
+msgstr "{number} мс"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only · {time}"
+msgstr "Лише перегляд · {time}"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection to “{name}” was lost"
+msgstr "З’єднання з «{name}» втрачено"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Starting a session…"
+msgstr "Запуск сеансу…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "Очікування схвалення на «{name}»…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” declined the request"
+msgstr "На «{name}» відхилено запит"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Nobody is logged in to BYO/OS on “{name}”"
+msgstr "На «{name}» ніхто не ввійшов у BYO/OS"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Someone else is already viewing the screen of “{name}”"
+msgstr "Хтось інший уже переглядає екран «{name}»"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "This session was opened on another computer"
+msgstr "Цей сеанс відкрито на іншому комп’ютері"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session has ended"
+msgstr "Сеанс завершено"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Start New Session"
+msgstr "Почати новий сеанс"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” stopped sharing its screen"
+msgstr "«{name}» більше не показує свого екрана"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session on “{name}” couldn’t be started. For details, see ~/.local/share/byo-os/remote/session.log there."
+msgstr "Не вдалося запустити сеанс на «{name}». Подробиці дивіться там у файлі ~/.local/share/byo-os/remote/session.log."
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Screen sharing is turned off on “{name}”"
+msgstr "На «{name}» вимкнено показ екрана"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "You can only view this screen"
+msgstr "Ви можете лише переглядати цей екран"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection was canceled"
+msgstr "З’єднання скасовано"

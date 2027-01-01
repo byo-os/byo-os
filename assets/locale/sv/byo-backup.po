@@ -1,0 +1,254 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "Skiva"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic är inte installerat."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "Den installerade versionen av restic är för gammal. Version 0.17 eller senare krävs."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "Det finns ingen säkerhetskopia på den här platsen."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "Säkerhetskopian används av ett annat program."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "Lösenordet stämmer inte för den här säkerhetskopian."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "Det finns inte tillräckligt med utrymme."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "Säkerhetskopieringen stoppades."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "Objektet finns inte i säkerhetskopian."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic misslyckades."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic misslyckades: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "lösenordet kan inte läsas"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "Säkerhetskopior"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "Stoppar …"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "Väntar på ”{name}” …"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "Förbereder …"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "Säkerhetskopierar (steg {number} av {total}) …"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "Säkerhetskopierar …"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "Tar bort gamla säkerhetskopior …"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "Kontrollerar säkerhetskopian …"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "Väntar på ”{name}”"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "”{name}” är inte ansluten."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "Väntar på ett nätverk"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "Väntar på ett nätverk utan datatrafikkostnad"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "Väntar på strömadaptern"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "Automatisk säkerhetskopiering är av."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "Säkerhetskopieringen är pausad."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "Andra objekt"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "Säkerhetskopierar till ”{name}”"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "Mina enheter"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "Lösenordet för säkerhetskopiorna kan inte läsas."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "Ingen säkerhetskopiering till ”{name}” på {count} dag"
+msgstr[1] "Ingen säkerhetskopiering till ”{name}” på {count} dagar"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "Det går inte att säkerhetskopiera till ”{name}”"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "{count} tidigare säkerhetskopia på ”{name}” har försvunnit"
+msgstr[1] "{count} tidigare säkerhetskopior på ”{name}” har försvunnit"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "De raderades där. I 30 dagar kan de återställas på enheten där de lagras."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "De raderades av något annat än Säkerhetskopior."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "Enheten finns inte längre."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "Lösenordet kan bara väljas innan den första säkerhetskopieringen ställs in."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "Lösenordet kan inte sparas: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "Mappen finns inte."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "Säkerhetskopior skickas redan till ”{name}”."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "Objektet finns inte i säkerhetskopian."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "Återställer filer"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "Återställer dina filer"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "Återställer ”{name}”"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "Personen är inte ansluten till dig."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "Det finns redan lagring för ”{name}”."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "Lagringen måste vara minst 1 GB."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "Säkerhetskopiering"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "Cacher"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "Byggfiler och paket"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "Hämtade komponenter"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Spel från Steam"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "Containrar"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "Virtuella maskiner"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "”{name}” erbjuder inte lagring för den här enheten."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "”{name}” innehåller en annan säkerhetskopia än väntat."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "Säkerhetskopian på ”{name}” är skadad."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "Lösenordet måste ha minst {least} tecken."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "lagringsplatsen har svarat {status}"

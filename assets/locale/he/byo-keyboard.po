@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "הסתרת המקלדת"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "הצגת המקלדת"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "מקלדת על המסך"
+
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Go"
+msgstr "מעבר"
+
+#. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Next"
+msgstr "הבא"
+
+#. The verb: has mistakes in a text corrected
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "הגהה"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "שכתוב"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "קיצור הניסוח"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "ניסוח ידידותי"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "ניסוח מקצועי"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr "מדבקה"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr "לא להציע שוב"
+
+#. The keyboard on the screen is as wide as the screen
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr "רוחב מלא"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr "ליד שמאל"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr "ליד ימין"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr "מפוצלת"
+
+#. The on-screen keyboard floats above everything else
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "צפה"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "מעבר"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "הבא"
+
+#~ msgid "Go"
+#~ msgstr "מעבר"

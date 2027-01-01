@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "Nouvelle analyse"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "Analyser un dossier…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "Analyser à nouveau"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "Arrêter l’analyse"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "Analyser à nouveau le dossier sélectionné"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "Copier le chemin"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "Liste et carte"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "Carte uniquement"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "Liste uniquement"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "Sélectionner le dossier parent"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "Afficher ou masquer la barre latérale"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Part"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "Utilisation du disque"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "Types"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "Carte des fichiers"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Présentation"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "Volumes"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "Aucun volume trouvé"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "Dossiers"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "Dossier personnel"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "Analyser"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "Autre dossier"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free} disponibles sur {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "Analyse de « {name} »"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "Impossible de lire « {name} »."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "Certains dossiers n’ont pas pu être lus, leurs tailles manquent donc."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "L’analyse a été arrêtée, les tailles sont donc incomplètes."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "Illisible"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "Autre volume"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "Compté ailleurs"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "Dans le cloud"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "Non analysé"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "Lien"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "Petits fichiers de {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "Annuler le placement dans la corbeille"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "Rétablir le placement dans la corbeille"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "Impossible de restaurer « {name} »"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "Impossible de placer « {name} » dans la corbeille"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "Images"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "Archives et images disque"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "Applications"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "Code source"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "Données"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "Impossible d’ouvrir « {name} »"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "Son nom contient des caractères non pris en charge."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "Choisir un dossier"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "« {name} » a été placé dans la corbeille. Videz la corbeille pour libérer l’espace."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "Il n’y a aucune app pour ce type de fichier."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "Impossible d’ouvrir l’élément"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "Tailles"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "Taille sur le disque"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "Taille du fichier"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "Inclure les autres volumes"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "S’applique à la prochaine analyse"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Disque local"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} fichier"
+msgstr[1] "{count} fichiers"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number} %"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number} %"
+
+#~ msgid "View"
+#~ msgstr "Présentation"
+
+#~ msgid "Link"
+#~ msgstr "Lien"

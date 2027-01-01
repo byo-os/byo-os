@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr ""
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr ""
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr ""
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr ""
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr ""

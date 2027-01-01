@@ -2,6 +2,7 @@
 //!
 //! They only open a screen that is locked. Nothing else here believes them, and logging in always needs what PAM wants.
 
+use byo_kit::tr;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
@@ -266,13 +267,13 @@ impl Ways {
 pub fn problem_with_pin(pin: &Secret) -> Option<&'static str> {
     let digits = pin.as_bytes();
     if !digits.iter().all(u8::is_ascii_digit) {
-        return Some("Use only digits.");
+        return Some(tr!("Use only digits."));
     }
     if digits.len() < *PIN.start() {
-        return Some("Use at least 4 digits.");
+        return Some(tr!("Use at least 4 digits."));
     }
     if digits.len() > *PIN.end() {
-        return Some("Use at most 16 digits.");
+        return Some(tr!("Use at most 16 digits."));
     }
     // 1111, 1234, 8642
     let step = |w: &[u8]| i16::from(w[1]) - i16::from(w[0]);
@@ -280,7 +281,7 @@ pub fn problem_with_pin(pin: &Secret) -> Option<&'static str> {
     let is_even = digits.windows(2).all(|w| step(w) == first);
     // 1212
     let is_pair = digits.chunks(2).all(|c| digits.starts_with(c));
-    (is_even || is_pair).then_some("This PIN is too easy to guess.")
+    (is_even || is_pair).then_some(tr!("This PIN is too easy to guess."))
 }
 
 #[cfg(test)]

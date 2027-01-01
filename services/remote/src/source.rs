@@ -12,6 +12,7 @@ use byo::Prop;
 use byo::memory::{self, Stash};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::get;
+use byo_kit::tr;
 use byo_kit::uri;
 
 use crate::place::{self, is_name};
@@ -44,7 +45,7 @@ impl Default for Look {
         Self {
             scheme: place::SCHEME,
             icon: byo_kit::types::folder_for("remote"),
-            note: "Remote computer",
+            note: tr!("Remote computer"),
             removes_folders: false,
         }
     }
@@ -143,7 +144,7 @@ fn error_of(trouble: &Trouble, name: &str) -> Vec<Prop> {
         Trouble::Exists => ("exists", None),
         Trouble::Unsupported => ("unsupported", None),
         Trouble::Cancelled => ("cancelled", None),
-        Trouble::Offline => ("offline", Some(format!("Not connected to “{name}”"))),
+        Trouble::Offline => ("offline", Some(tr!("Not connected to “{name}”", name))),
         Trouble::Failed(text) => ("failed", Some(byo_kit::out::clean(text, 200))),
         Trouble::Local(io::ErrorKind::StorageFull) => ("full", None),
         Trouble::Local(io::ErrorKind::PermissionDenied) => ("denied", None),

@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. The simple mode of the calculator, next to Scientific
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "أساسية"
+
+#. The calculator with functions such as sine and logarithm
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "علمية"
+
+#. A mode of the calculator, with binary and hexadecimal numbers
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "برمجية"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "تعبير غير صالح"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "لا يمكن القسمة على صفر"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "ليس عددًا حقيقيًا"
+
+#. The result of a calculation such as 0 ÷ 0
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "غير معرّف"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "كبير جدًا"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "الأعداد الصحيحة من 0 فقط"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "الزاوية كبيرة جدًا"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "نسخ العملية الحسابية"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "استخدام النتيجة المحددة"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "نسخ النتيجة المحددة"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "مسح المحفوظات"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "الذاكرة"
+
+#. Shows the number in the memory of the calculator
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "استدعاء"
+
+#: apps/calculator/src/draw.rs
+msgctxt "math"
+msgid "Add"
+msgstr "جمع"
+
+#. Subtracts what is shown from the number in the memory
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "طرح"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "المحفوظات"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "الأرقام"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "درجات"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "راديان"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "ست عشري"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "عشري"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "ثماني"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "ثنائي"
+
+#. Whole numbers that can be negative; nothing to do with signatures
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "بإشارة"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "الحاسبة"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "النمط"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "لا يمكن لصق هذا هنا"
+
+#. Puts the old result into the calculation
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "استخدام"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "درجة"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "راد"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Rand"

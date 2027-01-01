@@ -1,5 +1,6 @@
 //! Plays sentences one after the other, and says where it is. The output is only open while there is something to play.
 
+use byo_kit::tr;
 use std::collections::VecDeque;
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
@@ -210,7 +211,7 @@ where
 /// Open the output of the system. Returns its rate, too.
 fn open(queue: &Shared) -> Result<(cpal::Stream, u32), String> {
     let device = cpal::default_host().default_output_device();
-    let device = device.ok_or("No sound output device found.")?;
+    let device = device.ok_or(tr!("No sound output device found."))?;
     let config = device.default_output_config().map_err(|e| e.to_string())?;
     let rate = config.sample_rate();
     let (kind, config) = (config.sample_format(), config.config());
@@ -221,7 +222,7 @@ fn open(queue: &Shared) -> Result<(cpal::Stream, u32), String> {
         cpal::SampleFormat::I32 => build::<i32>(&device, &config, queue),
         cpal::SampleFormat::U8 => build::<u8>(&device, &config, queue),
         cpal::SampleFormat::F32 => build::<f32>(&device, &config, queue),
-        other => return Err(format!("The audio format {other} isn’t supported.")),
+        other => return Err(tr!("The audio format {other} isn’t supported.", other)),
     };
     let stream = stream.map_err(|e| e.to_string())?;
     stream.play().map_err(|e| e.to_string())?;

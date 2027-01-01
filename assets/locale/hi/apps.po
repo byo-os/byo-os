@@ -1,0 +1,1324 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. The name of an app
+#: apps/about/app.toml
+msgid "About This Computer"
+msgstr "इस कंप्यूटर के बारे में"
+
+#. What an app is for
+#: apps/about/app.toml
+msgid "Show details about this computer and its version of BYO/OS"
+msgstr "इस कंप्यूटर और इसके BYO/OS संस्करण का विवरण दिखाएँ"
+
+#. The name of an app
+#: apps/contacts/app.toml
+msgid "Contacts"
+msgstr "संपर्क"
+
+#. What kind of app it is
+#: apps/contacts/app.toml
+msgid "Address Book"
+msgstr "पता पुस्तिका"
+
+#. What an app is for
+#: apps/contacts/app.toml
+msgid "Addresses, phone numbers, and birthdays"
+msgstr "पते, फ़ोन नंबर और जन्मदिन"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/contacts/app.toml
+msgid "contact;address;phone;mail;people;vcard;birthday"
+msgstr "संपर्क;कॉन्टैक्ट;पता;फ़ोन;नंबर;मेल;लोग;जन्मदिन;contact;address;phone;vcard;birthday"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/agenda/app.toml
+msgid "Calendar"
+msgstr "कैलेंडर"
+
+#. What an app is for
+#: apps/agenda/app.toml
+msgid "Events, birthdays, and schedules"
+msgstr "इवेंट, जन्मदिन और शेड्यूल"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/agenda/app.toml
+msgid "calendar;events;birthday;agenda;appointment;event;date;schedule"
+msgstr "कैलेंडर;इवेंट;जन्मदिन;अपॉइंटमेंट;मीटिंग;तारीख़;शेड्यूल;कार्यक्रम;calendar;event;date"
+
+#. The name of an app
+#: apps/agents/app.toml
+msgid "Agents"
+msgstr "एजेंट"
+
+#. What kind of app it is
+#: apps/agents/app.toml
+msgid "Coding Agents"
+msgstr "कोडिंग एजेंट"
+
+#. What an app is for
+#: apps/agents/app.toml
+msgid "Work with Claude Code, Codex, Antigravity, Grok Build, OpenCode and other coding agents"
+msgstr "Claude Code, Codex, Antigravity, Grok Build, OpenCode और दूसरे कोडिंग एजेंट के साथ काम करें"
+
+#. An item in the menu of an app’s icon
+#: apps/agents/app.toml
+msgid "New Session"
+msgstr "नया सत्र"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/agents/app.toml
+msgid "ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;opencode"
+msgstr "ai;एआई;सहायक;एजेंट;कोड;चैट;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;opencode"
+
+#. The name of an app
+#: apps/audio-recorder/app.toml
+msgid "Audio Recorder"
+msgstr "ऑडियो रिकॉर्डर"
+
+#. What kind of app it is
+#: apps/audio-recorder/app.toml
+msgid "Voice and Sound Recorder"
+msgstr "आवाज़ और ध्वनि रिकॉर्डर"
+
+#. What an app is for
+#: apps/audio-recorder/app.toml
+msgid "Record with a microphone, and play and trim your recordings"
+msgstr "माइक्रोफ़ोन से रिकॉर्ड करें, और अपनी रिकॉर्डिंग चलाएँ और ट्रिम करें"
+
+#. An item in the menu of an app’s icon
+#: apps/audio-recorder/app.toml
+msgid "New Recording"
+msgstr "नई रिकॉर्डिंग"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/audio-recorder/app.toml
+msgid "voice;memo;microphone;record;recording;sound;audio;dictaphone;wav"
+msgstr "आवाज़;मेमो;माइक्रोफ़ोन;माइक;रिकॉर्ड;रिकॉर्डिंग;ध्वनि;ऑडियो;voice;record;audio;wav"
+
+#. The name of an app
+#: apps/backup/app.toml
+msgid "Backups"
+msgstr "बैकअप"
+
+#. What kind of app it is
+#: apps/backup/app.toml
+msgid "Backup"
+msgstr "बैकअप"
+
+#. What an app is for
+#: apps/backup/app.toml
+msgid "Back up your files, and restore earlier versions"
+msgstr "अपनी फ़ाइलों का बैकअप लें और पुराने संस्करण रीस्टोर करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/backup/app.toml
+msgid "backup;restore;history;version;snapshot;recovery;disk;restic"
+msgstr "बैकअप;रीस्टोर;इतिहास;संस्करण;स्नैपशॉट;रिकवरी;डिस्क;backup;restore;restic"
+
+#. The name of an app
+#: apps/browser/app.toml
+msgid "Browser"
+msgstr "ब्राउज़र"
+
+#. What kind of app it is
+#: apps/browser/app.toml
+msgid "Web Browser"
+msgstr "वेब ब्राउज़र"
+
+#. What an app is for
+#: apps/browser/app.toml
+msgid "Browse the web with the Ladybird engine"
+msgstr "Ladybird इंजन से वेब ब्राउज़ करें"
+
+#. An item in the menu of an app’s icon
+#: apps/browser/app.toml
+msgid "New Private Window"
+msgstr "नई निजी विंडो"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/browser/app.toml
+msgid "web;internet;www;website;ladybird;html"
+msgstr "वेब;इंटरनेट;वेबसाइट;ब्राउज़र;नेट;web;internet;www;ladybird;html"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/calculator/app.toml
+msgid "Calculator"
+msgstr "कैलकुलेटर"
+
+#. What an app is for
+#: apps/calculator/app.toml
+msgid "Basic, scientific and programmer calculations"
+msgstr "साधारण, वैज्ञानिक और प्रोग्रामर गणनाएँ"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Basic"
+msgstr "साधारण"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Scientific"
+msgstr "वैज्ञानिक"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Programmer"
+msgstr "प्रोग्रामर"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/calculator/app.toml
+msgid "math;arithmetic;scientific;hexadecimal;binary;octal;sum"
+msgstr "गणित;हिसाब;कैलकुलेटर;जोड़;वैज्ञानिक;हेक्साडेसिमल;बाइनरी;ऑक्टल;calculator;math"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/camera/app.toml
+msgid "Camera"
+msgstr "कैमरा"
+
+#. What an app is for
+#: apps/camera/app.toml
+msgid "Take photos and videos"
+msgstr "तस्वीरें और वीडियो लें"
+
+#. An item in the menu of an app’s icon
+#: apps/camera/app.toml
+msgid "Take Photo"
+msgstr "तस्वीर लें"
+
+#. An item in the menu of an app’s icon
+#: apps/camera/app.toml
+msgid "Record Video"
+msgstr "वीडियो रिकॉर्ड करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/camera/app.toml
+msgid "photo;picture;video;webcam;selfie;booth;record"
+msgstr "फ़ोटो;तस्वीर;वीडियो;वेबकैम;सेल्फ़ी;कैमरा;रिकॉर्ड;photo;camera;webcam"
+
+#. The name of an app
+#: apps/character-map/app.toml
+msgid "Character Map"
+msgstr "वर्ण मानचित्र"
+
+#. What kind of app it is
+#: apps/character-map/app.toml
+msgid "Characters and Emoji"
+msgstr "वर्ण और इमोजी"
+
+#. What an app is for
+#: apps/character-map/app.toml
+msgid "Find and copy emoji, symbols and letters"
+msgstr "इमोजी, चिह्न और अक्षर ढूँढें और कॉपी करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/character-map/app.toml
+msgid "emoji;symbol;unicode;character;letter;arrow;accent;font;smiley"
+msgstr "इमोजी;चिह्न;यूनिकोड;वर्ण;अक्षर;तीर;फ़ॉन्ट;स्माइली;emoji;symbol;unicode;character"
+
+#. The name of an app
+#: apps/chat/app.toml
+msgid "Chat"
+msgstr "चैट"
+
+#. What kind of app it is
+#: apps/chat/app.toml
+msgid "Messages"
+msgstr "संदेश"
+
+#. What an app is for
+#: apps/chat/app.toml
+msgid "Write to family, friends and groups"
+msgstr "परिवार, दोस्तों और समूहों को लिखें"
+
+#. An item in the menu of an app’s icon
+#: apps/chat/app.toml
+msgid "New Conversation…"
+msgstr "नई बातचीत…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/chat/app.toml
+msgid "chat;message;messages;messenger;conversation;group;family;friends;write;text"
+msgstr "चैट;संदेश;मैसेज;मैसेंजर;बातचीत;समूह;ग्रुप;परिवार;दोस्त;लिखें;chat;message"
+
+#. The name of an app
+#: apps/clipboard-history/app.toml
+msgid "Clipboard"
+msgstr "क्लिपबोर्ड"
+
+#. What kind of app it is
+#: apps/clipboard-history/app.toml
+msgid "Clipboard Manager"
+msgstr "क्लिपबोर्ड मैनेजर"
+
+#. What an app is for
+#: apps/clipboard-history/app.toml
+msgid "Find and reuse copied items"
+msgstr "कॉपी किए गए आइटम ढूँढें और दोबारा उपयोग करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/clipboard-history/app.toml
+msgid "clipboard;copy;paste;history;snippets"
+msgstr "क्लिपबोर्ड;कॉपी;पेस्ट;इतिहास;clipboard;copy;paste;history"
+
+#. The name of an app
+#: apps/color-meter/app.toml
+msgid "Color Meter"
+msgstr "कलर मीटर"
+
+#. What kind of app it is
+#: apps/color-meter/app.toml
+msgid "Screen Color Picker"
+msgstr "स्क्रीन कलर पिकर"
+
+#. What an app is for
+#: apps/color-meter/app.toml
+msgid "View and copy the color of anything on the screen"
+msgstr "स्क्रीन पर किसी भी चीज़ का रंग देखें और कॉपी करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/color-meter/app.toml
+msgid "color;colour;hex;rgb;eyedropper;pixel;magnifier;contrast"
+msgstr "रंग;कलर;हेक्स;आईड्रॉपर;पिक्सेल;मैग्निफ़ायर;कंट्रास्ट;color;hex;rgb"
+
+#. The name of an app
+#: apps/commands/app.toml
+msgid "Commands"
+msgstr "कमांड"
+
+#. What an app is for
+#: apps/commands/app.toml
+msgid "Finds what the active app can do"
+msgstr "सक्रिय ऐप जो कर सकता है, उसे ढूँढता है"
+
+#. The name of an app
+#. An item in the menu of an app’s icon
+#: apps/config-editor/app.toml
+#: apps/preferences/app.toml
+msgid "Config Editor"
+msgstr "कॉन्फ़िग संपादक"
+
+#. What kind of app it is
+#: apps/config-editor/app.toml
+msgid "Settings Editor"
+msgstr "सेटिंग्ज़ संपादक"
+
+#. What an app is for
+#: apps/config-editor/app.toml
+msgid "View and edit the settings of all apps"
+msgstr "सभी ऐप की सेटिंग्ज़ देखें और संपादित करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/config-editor/app.toml
+msgid "settings;registry;defaults;preferences;config;toml"
+msgstr "सेटिंग;सेटिंग्ज़;रजिस्ट्री;डिफ़ॉल्ट;प्राथमिकताएँ;कॉन्फ़िग;settings;registry;config;toml"
+
+#. The name of an app
+#: apps/containers/app.toml
+msgid "Containers"
+msgstr "कंटेनर"
+
+#. What kind of app it is
+#: apps/containers/app.toml
+msgid "Container Manager"
+msgstr "कंटेनर मैनेजर"
+
+#. What an app is for
+#: apps/containers/app.toml
+msgid "Run and manage containers, images and volumes"
+msgstr "कंटेनर, इमेज और वॉल्यूम चलाएँ और प्रबंधित करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/containers/app.toml
+msgid "docker;podman;compose;container;image;volume;orbstack;colima"
+msgstr "कंटेनर;इमेज;वॉल्यूम;docker;podman;compose;container;image;volume;orbstack;colima"
+
+#. The name of an app
+#: apps/gallery/app.toml
+msgid "Control Gallery"
+msgstr "कंट्रोल गैलरी"
+
+#. What kind of app it is
+#: apps/gallery/app.toml
+msgid "Controls"
+msgstr "कंट्रोल"
+
+#. What an app is for
+#: apps/gallery/app.toml
+msgid "See and try all controls, lists and dialogs"
+msgstr "सभी कंट्रोल, सूचियाँ और डायलॉग देखें और आज़माएँ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/gallery/app.toml
+msgid "button;widget;theme;design;developer"
+msgstr "बटन;विजेट;थीम;डिज़ाइन;डेवलपर;button;widget;theme"
+
+#. What an app is for
+#: apps/desktop/app.toml
+msgid "The wallpaper, and the files on it"
+msgstr "वॉलपेपर और उस पर मौजूद फ़ाइलें"
+
+#. What kind of app it is
+#: apps/devices/app.toml
+msgid "Connected Devices"
+msgstr "कनेक्टेड डिवाइस"
+
+#. What an app is for
+#: apps/devices/app.toml
+msgid "Use your other devices from this one"
+msgstr "इस डिवाइस से अपने दूसरे डिवाइस का उपयोग करें"
+
+#. An item in the menu of an app’s icon
+#: apps/devices/app.toml
+msgid "Add Device…"
+msgstr "डिवाइस जोड़ें…"
+
+#. An item in the menu of an app’s icon
+#: apps/devices/app.toml
+msgid "Add Person…"
+msgstr "व्यक्ति जोड़ें…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/devices/app.toml
+msgid "devices;pair;phone;laptop;tablet;sharing;send;remote;screen;lost"
+msgstr "डिवाइस;पेयर;फ़ोन;लैपटॉप;टैबलेट;शेयरिंग;भेजें;रिमोट;स्क्रीन;खोया;device;pair;phone"
+
+#. The name of an app
+#: apps/device-info/app.toml
+msgid "Device Info"
+msgstr "डिवाइस जानकारी"
+
+#. What kind of app it is
+#: apps/device-info/app.toml
+msgid "System Information"
+msgstr "सिस्टम जानकारी"
+
+#. What an app is for
+#: apps/device-info/app.toml
+msgid "View details about this computer’s hardware and software"
+msgstr "इस कंप्यूटर के हार्डवेयर और सॉफ़्टवेयर का विवरण देखें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/device-info/app.toml
+msgid "system;info;specs;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report"
+msgstr "सिस्टम;जानकारी;हार्डवेयर;प्रोसेसर;मेमोरी;ग्राफ़िक्स;डिस्क;बैटरी;तापमान;रिपोर्ट;system;info;specs;cpu;gpu;ram;usb;pci"
+
+#. The name of an app
+#: apps/disk-usage/app.toml
+msgid "Disk Usage"
+msgstr "डिस्क उपयोग"
+
+#. What kind of app it is
+#: apps/disk-usage/app.toml
+msgid "Disk Space Analyzer"
+msgstr "डिस्क स्पेस विश्लेषक"
+
+#. What an app is for
+#: apps/disk-usage/app.toml
+msgid "See which files and folders take up space"
+msgstr "देखें कि कौन-सी फ़ाइलें और फ़ोल्डर जगह घेर रहे हैं"
+
+#. An item in the menu of an app’s icon
+#: apps/disk-usage/app.toml
+msgid "New Scan"
+msgstr "नया स्कैन"
+
+#. An item in the menu of an app’s icon
+#: apps/disk-usage/app.toml
+msgid "Scan Home Folder"
+msgstr "होम फ़ोल्डर स्कैन करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/disk-usage/app.toml
+msgid "disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective"
+msgstr "डिस्क;उपयोग;जगह;स्पेस;स्टोरेज;आकार;भरी;ख़ाली;साफ़;बड़ी;फ़ाइलें;फ़ोल्डर;disk;usage;space;storage;treemap;windirstat;baobab;grandperspective"
+
+#. The name of an app
+#: apps/disk-utility/app.toml
+msgid "Disk Utility"
+msgstr "डिस्क यूटिलिटी"
+
+#. What kind of app it is
+#: apps/disk-utility/app.toml
+msgid "Partition Manager"
+msgstr "पार्टीशन मैनेजर"
+
+#. What an app is for
+#: apps/disk-utility/app.toml
+msgid "Erase, partition and repair disks"
+msgstr "डिस्क मिटाएँ, पार्टीशन बनाएँ और ठीक करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/disk-utility/app.toml
+msgid "disk;drive;partition;format;erase;mount;eject;usb;image;iso;smart;repair"
+msgstr "डिस्क;ड्राइव;पार्टीशन;फ़ॉर्मैट;मिटाएँ;माउंट;इजेक्ट;इमेज;ठीक करें;पेन ड्राइव;disk;format;usb;iso;smart;repair"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/editor/app.toml
+msgid "Text Editor"
+msgstr "टेक्स्ट संपादक"
+
+#. What an app is for
+#: apps/editor/app.toml
+msgid "Edit text files and rich text documents"
+msgstr "टेक्स्ट फ़ाइलें और रिच टेक्स्ट दस्तावेज़ संपादित करें"
+
+#. An item in the menu of an app’s icon
+#: apps/editor/app.toml
+msgid "New Text Document"
+msgstr "नया टेक्स्ट दस्तावेज़"
+
+#. An item in the menu of an app’s icon
+#: apps/editor/app.toml
+msgid "New Rich Text Document"
+msgstr "नया रिच टेक्स्ट दस्तावेज़"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/editor/app.toml
+msgid "text;edit;write;document;rtf;note;code"
+msgstr "टेक्स्ट;संपादन;लिखें;दस्तावेज़;नोट;कोड;एडिटर;text;editor;rtf"
+
+#. What kind of app it is
+#: apps/explorer/app.toml
+msgid "File Manager"
+msgstr "फ़ाइल मैनेजर"
+
+#. What an app is for
+#: apps/explorer/app.toml
+msgid "Browse and organize your files"
+msgstr "अपनी फ़ाइलें ब्राउज़ और व्यवस्थित करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/explorer/app.toml
+msgid "folder;explorer;finder;directory;browse;copy;move;delete;trash"
+msgstr "फ़ोल्डर;फ़ाइल;एक्सप्लोरर;डायरेक्टरी;ब्राउज़;कॉपी;डिलीट;रद्दी;folder;explorer;finder;files;trash"
+
+#. The name of an app
+#: apps/feedback/app.toml
+msgid "Feedback Assistant"
+msgstr "फ़ीडबैक सहायक"
+
+#. What kind of app it is
+#: apps/feedback/app.toml
+msgid "Problem Reports"
+msgstr "समस्या रिपोर्ट"
+
+#. What an app is for
+#: apps/feedback/app.toml
+msgid "Report a problem or suggest an improvement"
+msgstr "समस्या की रिपोर्ट करें या सुधार सुझाएँ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/feedback/app.toml
+msgid "feedback;bug;crash;report;issue;problem;suggestion"
+msgstr "फ़ीडबैक;बग;क्रैश;रिपोर्ट;समस्या;शिकायत;सुझाव;feedback;bug;crash;issue"
+
+#. The name of an app
+#: apps/font-book/app.toml
+msgid "Font Book"
+msgstr "फ़ॉन्ट बुक"
+
+#. What kind of app it is
+#: apps/font-book/app.toml
+msgid "Fonts"
+msgstr "फ़ॉन्ट"
+
+#. What an app is for
+#: apps/font-book/app.toml
+msgid "View and install fonts"
+msgstr "फ़ॉन्ट देखें और इंस्टॉल करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/font-book/app.toml
+msgid "font;typeface;character;glyph;symbol;install"
+msgstr "फ़ॉन्ट;टाइपफ़ेस;वर्ण;अक्षर;चिह्न;इंस्टॉल;font;glyph"
+
+#. The name of an app
+#: apps/forecast/app.toml
+msgid "Weather"
+msgstr "मौसम"
+
+#. What kind of app it is
+#: apps/forecast/app.toml
+msgid "Weather Forecast"
+msgstr "मौसम का पूर्वानुमान"
+
+#. What an app is for
+#: apps/forecast/app.toml
+msgid "Forecasts for your places"
+msgstr "आपके स्थानों का पूर्वानुमान"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/forecast/app.toml
+msgid "weather;forecast;rain;sun;temperature;wind"
+msgstr "मौसम;पूर्वानुमान;बारिश;धूप;तापमान;हवा;weather;forecast;rain"
+
+#. What kind of app it is
+#: apps/help/app.toml
+msgid "Help and Manuals"
+msgstr "सहायता और मैनुअल"
+
+#. What an app is for
+#: apps/help/app.toml
+msgid "Learn how to use this computer and its apps, and read manual pages"
+msgstr "इस कंप्यूटर और इसके ऐप का उपयोग करना सीखें, और मैनुअल पेज पढ़ें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/help/app.toml
+msgid "help;manual;man;guide;documentation;how to;support;learn;handbook;instructions;tips"
+msgstr "सहायता;मदद;मैनुअल;गाइड;कैसे;सपोर्ट;सीखें;निर्देश;सुझाव;help;manual;man;guide;tips"
+
+#. The name of an app
+#: apps/icon-browser/app.toml
+msgid "Icon Browser"
+msgstr "आइकन ब्राउज़र"
+
+#. What kind of app it is
+#: apps/icon-browser/app.toml
+msgid "Icons and Symbols"
+msgstr "आइकन और चिह्न"
+
+#. What an app is for
+#: apps/icon-browser/app.toml
+msgid "Browse the icons and symbols that apps can use, and find their names"
+msgstr "ऐप जिन आइकन और चिह्नों का उपयोग कर सकते हैं, उन्हें ब्राउज़ करें और उनके नाम ढूँढें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/icon-browser/app.toml
+msgid "icons;symbols;pictograms;theme;names;design"
+msgstr "आइकन;चिह्न;थीम;नाम;डिज़ाइन;icons;symbols"
+
+#. The name of an app
+#: apps/installer/app.toml
+msgid "Install System"
+msgstr "सिस्टम इंस्टॉल करें"
+
+#. What kind of app it is
+#: apps/installer/app.toml
+msgid "System Installer"
+msgstr "सिस्टम इंस्टॉलर"
+
+#. What an app is for
+#: apps/installer/app.toml
+msgid "Install this system on a disk"
+msgstr "इस सिस्टम को किसी डिस्क पर इंस्टॉल करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/installer/app.toml
+msgid "install;setup;disk;live;linux"
+msgstr "इंस्टॉल;सेटअप;डिस्क;लाइव;लिनक्स;install;setup;disk;live;linux"
+
+#. The name of an app
+#: apps/keyring/app.toml
+msgid "Passwords"
+msgstr "पासवर्ड"
+
+#. What kind of app it is
+#: apps/keyring/app.toml
+msgid "Password Manager"
+msgstr "पासवर्ड मैनेजर"
+
+#. What an app is for
+#: apps/keyring/app.toml
+msgid "Store passwords and verification codes securely"
+msgstr "पासवर्ड और सत्यापन कोड सुरक्षित रखें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/keyring/app.toml
+msgid "password;login;account;security;code;otp;2fa;keepass;keyring"
+msgstr "पासवर्ड;लॉगिन;खाता;सुरक्षा;कोड;ओटीपी;password;login;otp;2fa;keepass;keyring"
+
+#. The name of an app
+#: apps/launcher/app.toml
+msgid "Launcher"
+msgstr "लॉन्चर"
+
+#. What an app is for
+#: apps/launcher/app.toml
+msgid "The dock and the menu with all apps"
+msgstr "Dock और सभी ऐप वाला मेन्यू"
+
+#. The name of an app
+#: apps/lexicon/app.toml
+msgid "Dictionary"
+msgstr "शब्दकोश"
+
+#. What kind of app it is
+#: apps/lexicon/app.toml
+msgid "Dictionary and Thesaurus"
+msgstr "शब्दकोश और थिसॉरस"
+
+#. What an app is for
+#: apps/lexicon/app.toml
+msgid "Look up definitions, synonyms and translations"
+msgstr "परिभाषाएँ, समानार्थी शब्द और अनुवाद देखें"
+
+#. An item in the menu of an app’s icon
+#: apps/lexicon/app.toml
+msgid "Dictionaries"
+msgstr "शब्दकोश"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/lexicon/app.toml
+msgid "dictionary;thesaurus;word;definition;synonym;antonym;meaning;translate;translation;lexicon"
+msgstr "शब्दकोश;डिक्शनरी;थिसॉरस;शब्द;परिभाषा;समानार्थी;विलोम;अर्थ;मतलब;अनुवाद;dictionary;meaning"
+
+#. The name of an app
+#: apps/licenses/app.toml
+msgid "Licenses"
+msgstr "लाइसेंस"
+
+#. What kind of app it is
+#: apps/licenses/app.toml
+msgid "Open Source Credits"
+msgstr "ओपन सोर्स श्रेय"
+
+#. What an app is for
+#: apps/licenses/app.toml
+msgid "See who made the software and fonts on this computer, and their licenses"
+msgstr "देखें कि इस कंप्यूटर के सॉफ़्टवेयर और फ़ॉन्ट किसने बनाए हैं, और उनके लाइसेंस क्या हैं"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/licenses/app.toml
+msgid "license;licence;copyright;credits;open source;free software;legal;about;attribution"
+msgstr "लाइसेंस;कॉपीराइट;श्रेय;ओपन सोर्स;मुफ़्त सॉफ़्टवेयर;क़ानूनी;license;copyright;credits;open source;about"
+
+#. The name of an app
+#: apps/machines/app.toml
+msgid "Virtual Machines"
+msgstr "वर्चुअल मशीन"
+
+#. What kind of app it is
+#: apps/machines/app.toml
+msgid "Virtual Machine Manager"
+msgstr "वर्चुअल मशीन मैनेजर"
+
+#. What an app is for
+#: apps/machines/app.toml
+msgid "Run other operating systems in windows"
+msgstr "दूसरे ऑपरेटिंग सिस्टम विंडो में चलाएँ"
+
+#. An item in the menu of an app’s icon
+#: apps/machines/app.toml
+msgid "New Virtual Machine…"
+msgstr "नई वर्चुअल मशीन…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/machines/app.toml
+msgid "vm;virtual;machine;qemu;kvm;emulator;boxes;linux;windows;iso"
+msgstr "वर्चुअल;मशीन;एम्युलेटर;vm;virtual;machine;qemu;kvm;boxes;linux;windows;iso"
+
+#. The name of an app
+#: apps/mail/app.toml
+msgid "Mail"
+msgstr "मेल"
+
+#. What kind of app it is
+#: apps/mail/app.toml
+msgid "Mail Client"
+msgstr "मेल क्लाइंट"
+
+#. What an app is for
+#: apps/mail/app.toml
+msgid "Send and receive email"
+msgstr "ईमेल भेजें और प्राप्त करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/mail/app.toml
+msgid "mail;email;message;inbox;imap;newsletter"
+msgstr "मेल;ईमेल;संदेश;इनबॉक्स;न्यूज़लेटर;चिट्ठी;mail;email;inbox;imap"
+
+#. The name of an app
+#: apps/maps/app.toml
+msgid "Maps"
+msgstr "मानचित्र"
+
+#. What kind of app it is
+#: apps/maps/app.toml
+msgid "Map"
+msgstr "मानचित्र"
+
+#. What an app is for
+#: apps/maps/app.toml
+msgid "Find places and get directions with OpenStreetMap"
+msgstr "OpenStreetMap से जगहें ढूँढें और दिशा-निर्देश पाएँ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/maps/app.toml
+msgid "map;route;directions;place;address;navigation;osm;openstreetmap"
+msgstr "मानचित्र;नक्शा;मैप;रास्ता;दिशा;जगह;पता;नेविगेशन;map;route;directions;osm;openstreetmap"
+
+#. The name of an app
+#: apps/minefield/app.toml
+msgid "Minefield"
+msgstr "माइनफ़ील्ड"
+
+#. What kind of app it is
+#: apps/minefield/app.toml
+msgid "Logic Game"
+msgstr "लॉजिक गेम"
+
+#. What an app is for
+#: apps/minefield/app.toml
+msgid "Find all the mines without hitting one"
+msgstr "किसी भी माइन से टकराए बिना सभी माइन ढूँढें"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Beginner"
+msgstr "शुरुआती"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Intermediate"
+msgstr "मध्यम"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Expert"
+msgstr "विशेषज्ञ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/minefield/app.toml
+msgid "game;mines;bombs;puzzle;logic"
+msgstr "गेम;खेल;माइन;बम;पहेली;लॉजिक;minesweeper;mines;game"
+
+#. The name of an app
+#: apps/mixer/app.toml
+msgid "Audio Mixer"
+msgstr "ऑडियो मिक्सर"
+
+#. What kind of app it is
+#: apps/mixer/app.toml
+msgid "Volume Control"
+msgstr "वॉल्यूम कंट्रोल"
+
+#. What an app is for
+#: apps/mixer/app.toml
+msgid "Volume, input and output for each app"
+msgstr "हर ऐप का वॉल्यूम, इनपुट और आउटपुट"
+
+#. An item in the menu of an app’s icon
+#: apps/mixer/app.toml
+msgid "Switchboard"
+msgstr "स्विचबोर्ड"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/mixer/app.toml
+msgid "sound;audio;volume;mixer;mute;output;input;loudspeaker;microphone;headphones;patchbay;pipewire"
+msgstr "ध्वनि;ऑडियो;वॉल्यूम;आवाज़;मिक्सर;म्यूट;आउटपुट;इनपुट;स्पीकर;माइक्रोफ़ोन;हेडफ़ोन;sound;audio;volume;mixer;patchbay;pipewire"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/notes/app.toml
+msgid "Notes"
+msgstr "नोट्स"
+
+#. What an app is for
+#: apps/notes/app.toml
+msgid "Write and organize notes"
+msgstr "नोट लिखें और व्यवस्थित करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/notes/app.toml
+msgid "note;text;write;list;markdown;memo"
+msgstr "नोट;नोट्स;टेक्स्ट;लिखें;सूची;मेमो;note;text;markdown;memo"
+
+#. The name of an app
+#: apps/paint/app.toml
+msgid "Paint"
+msgstr "पेंट"
+
+#. What kind of app it is
+#: apps/paint/app.toml
+msgid "Image Editor"
+msgstr "इमेज संपादक"
+
+#. What an app is for
+#: apps/paint/app.toml
+msgid "Draw, and edit images"
+msgstr "ड्रॉ करें और इमेज संपादित करें"
+
+#. An item in the menu of an app’s icon
+#: apps/paint/app.toml
+msgid "New Image"
+msgstr "नई इमेज"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/paint/app.toml
+msgid "draw;paint;picture;image;bitmap;brush;pencil;color;crop;resize;canvas;pixel;png;jpeg;bmp;webp"
+msgstr "ड्रॉ;पेंट;तस्वीर;चित्र;इमेज;ब्रश;पेंसिल;रंग;क्रॉप;आकार बदलें;कैनवस;पिक्सेल;paint;draw;png;jpeg;bmp;webp"
+
+#. The name of an app
+#: apps/panel/app.toml
+msgid "Panel"
+msgstr "पैनल"
+
+#. What an app is for
+#: apps/panel/app.toml
+msgid "The clock, notifications, and what the computer is doing"
+msgstr "घड़ी, सूचनाएँ और कंप्यूटर क्या कर रहा है"
+
+#. The name of an app
+#: apps/photos/app.toml
+msgid "Photos"
+msgstr "तस्वीरें"
+
+#. What kind of app it is
+#: apps/photos/app.toml
+msgid "Photo Library"
+msgstr "तस्वीर लाइब्रेरी"
+
+#. What an app is for
+#: apps/photos/app.toml
+msgid "Your photos and videos by date, album and place"
+msgstr "आपकी तस्वीरें और वीडियो तारीख़, एल्बम और जगह के अनुसार"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/photos/app.toml
+msgid "photo;picture;image;gallery;album;camera;import;slideshow;video"
+msgstr "फ़ोटो;तस्वीर;इमेज;गैलरी;एल्बम;कैमरा;इंपोर्ट;स्लाइडशो;वीडियो;photo;gallery;album"
+
+#. The name of an app
+#: apps/player/app.toml
+msgid "Player"
+msgstr "प्लेयर"
+
+#. What kind of app it is
+#: apps/player/app.toml
+msgid "Video and Music Player"
+msgstr "वीडियो और संगीत प्लेयर"
+
+#. What an app is for
+#: apps/player/app.toml
+msgid "Watch videos and listen to music"
+msgstr "वीडियो देखें और संगीत सुनें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/player/app.toml
+msgid "video;music;audio;movie;film;song;sound"
+msgstr "वीडियो;संगीत;म्यूज़िक;ऑडियो;फ़िल्म;मूवी;गाना;ध्वनि;video;music;movie;song"
+
+#. The name of an app
+#: apps/podcasts/app.toml
+msgid "Podcasts"
+msgstr "पॉडकास्ट"
+
+#. What kind of app it is
+#: apps/podcasts/app.toml
+msgid "Podcasts and Audiobooks"
+msgstr "पॉडकास्ट और ऑडियोबुक"
+
+#. What an app is for
+#: apps/podcasts/app.toml
+msgid "Listen to podcasts and audiobooks"
+msgstr "पॉडकास्ट और ऑडियोबुक सुनें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/podcasts/app.toml
+msgid "podcast;episode;audiobook;book;listen;audio;radio;show"
+msgstr "पॉडकास्ट;एपिसोड;ऑडियोबुक;किताब;सुनें;ऑडियो;रेडियो;शो;podcast;audiobook"
+
+#. What kind of app it is
+#: apps/preferences/app.toml
+msgid "System Settings"
+msgstr "सिस्टम सेटिंग्ज़"
+
+#. What an app is for
+#: apps/preferences/app.toml
+msgid "Customize your system"
+msgstr "अपना सिस्टम कस्टमाइज़ करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/preferences/app.toml
+msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
+msgstr "प्राथमिकताएँ;सेटिंग्ज़;खाता;परिवार;लोग;समूह;सिंक;थीम;गहरा;हल्का;ऐक्सेंट;कंट्रास्ट;मोशन;कीबोर्ड;शॉर्टकट;वॉलपेपर;डॉक;पॉइंटर;नेटवर्क;ब्लूटूथ;ध्वनि;बैटरी;स्क्रीनशॉट;स्क्रीन सेवर;स्लीप;settings;dark;wallpaper;dock;bluetooth;sound;battery"
+
+#. The name of an app
+#: apps/reader/app.toml
+msgid "Reader"
+msgstr "रीडर"
+
+#. What kind of app it is
+#: apps/reader/app.toml
+msgid "Feeds and Books"
+msgstr "फ़ीड और किताबें"
+
+#. What an app is for
+#: apps/reader/app.toml
+msgid "Articles of websites you follow, and books"
+msgstr "आपकी फ़ॉलो की गई वेबसाइटों के लेख, और किताबें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/reader/app.toml
+msgid "reader;rss;atom;feeds;news;articles;blogs;opml;books;ebooks;epub;library;reading"
+msgstr "रीडर;फ़ीड;समाचार;ख़बरें;लेख;ब्लॉग;किताबें;ईबुक;लाइब्रेरी;पढ़ना;reader;rss;atom;news;opml;books;epub"
+
+#. The name of an app
+#: apps/reminders/app.toml
+msgid "Reminders"
+msgstr "रिमाइंडर"
+
+#. What kind of app it is
+#: apps/reminders/app.toml
+msgid "To-Do Lists"
+msgstr "कार्य सूचियाँ"
+
+#. What an app is for
+#: apps/reminders/app.toml
+msgid "To-do lists with due dates"
+msgstr "नियत तारीख़ वाली कार्य सूचियाँ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/reminders/app.toml
+msgid "reminder;task;todo;to-do;list;shopping;due"
+msgstr "रिमाइंडर;कार्य;काम;टास्क;सूची;ख़रीदारी;नियत;याद;reminder;task;todo;to-do;list"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/remote-apps/app.toml
+msgid "Remote Apps"
+msgstr "रिमोट ऐप"
+
+#. What an app is for
+#: apps/remote-apps/app.toml
+msgid "Apps and files on other computers"
+msgstr "दूसरे कंप्यूटर के ऐप और फ़ाइलें"
+
+#. An item in the menu of an app’s icon
+#: apps/remote-apps/app.toml
+msgid "Add Computer…"
+msgstr "कंप्यूटर जोड़ें…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/remote-apps/app.toml
+msgid "remote;ssh;server;computer;sftp;network"
+msgstr "रिमोट;सर्वर;कंप्यूटर;नेटवर्क;remote;ssh;server;sftp"
+
+#. The name of an app
+#: apps/remote-desktop/app.toml
+msgid "Remote Desktop"
+msgstr "रिमोट डेस्कटॉप"
+
+#. What kind of app it is
+#: apps/remote-desktop/app.toml
+msgid "Remote Desktop Viewer"
+msgstr "रिमोट डेस्कटॉप व्यूअर"
+
+#. What an app is for
+#: apps/remote-desktop/app.toml
+msgid "View and control the screens of other computers"
+msgstr "दूसरे कंप्यूटर की स्क्रीन देखें और नियंत्रित करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/remote-desktop/app.toml
+msgid "remote;desktop;screen;sharing;vnc;ssh;control;viewer"
+msgstr "रिमोट;डेस्कटॉप;स्क्रीन;शेयरिंग;कंट्रोल;व्यूअर;remote;desktop;vnc;ssh"
+
+#. The name of an app
+#: apps/rules/app.toml
+msgid "Firewall"
+msgstr "फ़ायरवॉल"
+
+#. What kind of app it is
+#: apps/rules/app.toml
+msgid "Security"
+msgstr "सुरक्षा"
+
+#. What an app is for
+#: apps/rules/app.toml
+msgid "Control network connections, and what apps may do to each other"
+msgstr "नेटवर्क कनेक्शन नियंत्रित करें, और यह भी कि ऐप एक-दूसरे के साथ क्या कर सकते हैं"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/rules/app.toml
+msgid "firewall;network;connections;ports;firewalld;ufw;opensnitch;rules;security;permissions;protocol;profiles;allow;deny;block"
+msgstr "फ़ायरवॉल;नेटवर्क;कनेक्शन;पोर्ट;नियम;सुरक्षा;अनुमतियाँ;प्रोटोकॉल;प्रोफ़ाइल;अनुमति;ब्लॉक;firewall;firewalld;ufw;opensnitch;rules;ports"
+
+#. The name of an app
+#: apps/screenshot/app.toml
+msgid "Screenshot"
+msgstr "स्क्रीनशॉट"
+
+#. What kind of app it is
+#: apps/screenshot/app.toml
+msgid "Screenshots and Screen Recording"
+msgstr "स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग"
+
+#. What an app is for
+#: apps/screenshot/app.toml
+msgid "Take screenshots and record the screen"
+msgstr "स्क्रीनशॉट लें और स्क्रीन रिकॉर्ड करें"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Entire Screen"
+msgstr "पूरी स्क्रीन कैप्चर करें"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Selected Window"
+msgstr "चुनी गई विंडो कैप्चर करें"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Selected Portion"
+msgstr "चुना गया हिस्सा कैप्चर करें"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Record Entire Screen"
+msgstr "पूरी स्क्रीन रिकॉर्ड करें"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Record Selected Portion"
+msgstr "चुना गया हिस्सा रिकॉर्ड करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/screenshot/app.toml
+msgid "screenshot;screen;capture;record;recorder;recording;video;snapshot;picture"
+msgstr "स्क्रीनशॉट;स्क्रीन;कैप्चर;रिकॉर्ड;रिकॉर्डर;रिकॉर्डिंग;वीडियो;तस्वीर;screenshot;capture;record"
+
+#. The name of an app
+#: apps/solitaire/app.toml
+msgid "Solitaire"
+msgstr "सॉलिटेयर"
+
+#. What kind of app it is
+#: apps/solitaire/app.toml
+msgid "Card Game"
+msgstr "ताश का गेम"
+
+#. What an app is for
+#: apps/solitaire/app.toml
+msgid "The classic Klondike card game"
+msgstr "ताश का क्लासिक Klondike गेम"
+
+#. An item in the menu of an app’s icon
+#: apps/solitaire/app.toml
+msgid "New Game"
+msgstr "नया गेम"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/solitaire/app.toml
+msgid "game;cards;klondike;patience;vegas"
+msgstr "गेम;खेल;ताश;पत्ते;सॉलिटेयर;cards;solitaire;klondike;patience;vegas"
+
+#. The name of an app
+#: apps/stocks/app.toml
+msgid "Stocks"
+msgstr "स्टॉक"
+
+#. What kind of app it is
+#: apps/stocks/app.toml
+msgid "Stock Prices"
+msgstr "स्टॉक की क़ीमतें"
+
+#. What an app is for
+#: apps/stocks/app.toml
+msgid "Prices of shares, funds, currencies and crypto"
+msgstr "शेयर, फ़ंड, मुद्रा और क्रिप्टो की क़ीमतें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/stocks/app.toml
+msgid "stocks;shares;funds;etf;currency;exchange rate;crypto;bitcoin;market;prices;finance"
+msgstr "स्टॉक;शेयर;फ़ंड;मुद्रा;विनिमय दर;क्रिप्टो;बिटकॉइन;बाज़ार;क़ीमत;वित्त;सेंसेक्स;stocks;shares;etf;currency;bitcoin"
+
+#. The name of an app
+#: apps/task-manager/app.toml
+msgid "Task Manager"
+msgstr "टास्क मैनेजर"
+
+#. What kind of app it is
+#: apps/task-manager/app.toml
+msgid "System Monitor"
+msgstr "सिस्टम मॉनिटर"
+
+#. What an app is for
+#: apps/task-manager/app.toml
+msgid "View running apps and processes, and quit them"
+msgstr "चल रहे ऐप और प्रोसेस देखें और उन्हें बंद करें"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Processes"
+msgstr "प्रोसेस"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Performance"
+msgstr "परफ़ॉर्मेंस"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Energy"
+msgstr "ऊर्जा"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Tasks"
+msgstr "कार्य"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/task-manager/app.toml
+msgid "process;cpu;memory;gpu;energy;battery;network;disk;kill;quit;force quit;end;activity;monitor;performance"
+msgstr "प्रोसेस;मेमोरी;ऊर्जा;बैटरी;नेटवर्क;डिस्क;बंद करें;ज़बरदस्ती बंद करें;गतिविधि;मॉनिटर;परफ़ॉर्मेंस;process;cpu;memory;gpu;kill;quit;task manager"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/terminal/app.toml
+msgid "Terminal"
+msgstr "टर्मिनल"
+
+#. What an app is for
+#: apps/terminal/app.toml
+msgid "Use the command line"
+msgstr "कमांड लाइन का उपयोग करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/terminal/app.toml
+msgid "shell;prompt;command;commandline;console;run;programs"
+msgstr "शेल;प्रॉम्प्ट;कमांड;कमांड लाइन;कंसोल;चलाएँ;प्रोग्राम;shell;terminal;command;console"
+
+#. The name of an app
+#: apps/torrents/app.toml
+msgid "Torrents"
+msgstr "टोरेंट"
+
+#. What kind of app it is
+#: apps/torrents/app.toml
+msgid "BitTorrent Client"
+msgstr "BitTorrent क्लाइंट"
+
+#. What an app is for
+#: apps/torrents/app.toml
+msgid "Download and share files over BitTorrent"
+msgstr "BitTorrent पर फ़ाइलें डाउनलोड और शेयर करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/torrents/app.toml
+msgid "torrent;bittorrent;magnet;download;p2p;share"
+msgstr "टोरेंट;मैग्नेट;डाउनलोड;शेयर;torrent;bittorrent;magnet;p2p"
+
+#. The name of an app
+#: apps/trackpad/app.toml
+msgid "Trackpad"
+msgstr "ट्रैकपैड"
+
+#. What kind of app it is
+#: apps/trackpad/app.toml
+msgid "Remote Trackpad and Keyboard"
+msgstr "रिमोट ट्रैकपैड और कीबोर्ड"
+
+#. What an app is for
+#: apps/trackpad/app.toml
+msgid "Control the pointer and keyboard of your other devices"
+msgstr "अपने दूसरे डिवाइस का पॉइंटर और कीबोर्ड नियंत्रित करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/trackpad/app.toml
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+msgstr "टचपैड;ट्रैकपैड;माउस;पॉइंटर;कीबोर्ड;रिमोट;कंट्रोल;प्रेज़ेंटेशन;वॉल्यूम;touchpad;mouse;remote"
+
+#. The name of an app
+#: apps/translate/app.toml
+msgid "Translate"
+msgstr "अनुवादक"
+
+#. What kind of app it is
+#: apps/translate/app.toml
+msgid "Translator"
+msgstr "अनुवाद ऐप"
+
+#. What an app is for
+#: apps/translate/app.toml
+msgid "Translate text into another language"
+msgstr "टेक्स्ट का दूसरी भाषा में अनुवाद करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translate/app.toml
+msgid "translate;translation;translator;language;foreign;phrases;interpreter"
+msgstr "अनुवाद;अनुवादक;ट्रांसलेट;भाषा;विदेशी;वाक्यांश;दुभाषिया;translate;translator"
+
+#. The name of an app
+#: apps/translations/app.toml
+msgid "Translations"
+msgstr "अनुवाद"
+
+#. What kind of app it is
+#: apps/translations/app.toml
+msgid "Translation Editor"
+msgstr "अनुवाद संपादक"
+
+#. What an app is for
+#: apps/translations/app.toml
+msgid "Translate the texts of apps in PO files"
+msgstr "PO फ़ाइलों में ऐप के टेक्स्ट का अनुवाद करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translations/app.toml
+msgid "translation;translate;localization;gettext;po;pot;catalog;language;strings"
+msgstr "अनुवाद;लोकलाइज़ेशन;कैटलॉग;भाषा;स्ट्रिंग;translation;localization;gettext;po;pot"
+
+#. The name of an app
+#: apps/video-editor/app.toml
+msgid "Video Editor"
+msgstr "वीडियो संपादक"
+
+#. What kind of app it is
+#: apps/video-editor/app.toml
+msgid "Cut and Convert Videos"
+msgstr "वीडियो काटें और बदलें"
+
+#. What an app is for
+#: apps/video-editor/app.toml
+msgid "Cut, crop, combine and convert videos, and extract their audio"
+msgstr "वीडियो काटें, क्रॉप करें, जोड़ें और कन्वर्ट करें, और उनका ऑडियो एक्स्ट्रैक्ट करें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/video-editor/app.toml
+msgid "video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg"
+msgstr "वीडियो;कट;ट्रिम;क्रॉप;बाँटें;जोड़ें;मर्ज;कन्वर्ट;कंप्रेस;एक्स्ट्रैक्ट;ध्वनि;ऑडियो;video;editor;cut;trim;convert;encode;gif;ffmpeg"
+
+#. The name of an app
+#: apps/viewer/app.toml
+msgid "Viewer"
+msgstr "व्यूअर"
+
+#. What kind of app it is
+#: apps/viewer/app.toml
+msgid "Image and Document Viewer"
+msgstr "इमेज और दस्तावेज़ व्यूअर"
+
+#. What an app is for
+#: apps/viewer/app.toml
+msgid "View images and PDF files"
+msgstr "इमेज और PDF फ़ाइलें देखें"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/viewer/app.toml
+msgid "image;picture;photo;pdf;preview;document"
+msgstr "इमेज;तस्वीर;फ़ोटो;प्रीव्यू;दस्तावेज़;image;photo;pdf;preview"
+
+#. The name of an app
+#: apps/web-app/app.toml
+msgid "Web App"
+msgstr "वेब ऐप"
+
+#. What an app is for
+#: apps/web-app/app.toml
+msgid "Runs websites that were installed as apps"
+msgstr "ऐप के रूप में इंस्टॉल की गई वेबसाइटें चलाता है"
+
+#~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+#~ msgstr "प्राथमिकताएँ;खाता;परिवार;लोग;समूह;सिंक;थीम;डार्क;गहरा;हल्का;रंग;कंट्रास्ट;कीबोर्ड;शॉर्टकट;वॉलपेपर;dock;पॉइंटर;नेटवर्क;वाई-फ़ाई;ब्लूटूथ;ध्वनि;बैटरी;स्क्रीनशॉट;settings;wifi;bluetooth;wallpaper"

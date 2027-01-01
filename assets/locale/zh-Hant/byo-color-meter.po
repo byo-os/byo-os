@@ -1,0 +1,173 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Text"
+msgstr "將顏色複製為文字"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Image"
+msgstr "將顏色複製為影像"
+
+#: apps/color-meter/src/draw.rs
+msgid "Clear Held Colors"
+msgstr "清除保留的顏色"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "menu"
+msgid "Color"
+msgstr "顏色"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold Color"
+msgstr "保留顏色"
+
+#: apps/color-meter/src/draw.rs
+msgid "Show Colors"
+msgstr "顯示顏色"
+
+#: apps/color-meter/src/draw.rs
+msgid "Contrast"
+msgstr "對比度"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Position"
+msgstr "鎖定位置"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock X"
+msgstr "鎖定 X"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Y"
+msgstr "鎖定 Y"
+
+#: apps/color-meter/src/draw.rs
+msgid "Larger Aperture"
+msgstr "放大取樣範圍"
+
+#: apps/color-meter/src/draw.rs
+msgid "Smaller Aperture"
+msgstr "縮小取樣範圍"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hex"
+msgstr "十六進位"
+
+#: apps/color-meter/src/draw.rs
+msgid "0 to 1"
+msgstr "0 到 1"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Color Meter"
+msgstr "測色計"
+
+#: apps/color-meter/src/draw.rs
+msgid "Area around the pointer"
+msgstr "指標周圍的區域"
+
+#. The button that keeps the color that is shown, while the pointer moves on
+#: apps/color-meter/src/draw.rs
+msgid "Hold"
+msgstr "保留"
+
+#: apps/color-meter/src/draw.rs
+msgid "1 pixel"
+msgstr "1 像素"
+
+#: apps/color-meter/src/draw.rs
+msgid "{side} × {side} pixels"
+msgstr "{side} × {side} 像素"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "size"
+msgid "Aperture"
+msgstr "取樣範圍"
+
+#: apps/color-meter/src/draw.rs
+msgid "Format"
+msgstr "格式"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Colors"
+msgstr "顏色"
+
+#: apps/color-meter/src/draw.rs
+msgid "Choose Hold to keep a color"
+msgstr "選擇「保留」來保留顏色"
+
+#: apps/color-meter/src/draw.rs
+msgid "Press Space to hold a color"
+msgstr "按空白鍵來保留顏色"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color"
+msgstr "複製顏色"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold two colors to compare their contrast"
+msgstr "保留兩個顏色即可比較其對比度"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Text"
+msgstr "文字"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Background"
+msgstr "背景"
+
+#: apps/color-meter/src/draw.rs
+msgid "Swap Colors"
+msgstr "對調顏色"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen is locked"
+msgstr "螢幕已鎖定"
+
+#: apps/color-meter/src/main.rs
+msgid "No permission to view the screen"
+msgstr "沒有檢視螢幕的權限"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen can’t be read"
+msgstr "無法讀取螢幕"
+
+#: apps/color-meter/src/main.rs
+msgid "Screen colors aren’t available"
+msgstr "無法取得螢幕顏色"
+
+#: apps/color-meter/src/main.rs
+msgid "{x}, {y} (locked)"
+msgstr "{x}, {y}（已鎖定）"
+
+#: apps/color-meter/src/main.rs
+msgid "{x} (locked), {y}"
+msgstr "{x}（已鎖定）, {y}"
+
+#: apps/color-meter/src/notation.rs
+msgid "Excellent for text"
+msgstr "非常適合文字"
+
+#: apps/color-meter/src/notation.rs
+msgid "Good for text"
+msgstr "適合文字"
+
+#: apps/color-meter/src/notation.rs
+msgid "Large text only"
+msgstr "僅適合大型文字"
+
+#: apps/color-meter/src/notation.rs
+msgid "Too low for text"
+msgstr "對文字而言過低"
+
+#~ msgid "Aperture"
+#~ msgstr "取樣範圍"

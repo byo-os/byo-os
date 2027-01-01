@@ -1,0 +1,919 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/files/src/banner.rs
+msgid "{size} free"
+msgstr "{size} 可用"
+
+#. About the disk or folder that is shown
+#: services/files/src/banner.rs
+msgid "read-only"
+msgstr "唯讀"
+
+#: services/files/src/banner.rs
+msgid "Extract…"
+msgstr "解壓縮…"
+
+#: services/files/src/banner.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "空白"
+
+#: services/files/src/banner.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} 個項目，{size}"
+
+#. below the first items of a list
+#: services/files/src/banner.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "和其他 {count} 個"
+
+#. Files in a stack below the one that is shown
+#: services/files/src/desk.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "還有 {count} 個"
+
+#: services/files/src/devices.rs
+msgid "Open Terminal"
+msgstr "打開終端機"
+
+#: services/files/src/devices.rs
+msgid "Show Screen"
+msgstr "顯示螢幕"
+
+#: services/files/src/devices.rs
+msgid "Device Settings…"
+msgstr "裝置設定…"
+
+#: services/files/src/devices.rs
+msgid "The service for sending files isn’t running."
+msgstr "檔案傳送服務未執行。"
+
+#: services/files/src/devices.rs
+msgid "The files couldn’t be sent"
+msgstr "無法傳送檔案"
+
+#: services/files/src/devices.rs
+msgid "Not connected to “{name}”."
+msgstr "未連接「{name}」。"
+
+#: services/files/src/devices.rs
+msgid "This device is no longer linked with this one."
+msgstr "該裝置已不再與這部裝置連結。"
+
+#: services/files/src/devices.rs
+msgid "this device"
+msgstr "這部裝置"
+
+#: services/files/src/devices.rs
+msgid "Connecting to “{name}”…"
+msgstr "正在連接「{name}」…"
+
+#: services/files/src/devices.rs
+msgid "The files on “{name}” aren’t available."
+msgstr "無法使用「{name}」上的檔案。"
+
+#: services/files/src/devices.rs
+msgid "Waiting for the passphrase…"
+msgstr "正在等待密語…"
+
+#: services/files/src/devices.rs
+msgid ""
+"Waiting for “{name}”\n"
+"Allow access on “{name}” to see its files."
+msgstr ""
+"正在等待「{name}」\n"
+"請在「{name}」上允許取用，以查看其檔案。"
+
+#: services/files/src/devices.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "無法連接「{name}」。"
+
+#: services/files/src/dialog.rs
+msgid "Choose a Folder"
+msgstr "選擇資料夾"
+
+#: services/files/src/dialog.rs
+msgid "Choose"
+msgstr "選擇"
+
+#. Files and folders
+#: services/files/src/dialog.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "已選取 {count} 個"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "「{name}」已存在。要取代嗎？"
+
+#: services/files/src/dialog.rs
+msgid "Folder name"
+msgstr "資料夾名稱"
+
+#: services/files/src/dialog.rs
+msgid "This name can’t be used for a folder"
+msgstr "此名稱無法用於資料夾"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists"
+msgstr "「{name}」已存在"
+
+#: services/files/src/dialog.rs
+msgid "You don’t have permission to create folders here"
+msgstr "你沒有在這裡建立資料夾的權限"
+
+#: services/files/src/dialog.rs
+msgid "Can’t create the folder: {error}"
+msgstr "無法建立資料夾：{error}"
+
+#: services/files/src/edit.rs
+msgid "Open in New Tab"
+msgstr "在新分頁中打開"
+
+#: services/files/src/edit.rs
+msgid "Show Contents"
+msgstr "顯示內容"
+
+#: services/files/src/edit.rs
+msgid "Extract Here"
+msgstr "解壓縮到這裡"
+
+#: services/files/src/edit.rs
+msgid "Extract To…"
+msgstr "解壓縮到…"
+
+#: services/files/src/edit.rs
+msgid "Copy as Path"
+msgstr "複製為路徑"
+
+#: services/files/src/edit.rs
+msgid "Compress"
+msgstr "壓縮"
+
+#: services/files/src/edit.rs
+msgid "Compress as tar.gz"
+msgstr "壓縮為 tar.gz"
+
+#: services/files/src/edit.rs
+msgid "Send To"
+msgstr "傳送給"
+
+#: services/files/src/edit.rs
+msgid "Delete Immediately"
+msgstr "立即刪除"
+
+#: services/files/src/edit.rs
+msgid "Browse Versions"
+msgstr "瀏覽版本"
+
+#: services/files/src/edit.rs
+msgid "Add to Sidebar"
+msgstr "加入側邊欄"
+
+#: services/files/src/edit.rs
+msgid "Move Item Here"
+msgstr "將項目移到這裡"
+
+#. Shows files of the same kind as one pile
+#: services/files/src/edit.rs
+msgid "Stacks"
+msgstr "堆疊"
+
+#: services/files/src/edit.rs
+msgid "Icon Size"
+msgstr "圖示大小"
+
+#: services/files/src/edit.rs
+msgid "Show Columns"
+msgstr "顯示欄位"
+
+#: services/files/src/edit.rs
+#: services/files/src/view/drawing.rs
+msgid "Show Hidden Files"
+msgstr "顯示隱藏檔案"
+
+#: services/files/src/edit.rs
+msgid "Show Changes"
+msgstr "顯示更動"
+
+#: services/files/src/edit.rs
+msgid "Copy To…"
+msgstr "複製到…"
+
+#: services/files/src/edit.rs
+msgid "Put Back"
+msgstr "放回原處"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "清空垃圾桶"
+
+#: services/files/src/edit.rs
+#: services/files/src/groups.rs
+msgid "Date Modified"
+msgstr "修改日期"
+
+#: services/files/src/edit.rs
+#: services/files/src/sources.rs
+msgid "This location is read-only"
+msgstr "此位置為唯讀"
+
+#: services/files/src/edit.rs
+msgid "Unlock “{name}”"
+msgstr "解鎖「{name}」"
+
+#: services/files/src/edit.rs
+msgid "Unlock"
+msgstr "解鎖"
+
+#: services/files/src/edit.rs
+msgid "You can’t undo this action."
+msgstr "此動作無法復原。"
+
+#: services/files/src/edit.rs
+msgid "Delete “{name}”?"
+msgstr "要刪除「{name}」嗎？"
+
+#: services/files/src/edit.rs
+msgid "Delete {count} item?"
+msgid_plural "Delete {count} items?"
+msgstr[0] "要刪除 {count} 個項目嗎？"
+
+#. Files are sorted by hand
+#: services/files/src/edit.rs
+msgid "Manual"
+msgstr "手動"
+
+#: services/files/src/edit.rs
+msgid "No Apps Available"
+msgstr "沒有可用的 App"
+
+#: services/files/src/folder.rs
+msgid "This folder doesn’t exist"
+msgstr "此資料夾不存在"
+
+#: services/files/src/folder.rs
+msgid "You don’t have permission to open this folder"
+msgstr "你沒有打開此資料夾的權限"
+
+#: services/files/src/folder.rs
+msgid "This isn’t a folder"
+msgstr "這不是資料夾"
+
+#: services/files/src/folder.rs
+msgid "This folder can’t be opened: {error}"
+msgstr "無法打開此資料夾：{error}"
+
+#: services/files/src/folder.rs
+msgid "Plain text"
+msgstr "純文字"
+
+#: services/files/src/folder.rs
+msgid "PDF document"
+msgstr "PDF 文件"
+
+#: services/files/src/folder.rs
+msgid "Executable file"
+msgstr "執行檔"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Application"
+msgstr "應用程式"
+
+#: services/files/src/folder.rs
+msgid "Text document"
+msgstr "文字文件"
+
+#: services/files/src/folder.rs
+msgid "Spreadsheet"
+msgstr "試算表"
+
+#: services/files/src/folder.rs
+msgid "Presentation"
+msgstr "簡報"
+
+#: services/files/src/folder.rs
+#: services/files/src/transfer.rs
+msgctxt "file"
+msgid "Archive"
+msgstr "壓縮檔"
+
+#. {format} is something like PNG or MP4
+#: services/files/src/folder.rs
+msgid "{format} image"
+msgstr "{format} 影像"
+
+#: services/files/src/folder.rs
+msgid "{format} video"
+msgstr "{format} 影片"
+
+#: services/files/src/folder.rs
+msgid "{format} audio"
+msgstr "{format} 音訊"
+
+#: services/files/src/folder.rs
+msgid "{format} font"
+msgstr "{format} 字型"
+
+#: services/files/src/folder.rs
+msgid "{format} text file"
+msgstr "{format} 文字檔"
+
+#: services/files/src/folder.rs
+msgid "{format} file"
+msgstr "{format} 檔案"
+
+#: services/files/src/folder.rs
+msgid "Image"
+msgstr "影像"
+
+#: services/files/src/folder.rs
+msgid "Video"
+msgstr "影片"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Audio"
+msgstr "音訊"
+
+#: services/files/src/folder.rs
+msgid "Text file"
+msgstr "文字檔"
+
+#: services/files/src/folder.rs
+msgid "Today at {time}"
+msgstr "今天 {time}"
+
+#: services/files/src/folder.rs
+msgid "Yesterday at {time}"
+msgstr "昨天 {time}"
+
+#. The folder with all files of a person
+#: services/files/src/folder.rs
+#: services/files/src/place.rs
+#: services/files/src/view.rs
+msgid "Home"
+msgstr "個人資料夾"
+
+#: services/files/src/groups.rs
+msgid "Date Last Opened"
+msgstr "上次打開日期"
+
+#: services/files/src/groups.rs
+msgid "Date Added"
+msgstr "加入日期"
+
+#: services/files/src/groups.rs
+msgid "Date Created"
+msgstr "建立日期"
+
+#: services/files/src/groups.rs
+msgid "Tags"
+msgstr "標籤"
+
+#: services/files/src/groups.rs
+msgid "Images"
+msgstr "影像"
+
+#: services/files/src/groups.rs
+msgid "Fonts"
+msgstr "字型"
+
+#: services/files/src/groups.rs
+msgid "Archives"
+msgstr "壓縮檔"
+
+#: services/files/src/groups.rs
+msgid "Up to 1 KB"
+msgstr "1 KB 以下"
+
+#: services/files/src/groups.rs
+msgid "1 KB to 1 MB"
+msgstr "1 KB 到 1 MB"
+
+#: services/files/src/groups.rs
+msgid "1 to 100 MB"
+msgstr "1 到 100 MB"
+
+#: services/files/src/groups.rs
+msgid "100 MB to 1 GB"
+msgstr "100 MB 到 1 GB"
+
+#: services/files/src/groups.rs
+msgid "More than 1 GB"
+msgstr "超過 1 GB"
+
+#: services/files/src/groups.rs
+msgid "No date"
+msgstr "沒有日期"
+
+#: services/files/src/groups.rs
+msgid "Previous 7 days"
+msgstr "過去 7 天"
+
+#: services/files/src/groups.rs
+msgid "Previous 30 days"
+msgstr "過去 30 天"
+
+#: services/files/src/groups.rs
+msgid "No tags"
+msgstr "沒有標籤"
+
+#: services/files/src/groups.rs
+msgid "Unknown app"
+msgstr "未知的 App"
+
+#: services/files/src/lib.rs
+msgid "Only folders on this computer can be searched"
+msgstr "只能搜尋這部電腦上的資料夾"
+
+#: services/files/src/lib.rs
+msgid "Search isn’t available. The search service isn’t running."
+msgstr "無法搜尋。搜尋服務未執行。"
+
+#: services/files/src/lib.rs
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Untitled Folder"
+msgstr "未命名資料夾"
+
+#. {name} is the folder in which one searches
+#: services/files/src/lib.rs
+#: services/files/src/view/drawing.rs
+msgid "Search “{name}”"
+msgstr "搜尋「{name}」"
+
+#. what was searched for, and the name of the folder
+#: services/files/src/lib.rs
+msgid "“{text}” in {name}"
+msgstr "{name}中的「{text}」"
+
+#: services/files/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "無法打開「{name}」"
+
+#: services/files/src/ops.rs
+msgid "Copying"
+msgstr "正在複製"
+
+#: services/files/src/ops.rs
+msgid "Moving"
+msgstr "正在移動"
+
+#: services/files/src/ops.rs
+msgid "Deleting"
+msgstr "正在刪除"
+
+#: services/files/src/ops.rs
+msgid "Extracting"
+msgstr "正在解壓縮"
+
+#: services/files/src/ops.rs
+msgid "Compressing"
+msgstr "正在壓縮"
+
+#: services/files/src/ops.rs
+msgid "Creating a folder"
+msgstr "正在建立資料夾"
+
+#: services/files/src/ops.rs
+msgid "In “{folder}”"
+msgstr "在「{folder}」中"
+
+#: services/files/src/ops.rs
+msgid "To Home"
+msgstr "到個人資料夾"
+
+#: services/files/src/ops.rs
+msgid "To “{folder}”"
+msgstr "到「{folder}」"
+
+#: services/files/src/ops.rs
+msgid "Copying “{name}”"
+msgstr "正在複製「{name}」"
+
+#: services/files/src/ops.rs
+msgid "Moving “{name}”"
+msgstr "正在移動「{name}」"
+
+#: services/files/src/ops.rs
+msgid "Deleting “{name}”"
+msgstr "正在刪除「{name}」"
+
+#: services/files/src/ops.rs
+msgid "Extracting “{name}”"
+msgstr "正在解壓縮「{name}」"
+
+#: services/files/src/ops.rs
+msgid "Compressing “{name}”"
+msgstr "正在壓縮「{name}」"
+
+#: services/files/src/ops.rs
+msgid "Copying {count} item"
+msgid_plural "Copying {count} items"
+msgstr[0] "正在複製 {count} 個項目"
+
+#: services/files/src/ops.rs
+msgid "Moving {count} item"
+msgid_plural "Moving {count} items"
+msgstr[0] "正在移動 {count} 個項目"
+
+#: services/files/src/ops.rs
+msgid "Deleting {count} item"
+msgid_plural "Deleting {count} items"
+msgstr[0] "正在刪除 {count} 個項目"
+
+#: services/files/src/ops.rs
+msgid "Extracting {count} item"
+msgid_plural "Extracting {count} items"
+msgstr[0] "正在解壓縮 {count} 個項目"
+
+#: services/files/src/ops.rs
+msgid "Compressing {count} item"
+msgid_plural "Compressing {count} items"
+msgstr[0] "正在壓縮 {count} 個項目"
+
+#. {what} is “Copying”, “Moving 3 items” and so on
+#: services/files/src/ops.rs
+msgid "{what}…"
+msgstr "{what}…"
+
+#: services/files/src/ops.rs
+msgid "{what}, {size} so far…"
+msgstr "{what}，目前 {size}…"
+
+#: services/files/src/ops.rs
+msgid "Can’t move “{name}”: {error}"
+msgstr "無法移動「{name}」：{error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t rename “{name}”: {error}"
+msgstr "無法重新命名「{name}」：{error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t delete “{name}”: {error}"
+msgstr "無法刪除「{name}」：{error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t copy “{name}”: {error}"
+msgstr "無法複製「{name}」：{error}"
+
+#: services/files/src/ops.rs
+msgid "you don’t have permission"
+msgstr "你沒有權限"
+
+#: services/files/src/ops.rs
+msgid "the item no longer exists"
+msgstr "項目已不存在"
+
+#: services/files/src/ops.rs
+msgid "there isn’t enough disk space"
+msgstr "磁碟空間不足"
+
+#: services/files/src/ops.rs
+msgid "the disk is read-only"
+msgstr "磁碟為唯讀"
+
+#: services/files/src/ops.rs
+msgid "an item with this name already exists"
+msgstr "已有相同名稱的項目"
+
+#: services/files/src/ops.rs
+msgid "this name isn’t allowed"
+msgstr "不允許使用此名稱"
+
+#: services/files/src/ops.rs
+msgid "its name isn’t valid"
+msgstr "名稱無效"
+
+#: services/files/src/ops.rs
+msgid "a folder can’t be placed inside itself"
+msgstr "資料夾不能放入自己裡面"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied"
+msgstr "複製時檔案有更動"
+
+#: services/files/src/ops.rs
+msgid "it isn’t a regular file"
+msgstr "這不是一般檔案"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied, so the original was kept"
+msgstr "複製時檔案有更動，因此保留了原始檔案"
+
+#: services/files/src/panel.rs
+msgid "Extra Small"
+msgstr "特小"
+
+#: services/files/src/panel.rs
+msgid "Extra Large"
+msgstr "特大"
+
+#: services/files/src/panel.rs
+msgid "Huge"
+msgstr "特大"
+
+#: services/files/src/panel.rs
+#: services/files/src/work.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} 個檔案"
+
+#. When a file was changed last
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgctxt "date"
+msgid "Modified"
+msgstr "修改時間"
+
+#: services/files/src/panel.rs
+msgctxt "date"
+msgid "Created"
+msgstr "建立時間"
+
+#. the folder that a file is in
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Where"
+msgstr "位置"
+
+#. the file that an alias leads to
+#: services/files/src/panel.rs
+msgctxt "file"
+msgid "Original"
+msgstr "原始檔案"
+
+#: services/files/src/panel.rs
+msgid "Can’t change this file: {error}"
+msgstr "無法更改此檔案：{error}"
+
+#: services/files/src/panel.rs
+msgid "Remove from Sidebar"
+msgstr "從側邊欄移除"
+
+#: services/files/src/panel.rs
+msgid "Restore Default Folders"
+msgstr "還原預設資料夾"
+
+#: services/files/src/panel.rs
+msgid "Locations"
+msgstr "位置"
+
+#: services/files/src/panel.rs
+msgid "{size}, {count} file"
+msgid_plural "{size}, {count} files"
+msgstr[0] "{size}，{count} 個檔案"
+
+#. more files are still being counted
+#: services/files/src/panel.rs
+msgid "{size}, {count} file…"
+msgid_plural "{size}, {count} files…"
+msgstr[0] "{size}，{count} 個檔案…"
+
+#: services/files/src/sources.rs
+msgid "A name and password are required"
+msgstr "需要名稱和密碼"
+
+#: services/files/src/sources.rs
+msgid "A password is required"
+msgstr "需要密碼"
+
+#: services/files/src/sources.rs
+msgid "This action might not be safe"
+msgstr "此動作可能不安全"
+
+#: services/files/src/sources.rs
+msgid "The item no longer exists"
+msgstr "項目已不存在"
+
+#: services/files/src/sources.rs
+msgid "You don’t have permission to do this"
+msgstr "你沒有執行此操作的權限"
+
+#: services/files/src/sources.rs
+msgid "No connection"
+msgstr "沒有連線"
+
+#: services/files/src/sources.rs
+msgid "An item with this name already exists"
+msgstr "已有相同名稱的項目"
+
+#: services/files/src/sources.rs
+msgid "Not enough disk space"
+msgstr "磁碟空間不足"
+
+#: services/files/src/sources.rs
+msgid "This location doesn’t support this action"
+msgstr "此位置不支援此動作"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "已取消"
+
+#: services/files/src/sources.rs
+msgid "The file is damaged"
+msgstr "檔案已損毀"
+
+#: services/files/src/sources.rs
+msgid "The service that provides these files quit"
+msgstr "提供這些檔案的服務已結束"
+
+#: services/files/src/sources.rs
+msgid "The operation couldn’t be completed"
+msgstr "無法完成操作"
+
+#: services/files/src/sources.rs
+msgid "The service for this location isn’t running"
+msgstr "此位置的服務未執行"
+
+#: services/files/src/sources.rs
+msgid "Incorrect password"
+msgstr "密碼不正確"
+
+#: services/files/src/sources.rs
+msgid "The service that creates archives isn’t running"
+msgstr "製作壓縮檔的服務未執行"
+
+#: services/files/src/system.rs
+msgctxt "file"
+msgid "Locked"
+msgstr "已鎖定"
+
+#: services/files/src/system.rs
+msgctxt "state"
+msgid "Executable"
+msgstr "可執行"
+
+#: services/files/src/system.rs
+msgid "Windows only allows links to be created in Developer Mode"
+msgstr "Windows 只允許在開發人員模式中建立連結"
+
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Pasting"
+msgstr "正在貼上"
+
+#: services/files/src/transfer.rs
+msgid "{count} item skipped: special files, or files that belong outside this folder"
+msgid_plural "{count} items skipped: special files, or files that belong outside this folder"
+msgstr[0] "已略過 {count} 個項目：特殊檔案，或屬於此資料夾以外的檔案"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "此位置沒有垃圾桶"
+
+#: services/files/src/transfer.rs
+msgid "“{name}” can’t be modified"
+msgstr "無法修改「{name}」"
+
+#: services/files/src/transfer.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "資料夾不能放入自己裡面"
+
+#: services/files/src/transfer.rs
+msgid "Some items couldn’t be copied, so the originals were kept"
+msgstr "部分項目無法複製，因此保留了原始項目"
+
+#: services/files/src/transfer.rs
+msgid "Items can’t be moved between these locations"
+msgstr "項目無法在這些位置之間移動"
+
+#: services/files/src/transfer.rs
+msgid "It contains items that can’t be copied"
+msgstr "其中包含無法複製的項目"
+
+#: services/files/src/transfer.rs
+msgid "This type of archive isn’t supported"
+msgstr "不支援此類型的壓縮檔"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be extracted to a folder on this computer"
+msgstr "壓縮檔只能解壓縮到這部電腦上的資料夾"
+
+#: services/files/src/transfer.rs
+msgid "This archive is empty"
+msgstr "此壓縮檔是空的"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be created on this computer"
+msgstr "壓縮檔只能在這部電腦上製作"
+
+#: services/files/src/transfer.rs
+msgid "Copy these items to this computer first"
+msgstr "請先將這些項目複製到這部電腦"
+
+#: services/files/src/view/drawing.rs
+msgid "Sidebar"
+msgstr "側邊欄"
+
+#: services/files/src/view/drawing.rs
+msgid "Back and Forward"
+msgstr "上一頁和下一頁"
+
+#. a button that goes to the folder that this one is in
+#: services/files/src/view/drawing.rs
+msgid "Enclosing Folder"
+msgstr "上層資料夾"
+
+#: services/files/src/view/drawing.rs
+msgid "Path"
+msgstr "路徑"
+
+#. as icons, a list and so on
+#: services/files/src/view/drawing.rs
+msgctxt "noun"
+msgid "View"
+msgstr "檢視方式"
+
+#: services/files/src/view/drawing.rs
+msgid "Icons"
+msgstr "圖示"
+
+#. Shows folders in a list that can be opened in place
+#: services/files/src/view/drawing.rs
+msgid "Tree"
+msgstr "樹狀"
+
+#. A view of files with one column for each folder
+#: services/files/src/view/drawing.rs
+msgid "Columns"
+msgstr "直欄"
+
+#: services/files/src/view.rs
+msgid "Type to search"
+msgstr "輸入以搜尋"
+
+#: services/files/src/view.rs
+msgid "No matching items"
+msgstr "沒有符合的項目"
+
+#: services/files/src/view.rs
+msgid "This folder is empty"
+msgstr "此資料夾是空的"
+
+#: services/files/src/work.rs
+msgid "This is a copy. Changes aren’t saved to “{root}”."
+msgstr "這是副本。更動不會儲存到「{root}」。"
+
+#: services/files/src/work.rs
+msgid "No new folder: {error}"
+msgstr "無法新增資料夾：{error}"
+
+#: services/files/src/work.rs
+msgid "The original location is unknown. Copy the item to a folder instead."
+msgstr "原始位置不明。請改為將項目複製到資料夾。"
+
+#: services/files/src/work.rs
+msgid "Extract To"
+msgstr "解壓縮到"
+
+#: services/files/src/work.rs
+msgid "Extract"
+msgstr "解壓縮"
+
+#: services/files/src/work.rs
+msgid "Can’t change the sidebar: {error}"
+msgstr "無法更改側邊欄：{error}"
+
+#: services/files/src/work.rs
+msgid "Can’t paste: {error}"
+msgstr "無法貼上：{error}"
+
+#: services/files/src/work.rs
+msgid "it is empty"
+msgstr "它是空的"
+
+#: services/files/src/work.rs
+msgid "it contains no files"
+msgstr "其中沒有檔案"
+
+#: services/files/src/work.rs
+msgid "Can’t create “{name}”: {error}"
+msgstr "無法建立「{name}」：{error}"
+
+#~ msgid "Modified"
+#~ msgstr "修改時間"
+
+#~ msgid "Created"
+#~ msgstr "建立時間"
+
+#~ msgid "Original"
+#~ msgstr "原始檔案"
+
+#~ msgid "Locked"
+#~ msgstr "已鎖定"
+
+#~ msgid "Executable"
+#~ msgstr "可執行"

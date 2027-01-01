@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "Om den här bilden"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "Nästa bild"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "Behåll den här bilden"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "Visa inte igen"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "Nytt Filer-fönster"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "Komprimera"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "Kopiera som sökväg"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "Flytta hit objekt"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "Travar"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Större symboler"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Mindre symboler"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "Förvald symbolstorlek"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Visa gömda filer"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "Manuellt"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "Ändringsdatum"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "Senast öppnad"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "Datum tillagd"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "Datum skapad"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "Taggar"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "Program"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "Byt bakgrundsbild …"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "Hem"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "Visa webbsida"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "Visa licens"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "Filer kan inte öppnas eftersom byo-apps inte körs"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "Onlinebilder är inte tillgängliga"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "Bilden sparades bland dina bilder"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "Ingen app som kan öppna filen är installerad"

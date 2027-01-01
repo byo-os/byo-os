@@ -6,6 +6,7 @@ use std::path::Path;
 use byo::Prop;
 use byo_kit::linked::{self, COMPUTERS, Device, Linked, SHELL};
 use byo_kit::props::get;
+use byo_kit::tr;
 
 pub use crate::pty::There;
 
@@ -40,7 +41,7 @@ impl There {
     pub fn new(id: &str, linked: &Linked) -> Self {
         let mut there = Self {
             id: id.to_owned(),
-            name: "Device".to_owned(),
+            name: tr!("Device").to_owned(),
             icon: linked::icon_of(""),
         };
         there.learn(linked);
@@ -98,7 +99,7 @@ impl There {
             ]
             .map(str::to_owned)
             .to_vec()),
-            false => Err(format!("Couldn’t connect to “{}”.", self.name)),
+            false => Err(tr!("Couldn’t connect to “{name}”.", name = self.name)),
         }
     }
 }

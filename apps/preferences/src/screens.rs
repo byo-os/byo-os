@@ -11,9 +11,10 @@ use byo::Command;
 use byo::Prop;
 use byo::screens::{Place, Screen, Screens, Wanted, settle};
 use byo_kit::alert::{Alert, Answer};
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{tr, trc, trn};
 
 use crate::display::{self, Real};
 use crate::parts::{button, card, card_with_note, plain_row, row, select, wide_row};
@@ -149,10 +150,11 @@ fn mode_name(mode: &str) -> String {
 /// How many colors there are with so many bits
 fn depth_name(bits: u32) -> String {
     match bits {
-        24 | 32 => "Millions".to_owned(),
+        // Translators: How many colors there are
+        24 | 32 => tr!("Millions").to_owned(),
         16 => "65,536".to_owned(),
         15 => "32,768".to_owned(),
-        1 => "Black and White".to_owned(),
+        1 => tr!("Black and White").to_owned(),
         bits => (1_u64 << bits.min(32)).to_string(),
     }
 }
@@ -247,14 +249,14 @@ impl Displays {
         if self.has_several() {
             let is_arranged = self.arranged().len() > 1;
             let (title, note) = match is_arranged {
-                true => ("Arrangement", "Drag displays to arrange them"),
-                false => ("Displays", ""),
+                true => (tr!("Arrangement"), tr!("Drag displays to arrange them")),
+                false => (tr!("Displays"), ""),
             };
             card_with_note("screens", title, note, page, |page| {
                 if is_arranged {
                     plain_row("screens-all", page, |page| self.draw_canvas(page));
                 }
-                row("screens-main-r", "Main display", "", page, |page| {
+                row("screens-main-r", tr!("Main display"), "", page, |page| {
                     let options: Vec<String> = (self.places.iter())
                         .map(|(key, _)| format!("{key}={}", self.name(key)))
                         .collect();
@@ -263,11 +265,15 @@ impl Displays {
                 });
                 row(
                     "windows-spaces-r",
-                    "Workspaces",
-                    "Shared ones switch on all displays at once",
+                    tr!("Workspaces"),
+                    tr!("Shared ones switch on all displays at once"),
                     page,
                     |page| {
-                        let options = "separate=Separate\ntogether=Shared";
+                        let options = &options(&[
+                            // Translators: Each display has its own workspaces; the other choice is “Shared”
+                            ("separate", tr!("Separate")),
+                            ("together", trc!("one for all displays", "Shared")),
+                        ]);
                         let value = match self.spaces.as_str() {
                             "together" => "together",
                             _ => "separate",
@@ -276,14 +282,15 @@ impl Displays {
                     },
                 );
                 if self.manager.is_some() {
-                    let note = "Shows the number and name of each display on it";
+                    let note = tr!("Shows the number and name of each display on it");
                     row(
                         "screens-identify-r",
-                        "Display numbers",
+                        tr!("Display numbers"),
                         note,
                         page,
                         |page| {
-                            button("screens-identify", "Identify", "default", page);
+                            // Translators: The button that shows on each display which one it is
+                            button("screens-identify", tr!("Identify"), "default", page);
                         },
                     );
                 }
@@ -291,31 +298,43 @@ impl Displays {
         }
         if self.known.iter().any(|s| s.is_window) {
             card("screens-windows", "", page, |page| {
-                let note = "Each display is a window. Close it to remove the display.";
-                row("screens-add-r", "Display windows", note, page, |page| {
-                    button("screens-add", "Add Display", "default", page);
-                });
+                let note = tr!("Each display is a window. Close it to remove the display.");
+                row(
+                    "screens-add-r",
+                    tr!("Display windows"),
+                    note,
+                    page,
+                    |page| {
+                        button("screens-add", tr!("Add Display"), "default", page);
+                    },
+                );
             });
         }
     }
 
     /// Whether each is a phone or not
     pub fn draw_devices(&self, settings: &Settings, page: &mut Page) {
-        let options = "auto=Automatic\nphone=Phone\ndesktop=Desktop";
+        let options = &options(&[
+            ("auto", tr!("Automatic")),
+            ("phone", tr!("Phone")),
+            ("desktop", trc!("computer", "Desktop")),
+        ]);
         if !self.has_several() {
             let key = self.places.first().map_or("", |(key, _)| key);
             let device = self.device(key, settings);
-            let note = "Phones have a home screen, and apps that fill the screen";
+            let note = tr!("Phones have a home screen, and apps that fill the screen");
             card("device", "", page, |page| {
-                row("device-r", "Use as", note, page, |page| {
+                row("device-r", tr!("Use as"), note, page, |page| {
                     select(&format!("opt-{DEVICE}"), options, &device, page);
                 });
             });
             self.draw_orientations(settings, page);
             return;
         }
-        let note = "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays.";
-        card_with_note("device", "Use as", note, page, |page| {
+        let note = tr!(
+            "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+        );
+        card_with_note("device", tr!("Use as"), note, page, |page| {
             for (i, (key, _)) in self.places.iter().enumerate() {
                 let id = match i {
                     0 => "device-r".to_owned(),
@@ -332,7 +351,13 @@ impl Displays {
 
     /// Which way up phones are
     fn draw_orientations(&self, settings: &Settings, page: &mut Page) {
-        let options = "auto=Automatic\nportrait=Portrait\nlandscape=Landscape";
+        let options = &options(&[
+            ("auto", tr!("Automatic")),
+            // Translators: The screen is higher than wide
+            ("portrait", tr!("Portrait")),
+            // Translators: The screen is wider than high
+            ("landscape", tr!("Landscape")),
+        ]);
         let phones: Vec<&str> = (self.places.iter().map(|(key, _)| key.as_str()))
             .filter(|key| self.is_phone(key))
             .collect();
@@ -349,8 +374,8 @@ impl Displays {
                     Some(_) => "portrait",
                 };
                 let label = match phones.len() {
-                    1 => "Orientation".to_owned(),
-                    _ => format!("Orientation of {}", self.name(key)),
+                    1 => tr!("Orientation").to_owned(),
+                    _ => tr!("Orientation of {display}", display = self.name(key)),
                 };
                 row(&format!("turn-{key}-r"), &label, "", page, |page| {
                     select(&format!("screen-turn-{key}"), options, value, page);
@@ -361,7 +386,11 @@ impl Displays {
 
     fn name(&self, key: &str) -> &str {
         let name = self.screen(key).map_or("", |s| s.name.as_str());
-        if name.is_empty() { "Display" } else { name }
+        if name.is_empty() {
+            tr!("Display")
+        } else {
+            name
+        }
     }
 
     fn draw_canvas(&self, page: &mut Page) {
@@ -430,13 +459,13 @@ impl Displays {
                 _ => "off",
             };
             let note = match value {
-                "on" => "Bright parts of videos and pictures are brighter than white",
-                "auto" => "Used while there is a video or picture that has it",
-                _ => "Bright parts of videos and pictures aren’t brighter than white",
+                "on" => tr!("Bright parts of videos and pictures are brighter than white"),
+                "auto" => tr!("Used while there is a video or picture that has it"),
+                _ => tr!("Bright parts of videos and pictures aren’t brighter than white"),
             };
             let label = match self.has_several() {
-                true => format!("High dynamic range on {}", self.name(key)),
-                false => "High dynamic range".to_owned(),
+                true => tr!("High dynamic range on {display}", display = self.name(key)),
+                false => tr!("High dynamic range").to_owned(),
             };
             let row_id = match i {
                 0 => "display-hdr-r".to_owned(),
@@ -447,7 +476,16 @@ impl Displays {
                 false => format!("opt-{HDR}"),
             };
             row(&row_id, &label, note, page, |page| {
-                select(&id, "auto=Automatic\non=On\noff=Off", value, page);
+                select(
+                    &id,
+                    &options(&[
+                        ("auto", tr!("Automatic")),
+                        ("on", tr!("On")),
+                        ("off", tr!("Off")),
+                    ]),
+                    value,
+                    page,
+                );
             });
         }
     }
@@ -482,15 +520,21 @@ impl Displays {
                 }
                 let chosen = own.and_then(|w| w.mode.as_deref());
                 let chosen = chosen.filter(|_| mode != best).map_or(AUTO, |_| mode);
-                row(&row_id("mode"), &label("Resolution"), "", page, |page| {
-                    select(&format!("screen-mode-{key}"), &options, chosen, page);
-                });
+                row(
+                    &row_id("mode"),
+                    &label(tr!("Resolution")),
+                    "",
+                    page,
+                    |page| {
+                        select(&format!("screen-mode-{key}"), &options, chosen, page);
+                    },
+                );
             }
             if let (Some(depth), true) = (screen.depth, screen.depths.len() > 1) {
                 let options = screen.depths.iter();
                 let options: Vec<_> = options.map(|d| format!("{d}={}", depth_name(*d))).collect();
                 let id = format!("screen-depth-{key}");
-                row(&row_id("depth"), &label("Colors"), "", page, |page| {
+                row(&row_id("depth"), &label(tr!("Colors")), "", page, |page| {
                     select(&id, &options.join("\n"), &depth.to_string(), page);
                 });
             }
@@ -679,13 +723,16 @@ impl Displays {
                 store(&all, settings, out);
                 // A monitor may not show what it has promised.
                 let mut page = Page::new(());
-                let text = format!(
-                    "The previous resolution will be restored in {SECONDS} seconds unless you keep the new one."
+                let text = trn!(
+                    "The previous resolution will be restored in {count} second unless you keep the new one.",
+                    "The previous resolution will be restored in {count} seconds unless you keep the new one.",
+                    SECONDS
                 );
-                Alert::new("Keep This Resolution?")
+                Alert::new(tr!("Keep This Resolution?"))
                     .text(&text)
-                    .button("keep", "Keep")
-                    .button("cancel", "Restore")
+                    // Translators: The button that keeps the new settings of displays, instead of restoring the old ones
+                    .button("keep", tr!("Keep"))
+                    .button("cancel", trc!("settings", "Restore"))
                     .parent("settings")
                     .put(KEEP, &mut page);
                 let delay = [val("delay", (SECONDS * 1000).to_string())];

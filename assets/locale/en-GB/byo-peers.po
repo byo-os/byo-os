@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "This was cancelled on the other device."
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "You’re the only organiser. Make someone else an organiser first."

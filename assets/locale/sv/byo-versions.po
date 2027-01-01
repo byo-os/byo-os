@@ -1,0 +1,232 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "Det är inte en fil."
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "en okänd upphovsperson"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} – versioner"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "Versioner"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "Bläddra bland versioner"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "Återställ en kopia"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "Återställ"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "Endast den senaste {count} versionen visas."
+msgstr[1] "Endast de senaste {count} versionerna visas."
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "Nuvarande version"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "Inte incheckad"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "Ingen beskrivning"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "Nytt namn, tidigare ”{name}”"
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state}, tidigare ”{name}”"
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "Inga ändringar av innehållet"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "Ändringarna i filen kan inte visas."
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "Filen raderades i den här versionen."
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "Alla objekt i mappen är nya."
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "Ändringar sedan senaste incheckningen"
+
+#. A noun: what was changed in a file
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "Ändringar"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "Rad {number}"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "{count} rad till visas inte"
+msgstr[1] "{count} rader till visas inte"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "Ingen markering"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "Inga ändringar"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "Alla ändringar i ”{name}” är incheckade."
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "Inga versioner"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "”{name}” har inte checkats in än."
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "Versioner är inte tillgängliga"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "Filen har ändrats under tiden. Försök igen."
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Du har inte behörighet att ändra mappen."
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "Skivan är skrivskyddad."
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "Det finns inte tillräckligt med utrymme på skivan."
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "Mappen finns inte längre."
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "Filen kan inte sparas: {error}"
+
+#. The state of a file that differs from the last version
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "Ändrad"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "Spåras inte"
+
+#. The state of a file
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "Nytt namn"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Deleted"
+msgstr "Raderad"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Added"
+msgstr "Tillagd"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "Konflikt"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "Objektet är inte versionshanterat."
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "{app} är inte installerat."
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "{app} {version} eller senare krävs."
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "Mappen tillhör en annan användare, så Git litar inte på den."
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "Det tar för lång tid att läsa in versionshistoriken."
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "Versionen är för stor för att visas."
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "Versionens innehåll lagras på en server, inte på den här datorn."
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "Versionshistoriken kan inte läsas."
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "Vill du ersätta ”{name}” med en tidigare version?"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "Versionen av {author} från {day} ersätter den nuvarande, och ändringar i den som inte har checkats in går förlorade. Du kan inte ångra den här åtgärden."
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "Versionen av {author} från {day} ersätter den nuvarande, som finns kvar i versionshistoriken."
+
+#. The file is as it was in an older version
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "Återställd"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "Sparades som ”{name}”"
+
+#~ msgid "Deleted"
+#~ msgstr "Raderade"
+
+#~ msgid "Added"
+#~ msgstr "Tillagd"

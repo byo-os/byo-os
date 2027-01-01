@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 
 use byo::pty::Size;
 use byo_kit::page::cut;
+use byo_kit::tr;
 use byo_kit::uri::encode_part as encode;
 use serde_json::{Map, Value, json};
 
@@ -171,7 +172,7 @@ fn details(value: &Value) -> Details {
     let has_ended = !State::parse(state["Status"].as_str().unwrap_or_default()).is_up();
     let mut error = text(state, "Error");
     if error.is_empty() && has_ended && state["OOMKilled"].as_bool() == Some(true) {
-        error = "Ended because it ran out of memory".to_owned();
+        error = tr!("Ended because it ran out of memory").to_owned();
     }
     Details {
         id: text(value, "Id"),
@@ -284,7 +285,7 @@ fn problem(status: u16, body: &[u8]) -> Error {
         None => String::from_utf8_lossy(body).trim().to_owned(),
     };
     match &*message {
-        "" => Error::new(format!("The engine returned error {status}.")),
+        "" => Error::new(tr!("The engine returned error {status}.", status)),
         message => Error::new(cut(&shown(message), 400)),
     }
 }
@@ -409,7 +410,7 @@ impl Docker {
             return Err(problem(status, &body));
         }
         let value: Value = serde_json::from_slice(&body)
-            .map_err(|_| Error::new("This socket doesn’t belong to a container engine."))?;
+            .map_err(|_| Error::new(tr!("This socket doesn’t belong to a container engine.")))?;
         let of = |name: &str| value[name].as_str().and_then(numbers);
         let newest = of("ApiVersion").unwrap_or(NEWEST).min(NEWEST);
         let version = newest.max(of("MinAPIVersion").unwrap_or(newest));
@@ -444,7 +445,7 @@ impl Docker {
             return Ok(Value::Null);
         }
         serde_json::from_slice(&body)
-            .map_err(|_| Error::new("The engine’s response couldn’t be read."))
+            .map_err(|_| Error::new(tr!("The engine’s response couldn’t be read.")))
     }
 
     fn get(&self, path: &str) -> Result<Value> {
@@ -701,7 +702,7 @@ impl Backend for Docker {
             let end = own.get(&format!("/exec/{name}/json")).unwrap_or_default();
             // What shells return if there is no such program
             let why = matches!(end["ExitCode"].as_i64(), Some(126 | 127))
-                .then(|| "This container has no shell.".to_owned());
+                .then(|| tr!("This container has no shell.").to_owned());
             tell(Output::Ended(why));
         });
 

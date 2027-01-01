@@ -1,0 +1,629 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. A picture can be cut to any shape
+#: apps/photos/src/crop.rs
+msgid "Freeform"
+msgstr "Довільно"
+
+#: apps/photos/src/crop.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Початкові пропорції"
+
+#: apps/photos/src/crop.rs
+msgid "Square"
+msgstr "Квадрат"
+
+#: apps/photos/src/decode.rs
+msgid "The file no longer exists."
+msgstr "Файлу більше не існує."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be read: {error}"
+msgstr "Не вдалося прочитати файл: {error}"
+
+#: apps/photos/src/decode.rs
+msgid "The item isn’t a file."
+msgstr "Елемент не є файлом."
+
+#: apps/photos/src/decode.rs
+msgid "The file is too large."
+msgstr "Файл завеликий."
+
+#: apps/photos/src/decode.rs
+msgid "You don’t have permission to open the file."
+msgstr "У вас немає дозволу відкрити файл."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be converted."
+msgstr "Не вдалося конвертувати файл."
+
+#: apps/photos/src/decode.rs
+msgid "This image format isn’t supported."
+msgstr "Цей формат зображень не підтримується."
+
+#: apps/photos/src/decode.rs
+msgid "Install FFmpeg to edit images of this format."
+msgstr "Установіть FFmpeg, щоб редагувати зображення цього формату."
+
+#: apps/photos/src/draw.rs
+msgid "Add to Album"
+msgstr "Додати до альбому"
+
+#: apps/photos/src/draw.rs
+msgid "New Album"
+msgstr "Новий альбом"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Add Folder…"
+msgstr "Додати папку…"
+
+#: apps/photos/src/draw.rs
+msgctxt "menu"
+msgid "Photo"
+msgstr "Фото"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/edit.rs
+msgid "Revert to Original"
+msgstr "Повернути оригінал"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Додати в обране"
+
+#: apps/photos/src/draw.rs
+msgid "Remove from Album"
+msgstr "Прибрати з альбому"
+
+#: apps/photos/src/draw.rs
+msgid "Show in Maps"
+msgstr "Показати в Картах"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Years"
+msgstr "Роки"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Months"
+msgstr "Місяці"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Days"
+msgstr "Дні"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "All Photos"
+msgstr "Усі фото"
+
+#: apps/photos/src/draw.rs
+msgid "Play Slideshow"
+msgstr "Відтворити слайд-шоу"
+
+#: apps/photos/src/draw.rs
+msgid "Delete Album"
+msgstr "Видалити альбом"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Photos"
+msgstr "Фото"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Remove from Favorites"
+msgstr "Прибрати з обраного"
+
+#: apps/photos/src/draw.rs
+msgid "Group By"
+msgstr "Групувати за"
+
+#: apps/photos/src/draw.rs
+msgid "Import Selected"
+msgstr "Імпортувати вибрані"
+
+#: apps/photos/src/draw.rs
+msgid "Import All New Items"
+msgstr "Імпортувати всі нові"
+
+#: apps/photos/src/draw.rs
+msgid "Import {count} New Item"
+msgid_plural "Import {count} New Items"
+msgstr[0] "Імпортувати {count} новий елемент"
+msgstr[1] "Імпортувати {count} нові елементи"
+msgstr[2] "Імпортувати {count} нових елементів"
+
+#: apps/photos/src/draw.rs
+msgid "Info"
+msgstr "Інформація"
+
+#: apps/photos/src/draw.rs
+msgid "Albums"
+msgstr "Альбоми"
+
+#: apps/photos/src/draw.rs
+msgid "Video"
+msgstr "Відео"
+
+#. On a photo of a memory card that is in the library already
+#: apps/photos/src/draw.rs
+msgid "Imported"
+msgstr "Імпортовані"
+
+#: apps/photos/src/draw.rs
+msgid "Dimensions"
+msgstr "Розміри"
+
+#: apps/photos/src/draw.rs
+msgid "Duration"
+msgstr "Тривалість"
+
+#: apps/photos/src/draw.rs
+msgid "Camera"
+msgstr "Камера"
+
+#: apps/photos/src/draw.rs
+msgid "Lens"
+msgstr "Об’єктив"
+
+#: apps/photos/src/draw.rs
+msgctxt "time"
+msgid "Exposure"
+msgstr "Витримка"
+
+#: apps/photos/src/draw.rs
+msgid "Aperture"
+msgstr "Діафрагма"
+
+#: apps/photos/src/draw.rs
+msgid "Focal length"
+msgstr "Фокусна відстань"
+
+#: apps/photos/src/draw.rs
+msgid "{length} mm"
+msgstr "{length} мм"
+
+#: apps/photos/src/draw.rs
+msgid "Location"
+msgstr "Місце"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/settings.rs
+msgid "Folders"
+msgstr "Папки"
+
+#. A tab with sliders for the light and colors of a photo
+#: apps/photos/src/edit.rs
+msgid "Adjust"
+msgstr "Корекція"
+
+#: apps/photos/src/edit.rs
+msgid "Filters"
+msgstr "Фільтри"
+
+#: apps/photos/src/edit.rs
+msgid "Crop"
+msgstr "Обрізати"
+
+#: apps/photos/src/edit.rs
+msgid "Tools"
+msgstr "Інструменти"
+
+#. The verb, on a button: improves a photo automatically
+#: apps/photos/src/edit.rs
+msgid "Enhance"
+msgstr "Покращити"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Adjustments"
+msgstr "Скинути корекцію"
+
+#: apps/photos/src/edit.rs
+msgid "Straighten"
+msgstr "Вирівняти"
+
+#: apps/photos/src/edit.rs
+msgid "Aspect ratio"
+msgstr "Співвідношення сторін"
+
+#. The verb: mirror a photo
+#: apps/photos/src/edit.rs
+msgid "Flip"
+msgstr "Віддзеркалити"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Crop"
+msgstr "Скинути обрізання"
+
+#: apps/photos/src/import.rs
+msgid "There isn’t enough free space."
+msgstr "Недостатньо вільного місця."
+
+#: apps/photos/src/import.rs
+msgid "“{name}” can’t be copied. {why}"
+msgstr "Не вдалося скопіювати «{name}». {why}"
+
+#: apps/photos/src/library.rs
+msgid "Undo Favorite"
+msgstr "Відмінити зміну обраного"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album Change"
+msgstr "Відмінити зміну альбому"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album"
+msgstr "Відмінити дію з альбомом"
+
+#: apps/photos/src/library.rs
+msgid "Undo Rename"
+msgstr "Відмінити перейменування"
+
+#: apps/photos/src/library.rs
+msgid "Undo Edit"
+msgstr "Відмінити редагування"
+
+#: apps/photos/src/library.rs
+msgid "Undo Move to Trash"
+msgstr "Відмінити переміщення у Смітник"
+
+#: apps/photos/src/library.rs
+msgid "Redo Favorite"
+msgstr "Повторити зміну обраного"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album Change"
+msgstr "Повторити зміну альбому"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album"
+msgstr "Повторити дію з альбомом"
+
+#: apps/photos/src/library.rs
+msgid "Redo Rename"
+msgstr "Повторити перейменування"
+
+#: apps/photos/src/library.rs
+msgid "Redo Edit"
+msgstr "Повторити редагування"
+
+#: apps/photos/src/library.rs
+msgid "Redo Move to Trash"
+msgstr "Повторити переміщення у Смітник"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album"
+msgstr "Альбом без назви"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album {n}"
+msgstr "Альбом без назви {n}"
+
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "Експозиція"
+
+#: apps/photos/src/look.rs
+msgid "Contrast"
+msgstr "Контраст"
+
+#: apps/photos/src/look.rs
+msgid "Highlights"
+msgstr "Світлі ділянки"
+
+#. A slider that changes how light the dark parts of a photo are
+#: apps/photos/src/look.rs
+msgid "Shadows"
+msgstr "Тіні"
+
+#: apps/photos/src/look.rs
+msgid "Saturation"
+msgstr "Насиченість"
+
+#: apps/photos/src/look.rs
+msgid "Warmth"
+msgstr "Теплота"
+
+#. A slider that makes a photo more green or more purple
+#: apps/photos/src/look.rs
+msgid "Tint"
+msgstr "Відтінок"
+
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "Оригінал"
+
+#. A filter that makes the colors of photos stronger
+#: apps/photos/src/look.rs
+msgid "Vivid"
+msgstr "Яскравий"
+
+#. A filter that makes photos more yellow
+#: apps/photos/src/look.rs
+msgid "Warm"
+msgstr "Теплий"
+
+#. A filter that makes colors more blue, the opposite of Warm
+#: apps/photos/src/look.rs
+msgid "Cool"
+msgstr "Холодний"
+
+#: apps/photos/src/look.rs
+msgctxt "photo"
+msgid "Fade"
+msgstr "Вицвілий"
+
+#. A filter for photos
+#: apps/photos/src/look.rs
+msgid "Dramatic"
+msgstr "Драматичний"
+
+#: apps/photos/src/look.rs
+msgid "Mono"
+msgstr "Чорно-білий"
+
+#. A black and white look with much contrast, as in old films
+#: apps/photos/src/look.rs
+msgid "Noir"
+msgstr "Нуар"
+
+#: apps/photos/src/look.rs
+msgid "Sepia"
+msgstr "Сепія"
+
+#. All photos and videos that there are
+#: apps/photos/src/main.rs
+msgid "Library"
+msgstr "Бібліотека"
+
+#: apps/photos/src/main.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "Змінені"
+
+#: apps/photos/src/main.rs
+msgid "Places"
+msgstr "Місця"
+
+#: apps/photos/src/main.rs
+msgid "Hide Info"
+msgstr "Сховати інформацію"
+
+#: apps/photos/src/main.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "Експорт {count} елемента…"
+msgstr[1] "Експорт {count} елементів…"
+msgstr[2] "Експорт {count} елементів…"
+
+#: apps/photos/src/main.rs
+msgid "Importing…"
+msgstr "Імпорт…"
+
+#: apps/photos/src/main.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "Завантаження фото: {done, number} із {all, number}"
+
+#: apps/photos/src/main.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "Папка «{folder}» недоступна."
+
+#: apps/photos/src/main.rs
+msgid "No Photos on This Device"
+msgstr "На цьому пристрої немає фото"
+
+#: apps/photos/src/main.rs
+msgid "Loading Photos…"
+msgstr "Завантаження фото…"
+
+#: apps/photos/src/main.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Додайте папку з фотографіями або імпортуйте їх із камери."
+
+#: apps/photos/src/main.rs
+msgid "No Photos"
+msgstr "Немає фото"
+
+#: apps/photos/src/main.rs
+msgid "No Favorites"
+msgstr "Немає обраного"
+
+#: apps/photos/src/main.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "Виберіть фото й натисніть сердечко, щоб додати його сюди."
+
+#: apps/photos/src/main.rs
+msgid "No Videos"
+msgstr "Немає відео"
+
+#: apps/photos/src/main.rs
+msgid "No Edited Photos"
+msgstr "Немає відредагованих фото"
+
+#: apps/photos/src/main.rs
+msgid "No Places"
+msgstr "Немає місць"
+
+#: apps/photos/src/main.rs
+msgid "Photos that contain a location appear here."
+msgstr "Тут з’являються фотографії, що містять дані про місце."
+
+#: apps/photos/src/main.rs
+msgid "Drag photos here to add them to this album."
+msgstr "Перетягніть сюди фотографії, щоб додати їх до цього альбому."
+
+#: apps/photos/src/main.rs
+msgid "The photos couldn’t be imported"
+msgstr "Не вдалося імпортувати фотографії"
+
+#: apps/photos/src/main.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "Імпорт {count} елемента"
+msgstr[1] "Імпорт {count} елементів"
+msgstr[2] "Імпорт {count} елементів"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be imported"
+msgstr "Деякі елементи не вдалося імпортувати"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still there. {why}"
+msgstr "«{name}» досі на місці. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "Деякі елементи не вдалося перемістити у Смітник"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "«{name}» досі у Смітнику. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be put back"
+msgstr "Деякі елементи не вдалося повернути на місце"
+
+#: apps/photos/src/main.rs
+msgid "The photo couldn’t be edited"
+msgstr "Не вдалося відредагувати фото"
+
+#: apps/photos/src/main.rs
+msgid "Save your changes to this photo?"
+msgstr "Зберегти зміни в цьому фото?"
+
+#: apps/photos/src/main.rs
+msgid "The original photo isn’t changed."
+msgstr "Оригінал фото не змінюється."
+
+#: apps/photos/src/main.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "Спробуйте ще раз за мить. Якщо це не допоможе, поверніть оригінали фотографій, які не вдалося відредагувати."
+
+#: apps/photos/src/main.rs
+msgid "Some edits aren’t finished yet"
+msgstr "Деякі зміни ще не завершено"
+
+#: apps/photos/src/main.rs
+msgid "Add a Folder to Photos"
+msgstr "Додавання папки у Фото"
+
+#: apps/photos/src/main.rs
+msgid "Choose Where to Import From"
+msgstr "Виберіть, звідки імпортувати"
+
+#: apps/photos/src/main.rs
+msgid "Choose"
+msgstr "Вибрати"
+
+#: apps/photos/src/main.rs
+msgid "Export To"
+msgstr "Експорт до"
+
+#: apps/photos/src/main.rs
+msgid "Export"
+msgstr "Експортувати"
+
+#: apps/photos/src/main.rs
+msgid "Rename this place"
+msgstr "Перейменування цього місця"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be exported"
+msgstr "Деякі елементи не вдалося експортувати"
+
+#: apps/photos/src/painter.rs
+msgid "There isn’t enough memory to edit this photo."
+msgstr "Недостатньо пам’яті, щоб редагувати це фото."
+
+#: apps/photos/src/render.rs
+msgid "The photo is too large."
+msgstr "Фото завелике."
+
+#: apps/photos/src/settings.rs
+msgid "Newest first"
+msgstr "Спочатку найновіші"
+
+#: apps/photos/src/settings.rs
+msgid "Oldest first"
+msgstr "Спочатку найстаріші"
+
+#: apps/photos/src/settings.rs
+msgid "By day"
+msgstr "За днями"
+
+#: apps/photos/src/settings.rs
+msgid "By month"
+msgstr "За місяцями"
+
+#: apps/photos/src/settings.rs
+msgid "No subfolders"
+msgstr "Без підпапок"
+
+#: apps/photos/src/settings.rs
+msgid "Sort photos"
+msgstr "Сортувати фото"
+
+#: apps/photos/src/settings.rs
+msgid "Show each slide for"
+msgstr "Показувати кожен слайд"
+
+#: apps/photos/src/settings.rs
+msgid "Organize imported photos"
+msgstr "Упорядковувати імпортовані фото"
+
+#: apps/photos/src/words.rs
+msgid "No items"
+msgstr "Немає елементів"
+
+#: apps/photos/src/words.rs
+msgid "{count} photo"
+msgid_plural "{count} photos"
+msgstr[0] "{count} фотографія"
+msgstr[1] "{count} фотографії"
+msgstr[2] "{count} фотографій"
+
+#: apps/photos/src/words.rs
+msgid "{count} video"
+msgid_plural "{count} videos"
+msgstr[0] "{count} відео"
+msgstr[1] "{count} відео"
+msgstr[2] "{count} відео"
+
+#: apps/photos/src/words.rs
+msgid "{photos, plural, one {# photo} other {# photos}}, {videos, plural, one {# video} other {# videos}}"
+msgstr "{photos, plural, one {# фотографія} few {# фотографії} many {# фотографій} other {# фотографії}}, {videos, plural, one {# відео} few {# відео} many {# відео} other {# відео}}"
+
+#: apps/photos/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} елемент"
+msgstr[1] "{count} елементи"
+msgstr[2] "{count} елементів"
+
+#. How long the light came into a camera, in seconds: “1/250 s”
+#: apps/photos/src/words.rs
+msgid "1/{part} s"
+msgstr "1/{part} с"
+
+#: apps/photos/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} с"
+
+#~ msgid "Fade"
+#~ msgstr "Вицвітання"
+
+#~ msgid "Edited"
+#~ msgstr "Змінено"

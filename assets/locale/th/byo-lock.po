@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "เข้าสู่ระบบ"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "ปลดล็อก"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/setup.rs
+msgid "PIN"
+msgstr "PIN"
+
+#: services/lock/src/draw.rs
+msgid "Use PIN"
+msgstr "ใช้ PIN"
+
+#: services/lock/src/draw.rs
+msgid "Use Pattern"
+msgstr "ใช้รูปแบบการลาก"
+
+#: services/lock/src/draw.rs
+msgid "Use Password"
+msgstr "ใช้รหัสผ่าน"
+
+#: services/lock/src/draw.rs
+msgid "Use Face"
+msgstr "ใช้ใบหน้า"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "ชื่อผู้ใช้"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "เลือกผู้ใช้"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "สลับผู้ใช้"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "ผู้ใช้อื่น…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "ซ่อนแป้นพิมพ์"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "แสดงแป้นพิมพ์"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "พักเครื่อง"
+
+#: services/lock/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "เริ่มการทำงานใหม่"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "ปิดเครื่อง"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "No camera was found."
+msgstr "ไม่พบกล้อง"
+
+#: services/lock/src/face.rs
+msgid "The face models aren’t installed."
+msgstr "ยังไม่ได้ติดตั้งโมเดลใบหน้า"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "Look at the camera."
+msgstr "มองที่กล้อง"
+
+#: services/lock/src/face.rs
+msgid "Only one person should be in front of the camera."
+msgstr "ควรมีเพียงคนเดียวอยู่หน้ากล้อง"
+
+#: services/lock/src/face.rs
+msgid "Move closer to the camera."
+msgstr "ขยับเข้าใกล้กล้องอีก"
+
+#: services/lock/src/face.rs
+msgid "It’s hard to see you. Try more light in front of you, and less behind you."
+msgstr "มองเห็นคุณได้ไม่ชัด ลองเพิ่มแสงด้านหน้าและลดแสงด้านหลัง"
+
+#: services/lock/src/face.rs
+msgid "Turn your head slowly."
+msgstr "หันศีรษะช้าๆ"
+
+#: services/lock/src/face.rs
+msgid "Your face couldn’t be recorded. Try again with more light."
+msgstr "บันทึกใบหน้าไม่ได้ ลองอีกครั้งในที่ที่สว่างกว่านี้"
+
+#: services/lock/src/fingers.rs
+msgid "Right Index Finger"
+msgstr "นิ้วชี้ขวา"
+
+#: services/lock/src/fingers.rs
+msgid "Right Thumb"
+msgstr "นิ้วโป้งขวา"
+
+#: services/lock/src/fingers.rs
+msgid "Right Middle Finger"
+msgstr "นิ้วกลางขวา"
+
+#: services/lock/src/fingers.rs
+msgid "Right Ring Finger"
+msgstr "นิ้วนางขวา"
+
+#: services/lock/src/fingers.rs
+msgid "Right Little Finger"
+msgstr "นิ้วก้อยขวา"
+
+#: services/lock/src/fingers.rs
+msgid "Left Index Finger"
+msgstr "นิ้วชี้ซ้าย"
+
+#: services/lock/src/fingers.rs
+msgid "Left Thumb"
+msgstr "นิ้วโป้งซ้าย"
+
+#: services/lock/src/fingers.rs
+msgid "Left Middle Finger"
+msgstr "นิ้วกลางซ้าย"
+
+#: services/lock/src/fingers.rs
+msgid "Left Ring Finger"
+msgstr "นิ้วนางซ้าย"
+
+#: services/lock/src/fingers.rs
+msgid "Left Little Finger"
+msgstr "นิ้วก้อยซ้าย"
+
+#: services/lock/src/fingers.rs
+#: services/lock/src/setup.rs
+msgid "No fingerprint reader was found."
+msgstr "ไม่พบเครื่องอ่านลายนิ้วมือ"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t know any fingers."
+msgstr "เครื่องอ่านลายนิ้วมือยังไม่รู้จักนิ้วใดเลย"
+
+#: services/lock/src/fingers.rs
+msgid "You aren’t allowed to use the fingerprint reader."
+msgstr "คุณไม่มีสิทธิ์ใช้เครื่องอ่านลายนิ้วมือ"
+
+#: services/lock/src/fingers.rs
+msgid "Another program is using the fingerprint reader."
+msgstr "โปรแกรมอื่นกำลังใช้เครื่องอ่านลายนิ้วมืออยู่"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t work."
+msgstr "เครื่องอ่านลายนิ้วมือไม่ทำงาน"
+
+#: services/lock/src/fingers.rs
+msgid "Try again."
+msgstr "ลองอีกครั้ง"
+
+#: services/lock/src/fingers.rs
+msgid "Swipe your finger a bit longer."
+msgstr "ปัดนิ้วให้ยาวขึ้นอีกนิด"
+
+#: services/lock/src/fingers.rs
+msgid "Put your finger on the middle of the reader."
+msgstr "วางนิ้วตรงกลางเครื่องอ่าน"
+
+#: services/lock/src/fingers.rs
+msgid "Lift your finger, then try again."
+msgstr "ยกนิ้วขึ้น แล้วลองอีกครั้ง"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader knows this finger already."
+msgstr "เครื่องอ่านลายนิ้วมือรู้จักนิ้วนี้แล้ว"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader has no space for another finger."
+msgstr "เครื่องอ่านลายนิ้วมือไม่มีที่ว่างสำหรับนิ้วอื่นแล้ว"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader was disconnected."
+msgstr "เครื่องอ่านลายนิ้วมือเลิกเชื่อมต่อแล้ว"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "เข้าสู่ระบบไม่สำเร็จ"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "เริ่มเซสชันไม่ได้"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "ล็อกหน้าจอไม่ได้"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้"
+
+#. The name of the program that locks the screen
+#: services/lock/src/main.rs
+msgctxt "noun"
+msgid "Lock"
+msgstr "หน้าจอล็อก"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect password"
+msgstr "รหัสผ่านไม่ถูกต้อง"
+
+#: services/lock/src/main.rs
+msgid "A PIN has only digits"
+msgstr "PIN มีได้เฉพาะตัวเลข"
+
+#: services/lock/src/main.rs
+msgid "Incorrect pattern"
+msgstr "รูปแบบการลากไม่ถูกต้อง"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect PIN"
+msgstr "PIN ไม่ถูกต้อง"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your password."
+msgstr "ลองหลายครั้งเกินไป ป้อนรหัสผ่านของคุณ"
+
+#. What is shown while the screen is locked. A noun
+#: services/lock/src/main.rs
+msgid "Lock Screen"
+msgstr "หน้าจอล็อก"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your PIN."
+msgstr "ลองหลายครั้งเกินไป ป้อน PIN ของคุณ"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Draw your pattern."
+msgstr "ลองหลายครั้งเกินไป ลากรูปแบบของคุณ"
+
+#: services/lock/src/main.rs
+msgid "Face not recognized"
+msgstr "จำใบหน้าไม่ได้"
+
+#: services/lock/src/main.rs
+msgid "Fingerprint not recognized"
+msgstr "จำลายนิ้วมือไม่ได้"
+
+#: services/lock/src/main.rs
+msgid "Looking for your face…"
+msgstr "กำลังมองหาใบหน้าของคุณ…"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader or your security key"
+msgstr "แตะเครื่องอ่านลายนิ้วมือหรือกุญแจความปลอดภัย"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader"
+msgstr "แตะเครื่องอ่านลายนิ้วมือ"
+
+#: services/lock/src/main.rs
+msgid "Touch your security key"
+msgstr "แตะกุญแจความปลอดภัย"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้ ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "ลองหลายครั้งเกินไป ลองอีกครั้งในภายหลัง"
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "การตรวจสอบสิทธิ์ล้มเหลว ({result})"
+
+#. What someone draws with a finger to unlock the screen
+#: services/lock/src/pattern.rs
+msgid "Pattern"
+msgstr "รูปแบบการลาก"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "ปัดขึ้นเพื่อปลดล็อก"
+
+#: services/lock/src/setup.rs
+msgid "Set PIN"
+msgstr "ตั้ง PIN"
+
+#: services/lock/src/setup.rs
+msgid "Set Pattern"
+msgstr "ตั้งรูปแบบการลาก"
+
+#: services/lock/src/setup.rs
+msgid "Add Fingerprint"
+msgstr "เพิ่มลายนิ้วมือ"
+
+#: services/lock/src/setup.rs
+msgid "Add Security Key"
+msgstr "เพิ่มกุญแจความปลอดภัย"
+
+#: services/lock/src/setup.rs
+msgid "Set Up Face Recognition"
+msgstr "ตั้งค่าการจดจำใบหน้า"
+
+#: services/lock/src/setup.rs
+msgid "It doesn’t work on this computer."
+msgstr "ใช้ไม่ได้บนคอมพิวเตอร์เครื่องนี้"
+
+#: services/lock/src/setup.rs
+msgid "This couldn’t be saved ({reason})."
+msgstr "บันทึกไม่ได้ ({reason})"
+
+#: services/lock/src/setup.rs
+msgid "Your account has no password. Set one first."
+msgstr "บัญชีของคุณไม่มีรหัสผ่าน ตั้งรหัสผ่านก่อน"
+
+#: services/lock/src/setup.rs
+msgid "The PINs don’t match. Try again."
+msgstr "PIN ไม่ตรงกัน ลองอีกครั้ง"
+
+#: services/lock/src/setup.rs
+msgid "Connect at least 4 dots."
+msgstr "ลากเชื่อมอย่างน้อย 4 จุด"
+
+#: services/lock/src/setup.rs
+msgid "The patterns don’t match. Try again."
+msgstr "รูปแบบการลากไม่ตรงกัน ลองอีกครั้ง"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Finger…"
+msgstr "เพิ่มนิ้วอื่น…"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Key…"
+msgstr "เพิ่มกุญแจอื่น…"
+
+#: services/lock/src/setup.rs
+msgid "Add Finger"
+msgstr "เพิ่มนิ้ว"
+
+#: services/lock/src/setup.rs
+msgid "Use Known Fingers"
+msgstr "ใช้นิ้วที่รู้จัก"
+
+#: services/lock/src/setup.rs
+msgid "Start"
+msgstr "เริ่ม"
+
+#: services/lock/src/setup.rs
+msgid "Enter your password to change how the screen is unlocked."
+msgstr "ป้อนรหัสผ่านเพื่อเปลี่ยนวิธีปลดล็อกหน้าจอ"
+
+#: services/lock/src/setup.rs
+msgid "Checking this computer…"
+msgstr "กำลังตรวจสอบคอมพิวเตอร์เครื่องนี้…"
+
+#: services/lock/src/setup.rs
+msgid "Choose a PIN of 4 to 16 digits."
+msgstr "เลือก PIN ที่มีตัวเลข 4 ถึง 16 หลัก"
+
+#: services/lock/src/setup.rs
+msgid "New PIN"
+msgstr "PIN ใหม่"
+
+#: services/lock/src/setup.rs
+msgid "After 5 wrong attempts, only your password unlocks the screen."
+msgstr "หลังจากลองผิด 5 ครั้ง จะปลดล็อกหน้าจอได้ด้วยรหัสผ่านเท่านั้น"
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN again."
+msgstr "ป้อน PIN อีกครั้ง"
+
+#: services/lock/src/setup.rs
+msgid "Draw a pattern that connects at least 4 dots."
+msgstr "ลากรูปแบบที่เชื่อมอย่างน้อย 4 จุด"
+
+#: services/lock/src/setup.rs
+msgid "Draw the pattern again."
+msgstr "ลากรูปแบบเดิมอีกครั้ง"
+
+#: services/lock/src/setup.rs
+msgid "Others can easily see a pattern while you draw it. A PIN is safer."
+msgstr "ผู้อื่นเห็นรูปแบบได้ง่ายขณะคุณลาก ใช้ PIN จะปลอดภัยกว่า"
+
+#: services/lock/src/setup.rs
+msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
+msgstr "{finger}: แตะเครื่องอ่านลายนิ้วมือแล้วยกนิ้วขึ้นซ้ำๆ จนกว่าจะเสร็จ"
+
+#: services/lock/src/setup.rs
+msgid "The reader knows these already: {names}"
+msgstr "นิ้วที่เครื่องอ่านรู้จักแล้ว: {names}"
+
+#: services/lock/src/setup.rs
+msgid "Finger"
+msgstr "นิ้ว"
+
+#: services/lock/src/setup.rs
+msgid "All fingers that the reader knows unlock the screen."
+msgstr "นิ้วทั้งหมดที่เครื่องอ่านรู้จักจะปลดล็อกหน้าจอได้"
+
+#: services/lock/src/setup.rs
+msgid "Connect your security key, and touch it once it blinks."
+msgstr "เชื่อมต่อกุญแจความปลอดภัย แล้วแตะเมื่อไฟกะพริบ"
+
+#: services/lock/src/setup.rs
+msgid "Whoever has this key can unlock the screen with it."
+msgstr "ใครก็ตามที่มีกุญแจนี้จะปลดล็อกหน้าจอได้"
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN of your security key."
+msgstr "ป้อน PIN ของกุญแจความปลอดภัย"
+
+#: services/lock/src/setup.rs
+msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+msgstr "กล้องจะมองใบหน้าของคุณแล้วแปลงเป็นตัวเลขที่อยู่บนคอมพิวเตอร์เครื่องนี้เท่านั้น ไม่มีการเก็บรูปภาพไว้"
+
+#: services/lock/src/setup.rs
+msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+msgstr "วิธีนี้ปลอดภัยน้อยกว่า PIN คนที่หน้าตาคล้ายคุณหรือรูปถ่ายที่ชัดเจนของคุณอาจปลดล็อกหน้าจอได้"
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your fingerprint now."
+msgstr "ตอนนี้คุณปลดล็อกหน้าจอด้วยลายนิ้วมือได้แล้ว"
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your security key now."
+msgstr "ตอนนี้คุณปลดล็อกหน้าจอด้วยกุญแจความปลอดภัยได้แล้ว"
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your face now."
+msgstr "ตอนนี้คุณปลดล็อกหน้าจอด้วยใบหน้าได้แล้ว"
+
+#. A small device to log in with, such as a YubiKey
+#: services/lock/src/tokens.rs
+msgid "Security key"
+msgstr "กุญแจความปลอดภัย"
+
+#: services/lock/src/tokens.rs
+msgid "Connect only the security key that you want to add."
+msgstr "เชื่อมต่อเฉพาะกุญแจความปลอดภัยที่คุณต้องการเพิ่ม"
+
+#: services/lock/src/tokens.rs
+msgid "This security key was added already."
+msgstr "กุญแจความปลอดภัยนี้เพิ่มไว้แล้ว"
+
+#: services/lock/src/tokens.rs
+msgid "This security key is blocked, as its PIN was wrong too often."
+msgstr "กุญแจความปลอดภัยนี้ถูกปิดกั้นเพราะป้อน PIN ผิดหลายครั้งเกินไป"
+
+#: services/lock/src/tokens.rs
+msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
+msgstr "ป้อน PIN ผิดหลายครั้งเกินไป ถอดกุญแจความปลอดภัย แล้วเชื่อมต่ออีกครั้ง"
+
+#: services/lock/src/tokens.rs
+msgid "The security key doesn’t work."
+msgstr "กุญแจความปลอดภัยไม่ทำงาน"
+
+#: services/lock/src/ways.rs
+msgid "Use only digits."
+msgstr "ใช้เฉพาะตัวเลข"
+
+#: services/lock/src/ways.rs
+msgid "Use at least 4 digits."
+msgstr "ใช้อย่างน้อย 4 หลัก"
+
+#: services/lock/src/ways.rs
+msgid "Use at most 16 digits."
+msgstr "ใช้ไม่เกิน 16 หลัก"
+
+#: services/lock/src/ways.rs
+msgid "This PIN is too easy to guess."
+msgstr "PIN นี้เดาได้ง่ายเกินไป"
+
+#~ msgid "Restart"
+#~ msgstr "เริ่มการทำงานใหม่"
+
+#~ msgid "Lock"
+#~ msgstr "ล็อก"

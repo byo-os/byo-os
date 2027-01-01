@@ -11,6 +11,7 @@ use std::sync::{Mutex, MutexGuard, TryLockError};
 use std::time::Duration;
 use std::{fs, thread};
 
+use byo_kit::tr;
 use byo_kit::{component, files, folders};
 use byo_remote_helper::VERSION;
 
@@ -201,14 +202,17 @@ impl Here {
         if cached.is_file() {
             return Ok(cached);
         }
-        let name = target.name;
+        let system = target.shown();
         // Its linker and libraries only exist there, and may not be used elsewhere.
         if target.system == "macos" && !cfg!(target_os = "macos") {
-            return Err(failed("The helper for macOS can only be built on a Mac."));
+            return Err(failed(tr!(
+                "The helper for macOS can only be built on a Mac."
+            )));
         }
         let missing = || {
-            failed(format!(
-                "Rust isn’t installed on this computer, which is needed to build the helper for {name}."
+            failed(tr!(
+                "Rust isn’t installed on this computer, which is needed to build the helper for {system}.",
+                system
             ))
         };
         let folder = Folder(self.cache.join(format!("build-{}", std::process::id())));
@@ -217,13 +221,14 @@ impl Here {
             // This makes the folders, too.
             files::store(&folder.0.join(name), content)
         });
-        written.map_err(|e| failed(format!("The source couldn’t be written: {e}.")))?;
+        written.map_err(|e| failed(tr!("The source couldn’t be written: {error}.", error = e)))?;
         let rust = self.rust(&folder.0, work)?.ok_or_else(missing)?;
         if !rust.knows(target, &folder.0, work)? {
             let Some(rustup) = &rust.rustup else {
-                return Err(failed(format!(
-                    "Rust on this computer can’t build for {name}, as its target {} isn’t installed.",
-                    target.triple
+                return Err(failed(tr!(
+                    "Rust on this computer can’t build for {system}, as its target {target} isn’t installed.",
+                    system,
+                    target = target.triple
                 )));
             };
             if !may_add {
@@ -234,9 +239,9 @@ impl Here {
             add.args(["target", "add", target.triple]);
             work.note(&format!("rustup target add {}", target.triple));
             if !work.run(add, Input::Nothing, LONG)?.is_fine() {
-                return Err(failed(format!(
-                    "The Rust target {} couldn’t be downloaded.",
-                    target.triple
+                return Err(failed(tr!(
+                    "The Rust target {target} couldn’t be downloaded.",
+                    target = target.triple
                 )));
             }
         }
@@ -248,12 +253,13 @@ impl Here {
         let built = built.join("release").join(PROGRAM);
         let data = is_fine.then(|| fs::read(built).ok()).flatten();
         let data = data.ok_or_else(|| {
-            failed(format!(
-                "The helper for {name} couldn’t be built on this computer."
+            failed(tr!(
+                "The helper for {system} couldn’t be built on this computer.",
+                system
             ))
         })?;
         files::store(&cached, data)
-            .map_err(|e| failed(format!("The helper couldn’t be saved: {e}.")))?;
+            .map_err(|e| failed(tr!("The helper couldn’t be saved: {error}.", error = e)))?;
         self.tidy();
         Ok(cached)
     }

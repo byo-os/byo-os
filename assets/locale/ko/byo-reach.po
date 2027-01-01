@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/reach/src/service.rs
+msgid "Controlling “{name}”"
+msgstr "‘{name}’ 제어 중"
+
+#. {keys} is a keyboard shortcut
+#: services/reach/src/service.rs
+msgid "{keys} to stop"
+msgstr "중단하려면 {keys}"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is controlling this device"
+msgstr "‘{device}’에서 이 기기를 제어하고 있습니다"
+
+#: services/reach/src/service.rs
+msgid "Unknown Device"
+msgstr "알 수 없는 기기"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is using the pointer and keyboard."
+msgstr "‘{device}’에서 포인터와 키보드를 사용하고 있습니다."
+
+#: services/reach/src/service.rs
+msgid "{person} is using the pointer and keyboard with “{device}”."
+msgstr "{person} 님이 ‘{device}’ 기기로 포인터와 키보드를 사용하고 있습니다."
+
+#: services/reach/src/service.rs
+msgid "Trackpad"
+msgstr "트랙패드"
+
+#: services/reach/src/service.rs
+msgid "This device is being controlled"
+msgstr "이 기기가 제어되고 있습니다"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is playing sound here"
+msgstr "‘{device}’에서 여기로 소리를 재생하고 있습니다"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is using the microphone"
+msgstr "‘{device}’에서 마이크를 사용하고 있습니다"
+
+#: services/reach/src/sound/mod.rs
+msgid "This device isn’t known."
+msgstr "알 수 없는 기기입니다."
+
+#: services/reach/src/sound/mod.rs
+msgid "Too many devices are connected for sound."
+msgstr "소리를 위해 연결된 기기가 너무 많습니다."
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound may use a lot of data, and this network is metered."
+msgstr "소리는 데이터를 많이 사용할 수 있으며, 이 네트워크는 데이터 통신 연결입니다."
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound isn’t playing on “{name}”"
+msgstr "‘{name}’에서 소리가 재생되지 않습니다"
+
+#: services/reach/src/sound/mod.rs
+msgid "The microphone of “{name}” isn’t available"
+msgstr "‘{name}’의 마이크를 사용할 수 없습니다"
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire couldn’t be started."
+msgstr "PipeWire를 시작할 수 없습니다."
+
+#: services/reach/src/sound/mod.rs
+msgid "It was stopped there."
+msgstr "해당 기기에서 중단했습니다."
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire can’t send sound to other devices, here or there."
+msgstr "두 기기 중 하나의 PipeWire에서 다른 기기로 소리를 보낼 수 없습니다."
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire has ended."
+msgstr "PipeWire가 종료되었습니다."
+
+#: services/reach/src/sound/mod.rs
+msgid "The connection was lost."
+msgstr "연결이 끊어졌습니다."
+
+#: services/reach/src/sound/mod.rs
+msgid "Allow “{name}” to use the microphone?"
+msgstr "‘{name}’에서 마이크를 사용하도록 허용하겠습니까?"
+
+#: services/reach/src/sound/mod.rs
+msgid "It hears everything around this device until you stop it in the menu bar."
+msgstr "메뉴 막대에서 중단할 때까지 이 기기 주변의 모든 소리를 들을 수 있습니다."
+
+#: services/reach/src/sound/run.rs
+msgid "Sound can only be shared between computers with Linux."
+msgstr "소리는 Linux를 사용하는 컴퓨터 간에만 공유할 수 있습니다."
+
+#: services/reach/src/sound/run.rs
+msgid "Sharing sound needs PipeWire, which isn’t installed."
+msgstr "소리를 공유하려면 PipeWire가 필요하지만 설치되어 있지 않습니다."

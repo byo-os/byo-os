@@ -2,6 +2,9 @@
 
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, cut, flag_if};
+use byo_kit::{tr, trn};
+
+use crate::words;
 
 /// Nothing else can be there: the orchestrator doesn't let apps have it.
 const ON_TOP: &str = "2147483647";
@@ -72,7 +75,7 @@ pub fn overlay(root: &str, card: &str, page: &mut Page, inside: impl FnOnce(&mut
     let props = [
         val(
             "class",
-            "@container absolute left-0 top-0 w-full h-full flex items-center justify-center p-4 \
+            "@container dir-auto absolute left-0 top-0 w-full h-full flex items-center justify-center p-4 \
              bg-black/40 pointer-events-auto",
         ),
         val("order", ON_TOP),
@@ -96,9 +99,15 @@ pub fn question(of: &Question, page: &mut Page) {
     let number = of.number;
     overlay(&root(number), &format!("card-{number}"), page, |page| {
         picture(of, page);
-        let title = format!("Allow “{}” to {}?", cut(&of.name, 60), of.question);
+        let title = match of.change {
+            Some(_) => tr!(
+                "Allow “{name}” to change your firewall rules?",
+                name = cut(&of.name, 60)
+            ),
+            None => words::title(&cut(&of.name, 60), of.question),
+        };
         page.text(&format!("title-{number}"), &title, TITLE);
-        page.text(&format!("note-{number}"), of.note, NOTE);
+        page.text(&format!("note-{number}"), words::known(of.note), NOTE);
         if !of.code.is_empty() {
             page.text(
                 &format!("code-{number}"),
@@ -116,8 +125,7 @@ pub fn question(of: &Question, page: &mut Page) {
         buttons(of, page);
         let more = match of.more {
             0 => String::new(),
-            1 => "1 more request".to_owned(),
-            n => format!("{n} more requests"),
+            n => trn!("{count} more request", "{count} more requests", n),
         };
         // An empty text would still be as high as a line.
         let class = if of.more == 0 { "hidden" } else { "" };
@@ -131,21 +139,29 @@ pub fn question(of: &Question, page: &mut Page) {
 fn rules(number: u32, of: &Change, page: &mut Page) {
     for (i, warning) in of.warnings.iter().enumerate() {
         let class = "w-full text-sm text-warning text-center";
-        page.text(&format!("warning-{number}-{i}"), warning, class);
+        page.text(
+            &format!("warning-{number}-{i}"),
+            words::known(warning),
+            class,
+        );
     }
     // There can be many, and the buttons have to stay on the screen.
     let outside = "w-full max-h-56 shrink-0 rounded-card bg-surface border border-line";
     let inside = "flex-col gap-1 p-3";
     page.scroll(&format!("rules-{number}"), outside, inside, |page| {
-        for (name, title, lines) in [
-            ("added", "Add", &of.added),
-            ("removed", "Remove", &of.removed),
-        ] {
+        let titles = [
+            trn!("Add {count} rule", "Add {count} rules", of.added.len()),
+            trn!(
+                "Remove {count} rule",
+                "Remove {count} rules",
+                of.removed.len()
+            ),
+        ];
+        let all = [("added", &of.added), ("removed", &of.removed)];
+        for ((name, lines), title) in all.into_iter().zip(titles) {
             if !lines.is_empty() {
                 let class = "w-full text-xs font-semibold text-fg-muted";
-                let count = lines.len();
-                let rules = if count == 1 { "rule" } else { "rules" };
-                let title = format!("{title} {count} {rules}");
+
                 page.text(&format!("{name}-{number}"), &title, class);
             }
             for (i, line) in lines.iter().enumerate() {
@@ -157,7 +173,7 @@ fn rules(number: u32, of: &Change, page: &mut Page) {
             let class = "w-full text-xs text-fg";
             page.text(
                 &format!("moved-{number}"),
-                "Change the order of rules",
+                tr!("Change the order of rules"),
                 class,
             );
         }
@@ -189,9 +205,9 @@ pub fn row(labels: &[&str], text_scale: f32) -> Option<(&'static str, &'static s
 fn buttons(of: &Question, page: &mut Page) {
     // None of them is the one that Enter means, as someone may be writing just now.
     let answers = [
-        ("deny", "Don’t Allow", true),
-        ("once", "Allow Once", of.change.is_none()),
-        ("allow", "Allow", !of.is_once),
+        ("deny", tr!("Don’t Allow"), true),
+        ("once", tr!("Allow Once"), of.change.is_none()),
+        ("allow", tr!("Allow"), !of.is_once),
     ];
     let answers: Vec<_> = answers.into_iter().filter(|a| a.2).collect();
     let labels: Vec<_> = answers.iter().map(|a| a.1).collect();

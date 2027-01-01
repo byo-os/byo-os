@@ -12,10 +12,13 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use super::{APP, App, Ask, Kind, Row, Running, Sheet};
 use crate::guard::What;
-use crate::model::{Disk, Format, Health, Lock, Part as Piece, Place, Scheme, Volume, label_of};
+use crate::model::{
+    Disk, Format, Health, Lock, Part as Piece, Place, Scheme, Taken, Volume, label_of,
+};
 use crate::plan::Plan;
 use crate::words;
 use crate::work::Trouble;
@@ -28,42 +31,49 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub static MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("open-image", "Open Disk Image…", "Ctrl+O"),
-            ("save-image", "New Image From Selection…", "Ctrl+N"),
+            ("open-image", tr_later!("Open Disk Image…"), "Ctrl+O"),
+            (
+                "save-image",
+                tr_later!("New Image From Selection…"),
+                "Ctrl+N",
+            ),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Disk",
+        trc_later!("menu", "Disk"),
         &[
-            ("mount", "Mount", "Ctrl+M"),
-            ("unlock", "Unlock…", ""),
-            ("eject", "Eject", "Ctrl+E"),
+            // Translators: The verb: makes what is on a disk available
+            ("mount", tr_later!("Mount"), "Ctrl+M"),
+            ("unlock", tr_later!("Unlock…"), ""),
+            ("eject", tr_later!("Eject"), "Ctrl+E"),
             LINE,
-            ("check", "First Aid", ""),
-            ("rename", "Rename…", ""),
+            // Translators: Checks and repairs a disk, as in Disk Utility of macOS
+            ("check", tr_later!("First Aid"), ""),
+            ("rename", tr_later!("Rename…"), ""),
             LINE,
-            ("partition", "Partition", ""),
-            ("erase", "Erase…", "Ctrl+Shift+E"),
-            ("restore", "Restore From Image…", ""),
+            // Translators: The verb: divides a disk into partitions
+            ("partition", tr_later!("Partition"), ""),
+            ("erase", tr_later!("Erase…"), "Ctrl+Shift+E"),
+            ("restore", tr_later!("Restore From Image…"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("refresh", "Refresh", "Ctrl+R"),
+            ("refresh", tr_later!("Refresh"), "Ctrl+R"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
 ];
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Disk Utility"),
+        val("title", tr!("Disk Utility")),
         val("app-id", APP),
         val("width", "900"),
         val("height", "600"),
@@ -76,7 +86,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", "Disk Utility");
+                split::phone_bar(page, "w", tr!("Disk Utility"));
                 page.view("side-space", "w-full desktop:h-safe-top shrink-0", |_| ());
                 let around = [
                     val("class", "w-full flex-1 min-h-0 flex-col"),
@@ -176,7 +186,7 @@ fn side(app: &mut App, page: &mut Page) {
                 props.push(val("label", name(disk.title())));
                 props.push(val("icon", icon_of(disk)));
                 if disk.can_eject && !disk.is_system {
-                    props.push(val("action", "Eject"));
+                    props.push(val("action", tr!("Eject")));
                     props.push(val("action-icon", "sf:eject fd:media-eject"));
                 }
             }
@@ -215,7 +225,11 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if app.is_narrow() && !app.is_empty() {
-        all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(button(
+            "back",
+            "sf:chevron.left fd:go-previous",
+            tr!("Back"),
+        ));
     }
     // The first one is where it is, the others show parts of it or the same again.
     let volume = app.volume().filter(|_| app.trouble.is_none());
@@ -224,31 +238,43 @@ fn bar(app: &App) -> Vec<Part> {
     all.push(titles::item("w", path, &title, ""));
     let locked = app.volume().is_some_and(|v| v.lock == Lock::Locked);
     all.push(match (locked, app.is_mounted()) {
-        (true, _) => button("unlock", "sf:lock.open fd:changes-allow", "Unlock"),
-        (_, true) => button("mount", "sf:eject fd:media-eject", "Unmount"),
-        _ => button("mount", "sf:arrow.down.to.line fd:media-mount", "Mount"),
+        (true, _) => button("unlock", "sf:lock.open fd:changes-allow", tr!("Unlock")),
+        (_, true) => button("mount", "sf:eject fd:media-eject", tr!("Unmount")),
+        _ => button(
+            "mount",
+            "sf:arrow.down.to.line fd:media-mount",
+            // Translators: The verb: makes what is on a disk available
+            tr!("Mount"),
+        ),
     });
     all.push(button(
         "check",
         "sf:stethoscope fd:tools-check-spelling",
-        "First Aid",
+        // Translators: Checks and repairs a disk, as in Disk Utility of macOS
+        tr!("First Aid"),
     ));
-    all.push(button("partition", "sf:chart.pie fd:gparted", "Partition"));
-    all.push(button("erase", "sf:eraser fd:edit-clear-all", "Erase"));
+    all.push(button(
+        "partition",
+        "sf:chart.pie fd:gparted",
+        // Translators: The verb: divides a disk into partitions
+        tr!("Partition"),
+    ));
+    all.push(button("erase", "sf:eraser fd:edit-clear-all", tr!("Erase")));
     all.push(button(
         "restore",
         "sf:arrow.counterclockwise fd:document-revert",
-        "Restore",
+        // Translators: Writes a disk image to a disk, which replaces everything on it
+        tr!("Restore"),
     ));
     all
 }
 
 fn menus(app: &App) -> Vec<Part> {
     let label = |name: &str, usual: &'static str| match name {
-        "mount" if app.is_mounted() => "Unmount",
+        "mount" if app.is_mounted() => tr!("Unmount"),
         _ => usual,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = label(name, item.label);
         item.disable(!app.can_act(name));
@@ -272,7 +298,8 @@ fn stage(app: &App) -> Vec<Part> {
     let volume = app.volume();
     all.push(head(disk, volume));
     if disk.health == Health::Failing {
-        let note = "This disk is failing. Copy your files to another disk, then replace this disk.";
+        let note =
+            tr!("This disk is failing. Copy your files to another disk, then replace this disk.");
         all.push(text("failing", note, "text-sm text-danger w-full shrink-0"));
     }
     match volume {
@@ -326,11 +353,11 @@ fn nothing(app: &App) -> Part {
                 page.view(id, MIDDLE, |page| app.installer.shown().draw("", page));
             });
         }
-        Some(Trouble::Failed(why)) => Empty::new("The disks couldn’t be read")
+        Some(Trouble::Failed(why)) => Empty::new(tr!("The disks couldn’t be read"))
             .note(cut(why, 400))
-            .button("do-again", "Try Again", "primary"),
-        _ if !app.is_known => Empty::line("Loading…"),
-        _ => Empty::new("No Disks"),
+            .button("do-again", tr!("Try Again"), "primary"),
+        _ if !app.is_known => Empty::line(tr!("Loading…")),
+        _ => Empty::new(tr!("No Disks")),
     };
     empty.part("nothing")
 }
@@ -355,7 +382,7 @@ fn progress(id: u64, running: &Running) -> Part {
                     page.put("progress-bar", "progress-bar", &props);
                 });
                 if running.can_stop {
-                    let mut props = vec![val("label", "Cancel")];
+                    let mut props = vec![val("label", tr!("Cancel"))];
                     flag_if(&mut props, "disabled", running.is_stopping);
                     page.put("button", &format!("stop-{id}"), &props);
                 }
@@ -374,7 +401,10 @@ fn head(disk: &Disk, volume: Option<&Volume>) -> Part {
         Some(volume) => {
             about.push(formats::bytes(volume.size));
             about.extend(format_shown(volume));
-            about.push(format!("on {}", name(disk.title())));
+            about.push(
+                // Translators: which disk a volume is on
+                tr!("on {disk}", disk = name(disk.title())),
+            );
         }
         None => {
             about.push(formats::bytes(disk.size));
@@ -383,7 +413,7 @@ fn head(disk: &Disk, volume: Option<&Volume>) -> Part {
         }
     }
     let is_system = volume.map_or(disk.is_system, |v| v.is_system);
-    let used_by = volume.map_or("", |v| &*v.taken);
+    let taken = volume.map_or(Taken::No, |v| v.taken);
     Part::new("view", "head", |id, page| {
         page.view(id, "w-full shrink-0 flex-row items-center gap-4", |page| {
             let icon = [
@@ -397,10 +427,13 @@ fn head(disk: &Disk, volume: Option<&Volume>) -> Part {
                 page.text("head-name", &name(title), class);
                 let class = "text-sm text-fg-muted w-full";
                 page.text("head-about", &about.join(" · "), class);
-                let note = match (is_system, used_by) {
-                    (true, _) => "In use by the system. It can’t be erased.".to_owned(),
-                    (_, "") => return,
-                    (_, by) => format!("In use by {by}."),
+                let note = match (is_system, taken) {
+                    (true, _) => tr!("In use by the system. It can’t be erased.").to_owned(),
+                    (_, Taken::No) => return,
+                    (_, taken) => tr!(
+                        "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}.",
+                        by = taken.key()
+                    ),
                 };
                 page.text("head-note", &note, "text-xs text-fg-muted w-full");
             });
@@ -410,9 +443,9 @@ fn head(disk: &Disk, volume: Option<&Volume>) -> Part {
 
 fn format_shown(volume: &Volume) -> Option<String> {
     let label = match volume.lock {
-        Lock::Locked => "Encrypted".to_owned(),
-        Lock::Unlocked if volume.format.is_empty() => "Encrypted".to_owned(),
-        Lock::Unlocked => format!("{}, encrypted", label_of(&volume.format)),
+        Lock::Locked => tr!("Encrypted").to_owned(),
+        Lock::Unlocked if volume.format.is_empty() => tr!("Encrypted").to_owned(),
+        Lock::Unlocked => tr!("{format}, encrypted", format = label_of(&volume.format)),
         Lock::None => label_of(&volume.format).to_owned(),
     };
     (!label.is_empty()).then_some(label)
@@ -423,8 +456,8 @@ fn shares(disk: &Disk, chosen: Option<Option<usize>>) -> Option<Part> {
     let parts = disk.parts();
     if parts.is_empty() {
         let note = match disk.scheme {
-            Some(_) => "There is no space for partitions on this disk.",
-            None => "This disk is empty or has an unknown format. Erase the disk to use it.",
+            Some(_) => tr!("There is no space for partitions on this disk."),
+            None => tr!("This disk is empty or has an unknown format. Erase the disk to use it."),
         };
         return Some(text(
             "parts-note",
@@ -440,7 +473,7 @@ fn shares(disk: &Disk, chosen: Option<Option<usize>>) -> Option<Part> {
             Piece::Volume(volume) => {
                 format!("p{i}={amount} auto {}, {size}", name(volume.title()))
             }
-            Piece::Free { .. } => format!("p{i}={amount} gray Free space, {size}"),
+            Piece::Free { .. } => format!("p{i}={amount} gray {}, {size}", tr!("Free space")),
         }
     };
     let options: Vec<_> = parts.iter().enumerate().map(option).collect();
@@ -464,8 +497,11 @@ fn fullness(volume: &Volume) -> Option<Part> {
     let used = volume.used?;
     let free = volume.size.saturating_sub(used);
     let options = format!(
-        "used={used} blue Used, {}\nfree={free} gray Available, {}",
+        "used={used} blue {}, {}\nfree={free} gray {}, {}",
+        // Translators: Space on a disk that isn’t free
+        tr!("Used"),
         formats::bytes(used),
+        tr!("Available"),
         formats::bytes(free)
     );
     let props = [
@@ -487,7 +523,7 @@ fn facts(all: &[Fact]) -> Part {
             for (i, (label, value)) in all.iter().enumerate() {
                 let id = format!("fact-{i}");
                 form::row(&id, label, "", page, |page| {
-                    let class = "text-sm text-fg-muted text-right";
+                    let class = "text-sm text-fg-muted text-end";
                     page.text(&format!("{id}-value"), &cut(value, 200), class);
                 });
             }
@@ -497,33 +533,34 @@ fn facts(all: &[Fact]) -> Part {
 
 fn about_disk(disk: &Disk) -> Vec<Fact<'_>> {
     let kind = match disk.is_solid {
-        Some(true) => "Solid-state drive",
-        Some(false) => "Hard disk drive",
+        Some(true) => tr!("Solid-state drive"),
+        Some(false) => tr!("Hard disk drive"),
         None => "",
     };
     let health = match disk.health {
-        Health::Unknown => "Not available",
-        Health::Good => "Verified",
-        Health::Failing => "Failing",
+        Health::Unknown => tr!("Not available"),
+        // Translators: The disk says that it is in good health
+        Health::Good => trc!("disk", "Verified"),
+        // Translators: The state of a disk that will soon stop working
+        Health::Failing => tr!("Failing"),
     };
     let count = disk.partitions().len();
     let mut all = vec![
-        ("Capacity", formats::bytes(disk.size)),
-        ("Partition map", words::scheme(disk).to_owned()),
-        ("Partitions", count.to_string()),
-        ("Type", kind.to_owned()),
-        ("Connection", disk.bus.clone()),
-        ("SMART status", health.to_owned()),
+        (tr!("Capacity"), formats::bytes(disk.size)),
+        (tr!("Partition map"), words::scheme(disk).to_owned()),
+        (tr!("Partitions"), count.to_string()),
+        // Translators: The kind of disk; not the verb
+        (tr!("Type"), kind.to_owned()),
+        (tr!("Connection"), disk.bus.clone()),
     ];
-    // Images have none.
-    if disk.place == Place::Image {
-        all.retain(|(label, _)| *label != "SMART status");
-        all.push(("File", name(&disk.image)));
-    }
+    all.push(match disk.place {
+        Place::Image => (tr!("File"), name(&disk.image)),
+        _ => (tr!("SMART status"), health.to_owned()),
+    });
     let more = disk.facts.iter();
     all.extend(more.map(|(label, value)| (label.as_str(), value.clone())));
-    all.push(("Device", disk.device.clone()));
-    all.push(("Serial number", name(&disk.serial)));
+    all.push((tr!("Device"), disk.device.clone()));
+    all.push((tr!("Serial number"), name(&disk.serial)));
     all.retain(|(_, value)| !value.is_empty());
     all
 }
@@ -531,20 +568,23 @@ fn about_disk(disk: &Disk) -> Vec<Fact<'_>> {
 fn about_volume(disk: &Disk, volume: &Volume) -> Vec<Fact<'static>> {
     let mounts: Vec<_> = volume.mounts.iter().map(|m| name(m)).collect();
     let mount = match (volume.can_mount, mounts.is_empty()) {
-        (true, true) => "Not mounted".to_owned(),
+        (true, true) => tr!("Not mounted").to_owned(),
         _ => mounts.join(", "),
     };
     let size = |bytes: Option<u64>| bytes.map(formats::bytes).unwrap_or_default();
     let free = volume.used.map(|used| volume.size.saturating_sub(used));
     let mut all = vec![
-        ("Mount point", mount),
-        ("Format", format_shown(volume).unwrap_or_default()),
-        ("Type", volume.kind.clone()),
-        ("Capacity", formats::bytes(volume.size)),
-        ("Used", size(volume.used)),
-        ("Available", size(free)),
-        ("Disk", name(disk.title())),
-        ("Device", volume.device.clone()),
+        (tr!("Mount point"), mount),
+        (
+            trc!("file system", "Format"),
+            format_shown(volume).unwrap_or_default(),
+        ),
+        (tr!("Type"), volume.kind.clone()),
+        (tr!("Capacity"), formats::bytes(volume.size)),
+        (tr!("Used"), size(volume.used)),
+        (tr!("Available"), size(free)),
+        (tr!("Disk"), name(disk.title())),
+        (tr!("Device"), volume.device.clone()),
         ("UUID", volume.content_uuid.clone()),
     ];
     all.retain(|(_, value)| !value.is_empty());
@@ -565,7 +605,7 @@ fn planning(plan: &Plan, chosen: Option<usize>) -> Vec<Part> {
     let parts = disk.parts();
     match chosen.and_then(|i| parts.get(i)) {
         None => {
-            let note = "Select a partition or free space to change it.";
+            let note = tr!("Select a partition or free space to change it.");
             all.push(text(
                 "part-note",
                 note,
@@ -576,8 +616,8 @@ fn planning(plan: &Plan, chosen: Option<usize>) -> Vec<Part> {
     }
     if !plan.changes.is_empty() {
         all.push(Part::new("form-group", "plan", |id, page| {
-            let note = "Nothing is changed until you choose Apply.";
-            form::card_with_note(id, "Planned changes", note, page, |page| {
+            let note = tr!("Nothing is changed until you choose Apply.");
+            form::card_with_note(id, tr!("Planned changes"), note, page, |page| {
                 for (i, change) in plan.changes.iter().enumerate() {
                     form::plain_row(&format!("change-{i}"), page, |page| {
                         let line = format!("{}. {}", i + 1, words::planned(change));
@@ -592,14 +632,14 @@ fn planning(plan: &Plan, chosen: Option<usize>) -> Vec<Part> {
         page.view(id, "w-full shrink-0 flex-row gap-2", |page| {
             button(
                 "do-plan-undo",
-                "Undo Last Change",
+                tr!("Undo Last Change"),
                 "default",
                 has_changes,
                 page,
             );
             page.view("plan-gap", "flex-1", |_| ());
-            button("do-plan-cancel", "Cancel", "default", true, page);
-            button("do-plan-apply", "Apply", "primary", has_changes, page);
+            button("do-plan-cancel", tr!("Cancel"), "default", true, page);
+            button("do-plan-apply", tr!("Apply"), "primary", has_changes, page);
         });
     }));
     all
@@ -610,9 +650,9 @@ fn chosen_part(plan: &Plan, part: &Piece) -> Part {
     Part::new("form-group", "part", |id, page| {
         form::card(id, "", page, |page| match part {
             Piece::Free { .. } => {
-                form::row("part-free", "Free space", &size, page, |page| {
+                form::row("part-free", tr!("Free space"), &size, page, |page| {
                     let can = !plan.preview().has_extended;
-                    button("do-part-add", "Add Partition…", "default", can, page);
+                    button("do-part-add", tr!("Add Partition…"), "default", can, page);
                 });
             }
             Piece::Volume(volume) => {
@@ -628,8 +668,20 @@ fn chosen_part(plan: &Plan, part: &Piece) -> Part {
                 }
                 form::row("part-volume", &name(volume.title()), &note, page, |page| {
                     page.view("part-buttons", "flex-row gap-2", |page| {
-                        button("do-part-resize", "Resize…", "default", sizes.is_ok(), page);
-                        button("do-part-delete", "Delete", "default", deleted.is_ok(), page);
+                        button(
+                            "do-part-resize",
+                            tr!("Resize…"),
+                            "default",
+                            sizes.is_ok(),
+                            page,
+                        );
+                        button(
+                            "do-part-delete",
+                            tr!("Delete"),
+                            "default",
+                            deleted.is_ok(),
+                            page,
+                        );
                     });
                 });
             }
@@ -641,9 +693,9 @@ fn chosen_part(plan: &Plan, part: &Piece) -> Part {
 
 pub fn sheet(kind: &Kind, page: &mut Page) {
     let title = match kind {
-        Kind::Erase { volume: None, .. } => "Erase Disk",
-        Kind::Erase { .. } => "Erase Volume",
-        Kind::Add { .. } => "Add Partition",
+        Kind::Erase { volume: None, .. } => tr!("Erase Disk"),
+        Kind::Erase { .. } => tr!("Erase Volume"),
+        Kind::Add { .. } => tr!("Add Partition"),
     };
     byo_kit::page::Sheet::new(APP, title, 460).window(page, |_| ());
 }
@@ -667,12 +719,12 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
     let title = match &sheet.kind {
         Kind::Erase { disk, volume } => {
             let volume = volume.as_ref().and_then(|v| disk.volume(v));
-            format!(
-                "Erase “{}”",
-                name(volume.map_or(disk.title(), Volume::title))
+            tr!(
+                "Erase “{name}”",
+                name = name(volume.map_or(disk.title(), Volume::title))
             )
         }
-        Kind::Add { .. } => "Add Partition".to_owned(),
+        Kind::Add { .. } => tr!("Add Partition").to_owned(),
     };
     let field = |id: &str, value: &str, placeholder: &str, page: &mut Page| {
         let props = [
@@ -688,17 +740,29 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
     let formats = formats(app, &sheet.kind, sheet.scheme);
     all.push(Part::new("form-group", "sheet-form", |id, page| {
         form::card(id, "", page, |page| {
-            form::row("sheet-name", "Name", "", page, |page| {
-                field("sheet-name", &sheet.drawn_name, "Untitled", page);
+            form::row("sheet-name", tr!("Name"), "", page, |page| {
+                // Translators: The name of a volume without one
+                field(
+                    "sheet-name",
+                    &sheet.drawn_name,
+                    trc!("disk", "Untitled"),
+                    page,
+                );
             });
-            form::row("sheet-format", "Format", "", page, |page| {
-                let options = formats.iter().map(|f| format!("{}={}", f.name, f.label));
-                let options = options.collect::<Vec<_>>().join("\n");
-                form::select_as_wide("sheet-format", &options, sheet.format.name, "w-56", page);
-            });
+            form::row(
+                "sheet-format",
+                trc!("file system", "Format"),
+                "",
+                page,
+                |page| {
+                    let options = formats.iter().map(|f| format!("{}={}", f.name, f.label));
+                    let options = options.collect::<Vec<_>>().join("\n");
+                    form::select_as_wide("sheet-format", &options, sheet.format.name, "w-56", page);
+                },
+            );
             match &sheet.kind {
                 Kind::Erase { volume: None, .. } => {
-                    form::row("sheet-scheme", "Partition map", "", page, |page| {
+                    form::row("sheet-scheme", tr!("Partition map"), "", page, |page| {
                         let options = Scheme::ALL.map(|s| format!("{}={}", s.name(), s.label()));
                         let options = options.join("\n");
                         let now = sheet.scheme.name();
@@ -706,8 +770,8 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
                     });
                 }
                 Kind::Add { most, .. } => {
-                    let note = format!("Up to {}", formats::bytes(*most));
-                    form::row("sheet-size", "Size", &note, page, |page| {
+                    let note = tr!("Up to {size}", size = formats::bytes(*most));
+                    form::row("sheet-size", tr!("Size"), &note, page, |page| {
                         field("sheet-size", &sheet.drawn_size, "20 GB", page);
                     });
                 }
@@ -721,11 +785,11 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
     }
     // Another question comes after this one.
     let yes = match &sheet.kind {
-        Kind::Erase { .. } => "Continue",
-        Kind::Add { .. } => "Add",
+        Kind::Erase { .. } => tr!("Continue"),
+        Kind::Add { .. } => tr!("Add"),
     };
     let actions = Actions::new()
-        .cancel("sheet-cancel", "Cancel")
+        .cancel("sheet-cancel", tr!("Cancel"))
         .confirm("sheet-yes", yes);
     vec![Dialog::new("sheet-dialog", &title, actions).part(all)]
 }
@@ -748,15 +812,15 @@ pub fn ask(ask: &Ask, problem: &str, page: &mut Page) {
                 _ => alert.danger("yes", button).with("only-people", "true"),
             }
         }
-        Ask::Unlock(volume) => Alert::new(&format!("Unlock “{}”", name(volume.title())))
-            .text(&with_problem("Enter the password of this volume."))
-            .field("", "Password")
+        Ask::Unlock(volume) => Alert::new(&tr!("Unlock “{name}”", name = name(volume.title())))
+            .text(&with_problem(tr!("Enter the password of this volume.")))
+            .field("", tr!("Password"))
             .with("purpose", "password")
-            .button("yes", "Unlock"),
-        Ask::Rename(volume) => Alert::new(&format!("Rename “{}”", name(volume.title())))
+            .button("yes", tr!("Unlock")),
+        Ask::Rename(volume) => Alert::new(&tr!("Rename “{name}”", name = name(volume.title())))
             .text(&with_problem(""))
-            .field(&volume.name, "Name")
-            .button("yes", "Rename"),
+            .field(&volume.name, tr!("Name"))
+            .button("yes", tr!("Rename")),
         Ask::Resize {
             title,
             size,
@@ -765,11 +829,11 @@ pub fn ask(ask: &Ask, problem: &str, page: &mut Page) {
             ..
         } => {
             let (least, most) = (formats::bytes(*least), formats::bytes(*most));
-            let range = format!("Enter a size from {least} to {most}.");
-            Alert::new(&format!("Resize “{}”", name(title)))
+            let range = tr!("Enter a size from {least} to {most}.", least, most);
+            Alert::new(&tr!("Resize “{name}”", name = name(title)))
                 .text(&with_problem(&range))
                 .field(&formats::bytes(*size), "20 GB")
-                .button("yes", "Resize")
+                .button("yes", tr!("Resize"))
         }
     };
     alert

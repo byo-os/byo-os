@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Black"
+msgstr "Đen"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Nothing at all. It uses the least energy."
+msgstr "Không có gì cả. Tiết kiệm điện nhất."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Clock"
+msgstr "Đồng hồ"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The time and the day, which wander around slowly."
+msgstr "Giờ và ngày, thong thả dạo quanh màn hình."
+
+#. The text that a screen saver shows. A noun
+#: libs/scenes/src/savers/basics.rs
+msgid "Message"
+msgstr "Lời nhắn"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Your own words, as letters that wave."
+msgstr "Lời của chính bạn, bằng những con chữ gợn sóng."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The pictures of a folder, or our wallpapers."
+msgstr "Hình trong một thư mục, hoặc hình nền của chúng tôi."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Into the Corner"
+msgstr "Trúng góc"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Our logo goes from edge to edge. Will it hit the corner?"
+msgstr "Logo của chúng tôi bật từ cạnh này sang cạnh kia. Liệu có trúng góc không?"
+
+#. The northern lights, a screen saver
+#: libs/scenes/src/savers/calm.rs
+msgid "Aurora"
+msgstr "Cực quang"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Northern lights above quiet mountains."
+msgstr "Ánh sáng phương Bắc trên những ngọn núi tĩnh lặng."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drift"
+msgstr "Trôi"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of soft strokes that turn with a wind nobody feels."
+msgstr "Hàng nghìn nét vẽ mềm mại xoay theo một làn gió chẳng ai cảm thấy."
+
+#. The name of a screen saver that writes this word
+#: libs/scenes/src/savers/calm.rs
+msgid "Hello"
+msgstr "Xin chào"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A friendly word in many languages, written by hand."
+msgstr "Một lời chào thân thiện bằng nhiều ngôn ngữ, viết tay."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Aquarium"
+msgstr "Bể cá"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Fish that never need to be fed."
+msgstr "Những chú cá không bao giờ cần cho ăn."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lava Lamp"
+msgstr "Đèn dung nham"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Warm wax that goes up and comes down again."
+msgstr "Sáp ấm dâng lên rồi lại từ từ chìm xuống."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City Night"
+msgstr "Thành phố về đêm"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights go on and off behind windows, and sometimes a star falls."
+msgstr "Đèn sau những ô cửa bật rồi tắt, và đôi khi có một ngôi sao rơi."
+
+#. Driving a car into the sunset
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/walls/fun.rs
+msgid "Sunset Drive"
+msgstr "Đường hoàng hôn"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A road that never ends, in a summer that never was."
+msgstr "Con đường không bao giờ kết thúc, trong một mùa hè chưa từng có."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Rainy Window"
+msgstr "Cửa sổ ngày mưa"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drops run down in front of your wallpaper."
+msgstr "Những giọt mưa chảy xuống trước hình nền của bạn."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Slime Mold"
+msgstr "Nấm nhầy"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of tiny ones that look for each other, and build roads."
+msgstr "Hàng nghìn sinh vật tí hon tìm đến nhau và xây nên những con đường."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Starfield"
+msgstr "Xuyên qua các vì sao"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Through space, with more and more speed."
+msgstr "Bay xuyên không gian, mỗi lúc một nhanh."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Tangled Lines"
+msgstr "Đường rối"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes of a few lines that leave echoes behind."
+msgstr "Những hình chỉ gồm vài nét, để lại tiếng vọng phía sau."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Curves"
+msgstr "Đường cong"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The same with bends instead of corners."
+msgstr "Cũng như vậy, nhưng uốn cong thay vì gấp góc."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Flying Logos"
+msgstr "Logo bay"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Our letters come out of the dark and fly past."
+msgstr "Các chữ cái của chúng tôi hiện ra từ bóng tối và bay vụt qua."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Soap Bubbles"
+msgstr "Bong bóng xà phòng"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bubbles float in front of your wallpaper."
+msgstr "Bong bóng lơ lửng trước hình nền của bạn."
+
+#. The name of a screen saver
+#: libs/scenes/src/savers/classics.rs
+msgid "Flurry"
+msgstr "Dải sáng"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams of light that turn around each other."
+msgstr "Những luồng sáng xoay quanh nhau."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Glyph Rain"
+msgstr "Mưa ký tự"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Green characters fall. You know the movie."
+msgstr "Ký tự màu xanh rơi xuống. Bạn biết bộ phim đó mà."
+
+#. The name of a screen saver: Conway’s Game of Life
+#: libs/scenes/src/savers/classics.rs
+msgid "Life"
+msgstr "Sự sống"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Cells that are born and die, after three simple rules."
+msgstr "Những tế bào sinh ra rồi mất đi, theo ba quy tắc đơn giản."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Strange Attractor"
+msgstr "Điểm hút kỳ lạ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Chaos with a shape, made of millions of points."
+msgstr "Hỗn loạn có hình dạng, tạo từ hàng triệu điểm."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Fireworks"
+msgstr "Pháo hoa"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Above a lake, without the noise."
+msgstr "Trên mặt hồ, và không hề ồn ào."
+
+#. A screen saver with jumping cards, as at the end of a card game
+#: libs/scenes/src/savers/classics.rs
+msgid "You Won"
+msgstr "Bạn đã thắng"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The best part of a card game, without having to play it."
+msgstr "Phần hay nhất của trò chơi bài, mà không cần phải chơi."
+
+#. The name of a screen saver with pipes
+#: libs/scenes/src/savers/depth.rs
+msgid "Plumbing"
+msgstr "Hệ thống ống nước"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Pipes that grow until there is no space left."
+msgstr "Những đường ống cứ dài ra cho đến khi hết chỗ."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick Maze"
+msgstr "Mê cung gạch"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Somebody looks for the way out. Don’t touch the gray stones."
+msgstr "Có ai đó đang tìm lối ra. Đừng chạm vào những viên đá xám."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Flower Box"
+msgstr "Hộp hoa"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "A cube that would rather be a ball, or a flower."
+msgstr "Một khối lập phương chỉ muốn làm quả bóng, hoặc bông hoa."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Solid Logo"
+msgstr "Logo khối"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Our letters in shiny metal."
+msgstr "Các chữ cái của chúng tôi bằng kim loại sáng bóng."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Checkered Ball"
+msgstr "Quả bóng ca rô"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "The ball that once showed what a home computer could do."
+msgstr "Quả bóng từng cho thấy máy tính gia đình làm được những gì."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons"
+msgstr "Dải ruy băng"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons of colored silk that fly through the dark."
+msgstr "Những dải lụa màu bay xuyên qua bóng tối."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Painted Wings"
+msgstr "Đôi cánh sắc màu"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turning sheets of color, as on the workstations of the nineties."
+msgstr "Những tấm màu xoay tròn, như trên máy trạm thập niên 90."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Winged Breakfast"
+msgstr "Bữa sáng có cánh"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "It is the most important meal of the day, and it is leaving."
+msgstr "Đó là bữa ăn quan trọng nhất trong ngày, và nó đang bay đi mất."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Counting Sheep"
+msgstr "Đếm cừu"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your computer tries to fall asleep."
+msgstr "Máy tính của bạn đang cố ngủ."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Museum of Crashes"
+msgstr "Bảo tàng sự cố"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "How computers of all times said sorry. Nothing is broken, really."
+msgstr "Máy tính mọi thời đại đã nói lời xin lỗi thế nào. Không có gì hỏng thật đâu."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand Clock"
+msgstr "Đồng hồ cát"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand falls, and becomes the time."
+msgstr "Cát rơi xuống và hóa thành giờ."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Black Hole"
+msgstr "Hố đen"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Bends light, and eats an office chair from time to time."
+msgstr "Bẻ cong ánh sáng, thỉnh thoảng lại nuốt một chiếc ghế văn phòng."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Melting Screen"
+msgstr "Màn hình tan chảy"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your wallpaper gets too warm."
+msgstr "Hình nền của bạn nóng quá rồi."
+
+#: libs/scenes/src/savers.rs
+msgctxt "screen savers"
+msgid "Basic"
+msgstr "Cơ bản"
+
+#. A group of screen savers as they were in the past
+#: libs/scenes/src/savers.rs
+msgid "Classics"
+msgstr "Cổ điển"
+
+#: libs/scenes/src/savers.rs
+msgctxt "mood"
+msgid "Calm"
+msgstr "Yên bình"
+
+#: libs/scenes/src/savers.rs
+#: libs/scenes/src/walls.rs
+msgid "Playful"
+msgstr "Vui nhộn"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Stacked Letters"
+msgstr "Chữ xếp chồng"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Neon Sign"
+msgstr "Biển đèn neon"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Blueprint"
+msgstr "Bản vẽ kỹ thuật"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Echo"
+msgstr "Tiếng vọng"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Glass Letters"
+msgstr "Chữ thủy tinh"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Terminal Prompt"
+msgstr "Dấu nhắc terminal"
+
+#. The name of an abstract wallpaper
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom"
+msgstr "Nở rộ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom, Rose"
+msgstr "Nở rộ, hồng"
+
+#. A wallpaper with long, smooth waves like those of the sea
+#: libs/scenes/src/walls/art.rs
+msgid "Swell"
+msgstr "Sóng lừng"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Swell, Sea"
+msgstr "Sóng lừng, biển"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin"
+msgstr "Lụa satin"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin, Graphite"
+msgstr "Lụa satin, than chì"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Soft Colors"
+msgstr "Màu dịu"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets"
+msgstr "Mặt cắt"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets, Ice"
+msgstr "Mặt cắt, băng"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Contour Lines"
+msgstr "Đường đồng mức"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Marbled Ink"
+msgstr "Mực vân đá"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Halftone"
+msgstr "Bán sắc"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper"
+msgstr "Giấy cắt"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper, Sage"
+msgstr "Giấy cắt, xanh xô thơm"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua"
+msgstr "Làn nước"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua, Graphite"
+msgstr "Làn nước, than chì"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Afterglow"
+msgstr "Ráng chiều"
+
+#. A wallpaper that looks like glazed ceramics
+#: libs/scenes/src/walls/art.rs
+msgid "Glazed"
+msgstr "Men gốm"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Orbits"
+msgstr "Quỹ đạo"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Green Hill"
+msgstr "Đồi xanh"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Clouds"
+msgstr "Mây"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Mirror Spheres"
+msgstr "Quả cầu gương"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Misty Ridges"
+msgstr "Rặng núi mù sương"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Dunes"
+msgstr "Cồn cát"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Northern Lights"
+msgstr "Bắc cực quang"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Ringed Planet"
+msgstr "Hành tinh có vành đai"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Good Grazing"
+msgstr "Đồng cỏ ngon lành"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sky Whale"
+msgstr "Cá voi trên trời"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Night Shift"
+msgstr "Ca đêm"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Arcade Carpet"
+msgstr "Thảm khu trò chơi"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Cup"
+msgstr "Cốc giấy"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Saturday Morning"
+msgstr "Sáng thứ Bảy"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Bath Time"
+msgstr "Giờ tắm"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Cat Among the Stars"
+msgstr "Mèo giữa các vì sao"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Somewhere Beyond Mars"
+msgstr "Đâu đó phía sau sao Hỏa"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Everything Is Fine"
+msgstr "Mọi thứ đều ổn"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Planes"
+msgstr "Máy bay giấy"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "No Connection"
+msgstr "Không có kết nối"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Windows All the Way Down"
+msgstr "Cửa sổ trong cửa sổ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sleepy Moon"
+msgstr "Mặt trăng ngái ngủ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Desktop Gray"
+msgstr "Xám màn hình nền"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Fish Scales"
+msgstr "Vảy cá"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Small Bricks"
+msgstr "Gạch nhỏ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Clover"
+msgstr "Cỏ ba lá"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Happy Machines"
+msgstr "Những cỗ máy vui vẻ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Confetti"
+msgstr "Hoa giấy"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Poppies"
+msgstr "Hoa anh túc"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Flannel"
+msgstr "Vải flannel"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tartan"
+msgstr "Vải tartan"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Castle Wall"
+msgstr "Tường lâu đài"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Zigzag"
+msgstr "Zigzag"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Argyle"
+msgstr "Ô quả trám"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Thatch"
+msgstr "Mái tranh"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Houndstooth"
+msgstr "Răng chó săn"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Rivets"
+msgstr "Đinh tán xanh"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tumbling Blocks"
+msgstr "Khối gỗ lộn nhào"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Pool Water"
+msgstr "Nước hồ bơi"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Carved Stone"
+msgstr "Đá chạm khắc"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lattice"
+msgstr "Lưới mắt cáo"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Root Weave"
+msgstr "Nền dệt"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Corduroy"
+msgstr "Vải nhung tăm"
+
+#. A wallpaper that looks like wool
+#: libs/scenes/src/walls/tiles.rs
+msgid "Knitted"
+msgstr "Đan len"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Water Drops"
+msgstr "Giọt nước"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Rice Paper"
+msgstr "Giấy gạo"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Granite"
+msgstr "Đá granit"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Brushed Slate"
+msgstr "Đá phiến chải xước"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Yellow Tabs"
+msgstr "Tab vàng"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Terrazzo"
+msgstr "Gạch terrazzo"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Waves"
+msgstr "Sóng xanh"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Ten Print"
+msgstr "Ten Print"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Round Tracks"
+msgstr "Đường ray tròn"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tiny Letters"
+msgstr "Chữ tí hon"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lost Pointers"
+msgstr "Con trỏ đi lạc"
+
+#. An adjective: abstract wallpapers
+#: libs/scenes/src/walls.rs
+msgid "Abstract"
+msgstr "Trừu tượng"
+
+#: libs/scenes/src/walls.rs
+msgid "Scenes"
+msgstr "Khung cảnh"
+
+#: libs/scenes/src/walls.rs
+msgid "Patterns"
+msgstr "Họa tiết"
+
+#~ msgid "Basic"
+#~ msgstr "Cơ bản"
+
+#~ msgid "Calm"
+#~ msgstr "Êm dịu"

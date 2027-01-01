@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "Consentire a {site} di usare la fotocamera?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "Consentire a {site} di usare il microfono?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "Consentire a {site} di usare la tua posizione?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "Consentire a {site} di mostrare notifiche?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "Consentire a {site} di usare una funzione con restrizioni?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "Messaggio di {site}"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "Accedi a {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "Uscire da questa pagina?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "Consentire a {site} di aprire un’altra app?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "Consentire a {site} di leggere gli appunti?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "Scegli un colore"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "Scegli un’ora"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "Scegli un mese"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "Scegli una settimana"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "Scegli una data"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "Questa pagina si è arrestata in modo anomalo"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "Password"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "Ciò che inserisci non è crittografato. Altre persone sulla rete possono leggerlo."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "Le modifiche apportate potrebbero non essere salvate."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "Le altre pagine non sono interessate."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "Nome utente"
+
+#. A button that stays on the page without closing it
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "Rimani"
+
+#: services/webview/src/asks.rs
+msgctxt "page"
+msgid "Leave"
+msgstr "Esci"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "Scaricato da {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "Da {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "File supportati"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "Tutti i file"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "Il motore web si è chiuso in modo imprevisto."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "Impossibile visualizzare questa pagina"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "Questo sito web reindirizza a {site}, che non può essere aperto qui."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "Cerca “{words}” sul web"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "Sito web"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "Il motore del browser ha avuto diversi arresti anomali."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "Questo indirizzo non può essere aperto qui."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "Apri link nel browser"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "Copia link"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "Salva link col nome…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "Salva immagine col nome…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "Copia immagine"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "Nessun suggerimento"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "Impara ortografia"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "Ignora ortografia"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "Seleziona il testo su cui vuoi usare Strumenti di scrittura."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "Nessun testo selezionato"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "Copia nuovo testo"
+
+#~ msgid "Leave"
+#~ msgstr "Esci"

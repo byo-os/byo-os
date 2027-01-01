@@ -1,0 +1,706 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There is nothing to send."
+msgstr "Es gibt nichts zu senden."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These files aren’t on this computer."
+msgstr "Diese Dateien sind nicht auf diesem Computer."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "The text is too long. Save it as a file first."
+msgstr "Der Text ist zu lang. Speichere ihn zuerst als Datei."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+msgid "Answer the other question first."
+msgstr "Beantworte zuerst die andere Frage."
+
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can send you files for {count} day. They go to your folder for received files."
+msgid_plural "Anyone with the link can send you files for {count} days. They go to your folder for received files."
+msgstr[0] "Alle mit dem Link können dir {count} Tag lang Dateien senden. Sie landen in deinem Ordner für empfangene Dateien."
+msgstr[1] "Alle mit dem Link können dir {count} Tage lang Dateien senden. Sie landen in deinem Ordner für empfangene Dateien."
+
+#: services/transfer/src/desk.rs
+msgid "Create a link for sending you files?"
+msgstr "Link zum Senden von Dateien an dich erstellen?"
+
+#: services/transfer/src/desk.rs
+msgid "What do you need?"
+msgstr "Was benötigst du?"
+
+#: services/transfer/src/desk.rs
+msgid "up to {count} time"
+msgid_plural "up to {count} times"
+msgstr[0] "bis zu {count} Mal"
+msgstr[1] "bis zu {count} Mal"
+
+#. {times} is such as “up to 3 times”.
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can get it for {count} day, {times}."
+msgid_plural "Anyone with the link can get it for {count} days, {times}."
+msgstr[0] "Alle mit dem Link können es {count} Tag lang laden, {times}."
+msgstr[1] "Alle mit dem Link können es {count} Tage lang laden, {times}."
+
+#: services/transfer/src/desk.rs
+msgid "You’re using mobile data."
+msgstr "Du verwendest mobile Daten."
+
+#: services/transfer/src/desk.rs
+msgid "Only in this network"
+msgstr "Nur in diesem Netzwerk"
+
+#: services/transfer/src/desk.rs
+msgid "Create Link"
+msgstr "Link erstellen"
+
+#: services/transfer/src/desk.rs
+msgid "The link couldn’t be created"
+msgstr "Der Link konnte nicht erstellt werden"
+
+#: services/transfer/src/desk.rs
+msgid "There are too many links. Stop sharing one of them first."
+msgstr "Es gibt zu viele Links. Beende zuerst das Teilen eines davon."
+
+#: services/transfer/src/desk.rs
+msgid "Files for you"
+msgstr "Dateien für dich"
+
+#: services/transfer/src/desk.rs
+msgid "Text"
+msgstr "Text"
+
+#: services/transfer/src/desk.rs
+msgid "Uploading for a link"
+msgstr "Wird für einen Link hochgeladen"
+
+#: services/transfer/src/desk.rs
+msgid "The link isn’t ready yet."
+msgstr "Der Link ist noch nicht bereit."
+
+#: services/transfer/src/desk.rs
+msgid "The link can’t be used right now"
+msgstr "Der Link kann gerade nicht verwendet werden"
+
+#: services/transfer/src/desk.rs
+msgid "The link for sending you files is ready"
+msgstr "Der Link zum Senden von Dateien an dich ist bereit"
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can send you files with a browser."
+msgstr "Wer ihn hat, kann dir mit einem Browser Dateien senden."
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can open it with a browser."
+msgstr "Wer ihn hat, kann es mit einem Browser öffnen."
+
+#: services/transfer/src/desk.rs
+msgid "It only works in this network, while this computer is on."
+msgstr "Er funktioniert nur in diesem Netzwerk und solange dieser Computer eingeschaltet ist."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/service.rs
+msgid "Copy Link"
+msgstr "Link kopieren"
+
+#: services/transfer/src/desk.rs
+msgid "Stop Sharing"
+msgstr "Nicht mehr teilen"
+
+#: services/transfer/src/desk.rs
+msgid "Someone"
+msgstr "Jemand"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "File Transfer"
+msgstr "Dateiübertragung"
+
+#: services/transfer/src/desk.rs
+msgid "Files from your link"
+msgstr "Dateien von deinem Link"
+
+#: services/transfer/src/desk.rs
+msgid "{name} sent something that couldn’t be read."
+msgstr "{name} hat etwas gesendet, das nicht gelesen werden konnte."
+
+#: services/transfer/src/links.rs
+msgid "Waiting for the server"
+msgstr "Warten auf den Server"
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for this on your server."
+msgstr "Auf deinem Server ist dafür nicht genug Platz."
+
+#: services/transfer/src/links.rs
+msgid "The link has expired."
+msgstr "Der Link ist abgelaufen."
+
+#: services/transfer/src/links.rs
+msgid "Your server refused this."
+msgstr "Dein Server hat das abgelehnt."
+
+#: services/transfer/src/links.rs
+msgid "The files are being changed. Try again once that is done."
+msgstr "Die Dateien werden gerade geändert. Versuche es erneut, wenn das abgeschlossen ist."
+
+#: services/transfer/src/links.rs
+msgid "The files don’t exist any more."
+msgstr "Die Dateien sind nicht mehr vorhanden."
+
+#: services/transfer/src/links.rs
+#: services/transfer/src/send/outgoing.rs
+msgid "The files can’t be read: {error}."
+msgstr "Die Dateien können nicht gelesen werden: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There is nothing in it that can be sent."
+msgstr "Darin ist nichts, was gesendet werden kann."
+
+#: services/transfer/src/links.rs
+msgid "This is too much for a link."
+msgstr "Das ist zu viel für einen Link."
+
+#: services/transfer/src/links.rs
+msgid "There are too many files for a link."
+msgstr "Das sind zu viele Dateien für einen Link."
+
+#: services/transfer/src/links.rs
+msgid "The files were changed. Make a new link."
+msgstr "Die Dateien wurden geändert. Erstelle einen neuen Link."
+
+#: services/transfer/src/links.rs
+msgid "The link is damaged."
+msgstr "Der Link ist beschädigt."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be read any more."
+msgstr "Die Dateien können nicht mehr gelesen werden."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be saved: {error}."
+msgstr "Die Dateien können nicht gespeichert werden: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for files that were sent to you."
+msgstr "Für Dateien, die dir gesendet wurden, ist nicht genug Speicherplatz vorhanden."
+
+#: services/transfer/src/links.rs
+msgid "Others can’t connect to this computer: {error}."
+msgstr "Andere können sich nicht mit diesem Computer verbinden: {error}."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "This device isn’t nearby any more."
+msgstr "Dieses Gerät ist nicht mehr in der Nähe."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There are too many files. Put them in a folder first."
+msgstr "Das sind zu viele Dateien. Lege sie zuerst in einen Ordner."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send to “{device}” without encryption?"
+msgstr "Unverschlüsselt an „{device}“ senden?"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Encryption is turned off in LocalSend on that device. Others in this network could read what you send."
+msgstr "In LocalSend ist die Verschlüsselung auf diesem Gerät deaktiviert. Andere in diesem Netzwerk könnten lesen, was du sendest."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send Anyway"
+msgstr "Trotzdem senden"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Nothing was sent"
+msgstr "Es wurde nichts gesendet"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}”"
+msgstr "An „{device}“"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}” with LocalSend"
+msgstr "An „{device}“ mit LocalSend"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Waiting for “{device}” to accept"
+msgstr "Warten, bis „{device}“ annimmt"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” wants a PIN"
+msgstr "„{device}“ verlangt eine PIN"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” declined."
+msgstr "„{device}“ hat abgelehnt."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Enter the PIN of “{device}”"
+msgstr "PIN von „{device}“ eingeben"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "LocalSend on that device only takes files with a PIN."
+msgstr "LocalSend auf diesem Gerät nimmt nur Dateien mit einer PIN an."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "PIN"
+msgstr "PIN"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "It comes from LocalSend on a device in this network, which can use any name. Only accept it if you expect it."
+msgstr "Das kommt von LocalSend auf einem Gerät in diesem Netzwerk, das einen beliebigen Namen verwenden kann. Nimm es nur an, wenn du es erwartest."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Accept"
+msgstr "Annehmen"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Decline"
+msgstr "Ablehnen"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "From “{device}” with LocalSend"
+msgstr "Von „{device}“ mit LocalSend"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Text from {name}"
+msgstr "Text von {name}"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Files from {name}"
+msgstr "Dateien von {name}"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The other device stopped sending."
+msgstr "Das andere Gerät hat das Senden gestoppt."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "There isn’t enough space on this computer."
+msgstr "Auf diesem Computer ist nicht genug Speicherplatz."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The files couldn’t be saved: {error}"
+msgstr "Die Dateien konnten nicht gespeichert werden: {error}"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The files couldn’t be read."
+msgstr "Die Dateien konnten nicht gelesen werden."
+
+#: services/transfer/src/localsend/send.rs
+msgid "There are no files in it."
+msgstr "Darin sind keine Dateien."
+
+#: services/transfer/src/localsend/send.rs
+msgid "LocalSend can’t send so many files at once. Compress them first."
+msgstr "LocalSend kann nicht so viele Dateien auf einmal senden. Komprimiere sie zuerst."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device is busy with other files."
+msgstr "Das andere Gerät ist mit anderen Dateien beschäftigt."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device doesn’t take anything for now."
+msgstr "Das andere Gerät nimmt derzeit nichts an."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device had a problem."
+msgstr "Auf dem anderen Gerät ist ein Problem aufgetreten."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device answered something odd."
+msgstr "Das andere Gerät hat eine ungültige Antwort gesendet."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” has changed while it was sent."
+msgstr "„{file}“ hat sich während des Sendens geändert."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” couldn’t be read."
+msgstr "„{file}“ konnte nicht gelesen werden."
+
+#: services/transfer/src/localsend/send.rs
+msgid "A file didn’t arrive as it was sent."
+msgstr "Eine Datei ist nicht so angekommen, wie sie gesendet wurde."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device couldn’t save a file."
+msgstr "Das andere Gerät konnte eine Datei nicht speichern."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device didn’t answer."
+msgstr "Das andere Gerät hat nicht geantwortet."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The connection was lost."
+msgstr "Die Verbindung wurde getrennt."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The other device wasn’t available for a week."
+msgstr "Das andere Gerät war eine Woche lang nicht verfügbar."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "There is nothing that can be sent."
+msgstr "Es gibt nichts, was gesendet werden kann."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "“{file}” doesn’t exist any more."
+msgstr "„{file}“ ist nicht mehr vorhanden."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "You don’t have permission to read “{file}”."
+msgstr "Du darfst „{file}“ nicht lesen."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The files couldn’t be saved on the other device."
+msgstr "Die Dateien konnten auf dem anderen Gerät nicht gespeichert werden."
+
+#: services/transfer/src/service.rs
+msgid "Open Link"
+msgstr "Link öffnen"
+
+#: services/transfer/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Dieses Gerät ist nicht mehr gekoppelt."
+
+#: services/transfer/src/service.rs
+msgid "It isn’t clear what these files are for."
+msgstr "Es ist nicht klar, wofür diese Dateien sind."
+
+#: services/transfer/src/service.rs
+msgid "Unknown device"
+msgstr "Unbekanntes Gerät"
+
+#: services/transfer/src/service.rs
+msgid "{name} declined."
+msgstr "{name} hat abgelehnt."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "Warten auf „{device}“, das offline ist"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for {name} to accept"
+msgstr "Warten, bis {name} annimmt"
+
+#: services/transfer/src/service.rs
+msgid "Paused on “{device}”"
+msgstr "Auf „{device}“ pausiert"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on “{device}”"
+msgstr "Auf „{device}“ ist nicht genug Speicherplatz"
+
+#: services/transfer/src/service.rs
+msgid "Paused on mobile data. Resume to use it anyway."
+msgstr "Bei mobilen Daten pausiert. Setze den Vorgang fort, um sie trotzdem zu verwenden."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”"
+msgstr "Warten auf „{device}“"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on this computer"
+msgstr "Auf diesem Computer ist nicht genug Speicherplatz"
+
+#: services/transfer/src/service.rs
+msgid "The files couldn’t be saved."
+msgstr "Die Dateien konnten nicht gespeichert werden."
+
+#: services/transfer/src/service.rs
+msgid "To {name}"
+msgstr "An {name}"
+
+#: services/transfer/src/service.rs
+msgid "From {name}"
+msgstr "Von {name}"
+
+#: services/transfer/src/service.rs
+msgid "Compare numbers with “{device}”"
+msgstr "Zahlen mit „{device}“ vergleichen"
+
+#: services/transfer/src/service.rs
+msgid "If the other device shows another number, don’t accept it there."
+msgstr "Wenn das andere Gerät andere Zahlen anzeigt, nimm dort nicht an."
+
+#: services/transfer/src/service.rs
+msgid "Cancel Sending"
+msgstr "Senden abbrechen"
+
+#: services/transfer/src/service.rs
+msgid "Link from {name}"
+msgstr "Link von {name}"
+
+#: services/transfer/src/service.rs
+msgid "{count} item couldn’t be sent."
+msgid_plural "{count} items couldn’t be sent."
+msgstr[0] "{count} Objekt konnte nicht gesendet werden."
+msgstr[1] "{count} Objekte konnten nicht gesendet werden."
+
+#: services/transfer/src/service.rs
+msgid "Guest"
+msgstr "Gast"
+
+#: services/transfer/src/service.rs
+msgid "Guest ({name})"
+msgstr "Gast ({name})"
+
+#: services/transfer/src/service.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} Objekt, {size}"
+msgstr[1] "{count} Objekte, {size}"
+
+#: services/transfer/src/service.rs
+msgid "It isn’t one of your contacts. Only accept this if the other device shows the same number."
+msgstr "Gehört nicht zu deinen Kontakten. Nimm nur an, wenn das andere Gerät dieselben Zahlen anzeigt."
+
+#: services/transfer/src/service.rs
+msgid "Sent from “{device}”."
+msgstr "Von „{device}“ gesendet."
+
+#: services/transfer/src/service.rs
+msgid "Always accept from {name}"
+msgstr "Von {name} immer annehmen"
+
+#. What was sent, on its own in a list, next to “a link” and “files”
+#: services/transfer/src/words.rs
+msgid "text"
+msgstr "Text"
+
+#: services/transfer/src/words.rs
+msgid "a link"
+msgstr "ein Link"
+
+#: services/transfer/src/words.rs
+msgid "files"
+msgstr "Dateien"
+
+#: services/transfer/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} Objekt"
+msgstr[1] "{count} Objekte"
+
+#: services/transfer/src/words.rs
+msgid "Sending text"
+msgstr "Text wird gesendet"
+
+#: services/transfer/src/words.rs
+msgid "Sending a link"
+msgstr "Link wird gesendet"
+
+#: services/transfer/src/words.rs
+msgid "Sending files"
+msgstr "Dateien werden gesendet"
+
+#: services/transfer/src/words.rs
+msgid "Sending “{name}”"
+msgstr "„{name}“ wird gesendet"
+
+#: services/transfer/src/words.rs
+msgid "Sending {count} item"
+msgid_plural "Sending {count} items"
+msgstr[0] "{count} Objekt wird gesendet"
+msgstr[1] "{count} Objekte werden gesendet"
+
+#: services/transfer/src/words.rs
+msgid "Sent text"
+msgstr "Text gesendet"
+
+#: services/transfer/src/words.rs
+msgid "Sent a link"
+msgstr "Link gesendet"
+
+#: services/transfer/src/words.rs
+msgid "Sent files"
+msgstr "Dateien gesendet"
+
+#: services/transfer/src/words.rs
+msgid "Sent “{name}”"
+msgstr "„{name}“ gesendet"
+
+#: services/transfer/src/words.rs
+msgid "Sent {count} item"
+msgid_plural "Sent {count} items"
+msgstr[0] "{count} Objekt gesendet"
+msgstr[1] "{count} Objekte gesendet"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send text"
+msgstr "Text konnte nicht gesendet werden"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send a link"
+msgstr "Link konnte nicht gesendet werden"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send files"
+msgstr "Dateien konnten nicht gesendet werden"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send “{name}”"
+msgstr "„{name}“ konnte nicht gesendet werden"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send {count} item"
+msgid_plural "Couldn’t send {count} items"
+msgstr[0] "{count} Objekt konnte nicht gesendet werden"
+msgstr[1] "{count} Objekte konnten nicht gesendet werden"
+
+#: services/transfer/src/words.rs
+msgid "Receiving text"
+msgstr "Text wird empfangen"
+
+#: services/transfer/src/words.rs
+msgid "Receiving a link"
+msgstr "Link wird empfangen"
+
+#: services/transfer/src/words.rs
+msgid "Receiving files"
+msgstr "Empfangen von Dateien"
+
+#: services/transfer/src/words.rs
+msgid "Receiving “{name}”"
+msgstr "„{name}“ wird empfangen"
+
+#: services/transfer/src/words.rs
+msgid "Receiving {count} item"
+msgid_plural "Receiving {count} items"
+msgstr[0] "{count} Objekt wird empfangen"
+msgstr[1] "{count} Objekte werden empfangen"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive text"
+msgstr "Text konnte nicht empfangen werden"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive a link"
+msgstr "Link konnte nicht empfangen werden"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive files"
+msgstr "Dateien konnten nicht empfangen werden"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive “{name}”"
+msgstr "„{name}“ konnte nicht empfangen werden"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive {count} item"
+msgid_plural "Couldn’t receive {count} items"
+msgstr[0] "{count} Objekt konnte nicht empfangen werden"
+msgstr[1] "{count} Objekte konnten nicht empfangen werden"
+
+#: services/transfer/src/words.rs
+msgid "Accept text from {from}?"
+msgstr "Text von {from} annehmen?"
+
+#: services/transfer/src/words.rs
+msgid "Accept a link from {from}?"
+msgstr "Link von {from} annehmen?"
+
+#: services/transfer/src/words.rs
+msgid "Accept files from {from}?"
+msgstr "Dateien von {from} annehmen?"
+
+#: services/transfer/src/words.rs
+msgid "Accept “{name}” from {from}?"
+msgstr "„{name}“ von {from} annehmen?"
+
+#: services/transfer/src/words.rs
+msgid "Accept {count} item from {from}?"
+msgid_plural "Accept {count} items from {from}?"
+msgstr[0] "{count} Objekt von {from} annehmen?"
+msgstr[1] "{count} Objekte von {from} annehmen?"
+
+#: services/transfer/src/words.rs
+msgid "“{name}” is in “{folder}”."
+msgstr "„{name}“ ist in „{folder}“."
+
+#: services/transfer/src/words.rs
+msgid "{count} item is in “{folder}”."
+msgid_plural "{count} items are in “{folder}”."
+msgstr[0] "{count} Objekt ist in „{folder}“."
+msgstr[1] "{count} Objekte sind in „{folder}“."
+
+#: services/transfer/src/words.rs
+msgid "The files are in “{folder}”."
+msgstr "Die Dateien sind in „{folder}“."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent “{name}” to “{folder}”."
+msgstr "{from} hat „{name}“ an „{folder}“ gesendet."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent {count} item to “{folder}”."
+msgid_plural "{from} sent {count} items to “{folder}”."
+msgstr[0] "{from} hat {count} Objekt an „{folder}“ gesendet."
+msgstr[1] "{from} hat {count} Objekte an „{folder}“ gesendet."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent files to “{folder}”."
+msgstr "{from} hat Dateien an „{folder}“ gesendet."
+
+#: services/transfer/src/words.rs
+msgid "Create a link to “{name}”?"
+msgstr "Link zu „{name}“ erstellen?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to {count} item?"
+msgid_plural "Create a link to {count} items?"
+msgstr[0] "Link zu {count} Objekt erstellen?"
+msgstr[1] "Link zu {count} Objekten erstellen?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to this text?"
+msgstr "Link zu diesem Text erstellen?"
+
+#: services/transfer/src/words.rs
+msgid "The link to “{name}” is ready"
+msgstr "Der Link zu „{name}“ ist bereit"
+
+#: services/transfer/src/words.rs
+msgid "The link to {count} item is ready"
+msgid_plural "The link to {count} items is ready"
+msgstr[0] "Der Link zu {count} Objekt ist bereit"
+msgstr[1] "Der Link zu {count} Objekten ist bereit"
+
+#: services/transfer/src/words.rs
+msgid "The link to your text is ready"
+msgstr "Der Link zu deinem Text ist bereit"
+
+#: services/transfer/src/words.rs
+msgid "“{name}”"
+msgstr "„{name}“"
+
+#: services/transfer/src/words.rs
+msgid "{count} item couldn’t be read and wasn’t sent."
+msgid_plural "{count} items couldn’t be read and weren’t sent."
+msgstr[0] "{count} Objekt konnte nicht gelesen werden und wurde nicht gesendet."
+msgstr[1] "{count} Objekte konnten nicht gelesen werden und wurden nicht gesendet."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "Das sind zu viele Dateien für einen Link."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "Das sind zu viele Dateien. Lege sie zuerst in einen Ordner."

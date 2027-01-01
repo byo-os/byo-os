@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused: {error}"
+msgstr "कनेक्शन अस्वीकार किया गया: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused."
+msgstr "कनेक्शन अस्वीकार किया गया।"
+
+#: libs/rfb/src/client.rs
+msgid "Couldn’t sign in: {error}"
+msgstr "साइन इन नहीं किया जा सका: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "Incorrect password"
+msgstr "ग़लत पासवर्ड"
+
+#: libs/rfb/src/client.rs
+msgid "The other side doesn’t use the VNC protocol."
+msgstr "दूसरी ओर VNC प्रोटोकॉल का उपयोग नहीं होता।"
+
+#: libs/rfb/src/client.rs
+msgid "The other side requires a way to sign in that isn’t supported."
+msgstr "दूसरी ओर साइन इन का ऐसा तरीक़ा ज़रूरी है जो सपोर्ट नहीं किया जाता।"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was lost: {error}"
+msgstr "कनेक्शन टूट गया: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was closed."
+msgstr "कनेक्शन बंद हो गया।"
+
+#. {error} is technical, and in English
+#: libs/rfb/src/client.rs
+msgid "The connection was closed because of invalid data: {error}"
+msgstr "अमान्य डेटा की वजह से कनेक्शन बंद किया गया: {error}"

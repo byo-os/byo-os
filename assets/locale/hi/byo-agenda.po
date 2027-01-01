@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "नया इवेंट"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "नया कैलेंडर"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "इवेंट डिलीट करें"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "दिन"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "सप्ताह"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "महीना"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "नीला"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "फ़िरोज़ी"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "हरा"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "सुनहरा"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "नारंगी"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "लाल"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "गुलाबी"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "बैंगनी"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "कैलेंडर"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "नेविगेशन"
+
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "दृश्य"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "कैलेंडर"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "इवेंट"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "Only this"
+msgstr "सिर्फ़ यह"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "This and later"
+msgstr "यह और आगे के"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "सभी"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "स्थान"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "पूरा दिन"
+
+#. A label for the date and time when the event begins
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "शुरू"
+
+#. Label of the time when an event ends
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "समाप्त"
+
+#. A label for how often the event repeats
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "दोहराव"
+
+#. A label for the date on which an event stops repeating
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "इस तारीख़ तक"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "तारीख़ या “{example}”"
+
+#. When to be reminded of an event
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "अलर्ट"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "इवेंट के दिन"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1 दिन पहले"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1 सप्ताह पहले"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "इवेंट के समय"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5 मिनट पहले"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10 मिनट पहले"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30 मिनट पहले"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1 घंटा पहले"
+
+#. A web address. The noun
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "लिंक"
+
+#: apps/agenda/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "टिप्पणियाँ"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "कोई इवेंट नहीं"
+
+#. Events of a day that there is no space for
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} और"
+msgstr[1] "{count} और"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "कैलेंडर सेवा नहीं चल रही है, या “कैलेंडर” ऐप को उसका उपयोग करने की अनुमति नहीं है।"
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "आपको यह कैलेंडर बदलने की अनुमति नहीं है।"
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "कार्रवाई पूरी नहीं की जा सकी"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "सोमवार"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "शनिवार"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "रविवार"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 मिनट"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 मिनट"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 मिनट"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 घंटा"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1½ घंटे"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 घंटे"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "डिफ़ॉल्ट दृश्य"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "सप्ताह का पहला दिन"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "नए इवेंट"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "अवधि"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "पूरे दिन वाले इवेंट के लिए नहीं"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "हर दिन"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "हर कामकाजी दिन"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "हर सप्ताह"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "हर 2 सप्ताह"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "हर महीने"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "हर साल"
+
+#~ msgid "Notes"
+#~ msgstr "नोट्स"
+
+#~ msgid "View"
+#~ msgstr "दृश्य"
+
+#~ msgid "Repeat"
+#~ msgstr "दोहराएँ"
+
+#~ msgid "Only this"
+#~ msgstr "सिर्फ़ यह"
+
+#~ msgid "Future"
+#~ msgstr "आगे के सभी"

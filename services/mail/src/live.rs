@@ -7,6 +7,7 @@ use crate::net::Trouble;
 use crate::store::{Change, FLAGS, Folder, Mail, Mailbox, Role, SEEN};
 use crate::sync::{Job, Known, Place, Said};
 use crate::work::{Event, Password, Tell, Worker};
+use byo_kit::tr;
 
 /// Mails that nobody has asked for are only fetched if they aren't older than so many seconds, or larger.
 const RECENT: i64 = 90 * 86_400;
@@ -216,9 +217,9 @@ impl Live {
         let mail = self
             .mailbox
             .mail(key)
-            .ok_or("This message no longer exists.")?;
+            .ok_or(tr!("This message no longer exists."))?;
         if mail.size > LARGEST {
-            return Err("This message is too large to display.".into());
+            return Err(tr!("This message is too large to display.").into());
         }
         if self.worker.is_none() {
             return Err(self.why());
@@ -234,12 +235,12 @@ impl Live {
     /// Why the server can't be asked
     pub fn why(&self) -> String {
         match &self.health {
-            Health::Starting | Health::Fine => "The server can’t be reached right now.".into(),
+            Health::Starting | Health::Fine => tr!("The server can’t be reached right now.").into(),
             Health::Offline(why) => why.clone(),
-            Health::Login(_) => "Incorrect user name or password.".into(),
-            Health::Certificate { .. } => "The server’s certificate isn’t trusted.".into(),
-            Health::Locked => "Your passwords are locked.".into(),
-            Health::NoPassword => "No password is saved for this account.".into(),
+            Health::Login(_) => tr!("Incorrect user name or password.").into(),
+            Health::Certificate { .. } => tr!("The server’s certificate isn’t trusted.").into(),
+            Health::Locked => tr!("Your passwords are locked.").into(),
+            Health::NoPassword => tr!("No password is saved for this account.").into(),
         }
     }
 
@@ -372,7 +373,10 @@ impl Live {
                 Some((uid, place)) => {
                     return Some((Running::Body(key), Job::Bodies(place, vec![(key, uid)])));
                 }
-                None => out.push(Outcome::Failed(key, "This message is being moved.".into())),
+                None => out.push(Outcome::Failed(
+                    key,
+                    tr!("This message is being moved.").into(),
+                )),
             }
         }
         None
@@ -572,7 +576,7 @@ impl Live {
             Some(Running::Body(key)) if self.mailbox.mail(key).is_none_or(|m| !m.has_body) => {
                 return vec![Outcome::Failed(
                     key,
-                    "This message is no longer on the server.".into(),
+                    tr!("This message is no longer on the server.").into(),
                 )];
             }
             _ => {}
@@ -589,8 +593,10 @@ impl Live {
                 let mut out: Vec<_> = lost
                     .map(|(id, _)| Outcome::Kept(id, Err(why.to_owned())))
                     .collect();
-                out.push(Outcome::Undone(format!(
-                    "The folder “{name}” couldn’t be created on the server: {why}"
+                out.push(Outcome::Undone(tr!(
+                    "The folder “{name}” couldn’t be created on the server: {reason}",
+                    name,
+                    reason = why
                 )));
                 out
             }

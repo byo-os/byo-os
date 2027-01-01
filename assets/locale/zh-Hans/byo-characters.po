@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "笑脸与情感"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "人物与身体"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "动物与自然"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "食物与饮料"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "旅行与地点"
+
+#. A group of emoji, such as sports and games
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "活动"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "物品"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "符号与标志"
+
+#. A group of emoji: flags of countries
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "旗帜"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "箭头"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "数学"
+
+#: services/characters/src/categories.rs
+msgctxt "characters"
+msgid "Currency"
+msgstr "货币"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "标点符号"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "数字"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "类字母符号"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "形状"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "星形与装饰"
+
+#. A category of characters, such as ⌘
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "技术符号"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "线条与方块"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "游戏"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "盲文"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "音标"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "组合附加符号"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "空格与不可见字符"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "最近使用"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "常用符号"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "控制字符"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "专用区"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "代理 (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "非字符"
+
+#. There is no character with this number in Unicode
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "未分配"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "大写字母"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "小写字母"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "词首大写字母"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "修饰字母"
+
+#. A kind of character, such as in an alphabet
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "字母"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "非间距标记"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "间距标记"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "包围标记"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "数字"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "字母数字"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "其他数字"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "连接标点"
+
+#. A kind of character, such as –
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "破折号"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "左括号"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "右括号"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "左引号"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "右引号"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "数学符号"
+
+#: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "货币符号"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "修饰符号"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "符号"
+
+#. The category of characters such as the space between words
+#: services/characters/src/details.rs
+msgctxt "characters"
+msgid "Space"
+msgstr "空格"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "行分隔符"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "段落分隔符"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "格式字符"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "表情符号：{group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "字符"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "在字符映射表中打开"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "黄色"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "浅色"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "中浅色"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "中等"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "中深色"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "深色"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "你的收藏会显示在此处"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "你使用过的字符会显示在此处"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "从个人收藏中移除"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "添加到个人收藏"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "肤色"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "在区块中显示"
+
+#~ msgid "Currency"
+#~ msgstr "货币"
+
+#~ msgid "Space"
+#~ msgstr "空格"

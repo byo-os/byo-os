@@ -1,5 +1,6 @@
 //! A model that writes down what it hears at once, with sherpa-onnx. That runs in a program of its own, see `sherpa.rs`.
 
+use byo_kit::{tr, tr_now};
 use std::io::BufReader;
 use std::path::PathBuf;
 use std::process::{Child, ChildStdin, Command, Stdio};
@@ -30,7 +31,7 @@ impl Running {
     fn start(mut command: Command) -> Result<Self, String> {
         command.stdin(Stdio::piped()).stdout(Stdio::piped());
         let mut child = command.spawn().map_err(|e| e.to_string())?;
-        let gone = || "The speech recognizer can’t be started.".to_owned();
+        let gone = || tr!("The speech recognizer can’t be started.").to_owned();
         let (input, output) = (child.stdin.take(), child.stdout.take());
         let (input, output) = input.zip(output).ok_or_else(gone)?;
         let (sender, lines) = mpsc::channel();
@@ -95,11 +96,12 @@ impl Live {
             // Then nothing more can come, and it can't take long to read what it said before.
             let _ = r.child.kill();
             r.lines.iter().find_map(|line| match line {
-                Line::Failed(why) => Some(why),
+                // The other process doesn’t know the language.
+                Line::Failed(why) => Some(tr_now!(&why).to_owned()),
                 _ => None,
             })
         });
-        why.unwrap_or_else(|| "The speech recognizer quit unexpectedly.".to_owned())
+        why.unwrap_or_else(|| tr!("The speech recognizer quit unexpectedly.").to_owned())
     }
 }
 

@@ -1,5 +1,6 @@
 //! A picture from a folder, and another one every hour.
 
+use byo_kit::tr;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -50,7 +51,7 @@ fn draw(ask: &Ask, all: &[PathBuf]) -> Timeline {
                     28,
                     "text-fg-faint",
                 );
-                page.text("nothing-text", "No Photos", "text-xs text-fg-muted");
+                page.text("nothing-text", tr!("No Photos"), "text-xs text-fg-muted");
             });
         });
     }
@@ -104,7 +105,7 @@ impl widgets::Provider for Provider {
         });
         let all: Vec<String> = all.collect();
         form::card("card", "", page, |page| {
-            form::row("folder-row", "Folder", "", page, |page| {
+            form::row("folder-row", tr!("Folder"), "", page, |page| {
                 form::select_as_wide(
                     "folder",
                     &all.join("\n"),

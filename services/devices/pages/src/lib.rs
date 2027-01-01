@@ -381,6 +381,11 @@ impl Pages {
         std::mem::take(&mut self.has_changed) || is_new
     }
 
+    /// The language is another one, so what is there is drawn again.
+    pub fn speak(&mut self) {
+        self.draw();
+    }
+
     /// None of our pages is there any more.
     pub fn close(&mut self) {
         self.sending = None;

@@ -1,0 +1,210 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "Vous n’êtes pas connecté à {name}. Connectez-vous à {name} dans Agents."
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name} utilise une autre version du protocole."
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name} a refusé de le faire."
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "La réponse est trop longue."
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name} s’est arrêté avant d’avoir terminé."
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "{name} n’est pas installé."
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "L’agent a quitté."
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "{name} a mis trop de temps."
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "Insérer en dessous"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "Décrivez votre modification"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "En cours…"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "Aucune faute trouvée"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "La réponse est vide"
+
+#. The verb: has mistakes in a text corrected
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "Corriger"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "Réécrire"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "Rendre concis"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "Rendre amical"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "Rendre professionnel"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "Résumer"
+
+#: services/assistant/src/prompts.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "Traduire"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "Décrire la modification"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "Ce modèle s’exécute sur des serveurs d’Ollama (ollama.com), pas sur cet ordinateur."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "Il est envoyé avec {name}, sous votre compte auprès de {company} ou du fournisseur que vous y avez configuré."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "Il est envoyé au fournisseur configuré pour {name}."
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name} s’exécute sur cet ordinateur, mais peut envoyer du texte à d’autres entreprises, selon le modèle et ses réglages."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "Il est envoyé par une connexion chiffrée."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "Il est envoyé sans chiffrement, d’autres personnes sur le réseau peuvent donc le lire."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name} ne répond pas."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "{name} n’est pas ouvert sur cet ordinateur, ou son serveur est désactivé."
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "{name} n’a aucun modèle sur cet ordinateur. Téléchargez-en d’abord un dans {name}."
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "Le modèle « {wanted} » n’est pas disponible dans {name}. Choisissez-en un autre dans Réglages."
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "Il peut envoyer du texte à d’autres entreprises, selon ses réglages."
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "Il s’exécute sur cet ordinateur."
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "Il n’a encore aucun modèle sur cet ordinateur."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "Le texte est envoyé au fournisseur configuré pour {name}."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "Le texte est envoyé à {name}."
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "Le serveur exige une clé, ce qui n’est pas encore pris en charge."
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "Le serveur a répondu avec le code {status}."
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "Cette action nécessite curl, qui n’est pas installé."
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "La réponse était vide."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "Les outils d’écriture sont désactivés."
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "Le texte que vous traduisez est envoyé à {name}."
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "Cela autorise aussi les outils d’écriture à envoyer du texte quand vous en choisissez un."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "Les outils d’écriture enverront à {name} le texte que vous sélectionnez, ou tout le texte du champ si rien n’est sélectionné."
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "Le texte n’est envoyé que lorsque vous choisissez un outil d’écriture ou traduisez quelque chose."
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "Pour le garder sur cet ordinateur, choisissez un modèle dans une app telle que Ollama ou LM Studio."
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "Envoyer du texte à {name} ?"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "Envoyer le texte"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "Utiliser {name} sur cet ordinateur"
+
+#~ msgid "Translate"
+#~ msgstr "Traduire"

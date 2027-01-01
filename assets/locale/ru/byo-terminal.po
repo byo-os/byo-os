@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "Поделиться выбранным…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "Оболочка"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "Защищенный ввод с клавиатуры"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "Крупнее"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "Мельче"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "Размер по умолчанию"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "Показать предыдущую вкладку"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "Показать следующую вкладку"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "Показать все вкладки"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "Защищенный ввод"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "Терминал"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "Новое окно на устройстве"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "Закрыть, пока работает «{one}»?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "Эта программа будет завершена."
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "Закрыть, пока работает {count} программа?"
+msgstr[1] "Закрыть, пока работают {count} программы?"
+msgstr[2] "Закрыть, пока работают {count} программ?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "Будут завершены программы: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "Сбой: {reason}. Чтобы закрыть, нажмите любую клавишу."
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "Консоль недоступна: {error}. Чтобы закрыть, нажмите любую клавишу."
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "Ожидание парольной фразы…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "Ожидание «{name}». Чтобы открыть терминал, разрешите доступ на «{name}»."
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "Подключение к «{name}»…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "Чтобы подключиться снова, нажмите Return."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "Не удалось запустить ssh: {error}."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "Не удалось запустить {name}: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "Чтобы закрыть, нажмите любую клавишу"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "Соединение с «{name}» потеряно."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "Процесс завершился с кодом {code}. Чтобы закрыть, нажмите любую клавишу."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "Процесс завершился. Чтобы закрыть, нажмите любую клавишу."
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "В терминале"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Не удалось подключиться к «{name}»."
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1 000 строк"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5 000 строк"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10 000 строк"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "Буфер прокрутки"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "Вывод, к которому можно вернуться прокруткой"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "Папка для новых окон"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "Домашняя папка"
+
+#. The program that reads commands, such as bash
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "Оболочка"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "Действует для новых вкладок"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "Подтверждать закрытие"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "Если еще работает какая-либо программа"

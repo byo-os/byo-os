@@ -1,0 +1,256 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "דיסק"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic אינו מותקן."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "הגרסה המותקנת של restic ישנה מדי. נדרשת גרסה 0.17 ואילך."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "אין גיבוי במיקום הזה."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "הגיבוי נמצא בשימוש של תוכנית אחרת."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "הסיסמה לא מתאימה לגיבוי הזה."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "אין מספיק מקום."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "הפעולה נעצרה."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "הפריט לא נמצא בגיבוי."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic נכשל."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic נכשל: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "לא ניתן לקרוא את הסיסמה"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "גיבויים"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "בעצירה…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "בהמתנה אל ״{name}״…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "בהכנה…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "בגיבוי (שלב {number} מתוך {total})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "בגיבוי…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "בהסרת גיבויים ישנים…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "בבדיקת הגיבוי…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "בהמתנה אל ״{name}״"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "״{name}״ אינו מחובר."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "בהמתנה לרשת"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "בהמתנה לרשת שאינה בתשלום לפי שימוש"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "בהמתנה למתאם המתח"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "הגיבויים האוטומטיים כבויים."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "הגיבויים מושהים."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "פריטים אחרים"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "גיבוי אל ״{name}״"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "המכשירים שלי"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "לא ניתן לקרוא את סיסמת הגיבויים."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "לא בוצע גיבוי אל ״{name}״ כבר יום"
+msgstr[1] "לא בוצע גיבוי אל ״{name}״ כבר יומיים"
+msgstr[2] "לא בוצע גיבוי אל ״{name}״ כבר {count} ימים"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "לא ניתן לגבות אל ״{name}״"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "גיבוי קודם אחד ב-״{name}״ נעלם"
+msgstr[1] "שני גיבויים קודמים ב-״{name}״ נעלמו"
+msgstr[2] "{count} גיבויים קודמים ב-״{name}״ נעלמו"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "הם נמחקו שם. במשך 30 יום ניתן לשחזר אותם במכשיר שמאחסן אותם."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "הם נמחקו על ידי משהו אחר, לא על ידי ״גיבויים״."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "המכשיר כבר לא קיים."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "ניתן לבחור את הסיסמה רק לפני הגדרת הגיבוי הראשון."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "לא ניתן לשמור את הסיסמה: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "התיקייה לא קיימת."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "הגיבויים כבר נשמרים ב-״{name}״."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "הפריט לא נמצא בגיבוי."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "שחזור קבצים"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "שחזור הקבצים שלכם"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "שחזור ״{name}״"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "האדם הזה אינו מחובר אליכם."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "כבר יש אחסון עבור ״{name}״."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "האחסון חייב להיות לפחות 1 GB."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "גיבוי"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "מטמונים"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "קובצי בנייה וחבילות"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "רכיבים שהורדו"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "משחקים מ-Steam"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "מכולות"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "מכונות וירטואליות"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "״{name}״ לא מציע אחסון למכשיר הזה."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "״{name}״ מכיל גיבוי שונה מהצפוי."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "הגיבוי ב-״{name}״ פגום."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "הסיסמה חייבת להכיל לפחות {least} תווים."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "האחסון השיב עם הקוד {status}"

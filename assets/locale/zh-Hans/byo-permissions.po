@@ -1,0 +1,259 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/permissions/src/draw.rs
+msgid "Allow “{name}” to change your firewall rules?"
+msgstr "允许“{name}”更改防火墙规则？"
+
+#: services/permissions/src/draw.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "另外 {count} 个请求"
+
+#: services/permissions/src/draw.rs
+msgid "Add {count} rule"
+msgid_plural "Add {count} rules"
+msgstr[0] "添加 {count} 条规则"
+
+#: services/permissions/src/draw.rs
+msgid "Remove {count} rule"
+msgid_plural "Remove {count} rules"
+msgstr[0] "移除 {count} 条规则"
+
+#: services/permissions/src/draw.rs
+msgid "Change the order of rules"
+msgstr "更改规则的顺序"
+
+#: services/permissions/src/helper.rs
+msgid "polkit-agent-helper-1 isn’t installed, which belongs to polkit."
+msgstr "未安装 polkit-agent-helper-1，它是 polkit 的一部分。"
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: unexpected response from polkit"
+msgstr "认证失败：polkit 返回了意外的响应"
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: polkit quit unexpectedly"
+msgstr "认证失败：polkit 意外退出"
+
+#: services/permissions/src/login.rs
+msgid "Incorrect password"
+msgstr "密码不正确"
+
+#: services/permissions/src/login.rs
+msgid "Authentication failed"
+msgstr "认证失败"
+
+#: services/permissions/src/login.rs
+msgid "Authentication is required"
+msgstr "需要认证"
+
+#: services/permissions/src/login.rs
+msgid "Authenticating…"
+msgstr "正在认证…"
+
+#: services/permissions/src/login.rs
+msgid "Enter the password for {name}."
+msgstr "输入 {name} 的密码。"
+
+#: services/permissions/src/login.rs
+msgid "Choose a user and enter their password."
+msgstr "选择一个用户并输入其密码。"
+
+#: services/permissions/src/login.rs
+msgid "Authenticate"
+msgstr "认证"
+
+#: services/permissions/src/login.rs
+msgid "Requested by an unknown program"
+msgstr "由未知程序请求"
+
+#: services/permissions/src/login.rs
+msgid "Requested by {program}"
+msgstr "由 {program} 请求"
+
+#: services/permissions/src/login.rs
+msgid "Command: {command}"
+msgstr "命令：{command}"
+
+#: services/permissions/src/login.rs
+msgid "{action}, from {vendor}"
+msgstr "{action}，来自 {vendor}"
+
+#: services/permissions/src/polkit.rs
+msgid "process {number}, which belongs to someone else or has ended"
+msgstr "进程 {number}，属于其他用户或已结束"
+
+#: services/permissions/src/words.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "它可以看到屏幕上的所有内容，包括其他应用。"
+
+#: services/permissions/src/words.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "它可以像你本人一样在其他应用中键入和点击。"
+
+#: services/permissions/src/words.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "它可以打开相机来读取二维码。它会获得二维码中的文本，但不会获得图片。"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everyone in your address books."
+msgstr "它可以读取和更改通讯录中的所有联系人。"
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "它可以读取你的所有邮件，并以你的名义发送邮件。"
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "它可以读取你的所有消息，并以你的名义发送消息。"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your reminders."
+msgstr "它可以读取和更改你的所有提醒事项。"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your events."
+msgstr "它可以读取和更改你的所有日程。"
+
+#: services/permissions/src/words.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "它可以让你在“设置”中选择的提供商改写、翻译和总结文本。"
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "密码解锁期间，它可以读取你的所有密码。"
+
+#: services/permissions/src/words.rs
+msgid "It can show notifications while you use other apps."
+msgstr "它可以在你使用其他应用时显示通知。"
+
+#: services/permissions/src/words.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "它可以在你使用其他应用时响应某些按键。"
+
+#: services/permissions/src/words.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "它可以读取你复制的内容，即使你没有粘贴。"
+
+#: services/permissions/src/words.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "它可以看到它们的名称，这可能会暴露你的位置。"
+
+#: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "它的小组件可以在你看到时立即更新。它会知道你何时查看小组件。"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "它可以读取和更改个人文件夹及其他磁盘上的所有内容。"
+
+#: services/permissions/src/words.rs
+msgid "It can send any data it has access to over the network."
+msgstr "它可以通过网络发送它有权访问的任何数据。"
+
+#: services/permissions/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "允许所有操作，包括在其他应用中键入以及查看屏幕。"
+
+#: services/permissions/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "允许在密码解锁期间读取密码。"
+
+#: services/permissions/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "允许读取或模拟你的键入和点击。"
+
+#: services/permissions/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "允许查看屏幕上的内容。"
+
+#: services/permissions/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "允许读取你复制的内容。"
+
+#: services/permissions/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "允许启动、退出或更改其他程序。"
+
+#: services/permissions/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "允许更改其他人可以连接到这台电脑上的哪些内容。"
+
+#: services/permissions/src/words.rs
+msgid "Applies to more than one program."
+msgstr "适用于多个程序。"
+
+#: services/permissions/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "桌面的某些部分可能会停止工作。"
+
+#. {question} is the rest of the sentence, such as “control other apps”
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to {question}?"
+msgstr "允许“{name}”{question}？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to see and record your screen?"
+msgstr "允许“{name}”查看和录制屏幕？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to control other apps?"
+msgstr "允许“{name}”控制其他应用？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use the camera to scan codes?"
+msgstr "允许“{name}”使用相机扫码？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your contacts?"
+msgstr "允许“{name}”使用你的联系人？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your mail?"
+msgstr "允许“{name}”使用你的邮件？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your messages?"
+msgstr "允许“{name}”使用你的消息？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your reminders?"
+msgstr "允许“{name}”使用你的提醒事项？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your calendars?"
+msgstr "允许“{name}”使用你的日历？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use Writing Tools?"
+msgstr "允许“{name}”使用写作工具？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your passwords?"
+msgstr "允许“{name}”读取你的密码？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to send you notifications?"
+msgstr "允许“{name}”向你发送通知？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use global keyboard shortcuts?"
+msgstr "允许“{name}”使用全局键盘快捷键？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your clipboard?"
+msgstr "允许“{name}”读取剪贴板？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to find nearby networks and devices?"
+msgstr "允许“{name}”查找附近的网络和设备？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "允许“{name}”知道你何时查看它的小组件？"

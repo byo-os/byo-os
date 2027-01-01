@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "系統語音"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "語音引擎已不再安裝。"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "語音引擎未傳回音訊。"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "語音引擎意外結束。"
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "找不到聲音輸出裝置。"
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "不支援音訊格式 {other}。"
+
+#. The name of the service that reads text aloud
+#: services/speech/src/service.rs
+msgctxt "reading aloud"
+msgid "Speech"
+msgstr "朗讀"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "沒有{language}的語音。"
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "無法朗讀文字"
+
+#. The title of a small panel while text is read aloud
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "正在朗讀"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "減慢"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "加快"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "停止朗讀"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "安裝語音…"
+
+#~ msgid "Speech"
+#~ msgstr "語音"

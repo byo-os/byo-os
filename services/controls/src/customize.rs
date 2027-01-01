@@ -12,6 +12,7 @@ use byo::protocol::Prop;
 use crate::bars::{Answer, Bars, COMMON, Em, Item, Out, frame, get, is_common};
 use crate::state::{Daemon, number};
 use crate::toolbar;
+use byo_kit::{tr, tr_now};
 
 const WINDOW: &str = "bars_-window";
 const DRAG: &str = "bars_-drag";
@@ -86,7 +87,7 @@ fn look_of(bars: &Bars, daemon: &Daemon, bar: &str, name: &str) -> Look {
     let props = |id: &String| Some(daemon.get(id)?.props.clone());
     let buttons = item.map(|i| bars.buttons_of(i)).unwrap_or_default();
     let label = match (common, get("label")) {
-        (Some((_, label)), _) => (*label).to_owned(),
+        (Some((_, label)), _) => tr_now!(label).to_owned(),
         (_, label) if label.is_empty() => name.to_owned(),
         (_, label) => label,
     };
@@ -208,7 +209,7 @@ impl Bars {
             held: None,
         });
         let mut window = vec![
-            Prop::val("title", "Customize Toolbar"),
+            Prop::val("title", tr!("Customize Toolbar")),
             Prop::val("width", SIZE.0.to_string()),
             Prop::val("height", SIZE.1.to_string()),
             Prop::val("min-width", "400"),
@@ -320,24 +321,26 @@ impl Bars {
             let mut gone = dialog.drawn.iter().filter(|d| !drawn.contains(d));
             gone.try_for_each(|id| em.destroy("view", id))?;
             em.patch_with("app-window", WINDOW, &[], |em| {
-                let body = "w-full h-full flex-col gap-3 p-dialog skin-window-content skin-dialog rounded-concentric \
+                let body = "w-full h-full flex-col gap-3 p-dialog skin-window-content dir-auto skin-dialog rounded-concentric \
                             overflow-clip";
                 let body = [
                     class(body),
                     Prop::val("events", "keydown,dragover"),
                     Prop::flag("focusable"),
                 ];
+                let (usual, done) = (tr!("Restore Defaults"), tr!("Done"));
+                let actions = format!("also={usual}\nconfirm={done}");
                 // It is one of our own, but still expanded like those of apps.
                 let around = [
-                    Prop::val("title", "Customize Toolbar"),
-                    Prop::val("actions", "also=Restore Defaults\nconfirm=Done"),
+                    Prop::val("title", tr!("Customize Toolbar")),
+                    Prop::val("actions", actions),
                     Prop::flag("title-in-bar"),
                     Prop::flag("fills"),
                 ];
                 em.upsert_with("view", "bars_-body", &body, |em| {
                     em.upsert_with("dialog", "bars_-dialog", &around, |em| {
                     let hint =
-                        "Drag items into the toolbar to add them, or out of it to remove them.";
+                        tr!("Drag items into the toolbar to add them, or out of it to remove them.");
                     text(em, "bars_-hint", hint, "text-sm text-fg-muted")?;
                     // Lines that are only as high as what is in them
                     let lines = [class("w-full flex-row flex-wrap items-center gap-1")];
@@ -355,7 +358,7 @@ impl Bars {
                     if !over.is_empty() {
                         let look_ = "w-full shrink-0 flex-col gap-1 pt-2 border-t border-line";
                         em.upsert_with("view", "bars_-over", &[class(look_)], |em| {
-                            let hint = "Hidden because the toolbar is too narrow";
+                            let hint = tr!("Hidden because the toolbar is too narrow");
                             text(em, "bars_-over-t", hint, "text-xs text-fg-muted")?;
                             em.upsert_with("view", "bars_-over-lines", &lines, |em| {
                                 let mut over = over.iter();
@@ -363,14 +366,14 @@ impl Bars {
                             })
                         })?;
                     }
-                    let mut usual = vec![Prop::val("label", "Restore Defaults")];
+                    let mut usual = vec![Prop::val("label", tr!("Restore Defaults"))];
                     if self.custom(&dialog.name).is_none() {
                         usual.push(Prop::flag("disabled"));
                     }
                     em.slot_push("also")?;
                     em.upsert("button", "bars_-usual", &usual)?;
                     em.pop()?;
-                    let done = [Prop::val("label", "Done"), Prop::val("variant", "primary")];
+                    let done = [Prop::val("label", tr!("Done")), Prop::val("variant", "primary")];
                     em.slot_push("confirm")?;
                     em.upsert("button", "bars_-done", &done)?;
                     em.pop()

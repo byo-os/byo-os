@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "Seçimi Paylaş…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "Kabuk"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "Güvenli Klavye Girişi"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "Daha Büyük"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "Daha Küçük"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "Varsayılan Boyut"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "Önceki Sekmeyi Göster"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "Sonraki Sekmeyi Göster"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "Tüm Sekmeleri Göster"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "Güvenli giriş"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "Yeni Pencerenin Açılacağı Yer"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "“{one}” çalışırken kapatılsın mı?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "Kapatırsanız bu program sonlanır."
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "{count} program çalışırken kapatılsın mı?"
+msgstr[1] "{count} program çalışırken kapatılsın mı?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "Kapatırsanız şu programlar sonlanır: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "Çöktü: {reason}. Kapatmak için herhangi bir tuşa basın."
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "Kullanılabilir konsol yok: {error}. Kapatmak için herhangi bir tuşa basın."
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "Parola öbeği bekleniyor…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "“{name}” bekleniyor. Terminal açmak için “{name}” üzerinde erişime izin verin."
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "“{name}” aygıtına bağlanıyor…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "Yeniden bağlanmak için Return’e basın."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "ssh başlatılamıyor: {error}."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "{name} başlatılamıyor: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "Kapatmak için herhangi bir tuşa basın"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "“{name}” ile bağlantı kesildi."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "Süreç {code} koduyla sona erdi. Kapatmak için herhangi bir tuşa basın."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "Süreç sona erdi. Kapatmak için herhangi bir tuşa basın."
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "Terminal’de"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "“{name}” aygıtına bağlanılamadı."
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1.000 satır"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5.000 satır"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10.000 satır"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "Geri kaydırma"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "Geri kaydırarak görebileceğiniz çıktı"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "Yeni pencerelerde açılacak klasör"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "Ana klasör"
+
+#. The program that reads commands, such as bash
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "Kabuk"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "Yeni sekmeler için geçerlidir"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "Kapatmadan önce onay iste"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "Bir program hâlâ çalışıyorsa"

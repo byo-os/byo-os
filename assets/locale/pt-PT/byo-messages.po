@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "Não foi possível guardar a mensagem neste dispositivo."
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "Este dispositivo ainda não está ligado a uma conta."
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "Ainda não há mais ninguém neste grupo."
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "Já não faz parte deste grupo."
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "Bloqueou {person}."
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} não faz parte dos seus contactos."
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "Esta conversa não existe."
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "A mensagem está vazia."
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "Uma mensagem pode ter até {count} ficheiro."
+msgstr[1] "Uma mensagem pode ter até {count} ficheiros."
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "Só é possível alterar as suas próprias mensagens."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "Esta mensagem já não existe."
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "Isto não pode ser uma reação."
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "Conversa antiga"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "Esta pessoa está bloqueada."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "Esta pessoa já não faz parte dos seus contactos."
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "“{device}” não a aceitou."
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "O outro dispositivo não a aceitou."
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "Não foi possível entregá-la no prazo de 30 dias."
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "A mensagem é demasiado longa. Em alternativa, envie-a como ficheiro."
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "Mensagem eliminada"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ficheiro"
+msgstr[1] "{count} ficheiros"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "Não foi possível alterar a conversa: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "Não foi possível pesquisar nas mensagens."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "“{device}” já não disponibiliza este ficheiro."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "O outro dispositivo já não disponibiliza este ficheiro."
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "{count} mensagem anterior"
+msgstr[1] "{count} mensagens anteriores"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "Conversas"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "Responder"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "Marcar como lida"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "Não é possível ler “{name}”."
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "“{name}” não é um ficheiro. Comprima as pastas para as enviar."
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "Dispositivo sem nome"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "Pessoa sem nome"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "Grupo sem nome"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "Antigo membro"

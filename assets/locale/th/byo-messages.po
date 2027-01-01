@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "บันทึกข้อความบนอุปกรณ์เครื่องนี้ไม่ได้"
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "อุปกรณ์เครื่องนี้ยังไม่ได้เชื่อมต่อกับบัญชี"
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "ยังไม่มีคนอื่นในกลุ่มนี้"
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "คุณไม่ได้อยู่ในกลุ่มนี้แล้ว"
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "คุณปิดกั้น {person} ไว้"
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} ไม่ได้อยู่ในรายชื่อติดต่อของคุณ"
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "ไม่มีการสนทนานี้"
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "ข้อความว่างเปล่า"
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "หนึ่งข้อความมีไฟล์ได้ไม่เกิน {count} ไฟล์"
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "เปลี่ยนแปลงได้เฉพาะข้อความของคุณเองเท่านั้น"
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "ไม่มีข้อความนี้แล้ว"
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "ใช้สิ่งนี้แสดงความรู้สึกไม่ได้"
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "การสนทนาเดิม"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "บุคคลนี้ถูกปิดกั้นอยู่"
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "บุคคลนี้ไม่ได้อยู่ในรายชื่อติดต่อของคุณแล้ว"
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "“{device}” ไม่รับข้อความนี้"
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "อุปกรณ์อีกเครื่องไม่รับข้อความนี้"
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "ส่งข้อความไม่ถึงภายใน 30 วัน"
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "ข้อความยาวเกินไป ส่งเป็นไฟล์แทน"
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "ลบข้อความแล้ว"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ไฟล์"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "เปลี่ยนแปลงการสนทนาไม่ได้: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "ค้นหาข้อความไม่ได้"
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "“{device}” ไม่มีไฟล์นี้ให้แล้ว"
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "อุปกรณ์อีกเครื่องไม่มีไฟล์นี้ให้แล้ว"
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "ก่อนหน้านี้ {count} ข้อความ"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "แชท"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "ตอบกลับ"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "ทำเครื่องหมายว่าอ่านแล้ว"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "อ่าน “{name}” ไม่ได้"
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "“{name}” ไม่ใช่ไฟล์ บีบอัดโฟลเดอร์เพื่อส่ง"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "อุปกรณ์ไม่มีชื่อ"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "บุคคลไม่มีชื่อ"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "กลุ่มไม่มีชื่อ"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "อดีตสมาชิก"

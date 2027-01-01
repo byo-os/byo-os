@@ -1,0 +1,335 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "历史记录"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "常用语"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "翻译"
+
+#: apps/translate/src/draw.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "翻译"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "互换语言"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "复制译文"
+
+#. Adds this to the favorites, or removes it
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "收藏"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "从历史记录中删除"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "清除历史记录…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "写作工具设置…"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "翻译"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "译文编辑器"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "显示"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language}（检测到）"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "检测语言"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "源语言"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "目标语言"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "输入文本"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "文本"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "译文"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "停止朗读"
+
+#. A button that reads the text aloud
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "朗读"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "从个人收藏中移除"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "添加到个人收藏"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "正在翻译…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "如需翻译，请为“写作工具”选择提供商。"
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "你翻译的文本会发送给 {who}。"
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "此模型不在这台电脑上。"
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "打开“设置”…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "翻译不可用。"
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "它不是文件。"
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "它大于 1 MB。"
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "它不是纯文本。"
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "无法打开“{name}”：{reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "清除历史记录？"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "个人收藏会保留。"
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "清除历史记录"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "所有文件"
+
+#: apps/translate/src/words.rs
+msgctxt "phrases"
+msgid "Basics"
+msgstr "基本用语"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "你好。"
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "再见。"
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "请。"
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "非常感谢。"
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "打扰一下。"
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "对不起。"
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "我听不懂。"
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "你会说中文吗？"
+
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "请再用中文慢一点说一遍，好吗？"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "出行"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "火车站在哪里？"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "去机场怎么走？"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "我想买一张去市中心的票。"
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "下一班公交车什么时候开？"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "请带我去这个地址。"
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "我迷路了。你能帮帮我吗？"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "食物与饮料"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "请给我一张两人桌。"
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "请给我看一下菜单，好吗？"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "我对坚果过敏。"
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "我不吃肉。"
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "请给我一杯水。"
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "请结账。"
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "购物"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "这个多少钱？"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "可以刷卡吗？"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "这个有大一号的吗？"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "我只是看看，谢谢。"
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "住宿"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "我有预订。"
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "今晚还有房间吗？"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "早餐是几点？"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "Wi-Fi 密码是多少？"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "紧急情况"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "救命！"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "请叫救护车。"
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "我需要看医生。"
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "最近的药店在哪里？"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "我的包被偷了。"
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "请报警。"
+
+#~ msgid "Basics"
+#~ msgstr "基础知识"

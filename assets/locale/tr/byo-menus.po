@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "Sol Yarı"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "Sağ Yarı"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "Üst Yarı"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "Alt Yarı"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "Sol Üst"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "Sağ Üst"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "Sol Alt"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "Sağ Alt"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "Soldaki Üçte Bir"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "Ortadaki Üçte Bir"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "Sağdaki Üçte Bir"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "Soldaki Üçte İki"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "Sağdaki Üçte İki"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "{app} Hakkında"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "Konsol"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "{app} Uygulamasını Gizle"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "{app} Uygulamasından Çık"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "Simge Durumuna Küçült"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "Büyüt/Küçült"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr "Doldur"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr "Ortala"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "Taşı ve Yeniden Boyutlandır"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "Önceki Boyuta Dön"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "Yapıştır ve Stili Eşleştir"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "Bul ve Değiştir…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "Seslendirmeyi Başlat"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "Seslendirmeyi Durdur"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "Dikteyi Başlat"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "Önceki Sekmeyi Göster"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "Sonraki Sekmeyi Göster"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "Tüm Sekmeleri Göster"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "Sekmeyi Yeni Pencereye Taşı"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "Tüm Pencereleri Birleştir"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "Emoji ve Simgeler"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "{app} Yardımı"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "Çalışma Alanına Taşı"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "Yeni Çalışma Alanı"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "{screen} Ekranına Taşı"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "Tümünü Öne Getir"
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "Pencere"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (küçültülmüş)"
+
+#~ msgid "Zoom"
+#~ msgstr "Büyüt veya küçült"
+
+#~ msgid "Fill"
+#~ msgstr "Doldur"

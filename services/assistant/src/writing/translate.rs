@@ -5,6 +5,7 @@ use byo::Prop;
 use byo_kit::alert::Answer;
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 
 use super::{State, Writing, new_mark, who_does};
 use crate::prompts::{Action, LONGEST, Prompt, clean, fit};
@@ -20,6 +21,8 @@ pub struct Translation {
     text: String,
     language: String,
     from: String,
+    /// What the app knows about the text, such as terms of a glossary
+    notes: String,
     /// It may only be done on this computer, and nobody is asked anything.
     is_local: bool,
     state: State,
@@ -59,6 +62,7 @@ impl Writing {
             text: text("text"),
             language,
             from: text("from"),
+            notes: text("notes"),
             is_local: has(props, "local"),
             state: State::Working,
             job: 0,
@@ -108,7 +112,8 @@ impl Writing {
                 &translation.language,
                 &translation.from,
                 &translation.mark,
-            ),
+            )
+            .with_notes(&translation.notes),
         };
         self.translation_job(number, State::Working, task);
     }
@@ -150,7 +155,7 @@ impl Writing {
             (Progress::Done(text), State::Working) => {
                 let text = clean(&text, &translation.mark);
                 let props = match text.is_empty() {
-                    true => vec![val("error", "The answer was empty.")],
+                    true => vec![val("error", tr!("The answer was empty."))],
                     false => vec![
                         val("text", fit(&text, &translation.text)),
                         val("who", translation.who.as_str()),

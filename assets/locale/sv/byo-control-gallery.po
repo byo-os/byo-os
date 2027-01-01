@@ -1,0 +1,338 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "Ställ en fråga …"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "Visa senaste åtgärden"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "Inte tillgängligt"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "Äpple"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "Banan"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "Körsbär"
+
+#. An app that shows buttons, switches, sliders and so on
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "Kontrollgalleri"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "Frukt"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "På eller av"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "Kryssrutor"
+
+#. A checkbox that is neither on nor off
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "Blandat"
+
+#. An example of a button or checkbox that can’t be used
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "Inaktiverad"
+
+#. A control that is on or off
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "Omkopplare"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "Är på från början."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "En annan omkopplare"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "En av flera"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "Popupmeny"
+
+#. A control with a few choices next to each other
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "Segment"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "Alternativknappar"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "Inget valt än"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "Välj en frukt"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "Siffror"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "Reglage"
+
+#. A control with a plus and a minus to change a number
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "Stegknappar"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "Förlopp"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "Okänd tid kvar"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "Vanlig"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "Viktigast"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "Utan ram"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "Med symbol"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "Typer"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "Storlekar"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "Extra stor"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "Så stor som platsen tillåter"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "Bubbla"
+
+#. Where one enters text
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "Fält"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "Lite text"
+
+#: apps/gallery/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Tom"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "Ditt namn"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "Ingen kan ändra det"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "Flera rader"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"En rad\n"
+"Och en till"
+
+#: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "Med en panel"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "En annan sida"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "Objekt {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "Varningar och blad"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "Något gick fel"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "En knapp"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "En fråga om något riskabelt"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "Radera och Avbryt"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "Spara"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "Tre knappar"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "En fråga om ett namn"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "Med ett fält"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "En fråga om ett lösenord"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "Med ett fält och en kryssruta"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "Ett blad"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "Med egna fält och knappar"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "Visa …"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "Lunch"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "Hela dagen"
+
+#. Buttons, switches, sliders and so on in windows
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "Kontroller"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "Knappar"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "Listor"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "Dialogrutor"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "Det gick inte att öppna filen."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "Du har inte behörighet att läsa den."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "Vill du radera ”Plan”?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "Du kan inte ångra den här åtgärden."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "Vill du spara ändringarna i ”Plan”?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "Annars går de förlorade."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "Namn på den nya mappen"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "Lösenord för ”Kontoret”"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "Det behövs för att ansluta till det här nätverket."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Kom ihåg lösenord"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "Ny händelse"
+
+#~ msgid "Go"
+#~ msgstr "Gå"
+
+#~ msgid "Empty"
+#~ msgstr "Tom"

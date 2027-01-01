@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr "다운로드 가능"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "간략히 보기"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "모두 보기"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "기타 다운로드"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "구성요소 관리…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "더 많은 언어"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "사전"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "사전"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "뒤로 및 앞으로"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "사전 서비스가 실행 중이 아닙니다"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "찾아볼 단어를 입력하세요"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "‘{text}’에 대한 결과 없음"
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr "설치됨"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "‘{name}’ 항목을 제거하겠습니까?"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "해당 파일이 삭제됩니다."
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "‘{name}’ 사전을 제거할 수 없습니다: {error}"
+
+#~ msgid "Available"
+#~ msgstr "사용 가능"
+
+#~ msgid "Installed"
+#~ msgstr "설치됨"

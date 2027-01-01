@@ -9,10 +9,11 @@ use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
 use byo_kit::titles;
+use byo_kit::{tr, tr_later, tr_now, trc_later};
 
 use super::{APP, Format, Notes, Open, Place, Row, Step};
 use crate::store::Note;
-use crate::{names, note, words};
+use crate::{note, words};
 
 /// A `navigation-view` has only one of its two parts below that.
 pub const NARROW: f64 = 672.0;
@@ -28,89 +29,93 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 5] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New Note", "Ctrl+N"),
-            ("folder", "New Folder", "Ctrl+Shift+N"),
+            ("new", tr_later!("New Note"), "Ctrl+N"),
+            ("folder", tr_later!("New Folder"), "Ctrl+Shift+N"),
             LINE,
-            ("import", "Import…", "Ctrl+O"),
-            ("export-md", "Export as Markdown…", ""),
-            ("export-txt", "Export as Text…", ""),
-            ("share", "Share…", ""),
+            ("import", tr_later!("Import…"), "Ctrl+O"),
+            ("export-md", tr_later!("Export as Markdown…"), ""),
+            ("export-txt", tr_later!("Export as Text…"), ""),
+            ("share", tr_later!("Share…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
-            ("close", "Close", "Ctrl+W"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo Delete", "Ctrl+Z"),
+            ("undo", tr_later!("Undo Delete"), "Ctrl+Z"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "Format",
+        trc_later!("menu", "Format"),
         &[
-            ("title", "Title", "Ctrl+Alt+1"),
-            ("heading", "Heading", "Ctrl+Alt+2"),
-            ("subheading", "Subheading", "Ctrl+Alt+3"),
-            ("body", "Body", "Ctrl+Alt+0"),
-            ("quote", "Quote", "Ctrl+Shift+9"),
-            ("block", "Code Block", ""),
+            // Translators: A paragraph style for the largest heading
+            ("title", tr_later!("heading", "Title"), "Ctrl+Alt+1"),
+            ("heading", tr_later!("Heading"), "Ctrl+Alt+2"),
+            ("subheading", tr_later!("Subheading"), "Ctrl+Alt+3"),
+            // Translators: The style of ordinary text, as opposed to headings
+            ("body", tr_later!("Body"), "Ctrl+Alt+0"),
+            ("quote", tr_later!("Quote"), "Ctrl+Shift+9"),
+            ("block", tr_later!("Code Block"), ""),
             LINE,
-            ("bullets", "Bulleted List", "Ctrl+Shift+8"),
-            ("numbers", "Numbered List", "Ctrl+Shift+7"),
+            ("bullets", tr_later!("Bulleted List"), "Ctrl+Shift+8"),
+            ("numbers", tr_later!("Numbered List"), "Ctrl+Shift+7"),
             LINE,
-            ("bold", "Bold", "Ctrl+B"),
-            ("italic", "Italic", "Ctrl+I"),
-            ("underline", "Underline", "Ctrl+U"),
-            ("strike", "Strikethrough", "Ctrl+Shift+X"),
-            ("code", "Code", "Ctrl+E"),
+            ("bold", tr_later!("Bold"), "Ctrl+B"),
+            ("italic", tr_later!("Italic"), "Ctrl+I"),
+            ("underline", tr_later!("Underline"), "Ctrl+U"),
+            ("strike", tr_later!("Strikethrough"), "Ctrl+Shift+X"),
+            ("code", tr_later!("programming", "Code"), "Ctrl+E"),
             LINE,
-            ("link", "Add Link…", "Ctrl+K"),
+            ("link", tr_later!("Add Link…"), "Ctrl+K"),
         ],
     ),
     (
-        "Note",
+        trc_later!("menu", "Note"),
         &[
-            ("pin", "Pinned", "Ctrl+Alt+P"),
-            ("duplicate", "Duplicate", "Ctrl+D"),
-            ("move", "Move To", ""),
+            // Translators: A menu item with a check mark: whether the note stays at the top
+            ("pin", tr_later!("Pinned"), "Ctrl+Alt+P"),
+            ("duplicate", tr_later!("Duplicate"), "Ctrl+D"),
+            ("move", tr_later!("Move To"), ""),
             LINE,
-            ("delete", "Delete", "Ctrl+Backspace"),
-            ("restore", "Put Back", ""),
+            ("delete", tr_later!("Delete"), "Ctrl+Backspace"),
+            ("restore", tr_later!("Put Back"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("sort-changed", "Sort by Date Edited", ""),
-            ("sort-title", "Sort by Title", ""),
+            ("sort-changed", tr_later!("Sort by Date Edited"), ""),
+            ("sort-title", tr_later!("Sort by Title"), ""),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Shift+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Full Screen"), "Ctrl+Shift+F"),
         ],
     ),
 ];
 
 /// What the right button shows for a note
 const FOR_NOTE: [Item; 8] = [
-    ("pin", "Pinned", ""),
-    ("duplicate", "Duplicate", ""),
-    ("move", "Move To", ""),
-    ("export-md", "Export as Markdown…", ""),
-    ("export-txt", "Export as Text…", ""),
-    ("share", "Share…", ""),
+    // Translators: A menu item with a check mark: whether the note stays at the top
+    ("pin", tr_later!("Pinned"), ""),
+    ("duplicate", tr_later!("Duplicate"), ""),
+    ("move", tr_later!("Move To"), ""),
+    ("export-md", tr_later!("Export as Markdown…"), ""),
+    ("export-txt", tr_later!("Export as Text…"), ""),
+    ("share", tr_later!("Share…"), ""),
     LINE,
-    ("delete", "Delete", ""),
+    ("delete", tr_later!("Delete"), ""),
 ];
 
 const FOR_DELETED: [Item; 3] = [
-    ("restore", "Put Back", ""),
+    ("restore", tr_later!("Put Back"), ""),
     LINE,
-    ("delete", "Delete Permanently", ""),
+    ("delete", tr_later!("Delete Permanently"), ""),
 ];
 
 /// What the window got last, so that only what is different is sent
@@ -130,7 +135,7 @@ pub struct Drawn {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Notes"),
+        val("title", tr!("Notes")),
         val("app-id", APP),
         val("width", "1040"),
         val("height", "680"),
@@ -154,7 +159,7 @@ pub fn window(page: &mut Page) {
             page.put_with("view", "rest", &rest, |page| {
                 page.put_with("navigation-view", "nav", &navigation(None), |page| {
                     page.slot("sidebar", sidebar);
-                    page.view("paper", "relative w-full h-full flex-col rounded-br-concentric skin-document", |_| ());
+                    page.view("paper", "relative w-full h-full flex-col rounded-ee-concentric skin-document", |_| ());
                 });
             });
         });
@@ -184,12 +189,21 @@ fn sidebar(page: &mut Page) {
                 val("count", "0"),
                 val("item-height", "56"),
                 val("class", "w-full flex-1 min-h-0"),
-                val("swipe", "delete=Delete,sf:trash fd:user-trash,danger"),
+                swipe(),
                 flag("draggable"),
             ];
             page.put("list-view", "notes", &list);
         });
     });
+}
+
+/// What one gets by swiping over a note
+fn swipe() -> Prop {
+    let delete = tr!("Delete");
+    val(
+        "swipe",
+        format!("delete={delete},sf:trash fd:user-trash,danger"),
+    )
 }
 
 /// What is above the list if there is space for the folders next to it
@@ -211,7 +225,7 @@ fn lists(notes: &Notes) -> [Prop; 5] {
         val("toolbar", "bar-top"),
         val("inside", "sidebar"),
         val("title", title_of_place(notes)),
-        val("sidebar-title", "Folders"),
+        val("sidebar-title", tr!("Folders")),
         val("can-go-back", notes.is_stepping().to_string()),
     ]
 }
@@ -236,8 +250,8 @@ fn navigation(notes: Option<&Notes>) -> [Prop; 7] {
 impl Drawn {
     pub fn update(&mut self, notes: &Notes, page: &mut Page) {
         let path = notes.open.as_ref().map(|open| open.path.as_path());
-        self.sent
-            .patch("app-window", "w", &[titles::path(path)], page);
+        let window = [titles::path(path), val("title", tr!("Notes"))];
+        self.sent.patch("app-window", "w", &window, page);
         self.sent
             .patch("navigation-view", "nav", &navigation(Some(notes)), page);
         let panes = match notes.is_stepping() {
@@ -288,6 +302,7 @@ impl Drawn {
         let mut props = list(notes.shown.len(), notes.at()).to_vec();
         let has_place = shows_places(notes);
         props.push(val("item-height", if has_place { "74" } else { "56" }));
+        props.push(swipe());
         self.sent.patch("list-view", "notes", &props, page);
         let count = notes.shown.len();
         let range = notes.note_range.0.min(count)..notes.note_range.1.min(count);
@@ -310,7 +325,7 @@ fn shows_places(notes: &Notes) -> bool {
 
 pub fn title_of(note: &Note) -> &str {
     match &*note.title {
-        "" => names::NOTHING,
+        "" => tr!("New Note"),
         title => title,
     }
 }
@@ -365,29 +380,29 @@ fn group(
 fn toolbar(notes: &Notes) -> Vec<Part> {
     let format = &notes.format;
     let letters = [
-        ("bold", "sf:bold fd:format-text-bold", "Bold"),
-        ("italic", "sf:italic fd:format-text-italic", "Italic"),
+        ("bold", "sf:bold fd:format-text-bold", tr!("Bold")),
+        ("italic", "sf:italic fd:format-text-italic", tr!("Italic")),
         (
             "underline",
             "sf:underline fd:format-text-underline",
-            "Underline",
+            tr!("Underline"),
         ),
     ];
     let lists = [
         (
             "bullets",
             "sf:list.bullet fd:view-list-bullet",
-            "Bulleted List",
+            tr!("Bulleted List"),
         ),
         (
             "numbers",
             "sf:list.number fd:view-list-ordered",
-            "Numbered List",
+            tr!("Numbered List"),
         ),
     ];
     let search = Part::new("toolbar-item", "search", |id, page| {
         let props = [
-            val("label", "Search"),
+            val("label", tr!("Search")),
             val("name", "search"),
             flag("field"),
             flag("always"),
@@ -399,19 +414,19 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
     let new = button(
         "new",
         "sf:square.and.pencil fd:document-new",
-        "New Note",
+        tr!("New Note"),
         true,
     );
     let folder = button(
         "folder",
         "sf:folder.badge.plus fd:folder-new",
-        "New Folder",
+        tr!("New Folder"),
         true,
     );
     let delete = button(
         "delete",
         "sf:trash fd:edit-delete",
-        "Delete",
+        tr!("Delete"),
         can(notes, "delete"),
     );
     let share = share::button("do-share", can(notes, "share"));
@@ -425,7 +440,7 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
                 button(
                     "styles",
                     "sf:textformat fd:preferences-desktop-font",
-                    "Style",
+                    tr!("Style"),
                     can(notes, "bold"),
                 ),
                 share,
@@ -442,7 +457,7 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
         match &notes.open {
             Some(open) => {
                 let title = match note::title(&open.content.rich) {
-                    title if title.is_empty() => names::NOTHING.to_owned(),
+                    title if title.is_empty() => tr!("New Note").to_owned(),
                     title => title,
                 };
                 titles::item("w", Some(&open.path), &title, "")
@@ -452,19 +467,19 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
         button(
             "styles",
             "sf:textformat fd:preferences-desktop-font",
-            "Style",
+            tr!("Style"),
             can(notes, "bold"),
         ),
-        group(notes, "letters", "Text Style", &letters, |name| {
+        group(notes, "letters", tr!("Text Style"), &letters, |name| {
             format.styles.iter().any(|s| s == name)
         }),
-        group(notes, "lists", "Lists", &lists, |name| {
+        group(notes, "lists", tr!("Lists"), &lists, |name| {
             is_paragraph(format, name)
         }),
         button(
             "link",
             "sf:link fd:insert-link",
-            "Add Link",
+            tr!("Add Link"),
             can(notes, "link"),
         ),
         space("space-end"),
@@ -478,7 +493,7 @@ fn search_field(notes: &Notes, class: &str) -> Part {
         format!("find-{}", notes.finder),
         |id, page| {
             let props = [
-                val("placeholder", "Search"),
+                val("placeholder", tr!("Search")),
                 val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
@@ -542,10 +557,11 @@ fn folder(notes: &Notes, i: usize, row: &Row) -> Part {
 /// What the list of notes is called
 fn title_of_place(notes: &Notes) -> &str {
     match &notes.place {
-        Place::Deleted => "Recently Deleted",
-        _ if !notes.query.is_empty() => "Results",
-        Place::All => "All Notes",
-        Place::Folder(folder) if folder.is_empty() => "Notes",
+        // Translators: The list of deleted notes
+        Place::Deleted => tr!("Recently Deleted"),
+        _ if !notes.query.is_empty() => tr!("Results"),
+        Place::All => tr!("All Notes"),
+        Place::Folder(folder) if folder.is_empty() => tr!("Notes"),
         Place::Folder(folder) => folder.rsplit('/').next().unwrap_or(folder),
     }
 }
@@ -571,7 +587,7 @@ fn head(notes: &Notes) -> Vec<Part> {
         if notes.is_narrow() {
             all.push(split::search_row_beside(search_field(notes, "w-full")));
         }
-        all.extend(can_empty(notes).then(|| small("empty", "Delete All")));
+        all.extend(can_empty(notes).then(|| small("empty", tr!("Delete All"))));
         return all;
     }
     let name = title_of_place(notes);
@@ -583,7 +599,7 @@ fn head(notes: &Notes) -> Vec<Part> {
     all.push(Part::new("text", "head-count", |id, page| {
         page.text(id, &count, "text-xs text-fg-muted shrink-0");
     }));
-    all.extend(can_empty(notes).then(|| small("empty", "Delete All")));
+    all.extend(can_empty(notes).then(|| small("empty", tr!("Delete All"))));
     all
 }
 
@@ -597,8 +613,8 @@ fn item(notes: &Notes, i: usize, note: &Note) -> Part {
         }
     };
     let shown = match (note.is_strange, shown.is_empty()) {
-        (true, _) => "Can’t be displayed".to_owned(),
-        (_, true) => "No additional text".to_owned(),
+        (true, _) => tr!("Can’t be displayed").to_owned(),
+        (_, true) => tr!("No additional text").to_owned(),
         _ => shown.replace(char::is_control, " "),
     };
     let date = words::short(note.modified, &notes.now);
@@ -627,7 +643,7 @@ fn item(notes: &Notes, i: usize, note: &Note) -> Part {
             });
             if has_place {
                 let place = match &*note.folder {
-                    "" => "Notes".to_owned(),
+                    "" => tr!("Notes").to_owned(),
                     folder => folder.replace('/', " › "),
                 };
                 page.view(&format!("{id}-place"), row, |page| {
@@ -647,13 +663,13 @@ fn item(notes: &Notes, i: usize, note: &Note) -> Part {
 fn paper(notes: &Notes) -> Vec<Part> {
     let Some(open) = &notes.open else {
         let text = match notes.query.is_empty() {
-            true => "No Note Selected",
-            false => "No Results",
+            true => tr!("No Note Selected"),
+            false => tr!("No Results"),
         };
         return vec![nothing(text)];
     };
     if open.is_strange {
-        return vec![nothing("This file isn’t text or is too large to open")];
+        return vec![nothing(tr!("This file isn’t text or is too large to open"))];
     }
     let mut all = Vec::new();
     let note = notes.store.note(&open.path);
@@ -683,10 +699,11 @@ fn deleted_bar() -> Part {
         let class = "w-full px-4 py-2 shrink-0 flex-row items-center gap-3 bg-raised \
                      border-b border-line-faint";
         page.view(id, class, |page| {
-            let text = "This note will be deleted permanently 30 days after it was moved here.";
+            let text =
+                tr!("This note will be deleted permanently 30 days after it was moved here.");
             let class = "text-sm text-fg-muted flex-1 min-w-0";
             page.text("deleted-text", text, class);
-            let props = [val("label", "Put Back"), val("size", "sm")];
+            let props = [val("label", tr!("Put Back")), val("size", "sm")];
             page.put("button", "do-restore", &props);
         });
     })
@@ -699,7 +716,7 @@ fn field(open: &Open) -> Part {
             flag("rich"),
             flag("tabs"),
             val("variant", "plain"),
-            val("placeholder", "Start writing"),
+            val("placeholder", tr!("Start writing")),
             val("value", open.first.value()),
             val("spans", open.first.spans()),
             val("paragraphs", open.first.paragraphs()),
@@ -718,7 +735,7 @@ fn link_card(link: &str) -> Part {
         let card = [
             val(
                 "class",
-                "absolute top-9 right-4 w-[320px] flex-col gap-3 p-3 rounded-xl bg-raised \
+                "absolute top-9 end-4 w-[320px] flex-col gap-3 p-3 rounded-xl bg-raised \
                  border border-line shadow-lg",
             ),
             // The text still knows what is selected then.
@@ -727,7 +744,7 @@ fn link_card(link: &str) -> Part {
         page.put_with("view", id, &card, |page| {
             let props = [
                 val("value", link),
-                val("placeholder", "Link address"),
+                val("placeholder", tr!("Link address")),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "w-full"),
@@ -738,11 +755,11 @@ fn link_card(link: &str) -> Part {
                 "w-full flex-row justify-end gap-buttons",
                 |page| {
                     let mut all = vec![
-                        ("link-cancel", "Cancel", "default"),
-                        ("link-set", "Add", "primary"),
+                        ("link-cancel", tr!("Cancel"), "default"),
+                        ("link-set", tr!("Add"), "primary"),
                     ];
                     if !link.is_empty() {
-                        all.insert(0, ("unlink", "Remove Link", "ghost"));
+                        all.insert(0, ("unlink", tr!("Remove Link"), "ghost"));
                     }
                     for (name, label, variant) in all {
                         let props = [
@@ -814,7 +831,7 @@ fn mark_with(props: &mut Vec<Prop>, mark: Option<(&'static str, bool)>) {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(notes: &Notes, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         item.disable(!can(notes, item.name));
         let is_final = item.name == "delete" && can(notes, "restore");
         flag_if(&mut item.props, "danger", is_final);
@@ -838,9 +855,14 @@ fn items(notes: &Notes, start: &str, title: &str, items: &[Item], page: &mut Pag
 fn titles(notes: &Notes) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                items(notes, "menu", title, all, page);
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    items(notes, "menu", title, all, page);
+                },
+            );
         })
     });
     menus.collect()
@@ -859,11 +881,12 @@ pub fn note_menu(notes: &Notes, event: &[Prop], page: &mut Page) {
 
 pub fn folder_menu(row: &Row, event: &[Prop], page: &mut Page) {
     let all: &[(&str, &str)] = match &row.place {
-        Place::Folder(folder) if !folder.is_empty() => {
-            &[("folder-rename", "Rename"), ("folder-delete", "Delete")]
-        }
-        Place::Deleted => &[("empty", "Delete All")],
-        _ => &[("folder", "New Folder")],
+        Place::Folder(folder) if !folder.is_empty() => &[
+            ("folder-rename", tr!("Rename")),
+            ("folder-delete", tr!("Delete")),
+        ],
+        Place::Deleted => &[("empty", tr!("Delete All"))],
+        _ => &[("folder", tr!("New Folder"))],
     };
     byo_kit::context::open_with("popup", event, page, |page| {
         for (name, label) in all {
@@ -886,7 +909,7 @@ pub fn styles_menu(format: &Format, seat: &str, page: &mut Page) {
                 page.put("menu-item", &format!("line-pop-{i}"), &line);
                 continue;
             }
-            let mut props = vec![val("label", *label)];
+            let mut props = vec![val("label", tr_now!(label))];
             props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
             mark_with(&mut props, mark(format, name));
             page.put("menu-item", &format!("pop-{name}"), &props);
@@ -899,8 +922,8 @@ pub fn styles_menu(format: &Format, seat: &str, page: &mut Page) {
 /// Ask about what can't be undone.
 pub fn ask(question: &str, page: &mut Page) {
     Alert::new(question)
-        .text("You can’t undo this action.")
-        .danger("delete", "Delete")
+        .text(tr!("You can’t undo this action."))
+        .danger("delete", tr!("Delete"))
         .cancel()
         .with("app-id", APP)
         .parent("w")

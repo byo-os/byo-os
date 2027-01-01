@@ -56,7 +56,7 @@ impl Window {
         let (frame, _) = self.frame_around();
         let left = self.tab.clamp(0.0, self.tab_space()) - frame;
         let most = self.drawn().w + 2.0 * frame;
-        format!("absolute top-0 left-[{left:.0}px] max-w-[{most:.0}px]{USABLE}")
+        format!("absolute top-0 start-[{left:.0}px] max-w-[{most:.0}px]{USABLE}")
     }
 
     pub fn above_tab(&self) -> &'static str {
@@ -118,7 +118,8 @@ impl Daemon {
             return Ok(None);
         }
         let seat = prop(props, "seat").unwrap_or_default();
-        let x = crate::point(props).x;
+        // How far it is from where lines begin, also in Arabic and Hebrew
+        let x = byo_kit::mirror::across(props).unwrap_or(0.0);
         let window = self.windows.get_mut(id).expect("it was there");
         match kind {
             EventKind::Resize => {

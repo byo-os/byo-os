@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_419\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. An effect that makes the colors stronger
+#: libs/cameras/src/effects.rs
+msgid "Vivid"
+msgstr "Intenso"
+
+#. An effect that makes the picture more yellow
+#: libs/cameras/src/effects.rs
+msgid "Warm"
+msgstr "Cálido"
+
+#. A filter that makes colors more blue, the opposite of Warm
+#: libs/cameras/src/effects.rs
+msgid "Cool"
+msgstr "Frío"
+
+#: libs/cameras/src/effects.rs
+msgid "Mono"
+msgstr "Mono"
+
+#: libs/cameras/src/effects.rs
+msgid "Sepia"
+msgstr "Sepia"
+
+#: libs/cameras/src/source/avfoundation.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "No se pudo iniciar ffmpeg: {error}"
+
+#: libs/cameras/src/source/mod.rs
+msgid "This camera is no longer available."
+msgstr "Esta cámara ya no está disponible."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera isn’t responding."
+msgstr "La cámara no responde."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera is no longer available."
+msgstr "La cámara ya no está disponible."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” requires GStreamer with its plug-in for PipeWire. Install both with your system’s package manager."
+msgstr "“{name}” requiere GStreamer con su complemento para PipeWire. Instala ambos con el administrador de paquetes del sistema."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” couldn’t be turned on."
+msgstr "No se pudo encender “{name}”."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "Your account doesn’t have permission to use the camera. An administrator can add it to the group “video”."
+msgstr "Tu cuenta no tiene permiso para usar la cámara. Un administrador puede agregarla al grupo “video”."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” is being used by another app."
+msgstr "Otra app está usando “{name}”."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” couldn’t be turned on: {error}"
+msgstr "No se pudo encender “{name}”: {error}"
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” doesn’t have a supported format."
+msgstr "“{name}” no tiene ningún formato compatible."

@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "Nieuwe scan"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "Scan map…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "Scan opnieuw"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "Stop met scannen"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "Scan geselecteerde map opnieuw"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "Kopieer pad"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "Lijst en kaart"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "Alleen kaart"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "Alleen lijst"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "Selecteer bovenliggende map"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "Toon of verberg zijbalk"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Aandeel"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "Schijfgebruik"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "Soorten"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "Kaart van bestanden"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Weergave"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "Volumes"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "Geen volumes gevonden"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "Mappen"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "Thuismap"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "Scan"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "Andere map"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free} beschikbaar van {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "‘{name}’ scannen"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "‘{name}’ kon niet worden gelezen."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "Sommige mappen konden niet worden gelezen, dus hun grootten ontbreken."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "Het scannen is gestopt, dus grootten zijn onvolledig."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "Kan niet worden gelezen"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "Ander volume"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "Elders meegeteld"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "In de cloud"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "Niet gescand"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "Symbolische link"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "Kleine bestanden in {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "Maak verplaatsing naar prullenmand ongedaan"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "Verplaats opnieuw naar prullenmand"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "Kan ‘{name}’ niet terugzetten"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "Kan ‘{name}’ niet naar de prullenmand verplaatsen"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "Afbeeldingen"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "Archieven en schijfkopieën"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "Programma’s"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "Broncode"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "Gegevens"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "‘{name}’ kan niet worden geopend"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "De naam bevat tekens die niet worden ondersteund."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "Kies map"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "‘{name}’ is naar de prullenmand verplaatst. Leeg de prullenmand om de ruimte vrij te maken."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "Er is geen app voor dit soort bestand."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "Kan het onderdeel niet openen"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "Grootten"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "Grootte op schijf"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "Bestandsgrootte"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "Neem andere volumes mee"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "Geldt voor de volgende scan"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Lokale schijf"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} bestand"
+msgstr[1] "{count} bestanden"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#~ msgid "View"
+#~ msgstr "Weergave"
+
+#~ msgid "Link"
+#~ msgstr "Link"

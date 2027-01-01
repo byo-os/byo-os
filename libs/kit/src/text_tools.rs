@@ -14,17 +14,19 @@ use byo::emitter::Emitter;
 use crate::out::{flag, val};
 use crate::page::{Page, cut};
 use crate::props::{get, has};
+use crate::{tr, tr_later, trc};
 
 /// The objects to observe. Only these services can make them.
 pub const OBSERVED: [&str; 4] = ["writing-tools", "dictionary", "speech", "dictation"];
 
 /// Names and labels of what is only for text that can be changed
 const CHANGES: [(&str, &str); 5] = [
-    ("proofread", "Proofread"),
-    ("rewrite", "Rewrite"),
-    ("shorten", "Make Concise"),
-    ("friendly", "Make Friendly"),
-    ("professional", "Make Professional"),
+    // Translators: The verb: has mistakes in a text corrected
+    ("proofread", tr_later!("Proofread")),
+    ("rewrite", tr_later!("Rewrite")),
+    ("shorten", tr_later!("Make Concise")),
+    ("friendly", tr_later!("Make Friendly")),
+    ("professional", tr_later!("Make Professional")),
 ];
 
 /// The names of what is about speech in the standard Edit menu
@@ -40,19 +42,24 @@ const LONGEST_WORD: usize = 80;
 const SHOWN_WORD: usize = 24;
 
 /// The title and the text of the alert if the text isn't what it was any more
-pub const CHANGED: (&str, &str) = (
-    "The text has changed",
-    "The original text has changed since, so it wasn’t replaced.",
-);
+pub fn changed() -> (&'static str, &'static str) {
+    (
+        tr!("The text has changed"),
+        tr!("The original text has changed since, so it wasn’t replaced."),
+    )
+}
 
 /// The same for an `error` in the answer to `?write`, unless nobody has to be told
 pub fn problem(error: &str) -> Option<(&'static str, &'static str)> {
     match error {
         "cancelled" | "empty" => None,
-        "too-long" => Some(("The text is too long", "Select a shorter part of it.")),
+        "too-long" => Some((
+            tr!("The text is too long"),
+            tr!("Select a shorter part of it."),
+        )),
         _ => Some((
-            "Writing Tools aren’t available",
-            "Check the Writing Tools settings.",
+            tr!("Writing Tools aren’t available"),
+            tr!("Check the Writing Tools settings."),
         )),
     }
 }
@@ -113,17 +120,6 @@ impl Item {
             label: label.into(),
             keys: "",
             is_off: true,
-        }
-    }
-
-    /// `Search the Web for “dog”`, with as much of a text as fits
-    pub fn about(name: &str, label: &str, text: &str, keys: &'static str) -> Self {
-        let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
-        Self::One {
-            name: name.into(),
-            label: format!("{label} “{}”", cut(&text, SHOWN_WORD)),
-            keys,
-            is_off: false,
         }
     }
 
@@ -278,7 +274,15 @@ impl TextTools {
     /// “Look Up”, if there is something to look up
     pub fn look_up(&self, words: &str) -> Option<Item> {
         let is_there = self.dictionary().is_some() && !words.trim().is_empty();
-        is_there.then(|| Item::about("look-up", "Look Up", words, "Control+Meta+D"))
+        // As much of it as fits
+        let text = words.split_whitespace().collect::<Vec<_>>().join(" ");
+        let text = cut(&text, SHOWN_WORD);
+        is_there.then(|| Item::One {
+            name: "look-up".into(),
+            label: tr!("Look Up “{text}”", text),
+            keys: "Control+Meta+D",
+            is_off: false,
+        })
     }
 
     /// The submenu, with a line before it. The names in it are for [`write`](Self::write).
@@ -290,10 +294,10 @@ impl TextTools {
         if can_change {
             let changes = CHANGES.iter();
             items.extend(changes.map(|(name, label)| Item::new(format!("write-{name}"), *label)));
-            items.push(Item::new("write-change", "Describe Your Change…"));
+            items.push(Item::new("write-change", tr!("Describe Your Change…")));
             items.push(Item::Line("write-line2"));
         }
-        items.push(Item::new("write-summarize", "Summarize"));
+        items.push(Item::new("write-summarize", tr!("Summarize")));
         let languages = self.languages().enumerate();
         let mut languages: Vec<_> = languages
             .map(|(i, language)| Item::new(format!("write-to{i}"), language))
@@ -301,15 +305,19 @@ impl TextTools {
         if !languages.is_empty() {
             languages.push(Item::Line("write-line3"));
         }
-        languages.push(Item::new(format!("write-{IN_APP}"), "Open in Translate"));
+        languages.push(Item::new(
+            format!("write-{IN_APP}"),
+            tr!("Open in Translate"),
+        ));
         items.push(Item::Menu {
             name: "languages",
-            label: "Translate",
+            // Translators: A submenu with languages, which translates the text
+            label: trc!("button", "Translate"),
             items: languages,
         });
         let menu = Item::Menu {
             name: "writing",
-            label: "Writing Tools",
+            label: tr!("Writing Tools"),
             items,
         };
         vec![Item::Line("write-line"), menu]
@@ -320,13 +328,13 @@ impl TextTools {
         let mut items = Vec::new();
         if self.reader().is_some() && can.speak {
             items.push(match (self.is_speaking(), can.has_selected) {
-                (true, _) => Item::new("stop-speaking", "Stop Speaking"),
-                (_, true) => Item::new("speak", "Speak Selection"),
-                (_, false) => Item::new("speak", "Speak Text"),
+                (true, _) => Item::new("stop-speaking", tr!("Stop Speaking")),
+                (_, true) => Item::new("speak", tr!("Speak Selection")),
+                (_, false) => Item::new("speak", tr!("Speak Text")),
             });
         }
         if self.listener().is_some() && can.dictate {
-            items.push(Item::new("dictate", "Start Dictation"));
+            items.push(Item::new("dictate", tr!("Start Dictation")));
         }
         if !items.is_empty() {
             items.insert(0, Item::Line("speech-line"));

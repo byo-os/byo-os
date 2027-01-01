@@ -1,0 +1,252 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "磁盘"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "未安装 restic。"
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "已安装的 restic 版本过旧。需要 0.17 或更高版本。"
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "此位置没有备份。"
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "备份正被另一个程序使用。"
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "密码与此备份不匹配。"
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "空间不足。"
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "已停止。"
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "备份中没有此项目。"
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic 失败。"
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic 失败：{error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "无法读取密码"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "备份"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "正在停止…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "正在等待“{name}”…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "正在准备…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "正在备份（第 {number} 步，共 {total} 步）…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "正在备份…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "正在移除旧备份…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "正在检查备份…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "正在等待“{name}”"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}”未连接。"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "正在等待网络"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "正在等待不按流量计费的网络"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "正在等待接通电源适配器"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "自动备份已关闭。"
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "备份已暂停。"
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "其他项目"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "正在备份到“{name}”"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "我的设备"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "无法读取备份的密码。"
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "已有 {count} 天未备份到“{name}”"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "无法备份到“{name}”"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "“{name}”上有 {count} 个较早的备份消失"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "它们是在那里被删除的。30 天内可在储存它们的设备上恢复。"
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "它们被“备份”以外的程序删除了。"
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "该设备已不存在。"
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "只能在设置首个备份之前选择密码。"
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "无法保存密码：{error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "该文件夹不存在。"
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "已在备份到“{name}”。"
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "备份中没有该项目。"
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "正在恢复文件"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "正在恢复你的文件"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "正在恢复“{name}”"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "此人未与你连接。"
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "已有供“{name}”使用的存储空间。"
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "存储空间至少为 1 GB。"
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "备份"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "缓存"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "构建文件和软件包"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "下载的组件"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Steam 游戏"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "容器"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "虚拟机"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "“{name}”未向此设备提供存储空间。"
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "“{name}”包含的备份与预期不同。"
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "“{name}”上的备份已损坏。"
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "密码必须至少为 {least} 个字符。"
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "存储服务返回了 {status}"

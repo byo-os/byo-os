@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dictionary/src/library.rs
+msgid "{language} Thesaurus"
+msgstr "{language} Eş Anlamlılar Sözlüğü"
+
+#: services/dictionary/src/main.rs
+#: services/dictionary/src/panel.rs
+msgid "Dictionary"
+msgstr "Sözlük"
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary doesn’t exist."
+msgstr "Sözlük yok."
+
+#: services/dictionary/src/main.rs
+msgid "This dictionary was installed by your system’s package manager."
+msgstr "Bu sözlük sisteminizin paket yöneticisi tarafından yüklendi."
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary couldn’t be removed: {error}"
+msgstr "Sözlük kaldırılamadı: {error}"
+
+#: services/dictionary/src/panel.rs
+msgid "No dictionaries installed"
+msgstr "Yüklü sözlük yok"
+
+#: services/dictionary/src/panel.rs
+msgid "Get Dictionaries"
+msgstr "Sözlük Edin"
+
+#: services/dictionary/src/panel.rs
+msgid "Open in Dictionary"
+msgstr "Sözlük’te Aç"
+
+#: services/dictionary/src/panel.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” için sonuç yok"

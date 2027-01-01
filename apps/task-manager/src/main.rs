@@ -33,6 +33,7 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::ranges;
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::{tr, tr_later};
 
 use gpu::Gpu;
 use groups::{Group, Kind};
@@ -73,11 +74,12 @@ enum Tab {
 impl Tab {
     /// With what they are called in actions and arguments, and for people
     const ALL: [(Self, &'static str, &'static str); 5] = [
-        (Self::Apps, "apps", "Apps"),
-        (Self::Processes, "processes", "Processes"),
-        (Self::Performance, "performance", "Performance"),
-        (Self::Energy, "energy", "Energy"),
-        (Self::Tasks, "tasks", "Tasks"),
+        (Self::Apps, "apps", tr_later!("Apps")),
+        (Self::Processes, "processes", tr_later!("Processes")),
+        // Translators: A page with charts of how busy the computer is
+        (Self::Performance, "performance", tr_later!("Performance")),
+        (Self::Energy, "energy", tr_later!("Energy")),
+        (Self::Tasks, "tasks", tr_later!("Tasks")),
     ];
 
     fn parse(name: &str) -> Option<Self> {
@@ -218,16 +220,22 @@ struct Manager {
 
 impl Manager {
     fn new(out: SharedOut, pictures: Pictures, threads: Threads) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&OBSERVED)?;
-            em.observe(byo_kit::formats::OBSERVED)?;
             for name in OPTIONS {
                 let props = [val("domain", "task-manager"), val("key", name)];
                 em.upsert("setting", &format!("opt-{name}"), &props)?;
             }
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Task Manager", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Task Manager"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         Self {
             out,
@@ -357,8 +365,11 @@ impl Manager {
                 self.sheet = Some(Sheet::Info);
             }
             News::Failed(victim) => {
-                let title = format!("Couldn’t quit “{}”", victim.name);
-                self.notify(&title, "You don’t have permission to quit this process.");
+                let title = tr!("Couldn’t quit “{name}”", name = victim.name);
+                self.notify(
+                    &title,
+                    tr!("You don’t have permission to quit this process."),
+                );
             }
         }
     }
@@ -567,8 +578,8 @@ impl Manager {
         tracing::warn!("can't end '{}' with ?{kind}: {error}", target.name);
         match target.pids.is_empty() {
             true => {
-                let title = format!("Couldn’t quit “{}”", target.name);
-                self.notify(&title, "Its process couldn’t be found.");
+                let title = tr!("Couldn’t quit “{name}”", name = target.name);
+                self.notify(&title, tr!("Its process couldn’t be found."));
             }
             // It may still be ours.
             false => self.signal(&target, force),
@@ -577,7 +588,7 @@ impl Manager {
 
     fn notify(&self, title: &str, body: &str) {
         let props = [
-            val("app", "Task Manager"),
+            val("app", tr!("Task Manager")),
             val("app-id", APP),
             val("summary", title),
             val("body", body),
@@ -1207,9 +1218,7 @@ impl Manager {
                 self.tasks.learn(task, now);
             }
         }
-        let time = jiff::Zoned::now()
-            .strftime(&byo_kit::formats::shown("%H:%M"))
-            .to_string();
+        let time = byo_kit::formats::time(&jiff::Zoned::now(), "%H:%M");
         self.tasks.forget(&self.tree, &time);
     }
 

@@ -1,0 +1,335 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "Lịch sử"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "Mẫu câu"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "Bản dịch"
+
+#: apps/translate/src/draw.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "Dịch"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "Hoán đổi ngôn ngữ"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "Sao chép bản dịch"
+
+#. Adds this to the favorites, or removes it
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "Ưa thích"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "Xóa khỏi lịch sử"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "Xóa lịch sử…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "Cài đặt Công cụ viết…"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "Dịch"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "Bản dịch"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Hiển thị"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language} (Đã phát hiện)"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "Phát hiện ngôn ngữ"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "Dịch từ"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "Dịch sang"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "Nhập văn bản"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "Bản dịch"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Dừng đọc"
+
+#. A button that reads the text aloud
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "Đọc"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Gỡ bỏ khỏi mục ưa thích"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Thêm vào mục ưa thích"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "Đang dịch…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "Để dịch, hãy chọn nhà cung cấp cho Công cụ viết."
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "Văn bản bạn dịch được gửi đến {who}."
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "Mô hình này không có trên máy tính này."
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "Mở Cài đặt…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "Tính năng dịch không khả dụng."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "Đây không phải là tệp."
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "Tệp lớn hơn 1 MB."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "Tệp không phải là văn bản thuần."
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "Không thể mở “{name}”: {reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "Xóa lịch sử?"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "Các mục ưa thích được giữ lại."
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "Xóa lịch sử"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/translate/src/words.rs
+msgctxt "phrases"
+msgid "Basics"
+msgstr "Cơ bản"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "Xin chào."
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "Tạm biệt."
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "Làm ơn."
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "Cảm ơn rất nhiều."
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "Xin lỗi, cho tôi hỏi."
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "Tôi xin lỗi."
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "Tôi không hiểu."
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "Bạn có nói được tiếng Việt không?"
+
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "Bạn có thể nói lại chậm hơn được không?"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "Đi lại"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "Ga tàu ở đâu?"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "Làm thế nào để đến sân bay?"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "Tôi muốn mua một vé đến trung tâm thành phố."
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "Khi nào chuyến xe buýt tiếp theo khởi hành?"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "Làm ơn đưa tôi đến địa chỉ này."
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "Tôi bị lạc. Bạn có thể giúp tôi không?"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "Đồ ăn và thức uống"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "Cho tôi một bàn hai người."
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "Cho tôi xem thực đơn được không?"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "Tôi bị dị ứng với các loại hạt."
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "Tôi không ăn thịt."
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "Cho tôi một cốc nước."
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "Cho tôi thanh toán."
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "Mua sắm"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "Cái này giá bao nhiêu?"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "Tôi có thể trả bằng thẻ không?"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "Bạn có cỡ lớn hơn không?"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "Tôi chỉ xem thôi, cảm ơn."
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "Chỗ ở"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "Tôi đã đặt phòng."
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "Bạn còn phòng cho tối nay không?"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "Bữa sáng lúc mấy giờ?"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "Mật khẩu Wi-Fi là gì?"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "Khẩn cấp"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "Cứu tôi với!"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "Làm ơn gọi xe cứu thương."
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "Tôi cần gặp bác sĩ."
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "Nhà thuốc gần nhất ở đâu?"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "Túi của tôi bị trộm mất rồi."
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "Làm ơn gọi cảnh sát."
+
+#~ msgid "Basics"
+#~ msgstr "Cơ bản"

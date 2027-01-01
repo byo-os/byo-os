@@ -1,5 +1,6 @@
 //! Dates and lengths, as people read them.
 
+use byo_kit::tr;
 use byo_kit::{dates, formats};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
@@ -8,9 +9,9 @@ use jiff::tz::TimeZone;
 pub fn length(seconds: f64) -> String {
     let minutes = ((seconds / 60.0).round() as u64).max(1);
     match (minutes / 60, minutes % 60) {
-        (0, minutes) => format!("{minutes} min"),
-        (hours, 0) => format!("{hours} hr"),
-        (hours, minutes) => format!("{hours} hr {minutes} min"),
+        (0, minutes) => tr!("{minutes} min", minutes),
+        (hours, 0) => tr!("{hours} hr", hours),
+        (hours, minutes) => tr!("{hours} hr {minutes} min", hours, minutes),
     }
 }
 
@@ -28,7 +29,7 @@ pub fn clock(seconds: f64) -> String {
 
 /// `1×`, `1.25×`
 pub fn speed(speed: f64) -> String {
-    format!("{speed}×")
+    format!("{}×", formats::number(speed, 2))
 }
 
 #[cfg(test)]

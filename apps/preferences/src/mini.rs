@@ -13,6 +13,7 @@ use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
 use byo_kit::wallpaper::{self, Fit};
+use byo_kit::{here, tr, trc_later};
 
 use crate::matching::{
     APP_ACCENTS, BUTTONS, DOCK_LOOK, DOCK_SIDE, ICON_SHAPE, ICONS, MENU_BAR, MENU_BAR_STYLE,
@@ -46,7 +47,17 @@ const FILES: &str = "app:byo-explorer fd:system-file-manager";
 const NOTES: &str = "app:byo-notes fd:org.byo.Notes";
 /// The accent color of the app behind the other one, if they have their own
 const NOTES_ACCENT: &str = "#b77904";
-const MENUS: [&str; 5] = ["File", "Edit", "View", "Go", "Window"];
+const MENUS: [&str; 5] = [
+    trc_later!("menu", "File"),
+    trc_later!("menu", "Edit"),
+    trc_later!("menu", "View"),
+    trc_later!("menu", "Go"),
+    trc_later!("menu", "Window"),
+];
+
+fn menu_title(title: &'static str) -> &'static str {
+    here!().plain(Some("menu"), title)
+}
 
 /// What is behind the windows
 #[derive(Debug, Clone, PartialEq)]
@@ -252,9 +263,9 @@ impl Scene<'_> {
                     page.view(&self.part("logo"), class, |page| {
                         self.image("logo-image", "w-[33px] h-[13px]", self.panel_logo, page);
                     });
-                    let app = ["Files"].into_iter().filter(|_| has_menus);
+                    let app = [tr!("Files")].into_iter().filter(|_| has_menus);
                     let menus = MENUS.into_iter().filter(|_| has_menus);
-                    for (i, title) in app.chain(menus).enumerate() {
+                    for (i, title) in app.chain(menus.map(menu_title)).enumerate() {
                         let id = self.part(&format!("menu{i}"));
                         let class = "h-6 px-2 flex-row items-center skin-menu-bar-item";
                         page.view(&id, class, |page| {
@@ -281,10 +292,9 @@ impl Scene<'_> {
             ] {
                 self.icon(id, name, 18.0, page);
             }
-            let format = formats::shown("%H:%M");
-            let time = jiff::Zoned::now().strftime(&format);
+            let time = formats::time(&jiff::Zoned::now(), "%H:%M");
             let class = format!("text-sm whitespace-nowrap {label}");
-            page.text(&self.part("clock"), &time.to_string(), &class);
+            page.text(&self.part("clock"), &time, &class);
         });
     }
 
@@ -341,8 +351,13 @@ impl Scene<'_> {
                 }
             });
             for (id, icon, title, pressed) in [
-                ("task-a", FILES, "Documents", " skin-taskbar-button-pressed"),
-                ("task-b", NOTES, "Notes", ""),
+                (
+                    "task-a",
+                    FILES,
+                    tr!("Documents"),
+                    " skin-taskbar-button-pressed",
+                ),
+                ("task-b", NOTES, tr!("Notes"), ""),
             ] {
                 let width = if is_row { "w-[160px]" } else { "w-full" };
                 let class = format!(
@@ -435,9 +450,12 @@ impl Scene<'_> {
     /// Minimized windows on the desktop
     fn icons(&self, page: &mut Page) {
         for (i, (name, title)) in [
-            ("fd:org.byo.Launcher sf:square.grid.3x3.fill", "All Apps"),
-            ("app:byo-mailbox fd:org.byo.Mail", "Inbox"),
-            ("app:byo-photos fd:org.byo.Photos", "Photos"),
+            (
+                "fd:org.byo.Launcher sf:square.grid.3x3.fill",
+                tr!("All Apps"),
+            ),
+            ("app:byo-mailbox fd:org.byo.Mail", tr!("Inbox")),
+            ("app:byo-photos fd:org.byo.Photos", tr!("Photos")),
         ]
         .into_iter()
         .enumerate()
@@ -466,7 +484,11 @@ impl Scene<'_> {
             free.top + 14.0
         );
         page.view(&self.part("palette"), &class, |page| {
-            for (i, title) in ["Files"].into_iter().chain(MENUS).enumerate() {
+            for (i, title) in [tr!("Files")]
+                .into_iter()
+                .chain(MENUS.map(menu_title))
+                .enumerate()
+            {
                 let id = self.part(&format!("palette{i}"));
                 let class = match i {
                     0 => "h-[26px] px-3 flex-row items-center skin-menu-title",
@@ -496,10 +518,14 @@ impl Scene<'_> {
         // One sees the sidebar of the one behind, with its color.
         let back = (free.left + aside, free.top + above);
         let front = (free.right - size.0 - aside, free.bottom - size.1 - above);
-        self.window(("back", "Notes", "byo-notes"), back, size, page, |page| {
-            self.notes(page)
-        });
-        let app = ("front", "Documents", "byo-explorer");
+        self.window(
+            ("back", tr!("Notes"), "byo-notes"),
+            back,
+            size,
+            page,
+            |page| self.notes(page),
+        );
+        let app = ("front", tr!("Documents"), "byo-explorer");
         self.window(app, front, size, page, |page| self.files(page));
     }
 
@@ -520,7 +546,7 @@ impl Scene<'_> {
             val("width", width.round().to_string()),
             val("height", height.round().to_string()),
             val("decorations", "overlay"),
-            val("menus", MENUS.join("\n")),
+            val("menus", MENUS.map(menu_title).join("\n")),
         ];
         for key in [BUTTONS, MENU_BAR, MENU_BAR_STYLE] {
             props.push(val(key, value(key)));
@@ -537,7 +563,7 @@ impl Scene<'_> {
     }
 
     fn side(&self, name: &str, rows: &[(&str, &str)], page: &mut Page) {
-        let class = "w-[150px] h-full shrink-0 flex-col skin-sidebar border-r border-line-faint";
+        let class = "w-[150px] h-full shrink-0 flex-col skin-sidebar border-e border-line-faint";
         page.view(&self.part(&format!("{name}-side")), class, |page| {
             let class = "w-full flex-1 flex-col pt-safe skin-source-list";
             page.view(&self.part(&format!("{name}-list")), class, |page| {
@@ -579,11 +605,12 @@ impl Scene<'_> {
 
     fn files(&self, page: &mut Page) {
         let rows = [
-            ("sf:house fd:user-home", "Home"),
-            ("sf:doc fd:folder-documents", "Documents"),
-            ("sf:arrow.down.circle fd:folder-download", "Downloads"),
-            ("sf:photo fd:folder-pictures", "Pictures"),
-            ("sf:trash fd:user-trash", "Trash"),
+            // Translators: The folder with all files of a person
+            ("sf:house fd:user-home", tr!("Home")),
+            ("sf:doc fd:folder-documents", tr!("Documents")),
+            ("sf:arrow.down.circle fd:folder-download", tr!("Downloads")),
+            ("sf:photo fd:folder-pictures", tr!("Pictures")),
+            ("sf:trash fd:user-trash", tr!("Trash")),
         ];
         self.side("files", &rows, page);
         page.view(
@@ -594,7 +621,7 @@ impl Scene<'_> {
                     "sf:square.grid.2x2 fd:view-grid",
                     "sf:magnifyingglass fd:edit-find",
                 ];
-                self.toolbar("files", "Documents", signs, page);
+                self.toolbar("files", tr!("Documents"), signs, page);
                 let class = "w-full flex-1 min-h-0 overflow-clip skin-list";
                 page.view(&self.part("files-area"), class, |page| {
                     let class = "w-full flex-row flex-wrap gap-2 p-3";
@@ -606,9 +633,9 @@ impl Scene<'_> {
 
     fn grid(&self, page: &mut Page) {
         let files = [
-            ("fd:folder", "Invoices"),
-            ("fd:folder", "Recipes"),
-            ("fd:folder", "Travel"),
+            ("fd:folder", tr!("Invoices")),
+            ("fd:folder", tr!("Recipes")),
+            ("fd:folder", tr!("Travel")),
             ("mime:text/plain", "Ideas.txt"),
             ("mime:application/pdf", "Contract.pdf"),
             ("mime:image/jpeg", "Beach.jpg"),
@@ -633,9 +660,9 @@ impl Scene<'_> {
 
     fn notes(&self, page: &mut Page) {
         let rows = [
-            ("sf:note.text fd:folder", "All Notes"),
-            ("sf:cart fd:folder", "Shopping"),
-            ("sf:airplane fd:folder", "Travel"),
+            ("sf:note.text fd:folder", tr!("All Notes")),
+            ("sf:cart fd:folder", tr!("Shopping")),
+            ("sf:airplane fd:folder", tr!("Travel")),
         ];
         self.side("notes", &rows, page);
         page.view(
@@ -646,12 +673,18 @@ impl Scene<'_> {
                     "sf:square.and.pencil fd:document-new",
                     "sf:magnifyingglass fd:edit-find",
                 ];
-                self.toolbar("notes", "Shopping", signs, page);
+                self.toolbar("notes", tr!("Shopping"), signs, page);
                 let class = "w-full flex-1 min-h-0 overflow-clip flex-col gap-2 p-4 skin-list";
                 page.view(&self.part("notes-text"), class, |page| {
                     let class = "text-lg font-semibold text-fg";
-                    page.text(&self.part("notes-head"), "Shopping", class);
-                    let lines = ["Apples", "Bread", "Coffee", "Olive oil", "Tomatoes"];
+                    page.text(&self.part("notes-head"), tr!("Shopping"), class);
+                    let lines = [
+                        tr!("Apples"),
+                        tr!("Bread"),
+                        tr!("Coffee"),
+                        tr!("Olive oil"),
+                        tr!("Tomatoes"),
+                    ];
                     for (i, line) in lines.into_iter().enumerate() {
                         let id = self.part(&format!("note{i}"));
                         page.view(&id, "flex-row items-center gap-2", |page| {

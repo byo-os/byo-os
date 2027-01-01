@@ -1,5 +1,6 @@
 //! A pattern: nine dots, and a line that someone draws through some of them.
 
+use byo_kit::tr;
 use std::fmt::Write as _;
 
 use byo::Prop;
@@ -152,7 +153,8 @@ impl Pattern {
                 "pointerdown, pointermove, pointerup, pointercancel",
             ),
             val("touch-action", "none"),
-            val("aria-label", "Pattern"),
+            // Translators: What someone draws with a finger to unlock the screen
+            val("aria-label", tr!("Pattern")),
         ];
         page.put_with("view", id, &props, |page| {
             let places: Vec<_> = self

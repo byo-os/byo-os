@@ -1,0 +1,919 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/files/src/banner.rs
+msgid "{size} free"
+msgstr "{size} 사용 가능"
+
+#. About the disk or folder that is shown
+#: services/files/src/banner.rs
+msgid "read-only"
+msgstr "읽기 전용"
+
+#: services/files/src/banner.rs
+msgid "Extract…"
+msgstr "압축 풀기…"
+
+#: services/files/src/banner.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "비어 있음"
+
+#: services/files/src/banner.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "항목 {count}개, {size}"
+
+#. below the first items of a list
+#: services/files/src/banner.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "외 {count}개"
+
+#. Files in a stack below the one that is shown
+#: services/files/src/desk.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count}개 더 보기"
+
+#: services/files/src/devices.rs
+msgid "Open Terminal"
+msgstr "터미널 열기"
+
+#: services/files/src/devices.rs
+msgid "Show Screen"
+msgstr "화면 보기"
+
+#: services/files/src/devices.rs
+msgid "Device Settings…"
+msgstr "기기 설정…"
+
+#: services/files/src/devices.rs
+msgid "The service for sending files isn’t running."
+msgstr "파일 전송 서비스가 실행 중이 아닙니다."
+
+#: services/files/src/devices.rs
+msgid "The files couldn’t be sent"
+msgstr "파일을 보낼 수 없습니다"
+
+#: services/files/src/devices.rs
+msgid "Not connected to “{name}”."
+msgstr "‘{name}’에 연결되어 있지 않습니다."
+
+#: services/files/src/devices.rs
+msgid "This device is no longer linked with this one."
+msgstr "이 기기는 더 이상 현재 기기와 연동되어 있지 않습니다."
+
+#: services/files/src/devices.rs
+msgid "this device"
+msgstr "이 기기"
+
+#: services/files/src/devices.rs
+msgid "Connecting to “{name}”…"
+msgstr "‘{name}’에 연결 중…"
+
+#: services/files/src/devices.rs
+msgid "The files on “{name}” aren’t available."
+msgstr "‘{name}’에 있는 파일을 사용할 수 없습니다."
+
+#: services/files/src/devices.rs
+msgid "Waiting for the passphrase…"
+msgstr "암호 문구 대기 중…"
+
+#: services/files/src/devices.rs
+msgid ""
+"Waiting for “{name}”\n"
+"Allow access on “{name}” to see its files."
+msgstr ""
+"‘{name}’ 대기 중\n"
+"파일을 보려면 ‘{name}’에서 접근을 허용하세요."
+
+#: services/files/src/devices.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "‘{name}’에 연결할 수 없습니다."
+
+#: services/files/src/dialog.rs
+msgid "Choose a Folder"
+msgstr "폴더 선택"
+
+#: services/files/src/dialog.rs
+msgid "Choose"
+msgstr "선택"
+
+#. Files and folders
+#: services/files/src/dialog.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count}개 선택됨"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "‘{name}’ 항목이 이미 있습니다. 바꾸겠습니까?"
+
+#: services/files/src/dialog.rs
+msgid "Folder name"
+msgstr "폴더 이름"
+
+#: services/files/src/dialog.rs
+msgid "This name can’t be used for a folder"
+msgstr "폴더에 사용할 수 없는 이름입니다"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists"
+msgstr "‘{name}’ 항목이 이미 있습니다"
+
+#: services/files/src/dialog.rs
+msgid "You don’t have permission to create folders here"
+msgstr "여기에 폴더를 생성할 권한이 없습니다"
+
+#: services/files/src/dialog.rs
+msgid "Can’t create the folder: {error}"
+msgstr "폴더를 생성할 수 없습니다: {error}"
+
+#: services/files/src/edit.rs
+msgid "Open in New Tab"
+msgstr "새 탭에서 열기"
+
+#: services/files/src/edit.rs
+msgid "Show Contents"
+msgstr "내용 보기"
+
+#: services/files/src/edit.rs
+msgid "Extract Here"
+msgstr "여기에 압축 풀기"
+
+#: services/files/src/edit.rs
+msgid "Extract To…"
+msgstr "다른 위치에 압축 풀기…"
+
+#: services/files/src/edit.rs
+msgid "Copy as Path"
+msgstr "경로로 복사"
+
+#: services/files/src/edit.rs
+msgid "Compress"
+msgstr "압축"
+
+#: services/files/src/edit.rs
+msgid "Compress as tar.gz"
+msgstr "tar.gz로 압축"
+
+#: services/files/src/edit.rs
+msgid "Send To"
+msgstr "보낼 대상"
+
+#: services/files/src/edit.rs
+msgid "Delete Immediately"
+msgstr "즉시 삭제"
+
+#: services/files/src/edit.rs
+msgid "Browse Versions"
+msgstr "버전 탐색"
+
+#: services/files/src/edit.rs
+msgid "Add to Sidebar"
+msgstr "사이드바에 추가"
+
+#: services/files/src/edit.rs
+msgid "Move Item Here"
+msgstr "여기로 항목 이동"
+
+#. Shows files of the same kind as one pile
+#: services/files/src/edit.rs
+msgid "Stacks"
+msgstr "스택"
+
+#: services/files/src/edit.rs
+msgid "Icon Size"
+msgstr "아이콘 크기"
+
+#: services/files/src/edit.rs
+msgid "Show Columns"
+msgstr "열 보기"
+
+#: services/files/src/edit.rs
+#: services/files/src/view/drawing.rs
+msgid "Show Hidden Files"
+msgstr "숨김 파일 보기"
+
+#: services/files/src/edit.rs
+msgid "Show Changes"
+msgstr "변경 사항 보기"
+
+#: services/files/src/edit.rs
+msgid "Copy To…"
+msgstr "다음으로 복사…"
+
+#: services/files/src/edit.rs
+msgid "Put Back"
+msgstr "되돌려 놓기"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "휴지통 비우기"
+
+#: services/files/src/edit.rs
+#: services/files/src/groups.rs
+msgid "Date Modified"
+msgstr "수정일"
+
+#: services/files/src/edit.rs
+#: services/files/src/sources.rs
+msgid "This location is read-only"
+msgstr "이 위치는 읽기 전용입니다"
+
+#: services/files/src/edit.rs
+msgid "Unlock “{name}”"
+msgstr "‘{name}’ 잠금 해제"
+
+#: services/files/src/edit.rs
+msgid "Unlock"
+msgstr "잠금 해제"
+
+#: services/files/src/edit.rs
+msgid "You can’t undo this action."
+msgstr "이 동작은 실행 취소할 수 없습니다."
+
+#: services/files/src/edit.rs
+msgid "Delete “{name}”?"
+msgstr "‘{name}’ 항목을 삭제하겠습니까?"
+
+#: services/files/src/edit.rs
+msgid "Delete {count} item?"
+msgid_plural "Delete {count} items?"
+msgstr[0] "항목 {count}개를 삭제하겠습니까?"
+
+#. Files are sorted by hand
+#: services/files/src/edit.rs
+msgid "Manual"
+msgstr "수동"
+
+#: services/files/src/edit.rs
+msgid "No Apps Available"
+msgstr "사용 가능한 앱 없음"
+
+#: services/files/src/folder.rs
+msgid "This folder doesn’t exist"
+msgstr "이 폴더가 존재하지 않습니다"
+
+#: services/files/src/folder.rs
+msgid "You don’t have permission to open this folder"
+msgstr "이 폴더를 열 권한이 없습니다"
+
+#: services/files/src/folder.rs
+msgid "This isn’t a folder"
+msgstr "폴더가 아닙니다"
+
+#: services/files/src/folder.rs
+msgid "This folder can’t be opened: {error}"
+msgstr "이 폴더를 열 수 없습니다: {error}"
+
+#: services/files/src/folder.rs
+msgid "Plain text"
+msgstr "일반 텍스트"
+
+#: services/files/src/folder.rs
+msgid "PDF document"
+msgstr "PDF 문서"
+
+#: services/files/src/folder.rs
+msgid "Executable file"
+msgstr "실행 파일"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Application"
+msgstr "응용 프로그램"
+
+#: services/files/src/folder.rs
+msgid "Text document"
+msgstr "텍스트 문서"
+
+#: services/files/src/folder.rs
+msgid "Spreadsheet"
+msgstr "스프레드시트"
+
+#: services/files/src/folder.rs
+msgid "Presentation"
+msgstr "프레젠테이션"
+
+#: services/files/src/folder.rs
+#: services/files/src/transfer.rs
+msgctxt "file"
+msgid "Archive"
+msgstr "압축 파일"
+
+#. {format} is something like PNG or MP4
+#: services/files/src/folder.rs
+msgid "{format} image"
+msgstr "{format} 이미지"
+
+#: services/files/src/folder.rs
+msgid "{format} video"
+msgstr "{format} 동영상"
+
+#: services/files/src/folder.rs
+msgid "{format} audio"
+msgstr "{format} 오디오"
+
+#: services/files/src/folder.rs
+msgid "{format} font"
+msgstr "{format} 글꼴"
+
+#: services/files/src/folder.rs
+msgid "{format} text file"
+msgstr "{format} 텍스트 파일"
+
+#: services/files/src/folder.rs
+msgid "{format} file"
+msgstr "{format} 파일"
+
+#: services/files/src/folder.rs
+msgid "Image"
+msgstr "이미지"
+
+#: services/files/src/folder.rs
+msgid "Video"
+msgstr "동영상"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Audio"
+msgstr "오디오"
+
+#: services/files/src/folder.rs
+msgid "Text file"
+msgstr "텍스트 파일"
+
+#: services/files/src/folder.rs
+msgid "Today at {time}"
+msgstr "오늘 {time}"
+
+#: services/files/src/folder.rs
+msgid "Yesterday at {time}"
+msgstr "어제 {time}"
+
+#. The folder with all files of a person
+#: services/files/src/folder.rs
+#: services/files/src/place.rs
+#: services/files/src/view.rs
+msgid "Home"
+msgstr "홈"
+
+#: services/files/src/groups.rs
+msgid "Date Last Opened"
+msgstr "최근 사용일"
+
+#: services/files/src/groups.rs
+msgid "Date Added"
+msgstr "추가일"
+
+#: services/files/src/groups.rs
+msgid "Date Created"
+msgstr "생성일"
+
+#: services/files/src/groups.rs
+msgid "Tags"
+msgstr "태그"
+
+#: services/files/src/groups.rs
+msgid "Images"
+msgstr "이미지"
+
+#: services/files/src/groups.rs
+msgid "Fonts"
+msgstr "글꼴"
+
+#: services/files/src/groups.rs
+msgid "Archives"
+msgstr "압축 파일"
+
+#: services/files/src/groups.rs
+msgid "Up to 1 KB"
+msgstr "1 KB 이하"
+
+#: services/files/src/groups.rs
+msgid "1 KB to 1 MB"
+msgstr "1 KB~1 MB"
+
+#: services/files/src/groups.rs
+msgid "1 to 100 MB"
+msgstr "1~100 MB"
+
+#: services/files/src/groups.rs
+msgid "100 MB to 1 GB"
+msgstr "100 MB~1 GB"
+
+#: services/files/src/groups.rs
+msgid "More than 1 GB"
+msgstr "1 GB 초과"
+
+#: services/files/src/groups.rs
+msgid "No date"
+msgstr "날짜 없음"
+
+#: services/files/src/groups.rs
+msgid "Previous 7 days"
+msgstr "지난 7일"
+
+#: services/files/src/groups.rs
+msgid "Previous 30 days"
+msgstr "지난 30일"
+
+#: services/files/src/groups.rs
+msgid "No tags"
+msgstr "태그 없음"
+
+#: services/files/src/groups.rs
+msgid "Unknown app"
+msgstr "알 수 없는 앱"
+
+#: services/files/src/lib.rs
+msgid "Only folders on this computer can be searched"
+msgstr "이 컴퓨터에 있는 폴더만 검색할 수 있습니다"
+
+#: services/files/src/lib.rs
+msgid "Search isn’t available. The search service isn’t running."
+msgstr "검색을 사용할 수 없습니다. 검색 서비스가 실행 중이 아닙니다."
+
+#: services/files/src/lib.rs
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Untitled Folder"
+msgstr "제목 없는 폴더"
+
+#. {name} is the folder in which one searches
+#: services/files/src/lib.rs
+#: services/files/src/view/drawing.rs
+msgid "Search “{name}”"
+msgstr "‘{name}’ 검색"
+
+#. what was searched for, and the name of the folder
+#: services/files/src/lib.rs
+msgid "“{text}” in {name}"
+msgstr "{name}에서 ‘{text}’ 검색"
+
+#: services/files/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "‘{name}’ 항목을 열 수 없습니다"
+
+#: services/files/src/ops.rs
+msgid "Copying"
+msgstr "복사 중"
+
+#: services/files/src/ops.rs
+msgid "Moving"
+msgstr "이동 중"
+
+#: services/files/src/ops.rs
+msgid "Deleting"
+msgstr "삭제 중"
+
+#: services/files/src/ops.rs
+msgid "Extracting"
+msgstr "압축 푸는 중"
+
+#: services/files/src/ops.rs
+msgid "Compressing"
+msgstr "압축 중"
+
+#: services/files/src/ops.rs
+msgid "Creating a folder"
+msgstr "폴더 생성 중"
+
+#: services/files/src/ops.rs
+msgid "In “{folder}”"
+msgstr "위치: ‘{folder}’"
+
+#: services/files/src/ops.rs
+msgid "To Home"
+msgstr "홈으로"
+
+#: services/files/src/ops.rs
+msgid "To “{folder}”"
+msgstr "‘{folder}’ 폴더로"
+
+#: services/files/src/ops.rs
+msgid "Copying “{name}”"
+msgstr "‘{name}’ 복사 중"
+
+#: services/files/src/ops.rs
+msgid "Moving “{name}”"
+msgstr "‘{name}’ 이동 중"
+
+#: services/files/src/ops.rs
+msgid "Deleting “{name}”"
+msgstr "‘{name}’ 삭제 중"
+
+#: services/files/src/ops.rs
+msgid "Extracting “{name}”"
+msgstr "‘{name}’ 압축 푸는 중"
+
+#: services/files/src/ops.rs
+msgid "Compressing “{name}”"
+msgstr "‘{name}’ 압축 중"
+
+#: services/files/src/ops.rs
+msgid "Copying {count} item"
+msgid_plural "Copying {count} items"
+msgstr[0] "항목 {count}개 복사 중"
+
+#: services/files/src/ops.rs
+msgid "Moving {count} item"
+msgid_plural "Moving {count} items"
+msgstr[0] "항목 {count}개 이동 중"
+
+#: services/files/src/ops.rs
+msgid "Deleting {count} item"
+msgid_plural "Deleting {count} items"
+msgstr[0] "항목 {count}개 삭제 중"
+
+#: services/files/src/ops.rs
+msgid "Extracting {count} item"
+msgid_plural "Extracting {count} items"
+msgstr[0] "항목 {count}개 압축 푸는 중"
+
+#: services/files/src/ops.rs
+msgid "Compressing {count} item"
+msgid_plural "Compressing {count} items"
+msgstr[0] "항목 {count}개 압축 중"
+
+#. {what} is “Copying”, “Moving 3 items” and so on
+#: services/files/src/ops.rs
+msgid "{what}…"
+msgstr "{what}…"
+
+#: services/files/src/ops.rs
+msgid "{what}, {size} so far…"
+msgstr "{what}, 지금까지 {size}…"
+
+#: services/files/src/ops.rs
+msgid "Can’t move “{name}”: {error}"
+msgstr "‘{name}’ 항목을 이동할 수 없습니다: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t rename “{name}”: {error}"
+msgstr "‘{name}’ 항목의 이름을 변경할 수 없습니다: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t delete “{name}”: {error}"
+msgstr "‘{name}’ 항목을 삭제할 수 없습니다: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t copy “{name}”: {error}"
+msgstr "‘{name}’ 항목을 복사할 수 없습니다: {error}"
+
+#: services/files/src/ops.rs
+msgid "you don’t have permission"
+msgstr "권한이 없습니다"
+
+#: services/files/src/ops.rs
+msgid "the item no longer exists"
+msgstr "항목이 더 이상 존재하지 않습니다"
+
+#: services/files/src/ops.rs
+msgid "there isn’t enough disk space"
+msgstr "디스크 공간이 부족합니다"
+
+#: services/files/src/ops.rs
+msgid "the disk is read-only"
+msgstr "디스크가 읽기 전용입니다"
+
+#: services/files/src/ops.rs
+msgid "an item with this name already exists"
+msgstr "같은 이름의 항목이 이미 있습니다"
+
+#: services/files/src/ops.rs
+msgid "this name isn’t allowed"
+msgstr "허용되지 않는 이름입니다"
+
+#: services/files/src/ops.rs
+msgid "its name isn’t valid"
+msgstr "이름이 유효하지 않습니다"
+
+#: services/files/src/ops.rs
+msgid "a folder can’t be placed inside itself"
+msgstr "폴더를 그 폴더 자체에 넣을 수 없습니다"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied"
+msgstr "복사하는 동안 변경되었습니다"
+
+#: services/files/src/ops.rs
+msgid "it isn’t a regular file"
+msgstr "일반 파일이 아닙니다"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied, so the original was kept"
+msgstr "복사하는 동안 변경되어 원본을 유지했습니다"
+
+#: services/files/src/panel.rs
+msgid "Extra Small"
+msgstr "매우 작게"
+
+#: services/files/src/panel.rs
+msgid "Extra Large"
+msgstr "아주 크게"
+
+#: services/files/src/panel.rs
+msgid "Huge"
+msgstr "매우 크게"
+
+#: services/files/src/panel.rs
+#: services/files/src/work.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "파일 {count}개"
+
+#. When a file was changed last
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgctxt "date"
+msgid "Modified"
+msgstr "수정일"
+
+#: services/files/src/panel.rs
+msgctxt "date"
+msgid "Created"
+msgstr "생성일"
+
+#. the folder that a file is in
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Where"
+msgstr "위치"
+
+#. the file that an alias leads to
+#: services/files/src/panel.rs
+msgctxt "file"
+msgid "Original"
+msgstr "원본"
+
+#: services/files/src/panel.rs
+msgid "Can’t change this file: {error}"
+msgstr "이 파일을 변경할 수 없습니다: {error}"
+
+#: services/files/src/panel.rs
+msgid "Remove from Sidebar"
+msgstr "사이드바에서 제거"
+
+#: services/files/src/panel.rs
+msgid "Restore Default Folders"
+msgstr "기본 폴더 복원"
+
+#: services/files/src/panel.rs
+msgid "Locations"
+msgstr "위치"
+
+#: services/files/src/panel.rs
+msgid "{size}, {count} file"
+msgid_plural "{size}, {count} files"
+msgstr[0] "{size}, 파일 {count}개"
+
+#. more files are still being counted
+#: services/files/src/panel.rs
+msgid "{size}, {count} file…"
+msgid_plural "{size}, {count} files…"
+msgstr[0] "{size}, 파일 {count}개…"
+
+#: services/files/src/sources.rs
+msgid "A name and password are required"
+msgstr "이름과 암호가 필요합니다"
+
+#: services/files/src/sources.rs
+msgid "A password is required"
+msgstr "암호가 필요합니다"
+
+#: services/files/src/sources.rs
+msgid "This action might not be safe"
+msgstr "이 작업은 안전하지 않을 수 있습니다"
+
+#: services/files/src/sources.rs
+msgid "The item no longer exists"
+msgstr "항목이 더 이상 존재하지 않습니다"
+
+#: services/files/src/sources.rs
+msgid "You don’t have permission to do this"
+msgstr "이 작업을 수행할 권한이 없습니다"
+
+#: services/files/src/sources.rs
+msgid "No connection"
+msgstr "연결 없음"
+
+#: services/files/src/sources.rs
+msgid "An item with this name already exists"
+msgstr "같은 이름의 항목이 이미 있습니다"
+
+#: services/files/src/sources.rs
+msgid "Not enough disk space"
+msgstr "디스크 공간이 부족합니다"
+
+#: services/files/src/sources.rs
+msgid "This location doesn’t support this action"
+msgstr "이 위치에서는 이 작업을 지원하지 않습니다"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "취소됨"
+
+#: services/files/src/sources.rs
+msgid "The file is damaged"
+msgstr "파일이 손상되었습니다"
+
+#: services/files/src/sources.rs
+msgid "The service that provides these files quit"
+msgstr "이 파일을 제공하는 서비스가 종료되었습니다"
+
+#: services/files/src/sources.rs
+msgid "The operation couldn’t be completed"
+msgstr "작업을 완료할 수 없습니다"
+
+#: services/files/src/sources.rs
+msgid "The service for this location isn’t running"
+msgstr "이 위치의 서비스가 실행 중이 아닙니다"
+
+#: services/files/src/sources.rs
+msgid "Incorrect password"
+msgstr "암호가 올바르지 않음"
+
+#: services/files/src/sources.rs
+msgid "The service that creates archives isn’t running"
+msgstr "압축 파일을 생성하는 서비스가 실행 중이 아닙니다"
+
+#: services/files/src/system.rs
+msgctxt "file"
+msgid "Locked"
+msgstr "잠김"
+
+#: services/files/src/system.rs
+msgctxt "state"
+msgid "Executable"
+msgstr "실행 가능"
+
+#: services/files/src/system.rs
+msgid "Windows only allows links to be created in Developer Mode"
+msgstr "Windows에서는 개발자 모드에서만 링크를 생성할 수 있습니다"
+
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Pasting"
+msgstr "붙여넣는 중"
+
+#: services/files/src/transfer.rs
+msgid "{count} item skipped: special files, or files that belong outside this folder"
+msgid_plural "{count} items skipped: special files, or files that belong outside this folder"
+msgstr[0] "항목 {count}개 건너뜀: 특수 파일 또는 이 폴더 밖에 있어야 하는 파일"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "이 위치에는 휴지통이 없습니다"
+
+#: services/files/src/transfer.rs
+msgid "“{name}” can’t be modified"
+msgstr "‘{name}’ 항목을 수정할 수 없습니다"
+
+#: services/files/src/transfer.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "폴더를 그 폴더 자체에 넣을 수 없습니다"
+
+#: services/files/src/transfer.rs
+msgid "Some items couldn’t be copied, so the originals were kept"
+msgstr "일부 항목을 복사할 수 없어 원본을 유지했습니다"
+
+#: services/files/src/transfer.rs
+msgid "Items can’t be moved between these locations"
+msgstr "이 위치 간에는 항목을 이동할 수 없습니다"
+
+#: services/files/src/transfer.rs
+msgid "It contains items that can’t be copied"
+msgstr "복사할 수 없는 항목이 포함되어 있습니다"
+
+#: services/files/src/transfer.rs
+msgid "This type of archive isn’t supported"
+msgstr "지원되지 않는 압축 파일 유형입니다"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be extracted to a folder on this computer"
+msgstr "이 컴퓨터에 있는 폴더에만 압축을 풀 수 있습니다"
+
+#: services/files/src/transfer.rs
+msgid "This archive is empty"
+msgstr "이 압축 파일은 비어 있습니다"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be created on this computer"
+msgstr "이 컴퓨터에만 압축 파일을 생성할 수 있습니다"
+
+#: services/files/src/transfer.rs
+msgid "Copy these items to this computer first"
+msgstr "먼저 항목을 이 컴퓨터에 복사하세요"
+
+#: services/files/src/view/drawing.rs
+msgid "Sidebar"
+msgstr "사이드바"
+
+#: services/files/src/view/drawing.rs
+msgid "Back and Forward"
+msgstr "뒤로 및 앞으로"
+
+#. a button that goes to the folder that this one is in
+#: services/files/src/view/drawing.rs
+msgid "Enclosing Folder"
+msgstr "상위 폴더"
+
+#: services/files/src/view/drawing.rs
+msgid "Path"
+msgstr "경로"
+
+#. as icons, a list and so on
+#: services/files/src/view/drawing.rs
+msgctxt "noun"
+msgid "View"
+msgstr "보기"
+
+#: services/files/src/view/drawing.rs
+msgid "Icons"
+msgstr "아이콘"
+
+#. Shows folders in a list that can be opened in place
+#: services/files/src/view/drawing.rs
+msgid "Tree"
+msgstr "트리"
+
+#. A view of files with one column for each folder
+#: services/files/src/view/drawing.rs
+msgid "Columns"
+msgstr "열"
+
+#: services/files/src/view.rs
+msgid "Type to search"
+msgstr "입력하여 검색"
+
+#: services/files/src/view.rs
+msgid "No matching items"
+msgstr "일치하는 항목 없음"
+
+#: services/files/src/view.rs
+msgid "This folder is empty"
+msgstr "폴더가 비어 있습니다"
+
+#: services/files/src/work.rs
+msgid "This is a copy. Changes aren’t saved to “{root}”."
+msgstr "이 파일은 사본입니다. 변경 사항은 ‘{root}’에 저장되지 않습니다."
+
+#: services/files/src/work.rs
+msgid "No new folder: {error}"
+msgstr "새 폴더를 만들 수 없습니다: {error}"
+
+#: services/files/src/work.rs
+msgid "The original location is unknown. Copy the item to a folder instead."
+msgstr "원래 위치를 알 수 없습니다. 대신 항목을 폴더에 복사하세요."
+
+#: services/files/src/work.rs
+msgid "Extract To"
+msgstr "압축 풀기 위치"
+
+#: services/files/src/work.rs
+msgid "Extract"
+msgstr "압축 풀기"
+
+#: services/files/src/work.rs
+msgid "Can’t change the sidebar: {error}"
+msgstr "사이드바를 변경할 수 없습니다: {error}"
+
+#: services/files/src/work.rs
+msgid "Can’t paste: {error}"
+msgstr "붙여넣을 수 없습니다: {error}"
+
+#: services/files/src/work.rs
+msgid "it is empty"
+msgstr "비어 있습니다"
+
+#: services/files/src/work.rs
+msgid "it contains no files"
+msgstr "파일이 없습니다"
+
+#: services/files/src/work.rs
+msgid "Can’t create “{name}”: {error}"
+msgstr "‘{name}’ 항목을 생성할 수 없습니다: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "수정일"
+
+#~ msgid "Created"
+#~ msgstr "생성일"
+
+#~ msgid "Original"
+#~ msgstr "원본"
+
+#~ msgid "Locked"
+#~ msgstr "잠김"
+
+#~ msgid "Executable"
+#~ msgstr "실행 가능"

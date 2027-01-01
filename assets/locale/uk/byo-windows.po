@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "Згорнути"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "Розгорнути"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#. The state of a window, with a check mark
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "Розгорнуто"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "Ліва половина"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "Права половина"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "Верхня половина"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "Нижня половина"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "Перемістити в попередній простір"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "Перемістити в наступний простір"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "Перемістити в новий простір"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "Показати всі вікна"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "Смуга меню"
+
+#: services/windows/src/proxy.rs
+msgctxt "document"
+msgid "Edited"
+msgstr "Змінено"
+
+#. Stands in for the name of another computer
+#: services/windows/src/remote.rs
+msgctxt "computer"
+msgid "Remote"
+msgstr "Віддалений комп’ютер"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "Повторне з’єднання…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "Програма досі працює на тому комп’ютері."
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "З’єднатися знову"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "З’єднання з «{name}» втрачено"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "Відкрити знову"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "Програма більше не працює на «{name}»"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "Перемістити на {screen}"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "Робочий стіл {number}"
+
+#~ msgid "Edited"
+#~ msgstr "Змінено"
+
+#~ msgid "Remote"
+#~ msgstr "Віддалено"
+
+#~ msgid "Zoom"
+#~ msgstr "Масштаб"

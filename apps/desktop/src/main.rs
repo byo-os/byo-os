@@ -13,10 +13,12 @@ use byo::screens::{Screens, is_phone};
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::folders::{self, home};
+use byo_kit::formats;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has, number};
 use byo_kit::wallpaper::{self, Fit};
+use byo_kit::{here, tr, tr_later, tr_now, trc_later};
 
 /// Behind everything that others have
 const ORDER: &str = "-900";
@@ -31,10 +33,10 @@ const PICTURE: &str = "desktop-picture";
 
 /// What can be done with one of those: names, and labels
 const WEB_ITEMS: [(&str, &str); 4] = [
-    ("about", "About This Picture"),
-    ("next", "Next Picture"),
-    ("keep", "Keep This Picture"),
-    ("hide", "Don’t Show Again"),
+    ("about", tr_later!("About This Picture")),
+    ("next", tr_later!("Next Picture")),
+    ("keep", tr_later!("Keep This Picture")),
+    ("hide", tr_later!("Don’t Show Again")),
 ];
 
 /// The settings in the domain `desktop`, and what they are by default
@@ -60,64 +62,66 @@ type Item = (&'static str, &'static str, &'static str);
 /// What can be done with the files
 const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("folder", "New Folder", "Ctrl+Shift+N"),
-            ("window", "New Files Window", ""),
+            ("folder", tr_later!("New Folder"), "Ctrl+Shift+N"),
+            ("window", tr_later!("New Files Window"), ""),
             ("", "", ""),
-            ("open", "Open", "Enter"),
-            ("peek", "Quick Look", "Space"),
+            ("open", tr_later!("Open"), "Enter"),
+            ("peek", tr_later!("Quick Look"), "Space"),
             ("", "", ""),
-            ("rename", "Rename", "F2"),
-            ("duplicate", "Duplicate", "Ctrl+D"),
-            ("compress", "Compress", ""),
+            ("rename", tr_later!("Rename"), "F2"),
+            ("duplicate", tr_later!("Duplicate"), "Ctrl+D"),
+            ("compress", tr_later!("Compress"), ""),
             ("share", byo_kit::share::LABEL, ""),
-            ("trash", "Move to Trash", "Delete"),
+            ("trash", tr_later!("Move to Trash"), "Delete"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
             // All others are what the files say, see `DESKTOP.md`.
-            ("copy-path", "Copy as Path", "Ctrl+Alt+C"),
-            ("move-here", "Move Item Here", "Ctrl+Alt+V"),
+            ("copy-path", tr_later!("Copy as Path"), "Ctrl+Alt+C"),
+            ("move-here", tr_later!("Move Item Here"), "Ctrl+Alt+V"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("sort", "Sort By", ""),
-            ("stacks", "Stacks", ""),
+            ("sort", tr_later!("Sort By"), ""),
+            // Translators: Shows files of the same kind as one pile
+            ("stacks", tr_later!("Stacks"), ""),
             ("", "", ""),
-            ("larger", "Increase Icon Size", "Ctrl++"),
-            ("smaller", "Decrease Icon Size", "Ctrl+-"),
-            ("usual-size", "Default Icon Size", "Ctrl+0"),
+            ("larger", tr_later!("Increase Icon Size"), "Ctrl++"),
+            ("smaller", tr_later!("Decrease Icon Size"), "Ctrl+-"),
+            ("usual-size", tr_later!("Default Icon Size"), "Ctrl+0"),
             ("", "", ""),
-            ("hidden", "Show Hidden Files", "Ctrl+H"),
+            ("hidden", tr_later!("Show Hidden Files"), "Ctrl+H"),
         ],
     ),
 ];
 
 const SORTS: [(&str, &str); 5] = [
-    ("by-hand", "Manual"),
-    ("by-name", "Name"),
-    ("by-size", "Size"),
-    ("by-modified", "Date Modified"),
-    ("by-kind", "Kind"),
+    // Translators: Files are sorted by hand
+    ("by-hand", tr_later!("Manual")),
+    ("by-name", tr_later!("Name")),
+    ("by-size", tr_later!("Size")),
+    ("by-modified", tr_later!("Date Modified")),
+    ("by-kind", tr_later!("Kind")),
 ];
 
 /// As `byo-files` calls them
 const STACKS: [(&str, &str); 10] = [
-    ("none", "None"),
-    ("kind", "Kind"),
-    ("opened", "Date Last Opened"),
-    ("added", "Date Added"),
-    ("modified", "Date Modified"),
-    ("created", "Date Created"),
-    ("size", "Size"),
-    ("name", "Name"),
-    ("tags", "Tags"),
-    ("app", "Application"),
+    ("none", tr_later!("None")),
+    ("kind", tr_later!("Kind")),
+    ("opened", tr_later!("Date Last Opened")),
+    ("added", tr_later!("Date Added")),
+    ("modified", tr_later!("Date Modified")),
+    ("created", tr_later!("Date Created")),
+    ("size", tr_later!("Size")),
+    ("name", tr_later!("Name")),
+    ("tags", tr_later!("Tags")),
+    ("app", tr_later!("Application")),
 ];
 
 /// All that a picture depends on
@@ -362,6 +366,7 @@ impl Desktop {
             }
             Ok(())
         });
+        formats::observe(&out);
         let mut page = Page::new(());
         let props = [
             val("class", "absolute inset-0"),
@@ -461,33 +466,36 @@ impl Desktop {
         let app = [
             val("window", "all"),
             val("standard", "app"),
-            val("label", "Desktop"),
+            val("label", tr!("Desktop")),
         ];
         page.put_with("menu", "app", &app, |page| {
-            let label = [val("label", "Change Wallpaper…")];
+            let label = [val("label", tr!("Change Wallpaper…"))];
             page.put("menu-item", "do-wallpaper", &label);
             if self.host_from_web().is_some() {
                 for (name, label) in WEB_ITEMS {
-                    page.put("menu-item", &format!("web-{name}"), &[val("label", label)]);
+                    let label = [val("label", tr_now!(label))];
+                    page.put("menu-item", &format!("web-{name}"), &label);
                 }
             }
         });
         let bar = [val("window", "all"), flag("desktop")];
         page.put_with("menu", "bar", &bar, |page| {
             for (title, items) in MENUS {
-                let props = byo_kit::bar::title(title);
+                let props = byo_kit::bar::title(here!(), title);
                 page.put_with("menu-item", &format!("title-{title}"), &props, |page| {
                     for (i, item) in items.iter().enumerate() {
                         self.draw_item(&format!("line-{title}-{i}"), item, page);
                     }
                 });
             }
-            page.put_with("menu-item", "title-Go", &[val("label", "Go")], |page| {
+            let title = byo_kit::bar::title(here!(), trc_later!("menu", "Go"));
+            page.put_with("menu-item", "title-Go", &title, |page| {
                 for (i, path) in self.places.iter().enumerate() {
                     let name = path.file_name().map(|n| n.to_string_lossy());
                     let label = match i {
-                        0 => "Home".into(),
-                        _ => name.unwrap_or("Computer".into()),
+                        // Translators: The folder with all files of a person
+                        0 => tr!("Home").into(),
+                        _ => name.unwrap_or(tr!("Computer").into()),
                     };
                     page.put("menu-item", &format!("go-{i}"), &[val("label", label)]);
                 }
@@ -503,7 +511,7 @@ impl Desktop {
         if name.is_empty() {
             return page.put("menu-item", line, &[val("type", "separator")]);
         }
-        let mut props = vec![val("label", *label)];
+        let mut props = vec![val("label", tr_now!(label))];
         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
         let is_off = !self.has_files() && *name != "window";
         flag_if(&mut props, "disabled", is_off);
@@ -511,7 +519,11 @@ impl Desktop {
         match *name {
             "sort" => page.put_with("menu-item", &id, &props, |page| {
                 for (by, label) in SORTS {
-                    page.put("menu-item", &format!("do-{by}"), &[val("label", label)]);
+                    page.put(
+                        "menu-item",
+                        &format!("do-{by}"),
+                        &[val("label", tr_now!(label))],
+                    );
                 }
             }),
             "stacks" => page.put_with("menu-item", &id, &props, |page| {
@@ -520,7 +532,7 @@ impl Desktop {
                     _ => "none",
                 };
                 for (by, label) in STACKS {
-                    let mut props = vec![val("label", label), val("type", "radio")];
+                    let mut props = vec![val("label", tr_now!(label)), val("type", "radio")];
                     flag_if(&mut props, "checked", by == now);
                     page.put("menu-item", &format!("do-stack-{by}"), &props);
                 }
@@ -598,13 +610,13 @@ impl Desktop {
         let is_link = |name| of(name).starts_with("https://");
         let mut alert = Alert::new(of("title"))
             .text(&lines.join("\n"))
-            .button("ok", "OK")
+            .button("ok", tr!("OK"))
             .with("default", "ok");
         if is_link("url") {
-            alert = alert.button("url", "Show Web Page");
+            alert = alert.button("url", tr!("Show Web Page"));
         }
         if is_link("license-url") {
-            alert = alert.button("license-url", "Show License");
+            alert = alert.button("license-url", tr!("Show License"));
         }
         let mut page = Page::new(());
         alert.put("about", &mut page);
@@ -615,7 +627,7 @@ impl Desktop {
     /// Have an app open something.
     fn open(&mut self, mut what: Vec<Prop>) {
         let Some(opener) = self.opener.clone() else {
-            return self.notify("Files can’t be opened because byo-apps isn’t running");
+            return self.notify(tr!("Files can’t be opened because byo-apps isn’t running"));
         };
         // With a phone next to it, the window should be here and not there.
         if let Some(key) = self.host()
@@ -849,7 +861,7 @@ impl Desktop {
             // Files aren't below that keyboard, and the dock is above it.
             let bottom = bottom + self.screens.get(own).map_or(0.0, |s| s.inset);
             let class = format!(
-                "absolute left-[{left}px] right-[{right}px] top-[{top}px] bottom-[{bottom}px]"
+                "absolute dir-auto left-[{left}px] right-[{right}px] top-[{top}px] bottom-[{bottom}px]"
             );
             let mut props = vec![
                 val("path", folder.to_string_lossy()),
@@ -871,7 +883,7 @@ impl Desktop {
                 props.push(val("stacks", &*self.settings["stack-by"]));
             }
             if self.host_from_web().is_some() {
-                let items = WEB_ITEMS.map(|(name, label)| format!("{name}={label}"));
+                let items = WEB_ITEMS.map(|(name, label)| format!("{name}={}", tr_now!(label)));
                 props.push(val("menu", items.join("\n")));
             }
             props
@@ -966,10 +978,10 @@ impl Desktop {
             {
                 match get(&props, "error") {
                     // Our own words, or those of the orchestrator
-                    Some("unhandled") => self.notify("Online images aren’t available"),
+                    Some("unhandled") => self.notify(tr!("Online images aren’t available")),
                     Some(error) => self.notify(error),
                     None if kind.as_str() == "keep" => {
-                        self.notify("The image was saved to your pictures");
+                        self.notify(tr!("The image was saved to your pictures"));
                     }
                     None => {}
                 }
@@ -977,7 +989,7 @@ impl Desktop {
             Command::Destroy { kind, .. } if kind == "window-manager" => self.manager = None,
             Command::Response { kind, props, .. } if kind == ResponseKind::Other("open".into()) => {
                 if has(&props, "error") {
-                    self.notify("No app is installed that can open this file");
+                    self.notify(tr!("No app is installed that can open this file"));
                 }
             }
             Command::Event {
@@ -996,7 +1008,7 @@ impl Desktop {
 
     fn notify(&self, text: &str) {
         let props = [
-            val("app", "Desktop"),
+            val("app", tr!("Desktop")),
             val("summary", text),
             val("timeout", "5000"),
         ];
@@ -1100,8 +1112,14 @@ fn main() {
     }
     let mut desktop = Desktop::new(SharedOut::new(io::stdout()));
     byo_kit::input::read(|commands| {
+        let is_new = formats::is_new(&commands);
         for command in commands {
             desktop.update(command);
+        }
+        if is_new {
+            // The menus may be in another language now, also that of the files.
+            desktop.draw_menus();
+            desktop.draw_files();
         }
     });
 }

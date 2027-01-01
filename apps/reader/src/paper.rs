@@ -9,6 +9,7 @@ use std::ops::Range;
 use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part};
+use byo_kit::tr;
 use serde::{Deserialize, Serialize};
 
 use crate::content::{Align, BOLD, Block, CODE, ITALIC, Kind, Rich, STRIKE, UNDERLINE};
@@ -256,6 +257,8 @@ pub struct Paper {
     /// Another one for each text, so that nothing of the last one is taken for the new one
     pub number: u64,
     pub blocks: Vec<Block>,
+    /// The language of the text, such as `ja`, or empty. Chinese characters look different in each.
+    pub language: String,
     heights: Vec<Option<f64>>,
     /// Something is higher or lower than before.
     is_moved: bool,
@@ -270,6 +273,7 @@ impl Paper {
             id: id.into(),
             number: 0,
             blocks: Vec::new(),
+            language: String::new(),
             heights: Vec::new(),
             is_moved: false,
             layout: None,
@@ -520,7 +524,7 @@ impl Paper {
         let (size, leading) = size_of(&block.kind, style);
         let align = match (block.align, style.is_justified) {
             (Align::Center, _) => " text-center",
-            (Align::End, _) => " text-right",
+            (Align::End, _) => " text-end",
             (Align::Start, true)
                 if matches!(block.kind, Kind::Text | Kind::Item(_) | Kind::Quote) =>
             {
@@ -547,6 +551,8 @@ impl Paper {
             props.extend((!marks.is_empty()).then(|| val("marks", marks)));
             let is_own = !style.family.is_empty() && block.kind != Kind::Pre;
             props.extend(is_own.then(|| val("font-family", &*style.family)));
+            let is_known = !self.language.is_empty();
+            props.extend(is_known.then(|| val("lang", &*self.language)));
             page.put("text", id, &props);
         };
         // What is measured
@@ -557,7 +563,7 @@ impl Paper {
             ]
         };
         Part::new("view", name("block"), |id, page| {
-            let class = format!("w-full flex-row shrink-0 pt-[{above}px] pl-[{left}px]");
+            let class = format!("w-full flex-row shrink-0 pt-[{above}px] ps-[{left}px]");
             page.view(id, &class, |page| match &block.kind {
                 Kind::Text | Kind::Heading(_) | Kind::Caption => {
                     page.put_with("view", &name("in"), &inner("flex-col"), |page| {
@@ -566,7 +572,7 @@ impl Paper {
                 }
                 Kind::Quote => {
                     let class = format!(
-                        "flex-1 min-w-0 flex-row pl-4 border-l-2 border-{}",
+                        "flex-1 min-w-0 flex-row ps-4 border-s-2 border-{}",
                         colors.line
                     );
                     page.view(&name("quote"), &class, |page| {
@@ -732,7 +738,7 @@ fn picture(
             );
             return page.view(id, &around, |page| {
                 let what = if alt.is_empty() {
-                    "Image not loaded"
+                    tr!("Image not loaded")
                 } else {
                     alt
                 };

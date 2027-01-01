@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr "Kopiuj stronę"
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr "Szukaj we wszystkich tematach"
+
+#. Goes to the first page of the help
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr "Witamy"
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr "Tematy"
+
+#. The table of contents
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr "Spis treści"
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr "Strony podręcznika"
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr "Nie znaleziono"
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} z {total}"
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "Znaleziono {count}"
+msgstr[1] "Znaleziono {count}"
+msgstr[2] "Znaleziono {count}"
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr "Znajdź na tej stronie"
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Brak wyników dla „{text}”"
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr "Brak stron"
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} wynik"
+msgstr[1] "{count} wyniki"
+msgstr[2] "{count} wyników"
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr "Wyniki wyszukiwania"
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} strona"
+msgstr[1] "{count} strony"
+msgstr[2] "{count} stron"
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr "Podstawy"
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr "Aplikacje"
+
+#: apps/help/src/lib.rs
+msgctxt "book"
+msgid "Manual"
+msgstr "Podręcznik"
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Nie udało się otworzyć „{name}”"
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr "Strona może nie istnieć lub być uszkodzona."
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr "Wybierz temat z paska bocznego lub wyszukaj go."
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr "Brak pomocy na ten temat"
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr "Polecenia"
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr "Administracja systemem"
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr "Formaty plików"
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr "Przeglądy i konwencje"
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr "Gry"
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr "Wywołania systemowe"
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr "Funkcje biblioteczne"
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr "Funkcje jądra"
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr "Polecenia Tcl"
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr "Strony lokalne"
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr "Nie ma takiej strony"
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr "Nie ma takiego pliku"
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr "Strona nie istnieje lub jest pusta"
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr "Trwało to zbyt długo"
+
+#~ msgid "Go"
+#~ msgstr "Idź"
+
+#~ msgid "Manual"
+#~ msgstr "Ręcznie"

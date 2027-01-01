@@ -7,6 +7,7 @@ use std::time::Duration;
 
 use byo_kit::component::program;
 use byo_kit::programs;
+use byo_kit::{tr, tr_later};
 
 use crate::model::{Compose, Container};
 
@@ -52,7 +53,8 @@ impl Up {
         }
         let file = Path::new(self.files.first().map_or("", String::as_str));
         let folder = file.parent().and_then(Path::file_name);
-        folder.map_or("Compose".into(), |f| f.to_string_lossy().into_owned())
+        // Translators: Docker Compose, which isn’t translated
+        folder.map_or(tr!("Compose").into(), |f| f.to_string_lossy().into_owned())
     }
 
     fn words(&self) -> Vec<String> {
@@ -105,7 +107,8 @@ pub fn find() -> Option<Tool> {
     docker.or_else(|| program("docker-compose").map(|p| Tool(p, &[])))
 }
 
-pub const MISSING: &str = "Install the package “docker-compose” to use Compose projects.";
+pub const MISSING: &str =
+    tr_later!("Install the package “docker-compose” to use Compose projects.");
 
 #[cfg(test)]
 mod tests {

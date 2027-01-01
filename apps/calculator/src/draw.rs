@@ -5,6 +5,7 @@ use byo_kit::device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
+use byo_kit::{tr, tr_later, trc_later};
 
 use super::{APP, App};
 use crate::calculator::{Calculator, Mode};
@@ -21,57 +22,62 @@ pub type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 5] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
             ("share", share::LABEL, ""),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("copy", "Copy", "Ctrl+C"),
-            ("copy-all", "Copy Calculation", "Ctrl+Shift+C"),
-            ("paste", "Paste", "Ctrl+V"),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
+            ("copy-all", tr_later!("Copy Calculation"), "Ctrl+Shift+C"),
+            ("paste", tr_later!("Paste"), "Ctrl+V"),
             LINE,
-            ("use-result", "Use Selected Result", "Ctrl+Alt+V"),
-            ("copy-result", "Copy Selected Result", ""),
-            ("clear-tape", "Clear History", ""),
+            ("use-result", tr_later!("Use Selected Result"), "Ctrl+Alt+V"),
+            ("copy-result", tr_later!("Copy Selected Result"), ""),
+            ("clear-tape", tr_later!("Clear History"), ""),
         ],
     ),
     (
-        "Memory",
+        trc_later!("menu", "Memory"),
         &[
-            ("memory-recall", "Recall", "Ctrl+R"),
-            ("memory-add", "Add", "Ctrl+P"),
-            ("memory-subtract", "Subtract", "Ctrl+Shift+P"),
-            ("memory-clear", "Clear", "Ctrl+L"),
+            // Translators: Shows the number in the memory of the calculator
+            ("memory-recall", tr_later!("Recall"), "Ctrl+R"),
+            ("memory-add", tr_later!("math", "Add"), "Ctrl+P"),
+            // Translators: Subtracts what is shown from the number in the memory
+            ("memory-subtract", tr_later!("Subtract"), "Ctrl+Shift+P"),
+            ("memory-clear", tr_later!("Clear"), "Ctrl+L"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("regular", "Basic", "Ctrl+1"),
-            ("scientific", "Scientific", "Ctrl+2"),
-            ("programmer", "Programmer", "Ctrl+3"),
+            ("regular", tr_later!("Basic"), "Ctrl+1"),
+            // Translators: The calculator with functions such as sine and logarithm
+            ("scientific", tr_later!("Scientific"), "Ctrl+2"),
+            // Translators: A mode of the calculator, with binary and hexadecimal numbers
+            ("programmer", tr_later!("Programmer"), "Ctrl+3"),
             LINE,
-            ("tape", "History", "Ctrl+B"),
-            ("toolbar", "Customize Toolbar…", ""),
+            ("tape", tr_later!("History"), "Ctrl+B"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
     (
-        "Numbers",
+        trc_later!("menu", "Numbers"),
         &[
-            ("degrees", "Degrees", "Ctrl+Shift+G"),
-            ("radians", "Radians", "Ctrl+Shift+R"),
+            ("degrees", tr_later!("Degrees"), "Ctrl+Shift+G"),
+            ("radians", tr_later!("Radians"), "Ctrl+Shift+R"),
             LINE,
-            ("hex", "Hexadecimal", "Ctrl+Shift+H"),
-            ("dec", "Decimal", "Ctrl+Shift+D"),
-            ("oct", "Octal", "Ctrl+Shift+O"),
-            ("bin", "Binary", "Ctrl+Shift+B"),
+            ("hex", tr_later!("Hexadecimal"), "Ctrl+Shift+H"),
+            ("dec", tr_later!("Decimal"), "Ctrl+Shift+D"),
+            ("oct", tr_later!("Octal"), "Ctrl+Shift+O"),
+            ("bin", tr_later!("Binary"), "Ctrl+Shift+B"),
             LINE,
-            ("signed", "Signed", "Ctrl+Shift+S"),
+            // Translators: Whole numbers that can be negative; nothing to do with signatures
+            ("signed", tr_later!("Signed"), "Ctrl+Shift+S"),
         ],
     ),
 ];
@@ -132,7 +138,7 @@ fn fit(app: &mut App, page: &mut Page) {
 
 pub fn window(app: &App, page: &mut Page) {
     let mut window = vec![
-        val("title", "Calculator"),
+        val("title", tr!("Calculator")),
         val("app-id", APP),
         // What it can do is in its menus.
         val("menus", "bar"),
@@ -213,7 +219,11 @@ pub fn all(app: &mut App, page: &mut Page) {
 fn bar(app: &App) -> Vec<Part> {
     let mode = app.calculator.mode;
     let modes = Part::new("toolbar-item", "modes", |id, page| {
-        let props = [val("name", "mode"), val("label", "Mode"), flag("always")];
+        let props = [
+            val("name", "mode"),
+            val("label", tr!("Mode")),
+            flag("always"),
+        ];
         page.put_with("toolbar-item", id, &props, |page| {
             let options = Mode::ALL.map(|m| format!("{}={}", m.name(), m.label()));
             let props = [
@@ -253,15 +263,20 @@ fn bar(app: &App) -> Vec<Part> {
     vec![
         modes,
         space,
-        button("copy", "sf:doc.on.doc fd:edit-copy", "Copy", &hidden),
+        button("copy", "sf:doc.on.doc fd:edit-copy", tr!("Copy"), &hidden),
         button(
             "paste",
             "sf:doc.on.clipboard fd:edit-paste",
-            "Paste",
+            tr!("Paste"),
             &hidden,
         ),
         share,
-        button("tape", "sf:clock fd:document-open-recent", "History", more),
+        button(
+            "tape",
+            "sf:clock fd:document-open-recent",
+            tr!("History"),
+            more,
+        ),
     ]
 }
 
@@ -291,7 +306,7 @@ fn display(app: &App) -> Vec<Part> {
     if calculator.mode == Mode::Scientific {
         notes.push(angle_name(calculator.angle));
     }
-    notes.extend(app.note);
+    notes.extend(app.has_wrong_paste.then(|| tr!("Can’t paste this here")));
     let above = Part::new("view", "above", |id, page| {
         page.view(
             id,
@@ -366,7 +381,7 @@ fn panel(app: &App) -> Vec<Part> {
             ];
             page.put("segmented", "word", &bits);
             let signed = [
-                val("label", "Signed"),
+                val("label", tr!("Signed")),
                 val("checked", calculator.word.is_signed.to_string()),
             ];
             page.put("checkbox", "sign", &signed);
@@ -611,10 +626,11 @@ fn tape(app: &mut App, page: &mut Page) {
         page.view(id, "flex-1", |_| ())
     });
     let buttons = vec![
-        button("use-result", "Use", at.is_some()),
-        button("copy-result", "Copy", at.is_some()),
+        // Translators: Puts the old result into the calculation
+        button("use-result", tr!("Use"), at.is_some()),
+        button("copy-result", tr!("Copy"), at.is_some()),
         space,
-        button("clear-tape", "Clear", count > 0),
+        button("clear-tape", tr!("Clear"), count > 0),
     ];
     app.tape_buttons.update("tape-buttons", buttons, page);
 }
@@ -642,7 +658,7 @@ fn menus(app: &App) -> Vec<Part> {
         "memory-recall" | "memory-clear" => calculator.memory.is_some(),
         _ => is_programmer || Base::by_name(name).is_none(),
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         if let Some(is_on) = is_on(name) {
             let kind = match name {

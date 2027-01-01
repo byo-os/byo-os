@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "New Note"
+msgstr "Nieuwe notitie"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "Exporteer als Markdown…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "Exporteer als tekst…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "Maak verwijderen ongedaan"
+
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr "Titel"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "Kop"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "Subkop"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "Hoofdtekst"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "Citaat"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "Codeblok"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "Lijst met opsommingstekens"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "Genummerde lijst"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "Vet"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "Cursief"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "Onderstrepen"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "Doorhalen"
+
+#: apps/notes/src/draw.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Code"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "Voeg link toe…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "Notitie"
+
+#. A menu item with a check mark: whether the note stays at the top
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "Vastgezet"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "Verplaats naar"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "Zet terug"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "Sorteer op wijzigingsdatum"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "Sorteer op titel"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "Schermvullende weergave"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "Verwijder definitief"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
+msgid "Notes"
+msgstr "Notities"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "Mappen"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "Stijl"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "Tekststijl"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "Lijsten"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "Voeg link toe"
+
+#. The list of deleted notes
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "Recent verwijderd"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "Resultaten"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "Alle notities"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "Verwijder alles"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "Kan niet worden weergegeven"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "Geen verdere tekst"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "Geen notitie geselecteerd"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "Dit bestand is geen tekst of is te groot om te openen"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "Deze notitie wordt definitief verwijderd 30 dagen nadat deze hierheen is verplaatst."
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "Begin met schrijven"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "Linkadres"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "Verwijder link"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "Dit kan niet ongedaan worden gemaakt."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "De notitie kon niet worden geopend"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "De notitie kon niet worden bewaard"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "Deze notitie is ook ergens anders gewijzigd"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "Beide versies zijn behouden als aparte notities."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "De notitie kon niet worden aangemaakt"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "De handeling kon niet worden voltooid"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "Deze notitie definitief verwijderen?"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "Sommige notities konden niet worden verwijderd"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "Een notitie kon niet worden teruggezet"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "De map kon niet worden aangemaakt"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "De naam van de map kon niet worden gewijzigd"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "De map kon niet worden verwijderd"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "‘{name}’ kon niet worden geopend"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "Dit is geen tekstbestand."
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "Exporteer notitie"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "Exporteer"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "De notitie kon niet worden geëxporteerd"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "Importeer notities"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "Alle notities in ‘Recent verwijderd’ definitief verwijderen?"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "Wijzigingsdatum"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "Sorteer op"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "Nieuwe notities"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "Standaardmap"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "Als er geen map is geselecteerd"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "Begin met"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "Dit is geen notitie."
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "Alleen verwijderde notities kunnen definitief worden verwijderd."
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "Deze map kan niet worden verwijderd."
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Geen notities"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr "Nieuwste notitie"
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "Notitie"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "Geen notities"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} notitie"
+msgstr[1] "{count} notities"
+
+#~ msgid "Code"
+#~ msgstr "Code"

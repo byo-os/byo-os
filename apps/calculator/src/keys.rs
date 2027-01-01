@@ -3,6 +3,7 @@
 use crate::calculator::{Calculator, Mode};
 use crate::format::angle_name;
 use crate::word::Base;
+use byo_kit::{tr_later, tr_now};
 
 /// How a key looks
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -113,12 +114,13 @@ const SCIENTIFIC: &[&[Key]] = &[
         operator("add", "+"),
     ],
     &[
-        function("random", "Rand"),
+        // Translators: A key for a random number, with space for about four letters
+        function("random", tr_later!("Rand")),
         function("sinh", "sinh"),
         function("cosh", "cosh"),
         function("tanh", "tanh"),
         function("pi", "π"),
-        function("angle", "Deg"),
+        function("angle", ""),
         large("sign", "±"),
         digit("0"),
         large("point", "."),
@@ -203,6 +205,7 @@ pub fn label(calculator: &Calculator, key: Key) -> String {
         }
         "log" if calculator.is_second => "log₂".into(),
         "tens" if calculator.is_second => "2ˣ".into(),
+        "random" => tr_now!(label).into(),
         _ => label.into(),
     }
 }

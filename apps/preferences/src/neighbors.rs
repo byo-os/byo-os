@@ -7,13 +7,21 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later};
 
-use crate::parts::{card_with_note, row, select, switch};
+use crate::parts::{card_with_note, later, row, select, switch};
 use crate::settings::Settings;
 
 pub const OBSERVED: [&str; 2] = ["reach-device", "screen-neighbor"];
 
-const SIDES: &str = "none=Not Next to It\nleft=Left\nright=Right\ntop=Above\nbottom=Below";
+const SIDES: [(&str, &str); 5] = [
+    ("none", tr_later!("Not Next to It")),
+    ("left", tr_later!("Left")),
+    ("right", tr_later!("Right")),
+    // Translators: The other device is above this display
+    ("top", tr_later!("Above")),
+    ("bottom", tr_later!("Below")),
+];
 
 #[derive(Default)]
 pub struct Neighbors {
@@ -25,11 +33,12 @@ pub struct Neighbors {
 /// Why the pointer can't go there now
 fn why(state: &str) -> &'static str {
     match state {
-        "offline" => "Not connected",
-        "far" => "Not on the same network",
-        "locked" => "Locked",
-        "denied" => "Doesn’t allow control",
-        "connecting" => "Connecting…",
+        "offline" => tr!("Not connected"),
+        "far" => tr!("Not on the same network"),
+        // Translators: The state of another device, whose screen is locked
+        "locked" => tr!("Locked"),
+        "denied" => tr!("Doesn’t allow control"),
+        "connecting" => tr!("Connecting…"),
         _ => "",
     }
 }
@@ -59,28 +68,35 @@ impl Neighbors {
         devices.sort_by_key(|d| (text(d, "name"), text(d, "device")));
         let neighbors = self.tree.objects_of_type("screen-neighbor");
         let is_on = settings.get("devices-one-pointer") != "false";
-        let note = "Push the pointer against the edge of the display to get to a device next to it";
-        card_with_note("neighbors", "Keyboard and Pointer", note, page, |page| {
-            let label = "One Keyboard and Pointer for All Devices";
-            row("neighbors-r", label, "", page, |page| {
-                switch("opt-devices-one-pointer", is_on, page);
-            });
-            for device in devices.iter().filter(|_| is_on) {
-                let id = text(device, "device");
-                let found = neighbors.iter().find(|n| text(n, "device") == id);
-                let side = found.map_or("none", |n| text(n, "side"));
-                let note = found.map_or("", |n| why(text(n, "state")));
-                row(
-                    &format!("neighbor-{id}-r"),
-                    text(device, "name"),
-                    note,
-                    page,
-                    |page| {
-                        select(&format!("neighbor-{id}"), SIDES, side, page);
-                    },
-                );
-            }
-        });
+        let note =
+            tr!("Push the pointer against the edge of the display to get to a device next to it");
+        card_with_note(
+            "neighbors",
+            tr!("Keyboard and Pointer"),
+            note,
+            page,
+            |page| {
+                let label = tr!("One Keyboard and Pointer for All Devices");
+                row("neighbors-r", label, "", page, |page| {
+                    switch("opt-devices-one-pointer", is_on, page);
+                });
+                for device in devices.iter().filter(|_| is_on) {
+                    let id = text(device, "device");
+                    let found = neighbors.iter().find(|n| text(n, "device") == id);
+                    let side = found.map_or("none", |n| text(n, "side"));
+                    let note = found.map_or("", |n| why(text(n, "state")));
+                    row(
+                        &format!("neighbor-{id}-r"),
+                        text(device, "name"),
+                        note,
+                        page,
+                        |page| {
+                            select(&format!("neighbor-{id}"), &later(&SIDES), side, page);
+                        },
+                    );
+                }
+            },
+        );
     }
 
     pub fn event(&mut self, kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> bool {

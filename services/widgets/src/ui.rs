@@ -1,5 +1,6 @@
 //! What others have sent to be drawn: only some types and props are possible, and what moves by itself is worked out here.
 
+use byo_kit::{tr, trn};
 use std::collections::HashMap;
 
 use byo::parser::parse;
@@ -382,12 +383,11 @@ fn left(seconds: i64) -> String {
 fn words(seconds: i64) -> String {
     let minutes = (seconds.max(0) + 59) / 60;
     match (minutes / 1440, minutes / 60 % 24, minutes % 60) {
-        (0, 0, m) => format!("{m} min"),
-        (0, h, 0) => format!("{h} h"),
-        (0, h, m) => format!("{h} h {m} min"),
-        (1, 0, _) => "1 day".to_owned(),
-        (1, h, _) => format!("1 day {h} h"),
-        (d, ..) => format!("{d} days"),
+        (0, 0, minutes) => tr!("{minutes} min", minutes),
+        (0, hours, 0) => tr!("{hours} h", hours),
+        (0, hours, minutes) => tr!("{hours} h {minutes} min", hours, minutes),
+        (1, hours, _) if hours != 0 => tr!("1 day {hours} h", hours),
+        (days, ..) => trn!("{count} day", "{count} days", days),
     }
 }
 
@@ -429,9 +429,7 @@ impl Lower<'_> {
             offset,
             if has_seconds { 1 } else { 60 },
         ));
-        let format = byo_kit::formats::shown(format);
-        let text = jiff::fmt::strtime::format(&format, &time);
-        plain::line(&text.unwrap_or_default().to_string(), 200)
+        plain::line(&byo_kit::formats::time(&time, format), 200)
     }
 
     /// How far a `dial` is turned, in degrees

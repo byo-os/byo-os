@@ -1,6 +1,7 @@
 //! Choosing contacts for people, and answering their requests.
 
 use super::*;
+use byo_kit::tr;
 
 impl Pages {
     /// What contacts are looked for with: what someone has typed, and before that those with the name of the person
@@ -59,7 +60,7 @@ impl Pages {
             LINK,
             "put",
             &props,
-            Asked::Other("Can’t choose this contact"),
+            Asked::Other(tr!("Can’t choose this contact")),
         );
         self.close_sheet();
         true
@@ -75,13 +76,13 @@ impl Pages {
                 LINK,
                 "confirm",
                 &[person],
-                Asked::Other("Can’t accept the request"),
+                Asked::Other(tr!("Can’t accept the request")),
             ),
             "decline" => self.ask(
                 LINK,
                 "cancel",
                 &[person],
-                Asked::Other("Can’t decline the request"),
+                Asked::Other(tr!("Can’t decline the request")),
             ),
             _ => {
                 let props = [person, val("on", "false")];
@@ -89,7 +90,7 @@ impl Pages {
                     LINK,
                     "block",
                     &props,
-                    Asked::Other("Can’t unblock this person"),
+                    Asked::Other(tr!("Can’t unblock this person")),
                 );
             }
         }

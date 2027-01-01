@@ -1,0 +1,803 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "नया नियम…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "बदलाव लागू करें"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "बदलाव वापस लें"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "प्रोग्राम खोजें"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "नया नियम"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "पूर्ववत और फिर से करें"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "मूल रूप में लौटाएँ"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "जवाब नहीं दे रहा"
+
+#. What was allowed and blocked recently
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "गतिविधि"
+
+#. The name of a page where one can try out which rule applies
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "आज़माएँ"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "आने वाले कनेक्शन"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "ऐप कनेक्शन"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "ऐप नियम"
+
+#. The verb: hide a message
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "ख़ारिज करें"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "आपके बदलाव अनुमति देने के बाद लागू होते हैं।"
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "पुष्टि की प्रतीक्षा हो रही है…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "system.toml में “log-only” चालू है। नियम जाँचे और “गतिविधि” में दिखाए जाते हैं, लेकिन लागू नहीं किए जाते।"
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "कुछ भी ब्लॉक नहीं किया जाता"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "सत्र इस विकल्प के साथ शुरू किया गया था: --safe. अगली बार सामान्य रूप से शुरू करने पर आपके नियम फिर से लागू होंगे।"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "आपके नियम बंद हैं"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "आपके कुछ नियम पढ़े नहीं जा सके और उनका उपयोग नहीं होता"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "कोई नियम नहीं"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "कोई गतिविधि नहीं"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "नियमों से ब्लॉक हुई कार्रवाइयाँ यहाँ दिखती हैं।"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "“{query}” के लिए कोई नतीजा नहीं"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "आपके नियम"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "प्रोफ़ाइल “{name}” के लिए आपके नियम"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "इस प्रोफ़ाइल वाले सभी प्रोग्राम पर लागू करें"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "इस प्रोग्राम के नियम"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "system.toml से"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "प्रोफ़ाइल “{name}”"
+
+#. The state of a program
+#: apps/rules/src/draw.rs
+msgid "Running"
+msgstr "चल रहा है"
+
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "नहीं चल रहा"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "system.toml में"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "नाम के आधार पर दी गई प्रोफ़ाइल: {names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "इन प्रोफ़ाइल को शामिल करती है: {include}"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "किसी प्रोग्राम के उपयोग में नहीं"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "इनके उपयोग में: {programs}"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "सूची में ऊपर के नियमों को प्राथमिकता मिलती है।"
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "डेस्कटॉप इस प्रोग्राम पर निर्भर है, इसलिए आपके नियम इसे किसी चीज़ से रोक नहीं सकते।"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Deny"
+msgstr "अनुमति न दें"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "{name} नाम के सभी प्रोग्राम के लिए"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "इस प्रोग्राम पर कोई असर नहीं"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "अधिक"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "{name} नाम के सभी प्रोग्राम के लिए नया नियम"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "{name} नाम के सभी प्रोग्राम का नियम"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "“{name}” के लिए नया नियम"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "“{name}” का नियम"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "प्रोफ़ाइल “{name}” वाले सभी प्रोग्राम के लिए नया नियम"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "प्रोफ़ाइल “{name}” वाले सभी प्रोग्राम का नियम"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "इस नियम के लिए पहले से चल रहे प्रोग्राम फिर से खोलने होंगे।"
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "सिर्फ़ {program} पर लागू होता है"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "अनुमति है"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "सिर्फ़ लॉग किया गया"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "ब्लॉक किया गया"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "प्रोग्राम"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "कार्रवाई"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "नतीजा"
+
+#. Column: how often something has happened
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "संख्या"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "अनुमति न दें…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "अनुमति दें…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "नियम: {rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "नियम दिखाएँ"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "अनुमति वाली कार्रवाइयाँ शामिल करें"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "दिखाता है कि किसी कार्रवाई के बारे में कौन-सा नियम तय करता है। आपके लागू न किए गए बदलाव शामिल हैं।"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "दिखाता है कि किसी कार्रवाई के बारे में कौन-सा नियम तय करता है।"
+
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr "जाँचें"
+
+#. The program that gets a message, event or request
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "प्राप्तकर्ता"
+
+#. In an empty field: objects of any program
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "कोई भी"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "सभी के लिए * का उपयोग करें"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "नियम संपादित करें"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "नियम"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "नियम का प्रकार"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "फ़ायरवॉल"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "डेस्कटॉप प्रोटोकॉल"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr "चल रहे प्रोग्राम"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "नहीं चल रहे"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "प्रोफ़ाइल"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "नियम नहीं पढ़े जा सके"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "“फ़ायरवॉल” ऐप को लॉन्चर या Dock से खोलें। टर्मिनल से शुरू करने पर इसे नियम देखने की अनुमति नहीं होती।"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "ऑर्केस्ट्रेटर जवाब नहीं दे रहा है।"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "नियम लोड नहीं किए जा सके"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "कोई नियम इस कार्रवाई को ठीक-ठीक नहीं बता सकता।"
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "इसकी अनुमति सिर्फ़ system.toml दे सकती है।"
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "बंद करने से पहले अपने बदलाव लागू करें?"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "अगर आप नियमों में किए गए बदलाव लागू नहीं करते, तो वे खो जाएँगे।"
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "लागू न करें"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "इसे आज़माया नहीं जा सका"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "ऑर्केस्ट्रेटर ने बताया: {error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "अनुमति माँगता है"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "अनुमति नहीं है"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "सेवा या पोर्ट को अनुमति दें"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "नेटवर्क फ़ायरवॉल सेवा नहीं चल रही है।"
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "“फ़ायरवॉल” ऐप को लॉन्चर या Dock से खोलें, फिर दोबारा कोशिश करें।"
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "किसी सेवा का नाम डालें, या कोई पोर्ट, जैसे 8080/tcp."
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "SSH का नियम हटाएँ?"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "हो सकता है कि आप किसी दूसरे कंप्यूटर से इस कंप्यूटर से कनेक्ट न कर पाएँ।"
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” को डिलीट करें?"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "“{program}” का नियम डिलीट करें?"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "अगली बार ज़रूरत पड़ने पर आपसे फिर पूछा जाएगा।"
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "बदलाव नहीं किया जा सका"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "{name} इंस्टॉल हो रहा है…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "फ़ायरवॉल उपलब्ध नहीं"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "फ़ायरवॉल के नियम लोड नहीं किए जा सके"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "{by} के ज़रिए प्रबंधित"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "अन्य आने वाले कनेक्शन"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "उन नेटवर्क के लिए जो किसी दूसरे ज़ोन में नहीं हैं"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "डिफ़ॉल्ट ज़ोन"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "सभी आने वाले कनेक्शन ब्लॉक करें"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "स्टेल्थ मोड"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "System Settings खोलें…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "ऐप"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "नियम"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "ज़ोन “{zone}” में अनुमति है"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "ऐडमिनिस्ट्रेटर का पासवर्ड ज़रूरी है।"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "कोई ऐप नहीं"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "सेवा या पोर्ट को अनुमति दें…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "सभी नेटवर्क के लिए"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "ज़ोन “{zone}” में"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "सेवा या पोर्ट"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "ssh या 8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "OpenSnitch बंद है"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "ऐप किससे कनेक्ट करते हैं, यह नियंत्रित करने के लिए इसे चालू करें।"
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "इसके कनेक्शन और नियम यहाँ देखने के लिए OpenSnitch ऐप बंद करें।"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "OpenSnitch खुला है"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "इसके कॉन्फ़िगरेशन में किसी दूसरे कंप्यूटर का पता है।"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "OpenSnitch दूर से प्रबंधित है"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "कोई कनेक्शन नहीं"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "ऐप के बनाए कनेक्शन यहाँ दिखते हैं।"
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "कनेक्शन के बारे में सवालों के आपके जवाब यहाँ दिखते हैं।"
+
+#: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "ऐप"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "सर्वर"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "कभी अनुमति न दें"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "हमेशा अनुमति दें"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "कोई नियम नहीं"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "कोई भी ऐप"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app} {details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "रीस्टार्ट होने तक"
+
+#: apps/rules/src/network_draw.rs
+msgid "Remove the rule for “{app}”"
+msgstr "“{app}” का नियम हटाएँ"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "हर चीज़ की अनुमति देता है, जिसमें दूसरे ऐप में टाइप करना और आपकी स्क्रीन देखना शामिल है।"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "पासवर्ड अनलॉक होने पर उन्हें पढ़ने की अनुमति देता है।"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "आप जो टाइप और क्लिक करते हैं, उसे पढ़ने या उसकी नक़ल करने की अनुमति देता है।"
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "आपकी स्क्रीन पर जो है, उसे देखने की अनुमति देता है।"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "आपने जो कॉपी किया है, उसे पढ़ने की अनुमति देता है।"
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "दूसरे प्रोग्राम शुरू करने, बंद करने या बदलने की अनुमति देता है।"
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "इस कंप्यूटर पर दूसरे किससे कनेक्ट कर सकते हैं, यह बदलने की अनुमति देता है।"
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "एक से ज़्यादा प्रोग्राम पर लागू होता है।"
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "डेस्कटॉप के कुछ हिस्से काम करना बंद कर सकते हैं।"
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "ऑब्जेक्ट बनाना"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "ऑब्जेक्ट का प्रकार"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "ऑब्जेक्ट देखना"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "ऑब्जेक्ट रेंडर करना"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "इवेंट भेजना"
+
+#: apps/rules/src/words.rs
+msgctxt "program"
+msgid "Event"
+msgstr "इवेंट"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "इवेंट पढ़ना"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "अनुरोध भेजना"
+
+#. The kind of request that a program sends to another one
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "अनुरोध"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "अनुरोधों का जवाब देना"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "प्रोग्राम शुरू करना"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "प्रोग्राम बंद करना"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "एनवायरनमेंट वेरिएबल सेट करना"
+
+#. An environment variable of a program
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "वेरिएबल"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "सब कुछ"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {सभी प्रकार के ऑब्जेक्ट बनाना} other {इस प्रकार के ऑब्जेक्ट बनाना: {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {सभी प्रकार के ऑब्जेक्ट देखना} other {इस प्रकार के ऑब्जेक्ट देखना: {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {सभी प्रकार के ऑब्जेक्ट रेंडर करना} other {इस प्रकार के ऑब्जेक्ट रेंडर करना: {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {सभी प्रकार} other {{objects}}} को {names, select, all {सभी इवेंट भेजना} other {{names} इवेंट भेजना}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {सभी प्रकार} other {{objects}}} के {names, select, all {सभी इवेंट पढ़ना} other {{names} इवेंट पढ़ना}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {सभी प्रकार} other {{objects}}} को {names, select, all {सभी अनुरोध भेजना} other {{names} अनुरोध भेजना}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {सभी प्रकार} other {{objects}}} के {names, select, all {सभी अनुरोधों का जवाब देना} other {{names} अनुरोधों का जवाब देना}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {सभी प्रोग्राम शुरू करना} other {{objects} को शुरू करना}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {सभी प्रोग्राम बंद करना} other {{objects} को बंद करना}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {सभी एनवायरनमेंट वेरिएबल सेट करना} other {{objects} को सेट करना}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "सभी प्रोग्राम में: {action}"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{programs} में: {action}"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "यह नियम मान्य नहीं है: {error}।"
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "बदलावों की अनुमति नहीं दी गई"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "एक दूसरा बदलाव पुष्टि की प्रतीक्षा में है।"
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "इस बीच नियम बदल गए हैं। अपने बदलाव जाँचें, फिर उन्हें दोबारा लागू करें।"
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "आपके नियमों की फ़ाइल नहीं लिखी जा सकती।"
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "बदलावों की पुष्टि ज़रूरी है, लेकिन byo-permissions नहीं चल रहा है।"
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "बदलाव लागू नहीं किए जा सके"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "प्रोग्राम इसे अपने ऑब्जेक्ट को हमेशा भेज सकते हैं।"
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "यह सेटिंग्ज़ की अनुमति “{name}” से तय होता है।"
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "“{rule}” से तय होता है, जो system.toml में इस प्रोग्राम के लिए है।"
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "प्रोफ़ाइल “{name}” के “{rule}” से तय होता है।"
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "आपके नियम “{rule}” से तय होता है।"
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "इसके लिए कोई नियम नहीं है।"
+
+#~ msgid "Event"
+#~ msgstr "इवेंट"
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "“{app}” का नियम"

@@ -1,60 +1,85 @@
 //! What there is to say about a computer: sections with groups of labels and values. How to find
 //! something in them, copy them, and write them down.
 
+use std::borrow::Cow;
 use std::collections::BTreeSet;
 use std::fmt::Write;
 
 use byo_kit::find::simplify;
+use byo_kit::formats;
+use byo_kit::localized::source;
 use byo_kit::out::clean;
+use byo_kit::{tr, tr_later, tr_now, trn};
 use serde_json::{Value, json};
 
 /// The sections: their name, title and picture, in the order in which they are shown
 pub const SECTIONS: [(&str, &str, &str); 15] = [
     (
         "overview",
-        "Overview",
+        tr_later!("Overview"),
         "sf:info.circle.fill fd:help-about fd:computer",
     ),
-    ("processor", "Processor", "sf:cpu.fill fd:cpu"),
-    ("memory", "Memory", "sf:memorychip.fill fd:media-flash"),
+    ("processor", tr_later!("Processor"), "sf:cpu.fill fd:cpu"),
+    (
+        "memory",
+        tr_later!("Memory"),
+        "sf:memorychip.fill fd:media-flash",
+    ),
     (
         "graphics",
-        "Graphics",
+        // Translators: The graphics card of the computer
+        tr_later!("Graphics"),
         "sf:cube.transparent fd:video-display",
     ),
-    ("displays", "Displays", "sf:display fd:video-display"),
+    (
+        "displays",
+        tr_later!("Displays"),
+        "sf:display fd:video-display",
+    ),
     (
         "storage",
-        "Storage",
+        tr_later!("Storage"),
         "sf:internaldrive.fill fd:drive-harddisk",
     ),
-    ("network", "Network", "sf:network fd:network-wired"),
-    ("bluetooth", "Bluetooth", "sf:wave.3.right fd:bluetooth"),
+    (
+        "network",
+        tr_later!("Network"),
+        "sf:network fd:network-wired",
+    ),
+    (
+        "bluetooth",
+        tr_later!("Bluetooth"),
+        "sf:wave.3.right fd:bluetooth",
+    ),
     (
         "sound",
-        "Sound",
+        tr_later!("Sound"),
         "sf:speaker.wave.2.fill fd:audio-volume-high",
     ),
     (
         "usb",
-        "USB",
+        tr_later!("USB"),
         "sf:cable.connector fd:drive-removable-media-usb",
     ),
-    ("pci", "PCI", "sf:puzzlepiece.extension.fill fd:audio-card"),
+    (
+        "pci",
+        tr_later!("PCI"),
+        "sf:puzzlepiece.extension.fill fd:audio-card",
+    ),
     (
         "input",
-        "Input Devices",
+        tr_later!("Input Devices"),
         "sf:keyboard.fill fd:input-keyboard",
     ),
-    ("battery", "Battery", "sf:battery.100 fd:battery"),
+    ("battery", tr_later!("Battery"), "sf:battery.100 fd:battery"),
     (
         "sensors",
-        "Sensors",
+        tr_later!("Sensors"),
         "sf:thermometer.medium fd:temperature-symbolic fd:utilities-system-monitor",
     ),
     (
         "software",
-        "Software",
+        tr_later!("Software"),
         "sf:shippingbox.fill fd:package-x-generic",
     ),
 ];
@@ -76,9 +101,25 @@ pub fn place_of(section: &str) -> Option<usize> {
     SECTIONS.iter().position(|(name, ..)| *name == section)
 }
 
+/// What it is called, for people
+pub fn title_of(section: &str) -> &'static str {
+    place_of(section).map_or("", |i| tr_now!(SECTIONS[i].1))
+}
+
+/// A name that comes from this program, which is in English and marked with `tr_later!`, so that others can also find
+/// something by it, or else one that is ready to be shown
+pub type Name = Cow<'static, str>;
+
+fn shown(name: &Name) -> &str {
+    match name {
+        Cow::Borrowed(ours) => tr_now!(*ours),
+        Cow::Owned(name) => name,
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Row {
-    pub label: String,
+    pub label: Name,
     pub value: String,
     /// How full or busy it is, from 0 to 1
     pub share: Option<f64>,
@@ -86,28 +127,47 @@ pub struct Row {
     pub is_private: bool,
 }
 
+impl Row {
+    pub fn shown_label(&self) -> &str {
+        shown(&self.label)
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Group {
-    pub title: String,
+    pub title: Name,
+    /// What kind of computer it is, in English, for the one that has a picture
+    pub looks: &'static str,
     pub rows: Vec<Row>,
 }
 
 impl Group {
-    pub fn new(title: impl Into<String>) -> Self {
+    pub fn new(title: impl Into<Name>) -> Self {
         Self {
             title: title.into(),
+            looks: "",
             rows: Vec::new(),
         }
     }
 
-    fn with(mut self, label: &str, value: Option<String>, share: Option<f64>) -> Self {
+    pub fn shown_title(&self) -> &str {
+        shown(&self.title)
+    }
+
+    /// The kind of computer, marked with `tr_later!`
+    pub fn kind(mut self, kind: &'static str) -> Self {
+        self.looks = kind;
+        self.row(tr_later!("Kind"), tr_now!(kind).to_owned())
+    }
+
+    fn with(mut self, label: impl Into<Name>, value: Option<String>, share: Option<f64>) -> Self {
         // It comes from firmware and devices, which can have anything in there.
         let value = value.unwrap_or_default();
         let value = value.split_whitespace().collect::<Vec<_>>().join(" ");
         let value = clean(&value, 8000);
         if !value.is_empty() {
             self.rows.push(Row {
-                label: label.to_owned(),
+                label: label.into(),
                 value,
                 share: share.filter(|s| s.is_finite()).map(|s| s.clamp(0.0, 1.0)),
                 is_private: false,
@@ -117,16 +177,21 @@ impl Group {
     }
 
     /// Something that isn't known isn't there.
-    pub fn row(self, label: &str, value: impl Into<Option<String>>) -> Self {
+    pub fn row(self, label: impl Into<Name>, value: impl Into<Option<String>>) -> Self {
         self.with(label, value.into(), None)
     }
 
     /// With a bar
-    pub fn bar(self, label: &str, value: impl Into<Option<String>>, share: Option<f64>) -> Self {
+    pub fn bar(
+        self,
+        label: impl Into<Name>,
+        value: impl Into<Option<String>>,
+        share: Option<f64>,
+    ) -> Self {
         self.with(label, value.into(), share)
     }
 
-    pub fn private(self, label: &str, value: impl Into<Option<String>>) -> Self {
+    pub fn private(self, label: impl Into<Name>, value: impl Into<Option<String>>) -> Self {
         let before = self.rows.len();
         let mut new = self.row(label, value);
         new.rows[before..]
@@ -135,8 +200,12 @@ impl Group {
         new
     }
 
+    /// By the label in English
     pub fn value(&self, label: &str) -> Option<&str> {
-        let row = self.rows.iter().find(|r| r.label == label)?;
+        let row = self
+            .rows
+            .iter()
+            .find(|r| source(&r.label) == source(label))?;
         Some(&row.value)
     }
 }
@@ -150,64 +219,75 @@ pub fn filled(groups: impl IntoIterator<Item = Group>) -> Vec<Group> {
 // How values are written
 
 fn round(value: f64) -> String {
-    match value {
-        ..10.0 => {
-            let text = format!("{value:.2}");
-            text.trim_end_matches('0').trim_end_matches('.').to_owned()
-        }
-        ..100.0 => {
-            let text = format!("{value:.1}");
-            text.trim_end_matches(".0").to_owned()
-        }
-        _ => format!("{value:.0}"),
-    }
+    let digits = match value {
+        ..10.0 => 2,
+        ..100.0 => 1,
+        _ => 0,
+    };
+    formats::number(value, digits)
 }
 
 /// As memory is sold: 1 GB is 1024 MB
 pub fn memory(count: u64) -> String {
     const STEP: f64 = 1024.0;
     let mut value = count as f64;
-    for unit in ["bytes", "KB", "MB", "GB", "TB"] {
-        // What would be rounded to 1000 is in the next one.
-        if value < 999.5 {
-            return format!("{} {unit}", round(value));
-        }
+    let mut unit = 0;
+    // What would be rounded to 1000 is in the next one.
+    while value >= 999.5 && unit < 5 {
         value /= STEP;
+        unit += 1;
     }
-    format!("{} PB", round(value))
+    let size = round(value);
+    match unit {
+        0 => trn!("{count} byte", "{count} bytes", count),
+        1 => tr!("{size} KB", size),
+        2 => tr!("{size} MB", size),
+        3 => tr!("{size} GB", size),
+        4 => tr!("{size} TB", size),
+        _ => tr!("{size} PB", size),
+    }
 }
 
+/// Signs for units are the same everywhere, so they aren't translated.
 pub fn hertz(count: u64) -> String {
     match count {
-        1_000_000_000.. => format!("{:.2} GHz", count as f64 / 1e9),
-        1_000_000.. => format!("{:.0} MHz", count as f64 / 1e6),
-        _ => format!("{:.0} kHz", count as f64 / 1e3),
+        1_000_000_000.. => format!("{} GHz", formats::fixed(count as f64 / 1e9, 2)),
+        1_000_000.. => format!("{} MHz", formats::fixed(count as f64 / 1e6, 0)),
+        _ => format!("{} kHz", formats::fixed(count as f64 / 1e3, 0)),
     }
 }
 
 pub fn percent(share: f64) -> String {
-    format!("{:.0}%", share * 100.0)
+    formats::percent(share)
 }
 
 pub fn celsius(degrees: f64) -> String {
-    format!("{degrees:.0} °C")
+    format!("{} °C", formats::fixed(degrees, 0))
+}
+
+/// How fast something sends, in Mbit/s
+pub fn rate(speed: f64) -> String {
+    match speed {
+        1000.0.. => format!("{} Gbit/s", formats::number(speed / 1000.0, 2)),
+        _ => format!("{} Mbit/s", formats::number(speed, 1)),
+    }
+}
+
+pub fn of(part: String, all: String) -> String {
+    tr!("{used} of {total}", used = part, total = all)
 }
 
 pub fn duration(seconds: u64) -> String {
     let minutes = seconds / 60;
+    let (days, hours, minutes) = (minutes / 1440, minutes / 60 % 24, minutes % 60);
     let parts = [
-        (minutes / 1440, "day"),
-        (minutes / 60 % 24, "hour"),
-        (minutes % 60, "minute"),
+        (days > 0).then(|| trn!("{count} day", "{count} days", days)),
+        (hours > 0).then(|| trn!("{count} hour", "{count} hours", hours)),
+        (minutes > 0).then(|| trn!("{count} minute", "{count} minutes", minutes)),
     ];
-    let known = parts.iter().filter(|(count, _)| *count > 0).take(2);
-    let text = known.map(|(count, unit)| match count {
-        1 => format!("1 {unit}"),
-        _ => format!("{count} {unit}s"),
-    });
-    let text: Vec<_> = text.collect();
+    let text: Vec<String> = parts.into_iter().flatten().take(2).collect();
     match text.is_empty() {
-        true => "Less than a minute".to_owned(),
+        true => tr!("Less than a minute").to_owned(),
         false => text.join(", "),
     }
 }
@@ -230,7 +310,7 @@ pub fn show(section: &'static str, groups: &[Group]) -> Vec<Shown> {
     let shown = groups.map(|(i, group)| Shown {
         section,
         group: i,
-        title: group.title.clone(),
+        title: group.shown_title().to_owned(),
         rows: group.rows.iter().cloned().enumerate().collect(),
     });
     shown.collect()
@@ -242,11 +322,21 @@ pub fn search(sections: &[(&'static str, Vec<Group>)], text: &str) -> Vec<Shown>
     let mut found = Vec::new();
     for (section, groups) in sections {
         let section: &'static str = section;
-        let title = place_of(section).map_or("", |i| SECTIONS[i].1);
+        let title = title_of(section);
         for (i, group) in groups.iter().enumerate() {
-            let above = simplify(&format!("{title} {}", group.title));
+            let own_title = group.shown_title();
+            // People may know what something is called in English, too.
+            let above = simplify(&format!(
+                "{title} {section} {own_title} {}",
+                source(&group.title)
+            ));
             let rows = group.rows.iter().cloned().enumerate().filter(|(_, row)| {
-                let own = simplify(&format!("{} {}", row.label, row.value));
+                let own = simplify(&format!(
+                    "{} {} {}",
+                    row.shown_label(),
+                    source(&row.label),
+                    row.value
+                ));
                 words.iter().all(|w| own.contains(w) || above.contains(w))
             });
             let rows: Vec<_> = rows.collect();
@@ -256,9 +346,9 @@ pub fn search(sections: &[(&'static str, Vec<Group>)], text: &str) -> Vec<Shown>
             found.push(Shown {
                 section,
                 group: i,
-                title: match group.title.is_empty() {
+                title: match own_title.is_empty() {
                     true => title.to_owned(),
-                    false => format!("{title} › {}", group.title),
+                    false => format!("{title} › {own_title}"),
                 },
                 rows,
             });
@@ -357,7 +447,7 @@ pub fn copy(shown: &[Shown], lines: &[Line], chosen: &[usize]) -> String {
             }
             Some(i) => {
                 let row = &group.rows[i].1;
-                let _ = writeln!(text, "{}: {}", row.label, row.value);
+                let _ = writeln!(text, "{}: {}", row.shown_label(), row.value);
             }
         }
     }
@@ -375,10 +465,10 @@ pub fn report_text(
     when: &str,
     with_private: bool,
 ) -> String {
-    let mut text = format!("Device Info, {when}\n");
+    let mut text = tr!("Device Info, {time}", time = when) + "\n";
     for (section, groups) in sections {
-        let title = place_of(section).map_or("", |i| SECTIONS[i].1);
-        let _ = write!(text, "\n\n{title}\n{}\n", "=".repeat(title.len()));
+        let title = title_of(section);
+        let _ = write!(text, "\n\n{title}\n{}\n", "=".repeat(title.chars().count()));
         for group in groups {
             let rows = group.rows.iter().filter(|r| may_say(r, with_private));
             let rows: Vec<_> = rows.collect();
@@ -387,12 +477,12 @@ pub fn report_text(
             }
             text.push('\n');
             if !group.title.is_empty() {
-                let _ = writeln!(text, "{}", group.title);
+                let _ = writeln!(text, "{}", group.shown_title());
             }
-            let labels = rows.iter().map(|r| r.label.chars().count() + 1);
+            let labels = rows.iter().map(|r| r.shown_label().chars().count() + 1);
             let width = labels.max().unwrap_or(0);
             for row in rows {
-                let label = format!("{}:", row.label);
+                let label = format!("{}:", row.shown_label());
                 let _ = writeln!(text, "  {label:width$} {}", row.value);
             }
         }
@@ -409,10 +499,10 @@ pub fn report_json(
         let groups = groups.iter().filter_map(|group| {
             let rows = group.rows.iter().filter(|r| may_say(r, with_private));
             let rows: Vec<Value> = rows
-                .map(|r| json!({"label": r.label, "value": r.value}))
+                .map(|r| json!({"label": r.shown_label(), "value": r.value}))
                 .collect();
             let is_empty = rows.is_empty();
-            (!is_empty).then(|| json!({"title": group.title, "values": rows}))
+            (!is_empty).then(|| json!({"title": group.shown_title(), "values": rows}))
         });
         let groups: Vec<Value> = groups.collect();
         json!({"section": section, "groups": groups})

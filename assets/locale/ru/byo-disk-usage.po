@@ -1,0 +1,262 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "Новое сканирование"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "Сканировать папку…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "Сканировать снова"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "Остановить сканирование"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "Сканировать выбранную папку снова"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "Скопировать путь"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "Список и карта"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "Только карта"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "Только список"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "Выбрать вышестоящую папку"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "Показать или скрыть боковую панель"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Доля"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "Использование диска"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "Виды"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "Карта файлов"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Вид"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "Тома"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "Тома не найдены"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "Папки"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "Домашняя папка"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "Сканировать"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "Другая папка"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "Доступно {free} из {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "Сканирование «{name}»"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "Не удалось прочитать «{name}»."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "Некоторые папки не удалось прочитать, поэтому их размеры не учтены."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "Сканирование остановлено, поэтому размеры неполные."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "Не удалось прочитать"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "Другой том"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "Учтено в другом месте"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "В облаке"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "Не отсканировано"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "Ссылка"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "Небольшие файлы в {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "Отменить перемещение в Корзину"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "Повторить перемещение в Корзину"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "Не удалось восстановить «{name}»"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "Не удалось переместить «{name}» в Корзину"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "Аудио"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "Изображения"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "Архивы и образы дисков"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "Приложения"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "Исходный код"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "Данные"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "Не удалось открыть «{name}»"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "Имя содержит неподдерживаемые символы."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "Выбор папки"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "«{name}» перемещено в Корзину. Чтобы освободить место, очистите Корзину."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "Нет приложения для файлов этого типа."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "Не удалось открыть объект"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "Размеры"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "Размер на диске"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "Размер файла"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "Включать другие тома"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "Применяется к следующему сканированию"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Локальный диск"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} файл"
+msgstr[1] "{count} файла"
+msgstr[2] "{count} файлов"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number} %"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number} %"
+
+#~ msgid "View"
+#~ msgstr "Вид"
+
+#~ msgid "Link"
+#~ msgstr "Ссылка"

@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "左半分"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "右半分"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "上半分"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "下半分"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "左上"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "右上"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "左下"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "右下"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "左3分の1"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "中央3分の1"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "右3分の1"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "左3分の2"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "右3分の2"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "{app}について"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "コンソール"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "{app}を非表示"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "{app}を終了"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "しまう"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "拡大/縮小"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr "画面いっぱいに広げる"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr "中央に配置"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "移動とサイズ変更"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "前のサイズに戻す"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "ペーストしてスタイルを合わせる"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "検索と置換…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "読み上げを開始"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "読み上げを停止"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "音声入力を開始"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "前のタブを表示"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "次のタブを表示"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "すべてのタブを表示"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "タブを新規ウィンドウに移動"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "すべてのウィンドウを結合"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "絵文字と記号"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "{app}ヘルプ"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "ワークスペースへ移動"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "新規ワークスペース"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "{screen}へ移動"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "すべてを手前に移動"
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "ウィンドウ"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title}（しまわれています）"
+
+#~ msgid "Zoom"
+#~ msgstr "拡大/縮小"
+
+#~ msgid "Fill"
+#~ msgstr "画面いっぱいに広げる"

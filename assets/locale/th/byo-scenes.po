@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Black"
+msgstr "สีดำ"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Nothing at all. It uses the least energy."
+msgstr "ไม่มีอะไรเลย ประหยัดพลังงานที่สุด"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Clock"
+msgstr "นาฬิกา"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The time and the day, which wander around slowly."
+msgstr "เวลาและวันที่ที่ค่อยๆ เดินเล่นไปรอบจอ"
+
+#. The text that a screen saver shows. A noun
+#: libs/scenes/src/savers/basics.rs
+msgid "Message"
+msgstr "ข้อความ"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Your own words, as letters that wave."
+msgstr "ถ้อยคำของคุณเอง เป็นตัวอักษรที่พลิ้วเป็นคลื่น"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The pictures of a folder, or our wallpapers."
+msgstr "รูปภาพในโฟลเดอร์ หรือภาพพื้นหลังของเรา"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Into the Corner"
+msgstr "ลุ้นเข้ามุม"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Our logo goes from edge to edge. Will it hit the corner?"
+msgstr "โลโก้ของเราวิ่งจากขอบหนึ่งไปอีกขอบ จะเข้ามุมพอดีไหมนะ"
+
+#. The northern lights, a screen saver
+#: libs/scenes/src/savers/calm.rs
+msgid "Aurora"
+msgstr "ออโรรา"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Northern lights above quiet mountains."
+msgstr "แสงเหนือบนฟ้าเหนือขุนเขาอันเงียบสงบ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drift"
+msgstr "ล่องลอย"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of soft strokes that turn with a wind nobody feels."
+msgstr "เส้นนุ่มๆ นับพันที่หันตามลมซึ่งไม่มีใครรู้สึก"
+
+#. The name of a screen saver that writes this word
+#: libs/scenes/src/savers/calm.rs
+msgid "Hello"
+msgstr "สวัสดี"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A friendly word in many languages, written by hand."
+msgstr "คำทักทายอบอุ่นในหลายภาษา เขียนด้วยลายมือ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Aquarium"
+msgstr "ตู้ปลา"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Fish that never need to be fed."
+msgstr "ปลาที่ไม่ต้องให้อาหารเลย"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lava Lamp"
+msgstr "โคมไฟลาวา"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Warm wax that goes up and comes down again."
+msgstr "ขี้ผึ้งอุ่นๆ ที่ลอยขึ้นแล้วก็จมลงมาใหม่"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City Night"
+msgstr "เมืองยามค่ำคืน"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights go on and off behind windows, and sometimes a star falls."
+msgstr "แสงไฟหลังหน้าต่างติดๆ ดับๆ และบางครั้งก็มีดาวตก"
+
+#. Driving a car into the sunset
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/walls/fun.rs
+msgid "Sunset Drive"
+msgstr "ขับรถชมตะวันตกดิน"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A road that never ends, in a summer that never was."
+msgstr "ถนนที่ไม่มีวันสิ้นสุด ในฤดูร้อนที่ไม่เคยมีจริง"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Rainy Window"
+msgstr "หน้าต่างวันฝนพรำ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drops run down in front of your wallpaper."
+msgstr "หยดน้ำไหลลงมาหน้าภาพพื้นหลังของคุณ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Slime Mold"
+msgstr "ราเมือก"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of tiny ones that look for each other, and build roads."
+msgstr "จุดจิ๋วนับพันที่ตามหากันและสร้างถนน"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Starfield"
+msgstr "ทุ่งดวงดาว"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Through space, with more and more speed."
+msgstr "ทะยานผ่านอวกาศ เร็วขึ้นเรื่อยๆ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Tangled Lines"
+msgstr "เส้นพันกัน"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes of a few lines that leave echoes behind."
+msgstr "รูปทรงจากเส้นไม่กี่เส้นที่ทิ้งเงาสะท้อนไว้เบื้องหลัง"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Curves"
+msgstr "เส้นโค้ง"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The same with bends instead of corners."
+msgstr "เหมือนเส้นพันกัน แต่เป็นส่วนโค้งแทนมุม"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Flying Logos"
+msgstr "โลโก้เหินเวหา"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Our letters come out of the dark and fly past."
+msgstr "ตัวอักษรของเราโผล่จากความมืดแล้วบินผ่านไป"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Soap Bubbles"
+msgstr "ฟองสบู่"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bubbles float in front of your wallpaper."
+msgstr "ฟองสบู่ลอยอยู่หน้าภาพพื้นหลังของคุณ"
+
+#. The name of a screen saver
+#: libs/scenes/src/savers/classics.rs
+msgid "Flurry"
+msgstr "สายแสงเริงระบำ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams of light that turn around each other."
+msgstr "สายแสงที่หมุนวนรอบกันและกัน"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Glyph Rain"
+msgstr "ฝนตัวอักษร"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Green characters fall. You know the movie."
+msgstr "ตัวอักษรสีเขียวร่วงหล่น คุณรู้ว่าหนังเรื่องไหน"
+
+#. The name of a screen saver: Conway’s Game of Life
+#: libs/scenes/src/savers/classics.rs
+msgid "Life"
+msgstr "ชีวิต"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Cells that are born and die, after three simple rules."
+msgstr "เซลล์ที่เกิดและตายตามกฎง่ายๆ สามข้อ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Strange Attractor"
+msgstr "ตัวดึงดูดประหลาด"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Chaos with a shape, made of millions of points."
+msgstr "ความอลหม่านที่มีรูปทรง สร้างจากจุดนับล้าน"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Fireworks"
+msgstr "ดอกไม้ไฟ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Above a lake, without the noise."
+msgstr "เหนือทะเลสาบ โดยไม่มีเสียงดัง"
+
+#. A screen saver with jumping cards, as at the end of a card game
+#: libs/scenes/src/savers/classics.rs
+msgid "You Won"
+msgstr "คุณชนะ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The best part of a card game, without having to play it."
+msgstr "ช่วงที่ดีที่สุดของเกมไพ่ โดยไม่ต้องเล่นเอง"
+
+#. The name of a screen saver with pipes
+#: libs/scenes/src/savers/depth.rs
+msgid "Plumbing"
+msgstr "งานประปา"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Pipes that grow until there is no space left."
+msgstr "ท่อที่งอกไปเรื่อยๆ จนไม่เหลือที่ว่าง"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick Maze"
+msgstr "เขาวงกตอิฐ"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Somebody looks for the way out. Don’t touch the gray stones."
+msgstr "มีใครบางคนกำลังหาทางออก อย่าแตะหินสีเทาล่ะ"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Flower Box"
+msgstr "กล่องดอกไม้"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "A cube that would rather be a ball, or a flower."
+msgstr "ลูกบาศก์ที่อยากเป็นลูกบอลหรือดอกไม้มากกว่า"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Solid Logo"
+msgstr "โลโก้สามมิติ"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Our letters in shiny metal."
+msgstr "ตัวอักษรของเราในโลหะแวววาว"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Checkered Ball"
+msgstr "ลูกบอลลายตาราง"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "The ball that once showed what a home computer could do."
+msgstr "ลูกบอลที่เคยอวดให้โลกเห็นว่าคอมพิวเตอร์ตามบ้านทำอะไรได้"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons"
+msgstr "ริบบิ้น"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons of colored silk that fly through the dark."
+msgstr "ริบบิ้นไหมหลากสีที่พลิ้วผ่านความมืด"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Painted Wings"
+msgstr "ปีกแต้มสี"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turning sheets of color, as on the workstations of the nineties."
+msgstr "แผ่นสีที่หมุนพลิ้ว เหมือนบนเวิร์กสเตชันยุคเก้าศูนย์"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Winged Breakfast"
+msgstr "มื้อเช้าติดปีก"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "It is the most important meal of the day, and it is leaving."
+msgstr "มื้อที่สำคัญที่สุดของวันกำลังจะบินจากไป"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Counting Sheep"
+msgstr "นับแกะ"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your computer tries to fall asleep."
+msgstr "คอมพิวเตอร์ของคุณกำลังพยายามหลับ"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Museum of Crashes"
+msgstr "พิพิธภัณฑ์จอค้าง"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "How computers of all times said sorry. Nothing is broken, really."
+msgstr "วิธีที่คอมพิวเตอร์ทุกยุคเคยกล่าวขอโทษ ไม่มีอะไรพังจริงๆ นะ"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand Clock"
+msgstr "นาฬิกาทราย"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand falls, and becomes the time."
+msgstr "ทรายร่วงลงมาแล้วกลายเป็นเวลา"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Black Hole"
+msgstr "หลุมดำ"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Bends light, and eats an office chair from time to time."
+msgstr "บิดโค้งแสง และกินเก้าอี้สำนักงานเป็นครั้งคราว"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Melting Screen"
+msgstr "หน้าจอละลาย"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your wallpaper gets too warm."
+msgstr "ภาพพื้นหลังของคุณร้อนเกินไปแล้ว"
+
+#: libs/scenes/src/savers.rs
+msgctxt "screen savers"
+msgid "Basic"
+msgstr "พื้นฐาน"
+
+#. A group of screen savers as they were in the past
+#: libs/scenes/src/savers.rs
+msgid "Classics"
+msgstr "คลาสสิก"
+
+#: libs/scenes/src/savers.rs
+msgctxt "mood"
+msgid "Calm"
+msgstr "สงบ"
+
+#: libs/scenes/src/savers.rs
+#: libs/scenes/src/walls.rs
+msgid "Playful"
+msgstr "ขี้เล่น"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Stacked Letters"
+msgstr "ตัวอักษรซ้อนกัน"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Neon Sign"
+msgstr "ป้ายนีออน"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Blueprint"
+msgstr "พิมพ์เขียว"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Echo"
+msgstr "เสียงสะท้อน"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Glass Letters"
+msgstr "ตัวอักษรแก้ว"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Terminal Prompt"
+msgstr "พรอมต์เทอร์มินัล"
+
+#. The name of an abstract wallpaper
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom"
+msgstr "ผลิบาน"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom, Rose"
+msgstr "ผลิบาน สีกุหลาบ"
+
+#. A wallpaper with long, smooth waves like those of the sea
+#: libs/scenes/src/walls/art.rs
+msgid "Swell"
+msgstr "คลื่นลูกใหญ่"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Swell, Sea"
+msgstr "คลื่นลูกใหญ่ ทะเล"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin"
+msgstr "ผ้าซาติน"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin, Graphite"
+msgstr "ผ้าซาติน กราไฟต์"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Soft Colors"
+msgstr "สีละมุน"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets"
+msgstr "เหลี่ยมเจียระไน"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets, Ice"
+msgstr "เหลี่ยมเจียระไน น้ำแข็ง"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Contour Lines"
+msgstr "เส้นชั้นความสูง"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Marbled Ink"
+msgstr "หมึกลายหินอ่อน"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Halftone"
+msgstr "ฮาล์ฟโทน"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper"
+msgstr "กระดาษตัด"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper, Sage"
+msgstr "กระดาษตัด เขียวเสจ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua"
+msgstr "อควา"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua, Graphite"
+msgstr "อควา กราไฟต์"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Afterglow"
+msgstr "แสงสุดท้าย"
+
+#. A wallpaper that looks like glazed ceramics
+#: libs/scenes/src/walls/art.rs
+msgid "Glazed"
+msgstr "เคลือบเงา"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Orbits"
+msgstr "วงโคจร"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Green Hill"
+msgstr "เนินเขาเขียว"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Clouds"
+msgstr "เมฆ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Mirror Spheres"
+msgstr "ทรงกลมกระจก"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Misty Ridges"
+msgstr "สันเขาในม่านหมอก"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Dunes"
+msgstr "เนินทราย"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Northern Lights"
+msgstr "แสงเหนือ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Ringed Planet"
+msgstr "ดาวเคราะห์มีวงแหวน"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Good Grazing"
+msgstr "ทุ่งหญ้าแสนอร่อย"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sky Whale"
+msgstr "วาฬบนฟ้า"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Night Shift"
+msgstr "กะดึก"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Arcade Carpet"
+msgstr "พรมร้านเกม"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Cup"
+msgstr "แก้วกระดาษ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Saturday Morning"
+msgstr "เช้าวันเสาร์"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Bath Time"
+msgstr "เวลาอาบน้ำ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Cat Among the Stars"
+msgstr "แมวกลางหมู่ดาว"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Somewhere Beyond Mars"
+msgstr "ที่ไหนสักแห่งเลยดาวอังคาร"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Everything Is Fine"
+msgstr "ทุกอย่างเรียบร้อยดี"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Planes"
+msgstr "เครื่องบินกระดาษ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "No Connection"
+msgstr "ไม่มีการเชื่อมต่อ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Windows All the Way Down"
+msgstr "หน้าต่างซ้อนหน้าต่างไม่รู้จบ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sleepy Moon"
+msgstr "พระจันทร์ง่วงนอน"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Desktop Gray"
+msgstr "เทาเดสก์ท็อป"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Fish Scales"
+msgstr "เกล็ดปลา"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Small Bricks"
+msgstr "อิฐก้อนเล็ก"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Clover"
+msgstr "ใบโคลเวอร์"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Happy Machines"
+msgstr "เครื่องจักรอารมณ์ดี"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Confetti"
+msgstr "กระดาษสีโปรย"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Poppies"
+msgstr "ดอกป๊อปปี้"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Flannel"
+msgstr "ผ้าสักหลาด"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tartan"
+msgstr "ลายสก็อต"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Castle Wall"
+msgstr "กำแพงปราสาท"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Zigzag"
+msgstr "ซิกแซก"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Argyle"
+msgstr "ลายอาร์ไกล์"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Thatch"
+msgstr "หลังคามุงจาก"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Houndstooth"
+msgstr "ลายฟันสุนัข"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Rivets"
+msgstr "หมุดย้ำสีน้ำเงิน"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tumbling Blocks"
+msgstr "ลูกบาศก์ลวงตา"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Pool Water"
+msgstr "น้ำในสระ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Carved Stone"
+msgstr "หินสลัก"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lattice"
+msgstr "ลายขัดแตะ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Root Weave"
+msgstr "ลายสานหน้าต่างราก"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Corduroy"
+msgstr "ผ้าลูกฟูก"
+
+#. A wallpaper that looks like wool
+#: libs/scenes/src/walls/tiles.rs
+msgid "Knitted"
+msgstr "ผ้าถัก"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Water Drops"
+msgstr "หยดน้ำ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Rice Paper"
+msgstr "กระดาษสา"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Granite"
+msgstr "หินแกรนิต"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Brushed Slate"
+msgstr "หินชนวนขัดลาย"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Yellow Tabs"
+msgstr "แท็บสีเหลือง"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Terrazzo"
+msgstr "หินขัด"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Waves"
+msgstr "คลื่นสีน้ำเงิน"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Ten Print"
+msgstr "เท็นพรินต์"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Round Tracks"
+msgstr "รางโค้ง"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tiny Letters"
+msgstr "ตัวอักษรจิ๋ว"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lost Pointers"
+msgstr "ตัวชี้หลงทาง"
+
+#. An adjective: abstract wallpapers
+#: libs/scenes/src/walls.rs
+msgid "Abstract"
+msgstr "นามธรรม"
+
+#: libs/scenes/src/walls.rs
+msgid "Scenes"
+msgstr "ทิวทัศน์"
+
+#: libs/scenes/src/walls.rs
+msgid "Patterns"
+msgstr "ลวดลาย"
+
+#~ msgid "Basic"
+#~ msgstr "พื้นฐาน"
+
+#~ msgid "Calm"
+#~ msgstr "สงบ"

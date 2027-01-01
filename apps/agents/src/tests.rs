@@ -718,6 +718,24 @@ fn sharing() {
     t.send(&format!("!share 1 main paths=\"{}\"", file.display()));
     let chat = t.app.chat().unwrap();
     assert_eq!((chat.draft.as_str(), chat.with.len()), (text, 1));
+    // With a folder, it is for a new session there.
+    let hand_over = format!(
+        "!share 2 main text=\"Translate it\" paths=\"{}\"",
+        t.folder.display()
+    );
+    let first = t.app.current;
+    t.send(&hand_over);
+    assert_eq!(t.app.chat().unwrap().draft, text);
+    let Some(Sheet::New { folder, .. }) = &t.app.sheet else {
+        panic!("it asks");
+    };
+    assert_eq!(paths::from_text(folder), *t.folder);
+    t.send("!press 0 sheet-no");
+    assert!(t.app.handed.is_none() && t.app.shared.is_empty());
+    t.send(&hand_over.replace("share 2", "share 3"));
+    t.send("!press 1 sheet-yes");
+    assert_ne!(t.app.current, first);
+    assert_eq!(t.app.chat().unwrap().draft, "Translate it");
 }
 
 #[test]

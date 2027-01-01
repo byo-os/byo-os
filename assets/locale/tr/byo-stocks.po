@@ -1,0 +1,678 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "Sembol Ekle"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "Yeni Liste…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "Alpha Vantage Anahtarı…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "Sembolü Kaldır"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Liste"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "Listeyi Yeniden Adlandır…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "Listeyi Sil"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "Sembolü Yukarı Taşı"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "Sembolü Aşağı Taşı"
+
+#. Shares of companies, not goods in a warehouse
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "Borsa"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "Hisse senedi fiyatlarını görmek için bir Alpha Vantage anahtarı ekleyin"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "Anahtarı Gir…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "Fiyat Yok"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "Fiyatlar çevrimiçi bir sunucudan gelir. Önce buna izin vermeniz gerekir."
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "Fiyatları Al…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "Anahtarı Değiştir…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "Fiyat güncellemeleri kapalı."
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "İzin Ver…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "Fiyat güncellemeleri bir Alpha Vantage anahtarı gerektirir."
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change}, son 24 saat"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change}, son bir hafta"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change}, son bir ay"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change}, son 3 ay"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change}, son bir yıl"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change}, son 5 yıl"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change}, başlangıç: {start}"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "Zaman aralığı"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "Grafik Yok"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "Bu grafik bölünmelere ve temettülere göre düzeltilmiştir."
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "Yalnızca bilgi amaçlıdır, alım satım için değildir."
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "Fiyatını görmek için bir sembol ekleyin"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "Sembol ekleyin"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "Bir para birimi veya USD/EUR gibi bir çift girin."
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "Bir ad veya sembol girin. Siz Enter’a basana kadar hiçbir şey gönderilmez."
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "Ad veya sembol"
+
+#: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Ara"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "Sonuçlar"
+
+#. On a button, if the stock is in the list already
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "Eklendi"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "Hisse senetleri ve fonlar"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "Para birimleri"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "Kripto"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "1G"
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "1H"
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "1A"
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3A"
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "1Y"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5Y"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "İzleme Listesi"
+
+#: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
+msgid "Allowed"
+msgstr "İzin verildi"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "İşlem tamamlanamadı"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "Değişiklikleriniz diske kaydedilemedi."
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "Sonraki deneme: {time}."
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "Fiyatlar güncel."
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” için sonuç yok"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "Aldığınız anahtarın harflerini ve rakamlarını girin."
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "Hiçbir şey gönderilmedi."
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” silinsin mi?"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "Bu listede {count} sembol var."
+msgstr[1] "Bu listede {count} sembol var."
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "Yeni liste"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "Listeyi yeniden adlandırın"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "ABD doları"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "Euro"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "İngiliz sterlini"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "Japon yeni"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "İsviçre frangı"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "Avustralya doları"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "Brezilya reali"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "Kanada doları"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "Çin yuanı"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "Çek korunası"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "Danimarka kronu"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "Hindistan rupisi"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "Güney Kore wonu"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "Meksika pesosu"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "Norveç kronu"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "Polonya zlotisi"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "İsveç kronu"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "Yeşil"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "Kırmızı"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "Önce sor"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "Para Birimi"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "Kripto ve döviz kurları için"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "Yükseliş rengi"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "Hisse senedi fiyatlarını çevrimiçi al"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "Takip ettiğiniz sembolleri Alpha Vantage’a gönderir"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "Döviz kurlarını çevrimiçi al"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "Hangi para birimlerini takip ettiğinizi göndermez"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "Kripto fiyatlarını çevrimiçi al"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "Takip ettiğiniz coin’leri CoinGecko’ya gönderir"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "Alpha Vantage anahtarınızı girin"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "Alpha Vantage, kişisel ve ticari olmayan kullanım için ücretsiz bir anahtar gerektirir. Günde 25 isteğe izin verir."
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "Anahtar bu bilgisayarda yalnızca sizin okuyabileceğiniz bir dosyada saklanır."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "Hisse senedi fiyatları çevrimiçi alınsın mı?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "Kabul ederseniz Borsa açıkken fiyatlar bu sunucudan, her sembol için günde en fazla bir kez istenir. İstekler bu uygulamanın adını içerir. Kaç hisseniz olduğu hiçbir zaman sorulmaz veya gönderilmez."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "Fiyatları Al"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "Döviz kurları çevrimiçi alınsın mı?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "Kabul ederseniz Borsa açıkken bu sunucudan, genellikle günde bir kez, tüm para birimlerinin kurlarını içeren bir dosya indirilir. İstekler bu uygulamanın adını içerir."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "Kurları Al"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "Kripto fiyatları çevrimiçi alınsın mı?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "Kabul ederseniz Borsa’yı açtığınızda veya kullandığınızda fiyatlar en sık birkaç dakikada bir bu sunucudan istenir. İstekler bu uygulamanın adını ve seçtiğiniz para birimini içerir."
+
+#. Something like a password for a server
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "Anahtar"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "Alpha Vantage anahtarı"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "Anahtarı Kaldır"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "Ücretsiz Anahtar Al"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "Takip ettiğiniz veya aradığınız semboller, anahtarınız ve IP adresiniz Alpha Vantage’ın bir sunucusuna ({host}) gönderilir. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "Veriler: Alpha Vantage"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr "Açılış"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "En yüksek"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Low"
+msgstr "En düşük"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "Önceki kapanış"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "shares"
+msgid "Volume"
+msgstr "İşlem hacmi"
+
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "başlangıç: {day}"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "Takip ettiğiniz veya aradığınız coin’ler ve IP adresiniz CoinGecko’nun bir sunucusuna ({host}) gönderilir. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "Veriler: CoinGecko"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "24 saatin en yükseği"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "24 saatin en düşüğü"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "24 saatlik hacim"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "Piyasa değeri"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "Tüm zamanların en yükseği"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "euro"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "Hong Kong doları"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr "Macar forinti"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "Endonezya rupisi"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "İsrail şekeli"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "İzlanda kronu"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "Malezya ringgiti"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "Yeni Zelanda doları"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "Filipinler pesosu"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "Rumen leyi"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "Singapur doları"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "Tayland bahtı"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "Türk lirası"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "Güney Afrika randı"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from} / {to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "Avrupa Merkez Bankası"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "IP adresiniz Avrupa Merkez Bankası’nın bir sunucusuna ({host}) gönderilir, hangi para birimlerini takip ettiğiniz gönderilmez. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "Kaynak: Avrupa Merkez Bankası"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "Ters kur"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "90 günün en yükseği"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "90 günün en düşüğü"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "Önceki kur"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr "Borsa uygulamasında sembol ekleyin"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr "{number} Tn"
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr "{number} Mr"
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number} Mn"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "Güncelleme: {time}"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "Kapanış fiyatı, {day}"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "Referans kur, {day}"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "{label} sunucusuna ulaşılamıyor."
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label} şu anda istekleri sınırlıyor."
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "Bugün {label} için istek sınırına ulaştınız."
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label} anahtarınızı kabul etmedi."
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label} isteği reddetti."
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "{label} bu sembol için fiyat sunmuyor."
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "{label} okunamayan bir yanıt gönderdi."
+
+#~ msgid "Volume"
+#~ msgstr "İşlem hacmi"
+
+#~ msgid "High"
+#~ msgstr "Yüksek"
+
+#~ msgid "Low"
+#~ msgstr "Düşük"

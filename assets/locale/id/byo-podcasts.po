@@ -1,0 +1,752 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for podcasts online?"
+msgstr "Cari podcast secara daring?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for free audiobooks online?"
+msgstr "Cari buku audio gratis secara daring?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to api.podcastindex.org, a server of Podcast Index LLC, a free directory of podcasts. Nothing is sent until you agree."
+msgstr "Teks pencarian Anda “{text}” dan alamat IP Anda dikirim ke api.podcastindex.org, server milik Podcast Index LLC, direktori podcast gratis. Tidak ada yang dikirim sebelum Anda setuju."
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to librivox.org, where volunteers read books that are in the public domain in the USA. Nothing is sent until you agree."
+msgstr "Teks pencarian Anda “{text}” dan alamat IP Anda dikirim ke librivox.org, tempat para sukarelawan membacakan buku yang berada dalam domain publik di AS. Tidak ada yang dikirim sebelum Anda setuju."
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. Which podcasts you follow and what you listen to isn’t sent."
+msgstr "Jika Anda setuju, server ini juga menerima pencarian Anda selanjutnya. Permintaan menyertakan nama aplikasi ini. Tidak ada yang dikirim saat Anda mengetik. Podcast yang Anda ikuti dan apa yang Anda dengarkan tidak dikirim."
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
+msgstr "Jika Anda setuju, server ini juga menerima pencarian Anda selanjutnya. Permintaan menyertakan nama aplikasi ini. Tidak ada yang dikirim saat Anda mengetik. Saat Anda mengunduh buku, filenya berasal dari server Internet Archive (archive.org), yang juga menerima alamat IP Anda."
+
+#: apps/podcasts/src/consent.rs
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Cari"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server couldn’t be reached."
+msgstr "Server tidak dapat dihubungi."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file isn’t on the server any more."
+msgstr "File tidak ada lagi di server."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file couldn’t be saved. There may not be enough space."
+msgstr "File tidak dapat disimpan. Mungkin ruang tidak cukup."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server took too long."
+msgstr "Server memakan waktu terlalu lama."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file is too large."
+msgstr "File terlalu besar."
+
+#: apps/podcasts/src/downloads.rs
+#: apps/podcasts/src/play.rs
+msgid "The connection was interrupted."
+msgstr "Sambungan terputus."
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/feeds.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/play.rs
+#: apps/podcasts/src/settings.rs
+msgid "Podcasts"
+msgstr "Podcast"
+
+#. The newest episodes
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Latest"
+msgstr "Terbaru"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Up Next"
+msgstr "Berikutnya"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks"
+msgstr "Buku Audio"
+
+#. Heading of the list of podcasts that someone follows
+#: apps/podcasts/src/draw.rs
+msgid "Following"
+msgstr "Diikuti"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Audiobook…"
+msgstr "Buka Buku Audio…"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Follow a Podcast"
+msgstr "Ikuti Podcast"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Forward 30 Seconds"
+msgstr "Maju 30 Detik"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Back 15 Seconds"
+msgstr "Mundur 15 Detik"
+
+#. A button for the timer that stops playing after some time
+#: apps/podcasts/src/draw.rs
+msgctxt "timer"
+msgid "Sleep"
+msgstr "Timer"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: {minutes} min"
+msgstr "Tidur: {minutes} mnt"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: at End"
+msgstr "Tidur: di Akhir"
+
+#: apps/podcasts/src/draw.rs
+msgctxt "time"
+msgid "Position"
+msgstr "Posisi"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show {title}"
+msgstr "Tampilkan {title}"
+
+#: apps/podcasts/src/draw.rs
+msgid "Now Playing"
+msgstr "Sedang Diputar"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show Details"
+msgstr "Tampilkan Detail"
+
+#: apps/podcasts/src/feeds.rs
+msgid "No results for “{text}”"
+msgstr "Tidak ada hasil untuk “{text}”"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Nothing was sent."
+msgstr "Tidak ada yang dikirim."
+
+#: apps/podcasts/src/feeds.rs
+msgid "This feed has no episodes."
+msgstr "Umpan ini tidak memiliki episode."
+
+#: apps/podcasts/src/feeds.rs
+msgid "This website has several feeds."
+msgstr "Situs web ini memiliki beberapa umpan."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Getting “{title}”…"
+msgstr "Mengambil “{title}”…"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This book has no files."
+msgstr "Buku ini tidak memiliki file."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloading “{title}”"
+msgstr "Mengunduh “{title}”"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be imported"
+msgstr "Podcast tidak dapat diimpor"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This file has no list of podcasts."
+msgstr "File ini tidak berisi daftar podcast."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Imported {count} podcast"
+msgid_plural "Imported {count} podcasts"
+msgstr[0] "{count} podcast diimpor"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be exported"
+msgstr "Podcast tidak dapat diekspor"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The file couldn’t be saved."
+msgstr "File tidak dapat disimpan."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloads can use up to {limit} GB. You can change this in Settings."
+msgstr "Unduhan dapat menggunakan hingga {limit} GB. Anda dapat mengubahnya di Pengaturan."
+
+#: apps/podcasts/src/feeds.rs
+msgid "There isn’t enough space for this download"
+msgstr "Ruang tidak cukup untuk unduhan ini"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The audiobook couldn’t be saved"
+msgstr "Buku audio tidak dapat disimpan"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Its folder couldn’t be renamed."
+msgstr "Nama foldernya tidak dapat diganti."
+
+#: apps/podcasts/src/main.rs
+msgid "Allowed"
+msgstr "Diizinkan"
+
+#: apps/podcasts/src/main.rs
+msgid "Your changes couldn’t be saved"
+msgstr "Perubahan Anda tidak dapat disimpan"
+
+#: apps/podcasts/src/main.rs
+msgid "There may not be enough space on the disk."
+msgstr "Mungkin ruang di disk tidak cukup."
+
+#: apps/podcasts/src/main.rs
+msgid "Import Podcasts"
+msgstr "Impor Podcast"
+
+#: apps/podcasts/src/main.rs
+msgid "Export Podcasts"
+msgstr "Ekspor Podcast"
+
+#: apps/podcasts/src/main.rs
+msgid "Open Audiobook"
+msgstr "Buka Buku Audio"
+
+#: apps/podcasts/src/main.rs
+msgid "All files"
+msgstr "Semua file"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow “{podcast}”?"
+msgstr "Berhenti mengikuti “{podcast}”?"
+
+#: apps/podcasts/src/main.rs
+msgid "Its downloads and your place in its episodes are removed."
+msgstr "Unduhannya dan posisi Anda dalam episodenya dihapus."
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow"
+msgstr "Berhenti Mengikuti"
+
+#: apps/podcasts/src/menus.rs
+msgid "Follow a Podcast…"
+msgstr "Ikuti Podcast…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Find Free Audiobooks…"
+msgstr "Cari Buku Audio Gratis…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Import Podcasts…"
+msgstr "Impor Podcast…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Export Podcasts…"
+msgstr "Ekspor Podcast…"
+
+#: apps/podcasts/src/menus.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Pemutaran"
+
+#: apps/podcasts/src/menus.rs
+msgid "Previous Chapter"
+msgstr "Bab Sebelumnya"
+
+#: apps/podcasts/src/menus.rs
+msgid "Next Chapter or Episode"
+msgstr "Bab atau Episode Berikutnya"
+
+#: apps/podcasts/src/menus.rs
+msgid "Slower"
+msgstr "Lebih Lambat"
+
+#: apps/podcasts/src/menus.rs
+msgid "Faster"
+msgstr "Lebih Cepat"
+
+#: apps/podcasts/src/menus.rs
+msgid "Speed"
+msgstr "Kecepatan"
+
+#: apps/podcasts/src/menus.rs
+msgid "Sleep Timer"
+msgstr "Timer Tidur"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Add Bookmark"
+msgstr "Tambah Markah"
+
+#: apps/podcasts/src/menus.rs
+msgid "Go to Current Item"
+msgstr "Buka Item Saat Ini"
+
+#: apps/podcasts/src/menus.rs
+msgid "Hide Played Episodes"
+msgstr "Sembunyikan Episode yang Sudah Diputar"
+
+#: apps/podcasts/src/menus.rs
+msgid "{count} Minute"
+msgid_plural "{count} Minutes"
+msgstr[0] "{count} Menit"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Chapter"
+msgstr "Akhir Bab"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Book"
+msgstr "Akhir Buku"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Episode"
+msgstr "Akhir Episode"
+
+#: apps/podcasts/src/menus.rs
+msgid "Play Next"
+msgstr "Putar Berikutnya"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove from Up Next"
+msgstr "Hapus dari Berikutnya"
+
+#: apps/podcasts/src/menus.rs
+msgid "Add to Up Next"
+msgstr "Tambah ke Berikutnya"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove Download"
+msgstr "Hapus Unduhan"
+
+#: apps/podcasts/src/menus.rs
+msgid "Cancel Download"
+msgstr "Batalkan Unduhan"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Unplayed"
+msgstr "Tandai sebagai Belum Diputar"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Played"
+msgstr "Tandai sebagai Sudah Diputar"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Go to Podcast"
+msgstr "Buka Podcast"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Website"
+msgstr "Buka Situs Web"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark All as Played"
+msgstr "Tandai Semua sebagai Sudah Diputar"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Unfollow…"
+msgstr "Berhenti Mengikuti…"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Unfinished"
+msgstr "Tandai sebagai Belum Selesai"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Finished"
+msgstr "Tandai sebagai Selesai"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Remove from Audiobooks"
+msgstr "Hapus dari Buku Audio"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} menerima terlalu banyak permintaan. Coba lagi nanti."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t search (error {number})."
+msgstr "{name} tidak dapat mencari (kesalahan {number})."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} took too long to answer."
+msgstr "{name} terlalu lama menjawab."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name} tidak dapat dihubungi."
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of Podcast Index couldn’t be read."
+msgstr "Jawaban Podcast Index tidak dapat dibaca."
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of LibriVox couldn’t be read."
+msgstr "Jawaban LibriVox tidak dapat dibaca."
+
+#: apps/podcasts/src/pages.rs
+msgid "Podcast"
+msgstr "Podcast"
+
+#: apps/podcasts/src/pages.rs
+msgid "Episode"
+msgstr "Episode"
+
+#: apps/podcasts/src/pages.rs
+msgid "Audiobook"
+msgstr "Buku Audio"
+
+#: apps/podcasts/src/pages.rs
+msgid "Free Audiobooks"
+msgstr "Buku Audio Gratis"
+
+#: apps/podcasts/src/pages.rs
+msgid "{duration} left"
+msgstr "{duration} tersisa"
+
+#. The state of an episode
+#: apps/podcasts/src/pages.rs
+msgid "Played"
+msgstr "Sudah Diputar"
+
+#: apps/podcasts/src/pages.rs
+msgid "{number} of {count} file"
+msgid_plural "{number} of {count} files"
+msgstr[0] "{number} dari {count} file"
+
+#. The state of a download that hasn’t begun yet
+#: apps/podcasts/src/pages.rs
+msgid "Waiting"
+msgstr "Menunggu"
+
+#: apps/podcasts/src/pages.rs
+msgid "Paused · {progress}"
+msgstr "Dijeda · {progress}"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Up Next"
+msgstr "Antrekan"
+
+#. Marks an episode as played
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Played"
+msgstr "Tandai Diputar"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} new"
+msgid_plural "{count} new"
+msgstr[0] "{count} baru"
+
+#. Someone has listened to all of it
+#: apps/podcasts/src/pages.rs
+msgid "Finished"
+msgstr "Selesai"
+
+#: apps/podcasts/src/pages.rs
+msgid "Downloaded"
+msgstr "Diunduh"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Episodes"
+msgstr "Tidak Ada Episode"
+
+#: apps/podcasts/src/pages.rs
+msgid "Put audiobooks into the folder “{folder}”, or open them from elsewhere."
+msgstr "Masukkan buku audio ke folder “{folder}”, atau buka dari tempat lain."
+
+#: apps/podcasts/src/pages.rs
+msgid "No Audiobooks"
+msgstr "Tidak Ada Buku Audio"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Downloads"
+msgstr "Tidak Ada Unduhan"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Podcasts"
+msgstr "Tidak Ada Podcast"
+
+#: apps/podcasts/src/pages.rs
+msgid "New episodes of the podcasts you follow appear here."
+msgstr "Episode baru dari podcast yang Anda ikuti muncul di sini."
+
+#: apps/podcasts/src/pages.rs
+msgid "Find Free Audiobooks"
+msgstr "Cari Buku Audio Gratis"
+
+#: apps/podcasts/src/pages.rs
+msgid "Add episodes from their menu. They play one after the other."
+msgstr "Tambahkan episode dari menunya. Episode diputar satu per satu."
+
+#: apps/podcasts/src/pages.rs
+msgid "Nothing Up Next"
+msgstr "Tidak Ada yang Berikutnya"
+
+#: apps/podcasts/src/pages.rs
+msgid "This episode is no longer available"
+msgstr "Episode ini tidak lagi tersedia"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "Catatan"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Bab"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "Transkrip"
+
+#. A label for what is shown about an episode, such as its chapters
+#: apps/podcasts/src/pages.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Tampilkan"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Chapters"
+msgstr "Tidak Ada Bab"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Notes"
+msgstr "Tidak Ada Catatan"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapter {number}"
+msgstr "Bab {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Transcript"
+msgstr "Tidak Ada Transkrip"
+
+#: apps/podcasts/src/pages.rs
+msgid "This audiobook is no longer available"
+msgstr "Buku audio ini tidak lagi tersedia"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmarks"
+msgstr "Markah"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmark {number}"
+msgstr "Markah {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Remove Bookmark"
+msgstr "Hapus Markah"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} file"
+
+#: apps/podcasts/src/pages.rs
+msgid "Title or author"
+msgstr "Judul atau penulis"
+
+#: apps/podcasts/src/pages.rs
+msgid "Search LibriVox"
+msgstr "Cari di LibriVox"
+
+#: apps/podcasts/src/pages.rs
+msgid "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name."
+msgstr "LibriVox memiliki buku audio gratis yang dibacakan oleh sukarelawan. Judul dicari menurut awalnya, penulis menurut nama belakangnya."
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name"
+msgstr "Alamat atau nama"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name of a podcast"
+msgstr "Alamat atau nama podcast"
+
+#: apps/podcasts/src/pages.rs
+msgid "Enter the address of a podcast or its website, or a name to search Podcast Index."
+msgstr "Masukkan alamat podcast atau situs webnya, atau nama untuk mencari di Podcast Index."
+
+#: apps/podcasts/src/pages.rs
+msgid "Results"
+msgstr "Hasil"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "state"
+msgid "Following"
+msgstr "Diikuti"
+
+#. The verb, on a button: follow a podcast
+#: apps/podcasts/src/pages.rs
+msgid "Follow"
+msgstr "Ikuti"
+
+#: apps/podcasts/src/pages.rs
+msgid "Recordings are from LibriVox and the Internet Archive."
+msgstr "Rekaman berasal dari LibriVox dan Internet Archive."
+
+#: apps/podcasts/src/play.rs
+msgid "This can’t be played."
+msgstr "Ini tidak dapat diputar."
+
+#: apps/podcasts/src/settings.rs
+msgid "Ask first"
+msgstr "Tanya dahulu"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "Setiap 30 menit"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every hour"
+msgstr "Setiap jam"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 6 hours"
+msgstr "Setiap 6 jam"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every day"
+msgstr "Setiap hari"
+
+#: apps/podcasts/src/settings.rs
+msgid "Manually"
+msgstr "Secara manual"
+
+#: apps/podcasts/src/settings.rs
+msgid "Latest episode of each podcast"
+msgstr "Episode terbaru setiap podcast"
+
+#: apps/podcasts/src/settings.rs
+msgid "3 latest episodes of each podcast"
+msgstr "3 episode terbaru setiap podcast"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 latest episodes of each podcast"
+msgstr "5 episode terbaru setiap podcast"
+
+#: apps/podcasts/src/settings.rs
+msgid "1 GB"
+msgstr "1 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "2 GB"
+msgstr "2 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 GB"
+msgstr "5 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "10 GB"
+msgstr "10 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "20 GB"
+msgstr "20 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "No limit"
+msgstr "Tanpa batas"
+
+#: apps/podcasts/src/settings.rs
+msgid "Check for new episodes"
+msgstr "Periksa episode baru"
+
+#: apps/podcasts/src/settings.rs
+msgid "Continue with Up Next"
+msgstr "Lanjutkan dengan Berikutnya"
+
+#: apps/podcasts/src/settings.rs
+msgid "Download automatically"
+msgstr "Unduh secara otomatis"
+
+#: apps/podcasts/src/settings.rs
+msgid "Remove played downloads"
+msgstr "Hapus unduhan yang sudah diputar"
+
+#: apps/podcasts/src/settings.rs
+msgid "Storage limit"
+msgstr "Batas penyimpanan"
+
+#: apps/podcasts/src/settings.rs
+msgid "Played episodes are removed first"
+msgstr "Episode yang sudah diputar dihapus lebih dahulu"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks folder"
+msgstr "Folder buku audio"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks in your home folder"
+msgstr "Buku audio di folder rumah Anda"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for podcasts online"
+msgstr "Cari podcast secara daring"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to Podcast Index"
+msgstr "Mengirim teks pencarian Anda ke Podcast Index"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for free audiobooks online"
+msgstr "Cari buku audio gratis secara daring"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to LibriVox"
+msgstr "Mengirim teks pencarian Anda ke LibriVox"
+
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr "Tidak Ada Episode Baru"
+
+#: apps/podcasts/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} mnt"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr"
+msgstr "{hours} jam"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} jam {minutes} mnt"
+
+#~ msgid "Sleep"
+#~ msgstr "Tidur"
+
+#~ msgid "Position"
+#~ msgstr "Posisi"

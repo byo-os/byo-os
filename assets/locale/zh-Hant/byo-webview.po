@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "要允許 {site} 使用你的相機嗎？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "要允許 {site} 使用你的麥克風嗎？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "要允許 {site} 使用你的位置嗎？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "要允許 {site} 顯示通知嗎？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "要允許 {site} 使用受限制的功能嗎？"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site} 顯示"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "登入 {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "要離開此頁面嗎？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "要允許 {site} 打開其他 App 嗎？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "要允許 {site} 讀取剪貼簿嗎？"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "選擇顏色"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "選擇時間"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "選擇月份"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "選擇週"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "選擇日期"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "此頁面已當機"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "密碼"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "你輸入的內容未加密。網路上的其他人可以讀取。"
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "你所做的更動可能不會儲存。"
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "其他頁面不受影響。"
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "使用者名稱"
+
+#. A button that stays on the page without closing it
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "留下"
+
+#: services/webview/src/asks.rs
+msgctxt "page"
+msgid "Leave"
+msgstr "離開"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "從 {site} 下載"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "來自 {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "支援的檔案"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "所有檔案"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "網頁引擎意外結束。"
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "無法顯示此頁面"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "此網站會重新導向到 {site}，無法在這裡打開。"
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "在網路上搜尋「{words}」"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "網站"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "瀏覽器引擎已多次當機。"
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "無法在這裡打開此網址。"
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "在瀏覽器中打開連結"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "複製連結"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "將連結儲存為…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "將影像儲存為…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "複製影像"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "找不到建議的拼字"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "學習拼字"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "忽略拼字"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "選取要使用「書寫工具」的文字。"
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "未選取文字"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "複製新文字"
+
+#~ msgid "Leave"
+#~ msgstr "離開"

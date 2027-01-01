@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "Левая половина"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "Правая половина"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "Верхняя половина"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "Нижняя половина"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "Вверху слева"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "Вверху справа"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "Внизу слева"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "Внизу справа"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "Левая треть"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "Средняя треть"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "Правая треть"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "Левые две трети"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "Правые две трети"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "О программе {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "Консоль"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "Скрыть {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "Завершить {app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "Свернуть"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "Развернуть"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr "Заполнить экран"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr "По центру"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "Переместить и изменить размер"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "Вернуть прежний размер"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "Во весь экран"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "Вставить и согласовать стиль"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "Найти и заменить…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "Произнести вслух"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "Остановить речь"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "Начать диктовку"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "Показать предыдущую вкладку"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "Показать следующую вкладку"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "Показать все вкладки"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "Переместить вкладку в новое окно"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "Объединить все окна"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "Эмодзи и символы"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "Справка {app}"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "Переместить в пространство"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "Новое пространство"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "Переместить на {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "Все окна — на передний план"
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "Окно"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (свернуто)"
+
+#~ msgid "Zoom"
+#~ msgstr "Масштаб"
+
+#~ msgid "Fill"
+#~ msgstr "Заполнить"

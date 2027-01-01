@@ -1,0 +1,349 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "Delade mappar"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "Listan med mappar kan inte sparas: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "Mappen överlappar ”{folder}”."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "En annan tjänst synkroniserar redan mappen."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "Ingen är känd under det namnet."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "Detta är en kopia av en mapp på en annan enhet. Dela originalet."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing är inte installerat."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "Mappar med andra kräver Syncthing 2.2 eller senare."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Syncthing kan inte startas."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "Den krypterade kopians lösenord kan inte läsas: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "Den krypterade kopian är inte önskad där."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "Det finns inte tillräckligt med utrymme för den krypterade kopian där."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "Den krypterade kopian är inte tillåten där."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing körs inte"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "Mappen finns inte där. Är dess skiva ansluten?"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "Utrymmet för den krypterade kopian är slut."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "Väntar på ”{device}”"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "”{device}” delar inte mappen längre. Filerna här blir kvar."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "Enheten delar inte mappen längre. Filerna här blir kvar."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "Väntar på enheten"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "Väntar på ”{device}”, som är offline"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "Väntar på enheten, som är offline"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "Mappen finns inte."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "Det här är inte en mapp."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "Hemmappen innehåller appars privata filer. Välj en mapp i den."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "Mappen innehåller appars privata filer."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "Mappen tillhör systemet."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "Mappens sökväg innehåller tecken som inte stöds."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "Filer återställda"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} fil kom tillbaka till ”{folder}”."
+msgstr[1] "{count} filer kom tillbaka till ”{folder}”."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "Det gick inte att återställa filerna"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "De finns kvar i mappen ”.stversions” i ”{folder}”: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "Det finns ingen sådan mapp."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "Krypterad kopia för {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "Uppdaterar ”{name}”"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "Detta är inte något som användare får göra."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "Mappen finns inte på den här datorn."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "Mappen delas inte längre."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Enheten är inte längre ihopkopplad."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "Dina egna enheter kan behålla själva mappen."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "Det finns ingen krypterad kopia på den här enheten än."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "Detta är inte möjligt med den här mappen."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "Mappen kan bara öppnas på avstånd."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "Mappen finns redan på den här enheten."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "Mappen kan inte skapas: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "Det finns redan något i mappen. Välj en tom."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} delade ”{folder}” med dig"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "Du kan öppna och ändra den."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "Du kan öppna den och lägga till filer."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "Du kan öppna den."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "Behåll på den här enheten"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} delade {count} mapp med dig"
+msgstr[1] "{name} delade {count} mappar med dig"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "{count} fil raderades från ”{folder}”"
+msgstr[1] "{count} filer raderades från ”{folder}”"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "Någon raderade dem på en annan enhet. De kan återställas i 30 dagar."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "Återställ"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "Delade mappar"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "Det gick inte att pausa mappen"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "Mappen kan inte behållas här"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"Återställningsblad för ”{folder}”\n"
+"\n"
+"En krypterad kopia av mappen finns på ”{device}”. Det här bladet är det enda sättet att läsa den om alla dina enheter går förlorade. Förvara det där ingen annan hittar det, och inte på samma enhet.\n"
+"\n"
+"Mappens ID: {id}\n"
+"Lösenord:   {password}\n"
+"\n"
+"För att få tillbaka filerna kopierar du den krypterade mappen till en dator med Syncthing och kör detta i en terminal. Inget annat efterfrågas. Skriv lösenordet utan mellanslag:\n"
+"\n"
+"FOLDER_PASSWORD=<lösenord> syncthing decrypt --folder-id={id} --to=<new folder> <krypterad mapp>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "Vill du behålla en krypterad kopia åt {name}?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "Den behöver {size} nu och får högst {largest}. Du kan inte läsa den, och {name} kan inte se något av ditt."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "Mappen är inte den som fanns där. Är dess skiva ansluten?"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "Det finns inte tillräckligt med utrymme på skivan."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Du har inte behörighet att ändra mappen."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing kan inte fortsätta: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "Pausad vid mobildata"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "Startar …"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "Söker efter ändringar"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "{count} objekt kunde inte uppdateras"
+msgstr[1] "{count} objekt kunde inte uppdateras"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "Inte på andra enheter än"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "”{name}”"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} är offline"
+msgstr[1] "{names} är offline"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "Senast uppdaterad {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "Hämtar {count} objekt"
+msgstr[1] "Hämtar {count} objekt"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} fil har två versioner"
+msgstr[1] "{count} filer har två versioner"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "Uppdaterad"

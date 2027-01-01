@@ -1,0 +1,1051 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can’t be checked on this computer"
+msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้"
+
+#: services/devices/src/main.rs
+msgid "there can’t be any connections: {error}"
+msgstr "เชื่อมต่อไม่ได้: {error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "เรียกใช้คำสั่งนี้ด้วย sudo โดยใช้ผู้ใช้ที่เป็นเจ้าของบัญชี"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "บริการสำหรับอุปกรณ์ที่เชื่อมต่อไม่ตอบ: {error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "บริการสำหรับอุปกรณ์ที่เชื่อมต่อสิ้นสุดลงแล้ว"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "ไม่มีอุปกรณ์ที่มี ID หรือชื่อนี้ซึ่งกำลังรอสิ่งนี้ หรือมีหลายเครื่อง ให้ใช้ ID ของอุปกรณ์"
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "ไม่ได้รับอนุญาต ให้ใช้เทอร์มินัลที่คอมพิวเตอร์เครื่องนี้โดยตรง ไม่ใช่ผ่านเครือข่าย และตรวจสอบรหัสผ่าน"
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "เกิดข้อผิดพลาด"
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "ไม่ได้ระบุอุปกรณ์"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "ล้มเหลว {count} เครื่อง"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "อุปกรณ์ไม่อนุญาตให้คุณทำสิ่งนี้ หรือไม่มีอุปกรณ์ที่มี ID หรือชื่อนี้ หรือมีหลายเครื่อง"
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "ไม่มีงานนี้ หรือต้องระบุ ID ของแอป"
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "อุปกรณ์ไม่ได้เชื่อมต่ออยู่"
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "เลือกวลีรหัสผ่านสำหรับการเข้าถึงระยะไกลในการตั้งค่าก่อน"
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "อุปกรณ์กำลังทำอย่างอื่นอยู่"
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "ไม่มีใครป้อนวลีรหัสผ่าน"
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "การเชื่อมต่อขาดหาย"
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "อุปกรณ์ถูกแจ้งว่าสูญหาย"
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "ใช้เวลานานเกินไป"
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "ไม่สำเร็จ"
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "byo-devices ไม่ได้ทำงานอยู่สำหรับผู้ใช้นี้"
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "พิมพ์รหัสผ่านได้ในเทอร์มินัลเท่านั้น"
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "อุปกรณ์อีกเครื่องของคุณเป็นผู้ทำ คุณเพิ่มอุปกรณ์เครื่องนี้ใหม่ได้"
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "อุปกรณ์เครื่องนี้ถูกลงชื่อออก"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "รหัสผ่านเป็นของกุญแจกู้คืนเก่า เลือกรหัสผ่านใหม่"
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "การกู้คืนด้วยรหัสผ่านปิดอยู่"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "ผู้ใช้อุปกรณ์เครื่องหนึ่งของบัญชีปฏิเสธคำขอนี้"
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "คุณกลับเข้าบัญชีไม่ได้"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "อุปกรณ์เครื่องอื่นของคุณต้องเข้าร่วมอีกครั้งทีละเครื่อง โดยต้องมีคนยินยอมบนแต่ละเครื่อง"
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "คุณกลับเข้าบัญชีได้แล้ว"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "“{name}” ต้องการความช่วยเหลือเพื่อกลับเข้าบัญชี"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "โทรหาบุคคลนี้ หากเป็นเจ้าตัวจริง ให้ป้อนตัวเลขที่ได้รับแจ้ง"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "“{name}” ไม่ต้องการความช่วยเหลือแล้ว"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "มีคนปฏิเสธคำขอนี้บนอุปกรณ์เครื่องหนึ่งของบุคคลนี้ จึงไม่มีการส่งสิ่งใดให้อุปกรณ์เครื่องใหม่"
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "“{device}” กำลังพยายามกลับเข้าบัญชีของคุณ"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "หากไม่ใช่คุณ ให้ปฏิเสธ"
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "ลงชื่อออกบนอุปกรณ์เครื่องนั้น แล้วเพิ่มอีกครั้งเหมือนเครื่องใหม่"
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "อุปกรณ์เครื่องนี้เข้าร่วมบัญชีของคุณอีกครั้งไม่ได้"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "อุปกรณ์เครื่องนี้เข้าร่วมบัญชีของคุณอีกครั้งแล้ว"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "อุปกรณ์นั้นจะไม่ได้รับสิ่งใดจากอุปกรณ์เครื่องนี้ เลือกรหัสผ่านใหม่สำหรับบัญชีของคุณหากเคยตั้งไว้ และตรวจสอบอุปกรณ์ของคุณ"
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "อุปกรณ์อีกเครื่องถูกปฏิเสธแล้ว"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "หากคุณทำอุปกรณ์หายทั้งหมดและกู้คืนบัญชี อุปกรณ์เครื่องใหม่จะอ่านข้อมูลสำรองของคุณที่นี่ได้ทันที"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "หากคุณทำอุปกรณ์หายทั้งหมดและกู้คืนบัญชี อุปกรณ์เครื่องใหม่จะอ่านข้อมูลสำรองของคุณที่นี่ได้หลังจาก {count} วัน"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "ต้องมีคนยืนยันบัญชีที่กู้คืนที่นี่ก่อน จึงจะอ่านข้อมูลสำรองของคุณได้"
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "“{name}” เปลี่ยนสิ่งที่ทำได้หลังจากกู้คืนบัญชี"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "อุปกรณ์นี้กู้คืนบัญชีของคุณแล้ว"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "อุปกรณ์นี้กู้คืนบัญชีของคุณแล้ว และจะอ่านข้อมูลสำรองของคุณที่นี่ได้ในอีก {count} วัน หากไม่มีอุปกรณ์เครื่องใดของคุณปฏิเสธ"
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "“{name}” ต้องการอ่านข้อมูลสำรองของคุณ"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "บัญชีที่กู้คืนอ่านข้อมูลสำรองของคุณไม่ได้"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "มีคนปฏิเสธคำขอนั้นบน “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "อุปกรณ์เครื่องนี้ไม่ได้ตั้งค่าไว้สำหรับเด็ก"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "ครอบครัวไม่ตอบ ลองอีกครั้ง"
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "คุณไม่ได้เป็นเด็กในครอบครัวแล้ว"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "ตอนนี้บัญชีเป็นของคุณคนเดียว"
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "ใครบางคน"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "“{by}” ต้องการเปลี่ยนบทบาทของคุณใน “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "“{by}” เชิญคุณเข้าร่วม “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "ยอมรับหรือปฏิเสธ"
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "คุณไม่ได้อยู่ใน “{name}” แล้ว"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "เด็ก"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "“{child}” ต้องการเชื่อมต่อกับ “{about}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "“{child}” ต้องการเข้าร่วม “{about}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "“{child}” ต้องการออกจาก “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "“{child}” ขอบางอย่าง"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "อนุญาตหรือปฏิเสธ"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "ผู้ใหญ่อนุญาตสิ่งที่คุณขอแล้ว: “{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "ผู้ใหญ่ไม่อนุญาตสิ่งที่คุณขอ: “{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "ลองอีกครั้งตอนนี้"
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "เปลี่ยนขีดจำกัดสำหรับ “{child}” หรือไม่"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "ขีดจำกัดมีผลในทุกครอบครัวที่คุณทั้งคู่อยู่"
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "เปลี่ยน"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "เข้าร่วม “{group}” ในฐานะเด็กหรือไม่"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "จากนั้นผู้ใหญ่ในกลุ่มจะเป็นผู้ตัดสินใจว่าคุณเชื่อมต่อกับใคร และเข้าร่วมหรือออกจากกลุ่มใดได้บ้าง ผู้ใหญ่ยังช่วยให้คุณกลับเข้าบัญชีได้ด้วย"
+
+#. The button to become a member of a group
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "เข้าร่วม"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "เอา “{person}” ออกจาก “{group}” หรือไม่"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "บุคคลนี้จะใช้สิ่งที่กลุ่มใช้ได้บนอุปกรณ์ของสมาชิกไม่ได้อีก"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "ตั้ง “{person}” เป็นผู้จัดการใน “{group}” หรือไม่"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "ผู้จัดการเชิญและเอาทุกคนออกได้ รวมถึงเปลี่ยนบทบาทได้"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "ตั้ง “{person}” เป็นผู้ดูแลระบบใน “{group}” หรือไม่"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "ผู้ดูแลระบบขอสิทธิ์จัดการอุปกรณ์ของสมาชิกที่อนุญาตได้"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "ตั้ง “{person}” เป็นผู้ใหญ่ใน “{group}” หรือไม่"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "ผู้ใหญ่เป็นผู้ตัดสินใจว่าเด็กทำอะไรได้บ้าง"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "ตั้ง “{person}” เป็นเด็กใน “{group}” หรือไม่"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "ผู้ใหญ่เป็นผู้ตัดสินใจว่าเด็กเชื่อมต่อกับใครได้บ้าง โดยบุคคลนี้ต้องยินยอมก่อน"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "ตั้ง “{person}” เป็นสมาชิกใน “{group}” หรือไม่"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "บุคคลนี้จะเปลี่ยนแปลงกลุ่มไม่ได้"
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "อุปกรณ์ไม่มีชื่อ"
+
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr "ไม่ทราบชื่อ"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "“{name}” ช่วยตอนนี้ไม่ได้"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "คุณขอให้คนอื่นช่วยได้"
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "“{name}” ต้องการเชื่อมต่อกับคุณ"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "ยอมรับหรือปฏิเสธคำขอ"
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "คุณเชื่อมต่อกับ “{name}” แล้ว"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "ได้สิทธิ์ผู้ดูแลระบบ"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "ถูกปฏิเสธสิทธิ์ผู้ดูแลระบบ"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "ดูสถานะ"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "ดูบันทึกการทำงาน"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "ติดตั้งรายการอัปเดต"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "ติดตั้ง “{about}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "ล็อกหน้าจอ"
+
+#. What a person has done: restarted the device
+#: services/devices/src/service/manage.rs
+msgctxt "done"
+msgid "Restarted"
+msgstr "เริ่มระบบใหม่แล้ว"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "เรียกใช้ “{text}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "กด “{text}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "อุปกรณ์เครื่องอื่นของคุณ"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "ผู้ดูแลระบบของ “{team}”"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {เลิกให้อุปกรณ์เครื่องอื่นของคุณจัดการอุปกรณ์เครื่องนี้หรือไม่} team {เลิกให้ผู้ดูแลระบบของ “{name}” จัดการอุปกรณ์เครื่องนี้หรือไม่} other {เลิกให้ “{name}” จัดการอุปกรณ์เครื่องนี้หรือไม่}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "เลิกให้คนที่คุณไม่รู้จักแล้วจัดการอุปกรณ์เครื่องนี้หรือไม่"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "จะทำสิ่งที่ต้องใช้ผู้ดูแลระบบบนเครื่องนี้ไม่ได้อีก"
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "แม้ไม่มีใครอยู่ที่นี่ ก็จะควบคุมอุปกรณ์ ติดตั้งแอป อ่านบันทึกการทำงาน และเริ่มระบบใหม่ได้ สคริปต์จะดูสถานะและติดตั้งรายการอัปเดตได้ทุกเมื่อ"
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "แม้ไม่มีใครอยู่ที่นี่ ก็จะควบคุมอุปกรณ์ ติดตั้งแอปและรายการอัปเดต อ่านบันทึกการทำงาน และเริ่มระบบใหม่ได้"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {ให้อุปกรณ์เครื่องอื่นของคุณจัดการอุปกรณ์เครื่องนี้หรือไม่} team {ให้ผู้ดูแลระบบของ “{name}” จัดการอุปกรณ์เครื่องนี้หรือไม่} other {ให้ “{name}” จัดการอุปกรณ์เครื่องนี้หรือไม่}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "อุปกรณ์เครื่องนี้กำลังถูกจัดการ"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "โดย “{name}” คุณสิ้นสุดการจัดการได้ในการตั้งค่า > ความช่วยเหลือและการจัดการ"
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "สำหรับผู้ที่จัดการอุปกรณ์เครื่องนี้"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "จัดการ “{device}” หรือไม่"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "จัดการอุปกรณ์ {count} เครื่องหรือไม่"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "วลีรหัสผ่านไม่ถูกต้อง หรือป้อนผิดหลายครั้งเกินไป"
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "บันทึกการทำงานของ “{name}” ถูกเปลี่ยนแปลง"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "บันทึกนี้ระบุว่าใครจัดการอุปกรณ์นั้น อาจมีคนที่นั่นลบบางอย่างออก"
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "บันทึกการทำงานว่าใครจัดการอุปกรณ์เครื่องนี้ถูกเปลี่ยนแปลง"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "อาจมีคนลบบางอย่างออก ระบบเริ่มบันทึกการทำงานใหม่แล้วและเก็บอันเก่าไว้"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "อนุญาตให้ “{name}” ใช้คลิปบอร์ดของคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "อนุญาตให้ “{name}” ส่งสิ่งของให้คุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "อนุญาตให้ “{name}” ทำสิ่งที่คุณกำลังทำต่อหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "อนุญาตให้ “{name}” เห็นการแจ้งเตือนของคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "อนุญาตให้ “{name}” ใช้การตั้งค่าเดียวกันหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "อนุญาตให้ “{name}” พิมพ์งานที่นี่หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "อนุญาตให้ “{name}” ใช้โฟลเดอร์ที่แชร์ของคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "อนุญาตให้ “{name}” ซิงค์โฟลเดอร์กับอุปกรณ์เครื่องนี้หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "อนุญาตให้ “{name}” ควบคุมสิ่งที่กำลังเล่นหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "อนุญาตให้ “{name}” เล่นเสียงหรือวิดีโอที่นี่หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "อนุญาตให้ “{name}” เห็นหน้าจอของคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "อนุญาตให้ “{name}” ควบคุมอุปกรณ์เครื่องนี้หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "อนุญาตให้ “{name}” ใช้แอปร่วมกันหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "อนุญาตให้ “{name}” ใช้ไฟล์ แอป และเทอร์มินัลของคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "อนุญาตให้ “{name}” ใช้เอเจนต์ของคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "อนุญาตให้ “{name}” ค้นหาไฟล์ของคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "อนุญาตให้ “{name}” จัดเก็บข้อมูลสำรองที่นี่หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "อนุญาตให้ “{name}” ส่งข้อความถึงคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "อนุญาตให้ “{name}” เห็นเมื่อคุณออนไลน์หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "อนุญาตให้ “{name}” ใช้อุปกรณ์เครื่องนี้หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "ระบบหยุดแชร์หน้าจอเพื่อถามคำถามนี้"
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "นี่เป็นอุปกรณ์เครื่องหนึ่งของคุณ"
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "จากอุปกรณ์ “{device}”"
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "เครือข่ายนี้อาจคิดค่าบริการข้อมูล"
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "อีกฝ่ายป้อนรหัสของคุณแล้ว อนุญาตเฉพาะเมื่อคุณรู้จักอีกฝ่ายเท่านั้น"
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "อนุญาตเฉพาะเมื่ออุปกรณ์ทั้งสองเครื่องแสดงตัวเลขเดียวกันเท่านั้น"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "ป้อนวลีรหัสผ่านสำหรับการเข้าถึงระยะไกล ระบบจะไม่ส่งไปยังอุปกรณ์อีกเครื่อง คุณอนุญาตบนเครื่องนั้นก็ได้"
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "ใช้ “{name}” จากที่นี่หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "วลีรหัสผ่าน"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "ถามบนอุปกรณ์อีกเครื่อง"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "ระบบจะถามวลีนี้เมื่ออุปกรณ์เครื่องหนึ่งของคุณต้องการควบคุมอีกเครื่องจากระยะไกล อย่าใช้รหัสผ่านของบัญชี"
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "เลือกวลีรหัสผ่านสำหรับการเข้าถึงระยะไกล"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "ป้อนวลีรหัสผ่านอีกครั้ง"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "ตั้งวลีรหัสผ่าน"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "ตั้งค่า “{device}” สำหรับ “{name}” หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "ตั้งค่า"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "ตั้งค่าอุปกรณ์เครื่องนี้สำหรับเด็กใน “{name}” หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "เชื่อมต่อกับ “{name}” หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "เพิ่ม “{device}” ในอุปกรณ์ของคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "เพิ่มอุปกรณ์"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "อุปกรณ์ทั้งสองเครื่องต้องแสดงตัวเลขเดียวกัน"
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "อุปกรณ์ต้องแสดงตัวเลขเดียวกัน หากคุณไม่ได้กำลังเพิ่มอุปกรณ์ อาจมีคนอื่นรู้รหัสผ่านของคุณ"
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "ตัวเลขตรงกัน"
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "ตัวเลขไม่ตรงกัน"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "ป้อนวลีรหัสผ่านสำหรับการเข้าถึงระยะไกล สิ่งที่คุณทำจะถูกบันทึกไว้ที่นั่น"
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "คุณจะเห็นหน้าจออุปกรณ์ของอีกฝ่ายจนกว่าฝ่ายใดฝ่ายหนึ่งจะสิ้นสุด หากคุณต้องควบคุมด้วย ระบบจะถามอีกฝ่ายก่อน"
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "ช่วยเหลือ “{name}” หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "อนุญาตให้ “{name}” ทำการเปลี่ยนแปลงระดับผู้ดูแลระบบหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "จากนั้นอีกฝ่ายจะกดทุกอย่างที่ปกติมีไว้สำหรับคนที่อยู่หน้าเครื่องนี้ได้ ยกเว้นการกำหนดว่าใครเข้าถึงเครื่องได้"
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text} ป้อนรหัสผ่านของคอมพิวเตอร์เครื่องนี้เพื่อดำเนินการต่อ"
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "เฉพาะครั้งนี้"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "สำหรับเซสชันนี้"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "ให้ “{name}” จัดการอุปกรณ์เครื่องนี้หรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "แม้ไม่มีใครอยู่ที่นี่ ผู้ดูแลระบบก็จะติดตั้งแอปและรายการอัปเดต อ่านบันทึกการทำงาน และเริ่มระบบของอุปกรณ์เครื่องนี้ใหม่ได้"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "แม้ไม่มีใครอยู่ที่นี่ ก็จะควบคุมอุปกรณ์ ติดตั้งแอปและรายการอัปเดต อ่านบันทึกการทำงาน และเริ่มระบบใหม่ได้ แนะนำให้ใช้กับอุปกรณ์ของเด็ก"
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "“{device}” เป็นของคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "จากนั้นอุปกรณ์จะใช้ทุกอย่างที่นี่ที่อุปกรณ์ของคุณเองใช้ได้"
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "ยืนยัน"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "สร้างชุดกู้คืนหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "ใครก็ตามที่มีชุดนี้จะเข้าบัญชีของคุณได้"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "เข้าร่วมบัญชีของคุณอีกครั้งหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "อุปกรณ์เครื่องนี้และเครื่องที่ใช้กู้คืนบัญชีจะกลับมาใช้งานกันได้อีกครั้ง"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "เข้าร่วมอีกครั้ง"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "มีการกู้คืนบัญชีของ {name} บน “{device}”"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "อุปกรณ์เครื่องนี้จะไม่ให้สิ่งใดกับอีกเครื่องจนกว่าจะเข้าร่วมอีกครั้ง หากคุณไม่ได้เป็นผู้ทำ อาจมีคนอื่นเข้าบัญชีของคุณได้แล้ว"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "เข้าร่วมอีกครั้ง…"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "ไม่ใช่ฉัน"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "ให้ “{name}” เข้าร่วมบัญชีของคุณอีกครั้งหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "อุปกรณ์นี้อยู่ในบัญชีก่อนที่คุณจะกู้คืน อย่าอนุญาตหากคุณทำอุปกรณ์เครื่องนั้นหาย"
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "มีการกู้คืนบัญชีของคุณบน “{name}” อุปกรณ์นั้นอ่านข้อมูลสำรองของคุณได้แล้ว แต่เปลี่ยนแปลงไม่ได้ หากไม่ใช่คุณ อย่าอนุญาต"
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "มีการกู้คืนบัญชีของคุณบน “{name}” อุปกรณ์นั้นจะอ่านข้อมูลสำรองของคุณได้ในอีก {count} วัน แต่เปลี่ยนแปลงไม่ได้ หากไม่ใช่คุณ อย่าอนุญาต"
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "“{name}” ต้องการอ่านข้อมูลสำรองของคุณบน “{there}”"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "ล็อก “{device}” เป็นอุปกรณ์ที่สูญหายหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "อุปกรณ์จะถูกล็อกทันทีที่ออนไลน์ และอุปกรณ์เครื่องอื่นของคุณจะไม่ให้สิ่งใดกับเครื่องนี้จนกว่าคุณจะแจ้งว่าพบแล้ว"
+
+#. The verb, such as on a button
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "ล็อก"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "คุณพบ “{device}” แล้วหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "อุปกรณ์จะใช้อุปกรณ์เครื่องอื่นของคุณได้อีกครั้ง"
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "ทำเครื่องหมายว่าพบแล้ว"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "ลบบัญชีของคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "อุปกรณ์ทั้งหมดของคุณจะถูกลงชื่อออก และสิ่งที่ซิงค์มาจากอุปกรณ์เครื่องอื่นของคุณจะถูกลบออกจากแต่ละเครื่อง คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "ลบบัญชี"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "เอา “{device}” ออกจากบัญชีของคุณหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "อุปกรณ์นี้จะไม่ได้รับสิ่งใดจากอุปกรณ์เครื่องอื่นของคุณอีก และสิ่งที่ซิงค์ไว้ที่นั่นจะถูกลบ"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "ให้ “{name}” ช่วยคุณกลับเข้าบัญชีหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "บุคคลนี้อาจเข้าบัญชีของคุณได้หากร่วมมือกับเซิร์ฟเวอร์ของคุณหรือบุคคลที่เชื่อถือได้อีกคน"
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "ตั้งรหัสผ่านสำหรับกลับเข้าบัญชีหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "ใครก็ตามที่รู้รหัสผ่านนี้และอ่านอีเมลของคุณได้จะเข้าบัญชีของคุณได้ หากไม่มีอุปกรณ์เครื่องใดของคุณปฏิเสธ"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "ตั้งรหัสผ่าน"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "อนุญาตให้อ่านข้อมูลสำรองหลังจากกู้คืนบัญชีหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "หากคุณทำอุปกรณ์หายทั้งหมด คนที่เข้าบัญชีของคุณได้จะอ่านข้อมูลสำรองเหล่านี้ได้เมื่อครบกำหนดเวลาและไม่มีอุปกรณ์เครื่องใดของคุณปฏิเสธ"
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "เปลี่ยนระยะเวลาในการกู้คืนบัญชีหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "ระหว่างนั้นอุปกรณ์ของคุณปฏิเสธได้ ระยะเวลาที่สั้นลงจะมีผลหลังจากครบกำหนดปัจจุบันเท่านั้น และระบบจะแจ้งอุปกรณ์เครื่องอื่นของคุณ"
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "เลือกวลีรหัสผ่านสำหรับการเข้าถึงระยะไกลหรือไม่"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "เมื่อใช้วลีนี้ อุปกรณ์เครื่องอื่นของคุณจะควบคุมเครื่องนี้จากระยะไกลได้"
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "วลีรหัสผ่านไม่ตรงกัน"
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "รหัสผ่านไม่ถูกต้อง"
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "มีคนกำลังค้นหาอุปกรณ์เครื่องนี้"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "จาก “{from}”"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "นี่คืออุปกรณ์ที่คุณกำลังค้นหา {from} กำลังเรียก"
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "อุปกรณ์เครื่องนี้ถูกแจ้งว่าสูญหาย"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "มีการป้อนวลีรหัสผ่านผิดสำหรับ “{device}”"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "มาจาก “{device}” หากไม่ใช่คุณ ให้เอาอุปกรณ์นั้นออก"
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "มีการเพิ่ม “{name}” ในบัญชีของคุณ"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "หากไม่ใช่คุณ ให้เอาออก"
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "มีคนแจ้งว่าไม่ได้เป็นผู้กู้คืนบัญชีของคุณ"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "อุปกรณ์อีกเครื่องของคุณไม่ต้องการเข้าร่วมอีกครั้ง ตรวจสอบอุปกรณ์ของคุณก่อนที่คุณจะเข้าร่วม"
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "“{device}” ใช้กุญแจกู้คืนเก่า"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "กุญแจนั้นถูกแทนที่แล้ว จึงอาจมีคนอื่นถืออยู่ อุปกรณ์นั้นจะไม่ได้รับสิ่งใดจากเครื่องนี้"
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "มีการกู้คืนบัญชีของ {name}"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "ตรวจสอบกับ {name} ว่าเป็นเจ้าตัวจริง แล้วเปรียบเทียบตัวเลขอีกครั้ง"
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} วัน"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "ระยะเวลาจะเปลี่ยนจาก {old} เป็น {new} ในอีก {left}"
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "ตอนนี้เป็น {count} วัน"
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what} หากไม่ใช่คุณ ให้เปลี่ยนกลับในการตั้งค่าและตรวจสอบอุปกรณ์ของคุณ"
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "อุปกรณ์อีกเครื่อง"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "“{name}” เปลี่ยนระยะเวลาในการกู้คืนบัญชีของคุณ"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "กำลังติดตั้งรายการอัปเดต"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "กำลังติดตั้ง “{app}”"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "ไม่มีบันทึกการทำงาน"
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "ไม่มีโปรแกรมสำหรับอัปเดต"
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "ไม่มีโปรแกรมสำหรับแอป"
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "ล็อกหน้าจอไม่ได้"
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program} ไม่ทำงาน: {error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "เปิดมาแล้ว {duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "ว่าง {free} จาก {total}"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} ชั่วโมง"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} นาที"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "ไม่ถึงหนึ่งนาที"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "ระบบไม่อนุญาต: {error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "ระบบไม่ตอบ"
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "เริ่มระบบของคอมพิวเตอร์เครื่องนี้ใหม่จากที่อื่นไม่ได้"
+
+#~ msgid "Restarted"
+#~ msgstr "เริ่มใหม่แล้ว"
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "เชื่อมต่อไม่ได้: {error}"

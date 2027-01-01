@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Space"
+msgstr "فاصله"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Flexible Space"
+msgstr "فاصلهٔ انعطاف‌پذیر"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Separator"
+msgstr "جداکننده"
+
+#: services/controls/src/bars.rs
+#: services/controls/src/bottom.rs
+msgid "More"
+msgstr "بیشتر"
+
+#: services/controls/src/bars.rs
+msgid "Icon and Text"
+msgstr "نماد و متن"
+
+#: services/controls/src/bars.rs
+msgid "Icon Only"
+msgstr "فقط نماد"
+
+#: services/controls/src/customize.rs
+msgid "Customize Toolbar"
+msgstr "سفارشی کردن نوار ابزار"
+
+#: services/controls/src/customize.rs
+msgid "Drag items into the toolbar to add them, or out of it to remove them."
+msgstr "برای افزودن، موارد را به داخل نوار ابزار بکشید و برای برداشتن، آن‌ها را بیرون بکشید."
+
+#: services/controls/src/customize.rs
+msgid "Hidden because the toolbar is too narrow"
+msgstr "پنهان است چون نوار ابزار بیش از حد باریک است"
+
+#: services/controls/src/letters.rs
+msgid "Section index"
+msgstr "نمایهٔ بخش‌ها"
+
+#: services/controls/src/reorder.rs
+msgid "Reorder {name}"
+msgstr "تغییر ترتیب {name}"
+
+#: services/controls/src/tabs/drawing.rs
+msgid "Search tabs"
+msgstr "جستجوی زبانه‌ها"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs Below"
+msgstr "بستن زبانه‌های پایین"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs to the Right"
+msgstr "بستن زبانه‌های سمت راست"
+
+#: services/controls/src/tabs.rs
+msgid "Unpin Tab"
+msgstr "برداشتن سنجاق زبانه"
+
+#: services/controls/src/tabs.rs
+msgid "Pin Tab"
+msgstr "سنجاق کردن زبانه"
+
+#: services/controls/src/tabs.rs
+msgid "Unmute Tab"
+msgstr "باصدا کردن زبانه"
+
+#: services/controls/src/tabs.rs
+msgid "Mute Tab"
+msgstr "بی‌صدا کردن زبانه"
+
+#: services/controls/src/tabs.rs
+msgid "Move Tab to New Window"
+msgstr "انتقال زبانه به پنجرهٔ جدید"
+
+#: services/controls/src/tabs.rs
+msgid "Show All Tabs"
+msgstr "نمایش همهٔ زبانه‌ها"
+
+#: services/controls/src/tabs.rs
+msgid "Close Other Tabs"
+msgstr "بستن زبانه‌های دیگر"

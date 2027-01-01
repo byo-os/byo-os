@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "À propos de cette image"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "Image suivante"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "Garder cette image"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "Ne plus afficher"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "Nouvelle fenêtre Fichiers"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "Compresser"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "Copier comme chemin"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "Déplacer l’élément ici"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "Piles"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Agrandir les icônes"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Réduire la taille des icônes"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "Taille des icônes par défaut"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Afficher les fichiers masqués"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "Manuel"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "Date de modification"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "Date de dernière ouverture"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "Date d’ajout"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "Date de création"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "Tags"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "Application"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "Changer de fond d’écran…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "Dossier personnel"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "Afficher la page web"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "Afficher la licence"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "Impossible d’ouvrir des fichiers car byo-apps n’est pas en cours d’exécution"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "Les images en ligne ne sont pas disponibles"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "L’image a été enregistrée dans vos images"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "Aucune app installée ne peut ouvrir ce fichier"

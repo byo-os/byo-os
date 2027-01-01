@@ -3,13 +3,14 @@
 use byo::Prop;
 use byo_kit::component::{self, list};
 use byo_kit::form::{Moves, card_in_order, movable_row, remove, reordered};
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::devices;
 use crate::layouts;
-use crate::parts::{button, card, card_with_note, row, select, switch};
+use crate::parts::{button, card, card_with_note, later, row, select, switch};
 use crate::settings::Settings;
 use crate::typing::Typing;
 
@@ -29,74 +30,99 @@ type Switch = (&'static str, &'static str, &'static str);
 
 const PHRASES: [Switch; 1] = [(
     "phrases",
-    "Suggest phrases",
-    "Shows several words at once if they are likely to come next",
+    tr_later!("Suggest phrases"),
+    tr_later!("Shows several words at once if they are likely to come next"),
 )];
 
 const WORDS: [Switch; 9] = [
     (
         "suggestions",
-        "Suggestions",
-        "Shows words above the keys. Touch and hold one to remove it",
+        tr_later!("Suggestions"),
+        tr_later!("Shows words above the keys. Touch and hold one to remove it"),
     ),
-    ("corrections", "Auto-correction", ""),
-    ("emoji-suggestions", "Suggest emoji", ""),
+    ("corrections", tr_later!("Auto-correction"), ""),
+    ("emoji-suggestions", tr_later!("Suggest emoji"), ""),
     (
         "multilingual",
-        "Combine languages",
-        "Suggests words in all languages that you have added",
+        tr_later!("Combine languages"),
+        tr_later!("Suggests words in all languages that you have added"),
     ),
     (
         "swipe",
-        "Slide to type",
-        "Slide from letter to letter to write a word",
+        tr_later!("Slide to type"),
+        tr_later!("Slide from letter to letter to write a word"),
     ),
-    ("learn", "Learn new words", "Words stay on this device"),
-    ("capitals", "Auto-capitalization", ""),
+    (
+        "learn",
+        tr_later!("Learn new words"),
+        tr_later!("Words stay on this device"),
+    ),
+    ("capitals", tr_later!("Auto-capitalization"), ""),
     (
         "full-stops",
-        "Period shortcut",
-        "Press the space bar twice to insert a period",
+        // Translators: Pressing the space bar twice writes a period (.)
+        tr_later!("Period shortcut"),
+        tr_later!("Press the space bar twice to insert a period"),
     ),
     (
         "smart-punctuation",
-        "Smart punctuation",
-        "Uses typographic quotes and dashes",
+        // Translators: Turns straight quotes into curly ones and two hyphens into a dash
+        tr_later!("Smart punctuation"),
+        tr_later!("Uses typographic quotes and dashes"),
     ),
 ];
 
 const KEYS: [Switch; 5] = [
-    ("number-row", "Number row", ""),
-    ("arrows", "Arrow keys", ""),
-    ("dictation-key", "Dictation key", ""),
-    ("writing-tools", "Writing Tools", ""),
-    ("stickers", "Stickers", ""),
+    ("number-row", tr_later!("Number row"), ""),
+    ("arrows", tr_later!("Arrow keys"), ""),
+    ("dictation-key", tr_later!("Dictation key"), ""),
+    ("writing-tools", tr_later!("Writing Tools"), ""),
+    ("stickers", tr_later!("Stickers"), ""),
 ];
 
 const FEEDBACK: [Switch; 3] = [
-    ("previews", "Character previews", ""),
-    ("sounds", "Key clicks", ""),
-    ("haptics", "Vibration", "On devices that can vibrate"),
+    // Translators: Each letter is shown larger while its key is pressed
+    ("previews", tr_later!("Character previews"), ""),
+    ("sounds", tr_later!("Key clicks"), ""),
+    (
+        "haptics",
+        tr_later!("Vibration"),
+        tr_later!("On devices that can vibrate"),
+    ),
 ];
 
-const PLACES: &str =
-    "full=Full Width\nleft=Left Hand\nright=Right Hand\nsplit=Split\nfloating=Floating";
+const PLACES: [(&str, &str); 5] = [
+    ("full", tr_later!("Full Width")),
+    ("left", tr_later!("Left Hand")),
+    ("right", tr_later!("Right Hand")),
+    // Translators: The on-screen keyboard in two halves, one for each hand
+    ("split", tr_later!("Split")),
+    // Translators: The on-screen keyboard floats above everything else
+    ("floating", tr_later!("Floating")),
+];
 
 /// `full` for a layout without another arrangement, and with it, `dvorak` for `en+dvorak`
 fn parts(layout: &str) -> (&str, &str) {
     layout.split_once('+').unwrap_or((layout, ""))
 }
 
-fn name_of(language: &str) -> &str {
-    layouts::find(language).map_or(language, |l| l.english)
+fn name_of(language: &str) -> String {
+    match language {
+        "en" => tr!("English (US)").to_owned(),
+        "en-gb" => tr!("English (UK)").to_owned(),
+        // The same for the others, with the country or the letters that they are for
+        "bg-phonetic" => tr!("Bulgarian (Phonetic)").to_owned(),
+        "sr-latn" => tr!("Serbian (Latin)").to_owned(),
+        language => byo_kit::language::shown(language),
+    }
 }
 
 /// Input methods that the keyboard has keys for, which `byo-input` has the list of
 const SOURCES: [(&str, &str); 4] = [
-    ("pinyin", "Chinese, Simplified"),
-    ("pinyin-traditional", "Chinese, Traditional"),
-    ("japanese", "Japanese"),
-    ("korean", "Korean"),
+    ("pinyin", tr_later!("Chinese, Simplified")),
+    ("pinyin-traditional", tr_later!("Chinese, Traditional")),
+    ("japanese", tr_later!("Japanese")),
+    ("korean", tr_later!("Korean")),
 ];
 
 /// Those that type letters as they are, in the same list
@@ -104,7 +130,7 @@ const PLAIN: [&str; 2] = ["abc", "us-international"];
 
 fn source_name(source: &str) -> Option<&'static str> {
     let found = SOURCES.iter().find(|(id, _)| *id == source);
-    found.map(|(_, name)| *name)
+    found.map(|(_, name)| tr_now!(name))
 }
 
 /// What the keyboard has if nobody has chosen anything
@@ -208,6 +234,7 @@ fn pads(settings: &Settings) -> Vec<String> {
 fn switches(all: &[Switch], settings: &Settings, page: &mut Page) {
     for (key, label, note) in all {
         let name = format!("keyboard-{key}");
+        let (label, note) = (tr_now!(label), tr_now!(note));
         row(&format!("screen-{key}-r"), label, note, page, |page| {
             switch(&format!("opt-{name}"), settings.is(&name), page);
         });
@@ -226,16 +253,16 @@ fn draw_arrangement(language: &str, arrangement: &str, has_pad: bool, page: &mut
     let layout = layouts::find(language).filter(|_| source_name(language).is_none());
     let has_latin = layout.is_some_and(|l| l.has_latin());
     let usual = match language {
-        "japanese" => Some("Romaji"),
-        "korean" => Some("Dubeolsik"),
+        "japanese" => Some(tr!("Romaji")),
+        "korean" => Some(tr!("Dubeolsik")),
         "pinyin" | "pinyin-traditional" => Some("QWERTY"),
         _ => layouts::usual_name(language),
     };
-    let mut options = vec![format!("full={}", usual.unwrap_or("Full Keyboard"))];
+    let mut options = vec![format!("full={}", usual.unwrap_or(tr!("Full Keyboard")))];
     let others = layouts::others(language).into_iter();
     options.extend(others.map(|(id, name)| format!("{id}={name}")));
     if has_latin || layout.is_none() || PADS.contains(&language) {
-        options.push(format!("{PAD}=9 Keys"));
+        options.push(format!("{PAD}={}", tr!("9 Keys")));
     }
     let value = match arrangement {
         _ if has_pad => PAD,
@@ -274,7 +301,7 @@ fn draw_keyboards(settings: &Settings, typing: &Typing, page: &mut Page) {
         ]
         .map(str::to_owned),
     );
-    card_in_order("screen-layouts", "Keyboards", &order, page, |page| {
+    card_in_order("screen-layouts", tr!("Keyboards"), &order, page, |page| {
         let is_only = all.len() == 1;
         let moves = if is_only { Moves::No } else { Moves::Yes };
         for entry in &all {
@@ -283,9 +310,14 @@ fn draw_keyboards(settings: &Settings, typing: &Typing, page: &mut Page) {
                     let (language, arrangement) = parts(id);
                     (id, language, arrangement, name_of(language))
                 }
-                Entry::Source(id) => (id, id.as_str(), "", source_name(id).unwrap_or(id)),
+                Entry::Source(id) => (
+                    id,
+                    id.as_str(),
+                    "",
+                    source_name(id).unwrap_or(id).to_owned(),
+                ),
             };
-            movable_row(&entry.row(), moves, ("", name, ""), page, |page| {
+            movable_row(&entry.row(), moves, ("", &name, ""), page, |page| {
                 // Next to each other, however little space there is
                 let id_of_both = format!("screen-controls-{language}");
                 page.view(
@@ -293,72 +325,98 @@ fn draw_keyboards(settings: &Settings, typing: &Typing, page: &mut Page) {
                     "flex-row items-center gap-1 shrink-0",
                     |page| {
                         draw_arrangement(language, arrangement, pads.contains(id), page);
-                        remove(&format!("screen-remove-{language}"), name, is_only, page);
+                        remove(&format!("screen-remove-{language}"), &name, is_only, page);
                     },
                 );
             });
         }
         if let Some(id) = latin {
             let (row, name) = (format!("screen-layout-{id}"), name_of(id));
-            let note = "Always there for addresses and passwords";
-            movable_row(&row, Moves::No, ("", name, note), page, |page| {
+            let note = tr!("Always there for addresses and passwords");
+            movable_row(&row, Moves::No, ("", &name, note), page, |page| {
                 draw_arrangement(id, "", pads.iter().any(|p| p == id), page);
             });
         }
-        row("screen-keys-layout-r", "Add keyboard", "", page, |page| {
-            let is_there = |id: &str| {
-                let is_it = |entry: &Entry| match entry {
-                    Entry::Layout(layout) => parts(layout).0 == id,
-                    Entry::Source(source) => source == id,
+        row(
+            "screen-keys-layout-r",
+            tr!("Add keyboard"),
+            "",
+            page,
+            |page| {
+                let is_there = |id: &str| {
+                    let is_it = |entry: &Entry| match entry {
+                        Entry::Layout(layout) => parts(layout).0 == id,
+                        Entry::Source(source) => source == id,
+                    };
+                    latin == Some(id) || all.iter().any(is_it)
                 };
-                latin == Some(id) || all.iter().any(is_it)
-            };
-            let languages = layouts::languages().iter().map(|l| (l.english, l.id));
-            let sources = SOURCES.iter().filter(|_| typing.is_there());
-            let sources = sources.map(|(id, name)| (*name, *id));
-            let mut rest: Vec<_> = languages.chain(sources).collect();
-            rest.retain(|(_, id)| !is_there(id));
-            rest.sort_unstable();
-            let options: Vec<_> = rest
-                .iter()
-                .map(|(name, id)| format!("{id}={name}"))
-                .collect();
-            select("screen-add", &options.join("\n"), "", page);
-        });
+                let languages = layouts::languages().iter().map(|l| (name_of(l.id), l.id));
+                let sources = SOURCES.iter().filter(|_| typing.is_there());
+                let sources = sources.map(|(id, name)| (tr_now!(name).to_owned(), *id));
+                let mut rest: Vec<_> = languages.chain(sources).collect();
+                rest.retain(|(_, id)| !is_there(id));
+                rest.sort_by(|a, b| byo_kit::find::compare_names(&a.0, &b.0));
+                let options: Vec<_> = rest
+                    .iter()
+                    .map(|(name, id)| format!("{id}={name}"))
+                    .collect();
+                select("screen-add", &options.join("\n"), "", page);
+            },
+        );
         if all.iter().any(|entry| matches!(entry, Entry::Source(_))) {
             typing.draw_missing("screen-dictionaries", "screen-fetch", page);
         }
         if !pads.is_empty() {
-            let options = "predictive=Predictive\nmultitap=Press Repeatedly";
-            let label = "Typing with 9 keys";
+            let options = &options(&[
+                // Translators: How words are typed on number keys: with one press for each letter (T9)
+                ("predictive", tr!("Predictive")),
+                ("multitap", tr!("Press Repeatedly")),
+            ]);
+            let label = tr!("Typing with 9 keys");
             choice("pad-typing", label, "", options, settings, page);
         }
     });
     if all.len() + usize::from(latin.is_some()) > 1 {
-        let footer = "To switch between keyboards, press the globe key.";
+        let footer = tr!("To switch between keyboards, press the globe key.");
         page.patch("form-group", "screen-layouts", &[val("footer", footer)]);
     }
 }
 
 pub fn draw(settings: &Settings, typing: &Typing, page: &mut Page) {
-    let note = "For phones and touchscreens";
+    let note = tr!("For phones and touchscreens");
     card_with_note("screen-keys", "", note, page, |page| {
         let note = match settings.get("keyboard-show") {
-            AUTO => "On phones, and elsewhere when you select a text field",
-            "pinned" => "Stays on the screen, even if nothing takes text",
+            AUTO => tr!("On phones, and elsewhere when you select a text field"),
+            "pinned" => tr!("Stays on the screen, even if nothing takes text"),
             _ => "",
         };
-        row("screen-keys-show-r", "Show", note, page, |page| {
-            let options = "auto=Automatic\nalways=In Text Fields\npinned=Always\nnever=Never";
-            select(
-                "opt-keyboard-show",
-                options,
-                settings.get("keyboard-show"),
-                page,
-            );
-        });
-        row("screen-keys-size-r", "Key size", "", page, |page| {
-            let options = "small=Small\nnormal=Default\nlarge=Large";
+        // Translators: A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+        row(
+            "screen-keys-show-r",
+            trc!("label", "Show"),
+            note,
+            page,
+            |page| {
+                let options = &options(&[
+                    ("auto", tr!("Automatic")),
+                    ("always", tr!("In Text Fields")),
+                    ("pinned", tr!("Always")),
+                    ("never", tr!("Never")),
+                ]);
+                select(
+                    "opt-keyboard-show",
+                    options,
+                    settings.get("keyboard-show"),
+                    page,
+                );
+            },
+        );
+        row("screen-keys-size-r", tr!("Key size"), "", page, |page| {
+            let options = &options(&[
+                ("small", tr!("Small")),
+                ("normal", tr!("Default")),
+                ("large", tr!("Large")),
+            ]);
             select(
                 "opt-keyboard-size",
                 options,
@@ -366,112 +424,173 @@ pub fn draw(settings: &Settings, typing: &Typing, page: &mut Page) {
                 page,
             );
         });
-        choice("place", "Position", "", PLACES, settings, page);
-        let note = "While a phone is on its side";
+        choice(
+            "place",
+            tr!("Position"),
+            "",
+            &later(&PLACES),
+            settings,
+            page,
+        );
+        let note = tr!("While a phone is on its side");
         choice(
             "place-sideways",
-            "Position in landscape",
+            tr!("Position in landscape"),
             note,
-            PLACES,
+            &later(&PLACES),
             settings,
             page,
         );
     });
     draw_keyboards(settings, typing, page);
-    card("screen-words", "Typing", page, |page| {
+    card("screen-words", tr!("Typing"), page, |page| {
         switches(&WORDS, settings, page);
         if list::find("words").is_some_and(|words| !words.is_there()) {
-            let note = "Download the most common words of about 40 languages";
-            row("screen-list-r", "Word lists", note, page, |page| {
-                button("screen-get-words", "Get…", "", page);
+            let note = tr!("Download the most common words of about 40 languages");
+            row("screen-list-r", tr!("Word lists"), note, page, |page| {
+                // Translators: The button that downloads word lists or a model
+                button("screen-get-words", tr!("Get…"), "", page);
             });
         }
         match list::find(MODEL).is_some_and(|model| model.is_there()) {
             true => switches(&PHRASES, settings, page),
             // Without it, nothing knows what comes after a word.
             false => {
-                let note = "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device";
+                let note = tr!(
+                    "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+                );
                 row(
                     "screen-phrases-r",
-                    "Smarter suggestions",
+                    tr!("Smarter suggestions"),
                     note,
                     page,
                     |page| {
-                        button("screen-get-model", "Get…", "", page);
+                        // Translators: The button that downloads word lists or a model
+                        button("screen-get-model", tr!("Get…"), "", page);
                     },
                 );
             }
         }
-        row("screen-forget-r", "Learned words", "", page, |page| {
-            button("screen-forget", "Clear", "", page);
+        row("screen-forget-r", tr!("Learned words"), "", page, |page| {
+            button("screen-forget", tr!("Clear"), "", page);
         });
         let removed = settings.get("keyboard-never");
         if !removed.is_empty() {
-            let note = removed.lines().collect::<Vec<_>>().join(", ");
+            let note = byo_kit::formats::list(&removed.lines().collect::<Vec<_>>());
             row(
                 "screen-never-r",
-                "Removed suggestions",
+                tr!("Removed suggestions"),
                 &note,
                 page,
                 |page| {
-                    button("screen-suggest-again", "Restore", "", page);
+                    // Translators: Lets the keyboard suggest the removed words again
+                    button("screen-suggest-again", tr!("Restore"), "", page);
                 },
             );
         }
     });
-    card("screen-more", "Keys", page, |page| {
+    // Translators: Keys of a keyboard
+    card("screen-more", tr!("Keys"), page, |page| {
         switches(&KEYS, settings, page);
         let note = match settings.get("keyboard-modifiers") {
-            AUTO => "In terminals and code editors",
+            AUTO => tr!("In terminals and code editors"),
             _ => "",
         };
-        let options = "auto=Automatic\nalways=Always\nnever=Never";
-        choice("modifiers", "Modifier keys", note, options, settings, page);
-        let options = "phone=1 2 3 on Top\ncalculator=7 8 9 on Top";
-        choice("number-pad", "Number keyboard", "", options, settings, page);
-        let note = "Moves a pointer with your finger";
-        switches(&[("trackpad", "Trackpad", note)], settings, page);
-        let note = "On large screens";
-        let options = "=None\nnavigation=Navigation Keys\nnumbers=Navigation Keys and Number Pad";
+        let options = &options(&[
+            ("auto", tr!("Automatic")),
+            ("always", tr!("Always")),
+            ("never", tr!("Never")),
+        ]);
+        choice(
+            "modifiers",
+            tr!("Modifier keys"),
+            note,
+            options,
+            settings,
+            page,
+        );
+        let options = &byo_kit::out::options(&[
+            ("phone", tr!("1 2 3 on Top")),
+            ("calculator", tr!("7 8 9 on Top")),
+        ]);
+        choice(
+            "number-pad",
+            tr!("Number keyboard"),
+            "",
+            options,
+            settings,
+            page,
+        );
+        let note = tr!("Moves a pointer with your finger");
+        switches(&[("trackpad", tr!("Trackpad"), note)], settings, page);
+        let note = tr!("On large screens");
+        let options = &byo_kit::out::options(&[
+            ("", tr!("None")),
+            ("navigation", tr!("Navigation Keys")),
+            ("numbers", tr!("Navigation Keys and Number Pad")),
+        ]);
         choice(
             "large-keys",
-            "Additional keys",
+            tr!("Additional keys"),
             note,
             options,
             settings,
             page,
         );
     });
-    card("screen-feedback", "Feedback", page, |page| {
+    // Translators: Sounds and vibration when keys are pressed
+    card("screen-feedback", tr!("Feedback"), page, |page| {
         switches(&FEEDBACK, settings, page)
     });
     if devices::on_phone() {
         return;
     }
-    let note = "A computer keyboard for the mouse or a touchscreen";
-    card_with_note("screen-panel", "Desktop", note, page, |page| {
-        switches(&[("panel", "Show keyboard panel", "")], settings, page);
-        let options = "floating=Floating\ndocked=Docked\nscreen=Entire Screen";
-        choice("panel-place", "Panel position", "", options, settings, page);
-        let options = "=None\nnavigation=Navigation Keys\nnumbers=Navigation Keys and Number Pad";
-        choice(
-            "panel-keys",
-            "Additional panel keys",
-            "",
-            options,
-            settings,
-            page,
-        );
-        let more = [
-            ("function-keys", "Function keys", ""),
-            (
-                "panel-trackpad",
-                "Trackpad below the keys",
-                "When the panel is docked or fills a screen",
-            ),
-        ];
-        switches(&more, settings, page);
-    });
+    let note = tr!("A computer keyboard for the mouse or a touchscreen");
+    card_with_note(
+        "screen-panel",
+        trc!("computer", "Desktop"),
+        note,
+        page,
+        |page| {
+            switches(&[("panel", tr!("Show keyboard panel"), "")], settings, page);
+            let options = &options(&[
+                // Translators: The on-screen keyboard floats above everything else
+                ("floating", tr!("Floating")),
+                ("docked", tr!("Docked")),
+                ("screen", tr!("Entire Screen")),
+            ]);
+            choice(
+                "panel-place",
+                tr!("Panel position"),
+                "",
+                options,
+                settings,
+                page,
+            );
+            let options = &byo_kit::out::options(&[
+                ("", tr!("None")),
+                ("navigation", tr!("Navigation Keys")),
+                ("numbers", tr!("Navigation Keys and Number Pad")),
+            ]);
+            choice(
+                "panel-keys",
+                tr!("Additional panel keys"),
+                "",
+                options,
+                settings,
+                page,
+            );
+            let more = [
+                ("function-keys", tr!("Function keys"), ""),
+                (
+                    "panel-trackpad",
+                    tr!("Trackpad below the keys"),
+                    tr!("When the panel is docked or fills a screen"),
+                ),
+            ];
+            switches(&more, settings, page);
+        },
+    );
 }
 
 /// Those that there would be anyway aren't written down, so that they still follow the language of the system.

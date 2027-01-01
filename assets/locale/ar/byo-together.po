@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "لا يمكن الوصول إلى ملفاته."
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "لا يمكن فتح \"{title}\" على هذا الجهاز."
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "لا يمكن فتحه على هذا الجهاز."
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "لا يمكن المتابعة من \"{device}\""
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "لم يستجب الجهاز، أو لم يعد مفتوحًا هناك."
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "جهاز آخر"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "المستند"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "رسالة جديدة"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "إشعار جديد"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "المستند كبير جدًا بحيث لا يمكن إرساله"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "المستند ليس ملف PDF"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "لم تعد هذه الطابعة موجودة لدى \"{device}\""
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "لم يعد \"{device}\" يشارك طابعاته"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "أُعيد تشغيل \"{device}\". ربما طُبع المستند"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "لا يمكن قراءة المستند"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "تعذر على \"{device}\" طباعته"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "لم تعد الطابعة موجودة"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "لا يمكن طباعة المستند بهذا الشكل"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "عدد كبير جدًا من المستندات في انتظار الطباعة"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "لم يُطبع \"{title}\""
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "قد لا يُطبع \"{title}\""
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "في انتظار \"{device}\""
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "جارٍ الطباعة على \"{device}\""
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "جارٍ الإرسال إلى \"{device}\""
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "جارٍ طباعة \"{title}\""
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "يستمر \"{key}\" في \"{name}\" في العودة إلى قيمته السابقة، لذا فهو غير متطابق على جميع الأجهزة حاليًا."
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "هناك إعداد غير متزامن"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "تعذر إجراء نسخ احتياطي لإعدادات هذا الكمبيوتر، لذا لم يُغيّر أي شيء."
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "لا يمكن استخدام إعدادات جهاز آخر"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "ساعة هذا الكمبيوتر غير صحيحة"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "ساعة \"{device}\" متقدمة على ساعة هذا الكمبيوتر"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "ساعة \"{device}\" متأخرة عن ساعة هذا الكمبيوتر"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "جارٍ الحصول على إعدادات \"{from}\""
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "في انتظار \"{from}\""
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "الصور الكبيرة في انتظار شبكة غير محدودة البيانات"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "جارٍ الحصول على صور الأجهزة الأخرى"

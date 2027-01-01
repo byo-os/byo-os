@@ -18,6 +18,7 @@ use std::io::{self, BufRead, BufReader, BufWriter, Write};
 use std::path::{Path, PathBuf};
 
 use byo_kit::find::{compare_names, simplify};
+use byo_kit::{tr_later, tr_now, trc_later};
 use serde::{Deserialize, Serialize};
 
 use crate::imap::{Listed, Selected};
@@ -126,16 +127,17 @@ impl Role {
         }
     }
 
-    /// What we call it if we have to make it
+    /// What we call it if we have to make it, in English. [`Folder::shown`] translates it.
     pub fn title(self) -> &'static str {
         match self {
-            Self::Inbox => "Inbox",
-            Self::Drafts => "Drafts",
-            Self::Sent => "Sent",
-            Self::Archive => "Archive",
-            Self::Junk => "Junk",
-            Self::Trash => "Trash",
-            Self::All => "All Mail",
+            Self::Inbox => tr_later!("Inbox"),
+            Self::Drafts => tr_later!("Drafts"),
+            Self::Sent => trc_later!("folder", "Sent"),
+            Self::Archive => trc_later!("folder", "Archive"),
+            // Translators: The folder for unwanted messages
+            Self::Junk => tr_later!("Junk"),
+            Self::Trash => tr_later!("Trash"),
+            Self::All => tr_later!("All Mail"),
             Self::None => "",
         }
     }
@@ -184,6 +186,14 @@ pub struct Folder {
 }
 
 impl Folder {
+    /// What people see. Those that have the same name everywhere are called so in their language.
+    pub fn shown(&self) -> &str {
+        match self.label == self.role.title() {
+            true => tr_now!(&self.label),
+            false => &self.label,
+        }
+    }
+
     /// Whether everything in it has been read at least once
     pub fn is_known(&self) -> bool {
         self.next > 0
@@ -559,7 +569,11 @@ impl Mailbox {
                 true => Role::Inbox,
                 false => Role::from_flags(&folder.flags),
             };
-            new.label = if is_inbox { "Inbox".into() } else { label };
+            new.label = if is_inbox {
+                tr_later!("Inbox").into()
+            } else {
+                label
+            };
             new.is_new = false;
             new.separator = folder.separator;
             new.is_shelf = folder.flags.iter().any(|f| f == "\\noselect");

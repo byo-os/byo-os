@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
 
+use byo_kit::tr;
 use byo_kit::{component, programs};
 use serde_json::json;
 
@@ -113,9 +114,9 @@ impl Program {
 /// How fast machines are. The system may have something that this QEMU can't use.
 fn speed(here: Speed, accelerators: &[String]) -> Speed {
     match here {
-        Speed::Fast(name) if !accelerators.iter().any(|a| a == name) => {
-            Speed::Slow("This version of QEMU doesn’t support hardware virtualization.")
-        }
+        Speed::Fast(name) if !accelerators.iter().any(|a| a == name) => Speed::Slow(tr!(
+            "This version of QEMU doesn’t support hardware virtualization."
+        )),
         speed => speed,
     }
 }
@@ -190,7 +191,12 @@ fn escape(value: &str) -> String {
 fn path(path: &Path) -> Result<&str, String> {
     let text = path.to_str().filter(|_| path.is_absolute());
     let text = text.filter(|t| !t.contains(['\0', '\n']));
-    text.ok_or_else(|| format!("“{}” can’t be used, because of its name.", path.display()))
+    text.ok_or_else(|| {
+        tr!(
+            "“{path}” can’t be used, because of its name.",
+            path = path.display()
+        )
+    })
 }
 
 /// What to start QEMU with. `sockets` is a folder that nobody else may look into.
@@ -237,7 +243,7 @@ fn build(
         false => "q35".to_owned(),
     };
     if machine.is_uefi {
-        let missing = "The UEFI firmware for this architecture isn’t installed.";
+        let missing = tr!("The UEFI firmware for this architecture isn’t installed.");
         let (code, _) = program.firmware.as_ref().ok_or(missing)?;
         let code = json!({
             "node-name": "code", "driver": "raw", "read-only": true,
@@ -395,13 +401,14 @@ pub fn check(machine: &Machine, folder: &Path) -> Result<(), String> {
     disk::check(&folder.join(&machine.disk))?;
     if let Some(image) = machine.cd.as_ref().filter(|p| !p.is_file()) {
         let name = image.file_name().unwrap_or_default().to_string_lossy();
-        return Err(format!(
-            "The disc image “{name}” is missing. Eject it or choose another one."
+        return Err(tr!(
+            "The disc image “{name}” is missing. Eject it or choose another one.",
+            name
         ));
     }
     if let Some(shared) = machine.folder.as_ref().filter(|p| !p.is_dir()) {
         let path = shared.display();
-        return Err(format!("The shared folder “{path}” is missing."));
+        return Err(tr!("The shared folder “{path}” is missing.", path));
     }
     Ok(())
 }

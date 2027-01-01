@@ -1,0 +1,430 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Separate session"
+msgstr "独立会话"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Shared screen"
+msgstr "共享的屏幕"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "The port must be a number from 1 to 65535"
+msgstr "端口必须是 1 到 65535 之间的数字"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Used as second display"
+msgstr "用作第二台显示器"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Shows this screen"
+msgstr "显示此屏幕"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Linked device"
+msgstr "关联设备"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer…"
+msgstr "添加电脑…"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "电脑"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Open Separate Session"
+msgstr "打开独立会话"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Show My Screen There"
+msgstr "在该设备上显示我的屏幕"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Use as Second Display"
+msgstr "用作第二台显示器"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Connection"
+msgstr "连接"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect"
+msgstr "重新连接"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Request Control"
+msgstr "请求控制"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session…"
+msgstr "结束会话…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Match Window Size"
+msgstr "匹配窗口大小"
+
+#. Shows the other computer without controlling it
+#: apps/remote-desktop/src/draw.rs
+msgid "View Only"
+msgstr "仅查看"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Remote Desktop"
+msgstr "远程桌面"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "No Computers"
+msgstr "无电脑"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add a computer to view and control its screen."
+msgstr "添加电脑以查看和控制其屏幕。"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer"
+msgstr "添加电脑"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Edit Computer"
+msgstr "编辑电脑"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "A desktop of your own on a computer with BYO/OS. Its apps keep running while you’re disconnected."
+msgstr "在装有 BYO/OS 的电脑上属于你自己的桌面。断开连接后，其中的应用会继续运行。"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen that people see on a computer with BYO/OS. Someone there has to allow it."
+msgstr "用户在装有 BYO/OS 的电脑上看到的屏幕。必须由那边的人允许。"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen of a Mac or another computer with a VNC server"
+msgstr "Mac 或其他装有 VNC 服务器的电脑的屏幕"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Same as address"
+msgstr "与地址相同"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "VNC port"
+msgstr "VNC 端口"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "SSH port"
+msgstr "SSH 端口"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Without SSH, the screen and everything you type are sent unencrypted"
+msgstr "不使用 SSH 时，屏幕和你键入的所有内容都会以未加密方式发送"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect through SSH"
+msgstr "通过 SSH 连接"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only"
+msgstr "仅查看"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "移除“{name}”？"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The computer will be removed from the list. A session that is running there isn’t ended."
+msgstr "该电脑将从列表中移除。正在其中运行的会话不会结束。"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen"
+msgstr "屏幕"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen {number}"
+msgstr "屏幕 {number}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Waiting for it to reconnect…"
+msgstr "正在等待其重新连接…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnecting…"
+msgstr "正在重新连接…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect Now"
+msgstr "立即重新连接"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and faster screen, update BYO/OS on this computer."
+msgstr "“{name}”的 BYO/OS 版本较新，因此其屏幕以图片形式发送。如需更清晰、更流畅的画面，请更新这台电脑上的 BYO/OS。"
+
+#: apps/remote-desktop/src/draw.rs
+msgid ""
+"You haven’t connected to this computer before, so its identity can’t be verified. Compare the fingerprint with the one that the computer shows.\n"
+"{kind}: {fingerprint}"
+msgstr ""
+"你之前未连接过此电脑，因此无法验证其身份。请将指纹与该电脑显示的指纹进行比较。\n"
+"{kind}：{fingerprint}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect to “{name}”?"
+msgstr "连接到“{name}”？"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the password for “{name}”"
+msgstr "输入“{name}”的密码"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The key is saved in {path}."
+msgstr "密钥保存在 {path}。"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the passphrase for your SSH key"
+msgstr "输入 SSH 密钥的密码短语"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” requires more information"
+msgstr "“{name}”需要更多信息"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Continue connecting to “{name}”?"
+msgstr "继续连接到“{name}”？"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End the session on “{name}”?"
+msgstr "结束“{name}”上的会话？"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "All apps in the session will quit, and unsaved changes will be lost. To keep it running, disconnect instead."
+msgstr "会话中的所有应用都会退出，未保存的更改将会丢失。如需使其继续运行，请改为断开连接。"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session"
+msgstr "结束会话"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers can’t be read because of a mistake in “{path}”."
+msgstr "无法读取电脑列表，因为“{path}”中存在错误。"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers couldn’t be saved."
+msgstr "无法保存电脑列表。"
+
+#: apps/remote-desktop/src/main.rs
+msgid "“{name}” doesn’t let you see its screen."
+msgstr "“{name}”不允许你查看其屏幕。"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The device can’t be reached."
+msgstr "无法连接到设备。"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Another device"
+msgstr "另一台设备"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Too many screens are open. Close one to connect to another computer."
+msgstr "打开的屏幕过多。请关闭一个屏幕，以连接到另一台电脑。"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Showing My Screen There"
+msgstr "停止在该设备上显示我的屏幕"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Using as Second Display"
+msgstr "停止用作第二台显示器"
+
+#: apps/remote-desktop/src/main.rs
+msgid "This screen can’t be shown on “{name}”."
+msgstr "无法在“{name}”上显示此屏幕。"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Enter the address of the computer"
+msgstr "输入电脑的地址"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The address can’t contain spaces or special characters"
+msgstr "地址不能包含空格或特殊字符"
+
+#: apps/remote-desktop/src/main.rs
+msgid "{person} on {computer}"
+msgstr "{computer} 上的 {person}"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Share the clipboard"
+msgstr "共享剪贴板"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Text and images that you copy can be pasted on the other computer while you use its screen, and the other way around"
+msgstr "使用另一台电脑的屏幕时，你复制的文本和图像可以粘贴到该电脑上，反之亦然"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Show the last screen in the list"
+msgstr "在列表中显示上次画面"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Saves a small picture of each screen on this computer"
+msgstr "在这台电脑上保存每个屏幕的小图"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "This computer"
+msgstr "这台电脑"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "When another computer requests this screen"
+msgstr "当另一台电脑请求此屏幕时"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Only people who can log in to this computer over SSH can send requests"
+msgstr "只有可以通过 SSH 登录这台电脑的用户才能发送请求"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Ask"
+msgstr "询问"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Decline"
+msgstr "拒绝"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "这台电脑上未安装 OpenSSH"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "BYO/OS isn’t installed on “{name}”. To use its built-in screen sharing, edit the connection and choose VNC."
+msgstr "“{name}”上未安装 BYO/OS。如需使用其内建的屏幕共享功能，请编辑连接并选择 VNC。"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "Can’t find “{name}”. Check the address."
+msgstr "找不到“{name}”。请检查地址。"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure screen sharing is turned on there."
+msgstr "“{name}”拒绝了连接。请确认该电脑已打开屏幕共享。"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure an SSH server is running there."
+msgstr "“{name}”拒绝了连接。请确认该电脑上正在运行 SSH 服务器。"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "“{name}”无响应"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "无法从此网络连接到“{name}”"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "“{name}”的主机密钥已更改。可能有人正在拦截连接，或该电脑已重新设置。如果这在你的预期之内，请从 ~/.ssh/known_hosts 中移除其旧密钥。"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "未确认“{name}”的身份"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "“{name}”拒绝了用户名、密码或密钥"
+
+#: apps/remote-desktop/src/ssh.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "Can’t connect to “{name}”"
+msgstr "无法连接到“{name}”"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Uses this device as a display"
+msgstr "将此设备用作显示器"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Shows its screen here"
+msgstr "在此处显示其屏幕"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Requesting control…"
+msgstr "正在请求控制…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Not responding"
+msgstr "无响应"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "< 1 ms"
+msgstr "< 1 毫秒"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "{number} ms"
+msgstr "{number} 毫秒"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only · {time}"
+msgstr "仅查看 · {time}"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection to “{name}” was lost"
+msgstr "与“{name}”的连接已断开"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Starting a session…"
+msgstr "正在开始会话…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "正在等待“{name}”上的批准…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” declined the request"
+msgstr "“{name}”拒绝了请求"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Nobody is logged in to BYO/OS on “{name}”"
+msgstr "“{name}”上没有人登录 BYO/OS"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Someone else is already viewing the screen of “{name}”"
+msgstr "已有其他人正在查看“{name}”的屏幕"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "This session was opened on another computer"
+msgstr "此会话已在另一台电脑上打开"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session has ended"
+msgstr "会话已结束"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Start New Session"
+msgstr "开始新会话"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” stopped sharing its screen"
+msgstr "“{name}”已停止共享其屏幕"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session on “{name}” couldn’t be started. For details, see ~/.local/share/byo-os/remote/session.log there."
+msgstr "无法在“{name}”上开始会话。如需了解详细信息，请查看该电脑上的 ~/.local/share/byo-os/remote/session.log。"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Screen sharing is turned off on “{name}”"
+msgstr "“{name}”上的屏幕共享已关闭"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "You can only view this screen"
+msgstr "你只能查看此屏幕"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection was canceled"
+msgstr "连接已取消"

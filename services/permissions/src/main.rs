@@ -13,6 +13,7 @@ mod login;
 mod polkit;
 #[cfg(test)]
 mod tests;
+mod words;
 
 use std::collections::BTreeSet;
 use std::io;
@@ -158,10 +159,7 @@ impl Asker {
                 warnings: lines("warnings"),
             }
         });
-        let question = match change {
-            Some(_) => "change your firewall rules",
-            None => text(of, "question"),
-        };
+
         Question {
             number: shown.number,
             name: byo_kit::out::clean(name, 200),
@@ -170,7 +168,7 @@ impl Asker {
                 true => byo_kit::linked::icon_of(text(of, "kind")),
                 false => text(of, "icon"),
             },
-            question,
+            question: text(of, "question"),
             note: text(of, "note"),
             code: text(of, "code"),
             program,
@@ -313,10 +311,10 @@ impl Asker {
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = mpsc::channel();
-    let mut asker = Asker::new(
-        SharedOut::new(io::stdout()),
-        Login::with_helper(sender.clone()),
-    );
+    let out = SharedOut::new(io::stdout());
+    // All is drawn again after whatever arrives, so also in another language.
+    byo_kit::formats::observe(&out);
+    let mut asker = Asker::new(out, Login::with_helper(sender.clone()));
     if cfg!(target_os = "linux") {
         keep_memory_private();
         let sender = sender.clone();

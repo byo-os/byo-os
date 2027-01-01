@@ -1,6 +1,7 @@
 //! The files that settings are in: one for each domain, with others below it that count if it
 //! doesn't have a key.
 
+use byo_kit::tr;
 use std::collections::{BTreeSet, HashMap};
 use std::io;
 use std::path::{Path, PathBuf};
@@ -143,7 +144,7 @@ fn rename(table: &mut dyn TableLike, old: &str, new: &str) {
 }
 
 fn change(document: &mut DocumentMut, path: &[String], edit: Edit) -> Result<(), String> {
-    let (key, tables) = path.split_last().ok_or("there is no key")?;
+    let (key, tables) = path.split_last().ok_or(tr!("there is no key"))?;
     let mut table: &mut dyn TableLike = document.as_table_mut();
     for name in tables {
         if !table.contains_key(name) {
@@ -154,14 +155,14 @@ fn change(document: &mut DocumentMut, path: &[String], edit: Edit) -> Result<(),
             table.insert(name, Item::Value(Value::InlineTable(Default::default())));
         }
         let item = table.get_mut(name).and_then(Item::as_table_like_mut);
-        table = item.ok_or_else(|| format!("“{name}” isn’t a table"))?;
+        table = item.ok_or_else(|| tr!("“{name}” isn’t a table", name))?;
     }
     match edit {
         Edit::Put(value) => put(table, key, value),
         _ if !table.contains_key(key) => return Err(format!("there is no “{key}”")),
         Edit::Remove => drop(table.remove(key)),
         Edit::Rename(new) if table.contains_key(&new) => {
-            return Err(format!("there is a “{new}” already"));
+            return Err(tr!("there is a “{new}” already", new));
         }
         Edit::Rename(new) => rename(table, key, &new),
     }
@@ -348,13 +349,15 @@ impl Store {
     /// The text of a file that may be changed, and where it is
     fn begin(&mut self, domain: &str) -> Result<(PathBuf, String), String> {
         if !is_name(domain) {
-            return Err(format!("“{domain}” isn’t a valid name for a domain"));
+            return Err(tr!("“{domain}” isn’t a valid name for a domain", domain));
         }
-        let file = self.file(domain).ok_or("there is no folder for settings")?;
+        let file = self
+            .file(domain)
+            .ok_or(tr!("there is no folder for settings"))?;
         // Someone may have changed it just now.
         self.read();
         if let Some(mistake) = self.mistakes.get(domain) {
-            return Err(format!("the file has a mistake in it: {mistake}"));
+            return Err(tr!("the file has a mistake in it: {mistake}", mistake));
         }
         let document = self.documents.get(&(0, domain.to_owned()));
         Ok((file, document.map(ToString::to_string).unwrap_or_default()))
@@ -374,8 +377,10 @@ impl Store {
         };
         // Programs couldn't ask for others.
         if let Some(name) = [first, new].into_iter().find(|n| !is_name(n)) {
-            return Err(format!(
-                "“{name}” isn’t a valid name for a key in “{domain}”"
+            return Err(tr!(
+                "“{name}” isn’t a valid name for a key in “{domain}”",
+                name,
+                domain
             ));
         }
         let (file, before) = self.begin(domain)?;
@@ -420,8 +425,10 @@ impl Store {
     /// Change one, or go back to what it is without the person's own with `None`.
     pub fn set(&mut self, domain: &str, key: &str, new: Option<Setting>) -> Result<(), String> {
         if !is_name(key) {
-            return Err(format!(
-                "“{key}” isn’t a valid name for a key in “{domain}”"
+            return Err(tr!(
+                "“{key}” isn’t a valid name for a key in “{domain}”",
+                key,
+                domain
             ));
         }
         // What someone has written there must not be lost, also if there is a mistake in it.

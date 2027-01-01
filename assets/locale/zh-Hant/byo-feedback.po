@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "新增意見回饋"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "儲存到檔案…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "問題報告"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "意見回饋助理"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "相關項目"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "包含在報告中。你可以在這裡更改或刪除任何內容。"
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "發生問題時你正在做什麼"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "你做了什麼、預期的結果，以及實際發生的情況"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "你想要做什麼，以及哪些地方可以更好"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "問題"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "建議"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "正在收集詳細資訊…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "服務「{name}」意外結束"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "「{app}」意外結束"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "描述發生的情況，協助修正此問題。"
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "僅在將報告儲存到檔案時包含"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "截圖"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "移除截圖"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "此報告對 GitHub 來說太長。請縮短約 {count} 個字元，或將其儲存到檔案。"
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "在你確認之前，不會傳送任何內容。"
+
+#. A button that opens the app again that has crashed
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "重新打開"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "在 GitHub 上回報"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "要捨棄此報告嗎？"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "你的更動將會遺失。"
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "捨棄"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "無法打開 App。"
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "無法打開頁面。請改將報告儲存到檔案。"
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "已在瀏覽器中打開。請在那裡提交報告。"
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "已儲存為「{name}」。"
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "頁面在瀏覽器中打開時，標題、描述和詳細資訊會傳送到 GitHub。你在那裡提交後，報告就會公開，提交需要 GitHub 帳號。"
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "不包含截圖。"
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "要在 GitHub 上打開此報告嗎？"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "沒有可以打開網站的 App。請改將報告儲存到檔案。"
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "儲存報告"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "加入截圖"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "影像"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "只能加入影像。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "截圖不是影像。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "截圖已不存在。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "截圖太大。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "無法打開截圖。"
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "你沒有在此資料夾中儲存的權限。"
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "空間不足，無法儲存報告。"
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "無法儲存報告：{error}"

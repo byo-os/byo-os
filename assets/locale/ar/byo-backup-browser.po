@@ -1,0 +1,843 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "إضافة موقع…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "توفير مساحة تخزين…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "حفظ مفتاح النسخ الاحتياطية…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "اختيار كلمة السر…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "نسخ احتياطي"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "النسخ الاحتياطي الآن"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "إيقاف مؤقت ليوم واحد"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "إزالة الموقع…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "المحفوظات"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "إظهار الملفات"
+
+#. Goes to the backup before this one
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "أقدم"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "أحدث"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "استعادة"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "استعادة إلى…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "استعادة جميع الملفات…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "النسخ الاحتياطية"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "إضافة موقع"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "الملفات المنسوخة احتياطيًا"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "نسخ احتياطية من الآخرين"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "إزالة الموقع"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "جارٍ النسخ الاحتياطي… {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "جارٍ النسخ الاحتياطي…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "فشل النسخ الاحتياطي"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "لا توجد نسخة احتياطية بعد"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "خدمة النسخ الاحتياطي لا تعمل"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "النسخ الاحتياطي على أي حال"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "نسخ احتياطي"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "شاهد ملفاتك كما كانت، واستعدها."
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "الإصدارات السابقة"
+
+#. There has been no backup yet
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "لا يوجد بعد"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "آخر نسخة احتياطية"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "متوقف مؤقتًا حتى {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "فقط عندما تبدؤه"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "في أقرب وقت ممكن"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "النسخة الاحتياطية التالية"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "أقدم نسخة احتياطية"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "ملفاتك"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{free} من {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "متاح"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "يمكن لأجهزتك فتح النسخ الاحتياطية. يفتحها المفتاح أيضًا."
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "هذا الكمبيوتر وحده يمكنه فتح النسخ الاحتياطية. إذا فقدته، فستحتاج إلى المفتاح."
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "مفتاح النسخ الاحتياطية"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "لا يسمح مستخدمون آخرون أو برامج أخرى بالوصول إليها."
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "الملفات التي لم تُنسخ احتياطيًا"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "حُذفت هناك، لا من هذا الكمبيوتر."
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "النسخ الاحتياطية التي اختفت"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "يجب أن يؤكد شخص ما"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "السماح فورًا"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "السماح بعد يوم واحد"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "السماح بعد 3 أيام"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "السماح بعد 7 أيام"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "السماح بعد 14 يومًا"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "بعد استرداد الحساب"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "إذا فقدت جميع أجهزتك، فيمكن للجهاز الجديد الذي تسترد عليه حسابك استعادة هذه النسخ الاحتياطية."
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "يريد \"{device}\" قراءة هذه النسخ الاحتياطية"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "استُرد حسابك عليه."
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "النسخ الاحتياطي لهذا الكمبيوتر"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "اختر مكان الاحتفاظ بنسخ مشفرة من ملفاتك. بعد ذلك، يجري كل شيء تلقائيًا."
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "جارٍ الإعداد…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "الأقراص"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "{free} من {total} متاحة"
+
+#. A button that chooses this disk or device for backups
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "استخدام"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "القرص غير الموجود داخل هذا الكمبيوتر أكثر أمانًا."
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "مجلد آخر"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "غير متصل"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "لا توجد مساحة متاحة كافية"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "{size} متاحة"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "جارٍ التحقق…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}، {state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "ثبّت الإصدار 0.17 أو أحدث."
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "يتطلب النسخ الاحتياطي إلى الأجهزة إصدارًا أحدث من restic"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "الاستعادة من كمبيوتر آخر"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "قرص أو مجلد"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "كمبيوتر غير معروف"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "على \"{device}\"، {size}، {time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "يمكنك طلب استعادة النسخ الاحتياطية الموجودة هناك."
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "يمكنك طلب استعادة النسخ الاحتياطية الموجودة هناك."
+msgstr[1] "يمكنك طلب استعادة النسخ الاحتياطية الموجودة هناك. يستغرق ذلك يومًا واحدًا."
+msgstr[2] "يمكنك طلب استعادة النسخ الاحتياطية الموجودة هناك. يستغرق ذلك يومين."
+msgstr[3] "يمكنك طلب استعادة النسخ الاحتياطية الموجودة هناك. يستغرق ذلك {count} أيام."
+msgstr[4] "يمكنك طلب استعادة النسخ الاحتياطية الموجودة هناك. يستغرق ذلك {count} يومًا."
+msgstr[5] "يمكنك طلب استعادة النسخ الاحتياطية الموجودة هناك. يستغرق ذلك {count} يوم."
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "متوفرة اعتبارًا من {time}"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "رفض أحد أجهزتك ذلك."
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "يجب أن يؤكد شخص ما هذا الكمبيوتر هناك أولاً."
+
+#: apps/backup/src/draw.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "طلب"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{size} بدون ملفات"
+msgstr[1] "{size} في ملف واحد"
+msgstr[2] "{size} في ملفين"
+msgstr[3] "{size} في {count} ملفات"
+msgstr[4] "{size} في {count} ملفًا"
+msgstr[5] "{size} في {count} ملف"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "جارٍ الحساب…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "ما يُنسخ احتياطيًا"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "المجلد الرئيسي"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "مثل مجلد على قرص آخر"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "مجلدات أخرى"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "النسخ الاحتياطي أيضًا لـ"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "لا تُنسخ أبدًا ذاكرات التخزين المؤقت وسلة المهملات وما يمكن تنزيله أو بناؤه مرة أخرى."
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "ما لا يُنسخ احتياطيًا"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "استبعاد…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "يمكن لأجهزتك الأخرى، أو لأشخاص تثق بهم، الاحتفاظ بنسخهم الاحتياطية على هذا الكمبيوتر. النسخ مشفرة، لذا لا يمكنك قراءتها."
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "مساحة تخزين للآخرين"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "\"{name}\" غير متصل."
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "{size} مستخدمة"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "تغيير الحجم…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "إيقاف التوفير…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "لا توجد نسخ احتياطية بعد"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "جهاز غير معروف"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}، آخر ظهور {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "استعادة المحذوف…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "جارٍ البحث عن إصدارات سابقة…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "لا توجد إصدارات أخرى من هذا المجلد"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} من {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "النسخ الاحتياطي إلى \"{name}\""
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "نسخ احتياطي"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "كلمة سر من اختيارك"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "تُنشأ لك كلمة سر قوية."
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "تفتح كلمة السر هذه نسخك الاحتياطية إذا فقدت هذا الكمبيوتر. احفظها في مكان آخر، ولا تُرِها لأحد."
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "رمز QR"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "مفتاح النسخ الاحتياطية"
+
+#. Label: the person who may store backups here
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "لـ"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "حتى"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "هذا الكمبيوتر"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name} ({size} متاحة)"
+
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr "على"
+
+#. The verb: the button that lets others store backups here
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "توفير"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "توفير مساحة تخزين"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "كلمة السر:"
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "في الرمز أدناه فقط"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "تفتح هذه الصفحة النسخ الاحتياطية لجهازك إذا فقدته."
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "على كمبيوتر جديد، افتح النسخ الاحتياطية، واختر \"إضافة موقع\"، ثم حدد القرص أو الجهاز الذي توجد عليه النسخة الاحتياطية. ثم أدخل كلمة السر هذه، أو امسح الرمز."
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "يمكن لأي شخص لديه هذه الصفحة ونسختك الاحتياطية قراءة ملفاتك. احفظها في مكان آمن."
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "أجهزتي"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "خدمة النسخ الاحتياطي لا تستجيب."
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "كلمة السر خاطئة"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "لهذه النسخة الاحتياطية كلمة سر"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "أدخل كلمة السر الموجودة في مفتاح النسخ الاحتياطية للكمبيوتر الآخر."
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "تعذر فتح النسخة الاحتياطية"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "تعذر إعداد النسخ الاحتياطي"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "تعذرت استعادة الملفات"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "تعذر إظهار مفتاح النسخ الاحتياطية"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "تُستخدم لجميع النسخ الاحتياطية التي تعدّها من الآن فصاعدًا. لا يمكن لأحد فتحها بدونها، لذا احفظها في مكان آمن."
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "عُيّنت كلمة سرك"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "لا يمكن استخدام كلمة السر هذه"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "الجهاز غير متصل."
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "لا يمكنك تغيير هذا إلا على الجهاز نفسه."
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "الجهاز الآخر به إصدار أقدم من BYO/OS."
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "خدمة الأجهزة المرتبطة لا تعمل."
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "حدث خطأ ما. أعد المحاولة."
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "كل الملفات احتاجت إلى استعادة."
+msgstr[1] "لم يحتج ملف واحد إلى استعادة."
+msgstr[2] "لم يحتج ملفان إلى استعادة."
+msgstr[3] "لم تحتج {count} ملفات إلى استعادة."
+msgstr[4] "لم يحتج {count} ملفًا إلى استعادة."
+msgstr[5] "لم يحتج {count} ملف إلى استعادة."
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "لم يتغير اسم أي ملف."
+msgstr[1] "حصل ملف واحد على اسم آخر، لوجود ملف مختلف بالاسم نفسه."
+msgstr[2] "حصل ملفان على اسمين آخرين، لوجود ملفين مختلفين بالاسمين نفسيهما."
+msgstr[3] "حصلت {count} ملفات على أسماء أخرى، لوجود ملفات مختلفة بالأسماء نفسها."
+msgstr[4] "حصل {count} ملفًا على أسماء أخرى، لوجود ملفات مختلفة بالأسماء نفسها."
+msgstr[5] "حصل {count} ملف على أسماء أخرى، لوجود ملفات مختلفة بالأسماء نفسها."
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "لاستخدام الإعدادات المستعادة، سجّل الخروج ثم سجّل الدخول مرة أخرى."
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "لم تفشل استعادة أي ملف."
+msgstr[1] "تعذرت استعادة ملف واحد."
+msgstr[2] "تعذرت استعادة ملفين."
+msgstr[3] "تعذرت استعادة {count} ملفات."
+msgstr[4] "تعذرت استعادة {count} ملفًا."
+msgstr[5] "تعذرت استعادة {count} ملف."
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "لم يُستعد أي ملف"
+msgstr[1] "استُعيد ملف واحد"
+msgstr[2] "استُعيد ملفان"
+msgstr[3] "استُعيدت {count} ملفات"
+msgstr[4] "استُعيد {count} ملفًا"
+msgstr[5] "استُعيد {count} ملف"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "لا يمكن تغيير الحجم"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "أدخل عددًا صحيحًا لا يقل عن 1 GB."
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "اختيار مجلد للنسخ الاحتياطية"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "اختيار قرص أو مجلد يحتوي على نسخة احتياطية"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "استبعاد مجلد"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "استبعاد"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "إضافة مجلد"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "استعادة إلى"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "لا يمكن استخدام هذا المجلد"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "اختر مجلدًا على هذا الكمبيوتر."
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "لا يمكن تغيير ما يحدث بعد استرداد الحساب"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "حفظ مفتاح النسخ الاحتياطية"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "تعذرت طباعة مفتاح النسخ الاحتياطية"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "تعذر حفظ مفتاح النسخ الاحتياطية"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "{size} مستخدمة. أدخل الحجم الجديد بوحدة GB."
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "تغيير الحجم لـ \"{name}\""
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "الحجم بوحدة GB"
+
+#. The verb, on a button
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "تغيير"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "هل تريد التوقف عن تخزين النسخ الاحتياطية لأجهزتك؟"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "هل تريد التوقف عن توفير مساحة تخزين لـ \"{name}\"؟"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "تُحذف جميع نسخه الاحتياطية من هذا الكمبيوتر نهائيًا."
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "حذف النسخ الاحتياطية"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "هل تريد استعادة النسخ الاحتياطية المحذوفة لـ \"{name}\"؟"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "لم يُحذف أي عنصر منذ {time}."
+msgstr[1] "يعود العنصر الذي حُذف منذ {time}. يستهلك ذلك مساحة أكبر، لكنه لا يسبب أي ضرر."
+msgstr[2] "يعود العنصران اللذان حُذفا منذ {time}. يستهلك ذلك مساحة أكبر، لكنه لا يسبب أي ضرر."
+msgstr[3] "تعود جميع العناصر التي حُذفت منذ {time}، وعددها {count}. يستهلك ذلك مساحة أكبر، لكنه لا يسبب أي ضرر."
+msgstr[4] "تعود جميع العناصر التي حُذفت منذ {time}، وعددها {count}. يستهلك ذلك مساحة أكبر، لكنه لا يسبب أي ضرر."
+msgstr[5] "تعود جميع العناصر التي حُذفت منذ {time}، وعددها {count}. يستهلك ذلك مساحة أكبر، لكنه لا يسبب أي ضرر."
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "هل تريد حذف النسخ الاحتياطية لـ \"{name}\"؟"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "تُحذف نهائيًا. يمكن للجهاز البدء من جديد بنسخة احتياطية جديدة."
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "عادةً ما تُنشأ لك كلمة سر قوية. إذا اخترت كلمة سر بنفسك ونسيتها، فلن يتمكن أحد من فتح نسخك الاحتياطية. يجب ألا تقل عن 12 حرفًا."
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "اختيار كلمة سر لنسخك الاحتياطية"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "اختيار"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "هل تريد إزالة \"{name}\"؟"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "لا يُحذف أي شيء. يمكنك إضافته مرة أخرى لاحقًا."
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "لن تُجرى نسخ احتياطية أخرى إليه. لا تُحذف النسخ الموجودة هناك، لكنك تحتاج إلى كلمة سرها لفتحها."
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "هل تريد استعادة جميع الملفات من \"{name}\"؟"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "تُنسخ أحدث نسخة احتياطية إلى مجلدك الرئيسي. تبقى الملفات الموجودة هناك، لكن تُستبدل الإعدادات بتلك الموجودة في النسخة الاحتياطية."
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "تعذر طلب النسخ الاحتياطية"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "تعذر رفض هذا"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "تعذر فتح الملف"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "النسخ الاحتياطي تلقائيًا"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "النسخ الاحتياطي عند استخدام طاقة البطارية"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "ما دامت الشحنة أعلى من 50%"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "استخدام الشبكات التي قد تكون مكلفة"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "سرعة الرفع"
+
+#. How fast backups may be uploaded
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "غير محدودة"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/s"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/s"
+
+#~ msgid "Ask"
+#~ msgstr "طلب"

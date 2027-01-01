@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "Bagikan Pilihan…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "Entri Papan Ketik Aman"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "Lebih Besar"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "Lebih Kecil"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "Ukuran Default"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "Tampilkan Tab Sebelumnya"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "Tampilkan Tab Berikutnya"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "Tampilkan Semua Tab"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "Entri aman"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "Jendela Baru di"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "Tutup saat “{one}” masih berjalan?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "Menutup akan menghentikan program ini."
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "Tutup saat {count} program masih berjalan?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "Menutup akan menghentikan program berikut: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "Berhenti tiba-tiba: {reason}. Tekan sembarang tombol untuk menutup."
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "Konsol tidak tersedia: {error}. Tekan sembarang tombol untuk menutup."
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "Menunggu frasa sandi…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "Menunggu “{name}”. Izinkan akses di “{name}” untuk membuka terminal."
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "Menyambungkan ke “{name}”…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "Tekan Return untuk menyambung kembali."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "Tidak dapat memulai ssh: {error}."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "Tidak dapat memulai {name}: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "Tekan sembarang tombol untuk menutup"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "Sambungan ke “{name}” terputus."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "Proses berakhir dengan kode {code}. Tekan sembarang tombol untuk menutup."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "Proses berakhir. Tekan sembarang tombol untuk menutup."
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "Di Terminal"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Tidak dapat menyambung ke “{name}”."
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1.000 baris"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5.000 baris"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10.000 baris"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "Riwayat gulir"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "Output yang dapat Anda gulir kembali"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "Jendela baru dibuka di"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "Folder rumah"
+
+#. The program that reads commands, such as bash
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "Berlaku untuk tab baru"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "Konfirmasi sebelum menutup"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "Saat sebuah program masih berjalan"

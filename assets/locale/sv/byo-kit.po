@@ -1,0 +1,577 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "Program"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "Ordböcker"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "Röster"
+
+#. Language and speech models
+#: libs/kit/src/component/list.rs
+msgid "Models"
+msgstr "Modeller"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "Typsnitt"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "”{name}” behöver en https-adress, en SHA-256-summa och ett namn"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "Installera {name} för att {to} genom att köra {command} i en terminal."
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "Installera {name} för att {to}. Finns på {website}."
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "Kommandot kräver Homebrew, som inte är installerat. Du hittar det på brew.sh."
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "Ändringen godkändes inte."
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "Systemet kan inte fråga efter ett lösenord här."
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "Okänt fel"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "Systemet kan fråga efter ett lösenord först."
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "Stoppar …"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "Installationen kan inte längre stoppas."
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew kör det här kommandot:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "Installerar paketet ”{name}” från Nixpkgs enbart för ditt konto. Du kan också köra det här kommandot i en terminal och sedan försöka igen:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "Installerar paketet ”{name}” och det som paketet behöver från systemets paketkällor."
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "Du kan också köra det här kommandot i en terminal och sedan försöka igen:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "Kör det här kommandot i en terminal och försök sedan igen."
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} erbjuder inte {name} för den här datorn."
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "Installera {name} med systemets pakethanterare och försök sedan igen."
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "Hämtar {name} …"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "Installerar {name} …"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "Installera {name} för att {to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "Mindre information"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "Göm instruktioner"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "Visa instruktioner"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "Hantera komponenter …"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "Hämtar …"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "Installerar …"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "Det gick inte att hämta {name}: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "Det gick inte att installera {name}: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "Du tillfrågas bara en gång. Du kan ändra detta i Inställningar."
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "Göm detaljer"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "Visa detaljer"
+
+#. How often something repeats before it ends. People can also type it
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} gång"
+msgstr[1] "{count} gånger"
+
+#: libs/kit/src/dates.rs
+msgid "yesterday at {clock}"
+msgstr "igår {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "today at {clock}"
+msgstr "idag {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "tomorrow at {clock}"
+msgstr "imorgon {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "Synonymer"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "Motsatsord"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "Liknande"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "Mer allmänt"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "Mer specifikt"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "Relaterade"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "Se även"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "Menade du"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "det är inte en fil"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "Namn får inte innehålla < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "Namn får inte sluta med en punkt eller ett mellanslag"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "Namnet är reserverat av Windows"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "Namn får inte innehålla ”/”"
+
+#. The name of the folder for files that others may see
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "Publikt"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "Ta bort {what}"
+
+#: libs/kit/src/formats.rs
+msgid "just now"
+msgstr "nyss"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute ago"
+msgid_plural "{count} minutes ago"
+msgstr[0] "för {count} minut sedan"
+msgstr[1] "för {count} minuter sedan"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour ago"
+msgid_plural "{count} hours ago"
+msgstr[0] "för {count} timme sedan"
+msgstr[1] "för {count} timmar sedan"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day ago"
+msgid_plural "{count} days ago"
+msgstr[0] "för {count} dag sedan"
+msgstr[1] "för {count} dagar sedan"
+
+#: libs/kit/src/formats.rs
+msgid "{count} month ago"
+msgid_plural "{count} months ago"
+msgstr[0] "för {count} månad sedan"
+msgstr[1] "för {count} månader sedan"
+
+#: libs/kit/src/formats.rs
+msgid "{count} year ago"
+msgid_plural "{count} years ago"
+msgstr[0] "för {count} år sedan"
+msgstr[1] "för {count} år sedan"
+
+#. After the names of people or things: “Ana, Ben and 3 more”
+#: libs/kit/src/formats.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} till"
+msgstr[1] "{count} till"
+
+#. Two of a list with more than two things
+#: libs/kit/src/formats.rs
+msgid "{start}, {next}"
+msgstr "{start}, {next}"
+
+#. The end of a list of things
+#: libs/kit/src/formats.rs
+msgid "{start} and {last}"
+msgstr "{start} och {last}"
+
+#: libs/kit/src/formats.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} byte"
+msgstr[1] "{count} byte"
+
+#. How much is done or used: “3.1 of 16.0 GB”
+#: libs/kit/src/formats.rs
+msgid "{done} of {total}"
+msgstr "{done} av {total}"
+
+#: libs/kit/src/formats.rs
+msgid "a few seconds remaining"
+msgstr "några sekunder återstår"
+
+#: libs/kit/src/formats.rs
+msgid "{count} second remaining"
+msgid_plural "{count} seconds remaining"
+msgstr[0] "{count} sekund återstår"
+msgstr[1] "{count} sekunder återstår"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute remaining"
+msgid_plural "{count} minutes remaining"
+msgstr[0] "{count} minut återstår"
+msgstr[1] "{count} minuter återstår"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour remaining"
+msgid_plural "{count} hours remaining"
+msgstr[0] "{count} timme återstår"
+msgstr[1] "{count} timmar återstår"
+
+#. Both are short, as in “2 h 15 min”.
+#: libs/kit/src/formats.rs
+msgid "{hours} h {minutes} min remaining"
+msgstr "{hours} tim {minutes} min återstår"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day remaining"
+msgid_plural "{count} days remaining"
+msgstr[0] "{count} dag återstår"
+msgstr[1] "{count} dagar återstår"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "Kontakter"
+
+#. Events in a calendar
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "Händelser"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "Påminnelser"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "Mejl"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "Meddelanden"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "Bokmärken"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "Historik"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "Andra enheter"
+
+#. The state of a device
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "I vila"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "Offline"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "Bärbar dator"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "Stationär dator"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "Surfplatta"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "Server"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "Namnlös enhet"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "Tjänsten för fjärranslutningar körs inte."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "”{name}” är inte längre ihopkopplad med den här enheten."
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Det gick inte att ansluta till ”{name}”."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "”{name}” tillåter inte fjärråtkomst."
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "Inställningar för {app}"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "Välj en mapp"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "Sidofält"
+
+#. The verb: has mistakes in a text corrected
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "Korrekturläs"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "Skriv om"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "Gör mer kortfattad"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "Gör vänligare"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "Gör mer professionell"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "Texten har ändrats"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "Originaltexten har ändrats sedan dess och ersattes därför inte."
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "Texten är för lång"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "Markera en kortare del av texten."
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "Skrivverktyg är inte tillgängliga"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "Kontrollera inställningarna för skrivverktyg."
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "Slå upp ”{text}”"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "Beskriv ändringen …"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "Sammanfatta"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "Öppna i Översätt"
+
+#. A submenu with languages, which translates the text
+#: libs/kit/src/text_tools.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "Översätt"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "Skrivverktyg"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "Sluta läsa upp"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "Läs upp markeringen"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "Läs upp text"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "Starta diktering"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "den här volymen kan inte flyttas till papperskorgen"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "den här volymen har ingen papperskorg"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "du har inte behörighet att använda papperskorgen på den här volymen"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "Du har inte behörighet."
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "Objektet finns inte längre."
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "Volymen är skrivskyddad."
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "Det finns redan ett objekt med det här namnet."
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "Objektet används."
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "Papperskorgen finns på en annan volym."
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "Det finns inget att ångra."
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "Ett annat program har gjort ändringar sedan dess, så åtgärden kan inte ångras."
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Mini"
+msgstr "Mini"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Small"
+msgstr "Liten"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Medium"
+msgstr "Medel"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Large"
+msgstr "Stor"
+
+#~ msgid "Translate"
+#~ msgstr "Översätt"
+
+#~ msgid "Speech Models"
+#~ msgstr "Talmodeller"

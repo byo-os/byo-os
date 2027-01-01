@@ -1,0 +1,338 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "Поставити запитання…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "Показати останню дію"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "Недоступно"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "Яблуко"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "Банан"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "Вишня"
+
+#. An app that shows buttons, switches, sliders and so on
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "Галерея елементів керування"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "Фрукти"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "Увімкнено або вимкнено"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "Прапорці"
+
+#. A checkbox that is neither on nor off
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "Змішаний стан"
+
+#. An example of a button or checkbox that can’t be used
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "Вимкнено"
+
+#. A control that is on or off
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "Перемикач"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "Спочатку його ввімкнено."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "Ще один перемикач"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "Один із кількох"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "Спливне меню"
+
+#. A control with a few choices next to each other
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "Сегменти"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "Радіокнопки"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "Ще нічого не вибрано"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "Виберіть фрукт"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "Числа"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "Повзунок"
+
+#. A control with a plus and a minus to change a number
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "Лічильник"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "Перебіг"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "Тривалість невідома"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "Звичайна"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "Найважливіша"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "Без рамки"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "З іконкою"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "Типи"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "Розміри"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "Дуже великий"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "На всю доступну ширину"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "Бульбашка"
+
+#. Where one enters text
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "Поля"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "Якийсь текст"
+
+#: apps/gallery/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Порожньо"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "Ваше ім’я"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "Ніхто не може це змінити"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "Кілька рядків"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"Один рядок\n"
+"І ще один"
+
+#: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "З панеллю"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "Інша сторінка"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "Елемент {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "Попередження та аркуші"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "Сталася помилка"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "Одна кнопка"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "Небезпечне запитання"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "Видалити та скасувати"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "Збереження"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "Три кнопки"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "Запит назви"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "З полем"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "Запит пароля"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "З полем і прапорцем"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "Аркуш"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "З власними полями та кнопками"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "Показати…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "Обід"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "Увесь день"
+
+#. Buttons, switches, sliders and so on in windows
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "Елементи керування"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "Кнопки"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "Списки"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "Діалогові вікна"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "Не вдалося відкрити файл."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "У вас немає дозволу прочитати його."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "Видалити «План»?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "Цю дію не можна відмінити."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "Зберегти зміни у файлі «План»?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "Інакше їх буде втрачено."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "Назва нової папки"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "Пароль до мережі «Офіс»"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "Він потрібен, щоб підключитися до цієї мережі."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Запам’ятати пароль"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "Нова подія"
+
+#~ msgid "Go"
+#~ msgstr "Перейти"
+
+#~ msgid "Empty"
+#~ msgstr "Порожньо"

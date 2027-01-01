@@ -19,12 +19,13 @@ use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::component::{self, Component, Installer, list};
-use byo_kit::formats::{bytes, count};
+use byo_kit::formats::{self, bytes};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::{tr, trn};
 use kit::Kit;
 use model::{Before, Device, Model, Place, TYPES};
 
@@ -232,7 +233,14 @@ impl App {
             em.observe_many(&["opener", "storage"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Backups", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Backups"),
+            &settings::CARDS,
+        );
+        formats::observe(&out);
         settings.start(&out);
         Self {
             out,
@@ -389,7 +397,7 @@ impl App {
     /// Those who don't have storage here yet: IDs and names
     fn can_get_offers(&self) -> Vec<(String, String)> {
         let own = self.model.devices.iter().any(|d| d.is_own);
-        let own = own.then(|| (OWN.to_owned(), "My Devices".to_owned()));
+        let own = own.then(|| (OWN.to_owned(), tr!("My Devices").to_owned()));
         let all = own.into_iter().chain(self.model.people.iter().cloned());
         all.filter(|(id, _)| self.model.offers.iter().all(|o| o.to != *id))
             .collect()
@@ -486,7 +494,7 @@ impl App {
         let word = get(props, "error");
         let error = word.map(|_| match get(props, "message") {
             Some(message) => message.to_owned(),
-            None => "The backup service isn’t responding.".to_owned(),
+            None => tr!("The backup service isn’t responding.").to_owned(),
         });
         match (asked, error) {
             (Asked::Disks, None) => {
@@ -557,19 +565,21 @@ impl App {
                     // Whether one was tried already
                     let is_wrong = has(&what, "password");
                     let title = if is_wrong {
-                        "The password is wrong"
+                        tr!("The password is wrong")
                     } else {
-                        "This backup has a password"
+                        tr!("This backup has a password")
                     };
-                    let text = "Enter the password from the backup key of the other computer.";
-                    let alert = Alert::new(title).text(text).field("", "Password");
-                    let alert = alert.with("purpose", "password").button("open", "Open");
+                    let text = tr!("Enter the password from the backup key of the other computer.");
+                    let alert = Alert::new(title).text(text).field("", tr!("Password"));
+                    let alert = alert
+                        .with("purpose", "password")
+                        .button("open", tr!("Open"));
                     self.question(Question::Unlock(what), alert.cancel());
                 } else {
                     let title = if is_source {
-                        "Can’t open the backup"
+                        tr!("Can’t open the backup")
                     } else {
-                        "Can’t set up backups"
+                        tr!("Can’t set up backups")
                     };
                     self.tell(title, &error);
                 }
@@ -596,21 +606,23 @@ impl App {
                 match (error, word) {
                     // Whoever has stopped it knows that.
                     (_, Some("cancelled")) => {}
-                    (Some(error), _) => self.tell("Can’t restore the files", &error),
+                    (Some(error), _) => self.tell(tr!("Can’t restore the files"), &error),
                     (None, _) => self.tell_restored(props),
                 }
             }
             (Asked::Kit, None) => self.show_kit(props),
-            (Asked::Kit, Some(error)) => self.tell("Can’t show the backup key", &error),
+            (Asked::Kit, Some(error)) => self.tell(tr!("Can’t show the backup key"), &error),
             (Asked::Password, None) => {
                 if self.setup.is_some() {
                     self.page(draw::password_is_chosen);
                 }
-                let text = "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it \
-                            somewhere safe.";
-                self.tell("Your password is set", text);
+                let text = tr!(
+                    "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it \
+                            somewhere safe."
+                );
+                self.tell(tr!("Your password is set"), text);
             }
-            (Asked::Password, Some(error)) => self.tell("Can’t use this password", &error),
+            (Asked::Password, Some(error)) => self.tell(tr!("Can’t use this password"), &error),
             (Asked::Offered, None) => {
                 self.end_offering();
                 self.select(Shown::Offers);
@@ -626,11 +638,11 @@ impl App {
                 let text = match word {
                     // Whoever has stopped it knows that.
                     Some("cancelled") => return self.draw(),
-                    Some("offline") => "The device is offline.",
-                    Some("denied") => "You can only change this on the device itself.",
-                    Some("version") => "The other device has an older version of BYO/OS.",
-                    Some("unhandled") => "The service for connected devices isn’t running.",
-                    _ => "Something went wrong. Try again.",
+                    Some("offline") => tr!("The device is offline."),
+                    Some("denied") => tr!("You can only change this on the device itself."),
+                    Some("version") => tr!("The other device has an older version of BYO/OS."),
+                    Some("unhandled") => tr!("The service for connected devices isn’t running."),
+                    _ => tr!("Something went wrong. Try again."),
                 };
                 self.tell(title, text);
             }
@@ -651,25 +663,35 @@ impl App {
         let replaced = of("replaced");
         let mut text = Vec::new();
         if same > 0 {
-            text.push(format!(
-                "{} didn’t need to be restored.",
-                count(same, "file")
+            text.push(trn!(
+                "{count} file didn’t need to be restored.",
+                "{count} files didn’t need to be restored.",
+                same
             ));
         }
         if renamed > 0 {
-            let files = count(renamed, "file");
-            text.push(format!(
-                "{files} got another name, as there’s a different one with the same name."
+            text.push(trn!(
+                "{count} file got another name, as there’s a different one with the same name.",
+                "{count} files got another name, as there’s a different one with the same name.",
+                renamed
             ));
         }
         if replaced > 0 {
-            text.push("To use the restored settings, log out, and log in again.".to_owned());
+            text.push(tr!("To use the restored settings, log out, and log in again.").to_owned());
         }
         if problems > 0 {
-            text.push(format!("{} couldn’t be restored.", count(problems, "file")));
+            text.push(trn!(
+                "{count} file couldn’t be restored.",
+                "{count} files couldn’t be restored.",
+                problems
+            ));
         }
         self.tell(
-            &format!("{} restored", count(restored + renamed + replaced, "file")),
+            &trn!(
+                "{count} file restored",
+                "{count} files restored",
+                restored + renamed + replaced
+            ),
             &text.join(" "),
         );
     }
@@ -741,8 +763,8 @@ impl App {
                         self.say("quota", &[val("offer", id), val("bytes", size)]);
                     }
                     None => self.tell(
-                        "Can’t change the size",
-                        "Enter a whole number of at least 1 GB.",
+                        tr!("Can’t change the size"),
+                        tr!("Enter a whole number of at least 1 GB."),
                     ),
                 }
             }
@@ -768,11 +790,11 @@ impl App {
     fn choose(&mut self, what: Choosing) {
         self.end_choosing();
         let (title, accept) = match what {
-            Choosing::Place => ("Choose a Folder for Backups", "Use"),
-            Choosing::Source => ("Choose a Disk or Folder with a Backup", "Open"),
-            Choosing::LeaveOut => ("Leave Out a Folder", "Leave Out"),
-            Choosing::Include => ("Add a Folder", "Add"),
-            Choosing::RestoreTo(_) => ("Restore To", "Restore"),
+            Choosing::Place => (tr!("Choose a Folder for Backups"), tr!("Use")),
+            Choosing::Source => (tr!("Choose a Disk or Folder with a Backup"), tr!("Open")),
+            Choosing::LeaveOut => (tr!("Leave Out a Folder"), tr!("Leave Out")),
+            Choosing::Include => (tr!("Add a Folder"), tr!("Add")),
+            Choosing::RestoreTo(_) => (tr!("Restore To"), tr!("Restore")),
         };
         self.choosing = Some(what);
         let props = [
@@ -795,7 +817,10 @@ impl App {
             return;
         };
         if !path.starts_with('/') {
-            return self.tell("Can’t use this folder", "Choose a folder on this computer.");
+            return self.tell(
+                tr!("Can’t use this folder"),
+                tr!("Choose a folder on this computer."),
+            );
         }
         match what {
             Choosing::Place => self.add(vec![val("path", path)]),
@@ -862,7 +887,7 @@ impl App {
     fn choose_recovery(&mut self, device: Option<&str>, days: &str) {
         let mut props = vec![val("days", days)];
         props.extend(device.map(|d| val("device", d)));
-        let asked = Asked::Link("Can’t change what happens after account recovery");
+        let asked = Asked::Link(tr!("Can’t change what happens after account recovery"));
         self.ask(LINK, "backup-recovery", &props, asked);
     }
 
@@ -1009,8 +1034,8 @@ impl App {
             self.paper = Some(["file-dialog", "save"]);
             let props = [
                 val("mode", "save"),
-                val("title", "Save Backup Key"),
-                val("name", "Backup Key.pdf"),
+                val("title", tr!("Save Backup Key")),
+                val("name", format!("{}.pdf", tr!("Backup Key"))),
                 parent,
             ];
             return self.page(|page| page.put("file-dialog", "save", &props));
@@ -1020,12 +1045,12 @@ impl App {
                 self.paper = Some(["print-dialog", "print"]);
                 let props = [
                     val("path", path.to_string_lossy()),
-                    val("title", "Backup Key"),
+                    val("title", tr!("Backup Key")),
                     parent,
                 ];
                 self.page(|page| page.put("print-dialog", "print", &props));
             }
-            Err(e) => self.tell("Can’t print the backup key", &format!("{e}.")),
+            Err(e) => self.tell(tr!("Can’t print the backup key"), &format!("{e}.")),
         }
     }
 
@@ -1041,9 +1066,9 @@ impl App {
         let Some((kit, _)) = &self.kit else {
             return;
         };
-        let title = "Can’t save the backup key";
+        let title = tr!("Can’t save the backup key");
         if !path.starts_with('/') {
-            return self.tell(title, "Choose a folder on this computer.");
+            return self.tell(title, tr!("Choose a folder on this computer."));
         }
         // Nobody else on this computer can read the file.
         if let Err(e) = byo_kit::files::store(path.as_ref(), kit::pdf(kit)) {
@@ -1099,12 +1124,17 @@ impl App {
         let model = &self.model;
         let offer = |start: &str| model.offers.get(index_of(id, start)?);
         if let Some(offer) = offer("quota-") {
-            let text = format!("{} are used. Enter the new size in GB.", bytes(offer.used));
-            let alert = Alert::new(&format!("Change the size for “{}”", offer.name)).text(&text);
+            let text = tr!(
+                "{size} are used. Enter the new size in GB.",
+                size = bytes(offer.used)
+            );
+            let alert =
+                Alert::new(&tr!("Change the size for “{name}”", name = offer.name)).text(&text);
             let size = (offer.quota / GB).to_string();
             let alert = alert
-                .field(&size, "Size in GB")
-                .button("change", "Change")
+                .field(&size, tr!("Size in GB"))
+                // Translators: The verb, on a button
+                .button("change", tr!("Change"))
                 .cancel();
             self.question(Question::Quota(offer.id.clone()), alert);
             return true;
@@ -1112,12 +1142,15 @@ impl App {
         if let Some(offer) = offer("withdraw-") {
             let is_own = offer.to == "own";
             let title = match is_own {
-                true => "Stop storing backups of your devices?".to_owned(),
-                false => format!("Stop offering storage to “{}”?", offer.name),
+                true => tr!("Stop storing backups of your devices?").to_owned(),
+                false => tr!("Stop offering storage to “{name}”?", name = offer.name),
             };
             let alert = Alert::new(&title);
-            let text = "All of their backups on this computer are permanently deleted.";
-            let alert = alert.text(text).danger("stop", "Delete Backups").cancel();
+            let text = tr!("All of their backups on this computer are permanently deleted.");
+            let alert = alert
+                .text(text)
+                .danger("stop", tr!("Delete Backups"))
+                .cancel();
             self.question(Question::Withdraw(offer.id.clone()), alert);
             return true;
         }
@@ -1131,20 +1164,25 @@ impl App {
                 return false;
             };
             let files: usize = kept.deleted.iter().map(|(.., files)| files).sum();
-            let alert = Alert::new(&format!("Restore deleted backups of “{}”?", kept.name));
-            let text = format!(
-                "All {} that were deleted since {} come back. That uses more space, but does no harm.",
-                count(files, "item"),
-                draw::time(*time)
+            let alert = Alert::new(&tr!(
+                "Restore deleted backups of “{name}”?",
+                name = kept.name
+            ));
+            let text = trn!(
+                "{count} item that was deleted since {time} comes back. That uses more space, but does no harm.",
+                "All {count} items that were deleted since {time} come back. That uses more space, but does no harm.",
+                files,
+                time = draw::time(*time)
             );
-            let alert = alert.text(&text).button("undo", "Restore").cancel();
+            let alert = alert.text(&text).button("undo", tr!("Restore")).cancel();
             self.question(Question::Undo(offer, kept.device.clone(), *day), alert);
             return true;
         }
         if let Some((offer, kept)) = kept("forget-") {
-            let alert = Alert::new(&format!("Delete the backups of “{}”?", kept.name));
-            let text = "They’re permanently deleted. The device can start again with a new backup.";
-            let alert = alert.text(text).danger("delete", "Delete").cancel();
+            let alert = Alert::new(&tr!("Delete the backups of “{name}”?", name = kept.name));
+            let text =
+                tr!("They’re permanently deleted. The device can start again with a new backup.");
+            let alert = alert.text(text).danger("delete", tr!("Delete")).cancel();
             self.question(Question::Forget(offer, kept.device.clone()), alert);
             return true;
         }
@@ -1170,10 +1208,15 @@ impl App {
             "save-kit" => self.put_on_paper(false),
             "end-kit" => self.end_kit(),
             "password" => {
-                let text = "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your \
-                            backups. It needs at least 12 characters.";
-                let alert = Alert::new("Choose a password for your backups").text(text);
-                let alert = alert.field("", "Password").button("set", "Choose").cancel();
+                let text = tr!(
+                    "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your \
+                            backups. It needs at least 12 characters."
+                );
+                let alert = Alert::new(tr!("Choose a password for your backups")).text(text);
+                let alert = alert
+                    .field("", tr!("Password"))
+                    .button("set", tr!("Choose"))
+                    .cancel();
                 self.question(Question::Password, alert);
             }
             "settings" => self.settings.show(seat, &self.out),
@@ -1184,14 +1227,16 @@ impl App {
             "pause" if self.model.main.paused_until.is_some() => self.say("resume", &[]),
             "pause" => self.say("pause", &[val("seconds", DAY)]),
             "remove" => {
-                let alert = Alert::new(&format!("Remove “{}”?", place.name));
+                let alert = Alert::new(&tr!("Remove “{name}”?", name = place.name));
                 let text = match place.is_read_only() {
-                    true => "Nothing is deleted. You can add it again later.",
+                    true => tr!("Nothing is deleted. You can add it again later."),
                     false => {
-                        "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+                        tr!(
+                            "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+                        )
                     }
                 };
-                let alert = alert.text(text).danger("remove", "Remove").cancel();
+                let alert = alert.text(text).danger("remove", tr!("Remove")).cancel();
                 self.question(Question::Remove(place.id), alert);
             }
             "show" => self.start_look(),
@@ -1220,10 +1265,12 @@ impl App {
                 self.choose(Choosing::RestoreTo(places.unwrap_or_default()));
             }
             "restore-all" => {
-                let alert = Alert::new(&format!("Restore all files from “{}”?", place.name));
-                let text = "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by \
-                            those from the backup.";
-                let alert = alert.text(text).button("restore", "Restore").cancel();
+                let alert = Alert::new(&tr!("Restore all files from “{name}”?", name = place.name));
+                let text = tr!(
+                    "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by \
+                            those from the backup."
+                );
+                let alert = alert.text(text).button("restore", tr!("Restore")).cancel();
                 self.question(Question::RestoreAll(place.id), alert);
             }
             "choose-folder" => self.choose(Choosing::Place),
@@ -1265,14 +1312,14 @@ impl App {
             return true;
         }
         if let Some(device) = id.strip_prefix("read-") {
-            let asked = Asked::Link("Can’t ask for the backups");
+            let asked = Asked::Link(tr!("Can’t ask for the backups"));
             self.ask(LINK, "read-backups", &[val("device", device)], asked);
             return true;
         }
         if let Some(whose) = id.strip_prefix("refuse-") {
             let props = (whose != "here").then(|| val("device", whose));
             let props: Vec<Prop> = props.into_iter().collect();
-            let asked = Asked::Link("Can’t refuse this");
+            let asked = Asked::Link(tr!("Can’t refuse this"));
             self.ask(LINK, "refuse-reading", &props, asked);
             return true;
         }
@@ -1417,7 +1464,12 @@ impl App {
                 };
                 let mut open = vec![val("paths", get(props, "path").unwrap_or_default())];
                 open.extend(byo_kit::opening::asked_by(props));
-                self.ask(&opener, "open", &open, Asked::Other("Can’t open the file"));
+                self.ask(
+                    &opener,
+                    "open",
+                    &open,
+                    Asked::Other(tr!("Can’t open the file")),
+                );
             }
             ("time", "input" | "change") => {
                 let last = self.look.as_ref().map_or(0, |l| l.moments.len());
@@ -1516,6 +1568,9 @@ impl App {
             | Command::Destroy { kind, .. } => TYPES.iter().any(|t| *kind == **t),
             _ => false,
         };
+        if formats::is_new(&commands) {
+            self.draw();
+        }
         let theirs: Vec<_> = commands.iter().filter(|c| is_theirs(c)).cloned().collect();
         if !theirs.is_empty() {
             self.tree.apply(&theirs, str::to_owned, |_, _| ());

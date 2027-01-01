@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Lecture"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "Lire ou mettre en pause"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Avancer de 10 secondes"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Reculer de 10 secondes"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "Plus vite"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "Moins vite"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "Vitesse normale"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "Lire en boucle"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "Plein écran"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "Liste de lecture"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "Ouvrez des vidéos ou de la musique pour les lire"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "Audio"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "Sous-titres"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "Augmenter le volume"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "Baisser le volume"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "Lecteur"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "Vidéos et musique"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "Tous les fichiers"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "Lire automatiquement le fichier suivant"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "Adapter la taille de la fenêtre à la vidéo"

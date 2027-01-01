@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "시작과 종료는 모두 날짜이거나 모두 시간이어야 합니다."
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "종료는 시작 이후여야 합니다."
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "마감일이 유효하지 않습니다."
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "우선순위는 high, medium, low 또는 none이어야 합니다."
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day} {time}"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "캘린더"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "미리 알림"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "미리 알림이 존재하지 않습니다."
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "이벤트가 존재하지 않습니다."
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "이벤트"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "5분 후 다시 알림"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "미리 알림"
+
+#. The verb, on a button: mark a reminder as completed
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "완료"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "1시간 후 다시 알림"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "이벤트에 시작 시간이 없습니다."
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "변경할 수 있는 캘린더가 없습니다."
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "파일을 읽을 수 없습니다."
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "캘린더가 존재하지 않습니다."
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "파일이 존재하지 않습니다."
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "반복되는 미리 알림에는 마감일이 필요합니다."
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "미리 알림은 자신의 하위 작업이 될 수 없습니다."
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "이 목록에는 이벤트도 포함되어 있어 미리 알림에서 삭제할 수 없습니다."

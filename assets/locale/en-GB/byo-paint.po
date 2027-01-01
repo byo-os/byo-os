@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "Leave out Colour 2"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "Fill only this colour"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "Fill similar colours, too"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "Colour {number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "Swap Colours"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "Invert Colours"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "When off, each pixel has exactly the colour you chose"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "Pick Colour"

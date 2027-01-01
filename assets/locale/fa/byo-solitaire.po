@@ -1,0 +1,256 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "زرد"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "روشن"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "روشن متوسط"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "متوسط"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "تیرهٔ متوسط"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "تیره"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "picture"
+msgid "Castle"
+msgstr "قلعه"
+
+#. A pattern on the back of playing cards, not the suit
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "لوزی‌ها"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "ماهی"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "برگ‌ها"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "شب"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "ربات"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "موج‌ها"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "بازی"
+
+#. The verb: deal the cards for a new game
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "پخش کردن کارت‌ها"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "شروع دوبارهٔ این بازی"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "پشت کارت‌ها…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "کشیدن از دستهٔ ذخیره"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "انتقال همه به پایه‌ها"
+
+#. Shows a move that is possible in the game
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "راهنمایی"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "نوار وضعیت"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "کشیدن با خط دور"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "روش بازی"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "سولیتر"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "واگرد و ازنو"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "انتقال به پایه‌ها"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "پشت کارت‌ها"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "امتیاز: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "زمان: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "پشت کارت‌ها"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "رنگ پوست"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "پاداش زمان: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "زمان: {count} ثانیه"
+msgstr[1] "زمان: {count} ثانیه"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "بردید"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "پخش دوباره"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "همهٔ کارت‌ها را به چهار پایهٔ بالا سمت راست ببرید، هر خال به ترتیب از تک تا شاه."
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "در هفت ستون، هر کارت را روی کارتی بگذارید که یک درجه بالاتر و به رنگ مخالف است. می‌توانید چند کارت را با هم ببرید، اگر به ترتیب باشند. فقط شاه می‌تواند به ستون خالی برود."
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "برای کشیدن کارت، دستهٔ ذخیره را بزنید. برای بردن کارت به پایهٔ خود روی آن دوبار کلیک کنید، یا برای بردن همهٔ کارت‌های مناسب هر جایی راست‌کلیک کنید."
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "امتیازدهی استاندارد: ۱۰ امتیاز برای بردن کارت به پایه، و ۵ امتیاز برای بردن کارت از دستهٔ ذخیره به ستون یا رو کردن کارت. برگرداندن کارت از پایه ۱۵ امتیاز و هر ۱۰ ثانیه ۲ امتیاز کم می‌کند. مرور اضافی دستهٔ ذخیره، اگر یک کارت می‌کشید پس از بار اول ۱۰۰ امتیاز و اگر سه کارت می‌کشید پس از بار سوم ۲۰ امتیاز کم می‌کند. اگر ببرید، پاداش زمان می‌گیرید."
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "امتیازدهی Vegas: هر بازی $52 هزینه دارد و هر کارت روی پایه $5 به دست می‌آورد. دستهٔ ذخیره را فقط یک بار می‌توانید مرور کنید، یا سه بار اگر سه کارت بکشید."
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "صفحه‌کلید: برای انتخاب کارت از کلیدهای جهت‌نما و برای انتخاب کارت‌های بیشتری از ستون از جهت بالا استفاده کنید. برای برداشتن یا گذاشتن کارت‌ها فاصله یا Enter، برای کشیدن کارت D، برای بردن کارت به پایه F، برای بردن همه A، و برای راهنمایی H را بزنید."
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "حرکتی باقی نمانده است. دوباره کارت پخش کنید، یا حرکتی را واگرد کنید."
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "این کارت‌ها نمی‌توانند آنجا بروند."
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "از بازی بعدی"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "کشیدن از دستهٔ ذخیره"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "یک کارت"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "سه کارت"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "امتیازدهی"
+
+#. The ordinary way to count points, next to “Vegas”
+#: apps/solitaire/src/settings.rs
+msgctxt "scoring"
+msgid "Standard"
+msgstr "استاندارد"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "Vegas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "بازی زمان‌دار"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "امتیاز انباشتهٔ Vegas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "از هر بازی به بازی بعدی منتقل می‌شود"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "رو کردن خودکار کارت‌ها"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "وقتی آزاد شوند"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "نمایش نوار وضعیت"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "کشیدن با خط دور"
+
+#~ msgid "Castle"
+#~ msgstr "قلعه"
+
+#~ msgid "Standard"
+#~ msgstr "استاندارد"

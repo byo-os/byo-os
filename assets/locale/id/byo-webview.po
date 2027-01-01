@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "Izinkan {site} menggunakan kamera Anda?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "Izinkan {site} menggunakan mikrofon Anda?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "Izinkan {site} menggunakan lokasi Anda?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "Izinkan {site} menampilkan pemberitahuan?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "Izinkan {site} menggunakan fitur yang dibatasi?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site} mengatakan"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "Masuk ke {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "Tinggalkan halaman ini?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "Izinkan {site} membuka aplikasi lain?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "Izinkan {site} membaca papan klip?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "Pilih warna"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "Pilih waktu"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "Pilih bulan"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "Pilih minggu"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "Pilih tanggal"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "Halaman ini berhenti tiba-tiba"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "Kata Sandi"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "Apa yang Anda masukkan tidak dienkripsi. Orang lain di jaringan dapat membacanya."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "Perubahan yang Anda buat mungkin tidak disimpan."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "Halaman lain tidak terpengaruh."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "Nama pengguna"
+
+#. A button that stays on the page without closing it
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "Tetap di Sini"
+
+#: services/webview/src/asks.rs
+msgctxt "page"
+msgid "Leave"
+msgstr "Tinggalkan"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "Diunduh dari {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "Dari {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "File yang didukung"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "Semua file"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "Mesin web berhenti tiba-tiba."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "Halaman ini tidak dapat ditampilkan"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "Situs web ini mengalihkan ke {site}, yang tidak dapat dibuka di sini."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "Cari “{words}” di Web"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "Situs web"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "Mesin browser berhenti tiba-tiba beberapa kali."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "Alamat ini tidak dapat dibuka di sini."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "Buka Tautan di Browser"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "Salin Tautan"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "Simpan Tautan Sebagai…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "Simpan Gambar Sebagai…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "Salin Gambar"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "Tidak Ada Tebakan"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "Pelajari Ejaan"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "Abaikan Ejaan"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "Pilih teks yang ingin Anda olah dengan Alat Penulisan."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "Tidak ada teks yang dipilih"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "Salin Teks Baru"
+
+#~ msgid "Leave"
+#~ msgstr "Keluar"

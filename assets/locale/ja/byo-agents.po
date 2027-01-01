@@ -1,0 +1,587 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "新規セッション…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "同じフォルダーで新規セッション"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "以前のセッションを表示"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "ファイルを添付…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "リストから取り除く"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "最後の回答をコピー"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "会話をコピー"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "画像またはファイルをペースト"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "セッションを検索…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "セッション"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "待機中のセッションへ移動"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "次のセッション"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "前のセッション"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "末尾までスクロール"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "エージェント"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "エージェントを追加…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "レジストリから追加…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "エージェントを管理"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "思考を表示"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "エージェント"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "新規セッション"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{folder}の{agent}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "以前のセッション"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "操作を待っています"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "作業中…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "起動中…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "サインインが必要"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "終了済み"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr "完了"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "以前の内容を表示"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "セッションを開始"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Claude CodeやCodexなどのエージェントが、フォルダー内のファイルで作業します。"
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "エージェントの完了後に{count}件を送信します。次：{first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "{name}へのメッセージ。@でファイルを追加"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "ファイルを添付"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used} / {total}"
+
+#. Sends the message as soon as the agent has finished what it is doing
+#: apps/agents/src/draw.rs
+msgctxt "button"
+msgid "Queue"
+msgstr "キューに追加"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "エージェントを追加"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "レジストリから追加"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "リンクを開く"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name}がダウンロードされます。"
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "または{command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name}はインストールされていません。"
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "エージェントを選択"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "エージェントは、このフォルダーのファイルの読み取りと変更、プログラムの実行ができます。"
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "簡易情報"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "開始"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "エージェント"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name}が待機しています。ブラウザのウィンドウが開いた場合は、そこで続けてください。"
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name}が自らサインインを処理し、必要な情報を保管します。このアプリにパスワードや鍵が渡ることはありません。"
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "このエージェントはサインイン方法を示していません。サインインするには、ターミナルで一度実行してください。"
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "引数なし"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "ターミナルで：{command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "ターミナルで：{command}（{variables}を設定）"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "標準入出力でAgent Client Protocolに対応する任意のプログラムを追加できます。コマンドはプログラムのウェブサイトで確認してください。"
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "コマンド（例：my-agent --acp）"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "環境変数（例：NAME=value）、1行に1つ"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "レジストリから…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Agent Client Protocolのレジストリにあるエージェントです。第三者が作成したもので、BYO/OSによる審査は受けていません。起動時にダウンロードされます。"
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "リストを読み込み中…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "リストを読み込めません：{error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "起動時にダウンロード"
+
+#. The state of an agent, which is a program
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "インストール済み"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "未インストール"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "このリンクはエージェントが書いたものです。リンク先："
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "このリンクはエージェントが書いたものです。ウェブサイトではないため、コピーだけができます："
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "エージェントサービスが動作していません"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "フォルダーを選択"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "このフォルダーはありません"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "操作を完了できませんでした"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "エージェントサービスから応答がありませんでした。"
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "エージェントが使うフォルダーを選択"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "最後に使用"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "新規セッション"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "エージェント"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "エージェントの思考を表示"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "エージェントの完了時と待機時に通知"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "セッションが表示されていない場合のみ"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "ほか{count}行"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "この画像を表示できません（{kind}）"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "新規、{count}行"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "{number}行目"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "ほか{count}行はここに表示されていません"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "ターミナルの出力はもう利用できません"
+
+#: apps/agents/src/stage.rs
+msgctxt "process"
+msgid "Finished"
+msgstr "終了しました"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "状態{code}で終了"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "シグナル{signal}で終了"
+
+#. The state of a step that hasn’t begun yet
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "待機中"
+
+#. The state of a command or tool of an agent
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "実行中"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "失敗"
+
+#. Someone has stopped this step
+#: apps/agents/src/stage.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "停止しました"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "何らかの操作"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "{name}を使用"
+
+#. What the agent has thought before it answered
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "思考"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "（{seconds}秒）"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "（{minutes}分）"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "このセッションは終了しています"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "このセッションはまだ始まっていません"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "{name}を起動中…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "インストールされていない場合は先にダウンロードされるため、時間がかかることがあります。"
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "{name}を停止中…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name}が回答を待っています"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name}が作業中…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "続けるには{name}にサインインしてください"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "再起動"
+
+#. The steps that an agent is going to take. A noun
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "計画"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "計画、{done} / {total}完了"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "{name}にコマンドの実行を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "{name}に読み取りを許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "{name}に変更を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "{name}に削除を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "{name}に移動を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "{name}に検索を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "{name}にコードの実行を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "{name}にネットワークへのアクセスを許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "{name}に別のモードへの切り替えを許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "{name}にツールの使用を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "{name}にフォルダー外のファイルの読み取りを許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "{name}に、プログラムに許可する操作を制御するファイルの変更を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "{name}にフォルダー外のファイルの変更を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name}から質問があります"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "{name}にウェブサイトを開くことを許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "コマンド"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "エージェントによる説明"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "リンク"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}、{line}行目から"
+
+#. Which lines of a file an agent wants to read
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "行"
+
+#. An environment variable of a program
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "変数"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name}（任意）"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "このセッションの間「{folder}」内で許可"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "このセッションの間ファイルを許可"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "このセッションの間コマンドを許可"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "拒否"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "ブラウザで開く"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "開かない"
+
+#. Questions of the agent that come after this one
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "ほか{count}件"
+
+#~ msgid "Queue"
+#~ msgstr "キューに追加"
+
+#~ msgid "Finished"
+#~ msgstr "完了"
+
+#~ msgid "Stopped"
+#~ msgstr "停止しました"

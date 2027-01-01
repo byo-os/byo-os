@@ -5,6 +5,7 @@
 //! it asks others itself, such as which Wi-Fi networks are around, is up to its own settings.
 
 use crate::geo::Place;
+use byo_kit::tr;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Found {
@@ -27,7 +28,7 @@ pub enum Wanted {
 /// can ask, and a program that was started by another one isn't that.
 #[cfg(not(target_os = "linux"))]
 pub fn find(_goes_on: impl Fn(Found) -> bool) -> Result<(), String> {
-    Err("Your location isn’t available to this app on this system".into())
+    Err(tr!("Your location isn’t available to this app on this system").into())
 }
 
 /// Tell where it is, and again whenever that changes, until `goes_on` says no. This takes a while.
@@ -39,17 +40,17 @@ pub fn find(goes_on: impl Fn(Found) -> bool) -> Result<(), String> {
     let runtime = runtime.map_err(|e| e.to_string())?;
     match runtime.block_on(geoclue::find(goes_on)) {
         Ok(true) => Ok(()),
-        Ok(false) => Err("Your location can’t be determined".into()),
+        Ok(false) => Err(tr!("Your location can’t be determined").into()),
         Err(e) => {
             tracing::info!("no location: {e}");
             let text = e.to_string();
             let is_denied = text.contains("AccessDenied") || text.contains("not authorized");
             Err(match is_denied {
-                true => "This app isn’t allowed to use your location".into(),
-                false => {
+                true => tr!("This app isn’t allowed to use your location").into(),
+                false => tr!(
                     "Finding your location requires GeoClue, which isn’t installed or isn’t working"
-                        .into()
-                }
+                )
+                .into(),
             })
         }
     }

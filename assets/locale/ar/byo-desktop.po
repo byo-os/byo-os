@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "حول هذه الصورة"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "الصورة التالية"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "الاحتفاظ بهذه الصورة"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "عدم الإظهار مجددًا"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "نافذة ملفات جديدة"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "ضغط"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "نسخ كمسار"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "نقل العنصر إلى هنا"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "المجموعات"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "زيادة حجم الأيقونات"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "تقليل حجم الأيقونات"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "حجم الأيقونات الافتراضي"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "إظهار الملفات المخفية"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "يدوي"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "تاريخ التعديل"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "تاريخ آخر فتح"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "تاريخ الإضافة"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "تاريخ الإنشاء"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "العلامات"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "التطبيق"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "تغيير خلفية الشاشة…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "المجلد الرئيسي"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "إظهار صفحة الويب"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "إظهار الترخيص"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "لا يمكن فتح الملفات لأن byo-apps لا يعمل"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "الصور من الإنترنت غير متوفرة"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "حُفظت الصورة في مجلد الصور"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "لا يوجد تطبيق مثبت يمكنه فتح هذا الملف"

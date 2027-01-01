@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "New Moon"
+msgstr "अमावस्या"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Crescent"
+msgstr "बढ़ता अर्धचंद्र"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "First Quarter"
+msgstr "पहली चौथाई"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Gibbous"
+msgstr "बढ़ता कुबड़ा चाँद"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full Moon"
+msgstr "पूर्णिमा"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Gibbous"
+msgstr "घटता कुबड़ा चाँद"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Last Quarter"
+msgstr "आख़िरी चौथाई"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Crescent"
+msgstr "घटता अर्धचंद्र"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "{share} illuminated"
+msgstr "{share} प्रकाशित"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full moon in {count} day"
+msgid_plural "Full moon in {count} days"
+msgstr[0] "{count} दिन में पूर्णिमा"
+msgstr[1] "{count} दिन में पूर्णिमा"
+
+#: services/widgets/tiny/src/photo.rs
+msgid "No Photos"
+msgstr "कोई तस्वीर नहीं"
+
+#. Counts down a time and then rings
+#: services/widgets/tiny/src/timer.rs
+msgid "Timer"
+msgstr "टाइमर"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "The timer for {count} minute has ended."
+msgid_plural "The timer for {count} minutes has ended."
+msgstr[0] "{count} मिनट का टाइमर पूरा हो गया।"
+msgstr[1] "{count} मिनट का टाइमर पूरा हो गया।"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Time’s Up"
+msgstr "समय पूरा हुआ"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Start Again"
+msgstr "फिर से शुरू करें"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Button {number, number}"
+msgstr "बटन {number, number}"
+
+#: services/widgets/tiny/src/timer.rs
+msgctxt "minutes"
+msgid "min"
+msgstr "मिनट"
+
+#: services/widgets/tiny/src/word.rs
+msgid "WORD OF THE DAY"
+msgstr "आज का शब्द"
+
+#: services/widgets/tiny/src/word.rs
+msgid "Get a dictionary in the app Dictionary to see what it means."
+msgstr "इसका अर्थ देखने के लिए शब्दकोश ऐप में कोई शब्दकोश पाएँ।"

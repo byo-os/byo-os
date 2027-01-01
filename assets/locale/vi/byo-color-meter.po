@@ -1,0 +1,173 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Text"
+msgstr "Sao chép màu dưới dạng văn bản"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Image"
+msgstr "Sao chép màu dưới dạng hình ảnh"
+
+#: apps/color-meter/src/draw.rs
+msgid "Clear Held Colors"
+msgstr "Xóa các màu đã giữ"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "menu"
+msgid "Color"
+msgstr "Màu"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold Color"
+msgstr "Giữ màu"
+
+#: apps/color-meter/src/draw.rs
+msgid "Show Colors"
+msgstr "Hiển thị màu"
+
+#: apps/color-meter/src/draw.rs
+msgid "Contrast"
+msgstr "Độ tương phản"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Position"
+msgstr "Khóa vị trí"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock X"
+msgstr "Khóa X"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Y"
+msgstr "Khóa Y"
+
+#: apps/color-meter/src/draw.rs
+msgid "Larger Aperture"
+msgstr "Vùng lấy mẫu lớn hơn"
+
+#: apps/color-meter/src/draw.rs
+msgid "Smaller Aperture"
+msgstr "Vùng lấy mẫu nhỏ hơn"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hex"
+msgstr "Hex"
+
+#: apps/color-meter/src/draw.rs
+msgid "0 to 1"
+msgstr "0 đến 1"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Color Meter"
+msgstr "Máy đo màu"
+
+#: apps/color-meter/src/draw.rs
+msgid "Area around the pointer"
+msgstr "Vùng quanh con trỏ"
+
+#. The button that keeps the color that is shown, while the pointer moves on
+#: apps/color-meter/src/draw.rs
+msgid "Hold"
+msgstr "Giữ"
+
+#: apps/color-meter/src/draw.rs
+msgid "1 pixel"
+msgstr "1 điểm ảnh"
+
+#: apps/color-meter/src/draw.rs
+msgid "{side} × {side} pixels"
+msgstr "{side} × {side} điểm ảnh"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "size"
+msgid "Aperture"
+msgstr "Vùng lấy mẫu"
+
+#: apps/color-meter/src/draw.rs
+msgid "Format"
+msgstr "Định dạng"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Colors"
+msgstr "Màu"
+
+#: apps/color-meter/src/draw.rs
+msgid "Choose Hold to keep a color"
+msgstr "Chọn Giữ để giữ lại một màu"
+
+#: apps/color-meter/src/draw.rs
+msgid "Press Space to hold a color"
+msgstr "Nhấn phím cách để giữ một màu"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color"
+msgstr "Sao chép màu"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold two colors to compare their contrast"
+msgstr "Giữ hai màu để so sánh độ tương phản của chúng"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Background"
+msgstr "Nền"
+
+#: apps/color-meter/src/draw.rs
+msgid "Swap Colors"
+msgstr "Hoán đổi màu"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen is locked"
+msgstr "Màn hình đang khóa"
+
+#: apps/color-meter/src/main.rs
+msgid "No permission to view the screen"
+msgstr "Không có quyền xem màn hình"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen can’t be read"
+msgstr "Không thể đọc màn hình"
+
+#: apps/color-meter/src/main.rs
+msgid "Screen colors aren’t available"
+msgstr "Màu trên màn hình không khả dụng"
+
+#: apps/color-meter/src/main.rs
+msgid "{x}, {y} (locked)"
+msgstr "{x}, {y} (đã khóa)"
+
+#: apps/color-meter/src/main.rs
+msgid "{x} (locked), {y}"
+msgstr "{x} (đã khóa), {y}"
+
+#: apps/color-meter/src/notation.rs
+msgid "Excellent for text"
+msgstr "Rất tốt cho văn bản"
+
+#: apps/color-meter/src/notation.rs
+msgid "Good for text"
+msgstr "Tốt cho văn bản"
+
+#: apps/color-meter/src/notation.rs
+msgid "Large text only"
+msgstr "Chỉ cho văn bản lớn"
+
+#: apps/color-meter/src/notation.rs
+msgid "Too low for text"
+msgstr "Quá thấp cho văn bản"
+
+#~ msgid "Aperture"
+#~ msgstr "Vùng lấy mẫu"

@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/reach/src/service.rs
+msgid "Controlling “{name}”"
+msgstr "Styr ”{name}”"
+
+#. {keys} is a keyboard shortcut
+#: services/reach/src/service.rs
+msgid "{keys} to stop"
+msgstr "{keys} för att stoppa"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is controlling this device"
+msgstr "”{device}” styr den här enheten"
+
+#: services/reach/src/service.rs
+msgid "Unknown Device"
+msgstr "Okänd enhet"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is using the pointer and keyboard."
+msgstr "”{device}” använder pekaren och tangentbordet."
+
+#: services/reach/src/service.rs
+msgid "{person} is using the pointer and keyboard with “{device}”."
+msgstr "{person} använder pekaren och tangentbordet med ”{device}”."
+
+#: services/reach/src/service.rs
+msgid "Trackpad"
+msgstr "Styrplatta"
+
+#: services/reach/src/service.rs
+msgid "This device is being controlled"
+msgstr "Den här enheten styrs"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is playing sound here"
+msgstr "”{device}” spelar upp ljud här"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is using the microphone"
+msgstr "”{device}” använder mikrofonen"
+
+#: services/reach/src/sound/mod.rs
+msgid "This device isn’t known."
+msgstr "Enheten är inte känd."
+
+#: services/reach/src/sound/mod.rs
+msgid "Too many devices are connected for sound."
+msgstr "För många enheter är anslutna för ljud."
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound may use a lot of data, and this network is metered."
+msgstr "Ljud kan använda mycket data, och nätverket kan medföra datatrafikkostnader."
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound isn’t playing on “{name}”"
+msgstr "Ljudet spelas inte upp på ”{name}”"
+
+#: services/reach/src/sound/mod.rs
+msgid "The microphone of “{name}” isn’t available"
+msgstr "Mikrofonen på ”{name}” är inte tillgänglig"
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire couldn’t be started."
+msgstr "PipeWire kunde inte startas."
+
+#: services/reach/src/sound/mod.rs
+msgid "It was stopped there."
+msgstr "Det stoppades där."
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire can’t send sound to other devices, here or there."
+msgstr "PipeWire kan inte skicka ljud till andra enheter, här eller där."
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire has ended."
+msgstr "PipeWire har avslutats."
+
+#: services/reach/src/sound/mod.rs
+msgid "The connection was lost."
+msgstr "Anslutningen bröts."
+
+#: services/reach/src/sound/mod.rs
+msgid "Allow “{name}” to use the microphone?"
+msgstr "Vill du tillåta att ”{name}” använder mikrofonen?"
+
+#: services/reach/src/sound/mod.rs
+msgid "It hears everything around this device until you stop it in the menu bar."
+msgstr "Den hör allt runt den här enheten tills du stoppar det i menyraden."
+
+#: services/reach/src/sound/run.rs
+msgid "Sound can only be shared between computers with Linux."
+msgstr "Ljud kan bara delas mellan datorer med Linux."
+
+#: services/reach/src/sound/run.rs
+msgid "Sharing sound needs PipeWire, which isn’t installed."
+msgstr "PipeWire krävs för att dela ljud, men är inte installerat."

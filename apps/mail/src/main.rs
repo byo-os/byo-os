@@ -27,6 +27,7 @@ use byo_kit::props::{get, has, number};
 use byo_kit::ranges;
 use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::{tr, trn};
 use jiff::Zoned;
 
 use compose::Composer;
@@ -179,6 +180,40 @@ struct Drag {
     mails: Vec<String>,
 }
 
+/// What has happened to messages
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Done {
+    Deleted,
+    Archived,
+    Moved,
+    Junk,
+    Inbox,
+}
+
+impl Done {
+    fn said(self, count: usize) -> String {
+        match self {
+            Self::Deleted => trn!("Deleted {count} message", "Deleted {count} messages", count),
+            Self::Archived => trn!(
+                "Archived {count} message",
+                "Archived {count} messages",
+                count
+            ),
+            Self::Moved => trn!("Moved {count} message", "Moved {count} messages", count),
+            Self::Junk => trn!(
+                "Moved {count} message to Junk",
+                "Moved {count} messages to Junk",
+                count
+            ),
+            Self::Inbox => trn!(
+                "Moved {count} message to Inbox",
+                "Moved {count} messages to Inbox",
+                count
+            ),
+        }
+    }
+}
+
 /// What was asked for
 enum Asked {
     List,
@@ -190,8 +225,8 @@ enum Asked {
     Message(String),
     /// What the servers have found
     Search(u64),
-    /// A change, and what to say when it is done, with `{}` for what it was about
-    Change(&'static str),
+    /// A change, and what to say when it is done
+    Change(Done),
     Undo,
     /// A file to open
     File,
@@ -305,10 +340,16 @@ impl Mail {
         out.batch(|em| {
             em.observe_many(&["mail", "mail-account", "mail-folder", "contacts", "opener"])?;
             em.observe_many(&["writing-tools"])?;
-            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Mail", &settings::CARDS);
+        byo_kit::formats::observe(&out);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Mail"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         Self {
             out,
@@ -434,11 +475,11 @@ impl Mail {
     fn tell(&self, summary: &str, body: &str) {
         let body = match body {
             // Nobody has answered.
-            "unhandled" => "The mail service isn’t running, or Mail isn’t allowed to use it.",
+            "unhandled" => tr!("The mail service isn’t running, or Mail isn’t allowed to use it."),
             body => body,
         };
         let note = [
-            val("app", "Mail"),
+            val("app", tr!("Mail")),
             val("app-id", APP),
             val("summary", summary),
             val("body", body),
@@ -729,8 +770,10 @@ impl Mail {
             Asked::Continue => match words::split(props, "ids").into_iter().next() {
                 Some(id) => self.open_message(id),
                 None => self.tell(
-                    "The message isn’t here yet",
-                    "Mail on this device may not have received it, or doesn’t have the account.",
+                    tr!("The message isn’t here yet"),
+                    tr!(
+                        "Mail on this device may not have received it, or doesn’t have the account."
+                    ),
                 ),
             },
             Asked::Summaries => self.lines.extend(Line::read_all(props)),
@@ -747,13 +790,8 @@ impl Mail {
             Asked::Change(what) => {
                 let count = number(props, "count").unwrap_or(0.0) as usize;
                 if count > 0 {
-                    let count = match count {
-                        1 => "1 message".to_owned(),
-                        _ => format!("{count} messages"),
-                    };
-                    let text = what.replace("{}", &count);
                     self.toast = Some(Toast {
-                        text,
+                        text: what.said(count),
                         draft: None,
                         until: Instant::now() + TOAST,
                     });
@@ -808,32 +846,34 @@ impl Mail {
                     self.finds = Finds::Here;
                     self.load();
                 }
-                self.tell("Couldn’t search on the server", error);
+                self.tell(tr!("Couldn’t search on the server"), error);
             }
             Asked::Open => {
                 let error = match error {
                     "unhandled" => {
-                        "No app can open this item, or Mail isn’t allowed to open other apps."
+                        tr!("No app can open this item, or Mail isn’t allowed to open other apps.")
                     }
                     error => error,
                 };
-                self.tell("This item couldn’t be opened", error);
+                self.tell(tr!("This item couldn’t be opened"), error);
             }
             Asked::Summary => {
                 let why = match error {
                     "cancelled" | "empty" => return,
-                    "too-long" => "It’s too long.",
-                    "off" => "Writing tools are turned off in Settings.",
+                    "too-long" => tr!("It’s too long."),
+                    "off" => tr!("Writing tools are turned off in Settings."),
                     _ => {
-                        "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+                        tr!(
+                            "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+                        )
                     }
                 };
-                self.tell("The message couldn’t be summarized", why);
+                self.tell(tr!("The message couldn’t be summarized"), why);
             }
-            Asked::File => self.tell("The attachment couldn’t be opened", error),
-            Asked::Saved => self.tell("The attachment couldn’t be saved", error),
+            Asked::File => self.tell(tr!("The attachment couldn’t be opened"), error),
+            Asked::Saved => self.tell(tr!("The attachment couldn’t be saved"), error),
             Asked::Attach(window) => {
-                self.tell("The file couldn’t be attached", error);
+                self.tell(tr!("The file couldn’t be attached"), error);
                 self.reload_files(window);
             }
             Asked::Draft(id) => self.lost_draft(&id, error),
@@ -841,7 +881,7 @@ impl Mail {
             Asked::PutDraft(window) => self.not_kept(window, error),
             Asked::Dropped(_, drag) => self.page(|page| page.message("dropped", &drag, &[])),
             Asked::Setup(number, what) => self.set_up_failed(number, what, error, props),
-            _ => self.tell("The action couldn’t be completed", error),
+            _ => self.tell(tr!("The action couldn’t be completed"), error),
         }
         self.draw();
     }
@@ -1121,7 +1161,7 @@ impl Mail {
     }
 
     /// Put what is chosen somewhere else.
-    fn put_away(&mut self, kind: &str, more: Option<Prop>, what: &'static str) -> bool {
+    fn put_away(&mut self, kind: &str, more: Option<Prop>, what: Done) -> bool {
         if self.chosen.is_empty() && self.open.is_none() {
             return false;
         }
@@ -1160,7 +1200,7 @@ impl Mail {
         let is_done = match action {
             "delete" if is_usual => {
                 let props = self.about();
-                self.ask("delete", &props, Asked::Change("Deleted {}"));
+                self.ask("delete", &props, Asked::Change(Done::Deleted));
                 is_away = true;
                 true
             }
@@ -1168,7 +1208,7 @@ impl Mail {
             "archive" if draw::can(self, "archive") => {
                 let mut props = self.about();
                 props.push(val("role", "archive"));
-                self.ask("move", &props, Asked::Change("Archived {}"));
+                self.ask("move", &props, Asked::Change(Done::Archived));
                 is_away = true;
                 true
             }
@@ -1209,14 +1249,15 @@ impl Mail {
         if matches!(self.role(), "trash" | "junk") {
             let mut props = self.about();
             props.push(flag("forever"));
-            let what = match self.chosen.len() {
-                1 => "this message".to_owned(),
-                count => format!("these {count} messages"),
-            };
-            self.ask_first(Sheet::Forever(props, what));
+            let title = trn!(
+                "Delete this message?",
+                "Delete these {count} messages?",
+                self.chosen.len()
+            );
+            self.ask_first(Sheet::Forever(props, title));
             return true;
         }
-        self.put_away("delete", None, "Deleted {}")
+        self.put_away("delete", None, Done::Deleted)
     }
 
     fn mark(&mut self, name: &str, is_on: bool) -> bool {
@@ -1265,7 +1306,7 @@ impl Mail {
                 draw::link(url, &mut page);
                 self.measure(fitting::What::Link, draw::SHEET, 230.0, &page);
             }
-            Sheet::Forever(_, what) => self.page(|page| draw::forever(what, page)),
+            Sheet::Forever(_, title) => self.page(|page| draw::forever(title, page)),
         }
         self.sheet = Some(sheet);
     }
@@ -1321,7 +1362,10 @@ impl Mail {
         }
         match words::is_safe(url) {
             true => self.ask_first(Sheet::Link(url.to_owned())),
-            false => self.tell("This link can’t be opened", "It doesn’t lead to a website."),
+            false => self.tell(
+                tr!("This link can’t be opened"),
+                tr!("It doesn’t lead to a website."),
+            ),
         }
     }
 
@@ -1329,8 +1373,8 @@ impl Mail {
         match self.opener.clone() {
             Some(opener) => _ = self.ask_who(&opener, "open", props, Asked::Open),
             None => self.tell(
-                "This item couldn’t be opened",
-                "The service that opens files and links isn’t running.",
+                tr!("This item couldn’t be opened"),
+                tr!("The service that opens files and links isn’t running."),
             ),
         }
     }
@@ -1349,7 +1393,7 @@ impl Mail {
                 };
                 props.extend([val("mode", "save"), val("name", &*file.name)]);
             }
-            None => props.extend([val("mode", "folder"), val("accept", "Save Here")]),
+            None => props.extend([val("mode", "folder"), val("accept", tr!("Save Here"))]),
         }
         self.saving = file;
         self.page(|page| page.put("file-dialog", "save", &props));
@@ -1387,7 +1431,7 @@ impl Mail {
         let drag = format!("drag{}", self.next);
         let title = match &self.chosen[..] {
             [id] => self.line(id).map_or(String::new(), |l| l.subject.clone()),
-            all => format!("{} messages", all.len()),
+            all => trn!("{count} message", "{count} messages", all.len()),
         };
         self.page(|page| draw::dragged(&drag, &title, seat, page));
         self.drag = Some(Drag {
@@ -1439,7 +1483,7 @@ impl Mail {
         (self.action, self.over) = (None, None);
         self.end_drag();
         if let Some((_, folder)) = target {
-            self.put_away("move", Some(val("to", folder)), "Moved {}");
+            self.put_away("move", Some(val("to", folder)), Done::Moved);
         }
         self.draw();
     }
@@ -1460,7 +1504,8 @@ impl Mail {
                     .parse()
                     .ok()
                     .and_then(|at: usize| self.targets().get(at).map(|f| f.id.clone()));
-                return at.is_some_and(|id| self.put_away("move", Some(val("to", id)), "Moved {}"));
+                return at
+                    .is_some_and(|id| self.put_away("move", Some(val("to", id)), Done::Moved));
             }
             Some(("account", at)) => {
                 let id = at
@@ -1481,7 +1526,7 @@ impl Mail {
                     }
                     Some("offline") => {
                         let why = self.account(id).map_or(String::new(), |a| a.error.clone());
-                        self.tell("Can’t connect to the server", &why);
+                        self.tell(tr!("Can’t connect to the server"), &why);
                         self.ask("sync", &[val("account", id)], Asked::Other);
                     }
                     _ => self.set_up(Some(id.to_owned())),
@@ -1534,12 +1579,14 @@ impl Mail {
             "close" => self.close(),
             "undo" => self.undo(),
             "delete" => return self.delete(),
-            "archive" => return self.put_away("move", Some(val("role", "archive")), "Archived {}"),
+            "archive" => {
+                return self.put_away("move", Some(val("role", "archive")), Done::Archived);
+            }
             "junk" => {
-                return self.put_away("move", Some(val("role", "junk")), "Moved {} to Junk");
+                return self.put_away("move", Some(val("role", "junk")), Done::Junk);
             }
             "notjunk" => {
-                return self.put_away("move", Some(val("role", "inbox")), "Moved {} to Inbox");
+                return self.put_away("move", Some(val("role", "inbox")), Done::Inbox);
             }
             "read" => {
                 let is_read = self.is_read();
@@ -1557,7 +1604,11 @@ impl Mail {
                 let count = self.folder(id).map_or(0, |f| f.total);
                 self.ask_first(Sheet::Forever(
                     props,
-                    format!("all {count} messages in this folder"),
+                    trn!(
+                        "Delete the message in this folder?",
+                        "Delete all {count} messages in this folder?",
+                        count
+                    ),
                 ));
             }
             "pictures" | "plain" | "details" => {

@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::formats;
 use byo_kit::out::{lines, val};
 use byo_kit::props::get;
+use byo_kit::tr;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum Kind {
@@ -37,11 +38,11 @@ impl Kind {
     /// What several of them are called
     pub fn label(self) -> &'static str {
         match self {
-            Self::Text => "Text",
-            Self::Link => "Links",
-            Self::Color => "Colors",
-            Self::Picture => "Images",
-            Self::Files => "Files",
+            Self::Text => tr!("Text"),
+            Self::Link => tr!("Links"),
+            Self::Color => tr!("Colors"),
+            Self::Picture => tr!("Images"),
+            Self::Files => tr!("Files"),
         }
     }
 

@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "Також: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "Псевдонім"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "Компанія"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "Відділ"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "Посада"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "День народження: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "День народження має бути у форматі 1985-04-12 або --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "Це зображення завелике."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "Цей файл не є підтримуваним зображенням."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Контакти"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "Контакту не існує."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "У цього контакту немає фото."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "Не вдалося прочитати фото."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "Немає адресної книги, яку можна змінювати."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "Виберіть принаймні два контакти для об’єднання."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "Групи не існує."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "Файлу не існує."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "Адресної книги не існує."

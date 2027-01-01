@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "स्माइली और भावनाएँ"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "लोग और शरीर"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "जानवर और प्रकृति"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "खाना-पीना"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "यात्रा और जगहें"
+
+#. A group of emoji, such as sports and games
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "गतिविधियाँ"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "वस्तुएँ"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "चिह्न और संकेत"
+
+#. A group of emoji: flags of countries
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "झंडे"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "तीर"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "गणित"
+
+#: services/characters/src/categories.rs
+msgctxt "characters"
+msgid "Currency"
+msgstr "मुद्रा चिह्न"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "विराम चिह्न"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "संख्याएँ"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "अक्षर जैसे चिह्न"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "आकृतियाँ"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "तारे और सजावट"
+
+#. A category of characters, such as ⌘
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "तकनीकी"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "रेखाएँ और ब्लॉक"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "गेम"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "ब्रेल"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "ध्वन्यात्मक"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "जुड़ने वाले उच्चारण चिह्न"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "स्पेस और अदृश्य वर्ण"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "हाल में उपयोग किए गए"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "आम चिह्न"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "कंट्रोल वर्ण"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "निजी उपयोग"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "सरोगेट (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "ग़ैर-वर्ण"
+
+#. There is no character with this number in Unicode
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "अनिर्धारित"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "बड़ा अक्षर"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "छोटा अक्षर"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "टाइटलकेस अक्षर"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "मॉडिफ़ायर अक्षर"
+
+#. A kind of character, such as in an alphabet
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "अक्षर"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "बिना जगह वाला चिह्न"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "जगह वाला चिह्न"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "घेरने वाला चिह्न"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "अंक"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "अक्षर संख्या"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "अन्य संख्या"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "जोड़ने वाला विराम चिह्न"
+
+#. A kind of character, such as –
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "डैश"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "शुरुआती कोष्ठक"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "अंतिम कोष्ठक"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "शुरुआती उद्धरण चिह्न"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "अंतिम उद्धरण चिह्न"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "गणित चिह्न"
+
+#: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "मुद्रा चिह्न"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "मॉडिफ़ायर चिह्न"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "चिह्न"
+
+#. The category of characters such as the space between words
+#: services/characters/src/details.rs
+msgctxt "characters"
+msgid "Space"
+msgstr "स्पेस"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "पंक्ति विभाजक"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "अनुच्छेद विभाजक"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "फ़ॉर्मैट वर्ण"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "इमोजी: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "वर्ण"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "“वर्ण मानचित्र” में खोलें"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "पीला"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "हल्का"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "मध्यम हल्का"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "मध्यम"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "मध्यम गहरा"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "गहरा"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "आपके पसंदीदा यहाँ दिखते हैं"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "आपके उपयोग किए गए वर्ण यहाँ दिखते हैं"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "पसंदीदा से हटाएँ"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "पसंदीदा में जोड़ें"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "त्वचा का रंग"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "ब्लॉक में दिखाएँ"
+
+#~ msgid "Currency"
+#~ msgstr "मुद्रा"
+
+#~ msgid "Space"
+#~ msgstr "स्पेस"

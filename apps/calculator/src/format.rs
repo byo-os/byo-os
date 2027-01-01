@@ -6,6 +6,7 @@ use crate::expression::{
 };
 use crate::functions::Angle;
 use crate::word::{Base, Word};
+use byo_kit::tr;
 
 const SUPERSCRIPTS: [char; 10] = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
 
@@ -665,8 +666,9 @@ fn without_groups(text: &str, point: char) -> Option<String> {
 
 pub fn angle_name(angle: Angle) -> &'static str {
     match angle {
-        Angle::Degrees => "Deg",
-        Angle::Radians => "Rad",
+        // Translators: The unit of angles, on a key with space for about four letters
+        Angle::Degrees => tr!("Deg"),
+        Angle::Radians => tr!("Rad"),
     }
 }
 

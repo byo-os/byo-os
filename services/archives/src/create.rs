@@ -17,6 +17,7 @@ use crate::formats::{MAX_ENTRIES, Stoppable, too_many};
 use crate::job::Job;
 use crate::names::alternatives;
 use crate::trouble::{Result, Trouble};
+use byo_kit::tr;
 
 pub const ZIP: &str = "application/zip";
 pub const TAR: &str = "application/x-compressed-tar";
@@ -103,9 +104,9 @@ pub fn items(
 /// Make an archive at `to`, where nothing may be yet.
 pub fn create(paths: &[PathBuf], to: &Path, kind: &str, job: &mut Job) -> Result {
     if !matches!(kind, ZIP | TAR) {
-        return Err(Trouble::unsupported(
-            "Archives of this type can’t be created",
-        ));
+        return Err(Trouble::unsupported(tr!(
+            "Archives of this type can’t be created"
+        )));
     }
     let mut file = File::create_new(to)?;
     let result = fill(paths, &mut file, to, kind, job);

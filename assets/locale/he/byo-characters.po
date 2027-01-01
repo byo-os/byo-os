@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "סמיילי ורגשות"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "אנשים וגוף"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "בעלי חיים וטבע"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "אוכל ושתייה"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "נסיעות ומקומות"
+
+#. A group of emoji, such as sports and games
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "פעילויות"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "חפצים"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "סמלים וסימנים"
+
+#. A group of emoji: flags of countries
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "דגלים"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "חצים"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "מתמטיקה"
+
+#: services/characters/src/categories.rs
+msgctxt "characters"
+msgid "Currency"
+msgstr "סמלי מטבע"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "פיסוק"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "מספרים"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "סמלים דמויי אותיות"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "צורות"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "כוכבים ועיטורים"
+
+#. A category of characters, such as ⌘
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "טכניים"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "קווים ובלוקים"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "משחקים"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "ברייל"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "פונטיקה"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "סימני הטעמה משולבים"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "רווחים ותווים בלתי נראים"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "בשימוש לאחרונה"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "סמלים נפוצים"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "תו בקרה"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "שימוש פרטי"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "תו פונדקאי (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "לא תו"
+
+#. There is no character with this number in Unicode
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "לא מוקצה"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "אות רישית"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "אות קטנה"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "אות רישית לכותרות"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "אות מאפיינת"
+
+#. A kind of character, such as in an alphabet
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "אות"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "סימן ללא רווח"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "סימן עם רווח"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "סימן מקיף"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "ספרה"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "מספר באותיות"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "מספר אחר"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "סימן פיסוק מחבר"
+
+#. A kind of character, such as –
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "קו מפריד"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "סוגר פותח"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "סוגר סוגר"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "מירכאה פותחת"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "מירכאה סוגרת"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "סמל מתמטי"
+
+#: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "סמל מטבע"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "סמל מאפיין"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "סמל"
+
+#. The category of characters such as the space between words
+#: services/characters/src/details.rs
+msgctxt "characters"
+msgid "Space"
+msgstr "רווח"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "מפריד שורות"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "מפריד פסקאות"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "תו עיצוב"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "אמוג׳י: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "תווים"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "פתיחה במפת התווים"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "צהוב"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "בהיר"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "בהיר בינוני"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "בינוני"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "כהה בינוני"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "כהה"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "המועדפים שלכם מופיעים כאן"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "תווים שתשתמשו בהם יופיעו כאן"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "הסרה מהמועדפים"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "הוספה למועדפים"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "גוון עור"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "הצגה בבלוק"
+
+#~ msgid "Currency"
+#~ msgstr "מטבעות"
+
+#~ msgid "Space"
+#~ msgstr "רווח"

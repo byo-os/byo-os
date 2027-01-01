@@ -8,6 +8,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, shorten};
 use byo_kit::props::{get, has};
 use byo_kit::web::Fetch;
+use byo_kit::{tr, tr_later, tr_now};
 
 use super::{AGENT, APP, App};
 use crate::feeds::Choice;
@@ -18,6 +19,7 @@ const BODY: &str = "add-body";
 const FIELD: &str = "add-field";
 
 /// Some that many people like, for a start. These are only names here: nothing is asked before one of them is added.
+// Not translated, as these are names
 const IDEAS: [(&str, &str); 6] = [
     ("BBC News", "https://feeds.bbci.co.uk/news/rss.xml"),
     ("LWN.net", "https://lwn.net/headlines/rss"),
@@ -28,7 +30,7 @@ const IDEAS: [(&str, &str); 6] = [
 ];
 
 const AGREE: &str =
-    "The website will be asked for new articles regularly, and sees your IP address.";
+    tr_later!("The website will be asked for new articles regularly, and sees your IP address.");
 
 /// What the sheet shows
 pub struct Adding {
@@ -44,7 +46,7 @@ pub struct Adding {
 impl Adding {
     fn draw(&self, page: &mut Page) {
         let window = [
-            val("title", "Add Feed"),
+            val("title", tr!("Add Feed")),
             val("app-id", APP),
             val("parent", "w"),
             val("width", "440"),
@@ -56,13 +58,13 @@ impl Adding {
         let body = byo_kit::page::sheet("keydown");
         page.put_with("app-window", WINDOW, &window, |page| {
             let actions = Actions::new()
-                .cancel("add-cancel", "Cancel")
-                .confirm("add-ok", "Add");
-            let dialog = Dialog::new("add-dialog", "Add a feed", actions).fills();
+                .cancel("add-cancel", tr!("Cancel"))
+                .confirm("add-ok", tr!("Add"));
+            let dialog = Dialog::new("add-dialog", tr!("Add a feed"), actions).fills();
             let inside = |page: &mut Page| {
                 let field = [
                     val("placeholder", "example.org"),
-                    val("aria-label", "Address of a website or feed"),
+                    val("aria-label", tr!("Address of a website or feed")),
                     val("value", &*self.typed),
                     val("spelling", "off"),
                     val("events", "input,change"),
@@ -70,13 +72,13 @@ impl Adding {
                 ];
                 page.text(
                     "add-text",
-                    "Enter the address of a website or feed.",
+                    tr!("Enter the address of a website or feed."),
                     "text-sm text-fg w-full",
                 );
                 page.put("text-field", FIELD, &field);
                 let (note, class) = match (self.asked, self.note) {
-                    (Some(_), _) => ("Looking for feeds…", "text-fg-muted"),
-                    (None, "") => (AGREE, "text-fg-muted"),
+                    (Some(_), _) => (tr!("Looking for feeds…"), "text-fg-muted"),
+                    (None, "") => (tr_now!(AGREE), "text-fg-muted"),
                     (None, note) => (note, "text-danger"),
                 };
                 page.text("add-note", note, &format!("text-xs w-full {class}"));
@@ -97,7 +99,7 @@ impl Adding {
                 page,
                 |page| {
                     let props = [
-                        val("label", "Add"),
+                        val("label", tr!("Add")),
                         val("size", "sm"),
                         val("class", "shrink-0"),
                     ];
@@ -106,13 +108,13 @@ impl Adding {
             );
         };
         if self.links.is_empty() {
-            form::card("add-ideas", "Suggestions", page, |page| {
+            form::card("add-ideas", tr!("Suggestions"), page, |page| {
                 for (i, (name, url)) in IDEAS.iter().enumerate() {
                     row(&format!("add-idea-{i}"), name, address::short(url), page);
                 }
             });
         } else {
-            form::card("add-links", "Feeds of this website", page, |page| {
+            form::card("add-links", tr!("Feeds of this website"), page, |page| {
                 for (i, link) in self.links.iter().enumerate() {
                     let short = address::short(&link.url);
                     let name = if link.title.is_empty() {

@@ -11,6 +11,7 @@ use base64::engine::general_purpose::STANDARD as BASE64;
 use byo::Prop;
 use byo_kit::out::{base64, flag, val};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -423,10 +424,12 @@ impl Settings {
         }
         flips.at.clear();
         flips.stopped = now + HOUR;
-        let text = format!(
-            "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+        let text = tr!(
+            "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now.",
+            key,
+            name
         );
-        self.tell("A setting isn’t synchronized", &text, cx);
+        self.tell(tr!("A setting isn’t synchronized"), &text, cx);
         true
     }
 
@@ -1130,8 +1133,8 @@ impl Settings {
         } else {
             self.keep_own(cx);
             let text =
-                "The settings of this computer couldn’t be backed up, so nothing was changed.";
-            self.tell("Can’t use the settings of another device", text, cx);
+                tr!("The settings of this computer couldn’t be backed up, so nothing was changed.");
+            self.tell(tr!("Can’t use the settings of another device"), text, cx);
         }
         self.is_changed = true;
         self.go_on(cx);
@@ -1185,7 +1188,7 @@ impl Settings {
         self.untell(cx);
         let id = format!("s{}", cx.number());
         let props = [
-            val("app", "Devices"),
+            val("app", tr!("Devices")),
             val("icon", "sf:gearshape.2 fd:preferences-system"),
             val("summary", title),
             val("body", text),
@@ -1208,17 +1211,19 @@ impl Settings {
         let own = cx.open(Feature::Settings).len();
         // If all others differ, it is ours. With only one other, nobody can say which.
         if self.clocks.len() > 1 && self.clocks.len() == own {
-            return Some("The clock of this computer isn’t right".into());
+            return Some(tr!("The clock of this computer isn’t right").into());
         }
-        let is_ahead = if *difference > 0 {
-            "ahead of"
-        } else {
-            "behind"
-        };
         let device = cx.name(device);
-        Some(format!(
-            "The clock of “{device}” is {is_ahead} that of this computer"
-        ))
+        Some(match *difference > 0 {
+            true => tr!(
+                "The clock of “{device}” is ahead of that of this computer",
+                device
+            ),
+            false => tr!(
+                "The clock of “{device}” is behind that of this computer",
+                device
+            ),
+        })
     }
 
     fn show(&mut self, cx: &mut Cx) {
@@ -1238,17 +1243,17 @@ impl Settings {
             if state == "joining" {
                 let from = cx.name(&self.stored.from);
                 let status = match cx.is_open(&self.stored.from, Feature::Settings) {
-                    true => format!("Getting settings of “{from}”"),
-                    false => format!("Waiting for “{from}”"),
+                    true => tr!("Getting settings of “{from}”", from),
+                    false => tr!("Waiting for “{from}”", from),
                 };
                 props.push(val("status", status));
             } else if !self.held.is_empty() {
                 props.push(val(
                     "status",
-                    "Large pictures are waiting for a network that isn’t metered",
+                    tr!("Large pictures are waiting for a network that isn’t metered"),
                 ));
             } else if self.download.is_some() {
-                props.push(val("status", "Getting pictures of other devices"));
+                props.push(val("status", tr!("Getting pictures of other devices")));
             }
             props.extend(self.problem(cx).map(|p| val("problem", p)));
         }

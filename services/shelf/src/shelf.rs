@@ -11,6 +11,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::{get, has, number};
+use byo_kit::{tr, trn};
 
 use crate::draw;
 use crate::kept::{FILES, Kept, Taken, list_in, types_of, wanted};
@@ -132,17 +133,18 @@ fn local(id: &str) -> &str {
 fn kind_of(types: &[String]) -> &'static str {
     let has = |wanted| mime::choose(types, wanted).is_some();
     if has(FILES) {
-        "Files"
+        tr!("Files")
     } else if has("image/*") {
-        "Image"
+        tr!("Image")
     } else if has("application/x-color") {
-        "Color"
+        tr!("Color")
     } else if has("text/vcard") {
-        "Contact"
+        tr!("Contact")
     } else if has(TEXT) || has("text/*") {
-        "Text"
+        tr!("Text")
     } else {
-        "Item"
+        // Translators: Something on the shelf, if nobody knows what kind of thing it is
+        tr!("Item")
     }
 }
 
@@ -179,6 +181,7 @@ impl Shelf {
             em.observe_many(&["appearance"])?;
             settings::wishes().try_for_each(|(id, props)| em.upsert("setting", &id, &props))
         });
+        byo_kit::formats::observe(&self.out);
         self.page(draw::frame);
         self.listen();
     }
@@ -501,7 +504,10 @@ impl Shelf {
         };
         let (types, name) = match on {
             On::Item(_) => (shown.types.join(","), shown.name.clone()),
-            On::All => (FILES.to_owned(), format!("{} items", items.len())),
+            On::All => (
+                FILES.to_owned(),
+                trn!("{count} item", "{count} items", items.len()),
+            ),
         };
         let mut drag = vec![
             val("types", types),
@@ -759,7 +765,11 @@ impl Shelf {
 
     pub fn input(&mut self, commands: Vec<Command>, now: Instant) {
         self.now = now;
+        let is_new = byo_kit::formats::is_new(&commands);
         commands.into_iter().for_each(|c| self.command(c));
+        if is_new {
+            self.draw();
+        }
     }
 
     /// Do what it is time for. Returns how long to wait until there is more.
@@ -800,7 +810,7 @@ fn name_of(kept: &Kept) -> Option<String> {
     match &paths[..] {
         [] => {}
         [path] => return Some(path.file_name()?.to_string_lossy().into_owned()),
-        all => return Some(format!("{} files", all.len())),
+        all => return Some(trn!("{count} file", "{count} files", all.len())),
     }
     let text = kept.text(TEXT)?;
     let line = text.lines().map(str::trim).find(|l| !l.is_empty())?;

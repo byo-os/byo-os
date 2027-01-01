@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "Tên khác: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "Biệt danh"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "Công ty"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "Phòng ban"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "Chức danh"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "Sinh nhật: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "Ngày sinh phải có dạng 1985-04-12 hoặc --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "Hình ảnh này quá lớn."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "Tệp này không phải là hình ảnh được hỗ trợ."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Danh bạ"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "Liên hệ không tồn tại."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "Liên hệ này không có ảnh."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "Không thể đọc ảnh."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "Không có sổ địa chỉ nào có thể thay đổi."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "Chọn ít nhất hai liên hệ để hợp nhất."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "Nhóm không tồn tại."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "Tệp không tồn tại."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "Sổ địa chỉ không tồn tại."

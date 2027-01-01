@@ -1,0 +1,335 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "履歴"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "フレーズ"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "翻訳"
+
+#: apps/translate/src/draw.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "翻訳"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "言語を入れ替える"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "翻訳をコピー"
+
+#. Adds this to the favorites, or removes it
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "お気に入り"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "履歴から削除"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "履歴を消去…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "作文ツールの設定…"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "翻訳"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "翻訳エディター"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "表示"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language}（検出）"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "言語を検出"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "翻訳元"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "翻訳先"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "テキストを入力"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "翻訳"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "読み上げを停止"
+
+#. A button that reads the text aloud
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "読み上げる"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "お気に入りから取り除く"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "お気に入りに追加"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "翻訳中…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "翻訳するには、作文ツールのプロバイダーを選択してください。"
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "翻訳するテキストは{who}に送信されます。"
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "このモデルはこのコンピューターにありません。"
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "「設定」を開く…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "翻訳を利用できません。"
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "ファイルではありません。"
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "1 MBを超えています。"
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "標準テキストではありません。"
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "「{name}」を開けません：{reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "履歴を消去しますか？"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "お気に入りは残ります。"
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "履歴を消去"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: apps/translate/src/words.rs
+msgctxt "phrases"
+msgid "Basics"
+msgstr "基本"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "こんにちは。"
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "さようなら。"
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "お願いします。"
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "どうもありがとうございます。"
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "すみません。"
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "ごめんなさい。"
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "わかりません。"
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "日本語を話せますか？"
+
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "もう一度、もう少しゆっくり言っていただけますか？"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "移動"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "駅はどこですか？"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "空港へはどう行けばいいですか？"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "中心街までの切符をください。"
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "次のバスはいつ出ますか？"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "この住所までお願いします。"
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "道に迷いました。助けていただけますか？"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "食べ物と飲み物"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "2名ですが、席はありますか？"
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "メニューを見せていただけますか？"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "ナッツアレルギーがあります。"
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "肉は食べません。"
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "お水を1杯ください。"
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "お会計をお願いします。"
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "買い物"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "これはいくらですか？"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "カードで払えますか？"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "もっと大きいサイズはありますか？"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "見ているだけです。ありがとうございます。"
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "宿泊"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "予約しています。"
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "今夜泊まれる部屋はありますか？"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "朝食は何時ですか？"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "Wi-Fiのパスワードは何ですか？"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "緊急時"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "助けて！"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "救急車を呼んでください。"
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "医者に診てもらいたいです。"
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "一番近い薬局はどこですか？"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "かばんを盗まれました。"
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "警察を呼んでください。"
+
+#~ msgid "Basics"
+#~ msgstr "基本"

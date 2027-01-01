@@ -1,0 +1,210 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "{name}にサインインしていません。「エージェント」で{name}にサインインしてください。"
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name}は別のバージョンのプロトコルを使用しています。"
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name}がこの操作を拒否しました。"
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "回答が長すぎます。"
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name}が完了前に停止しました。"
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "{name}はインストールされていません。"
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "エージェントが終了しました。"
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "{name}の処理に時間がかかりすぎました。"
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "下に挿入"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "変更内容を入力"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "作業中…"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "誤りは見つかりませんでした"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "回答が空です"
+
+#. The verb: has mistakes in a text corrected
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "校正"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "書き直す"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "簡潔にする"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "親しみやすくする"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "ビジネス向けにする"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "要約"
+
+#: services/assistant/src/prompts.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "翻訳"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "変更内容を入力"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "このモデルは、このコンピューターではなくOllama（ollama.com）のサーバーで実行されます。"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "テキストは{name}を使い、{company}またはそこで設定したプロバイダーのアカウントで送信されます。"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "テキストは{name}に設定されているプロバイダーに送信されます。"
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name}はこのコンピューターで動作しますが、モデルと設定によってはテキストをほかの会社に送信することがあります。"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "テキストは暗号化された接続で送信されます。"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "テキストは暗号化されずに送信されるため、ネットワーク内のほかの人に読み取られる可能性があります。"
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name}が応答していません。"
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "{name}がこのコンピューターで動作していないか、サーバーがオフになっています。"
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "このコンピューターの{name}にはモデルがありません。先に{name}でモデルをダウンロードしてください。"
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "モデル「{wanted}」は{name}で利用できません。「設定」で別のモデルを選択してください。"
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "設定によっては、テキストをほかの会社に送信することがあります。"
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "このコンピューターで動作します。"
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "このコンピューターにはまだモデルがありません。"
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "テキストは{name}に設定されているプロバイダーに送信されます。"
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "テキストは{name}に送信されます。"
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "サーバーにはキーが必要ですが、まだ対応していません。"
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "サーバーの応答の状態：{status}。"
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "curlが必要ですが、インストールされていません。"
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "回答が空でした。"
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "作文ツールはオフになっています。"
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "翻訳するテキストは{name}に送信されます。"
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "これにより、作文ツールを選択したときのテキストの送信も許可されます。"
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "作文ツールは、選択したテキストを{name}に送信します。何も選択していない場合は、入力欄のすべてのテキストを送信します。"
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "テキストは、作文ツールを選択したときか、翻訳したときだけ送信されます。"
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "テキストをこのコンピューターにとどめるには、OllamaやLM Studioなどのアプリのモデルを選択してください。"
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "{name}にテキストを送信しますか？"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "テキストを送信"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "このコンピューターの{name}を使用"
+
+#~ msgid "Translate"
+#~ msgstr "翻訳"

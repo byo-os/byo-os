@@ -6,6 +6,7 @@ use std::fmt::Write;
 use byo::Prop;
 use byo::tree::ObjectTree;
 use byo_kit::weather::{Weather, degrees};
+use byo_kit::{formats, tr};
 
 use crate::draw::{Look, Part, quote};
 use crate::{is, text};
@@ -90,22 +91,24 @@ pub fn card(forecast: &Forecast, tree: &ObjectTree, look: &Look) -> Part {
     } else {
         let _ = writeln!(
             inside,
-            "+text wx-wait content=\"Loading…\" class=\"text-sm py-2 {}\"",
+            "+text wx-wait content={} class=\"text-sm py-2 {}\"",
+            quote(tr!("Loading…")),
             look.faint
         );
     }
     let service = tree.objects_of_type("weather").pop();
     let credit = service.map_or("", |w| text(w, "credit"));
     let commands = format!(
-        "+view wx class=\"flex flex-col p-3 ml-10 pointer-events-auto {}\" {{
+        "+view wx class=\"flex flex-col p-3 ms-10 pointer-events-auto {}\" {{
             {inside}
             +view wx-line class=\"w-full h-px my-1.5 skin-separator\"
             +view wx-foot class=\"w-full flex flex-col gap-1.5\" {{
                 +text wx-credit content={} class=\"text-xs px-1 {}\"
-                +button wx-app label=\"Open Weather\" size=sm variant=ghost events=press }} }}",
+                +button wx-app label={} size=sm variant=ghost events=press }} }}",
         look.card,
         quote(credit),
-        look.faint
+        look.faint,
+        quote(tr!("Open Weather"))
     );
     Part::new("wx", commands)
 }
@@ -113,13 +116,14 @@ pub fn card(forecast: &Forecast, tree: &ObjectTree, look: &Look) -> Part {
 fn now(weather: &Weather, look: &Look, out: &mut String) {
     let Some(now) = &weather.now else { return };
     let today = weather.days.first();
-    let range = today.map(|d| format!("Low {}, high {}", degrees(d.low), degrees(d.high)));
+    let range = today.map(|d| {
+        let (low, high) = (degrees(d.low), degrees(d.high));
+        // Translators: The lowest and highest temperature of a day
+        tr!("Low {low}, high {high}", low, high)
+    });
     // Nobody should think that this is new.
     let old = weather.checked.filter(|_| weather.state != "ok");
-    let old = old.map(|t| {
-        t.strftime(&byo_kit::formats::shown("Updated %H:%M, %-d %b"))
-            .to_string()
-    });
+    let old = old.map(|t| tr!("Updated {time}", time = formats::time(t, "%H:%M, %-d %b")));
     let _ = writeln!(
         out,
         "+view wx-now class=\"w-full flex flex-row items-center gap-3 px-1\" {{
@@ -151,12 +155,7 @@ fn hours(weather: &Weather, look: &Look, out: &mut String) {
                 +text wx-time-{i} content={} class=\"text-xs {}\"
                 +icon wx-icon-{i} name={} size=24
                 +text wx-t-{i} content={} class=\"text-sm {}\" }}",
-            quote(
-                &hour
-                    .time
-                    .strftime(&byo_kit::formats::shown("%H:%M"))
-                    .to_string()
-            ),
+            quote(&formats::time(hour.time, "%H:%M")),
             look.faint,
             quote(&hour.icon),
             quote(&degrees(hour.temperature)),

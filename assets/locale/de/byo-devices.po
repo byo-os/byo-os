@@ -1,0 +1,1060 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can’t be checked on this computer"
+msgstr "auf diesem Computer können Passwörter nicht überprüft werden"
+
+#: services/devices/src/main.rs
+msgid "there can’t be any connections: {error}"
+msgstr "Verbindungen sind nicht möglich: {error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "führe das mit sudo als die Person aus, der das Konto gehört"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "der Dienst für verbundene Geräte antwortet nicht: {error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "der Dienst für verbundene Geräte wurde beendet"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "Es gibt kein Gerät mit dieser ID oder diesem Namen, das darauf wartet, oder es gibt mehrere. Verwende die ID."
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "Das ist nicht erlaubt. Verwende ein Terminal direkt an diesem Computer, nicht über das Netzwerk, und überprüfe das Passwort."
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "Ein Fehler ist aufgetreten."
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "kein Gerät angegeben"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "{count} Gerät fehlgeschlagen"
+msgstr[1] "{count} Geräte fehlgeschlagen"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "Das Gerät erlaubt dir das nicht, oder es gibt keines mit dieser ID oder diesem Namen, oder mehrere."
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "Diese Aufgabe gibt es nicht, oder sie benötigt die ID einer App."
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "Das Gerät ist nicht verbunden."
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "Wähle zuerst in den Einstellungen eine Passphrase für den Fernzugriff."
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "Das Gerät ist mit etwas anderem beschäftigt."
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "Niemand hat die Passphrase eingegeben."
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "Die Verbindung wurde getrennt."
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "Das Gerät wurde als verloren gemeldet."
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "Es dauert zu lange."
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "Das hat nicht funktioniert."
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "byo-devices läuft für diese Person nicht."
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "Das Passwort kann nur in einem Terminal eingegeben werden."
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "Ein anderes deiner Geräte hat das getan. Dieses kann wieder hinzugefügt werden."
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "Dieses Gerät wurde abgemeldet"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "Es gehörte zum alten Wiederherstellungsschlüssel. Wähle ein neues Passwort."
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "Wiederherstellung mit einem Passwort ist deaktiviert"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "Jemand mit einem der Geräte des Kontos hat es abgelehnt."
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "Du erhältst keinen Zugang zum Konto"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "Deine anderen Geräte müssen einzeln wieder beitreten. Dem muss auf jedem von ihnen jemand zustimmen."
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "Du hast wieder Zugang zu deinem Konto"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "„{name}“ braucht Hilfe, um wieder Zugang zu erhalten"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "Rufe an. Wenn du sicher bist, dass es wirklich diese Person ist, gib die Ziffern ein, die sie dir nennt."
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "„{name}“ braucht keine Hilfe"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "Jemand an einem der Geräte dieser Person hat es abgelehnt, daher hat das neue nichts erhalten."
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "„{device}“ versucht, wieder Zugang zu deinem Konto zu erhalten"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "Wenn du das nicht bist, lehne es ab."
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "Melde dich darauf ab und füge es wie ein neues Gerät wieder hinzu."
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "Dieses Gerät kann deinem Konto nicht wieder beitreten"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "Dieses Gerät ist deinem Konto wieder beigetreten"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "Es erhält nichts von diesem Gerät. Wähle ein neues Passwort für dein Konto, falls es eines hatte, und überprüfe deine Geräte."
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "Das andere Gerät wurde abgelehnt"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "Wenn du alle deine Geräte verlierst und dein Konto wiederherstellst, kann das neue Gerät deine Backups hier sofort lesen."
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "Wenn du alle deine Geräte verlierst und dein Konto wiederherstellst, kann das neue Gerät deine Backups hier nach {count} Tag lesen."
+msgstr[1] "Wenn du alle deine Geräte verlierst und dein Konto wiederherstellst, kann das neue Gerät deine Backups hier nach {count} Tagen lesen."
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "Jemand muss ein wiederhergestelltes Konto hier bestätigen, bevor es deine Backups lesen kann."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "„{name}“ hat geändert, was nach der Wiederherstellung des Kontos möglich ist"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "Es hat dein Konto wiederhergestellt."
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "Es hat dein Konto wiederhergestellt. Es kann deine Backups hier in {count} Tag lesen, wenn keines deiner Geräte ablehnt."
+msgstr[1] "Es hat dein Konto wiederhergestellt. Es kann deine Backups hier in {count} Tagen lesen, wenn keines deiner Geräte ablehnt."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "„{name}“ möchte deine Backups lesen"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "Das wiederhergestellte Konto kann deine Backups nicht lesen"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "Jemand hat das auf „{name}“ abgelehnt."
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "Dieses Gerät wurde nicht für ein Kind eingerichtet"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "Die Familie hat nicht geantwortet. Versuche es erneut."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "Du bist in deiner Familie kein Kind mehr"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "Das Konto gehört jetzt dir allein."
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "Jemand"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "„{by}“ möchte deine Rolle in „{name}“ ändern"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "„{by}“ hat dich zu „{name}“ eingeladen"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "Nimm an oder lehne ab."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "Du bist nicht mehr in „{name}“"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "Ein Kind"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "„{child}“ möchte sich mit „{about}“ verbinden"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "„{child}“ möchte „{about}“ beitreten"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "„{child}“ möchte „{name}“ verlassen"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "„{child}“ hat um etwas gebeten"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "Erlaube es oder lehne es ab."
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "Ein Erwachsener hat erlaubt, worum du gebeten hast: „{what}“"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "Ein Erwachsener hat nicht erlaubt, worum du gebeten hast: „{what}“"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "Versuche es jetzt erneut."
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "Grenzen für „{child}“ ändern?"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "Sie gelten in allen Familien, in denen ihr beide seid."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "Ändern"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "„{group}“ als Kind beitreten?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "Erwachsene darin entscheiden dann, mit wem du dich verbinden und welchen Gruppen du beitreten oder welche du verlassen darfst. Sie können dir auch helfen, wieder Zugang zu deinem Konto zu erhalten."
+
+#. The button to become a member of a group
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "Beitreten"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "„{person}“ aus „{group}“ entfernen?"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "Die Person verliert, was die Gruppe auf den Geräten ihrer Mitglieder verwenden darf."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "„{person}“ in „{group}“ zum Organisator machen?"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "Organisatoren können alle einladen und entfernen und ihre Rollen ändern."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "„{person}“ in „{group}“ zum Administrator machen?"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "Administratoren können Zugriff erhalten, um die Geräte von Mitgliedern zu verwalten, die es erlauben."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "„{person}“ in „{group}“ zum Erwachsenen machen?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "Erwachsene entscheiden, was Kinder dürfen."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "„{person}“ in „{group}“ zum Kind machen?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "Erwachsene entscheiden, mit wem Kinder sich verbinden dürfen. Die Person muss dem zuerst zustimmen."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "„{person}“ in „{group}“ zum Mitglied machen?"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "Mitglieder können die Gruppe nicht ändern."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "Unbenanntes Gerät"
+
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "„{name}“ kann gerade nicht helfen"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "Du kannst jemand anderen fragen."
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "„{name}“ möchte sich mit dir verbinden"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "Nimm die Anfrage an oder lehne sie ab."
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "Du bist jetzt mit „{name}“ verbunden"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "Administratorzugriff erhalten"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "Administratorzugriff abgelehnt"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "Status angesehen"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "Protokolle angesehen"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "Updates installiert"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "„{about}“ installiert"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "Bildschirm gesperrt"
+
+#. What a person has done: restarted the device
+#: services/devices/src/service/manage.rs
+msgctxt "done"
+msgid "Restarted"
+msgstr "Neu gestartet"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "„{text}“ ausgeführt"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "„{text}“ gedrückt"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "Deine anderen Geräte"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "Administratoren von „{team}“"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {Verwaltung dieses Geräts durch deine anderen Geräte beenden?} team {Verwaltung dieses Geräts durch die Administratoren von „{name}“ beenden?} other {Verwaltung dieses Geräts durch „{name}“ beenden?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "Verwaltung dieses Geräts durch eine Person beenden, die du nicht mehr kennst?"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "Was hier einen Administrator erfordert, ist dann nicht mehr möglich."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "Auch wenn niemand hier ist, können sie es steuern, Apps installieren, seine Protokolle lesen und es neu starten. Skripte können jederzeit seinen Status ansehen und Updates installieren."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "Auch wenn niemand hier ist, können sie es steuern, Apps und Updates installieren, seine Protokolle lesen und es neu starten."
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {Deinen anderen Geräten erlauben, dieses Gerät zu verwalten?} team {Den Administratoren von „{name}“ erlauben, dieses Gerät zu verwalten?} other {„{name}“ erlauben, dieses Gerät zu verwalten?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "Dieses Gerät wird verwaltet"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "Von „{name}“. Du kannst das in „Einstellungen“ > „Hilfe und Verwaltung“ beenden."
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "Für jemanden, der dieses Gerät verwaltet"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "„{device}“ verwalten?"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "{count} Gerät verwalten?"
+msgstr[1] "{count} Geräte verwalten?"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "Die Passphrase ist falsch oder wurde zu oft falsch eingegeben."
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "Das Protokoll von „{name}“ wurde geändert"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "Darin steht, wer dieses Gerät verwaltet hat. Möglicherweise hat dort jemand etwas entfernt."
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "Das Protokoll der Verwaltung dieses Geräts wurde geändert"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "Möglicherweise hat jemand etwas entfernt. Ein neues Protokoll wurde begonnen, und das alte wurde behalten."
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "Darf „{name}“ deine Zwischenablage verwenden?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "Darf „{name}“ dir etwas senden?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "Darf „{name}“ fortsetzen, was du gerade tust?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "Darf „{name}“ deine Mitteilungen sehen?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "Darf „{name}“ dieselben Einstellungen verwenden?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "Darf „{name}“ hier drucken?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "Darf „{name}“ deine geteilten Ordner verwenden?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "Darf „{name}“ einen Ordner mit diesem Gerät synchronisieren?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "Darf „{name}“ die Wiedergabe steuern?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "Darf „{name}“ hier etwas wiedergeben?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "Darf „{name}“ deinen Bildschirm sehen?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "Darf „{name}“ dieses Gerät steuern?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "Darf „{name}“ eine App gemeinsam mit dir verwenden?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "Darf „{name}“ deine Dateien, Apps und dein Terminal verwenden?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "Darf „{name}“ deine Agenten verwenden?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "Darf „{name}“ deine Dateien durchsuchen?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "Darf „{name}“ hier Backups speichern?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "Darf „{name}“ dir Nachrichten senden?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "Darf „{name}“ sehen, wann du online bist?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "Darf „{name}“ dieses Gerät verwenden?"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "Die Bildschirmfreigabe wurde für diese Frage gestoppt."
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "Das ist eines deiner Geräte."
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "Vom Gerät „{device}“."
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "In diesem Netzwerk können Datenkosten anfallen."
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "Dort wurde dein Code eingegeben. Erlaube das nur, wenn du die Person kennst."
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "Erlaube das nur, wenn beide Geräte dieselben Zahlen anzeigen."
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "Gib deine Passphrase für den Fernzugriff ein. Sie wird nicht an das andere Gerät gesendet. Du kannst das auch dort erlauben."
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "„{name}“ von hier aus verwenden?"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "Passphrase"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "Auf dem anderen Gerät fragen"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "Sie wird abgefragt, wenn eines deiner Geräte ein anderes aus der Ferne steuern möchte. Verwende nicht das Passwort deines Kontos."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "Passphrase für den Fernzugriff wählen"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "Passphrase erneut eingeben"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "Passphrase festlegen"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "„{device}“ für „{name}“ einrichten?"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "Einrichten"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "Dieses Gerät für ein Kind von „{name}“ einrichten?"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "Mit „{name}“ verbinden?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "„{device}“ zu deinen Geräten hinzufügen?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "Gerät hinzufügen"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "Beide Geräte müssen dieselben Zahlen anzeigen."
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "Es muss dieselben Zahlen anzeigen. Wenn du gerade kein Gerät hinzufügst, kennt möglicherweise jemand anderes dein Passwort."
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "Zahlen stimmen überein"
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "Zahlen sind verschieden"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "Gib deine Passphrase für den Fernzugriff ein. Was du tust, wird dort protokolliert."
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "Du siehst den Bildschirm des anderen Geräts, bis einer von euch das beendet. Wenn du es auch steuern musst, wird dort zuerst gefragt."
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "„{name}“ helfen?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "Darf „{name}“ Administratoränderungen vornehmen?"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "Damit lässt sich alles drücken, was sonst nur Personen direkt an diesem Gerät können, außer wer Zugang dazu erhält."
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text} Gib das Passwort dieses Computers ein, um fortzufahren."
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "Nur dieses Mal"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "Für diese Sitzung"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "Darf „{name}“ dieses Gerät verwalten?"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "Auch wenn niemand hier ist, können die Administratoren Apps und Updates installieren, die Protokolle lesen und dieses Gerät neu starten."
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "Auch wenn niemand hier ist, können sie es steuern, Apps und Updates installieren, seine Protokolle lesen und es neu starten. Für das Gerät eines Kinds wird das empfohlen."
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "Gehört „{device}“ dir?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "Es kann dann hier alles verwenden, was deine eigenen Geräte verwenden dürfen."
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "Bestätigen"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "Wiederherstellungskit erstellen?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "Wer es hat, erhält Zugang zu deinem Konto."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "Deinem Konto wieder beitreten?"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "Dieses Gerät und das, mit dem das Konto wiederhergestellt wurde, können einander dann wieder verwenden."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "Wieder beitreten"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "Das Konto von {name} wurde auf „{device}“ wiederhergestellt"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "Bis dieses Gerät wieder beitritt, gibt es dem anderen nichts. Wenn du das nicht warst, hat möglicherweise jemand anderes Zugang zu deinem Konto erhalten."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "Wieder beitreten …"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "Das war ich nicht"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "Darf „{name}“ deinem Konto wieder beitreten?"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "Es war im Konto, bevor du es wiederhergestellt hast. Erlaube das nicht, wenn du dieses Gerät verloren hast."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "Dein Konto wurde auf „{name}“ wiederhergestellt. Das Gerät kann deine Backups jetzt lesen, aber nicht ändern. Wenn du das nicht warst, erlaube es nicht."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "Dein Konto wurde auf „{name}“ wiederhergestellt. Das Gerät kann deine Backups in {count} Tag lesen, aber nicht ändern. Wenn du das nicht warst, erlaube es nicht."
+msgstr[1] "Dein Konto wurde auf „{name}“ wiederhergestellt. Das Gerät kann deine Backups in {count} Tagen lesen, aber nicht ändern. Wenn du das nicht warst, erlaube es nicht."
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "„{name}“ möchte deine Backups auf „{there}“ lesen"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "„{device}“ als verlorenes Gerät sperren?"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "Es wird gesperrt, sobald es online ist, und deine anderen Geräte geben ihm nichts, bis du angibst, dass du es gefunden hast."
+
+#. The verb, such as on a button
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "Sperren"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "Hast du „{device}“ gefunden?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "Es kann deine anderen Geräte wieder verwenden."
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "Als gefunden markieren"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "Dein Konto löschen?"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "Alle deine Geräte werden abgemeldet, und was von deinen anderen Geräten dorthin synchronisiert wurde, wird dort gelöscht. Das kann nicht rückgängig gemacht werden."
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "Konto löschen"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "„{device}“ aus deinem Konto entfernen?"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "Es erhält nichts mehr von deinen anderen Geräten, und was dort synchronisiert ist, wird gelöscht."
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "Darf „{name}“ dir helfen, wieder Zugang zu erhalten?"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "Zusammen mit deinem Server oder einer anderen Vertrauensperson wäre damit Zugang zu deinem Konto möglich."
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "Passwort für die Wiederherstellung festlegen?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "Wer es kennt und deine E-Mails lesen kann, erhält Zugang zu deinem Konto, wenn keines deiner Geräte ablehnt."
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "Passwort festlegen"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "Lesen von Backups nach der Wiederherstellung des Kontos erlauben?"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "Wenn du alle deine Geräte verlierst, kann jemand mit Zugang zu deinem Konto diese Backups lesen, wenn die Frist abgelaufen ist und keines deiner Geräte ablehnt."
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "Ändern, wie lange die Wiederherstellung deines Kontos dauert?"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "Bis dahin können deine Geräte ablehnen. Eine kürzere Frist gilt erst nach Ablauf der aktuellen, und deine anderen Geräte werden informiert."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "Passphrase für den Fernzugriff wählen?"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "Damit können deine anderen Geräte dieses aus der Ferne steuern."
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "Die Passphrasen stimmen nicht überein."
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "Das Passwort ist falsch."
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "Jemand sucht dieses Gerät"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "Von „{from}“"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "Das ist das Gerät, das du suchst. {from} lässt es klingeln."
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "Dieses Gerät wurde als verloren gemeldet"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "Falsche Passphrasen für „{device}“"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "Sie kamen von „{device}“. Wenn du das nicht warst, entferne dieses Gerät."
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "„{name}“ wurde zu deinem Konto hinzugefügt"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "Wenn du das nicht warst, entferne es."
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "Jemand gibt an, dein Konto nicht wiederhergestellt zu haben"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "Ein anderes deiner Geräte möchte nicht wieder beitreten. Überprüfe deine Geräte, bevor du es tust."
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "„{device}“ hat einen alten Wiederherstellungsschlüssel verwendet"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "Dieser Schlüssel wurde ersetzt, also hat ihn möglicherweise jemand anderes. Das Gerät erhält nichts von diesem."
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "Das Konto von {name} wurde wiederhergestellt"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "Frage bei {name} nach, ob das seine Richtigkeit hat, und vergleicht die Zahlen erneut."
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} Tag"
+msgstr[1] "{count} Tage"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "Bisher: {old}. Künftig: {new}. Zeit bis zur Änderung: {left}."
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "Jetzt ist es {count} Tag."
+msgstr[1] "Jetzt sind es {count} Tage."
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what} Wenn du das nicht warst, ändere es in den Einstellungen zurück und überprüfe deine Geräte."
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "Ein anderes Gerät"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "„{name}“ hat geändert, wie lange die Wiederherstellung deines Kontos dauert"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "Updates werden installiert"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "„{app}“ wird installiert"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "Es gibt kein Protokoll."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "Es gibt kein Programm für Updates."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "Es gibt kein Programm für Apps."
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "Der Bildschirm kann nicht gesperrt werden."
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program} funktioniert nicht: {error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "Betriebszeit: {duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "{free} von {total} verfügbar"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} Stunde"
+msgstr[1] "{count} Stunden"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} Minute"
+msgstr[1] "{count} Minuten"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "weniger als eine Minute"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "Das System erlaubt es nicht: {error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "Das System antwortet nicht."
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "Dieser Computer kann nicht aus der Ferne neu gestartet werden."
+
+#~ msgid "Restarted"
+#~ msgstr "Neu gestartet"
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "auf diesem Computer können Passwörter nicht überprüft werden"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "Verbindungen sind nicht möglich: {error}"

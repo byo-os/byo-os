@@ -21,6 +21,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::routes;
+use byo_kit::{formats, tr, tr_later, tr_now, trc_later, trn};
 
 use content::{Found, Piece};
 use draw::Look;
@@ -151,6 +152,7 @@ pub struct App {
 
 impl App {
     fn new(out: SharedOut, asks: Sender<Ask>, topics: Vec<Topic>, has_man: bool) -> Self {
+        formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["opener"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
@@ -285,36 +287,35 @@ impl App {
 
     /// What is in the toolbar: a title, and something smaller below it
     pub fn title(&self) -> (String, String) {
-        let count = |rows: &[Row], one: &str, many: &str| match rows.len() {
-            1 => format!("1 {one}"),
-            n => format!("{n} {many}"),
-        };
         if self.is_searching {
-            let note = count(self.rows(), "result", "results");
-            return ("Search Results".to_owned(), note);
+            let note = trn!("{count} result", "{count} results", self.rows().len());
+            return (tr!("Search Results").to_owned(), note);
         }
         match self.history.here().map(|v| &v.place) {
             Some(Place::Topic(name)) => {
                 let topic = self.topic(name);
-                let title = topic.map_or("Help", |t| t.title.as_str());
+                let title = topic.map_or(tr!("Help"), |t| t.title.as_str());
                 (title.to_owned(), String::new())
             }
             Some(Place::Part(part)) => {
                 let part = PARTS.iter().find(|(p, ..)| p == part);
-                let title = part.map_or("Manual Pages", |(_, title, _)| *title);
-                (title.to_owned(), count(self.rows(), "page", "pages"))
+                let title = part.map_or(tr!("Manual Pages"), |(_, title, _)| tr_now!(title));
+                (
+                    title.to_owned(),
+                    trn!("{count} page", "{count} pages", self.rows().len()),
+                )
             }
             Some(Place::Page(name)) => {
                 let part = PARTS.iter().find(|(p, ..)| name.section.starts_with(*p));
-                let note = part.map_or("", |(_, title, _)| *title);
+                let note = part.map_or("", |(_, title, _)| tr_now!(title));
                 (name.show(), note.to_owned())
             }
             Some(Place::File(path)) => {
                 let name = path.file_name().unwrap_or_default();
                 (name.to_string_lossy().into_owned(), String::new())
             }
-            Some(Place::NoManual) => ("Manual Pages".to_owned(), String::new()),
-            Some(Place::Nothing) | None => ("Help".to_owned(), String::new()),
+            Some(Place::NoManual) => (tr!("Manual Pages").to_owned(), String::new()),
+            Some(Place::Nothing) | None => (tr!("Help").to_owned(), String::new()),
         }
     }
 
@@ -325,7 +326,7 @@ impl App {
             let topics = topics.filter(move |(_, t)| t.app.is_empty() != is_app);
             topics.map(|(i, _)| Side::Topic(i))
         };
-        for (heading, is_app) in [("Basics", false), ("Apps", true)] {
+        for (heading, is_app) in [(tr_later!("Basics"), false), (tr_later!("Apps"), true)] {
             let mut topics = topics(is_app).peekable();
             if topics.peek().is_some() {
                 rows.push(Side::Heading(heading));
@@ -337,9 +338,9 @@ impl App {
             .map(|(part, ..)| (*part, self.index.part(*part).count()));
         let parts: Vec<_> = parts.filter(|(_, count)| *count > 0).collect();
         if !self.has_man {
-            rows.extend([Side::Heading("Manual"), Side::NoManual]);
+            rows.extend([Side::Heading(trc_later!("book", "Manual")), Side::NoManual]);
         } else if !parts.is_empty() {
-            rows.push(Side::Heading("Manual"));
+            rows.push(Side::Heading(trc_later!("book", "Manual")));
             rows.extend(
                 parts
                     .into_iter()
@@ -950,6 +951,11 @@ impl App {
                 self.opener = Some(id.to_string());
             }
             Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Upsert { kind, .. } | Command::Patch { kind, .. }
+                if kind == formats::OBSERVED =>
+            {
+                self.draw();
+            }
             _ => {}
         }
     }
@@ -991,9 +997,9 @@ impl App {
             }
             News::Read(_, Err(error)) => {
                 tracing::warn!("can't read a page: {error}");
-                let title = format!("“{}” couldn’t be opened", self.title().0);
+                let title = tr!("“{name}” couldn’t be opened", name = self.title().0);
                 self.shown_stage =
-                    Stage::Nothing(title, "The page may be missing or damaged.".into());
+                    Stage::Nothing(title, tr!("The page may be missing or damaged.").into());
                 self.draw();
             }
         }
@@ -1021,8 +1027,8 @@ impl App {
 }
 
 fn nothing() -> Stage {
-    let note = "Choose a topic from the sidebar, or search for one.";
-    Stage::Nothing("No Help for This Topic".to_owned(), note.to_owned())
+    let note = tr!("Choose a topic from the sidebar, or search for one.");
+    Stage::Nothing(tr!("No Help for This Topic").to_owned(), note.to_owned())
 }
 
 enum Input {

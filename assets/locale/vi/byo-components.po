@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/components/src/look.rs
+msgid "It’s part of your system."
+msgstr "Đây là một phần của hệ thống."
+
+#: services/components/src/look.rs
+msgid "It isn’t installed."
+msgstr "Chưa được cài đặt."
+
+#: services/components/src/look.rs
+msgid "It wasn’t installed by a known package manager."
+msgstr "Mục này không được cài đặt bằng trình quản lý gói đã biết nào."
+
+#: services/components/src/look.rs
+msgid "Other software requires it: {name}."
+msgstr "Phần mềm khác cần mục này: {name}."
+
+#: services/components/src/look.rs
+#: services/components/src/main.rs
+msgid "Run this command in a terminal: {command}"
+msgstr "Chạy lệnh này trong terminal: {command}"
+
+#: services/components/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} mục khác"
+
+#: services/components/src/main.rs
+msgid "The package manager can’t be found."
+msgstr "Không tìm thấy trình quản lý gói."
+
+#: services/components/src/main.rs
+msgid "Removing…"
+msgstr "Đang gỡ bỏ…"
+
+#: services/components/src/main.rs
+msgid "There is no version for this computer."
+msgstr "Không có phiên bản nào cho máy tính này."
+
+#: services/components/src/main.rs
+msgid "It’s used by {app} to {purpose}. You can install it again at any time."
+msgstr "Được {app} dùng để {purpose}. Bạn có thể cài đặt lại bất cứ lúc nào."
+
+#: services/components/src/main.rs
+msgid "This also removes {name}."
+msgstr "Việc này cũng gỡ bỏ {name}."
+
+#: services/components/src/main.rs
+msgid "Packages that were installed with it aren’t removed."
+msgstr "Các gói được cài đặt cùng không bị gỡ bỏ."
+
+#: services/components/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "Gỡ bỏ “{name}”?"
+
+#: services/components/src/main.rs
+msgid "It isn’t one of the components that can be installed here, so you can’t get it back here."
+msgstr "Đây không phải là thành phần có thể cài đặt tại đây nên bạn không thể lấy lại ở đây."
+
+#: services/components/src/main.rs
+msgid "Couldn’t install “{name}”"
+msgstr "Không thể cài đặt “{name}”"
+
+#: services/components/src/main.rs
+msgid "Couldn’t remove “{name}”"
+msgstr "Không thể gỡ bỏ “{name}”"
+
+#: services/components/src/main.rs
+msgid "Wait until the current installation has finished."
+msgstr "Hãy đợi cho đến khi quá trình cài đặt hiện tại hoàn tất."
+
+#: services/components/src/main.rs
+msgid "Removing {name}"
+msgstr "Đang gỡ bỏ {name}"
+
+#: services/components/src/main.rs
+msgid "The program that uses it isn’t running."
+msgstr "Chương trình sử dụng thành phần này không chạy."
+
+#: services/components/src/managers.rs
+msgid "Couldn’t check whether other software requires it: {manager} isn’t responding."
+msgstr "Không thể kiểm tra xem phần mềm khác có cần thành phần này không: {manager} không phản hồi."

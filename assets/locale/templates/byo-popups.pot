@@ -1,0 +1,10 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: services/popups/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr ""

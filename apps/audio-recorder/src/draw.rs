@@ -4,10 +4,12 @@ use byo_capture::sound::PERMISSION;
 use byo_kit::device;
 use byo_kit::empty::Empty;
 use byo_kit::formats;
+use byo_kit::localized::Domain;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
+use byo_kit::{tr, tr_later, trc, trc_later};
 use jiff::tz::TimeZone;
 
 use super::{APP, App, BARS, TYPES};
@@ -25,48 +27,56 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub static MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("record", "New Recording", "Ctrl+N"),
+            ("record", tr_later!("New Recording"), "Ctrl+N"),
             LINE,
-            ("export", "Export…", "Ctrl+Shift+E"),
-            ("share", "Share…", ""),
-            ("show", "Show in Files", "Ctrl+Shift+R"),
+            ("export", tr_later!("Export…"), "Ctrl+Shift+E"),
+            ("share", tr_later!("Share…"), ""),
+            ("show", tr_later!("Show in Files"), "Ctrl+Shift+R"),
             LINE,
-            ("delete", "Move to Trash", "Ctrl+Backspace"),
+            ("delete", tr_later!("Move to Trash"), "Ctrl+Backspace"),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("copy", "Copy", "Ctrl+C"),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
             LINE,
-            ("rename", "Rename", "Ctrl+R"),
-            ("cut", "Trim", "Ctrl+T"),
+            ("rename", tr_later!("Rename"), "Ctrl+R"),
+            // Translators: Cuts off the beginning and end of a recording
+            ("cut", tr_later!("Trim"), "Ctrl+T"),
         ],
     ),
     (
-        "Playback",
+        trc_later!("menu", "Playback"),
         &[
-            ("play", "Play or Pause", "Space"),
-            ("back", "Skip Back 10 Seconds", "Ctrl+Left"),
-            ("forward", "Skip Forward 10 Seconds", "Ctrl+Right"),
-            ("start", "Go to Start", "Ctrl+Up"),
+            ("play", tr_later!("Play or Pause"), "Space"),
+            ("back", tr_later!("Skip Back 10 Seconds"), "Ctrl+Left"),
+            (
+                "forward",
+                tr_later!("Skip Forward 10 Seconds"),
+                "Ctrl+Right",
+            ),
+            ("start", tr_later!("Go to Start"), "Ctrl+Up"),
         ],
     ),
-    ("View", &[("toolbar", "Customize Toolbar…", "")]),
+    (
+        trc_later!("menu", "View"),
+        &[("toolbar", tr_later!("Customize Toolbar…"), "")],
+    ),
 ];
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Audio Recorder"),
+        val("title", tr!("Audio Recorder")),
         val("app-id", APP),
         val("width", "820"),
         val("height", "520"),
@@ -78,7 +88,7 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip",
+            "relative w-full h-full flex-row skin-window-content dir-auto rounded-concentric overflow-clip",
         ),
         val("events", "keydown,resize"),
         flag("focusable"),
@@ -90,7 +100,7 @@ pub fn window(page: &mut Page) {
             let class = "absolute left-0 top-0 w-1 h-1 overflow-clip pointer-events-none";
             page.view("sound", class, |_| ());
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", "Audio Recorder");
+                split::phone_bar(page, "w", tr!("Audio Recorder"));
                 page.view("side-top", "w-full desktop:h-safe-top shrink-0", |_| ());
                 let list = [
                     val("count", "0"),
@@ -171,12 +181,12 @@ fn bar(app: &App) -> Vec<Part> {
     let mut all = Vec::new();
     if app.is_narrow() && app.chosen.is_some() && app.live.is_none() {
         let name = "sf:chevron.left fd:go-previous";
-        all.push(icon("return", name, "Back", false));
+        all.push(icon("return", name, tr!("Back"), false));
     }
     all.push(match app.current().filter(|_| app.live.is_none()) {
         Some(recording) => Part::new("toolbar-item", "title", |id, page| {
             let props = [
-                val("label", "Title"),
+                val("label", tr!("Title")),
                 val("min-width", "90"),
                 flag("flexible"),
                 flag("always"),
@@ -196,14 +206,14 @@ fn bar(app: &App) -> Vec<Part> {
     });
     let is_disabled = app.current().is_none() || app.live.is_some();
     for (name, icons, label) in [
-        ("cut", "sf:scissors fd:edit-cut", "Trim"),
-        ("show", "sf:folder fd:folder", "Show in Files"),
+        ("cut", "sf:scissors fd:edit-cut", tr!("Trim")),
+        ("show", "sf:folder fd:folder", tr!("Show in Files")),
         (
             "export",
             "sf:arrow.up.doc fd:document-export fd:document-save-as",
-            "Export",
+            tr!("Export"),
         ),
-        ("delete", "sf:trash fd:user-trash", "Move to Trash"),
+        ("delete", "sf:trash fd:user-trash", tr!("Move to Trash")),
     ] {
         all.push(icon(name, icons, label, is_disabled));
     }
@@ -214,7 +224,12 @@ fn bar(app: &App) -> Vec<Part> {
 /// Recording, and with what
 fn side(app: &App) -> Vec<Part> {
     let is_live = app.live.is_some();
-    let label = if is_live { "Stop" } else { "Record" };
+    // Translators: A button that starts recording sound
+    let label = if is_live {
+        tr!("Stop")
+    } else {
+        trc!("sound", "Record")
+    };
     let is_done = app.live.as_ref().is_some_and(|l| l.is_done);
     // On a phone, it is where the thumb is, and looks as it does elsewhere.
     let round = Part::new("view", "do-record", |id, page| {
@@ -249,7 +264,7 @@ fn side(app: &App) -> Vec<Part> {
         flag_if(&mut props, "disabled", is_done);
         page.put("button", id, &props);
     });
-    let mut options = String::from("default=Default microphone\n-");
+    let mut options = format!("default={}\n-", tr!("Default microphone"));
     for (i, input) in app.inputs.iter().enumerate() {
         // A line for each
         let name: String = input
@@ -273,9 +288,13 @@ fn side(app: &App) -> Vec<Part> {
         flag_if(&mut props, "disabled", app.live.is_some());
         Part::new("select", id, |id, page| page.put("select", id, &props))
     };
-    let qualities = "voice=Speech (mono, 16-bit)\nmusic=Music (stereo, 24-bit)";
+    let qualities = format!(
+        "voice={}\nmusic={}",
+        tr!("Speech (mono, 16-bit)"),
+        tr!("Music (stereo, 24-bit)")
+    );
     let input = select("input", &options, &chosen);
-    let quality = select("quality", qualities, app.settings.get("quality"));
+    let quality = select("quality", &qualities, app.settings.get("quality"));
     match device::is_phone("w") {
         true => vec![input, quality, round],
         false => vec![record, input, quality],
@@ -286,7 +305,7 @@ fn date(recording: &Recording) -> String {
     let date = jiff::Timestamp::try_from(recording.date);
     let date = date.map(|d| d.to_zoned(TimeZone::system()));
     date.map_or(String::new(), |d| {
-        d.strftime(&formats::shown("%-d %B %Y, %H:%M")).to_string()
+        byo_kit::formats::time(&d, "%-d %B %Y, %H:%M")
     })
 }
 
@@ -374,7 +393,7 @@ fn problem(app: &App) -> Option<Part> {
                     &app.problem,
                     "flex-1 min-w-0 text-sm text-fg",
                 );
-                let hide = [val("label", "OK"), val("size", "sm")];
+                let hide = [val("label", tr!("OK")), val("size", "sm")];
                 page.put("button", "do-hide-problem", &hide);
             });
         })
@@ -383,11 +402,11 @@ fn problem(app: &App) -> Option<Part> {
 
 fn nothing(app: &App) -> Empty {
     let empty = match app.recordings.is_empty() {
-        true => Empty::new("No Recordings").note(match device::is_phone("w") {
-            true => "Press the red button to start. Your recording is saved as you go.",
-            false => "Choose Record to start. Your recording is saved as you go.",
+        true => Empty::new(tr!("No Recordings")).note(match device::is_phone("w") {
+            true => tr!("Press the red button to start. Your recording is saved as you go."),
+            false => tr!("Choose Record to start. Your recording is saved as you go."),
         }),
-        false => Empty::new("No Recording Selected"),
+        false => Empty::new(tr!("No Recording Selected")),
     };
     empty.icon("sf:waveform fd:audio-input-microphone")
 }
@@ -403,13 +422,14 @@ fn live(app: &App) -> Vec<Part> {
     };
     let mut rows: Vec<_> = problem(app).into_iter().collect();
     let state = if live.is_done {
-        "Saving…"
+        tr!("Saving…")
     } else if !live.has_begun {
-        "Waiting for the microphone…"
+        tr!("Waiting for the microphone…")
     } else if live.is_paused {
-        "Paused"
+        tr!("Paused")
     } else {
-        "Recording"
+        // Translators: A recording is being made
+        trc!("state", "Recording")
     };
     rows.push(text("live-state", state, "text-sm text-fg-muted"));
     // It changes all the time, see `heard`.
@@ -428,10 +448,16 @@ fn live(app: &App) -> Vec<Part> {
     }));
     if live.is_silent {
         let text = match cfg!(target_os = "macos") {
-            true => format!("No sound from the microphone. {PERMISSION}"),
-            false => "No sound from the microphone. It may be muted, or another one may be \
+            true => format!(
+                "{} {}",
+                tr!("No sound from the microphone."),
+                Domain("byo-capture").of(PERMISSION)
+            ),
+            false => tr!(
+                "No sound from the microphone. It may be muted, or another one may be \
                       selected."
-                .to_owned(),
+            )
+            .to_owned(),
         };
         rows.push(self::text(
             "live-silent",
@@ -440,12 +466,16 @@ fn live(app: &App) -> Vec<Part> {
         ));
     }
     let is_disabled = !live.has_begun || live.is_done;
-    let hold = if live.is_paused { "Resume" } else { "Pause" };
+    let hold = if live.is_paused {
+        tr!("Resume")
+    } else {
+        tr!("Pause")
+    };
     rows.push(Part::new("view", "live-buttons", |id, page| {
         page.view(id, "flex-row gap-3", |page| {
             button("pause", hold, "default", is_disabled).draw(page);
             // Another one is next to the list, which isn't there in narrow windows.
-            let mut props = vec![val("label", "Done"), val("variant", "primary")];
+            let mut props = vec![val("label", tr!("Done")), val("variant", "primary")];
             flag_if(&mut props, "disabled", live.is_done);
             page.put("button", "do-done", &props);
         });
@@ -513,7 +543,7 @@ fn details(app: &App, recording: &Recording) -> Vec<Part> {
         let props = [
             val(
                 "class",
-                "relative w-full h-32 shrink-0 flex-row items-center gap-[1px] overflow-clip",
+                "relative dir-ltr w-full h-32 shrink-0 flex-row items-center gap-[1px] overflow-clip",
             ),
             val("events", "pointerdown, pointermove, pointerup, resize"),
             val("cursor", "text"),
@@ -528,7 +558,7 @@ fn details(app: &App, recording: &Recording) -> Vec<Part> {
         ),
     };
     rows.push(Part::new("view", "times", |id, page| {
-        page.view(id, "w-full flex-row justify-between", |page| {
+        page.view(id, "dir-ltr w-full flex-row justify-between", |page| {
             let class = "text-xs text-fg-muted tabular-nums";
             page.text("time-left", &left, class);
             page.text("time-right", &right, class);
@@ -547,22 +577,22 @@ fn details(app: &App, recording: &Recording) -> Vec<Part> {
 
 fn player(app: &App) -> Part {
     let (icon, label) = match app.playing.is_playing {
-        true => ("sf:pause.fill fd:media-playback-pause", "Pause"),
-        false => ("sf:play.fill fd:media-playback-start", "Play"),
+        true => ("sf:pause.fill fd:media-playback-pause", tr!("Pause")),
+        false => ("sf:play.fill fd:media-playback-start", tr!("Play")),
     };
     Part::new("button-group", "player", |id, page| {
-        page.put_with("button-group", id, &[], |page| {
+        page.put_with("button-group", id, &[val("class", "dir-ltr")], |page| {
             for (name, icon, label) in [
                 (
                     "back",
                     "sf:gobackward.10 fd:media-seek-backward",
-                    "Skip Back 10 Seconds",
+                    tr!("Skip Back 10 Seconds"),
                 ),
                 ("play", icon, label),
                 (
                     "forward",
                     "sf:goforward.10 fd:media-seek-forward",
-                    "Skip Forward 10 Seconds",
+                    tr!("Skip Forward 10 Seconds"),
                 ),
             ] {
                 let props = [val("icon", icon), val("label", label)];
@@ -578,15 +608,19 @@ fn cutting(app: &App, selection: &Selection) -> Part {
         let class = "w-full flex-row flex-wrap items-center justify-center gap-3";
         page.view(id, class, |page| {
             let note = match is_all {
-                true => "Drag the handles to select the part to keep.".to_owned(),
-                false => format!("{} stay.", exact_time(selection.end - selection.start)),
+                true => tr!("Drag the handles to select the part to keep.").to_owned(),
+                false => tr!(
+                    // Translators: {length} is how much of a recording is kept, such as “0:12.3”.
+                    "{length} stay.",
+                    length = exact_time(selection.end - selection.start)
+                ),
             };
             page.text("cutting-note", &note, "text-sm text-fg-muted");
-            button("cut-cancel", "Cancel", "default", app.is_cutting).draw(page);
+            button("cut-cancel", tr!("Cancel"), "default", app.is_cutting).draw(page);
             let label = if app.is_cutting {
-                "Trimming…"
+                tr!("Trimming…")
             } else {
-                "Trim"
+                tr!("Trim")
             };
             button("cut-done", label, "primary", is_all || app.is_cutting).draw(page);
         });
@@ -678,11 +712,11 @@ fn menus(app: &App) -> Vec<Part> {
         _ => has_one,
     };
     let label = |name: &str, label: &'static str| match name {
-        "record" if app.live.is_some() => "Stop Recording",
+        "record" if app.live.is_some() => trc!("sound", "Stop Recording"),
         "undo" | "redo" => app.history.label(name),
         _ => label,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = label(name, item.label);
         item.standard = match name {

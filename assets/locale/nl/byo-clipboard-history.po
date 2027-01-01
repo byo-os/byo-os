@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "Verwijder niet-vastgezette onderdelen"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "Wis geschiedenis…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "Kopieer als platte tekst"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "Klembord"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "Alle onderdelen"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "De klembordgeschiedenis staat uit. Je kunt die aanzetten in Instellingen."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "Gepauzeerd. Nieuwe onderdelen worden niet toegevoegd."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "De klembordgeschiedenis is niet beschikbaar"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard is niet actief."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "Geen selectie"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "Onderdelen die je kopieert, verschijnen hier. Druk in een willekeurige app op {keys} om ze te plakken."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "Geen onderdelen"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "De klembordgeschiedenis wissen?"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "Alle onderdelen worden verwijderd, ook vastgezette. Dit kan niet ongedaan worden gemaakt."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "Wis geschiedenis"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "Houd klembordgeschiedenis bij"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Als je dit uitzet, wordt de geschiedenis verwijderd, ook vastgezette onderdelen"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "Plak gekozen onderdeel direct"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "Als dit uit staat, wordt het gekozen onderdeel alleen gekopieerd"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "Toetscombinatie"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "Voorbeeld: Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "Limieten"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "Maximumaantal"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "Vastgezette onderdelen tellen niet mee"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "Bewaar"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1 dag"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7 dagen"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30 dagen"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1 jaar"
+
+#. How long what was copied is kept
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "Voor altijd"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "Maximale totale grootte"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "Maximale grootte per onderdeel"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "Neem afbeeldingen op"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "Bewaar geschiedenis op schijf"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "De bestanden zijn niet versleuteld. Als dit uit staat, wordt de geschiedenis verwijderd als je uitlogt."
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "Genegeerde apps"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "App-ID’s, gescheiden door spaties. Wachtwoordbeheerders worden altijd genegeerd."

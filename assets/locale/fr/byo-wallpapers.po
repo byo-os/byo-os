@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr "Collection BYO/OS"
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr "Lieux familiers"
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr "Californie"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr "Exemples d’images"
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr "Déserts"
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr "Espace"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr "Ciel et météo"
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr "Paysages paisibles"
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr "Animaux de caractère"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "Auteur inconnu"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "Image du jour"
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "Paysages"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "Eau"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "Ciel et espace"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "Mammifères"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "Oiseaux"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "Villes"
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr "Architecture"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "Nuit"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "{who} est injoignable"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} est actuellement surchargé. Réessayez plus tard."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} a rejeté la demande. Réessayez demain."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} a envoyé une réponse non valide"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} n’a pas d’autres images adaptées à cet écran"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "Aucune source en ligne n’est sélectionnée"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "L’image n’est plus le fond d’écran"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "Impossible d’enregistrer l’image : {error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr "La source n’est pas connue"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr "L’image n’est plus disponible"
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr "Une autre image a été choisie"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "Image"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title} de {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "Domaine public"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "Artiste inconnu"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "Fleurs"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "Animaux"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "Impressionnisme"
+
+#~ msgid "Space"
+#~ msgstr "Espace"
+
+#~ msgid "Architecture"
+#~ msgstr "Architecture"

@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "Empty Bin"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "Cancelled"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "This location has no Bin"

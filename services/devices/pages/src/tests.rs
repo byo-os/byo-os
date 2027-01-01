@@ -1600,7 +1600,7 @@ fn a_guest_with_a_pass() {
     test.send(&format!(
         "+linked-device devices:tv name=TV kind=tv state=online guest may=\"play print\" services=player until={until}"
     ));
-    test.has(&["title=\"Guest passes\"", "Play, Print", "Until "]);
+    test.has(&["title=\"Guest passes\"", "Play and Print", "Until "]);
 
     // Opened, not entered. Nothing happens by itself, nor with Enter.
     let mut test = Test::ready(Home::Devices);
@@ -2038,7 +2038,7 @@ fn guest_passes() {
         "+link-invite devices:g1 purpose=guest features=\"play print\" text=byo-guest1:abc state=waiting until={}",
         NOW + 9000
     ));
-    test.has(&["+view dp-pair-picture", "Valid until", "Play, Print"]);
+    test.has(&["+view dp-pair-picture", "Valid until", "Play and Print"]);
     test.press("sheet-copy");
     test.has(&["+clipboard ", "secret"]);
     test.press("sheet-cancel");

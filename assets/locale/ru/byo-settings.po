@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr "нет ключа"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr "«{name}» — не таблица"
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr "«{new}» уже существует"
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr "«{domain}» — недопустимое имя домена"
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr "нет папки для настроек"
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr "в файле есть ошибка: {mistake}"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr "«{name}» — недопустимое имя ключа в «{domain}»"
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr "«{key}» — недопустимое имя ключа в «{domain}»"

@@ -1,35 +1,43 @@
 //! What can be set, in the domain `paint`. Files that were open last are there, too, but that isn't something to set.
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
-const QUALITIES: &[(&str, &str)] = &[("75", "Medium"), ("90", "High"), ("100", "Maximum")];
+const QUALITIES: &[(&str, &str)] = &[
+    ("75", tr_later!("quality", "Medium")),
+    ("90", tr_later!("quality", "High")),
+    // Translators: The best quality of a saved image
+    ("100", tr_later!("Maximum")),
+];
 
 pub static CARDS: [Card; 2] = [
     Card {
-        title: "Drawing",
+        // Translators: The activity, not a picture
+        title: tr_later!("Drawing"),
         settings: &[
             setting(
                 "smooth",
                 "true",
-                "Smooth edges",
-                "When off, each pixel has exactly the color you chose",
+                tr_later!("Smooth edges"),
+                tr_later!("When off, each pixel has exactly the color you chose"),
                 Control::Switch,
             ),
             setting(
                 "grid",
                 "false",
-                "Show pixel grid",
-                "At 600% and above",
+                tr_later!("Show pixel grid"),
+                tr_later!("At 600% and above"),
                 Control::Switch,
             ),
         ],
     },
     Card {
-        title: "Saving",
+        // Translators: A heading above settings for how images are saved
+        title: tr_later!("Saving"),
         settings: &[setting(
             "jpeg-quality",
             "90",
-            "JPEG quality",
+            tr_later!("JPEG quality"),
             "",
             Control::Select(QUALITIES),
         )],

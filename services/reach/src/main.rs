@@ -64,6 +64,7 @@ fn main() {
     let now = || start.elapsed().as_millis() as u64;
     let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "reach".into());
     let out = SharedOut::new(io::stdout());
+    byo_kit::formats::observe(&out);
     let mut service = Service::new(out, &client, Box::new(outside), now());
     std::thread::spawn(move || {
         byo_kit::input::read(|c| drop(commands.send(Input::Commands(c))));

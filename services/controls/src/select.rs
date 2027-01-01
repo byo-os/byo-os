@@ -105,7 +105,7 @@ impl Select {
                     .replacen("skin-bubble", "skin-bubble skin-select-bubble", 1),
             };
             return self.with_class(format!(
-                "flex-row items-center gap-group h-tool pl-3.5 pr-3 shrink-0 \
+                "flex-row items-center gap-group h-tool ps-3.5 pe-3 shrink-0 \
                  transition-colors duration-150 {skins} {focus} {}",
                 get("class")
             ));
@@ -117,7 +117,7 @@ impl Select {
         };
         let height = control_height(get("size"));
         let class = format!(
-            "flex-row items-center gap-group {height} pl-field pr-[5px] skin-select {state} \
+            "flex-row items-center gap-group {height} ps-field pe-[5px] skin-select {state} \
              {focus} {}",
             get("class")
         );

@@ -36,7 +36,7 @@ pub struct Report {
 }
 
 impl Report {
-    /// In Markdown
+    /// In Markdown. All of a report is in English, as it is for those who make this.
     pub fn body(&self) -> String {
         let about = &self.about;
         let mut body = match self.kind {

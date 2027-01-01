@@ -7,10 +7,15 @@ use toml_edit::Value;
 
 use crate::domain::{Domain, Path, read_path, show_path};
 use crate::known;
-use crate::value::{Look, count, short};
+use crate::value::{Look, keys, short};
+use byo_kit::{tr, tr_later, tr_now, trn};
 
 /// What the folder is called that everything is in
-pub const ROOT: &str = "Computer";
+const ROOT: &str = tr_later!("Computer");
+
+fn root() -> &'static str {
+    tr_now!(ROOT)
+}
 
 pub type Domains = BTreeMap<String, Domain>;
 
@@ -51,7 +56,7 @@ impl Place {
     /// To paste it somewhere: `appearance.accent`
     pub fn written(&self) -> String {
         match self {
-            Self::Root => ROOT.to_owned(),
+            Self::Root => root().to_owned(),
             Self::Group(name) | Self::Domain(name) => name.clone(),
             Self::Key(domain, path) => format!("{domain}.{}", show_path(path)),
         }
@@ -59,7 +64,7 @@ impl Place {
 
     fn name(&self) -> &str {
         match self {
-            Self::Root => ROOT,
+            Self::Root => root(),
             Self::Group(name) | Self::Domain(name) => name,
             Self::Key(_, path) => path.last().map_or("", String::as_str),
         }
@@ -246,7 +251,7 @@ impl<'a> Tree<'a> {
     /// `Computer › org › byo › Notes › window`
     pub fn address(&self, place: &Place) -> String {
         let trail = self.trail(place);
-        let mut names = vec![ROOT.to_owned()];
+        let mut names = vec![root().to_owned()];
         names.extend(trail.windows(2).map(|two| two[1].name_in(&two[0])));
         names.join(" › ")
     }
@@ -267,7 +272,7 @@ impl<'a> Tree<'a> {
     /// All lines of the tree
     pub fn nodes(&self, open: &HashSet<Place>) -> Vec<Node> {
         let mut all = Vec::new();
-        self.add_nodes(&mut all, Place::Root, ROOT.to_owned(), 0, open);
+        self.add_nodes(&mut all, Place::Root, root().to_owned(), 0, open);
         all
     }
 
@@ -297,7 +302,7 @@ impl<'a> Tree<'a> {
 
     /// What is in a folder: keys, and then the domains
     pub fn lines(&self, place: &Place) -> Vec<Line> {
-        let keys = self.keys(place).into_iter().map(|(name, value, is_own)| {
+        let own = self.keys(place).into_iter().map(|(name, value, is_own)| {
             let look = Look::of(value);
             Line {
                 place: Self::key(place, name),
@@ -313,15 +318,17 @@ impl<'a> Tree<'a> {
             let has_own = |name: &str| self.domains.get(name).is_some_and(|d| d.count() > 0);
             let (kind, text, is_own) = match &inner {
                 Place::Group(group) => {
-                    let text = count(self.inside(group).count(), "domain");
-                    ("Folder", text, self.inside(group).any(has_own))
+                    let number = self.inside(group).count();
+                    let text = trn!("{count} domain", "{count} domains", number);
+                    (tr!("Folder"), text, self.inside(group).any(has_own))
                 }
                 other => {
                     let domain = other.domain().unwrap_or_default();
-                    let keys = self.domains.get(domain).map_or(0, |d| d.entries.len());
+                    let number = self.domains.get(domain).map_or(0, |d| d.entries.len());
                     let about = known::about(domain).map(str::to_owned);
-                    let text = about.unwrap_or_else(|| count(keys, "key"));
-                    ("Domain", text, has_own(domain))
+                    let text = about.unwrap_or_else(|| keys(number));
+                    // Translators: All settings of one app, not an internet domain
+                    (tr!("Domain"), text, has_own(domain))
                 }
             };
             Line {
@@ -333,7 +340,7 @@ impl<'a> Tree<'a> {
                 is_own,
             }
         });
-        keys.chain(domains).collect()
+        own.chain(domains).collect()
     }
 
     /// What someone means with an address: `Computer › dock › edge`, `dock.edge.side` or `dock/edge`
@@ -351,7 +358,7 @@ impl<'a> Tree<'a> {
 
     fn find_parts(&self, parts: &[String]) -> Option<Place> {
         let parts = match parts.split_first() {
-            Some((first, rest)) if first.eq_ignore_ascii_case(ROOT) => rest,
+            Some((first, rest)) if first.eq_ignore_ascii_case(ROOT) || first == root() => rest,
             _ => parts,
         };
         if parts.is_empty() {

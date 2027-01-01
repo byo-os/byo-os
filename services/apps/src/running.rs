@@ -269,10 +269,7 @@ impl Apps {
         if wish.is_plain()
             && let Some(window) = self.window_elsewhere(&wish)
         {
-            let mut actions = app.actions.iter();
-            let new = actions.find(|a| {
-                ["new-window", "NewWindow"].contains(&a.id.as_str()) || a.name == "New Window"
-            });
+            let new = app.actions.iter().find(|a| a.is_new_window);
             wish.action = new.map(|a| a.id.clone());
             // One that has only one window brings it along.
             if let (None, Some(screen)) = (&wish.action, &wish.screen) {

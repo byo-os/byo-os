@@ -29,6 +29,7 @@ use byo_kit::page::{Page, shorten};
 use byo_kit::props::{get, has, number};
 use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::{tr, trn};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
@@ -159,15 +160,22 @@ impl App {
         (lists, store, key): (Lists, Store, Key),
         (zone, now): (TimeZone, i64),
     ) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["opener"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let mut settings = Settings::new(settings::DOMAIN, APP, "Stocks", &settings::CARDS);
+        let mut settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Stocks"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         for source in sources::all() {
             let key = settings::allowed(source.name());
-            settings.offer(key, [(source.host(), "Allowed")], &out);
+            settings.offer(key, [(source.host(), tr!("Allowed"))], &out);
         }
         let shown = lists.items().first().map(Item::id);
         Self {
@@ -256,9 +264,9 @@ impl App {
 
     fn tell(&self, body: &str) {
         let note = [
-            val("app", "Stocks"),
+            val("app", tr!("Stocks")),
             val("app-id", APP),
-            val("summary", "The action couldn’t be completed"),
+            val("summary", tr!("The action couldn’t be completed")),
             val("body", body),
             flag("transient"),
         ];
@@ -269,7 +277,7 @@ impl App {
     fn saved(&mut self, result: io::Result<()>) {
         if let Err(e) = result {
             tracing::error!("can't save: {e}");
-            self.tell("Your changes couldn’t be saved to the disk.");
+            self.tell(tr!("Your changes couldn’t be saved to the disk."));
         }
     }
 
@@ -359,9 +367,9 @@ impl App {
     fn next_try(&self, source: &dyn Source) -> String {
         let hold = self.lines.get(&source.kind()).map_or(0, |l| l.hold);
         match hold > self.now && hold < i64::MAX {
-            true => format!(
-                "Next attempt at {}.",
-                words::time(hold, self.now, &self.zone)
+            true => tr!(
+                "Next attempt at {time}.",
+                time = words::time(hold, self.now, &self.zone)
             ),
             false => String::new(),
         }
@@ -541,7 +549,7 @@ impl App {
         self.fetch();
         self.note = match self.is_asking() {
             true => String::new(),
-            false => "Prices are up to date.".into(),
+            false => tr!("Prices are up to date.").into(),
         };
         self.draw();
     }
@@ -588,14 +596,14 @@ impl App {
             url,
             is_sent: false,
         });
-        self.note = "Searching…".into();
+        self.note = tr!("Searching…").into();
         self.fetch();
         self.draw();
     }
 
     fn note_nothing(&mut self) {
         self.note = match self.found.is_empty() {
-            true => format!("No results for “{}”", self.looked_for),
+            true => tr!("No results for “{text}”", text = self.looked_for),
             false => String::new(),
         };
     }
@@ -726,7 +734,7 @@ impl App {
                 if files::is_key(&key) {
                     return self.set_key(&key);
                 }
-                let note = "Enter the letters and digits of the key you received.";
+                let note = tr!("Enter the letters and digits of the key you received.");
                 let sheet = Sheet::Key { has_one, note };
                 self.page(|page| sheet.draw(page));
                 self.sheet = Some(sheet);
@@ -751,7 +759,7 @@ impl App {
     fn refuse(&mut self) {
         if std::mem::take(&mut self.wants_search) {
             self.typed.trim().clone_into(&mut self.looked_for);
-            self.note = "Nothing was sent.".into();
+            self.note = tr!("Nothing was sent.").into();
         }
         self.close_sheet();
         self.draw();
@@ -849,7 +857,7 @@ impl App {
     fn ask_name(&self, id: &str, title: &str, value: &str, yes: &str) {
         self.page(|page| {
             Alert::new(title)
-                .field(value, "Name")
+                .field(value, tr!("Name"))
                 .button("ok", yes)
                 .cancel()
                 .parent("w")
@@ -863,15 +871,16 @@ impl App {
             let result = self.lists.delete_list();
             return self.lists_changed(None, result);
         }
-        let title = format!("Delete “{}”?", shorten(&list.name, 60));
-        let text = match list.items.len() {
-            1 => "This list has 1 symbol.".to_owned(),
-            count => format!("This list has {count} symbols."),
-        };
+        let title = tr!("Delete “{name}”?", name = shorten(list.title(), 60));
+        let text = trn!(
+            "This list has {count} symbol.",
+            "This list has {count} symbols.",
+            list.items.len()
+        );
         self.page(|page| {
             Alert::new(&title)
                 .text(&text)
-                .danger("delete", "Delete")
+                .danger("delete", tr!("Delete"))
                 .cancel()
                 .parent("w")
                 .put("alert-delete", page);
@@ -1053,10 +1062,10 @@ impl App {
                 self.lists_changed(at, result);
             }
             "refresh" | "refresh-now" => self.refresh(),
-            "new-list" => self.ask_name("alert-new", "New list", "", "Create"),
+            "new-list" => self.ask_name("alert-new", tr!("New list"), "", tr!("Create")),
             "rename" => {
-                let name = self.lists.shown().name.clone();
-                self.ask_name("alert-rename", "Rename list", &name, "Rename");
+                let name = self.lists.shown().title().to_owned();
+                self.ask_name("alert-rename", tr!("Rename list"), &name, tr!("Rename"));
             }
             "delete-list" => self.delete_list(),
             "up" | "down" => {
@@ -1329,6 +1338,9 @@ impl App {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
+        if byo_kit::formats::is_new(&commands) {
+            self.draw();
+        }
         commands.into_iter().all(|c| self.command(c))
     }
 

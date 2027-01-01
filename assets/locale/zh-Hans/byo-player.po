@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "播放"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "播放或暂停"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "前进 10 秒"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "后退 10 秒"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "加快"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "减慢"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "正常速度"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "重复"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "播放列表"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "打开视频或音乐即可播放"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "音频"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "字幕"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "提高音量"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "降低音量"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "播放器"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "视频和音乐"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "所有文件"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "自动播放下一个文件"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "调整窗口大小以适合视频"

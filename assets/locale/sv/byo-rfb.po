@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused: {error}"
+msgstr "Anslutningen nekades: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused."
+msgstr "Anslutningen nekades."
+
+#: libs/rfb/src/client.rs
+msgid "Couldn’t sign in: {error}"
+msgstr "Det gick inte att logga in: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "Incorrect password"
+msgstr "Fel lösenord"
+
+#: libs/rfb/src/client.rs
+msgid "The other side doesn’t use the VNC protocol."
+msgstr "Den andra sidan använder inte VNC-protokollet."
+
+#: libs/rfb/src/client.rs
+msgid "The other side requires a way to sign in that isn’t supported."
+msgstr "Den andra sidan kräver ett inloggningssätt som inte stöds."
+
+#: libs/rfb/src/client.rs
+msgid "The connection was lost: {error}"
+msgstr "Anslutningen bröts: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was closed."
+msgstr "Anslutningen stängdes."
+
+#. {error} is technical, and in English
+#: libs/rfb/src/client.rs
+msgid "The connection was closed because of invalid data: {error}"
+msgstr "Anslutningen stängdes på grund av ogiltiga data: {error}"

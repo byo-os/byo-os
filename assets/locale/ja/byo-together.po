@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "ファイルにアクセスできません。"
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "「{title}」はこのデバイスで開けません。"
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "このデバイスで開けません。"
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "「{device}」から続けられません"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "デバイスが応答しなかったか、デバイスでもう開かれていません。"
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "別のデバイス"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "ドキュメント"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "新着メッセージ"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "新しい通知"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "ドキュメントが大きすぎて送信できません"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "ドキュメントがPDFではありません"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "「{device}」にこのプリンターはもうありません"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "「{device}」はプリンターを共有しなくなりました"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "「{device}」が再起動されました。すでに印刷された可能性があります"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "ドキュメントを読み取れません"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "「{device}」で印刷できませんでした"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "プリンターはもうありません"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "この設定ではドキュメントを印刷できません"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "印刷待ちのドキュメントが多すぎます"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "「{title}」は印刷されませんでした"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "「{title}」が印刷されていない可能性があります"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "「{device}」を待っています"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "「{device}」で印刷中"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "「{device}」に送信中"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "「{title}」を印刷中"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "「{name}」の「{key}」が繰り返し元に戻るため、現在はデバイスによって異なります。"
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "同期されていない設定があります"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "このコンピューターの設定をバックアップできなかったため、何も変更されませんでした。"
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "別のデバイスの設定を使用できません"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "このコンピューターの時計が合っていません"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "「{device}」の時計がこのコンピューターより進んでいます"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "「{device}」の時計がこのコンピューターより遅れています"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "「{from}」の設定を取得中"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "「{from}」を待っています"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "大きい画像は従量制でないネットワークを待っています"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "ほかのデバイスの画像を取得中"

@@ -1,0 +1,397 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "Uzak Uygulamalar"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "“{name}” bu bilgisayarda oturum açtı"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "Terminali ve tüm dosyalarınızı kullanabilir. Bunu Ayarlar’da değiştirebilirsiniz."
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "Bağlantı kesildi."
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "Diğer bilgisayar yanıt vermiyor."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "Diğer bilgisayar hangi sisteme sahip olduğunu bildirmiyor."
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "Yardımcı program burada “{system}” için derlenemiyor."
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why} Orada Rust yüklü olmadığı için diğer bilgisayarda da derlenemiyor."
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "Yardımcı program diğer bilgisayarda derlendi ama orada çalışmıyor."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "Yardımcı program okunamadı: {error}."
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "{system} için yardımcı program diğer bilgisayarda çalışmıyor."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "Yardımcı program kopyalanamadı. Diğer bilgisayarda yeterli alan olduğundan emin olun."
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "Yardımcı program ~/.local/bin klasörüne kopyalandı ama orada çalışmıyor."
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "Kaynak diğer bilgisayara kopyalanamadı."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "Yardımcı program diğer bilgisayarda derlenemedi."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "Diğer bilgisayar ~/.local/bin klasöründe dosyalara izin vermiyor."
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "geçersiz bir anahtar gönderdi"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "macOS için yardımcı program yalnızca bir Mac’te derlenebilir."
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "{system} için yardımcı programı derlemek üzere gereken Rust bu bilgisayarda yüklü değil."
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "Kaynak yazılamadı: {error}."
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "{target} hedefi yüklü olmadığı için bu bilgisayardaki Rust, {system} için derleme yapamıyor."
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "{target} Rust hedefi indirilemedi."
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "{system} için yardımcı program bu bilgisayarda derlenemedi."
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "Yardımcı program kaydedilemedi: {error}."
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "bağlantı hemen sona eriyor"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "Oradaki yardımcı program farklı bir sürüm."
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "Yardımcı program orada yüklü değil."
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "bağlantıyla birlikte sona erdi"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "iki bilgisayar neyin gönderildiği konusunda uyuşmuyor"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "“{name}” açılamıyor"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "Uygulama bu bilgisayara zamanında eklenmedi."
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "Yanıtınız bekleniyor…"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "Yeniden giriş yapmak için yeniden bağlanın."
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "“{name}” aygıtının çevrimiçi olması bekleniyor"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "“{name}” ile bağlantı kurulamıyor"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "“{computer}” bilgisayarında BYO/OS ile çalışan ve bu dosyayı açabilecek uygulama yok."
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "Yardımcı program “{name}” üzerine yükleniyor"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "“{name}” için yardımcı program bu bilgisayarda derlenebilir. Bunun için rustup, Rust projesinden {target} Rust hedefini indirir."
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "Rust’ın {system} için derleme yapmasına gerekenler indirilsin mi?"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why} “{name}” üzerinde Rust yüklü olduğu için orada derlenebilir. Kaynak kodu o bilgisayara kopyalanır ve sonra kaldırılır."
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "Yardımcı program “{name}” üzerinde derlensin mi?"
+
+#. The verb, on a button: build a program from its source code
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "Derle"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "Yardımcı program “{name}” üzerine yüklenemiyor"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "Bilgisayar listesi kaydedilemedi: {error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "Yardımcı program zaten yükleniyor."
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "~/.ssh/config değiştirilemedi: {error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "office.example.com veya ana@office.example.com gibi bir adres girin."
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "Port 1 ile 65535 arasında bir sayı olmalıdır."
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "Bilgisayarı Uzak Uygulamalar’dan kaldırıldı."
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "“{app}”, “{computer}” üzerinde açılamıyor"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "Yardımcı Programı Yükle"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "Yardımcı Programı Güncelle"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"Bu bilgisayara ilk kez bağlanılıyor. {kind} anahtarının parmak izinin “{name}” üzerindekiyle aynı olduğundan emin olun, yoksa birisi bağlantıyı gizlice dinliyor olabilir.\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "“{name}” bilgisayarına güvenilsin mi?"
+
+#. A button that says that the other computer is the right one
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "Güven"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "“{name}” için parola girin"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "“{name}” bilgisayarında oturum açmak için bilgisayarınızdaki bu anahtar kullanılır."
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "“{file}” için parola öbeğini girin"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "“{name}” daha fazla bilgi istiyor"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "“{name}” için buna izin verilsin mi?"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "“{computer}” bilgisayarındaki “{app}” uygulamasından bir bağlantı açılsın mı?"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"Bilgisayarınızdaki bir uygulamada açılır:\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "Bildirilen hata"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "Onay bekleniyor…"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "Diğer bilgisayar beklenmedik bir yanıt gönderdi"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "Uzak bilgisayar"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "“{name}” ile bağlantı yok"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "OpenSSH bu bilgisayarda yüklü değil"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "“{address}” adında bir bilgisayar bulunamıyor"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "“{name}” bağlantıyı reddetti. Orada bir SSH sunucusunun çalıştığından emin olun."
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "“{name}” yanıt vermiyor"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "“{name}” bilgisayarına bu ağdan ulaşılamıyor"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "“{name}” bilgisayarının anahtarı değişti. Birisi bağlantıyı gizlice dinliyor olabilir veya bilgisayar yeniden ayarlanmıştır. Bunu bekliyorduysanız eski anahtarını ~/.ssh/known_hosts dosyasından çıkarın."
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "“{name}” bilgisayarının kimliği onaylanmadı"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "“{name}” kullanıcı adını, parolayı veya anahtarı reddetti"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "“{name}” çevrimdışı veya uykuda"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "“{name}” buna izin vermiyor. Bunu orada Ayarlar’daki “Terminal, Uygulamalar ve Dosyalar” ile değiştirebilirsiniz."
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "“{name}” aygıtında kimse yanıt vermedi"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "“{name}” kilitli"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "Uzak Uygulamalar “{name}” aygıtında kullanılamıyor"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "“{name}” aygıtında SSH sunucusu yok. Orada Ayarlar > Bileşenler bölümünde OpenSSH Server’ı yükleyin."
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "“{name}” aygıtının SSH sunucusu başlatılamıyor"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "Aygıtlar şu anda bu bilgisayarda kullanılamıyor"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "x86-64 üzerinde Linux"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "64 bit ARM üzerinde Linux"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "32 bit ARM üzerinde Linux"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "Intel üzerinde macOS"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "Apple silicon üzerinde macOS"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "Hazırlanıyor…"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "Kopyalanıyor…"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "{system} için Rust hedefi indiriliyor…"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "{system} için derleniyor…"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "Diğer bilgisayarda derleniyor…"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "“{name}” başlatılamadı: {error}."

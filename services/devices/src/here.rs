@@ -6,6 +6,7 @@ use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
 use crate::net::From as Caller;
+use byo_kit::tr;
 
 /// PAM waits a moment after a wrong password.
 const PATIENCE: Duration = Duration::from_secs(30);
@@ -41,7 +42,7 @@ pub fn check_password(program: &Path, password: &str) -> Result<bool, String> {
     match status.code() {
         Some(0) => Ok(true),
         Some(1) => Ok(false),
-        _ => Err("passwords can't be checked on this computer".into()),
+        _ => Err(tr!("passwords can’t be checked on this computer").into()),
     }
 }
 

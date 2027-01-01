@@ -8,6 +8,7 @@ use byo::Prop;
 use byo::memory::Shared;
 use byo_kit::icons::Picture;
 use byo_kit::out::val;
+use byo_kit::tr;
 use memmap2::{MmapMut, MmapOptions};
 
 use crate::decode;
@@ -125,7 +126,7 @@ fn work(path: PathBuf, wishes: &Receiver<Wish>, tell: &dyn Fn(News) -> bool) {
             Ok(news) => news,
             Err(e) => {
                 tracing::warn!("can't draw the picture: {e}");
-                News::Failed("There isn’t enough memory to edit this photo.".into())
+                News::Failed(tr!("There isn’t enough memory to edit this photo.").into())
             }
         };
         if !tell(news) {

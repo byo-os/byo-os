@@ -1,5 +1,6 @@
 //! How busy this computer is.
 
+use byo_kit::tr;
 use std::collections::{HashMap, VecDeque};
 use std::time::{Duration, Instant};
 
@@ -107,7 +108,7 @@ fn share((used, total): (u64, u64)) -> f64 {
 }
 
 fn percent(share: f64) -> String {
-    format!("{:.0}%", share * 100.0)
+    formats::percent(share)
 }
 
 impl System {
@@ -204,13 +205,13 @@ impl System {
         let words = |page: &mut Page| {
             page.text(
                 "label",
-                "Memory",
+                tr!("Memory"),
                 "w-full truncate text-xs font-semibold text-fg",
             );
-            let text = format!(
-                "{} of {}",
-                formats::bytes(self.used.0),
-                formats::bytes(self.used.1)
+            let text = tr!(
+                "{used} of {total}",
+                used = formats::bytes(self.used.0),
+                total = formats::bytes(self.used.1)
             );
             page.text("used", &text, "w-full truncate text-[10px] text-fg-muted");
         };
@@ -271,7 +272,7 @@ impl System {
         );
         let speed = |all: &VecDeque<f64>| {
             let now = all.back().copied().unwrap_or(0.0);
-            format!("{}/s", formats::bytes(now as u64))
+            tr!("{size}/s", size = formats::bytes(now as u64))
         };
         Timeline::new().at(ask.now, "", |page| {
             page.view(
@@ -328,7 +329,7 @@ impl System {
         all.retain(|s| number(s, "size") > 0);
         if all.is_empty() {
             let icon = "sf:internaldrive.fill fd:drive-harddisk";
-            return look::nothing(ask.now, icon, "No disks found", "");
+            return look::nothing(ask.now, icon, tr!("No disks found"), "");
         }
         let count = if ask.is(Size::Small) { 1 } else { 3 };
         let all_of_it = Timeline::new().at(ask.now, "", |page| {
@@ -340,7 +341,7 @@ impl System {
                     look::title(
                         page,
                         "sf:internaldrive.fill fd:drive-harddisk",
-                        "Storage",
+                        tr!("Storage"),
                         "text-fg-muted",
                     );
                     look::space(page, "gap");
@@ -362,7 +363,7 @@ impl System {
                                 );
                                 page.text(
                                     "free-words",
-                                    &format!("free on {name}"),
+                                    &tr!("free on {name}", name),
                                     "w-full mt-0.5 truncate text-xs text-fg-muted",
                                 );
                             } else {
@@ -377,7 +378,8 @@ impl System {
                                         );
                                         page.text(
                                             &format!("disk-{i}-free"),
-                                            &format!("{} free", formats::bytes(free)),
+                                            // Translators: Free space on a disk, such as “20 GB free”
+                                            &tr!("{size} free", size = formats::bytes(free)),
                                             "text-xs text-fg-muted",
                                         );
                                     },

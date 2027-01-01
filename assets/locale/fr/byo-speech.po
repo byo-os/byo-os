@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "Voix du système"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "Le moteur vocal n’est plus installé."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "Le moteur vocal n’a renvoyé aucun son."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "Le moteur vocal a quitté de manière inattendue."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "Aucun appareil de sortie audio trouvé."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "Le format audio {other} n’est pas pris en charge."
+
+#. The name of the service that reads text aloud
+#: services/speech/src/service.rs
+msgctxt "reading aloud"
+msgid "Speech"
+msgstr "Lecture vocale"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "Il n’y a pas de voix pour {language}."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "Impossible d’énoncer le texte"
+
+#. The title of a small panel while text is read aloud
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "Lecture vocale"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "Moins vite"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "Plus vite"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "Arrêter la lecture vocale"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "Installer une voix…"
+
+#~ msgid "Speech"
+#~ msgstr "Voix"

@@ -17,6 +17,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
 use byo_kit::text_tools::TextTools;
+use byo_kit::tr;
 use byo_kit::{detect, folders, share};
 
 use store::{Entry, Store};
@@ -32,8 +33,6 @@ const LIVE: usize = 2_000;
 
 /// Files that are larger than this aren't opened.
 const LARGEST: u64 = 1 << 20;
-
-const FILTERS: &str = "Text:*.txt *.md *.markdown;All:*";
 
 enum Input {
     Commands(Vec<Command>),
@@ -125,6 +124,7 @@ fn first_target() -> String {
 
 impl Translate {
     fn new(out: SharedOut, client: String, store: Store) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["writing-tools", "dictionary", "speech"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
@@ -385,7 +385,7 @@ impl Translate {
             }
             Some("cancelled") => self.state = State::Old,
             Some("off" | "unhandled") => {
-                self.state = State::Failed("Translating isn’t available.".to_owned());
+                self.state = State::Failed(tr!("Translating isn’t available.").to_owned());
             }
             Some(why) => self.state = State::Failed(why.to_owned()),
         }
@@ -469,18 +469,22 @@ impl Translate {
         let read = || -> Result<String, String> {
             let about = std::fs::metadata(path).map_err(|e| e.to_string())?;
             if !about.is_file() {
-                return Err("It isn’t a file.".into());
+                return Err(tr!("It isn’t a file.").into());
             }
             if about.len() > LARGEST {
-                return Err("It’s larger than 1 MB.".into());
+                return Err(tr!("It’s larger than 1 MB.").into());
             }
             let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
-            String::from_utf8(bytes).map_err(|_| "It isn’t plain text.".into())
+            String::from_utf8(bytes).map_err(|_| tr!("It isn’t plain text.").into())
         };
         match read() {
             Ok(text) => self.put(&text.replace("\r\n", "\n"), None),
             Err(why) => {
-                self.trouble = Some(format!("“{name}” can’t be opened: {why}"));
+                self.trouble = Some(tr!(
+                    "“{name}” can’t be opened: {reason}",
+                    name,
+                    reason = why
+                ));
                 self.draw();
             }
         }
@@ -504,7 +508,8 @@ impl Translate {
         };
         if self.list == List::Phrases {
             if let Some(draw::Row::Phrase(phrase)) = draw::phrases().nth(row) {
-                self.put(phrase, Some("English".to_owned()));
+                let (text, from) = words::phrase(phrase);
+                self.put(text, Some(from.to_owned()));
             }
             return;
         }
@@ -591,9 +596,9 @@ impl Translate {
                 }
             }
             "clear" => self.page(|page| {
-                Alert::new("Clear the history?")
-                    .text("Favorites are kept.")
-                    .danger("clear", "Clear History")
+                Alert::new(tr!("Clear the history?"))
+                    .text(tr!("Favorites are kept."))
+                    .danger("clear", tr!("Clear History"))
                     .cancel()
                     .parent("w")
                     .put("ask", page);
@@ -606,7 +611,14 @@ impl Translate {
                 let props = [
                     val("parent", "w"),
                     val("mode", "open"),
-                    val("filters", FILTERS),
+                    val(
+                        "filters",
+                        format!(
+                            "{}:*.txt *.md *.markdown;{}:*",
+                            tr!("Text"),
+                            tr!("All files")
+                        ),
+                    ),
                 ];
                 self.page(|page| page.put("file-dialog", "file", &props));
             }
@@ -759,6 +771,10 @@ impl Translate {
 
     /// Returns whether to go on.
     fn command(&mut self, command: Command) -> bool {
+        if byo_kit::formats::is_new(std::slice::from_ref(&command)) {
+            self.draw();
+            return true;
+        }
         match command {
             Command::Event {
                 kind,

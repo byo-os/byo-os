@@ -5,6 +5,7 @@
 
 use byo::Prop;
 use byo_kit::out::{clean, flag, val};
+use byo_kit::tr;
 use serde_json::Value;
 
 use crate::Shown;
@@ -80,7 +81,7 @@ fn show_port(port: &Port, info: &str, state: &str, summary: &str, dns: &str) -> 
     let address = line_of(info, "IP address");
     let is_active = line_of(state, "status") == Some("active");
     let name = match is_wifi {
-        true => line_of(summary, "SSID").unwrap_or("Wi-Fi network"),
+        true => line_of(summary, "SSID").unwrap_or(tr!("Wi-Fi network")),
         false => &port.name,
     };
     let mut props = vec![
@@ -262,7 +263,7 @@ pub fn look() -> Vec<Shown> {
         (
             "host-settings",
             "host-settings".to_owned(),
-            named("System Settings"),
+            named(tr!("System Settings")),
         ),
         ("network-system", "networks".to_owned(), named("macOS")),
     ];
@@ -279,7 +280,7 @@ pub fn look() -> Vec<Shown> {
         if port.kind == "Wi-Fi" {
             let power = ask(setup, &["-getairportpower", &port.device]).unwrap_or_default();
             let is_on = power.trim_end().ends_with(": On");
-            let mut radio = vec![val("kind", "wifi"), val("name", "Wi-Fi")];
+            let mut radio = vec![val("kind", "wifi"), val("name", tr!("Wi-Fi"))];
             radio.push(val("interface", &*port.device));
             radio.extend(is_on.then(|| flag("on")));
             all.push(("radio", "wifi".to_owned(), radio));

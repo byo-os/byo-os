@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "Het begin en einde moeten allebei een datum of allebei een tijd zijn."
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "Het einde moet na het begin liggen."
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "De einddatum is ongeldig."
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "De prioriteit moet hoog, gemiddeld, laag of geen zijn."
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day} om {time}"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "Agenda"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "Herinneringen"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "De herinnering bestaat niet."
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "De activiteit bestaat niet."
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "Activiteit"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "Herinner over 5 minuten"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "Herinnering"
+
+#. The verb, on a button: mark a reminder as completed
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "Voltooi"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "Herinner over 1 uur"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "De activiteit heeft geen begintijd."
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "Er is geen agenda die kan worden gewijzigd."
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "Het bestand kon niet worden gelezen."
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "De agenda bestaat niet."
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "Het bestand bestaat niet."
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "Herhaalde herinneringen hebben een einddatum nodig."
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "Een herinnering kan geen subtaak van zichzelf zijn."
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "Deze lijst bevat ook activiteiten, dus kan deze niet in Herinneringen worden verwijderd."

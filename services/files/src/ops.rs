@@ -10,6 +10,7 @@ use std::time::{Duration, Instant};
 
 use byo_kit::files::{Identity, reserved};
 use byo_kit::{formats, trash};
+use byo_kit::{tr, trn};
 
 use crate::folder::home;
 use crate::place::{self, names};
@@ -42,13 +43,13 @@ pub enum Job {
 impl Job {
     pub fn what(&self) -> &'static str {
         match self {
-            Self::Copy(..) => "Copying",
-            Self::Move(..) | Self::Rename(_) => "Moving",
-            Self::Trash(_) | Self::Delete(_) => "Deleting",
-            Self::Extract(..) => "Extracting",
-            Self::Compress(..) => "Compressing",
-            Self::Folder(_) => "Creating a folder",
-            Self::Fetch(_) => "Copying",
+            Self::Copy(..) => tr!("Copying"),
+            Self::Move(..) | Self::Rename(_) => tr!("Moving"),
+            Self::Trash(_) | Self::Delete(_) => tr!("Deleting"),
+            Self::Extract(..) => tr!("Extracting"),
+            Self::Compress(..) => tr!("Compressing"),
+            Self::Folder(_) => tr!("Creating a folder"),
+            Self::Fetch(_) => tr!("Copying"),
         }
     }
 
@@ -63,30 +64,66 @@ impl Job {
             }
             Self::Extract(all, to) => (all.len(), all.first(), to.as_ref()),
             Self::Compress(all, ..) => (all.len(), all.first(), None),
-            Self::Folder(to) => return (self.what().to_owned(), format!("In “{}”", name(to))),
-        };
-        let files = match first {
-            Some(first) if count == 1 => format!("“{}”", name(first)),
-            _ => format!("{count} items"),
+            Self::Folder(to) => {
+                let place = tr!("In “{folder}”", folder = name(to));
+                return (self.what().to_owned(), place);
+            }
         };
         let to = to.map(|to| match *to == home() {
-            true => "To Home".to_owned(),
-            false => format!("To “{}”", name(to)),
+            true => tr!("To Home").to_owned(),
+            false => tr!("To “{folder}”", folder = name(to)),
         });
-        (format!("{} {files}", self.what()), to.unwrap_or_default())
+        let what = match first.filter(|_| count == 1).map(|f| name(f)) {
+            Some(name) => self.what_with(&name),
+            None => self.what_with_items(count),
+        };
+        (what, to.unwrap_or_default())
+    }
+
+    fn what_with(&self, name: &str) -> String {
+        match self {
+            Self::Copy(..) | Self::Fetch(_) => tr!("Copying “{name}”", name),
+            Self::Move(..) | Self::Rename(_) => tr!("Moving “{name}”", name),
+            Self::Trash(_) | Self::Delete(_) => tr!("Deleting “{name}”", name),
+            Self::Extract(..) => tr!("Extracting “{name}”", name),
+            Self::Compress(..) => tr!("Compressing “{name}”", name),
+            Self::Folder(_) => self.what().to_owned(),
+        }
+    }
+
+    fn what_with_items(&self, n: usize) -> String {
+        match self {
+            Self::Copy(..) | Self::Fetch(_) => {
+                trn!("Copying {count} item", "Copying {count} items", n)
+            }
+            Self::Move(..) | Self::Rename(_) => {
+                trn!("Moving {count} item", "Moving {count} items", n)
+            }
+            Self::Trash(_) | Self::Delete(_) => {
+                trn!("Deleting {count} item", "Deleting {count} items", n)
+            }
+            Self::Extract(..) => trn!("Extracting {count} item", "Extracting {count} items", n),
+            Self::Compress(..) => trn!("Compressing {count} item", "Compressing {count} items", n),
+            Self::Folder(_) => self.what().to_owned(),
+        }
     }
 
     /// How far it is, for people. `count` is how many it has done.
     pub fn describe(&self, count: usize, size: u64) -> String {
-        let what = self.what();
-        let count = match count {
-            0 | 1 => String::new(),
-            count => format!(" {count} files"),
+        let what = match count {
+            0 | 1 => self.what().to_owned(),
+            count => self.what_with_items(count),
         };
-        match size {
-            0 => format!("{what}{count}…"),
-            size => format!("{what}{count}, {} so far…", formats::bytes(size)),
-        }
+        so_far(&what, size)
+    }
+}
+
+/// `what` is what is being done, such as `Copying`, and `size` how many bytes are done.
+pub fn so_far(what: &str, size: u64) -> String {
+    match size {
+        // Translators: {what} is “Copying”, “Moving 3 items” and so on
+        0 => tr!("{what}…", what),
+        size => tr!("{what}, {size} so far…", what, size = formats::bytes(size)),
     }
 }
 
@@ -215,12 +252,9 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
     }
     let mut done = Done::default();
     let mut moved = Vec::new();
-    let verb = match job {
-        Job::Move(..) => "move",
-        Job::Rename(all) if all.iter().any(|(from, to)| from.parent() != to.parent()) => "move",
-        Job::Rename(_) => "rename",
-        Job::Trash(_) | Job::Delete(_) => "delete",
-        _ => "copy",
+    let moves = match job {
+        Job::Rename(all) => all.iter().any(|(from, to)| from.parent() != to.parent()),
+        _ => true,
     };
     let mut each = |from: &Path, f: &mut dyn FnMut(&mut Work) -> io::Result<()>| {
         let result = work.step().and_then(|()| f(&mut work));
@@ -229,7 +263,15 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
             return Some(String::new());
         }
         let name = from.file_name().unwrap_or_default().to_string_lossy();
-        Some(format!("Can’t {verb} “{name}”: {}", describe(&error)))
+        let error = describe(&error);
+        Some(match job {
+            Job::Move(..) | Job::Rename(_) if moves => {
+                tr!("Can’t move “{name}”: {error}", name, error)
+            }
+            Job::Rename(_) => tr!("Can’t rename “{name}”: {error}", name, error),
+            Job::Trash(_) | Job::Delete(_) => tr!("Can’t delete “{name}”: {error}", name, error),
+            _ => tr!("Can’t copy “{name}”: {error}", name, error),
+        })
     };
     match job {
         Job::Copy(all, to) => {
@@ -306,12 +348,12 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
 
 pub fn describe(error: &io::Error) -> String {
     let text = match error.kind() {
-        io::ErrorKind::PermissionDenied => "you don’t have permission",
-        io::ErrorKind::NotFound => "the item no longer exists",
-        io::ErrorKind::StorageFull => "there isn’t enough disk space",
-        io::ErrorKind::ReadOnlyFilesystem => "the disk is read-only",
-        io::ErrorKind::AlreadyExists => "an item with this name already exists",
-        io::ErrorKind::InvalidFilename => "this name isn’t allowed",
+        io::ErrorKind::PermissionDenied => tr!("you don’t have permission"),
+        io::ErrorKind::NotFound => tr!("the item no longer exists"),
+        io::ErrorKind::StorageFull => tr!("there isn’t enough disk space"),
+        io::ErrorKind::ReadOnlyFilesystem => tr!("the disk is read-only"),
+        io::ErrorKind::AlreadyExists => tr!("an item with this name already exists"),
+        io::ErrorKind::InvalidFilename => tr!("this name isn’t allowed"),
         _ => return error.to_string(),
     };
     text.to_owned()
@@ -319,7 +361,7 @@ pub fn describe(error: &io::Error) -> String {
 
 fn name_of(path: &Path) -> io::Result<String> {
     let name = path.file_name().and_then(|n| n.to_str());
-    let name = name.ok_or_else(|| io::Error::other("its name isn’t valid"))?;
+    let name = name.ok_or_else(|| io::Error::other(tr!("its name isn’t valid")))?;
     Ok(name.to_owned())
 }
 
@@ -373,7 +415,9 @@ pub fn new_folder(folder: &Path, name: &str) -> io::Result<PathBuf> {
 fn check_inside(from: &Path, to: &Path) -> io::Result<()> {
     let from = fs::canonicalize(from.parent().unwrap_or(from))?.join(name_of(from)?);
     match fs::canonicalize(to)?.starts_with(from) {
-        true => Err(io::Error::other("a folder can’t be placed inside itself")),
+        true => Err(io::Error::other(tr!(
+            "a folder can’t be placed inside itself"
+        ))),
         false => Ok(()),
     }
 }
@@ -417,7 +461,7 @@ fn copy(from: &Path, to: &Path, work: &mut Work, made: &mut Option<PathBuf>) -> 
                 // Something new in a new folder has every name for itself.
                 match e.kind() {
                     io::ErrorKind::AlreadyExists => {
-                        io::Error::other("it changed while it was being copied")
+                        io::Error::other(tr!("it changed while it was being copied"))
                     }
                     _ => e,
                 }
@@ -440,7 +484,7 @@ fn copy(from: &Path, to: &Path, work: &mut Work, made: &mut Option<PathBuf>) -> 
         // Sockets and the like are only of use where they are.
         return match made {
             Some(_) => Ok(()),
-            None => Err(io::Error::other("it isn’t a regular file")),
+            None => Err(io::Error::other(tr!("it isn’t a regular file"))),
         };
     }
     work.count += 1;
@@ -479,9 +523,9 @@ impl Seen {
     pub fn check(&self, path: &Path) -> io::Result<()> {
         match Self::of(path)? == *self {
             true => Ok(()),
-            false => Err(io::Error::other(
-                "it changed while it was being copied, so the original was kept",
-            )),
+            false => Err(io::Error::other(tr!(
+                "it changed while it was being copied, so the original was kept"
+            ))),
         }
     }
 }

@@ -5,6 +5,7 @@
 
 use std::time::Duration;
 
+use byo_kit::tr;
 use byo_kit::web::{Curl, Fetch, Hosts, Request, Trouble};
 use byo_webview::url::Url;
 
@@ -33,7 +34,7 @@ pub struct Found {
 /// Returns where it was in the end, and what is there.
 fn get(web: &dyn Fetch, url: &Url, limit: u64) -> Result<(Url, Vec<u8>), String> {
     if !url.is_safe() {
-        return Err("The connection to the website isn’t encrypted.".into());
+        return Err(tr!("The connection to the website isn’t encrypted.").into());
     }
     let request = Request {
         hosts: Hosts::Any,
@@ -44,14 +45,14 @@ fn get(web: &dyn Fetch, url: &Url, limit: u64) -> Result<(Url, Vec<u8>), String>
         ..Request::new(url.to_string(), "Mozilla/5.0 (compatible; BYO/OS)")
     };
     let reply = web.get(&request).map_err(|trouble| match trouble {
-        Trouble::Offline => "The website can’t be reached.",
-        Trouble::Slow => "The website took too long to respond.",
-        _ => "The website didn’t send the requested data.",
+        Trouble::Offline => tr!("The website can’t be reached."),
+        Trouble::Slow => tr!("The website took too long to respond."),
+        _ => tr!("The website didn’t send the requested data."),
     })?;
     if !(200..300).contains(&reply.status) {
-        return Err("The website didn’t send the requested data.".into());
+        return Err(tr!("The website didn’t send the requested data.").into());
     }
-    let at = Url::parse(&reply.url).ok_or("The website sent an invalid response.")?;
+    let at = Url::parse(&reply.url).ok_or(tr!("The website sent an invalid response."))?;
     Ok((at, reply.body))
 }
 
@@ -79,9 +80,9 @@ pub fn look(address: &str, title: &str) -> Result<Found, String> {
 }
 
 fn look_with(web: &dyn Fetch, address: &str, title: &str) -> Result<Found, String> {
-    let page = Url::parse(address).ok_or("Only websites can be installed as apps.")?;
+    let page = Url::parse(address).ok_or(tr!("Only websites can be installed as apps."))?;
     if !page.is_safe() {
-        return Err("Only encrypted websites (https) can be installed as apps.".into());
+        return Err(tr!("Only encrypted websites (https) can be installed as apps.").into());
     }
     // One that sends us elsewhere, such as to where one logs in, says nothing about this one.
     let got = get(web, &page, LARGEST_PAGE).ok();

@@ -1,0 +1,402 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "कोई नाम नहीं"
+
+#. The street with the number of the house
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "सड़क"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "पता पंक्ति 2"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "पिन कोड"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "शहर"
+
+#. The state or province in an address
+#: apps/contacts/src/card.rs
+msgctxt "address"
+msgid "Region"
+msgstr "राज्य"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "देश"
+
+#: apps/contacts/src/card.rs
+msgctxt "contact"
+msgid "Phone"
+msgstr "फ़ोन"
+
+#: apps/contacts/src/card.rs
+msgctxt "street"
+msgid "Address"
+msgstr "पता"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "वेबसाइट"
+
+#. What comes before a name, such as “Dr.”
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "उपसर्ग"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "पहला नाम"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "मध्य नाम"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "उपनाम"
+
+#. What comes after a name, such as Jr. or PhD
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "प्रत्यय"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "घर का नाम"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "कंपनी"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "विभाग"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "पद"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "नया संपर्क"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "नया समूह"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "सभी एक्सपोर्ट करें…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "कार्ड"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "ईमेल भेजें"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "समूह"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "चुने गए मर्ज करें"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "डुप्लिकेट दिखाएँ"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "समूह का नाम बदलें"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "समूह डिलीट करें"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "उपनाम से क्रमबद्ध करें"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "पहले नाम से क्रमबद्ध करें"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "सभी को ईमेल करें"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "संपर्क"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "सभी संपर्क"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "पता पुस्तिका"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "डुप्लिकेट"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "नतीजे"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "सभी मर्ज करें"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "{count} कार्ड"
+msgstr[1] "{count} कार्ड"
+
+#. Makes one contact out of several
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "मर्ज करें"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "संपर्क सेवा नहीं चल रही है"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "कोई संपर्क नहीं चुना गया"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "कोई संपर्क नहीं"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "{count} संपर्क"
+msgstr[1] "{count} संपर्क"
+
+#. The phone number of a mobile phone
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "मोबाइल"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "घर"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "ऑफ़िस"
+
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "ऑफ़िस का मोबाइल"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "मुख्य"
+
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "फ़ैक्स"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "घर का फ़ैक्स"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "ऑफ़िस का फ़ैक्स"
+
+#. A small device for messages, and its number
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "पेजर"
+
+#. A phone number in a car
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "कार"
+
+#. The verb, on a button: call this phone number
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "कॉल करें"
+
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Mail"
+msgstr "मेल करें"
+
+#. Shows the address on a map
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Map"
+msgstr "मानचित्र"
+
+#. Writes a message to this person
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Message"
+msgstr "संदेश भेजें"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "{count} साल"
+msgstr[1] "{count} साल"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "जन्मदिन"
+
+#: apps/contacts/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "टिप्पणियाँ"
+
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Email"
+msgstr "ईमेल करें"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "नया संपर्क"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "संपर्क संपादित करें"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "और फ़ील्ड"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date} या {short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "तस्वीर चुनें…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "तस्वीर हटाएँ"
+
+#. What an address or number of a contact is called, such as “Home” or “Work”
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "लेबल"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "संपर्क सेवा नहीं चल रही है, या “संपर्क” ऐप को उसका उपयोग करने की अनुमति नहीं है।"
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "आपको यह बदलाव करने की अनुमति नहीं है।"
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "पता पुस्तिकाएँ"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "सफ़ाई"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "कोई ऐप लिंक नहीं खोल सकता, या “संपर्क” को दूसरे ऐप खोलने की अनुमति नहीं है।"
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "यह आइटम नहीं खोला जा सका"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "संपर्क सेव नहीं किया जा सका"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "समूह का नाम नहीं बदला जा सका"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "कार्रवाई पूरी नहीं की जा सकी"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "नया समूह {n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "फ़ाइलें और लिंक खोलने वाली सेवा नहीं चल रही है।"
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "इमेज"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "पहली पता पुस्तिका"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "इससे क्रमबद्ध करें"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "डिफ़ॉल्ट पता पुस्तिका"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "नए संपर्कों के लिए, अगर कोई पता पुस्तिका नहीं चुनी गई है"
+
+#~ msgid "Notes"
+#~ msgstr "नोट्स"
+
+#~ msgid "Mail"
+#~ msgstr "मेल"
+
+#~ msgid "Map"
+#~ msgstr "मानचित्र"
+
+#~ msgid "Message"
+#~ msgstr "संदेश भेजें"

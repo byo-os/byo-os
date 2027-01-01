@@ -1,0 +1,720 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "New Project"
+msgstr "פרויקט חדש"
+
+#: apps/video-editor/src/draw.rs
+msgid "Open Project…"
+msgstr "פתיחת פרויקט…"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Save Project"
+msgstr "שמירת הפרויקט"
+
+#: apps/video-editor/src/draw.rs
+msgid "Save Project As…"
+msgstr "שמירת הפרויקט בשם…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos or Audio…"
+msgstr "הוספת סרטונים או שמע…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio Only…"
+msgstr "ייצוא השמע בלבד…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Share Last Export…"
+msgstr "שיתוף הייצוא האחרון…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Split at Playhead"
+msgstr "פיצול בראש הנגינה"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim Start to Playhead"
+msgstr "קיצוץ ההתחלה עד לראש הנגינה"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim End to Playhead"
+msgstr "קיצוץ הסוף עד לראש הנגינה"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Clip"
+msgstr "קטע"
+
+#. The verb: cut off the edges of a picture
+#: apps/video-editor/src/draw.rs
+msgid "Crop"
+msgstr "חיתוך"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Horizontally"
+msgstr "היפוך אופקי"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Vertically"
+msgstr "היפוך אנכי"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate Missing File…"
+msgstr "איתור קובץ חסר…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Audio…"
+msgstr "הוספת שמע…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Remove Added Audio"
+msgstr "הסרת השמע שנוסף"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original Audio"
+msgstr "השמע המקורי"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "השמעה"
+
+#: apps/video-editor/src/draw.rs
+msgid "Play or Pause"
+msgstr "ניגון או השהיה"
+
+#. Plays the video backwards
+#: apps/video-editor/src/draw.rs
+msgid "Rewind"
+msgstr "הרצה לאחור"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fast Forward"
+msgstr "הרצה קדימה"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Frame"
+msgstr "הפריים הקודם"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Frame"
+msgstr "הפריים הבא"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Cut"
+msgstr "החיתוך הקודם"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Cut"
+msgstr "החיתוך הבא"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to Start"
+msgstr "מעבר להתחלה"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to End"
+msgstr "מעבר לסוף"
+
+#: apps/video-editor/src/draw.rs
+msgid "Show Details"
+msgstr "הצגת הפרטים"
+
+#. Any proportions when cropping
+#: apps/video-editor/src/draw.rs
+msgctxt "crop"
+msgid "Free"
+msgstr "חופשי"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "מקורי"
+
+#: apps/video-editor/src/draw.rs
+msgid "16:9 (widescreen)"
+msgstr "16:9 (מסך רחב)"
+
+#: apps/video-editor/src/draw.rs
+msgid "9:16 (portrait)"
+msgstr "9:16 (לאורך)"
+
+#: apps/video-editor/src/draw.rs
+msgid "1:1 (square)"
+msgstr "1:1 (ריבוע)"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Video Editor"
+msgstr "עורך סרטונים"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Export"
+msgstr "ייצוא"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Add Videos or Audio"
+msgstr "הוספת סרטונים או שמע"
+
+#: apps/video-editor/src/draw.rs
+msgid "Delete Clip"
+msgstr "מחיקת הקטע"
+
+#: apps/video-editor/src/draw.rs
+msgid "The file may have been moved, renamed or deleted, or can’t be read."
+msgstr "ייתכן שהקובץ הועבר, ששמו שונה או שנמחק, או שלא ניתן לקרוא אותו."
+
+#: apps/video-editor/src/draw.rs
+msgid "Preview unavailable"
+msgstr "התצוגה המקדימה לא זמינה"
+
+#: apps/video-editor/src/draw.rs
+msgid "You may still be able to export it."
+msgstr "ייתכן שבכל זאת תוכלו לייצא אותו."
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/export.rs
+msgid "Audio only"
+msgstr "שמע בלבד"
+
+#: apps/video-editor/src/draw.rs
+msgid "The picture is black here."
+msgstr "התמונה כאן שחורה."
+
+#. Lets someone choose a file that can’t be found any more
+#: apps/video-editor/src/draw.rs
+msgid "Locate…"
+msgstr "איתור…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Opening…"
+msgstr "בפתיחה…"
+
+#: apps/video-editor/src/draw.rs
+msgid "No Videos"
+msgstr "אין סרטונים"
+
+#: apps/video-editor/src/draw.rs
+msgid "Drop videos here"
+msgstr "שחררו סרטונים כאן"
+
+#: apps/video-editor/src/draw.rs
+msgid "Cut, combine and crop videos, and convert them to other formats. The original files aren’t changed."
+msgstr "גזרו, חברו וחתכו סרטונים, והמירו אותם לפורמטים אחרים. הקבצים המקוריים לא משתנים."
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos…"
+msgstr "הוספת סרטונים…"
+
+#: apps/video-editor/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} פיקסלים"
+
+#: apps/video-editor/src/draw.rs
+msgid "Aspect ratio"
+msgstr "יחס גובה־רוחב"
+
+#: apps/video-editor/src/draw.rs
+msgid "Apply to All Clips"
+msgstr "החלה על כל הקטעים"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} fps"
+msgstr "{rate} פריימים בשנייה"
+
+#: apps/video-editor/src/draw.rs
+msgid "Change Crop…"
+msgstr "שינוי החיתוך…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop…"
+msgstr "חיתוך…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Clip audio"
+msgstr "השמע של הקטע"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume"
+msgstr "עוצמת השמע"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume above 100% can only be heard in the exported file."
+msgstr "עוצמת שמע מעל 100% נשמעת רק בקובץ המיוצא."
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio track"
+msgstr "רצועת שמע"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade in"
+msgstr "הופעה הדרגתית"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade out"
+msgstr "היעלמות הדרגתית"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Normal"
+msgstr "רגילה"
+
+#: apps/video-editor/src/draw.rs
+msgid "Speed"
+msgstr "מהירות"
+
+#: apps/video-editor/src/draw.rs
+msgid "Project audio"
+msgstr "השמע של הפרויקט"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio…"
+msgstr "ייצוא שמע…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Reading files…"
+msgstr "בקריאת הקבצים…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Exported “{name}” ({size})"
+msgstr "״{name}״ יוצא ({size})"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "ייצוא ״{name}״"
+
+#: apps/video-editor/src/draw.rs
+msgid "Do you want to save this project?"
+msgstr "לשמור את הפרויקט הזה?"
+
+#: apps/video-editor/src/draw.rs
+msgid "Your edits will be lost if you don’t save them. The original videos aren’t changed."
+msgstr "אם לא תשמרו את העריכות שלכם, הן יאבדו. הסרטונים המקוריים לא משתנים."
+
+#: apps/video-editor/src/draw.rs
+msgid "About {size}"
+msgstr "בערך {size}"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "חלק מהקטעים הם ב-HDR, שהגרסה הזו של ffmpeg לא יכולה להמיר היטב (ללא zscale). הצבעים ייראו חיוורים יותר."
+
+#: apps/video-editor/src/draw.rs
+msgid "Fewer Options"
+msgstr "פחות אפשרויות"
+
+#: apps/video-editor/src/draw.rs
+msgid "More Options"
+msgstr "אפשרויות נוספות"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/s"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio bit rate"
+msgstr "קצב סיביות של השמע"
+
+#: apps/video-editor/src/draw.rs
+msgid "Format"
+msgstr "פורמט"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "size"
+msgid "Original"
+msgstr "מקורי"
+
+#: apps/video-editor/src/draw.rs
+msgid "Resolution"
+msgstr "רזולוציה"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Original"
+msgstr "מקורית"
+
+#: apps/video-editor/src/draw.rs
+msgid "Frame rate"
+msgstr "קצב פריימים"
+
+#: apps/video-editor/src/draw.rs
+msgid "Codec"
+msgstr "מקודד"
+
+#. What the exported video should have: a certain quality or a certain file size
+#: apps/video-editor/src/draw.rs
+msgid "Target"
+msgstr "יעד"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "Quality"
+msgstr "איכות"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "File size"
+msgstr "גודל הקובץ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Use hardware encoding if available"
+msgstr "שימוש בקידוד בחומרה אם זמין"
+
+#: apps/video-editor/src/draw.rs
+msgid "Much faster, but the file is slightly larger."
+msgstr "מהיר בהרבה, אבל הקובץ גדול במקצת."
+
+#: apps/video-editor/src/draw.rs
+msgid "WebM uses Opus audio."
+msgstr "WebM משתמש בשמע Opus."
+
+#: apps/video-editor/src/export.rs
+msgid "High quality, almost no visible loss"
+msgstr "איכות גבוהה, כמעט ללא אובדן נראה לעין"
+
+#: apps/video-editor/src/export.rs
+msgid "Web, plays everywhere"
+msgstr "אינטרנט, מתנגן בכל מקום"
+
+#: apps/video-editor/src/export.rs
+msgid "Smallest file size"
+msgstr "גודל הקובץ הקטן ביותר"
+
+#: apps/video-editor/src/export.rs
+msgid "Animated GIF, without sound"
+msgstr "GIF מונפש, ללא צליל"
+
+#: apps/video-editor/src/export.rs
+msgid "Without encoding, fast and lossless"
+msgstr "ללא קידוד, מהיר וללא אובדן איכות"
+
+#: apps/video-editor/src/export.rs
+msgid "H.264 (most compatible)"
+msgstr "H.264 (התאימות הרחבה ביותר)"
+
+#: apps/video-editor/src/export.rs
+msgid "HEVC (about half the size)"
+msgstr "HEVC (בערך חצי מהגודל)"
+
+#: apps/video-editor/src/export.rs
+msgid "AV1 (even smaller, but slow)"
+msgstr "AV1 (קטן עוד יותר, אבל איטי)"
+
+#: apps/video-editor/src/export.rs
+msgid "QuickTime (MOV)"
+msgstr "QuickTime (MOV)"
+
+#: apps/video-editor/src/export.rs
+msgid "Matroska (MKV)"
+msgstr "Matroska (MKV)"
+
+#: apps/video-editor/src/export.rs
+msgid "FLAC (lossless)"
+msgstr "FLAC (ללא אובדן איכות)"
+
+#: apps/video-editor/src/export.rs
+msgid "WAV (lossless)"
+msgstr "WAV (ללא אובדן איכות)"
+
+#: apps/video-editor/src/export.rs
+msgid "Same as original"
+msgstr "כמו במקור"
+
+#: apps/video-editor/src/export.rs
+msgid "There’s nothing to export."
+msgstr "אין מה לייצא."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips from different files requires encoding."
+msgstr "לחיבור קטעים מקבצים שונים נדרש קידוד."
+
+#: apps/video-editor/src/export.rs
+msgid "The clips use different audio tracks."
+msgstr "הקטעים משתמשים ברצועות שמע שונות."
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "לחיתוך, לסיבוב, למעברים הדרגתיים ולשינויי מהירות או עוצמה נדרש קידוד."
+
+#: apps/video-editor/src/export.rs
+msgid "Added audio requires encoding."
+msgstr "לשמע שנוסף נדרש קידוד."
+
+#: apps/video-editor/src/export.rs
+msgid "This project has no picture. Choose “Audio only” instead."
+msgstr "לפרויקט הזה אין תמונה. בחרו ״שמע בלבד״ במקום זאת."
+
+#: apps/video-editor/src/export.rs
+msgid "This format can’t be cut precisely without encoding."
+msgstr "לא ניתן לגזור את הפורמט הזה במדויק ללא קידוד."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips of a rotated video requires encoding."
+msgstr "לחיבור קטעים של סרטון מסובב נדרש קידוד."
+
+#: apps/video-editor/src/export.rs
+msgid "Still checking where this video can be cut."
+msgstr "עדיין נבדק היכן ניתן לגזור את הסרטון הזה."
+
+#: apps/video-editor/src/export.rs
+msgid "All cuts are exact."
+msgstr "כל החיתוכים מדויקים."
+
+#: apps/video-editor/src/export.rs
+msgid "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "הסרטון יתחיל {much} שנ׳ {way, select, earlier {מוקדם יותר} other {מאוחר יותר}}, ב-{there} במקום ב-{wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "קטע אחד יתחיל {much} שנ׳ {way, select, earlier {מוקדם יותר} other {מאוחר יותר}}, ב-{there} במקום ב-{wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "קטע אחד לא יתחיל בנקודה שבה גזרתם אותו. הראשון מתחיל {much} שנ׳ {way, select, earlier {מוקדם יותר} other {מאוחר יותר}}, ב-{there} במקום ב-{wanted}."
+msgstr[1] "שני קטעים לא יתחילו בנקודה שבה גזרתם אותם. הראשון מתחיל {much} שנ׳ {way, select, earlier {מוקדם יותר} other {מאוחר יותר}}, ב-{there} במקום ב-{wanted}."
+msgstr[2] "{count} קטעים לא יתחילו בנקודה שבה גזרתם אותם. הראשון מתחיל {much} שנ׳ {way, select, earlier {מוקדם יותר} other {מאוחר יותר}}, ב-{there} במקום ב-{wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "Exact cuts require encoding."
+msgstr "לחיתוכים מדויקים נדרש קידוד."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining several clips requires encoding."
+msgstr "לחיבור של כמה קטעים נדרש קידוד."
+
+#: apps/video-editor/src/export.rs
+msgid "Fades and speed or volume changes require encoding."
+msgstr "למעברים הדרגתיים ולשינויי מהירות או עוצמה נדרש קידוד."
+
+#: apps/video-editor/src/export.rs
+msgid "The project’s audio differs from the file’s audio."
+msgstr "השמע של הפרויקט שונה מהשמע של הקובץ."
+
+#: apps/video-editor/src/export.rs
+msgid "This clip has no audio."
+msgstr "לקטע הזה אין שמע."
+
+#: apps/video-editor/src/export.rs
+msgid "No audio format supports {codec}."
+msgstr "אין פורמט שמע שתומך ב-{codec}."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/job.rs
+#: apps/video-editor/src/main.rs
+msgid "“{name}” no longer exists."
+msgstr "״{name}״ כבר לא קיים."
+
+#: apps/video-editor/src/export.rs
+msgid "You can export up to {most} clips at once. Export the project in parts, then combine them."
+msgstr "ניתן לייצא עד {most} קטעים בבת אחת. ייצאו את הפרויקט בחלקים, ולאחר מכן חברו אותם."
+
+#: apps/video-editor/src/export.rs
+msgid "This folder’s name contains unsupported characters."
+msgstr "השם של התיקייה הזו מכיל תווים שאינם נתמכים."
+
+#: apps/video-editor/src/export.rs
+msgid "No file format supports this audio."
+msgstr "אין פורמט קובץ שתומך בשמע הזה."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/main.rs
+msgid "This project has no audio."
+msgstr "לפרויקט הזה אין שמע."
+
+#: apps/video-editor/src/export.rs
+msgid "This version of ffmpeg doesn’t include “{encoder}”."
+msgstr "הגרסה הזו של ffmpeg לא כוללת את ״{encoder}״."
+
+#: apps/video-editor/src/export.rs
+msgid "{size} MB is too small for {length} of video."
+msgstr "{size} MB הם קטנים מדי עבור {length} של וידאו."
+
+#: apps/video-editor/src/job.rs
+msgid "This file is used in the project. Choose another name."
+msgstr "הקובץ הזה בשימוש בפרויקט. בחרו שם אחר."
+
+#: apps/video-editor/src/job.rs
+msgid "This version of ffmpeg can’t encode {codec} video."
+msgstr "הגרסה הזו של ffmpeg לא יכולה לקודד וידאו {codec}."
+
+#: apps/video-editor/src/job.rs
+msgid "No suitable encoder is available."
+msgstr "אין מקודד מתאים זמין."
+
+#: apps/video-editor/src/job.rs
+msgid "The file can’t be written: {error}"
+msgstr "לא ניתן לכתוב את הקובץ: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t save the project: {error}"
+msgstr "לא ניתן היה לשמור את הפרויקט: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open “{name}”. {error}"
+msgstr "לא ניתן היה לפתוח את ״{name}״. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t add “{name}”. {error}"
+msgstr "לא ניתן היה להוסיף את ״{name}״. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "{count} other file also failed."
+msgid_plural "{count} other files also failed."
+msgstr[0] "הפעולה נכשלה גם בעוד קובץ אחד."
+msgstr[1] "הפעולה נכשלה גם בעוד שני קבצים."
+msgstr[2] "הפעולה נכשלה גם בעוד {count} קבצים."
+
+#: apps/video-editor/src/main.rs
+msgid "Video"
+msgstr "וידאו"
+
+#: apps/video-editor/src/main.rs
+msgid "Videos and audio"
+msgstr "סרטונים ושמע"
+
+#: apps/video-editor/src/main.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: apps/video-editor/src/main.rs
+msgid "Open Project"
+msgstr "פתיחת פרויקט"
+
+#: apps/video-editor/src/main.rs
+msgid "Projects"
+msgstr "פרויקטים"
+
+#: apps/video-editor/src/main.rs
+msgid "Add Audio"
+msgstr "הוספת שמע"
+
+#: apps/video-editor/src/main.rs
+msgid "Audio"
+msgstr "שמע"
+
+#: apps/video-editor/src/main.rs
+msgid "{name} (edited)"
+msgstr "{name} (ערוך)"
+
+#: apps/video-editor/src/main.rs
+msgid "Locate “{name}”"
+msgstr "איתור ״{name}״"
+
+#: apps/video-editor/src/main.rs
+msgid "Checking ffmpeg…"
+msgstr "בבדיקת ffmpeg…"
+
+#: apps/video-editor/src/main.rs
+msgid "Exported “{name}”"
+msgstr "״{name}״ יוצא"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "לא ניתן היה לייצא את ״{name}״. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Export failed"
+msgstr "הייצוא נכשל"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open another app: {error}"
+msgstr "לא ניתן היה לפתוח יישום אחר: {error}"
+
+#: apps/video-editor/src/media.rs
+msgid "This file has no video or audio."
+msgstr "אין בקובץ הזה וידאו או שמע."
+
+#: apps/video-editor/src/media.rs
+msgid "Its duration is unknown. The file may be incomplete or still recording."
+msgstr "המשך שלו לא ידוע. ייתכן שהקובץ אינו שלם או שהוא עדיין מוקלט."
+
+#: apps/video-editor/src/media.rs
+msgid "Track {number}"
+msgstr "רצועה {number}"
+
+#: apps/video-editor/src/project.rs
+msgid "This project was created by a newer version of Video Editor."
+msgstr "הפרויקט הזה נוצר בגרסה חדשה יותר של ״עורך סרטונים״."
+
+#: apps/video-editor/src/project.rs
+#: apps/video-editor/src/store.rs
+msgid "This isn’t a Video Editor project."
+msgstr "זה אינו פרויקט של ״עורך סרטונים״."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg isn’t installed"
+msgstr "ffmpeg אינו מותקן"
+
+#: apps/video-editor/src/tools.rs
+msgid "Install the Homebrew version: brew install ffmpeg"
+msgstr "התקינו את הגרסה של Homebrew: brew install ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman (openSUSE) include it."
+msgstr "הפצות Linux מסוימות משמיטות זאת. הגרסאות מ-RPM Fusion (Fedora) ומ-Packman (openSUSE) כוללות זאת."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg is installed but isn’t working. Try reinstalling it."
+msgstr "ffmpeg מותקן אבל אינו פועל. נסו להתקין אותו מחדש."
+
+#: apps/video-editor/src/tools.rs
+msgid "Couldn’t start ffmpeg: {error}"
+msgstr "לא ניתן היה להפעיל את ffmpeg: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "The file can’t be found."
+msgstr "לא ניתן למצוא את הקובץ."
+
+#: apps/video-editor/src/tools.rs
+msgid "Reading the file took too long."
+msgstr "קריאת הקובץ ארכה יותר מדי זמן."
+
+#: apps/video-editor/src/tools.rs
+msgid "The disk is full."
+msgstr "הדיסק מלא."
+
+#: apps/video-editor/src/tools.rs
+msgid "You don’t have permission to read or write one of the files."
+msgstr "אין לכם הרשאה לקרוא או לכתוב אחד מהקבצים."
+
+#: apps/video-editor/src/tools.rs
+msgid "This version of ffmpeg doesn’t support this."
+msgstr "הגרסה הזו של ffmpeg לא תומכת בכך."
+
+#: apps/video-editor/src/tools.rs
+msgid "One of the files is damaged or incomplete."
+msgstr "אחד הקבצים פגום או אינו שלם."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg reported: {error}"
+msgstr "ffmpeg דיווח: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg נכשל ללא הודעת שגיאה."
+
+#~ msgid "Free"
+#~ msgstr "פנוי"
+
+#~ msgid "Original"
+#~ msgstr "מקור"
+
+#~ msgid "Normal"
+#~ msgstr "רגיל"
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "קטע אחד יתחיל לפני הנקודה שבה גזרתם אותו. הראשון מתחיל {much} שנ׳ {way, select, earlier {מוקדם יותר} other {מאוחר יותר}}, ב-{there} במקום ב-{wanted}."
+#~ msgstr[1] "שני קטעים יתחילו לפני הנקודה שבה גזרתם אותם. הראשון מתחיל {much} שנ׳ {way, select, earlier {מוקדם יותר} other {מאוחר יותר}}, ב-{there} במקום ב-{wanted}."
+#~ msgstr[2] "{count} קטעים יתחילו לפני הנקודה שבה גזרתם אותם. הראשון מתחיל {much} שנ׳ {way, select, earlier {מוקדם יותר} other {מאוחר יותר}}, ב-{there} במקום ב-{wanted}."

@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::keys::KeyStyle;
 use byo_kit::out::{flag, val};
+use byo_kit::{here, trc_later};
 
 /// A name, the `code` and `key` of events, what is on it or an icon, and how it is called
 pub struct Key {
@@ -29,23 +30,57 @@ const fn key(
     }
 }
 
+impl Key {
+    /// What is on it, or how it is called if that is an icon
+    pub fn shown(&self) -> &'static str {
+        let is_icon = self.sign.starts_with("sf:");
+        here!().plain(Some("key"), if is_icon { self.label } else { self.sign })
+    }
+}
+
 pub const TYPING: [Key; 4] = [
-    key("escape", "Escape", "Esc", "Escape"),
-    key("tab", "Tab", "Tab", "Tab"),
+    // Translators: What is written on a key
+    key("escape", "Escape", trc_later!("key", "Esc"), "Escape"),
+    key("tab", "Tab", trc_later!("key", "Tab"), "Tab"),
     key(
         "delete",
         "Backspace",
         "sf:delete.left fd:edit-clear",
-        "Delete",
+        trc_later!("key", "Delete"),
     ),
-    key("enter", "Enter", "sf:return fd:keyboard-enter", "Enter"),
+    key(
+        "enter",
+        "Enter",
+        "sf:return fd:keyboard-enter",
+        trc_later!("key", "Enter"),
+    ),
 ];
 
 pub const ARROWS: [Key; 4] = [
-    key("left", "ArrowLeft", "sf:arrow.left fd:go-previous", "Left"),
-    key("down", "ArrowDown", "sf:arrow.down fd:go-down", "Down"),
-    key("up", "ArrowUp", "sf:arrow.up fd:go-up", "Up"),
-    key("right", "ArrowRight", "sf:arrow.right fd:go-next", "Right"),
+    key(
+        "left",
+        "ArrowLeft",
+        "sf:arrow.left fd:go-previous",
+        trc_later!("key", "Left"),
+    ),
+    key(
+        "down",
+        "ArrowDown",
+        "sf:arrow.down fd:go-down",
+        trc_later!("key", "Down"),
+    ),
+    key(
+        "up",
+        "ArrowUp",
+        "sf:arrow.up fd:go-up",
+        trc_later!("key", "Up"),
+    ),
+    key(
+        "right",
+        "ArrowRight",
+        "sf:arrow.right fd:go-next",
+        trc_later!("key", "Right"),
+    ),
 ];
 
 pub const MEDIA: [Key; 3] = [
@@ -53,19 +88,19 @@ pub const MEDIA: [Key; 3] = [
         "previous",
         "MediaTrackPrevious",
         "sf:backward.end.fill fd:media-skip-backward",
-        "Previous",
+        trc_later!("key", "Previous"),
     ),
     key(
         "play",
         "MediaPlayPause",
         "sf:playpause.fill fd:media-playback-start",
-        "Play or Pause",
+        trc_later!("key", "Play or Pause"),
     ),
     key(
         "next",
         "MediaTrackNext",
         "sf:forward.end.fill fd:media-skip-forward",
-        "Next",
+        trc_later!("key", "Next"),
     ),
 ];
 
@@ -74,19 +109,19 @@ pub const VOLUME: [Key; 3] = [
         "mute",
         "AudioVolumeMute",
         "sf:speaker.slash.fill fd:audio-volume-muted",
-        "Mute",
+        trc_later!("key", "Mute"),
     ),
     key(
         "quieter",
         "AudioVolumeDown",
         "sf:speaker.wave.1.fill fd:audio-volume-low",
-        "Volume Down",
+        trc_later!("key", "Volume Down"),
     ),
     key(
         "louder",
         "AudioVolumeUp",
         "sf:speaker.wave.3.fill fd:audio-volume-high",
-        "Volume Up",
+        trc_later!("key", "Volume Up"),
     ),
 ];
 

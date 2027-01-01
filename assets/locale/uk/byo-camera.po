@@ -1,0 +1,227 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "Відкрити гостьову перепустку"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "Додати цей пристрій у Параметрах"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "Копіювати текст"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 секунди"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 секунд"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "Відкрити останній знімок"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "Камера"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "Зробити фото"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "Фото"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "Відео"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "Наступна камера"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "Віддзеркалювати попередній перегляд"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "Показувати сітку"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "Таймер"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "Камера"
+
+#. The light of a camera
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "Спалах"
+
+#. Waits some seconds before the photo is taken
+#: apps/camera/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "Таймер"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr "Сітка"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "Ефект"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "Збереження…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "Запуск…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "Камера недоступна"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS ще не вміє користуватися камерою цього пристрою."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "Під’єднайте камеру, щоб робити фото й відео."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "Камери не знайдено"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "Записати"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "Скасувати таймер"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "Зупинити запис"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "Записати відео"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "Не вдалося почати запис: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "Не вдалося відкрити посилання: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "Не вдалося відкрити Параметри: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "Не вдалося відкрити файл: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "Не вдалося відкрити Файли: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "Не вдалося зберегти фото. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "Відео було перервано та відновлено."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "Не вдалося записати в «{folder}»: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "Типовий мікрофон"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "Зберігати в"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "Роздільність"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "Мікрофон"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "Віддзеркалювати попередній перегляд"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "Зображення з камер на задній панелі ніколи не віддзеркалюється."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "Зберігати як у попередньому перегляді"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "Фото та відео також віддзеркалюються."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "Показувати сітку"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "Не вдалося зберегти відео: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "Запис завершився передчасно. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "Звук більше не записується. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "Відео записується без звуку. {error}"
+
+#~ msgid "Timer"
+#~ msgstr "Таймер"

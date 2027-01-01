@@ -196,6 +196,7 @@ pub fn file_name(name: &str) -> String {
     let name = name.rsplit(['/', '\\']).next().unwrap_or_default();
     let name = line(name, LONGEST_NAME);
     match &*name {
+        // Not translated, as others get it, too
         "" | "." | ".." => "Untitled".to_owned(),
         _ => name,
     }

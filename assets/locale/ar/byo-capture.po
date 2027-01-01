@@ -1,0 +1,306 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/capture/src/draw.rs
+msgid "Capture Entire Screen"
+msgstr "التقاط الشاشة بالكامل"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Window"
+msgstr "التقاط النافذة المحددة"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Portion"
+msgstr "التقاط الجزء المحدد"
+
+#: services/capture/src/draw.rs
+msgid "Record Entire Screen"
+msgstr "تسجيل الشاشة بالكامل"
+
+#: services/capture/src/draw.rs
+msgid "Record Selected Portion"
+msgstr "تسجيل الجزء المحدد"
+
+#: services/capture/src/draw.rs
+msgid "Manage Components…"
+msgstr "إدارة المكونات…"
+
+#. A button that starts recording a video of the screen
+#: services/capture/src/draw.rs
+msgid "Record"
+msgstr "تسجيل"
+
+#. The verb, on a button: take a picture of the screen
+#: services/capture/src/draw.rs
+msgid "Capture"
+msgstr "التقاط"
+
+#: services/capture/src/draw.rs
+msgid "Capture in {seconds} s"
+msgstr "الالتقاط بعد {seconds} ث"
+
+#: services/capture/src/draw.rs
+msgid "Save To"
+msgstr "حفظ في"
+
+#: services/capture/src/draw.rs
+msgid "Clipboard"
+msgstr "الحافظة"
+
+#: services/capture/src/draw.rs
+msgid "Other Folder…"
+msgstr "مجلد آخر…"
+
+#. Waits some seconds before the picture is taken
+#: services/capture/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "المؤقت"
+
+#: services/capture/src/draw.rs
+msgid "5 Seconds"
+msgstr "5 ثوانٍ"
+
+#: services/capture/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 ثوانٍ"
+
+#: services/capture/src/draw.rs
+msgid "Microphone"
+msgstr "الميكروفون"
+
+#: services/capture/src/draw.rs
+msgid "Default Microphone"
+msgstr "الميكروفون الافتراضي"
+
+#: services/capture/src/draw.rs
+msgid "Record Computer Audio"
+msgstr "تسجيل صوت الكمبيوتر"
+
+#: services/capture/src/draw.rs
+msgid "Show Pointer"
+msgstr "إظهار المؤشر"
+
+#: services/capture/src/draw.rs
+msgid "Include Window Shadows"
+msgstr "تضمين ظلال النوافذ"
+
+#: services/capture/src/draw.rs
+msgid "Show Floating Thumbnail"
+msgstr "إظهار صورة مصغرة عائمة"
+
+#: services/capture/src/draw.rs
+#: services/capture/src/main.rs
+msgid "Stop Recording"
+msgstr "إيقاف التسجيل"
+
+#: services/capture/src/draw.rs
+msgid "Discard Recording"
+msgstr "تجاهل التسجيل"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "تعذر بدء ffmpeg: {error}"
+
+#: services/capture/src/encoder.rs
+msgid "The installed version of ffmpeg can’t encode H.264 or MPEG-4"
+msgstr "لا يمكن للإصدار المثبت من ffmpeg الترميز بتنسيق H.264 أو MPEG-4"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg doesn’t accept input"
+msgstr "لا يقبل ffmpeg المدخلات"
+
+#: services/capture/src/encoder.rs
+#: services/capture/src/record.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "تعذر حفظ الفيديو: {error}"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be saved: {error}"
+msgstr "تعذر حفظ لقطة الشاشة: {error}"
+
+#: services/capture/src/main.rs
+msgid "Screenshot"
+msgstr "لقطة الشاشة"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be taken"
+msgstr "تعذر أخذ لقطة الشاشة"
+
+#: services/capture/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "لا يوجد تطبيق مثبت يمكنه فتح هذا الملف"
+
+#: services/capture/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "تعذر فتح الملفات"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be copied"
+msgstr "تعذر نسخ لقطة الشاشة"
+
+#: services/capture/src/main.rs
+msgid "The file couldn’t be moved to the Trash"
+msgstr "تعذر نقل الملف إلى سلة المهملات"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be copied"
+msgstr "تعذر نسخ التسجيل"
+
+#: services/capture/src/main.rs
+msgid "A recording is already in progress"
+msgstr "هناك تسجيل قيد التقدم بالفعل"
+
+#: services/capture/src/main.rs
+msgid "Stop it before you start a new one."
+msgstr "أوقفه قبل بدء تسجيل جديد."
+
+#: services/capture/src/main.rs
+msgid "Screen recording"
+msgstr "تسجيل الشاشة"
+
+#: services/capture/src/main.rs
+msgid "The screen can’t be recorded"
+msgstr "لا يمكن تسجيل الشاشة"
+
+#: services/capture/src/main.rs
+msgid "The recording was stopped"
+msgstr "أُوقف التسجيل"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be saved"
+msgstr "تعذر حفظ التسجيل"
+
+#: services/capture/src/main.rs
+msgid "Recording Paused"
+msgstr "التسجيل متوقف مؤقتًا"
+
+#: services/capture/src/main.rs
+msgid "A program sees what is on the screen"
+msgstr "يرى أحد البرامج ما يظهر على الشاشة"
+
+#: services/capture/src/main.rs
+msgid "Choose a Folder for Screenshots and Recordings"
+msgstr "اختيار مجلد للقطات الشاشة والتسجيلات"
+
+#: services/capture/src/main.rs
+msgid "“{name}” contains everything up to the interruption."
+msgstr "يحتوي \"{name}\" على كل شيء حتى لحظة المقاطعة."
+
+#: services/capture/src/main.rs
+msgid "Screen recording recovered"
+msgstr "استُرد تسجيل الشاشة"
+
+#: services/capture/src/main.rs
+msgid "Saving screen recording"
+msgstr "جارٍ حفظ تسجيل الشاشة"
+
+#: services/capture/src/names.rs
+msgid "{what} {date} at {time}"
+msgstr "{what} {date} في {time}"
+
+#: services/capture/src/picture.rs
+msgid "The screen is locked"
+msgstr "الشاشة مقفلة"
+
+#: services/capture/src/picture.rs
+msgid "The window is no longer open"
+msgstr "لم تعد النافذة مفتوحة"
+
+#: services/capture/src/picture.rs
+msgid "byo-capture isn’t allowed to capture the screen. It requires the profile “screen”."
+msgstr "لا يُسمح لـ byo-capture بالتقاط الشاشة. يتطلب ذلك ملف التعريف \"screen\"."
+
+#: services/capture/src/picture.rs
+#: services/capture/src/record.rs
+msgid "The screen couldn’t be captured: {error}"
+msgstr "تعذر التقاط الشاشة: {error}"
+
+#: services/capture/src/picture.rs
+msgid "The screen couldn’t be captured: invalid response"
+msgstr "تعذر التقاط الشاشة: استجابة غير صالحة"
+
+#: services/capture/src/picture.rs
+msgid "the image is incomplete"
+msgstr "الصورة غير مكتملة"
+
+#: services/capture/src/record.rs
+#: services/capture/src/videos.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "تعذرت الكتابة إلى \"{folder}\": {error}"
+
+#: services/capture/src/record.rs
+msgid "The recording ended early. {error}"
+msgstr "انتهى التسجيل مبكرًا. {error}"
+
+#: services/capture/src/record.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "لم يعد الصوت يُسجل. {why}"
+
+#: services/capture/src/record.rs
+msgid "Computer audio isn’t being recorded."
+msgstr "لا يُسجل صوت الكمبيوتر."
+
+#: services/capture/src/record.rs
+msgid "The microphone isn’t being recorded."
+msgstr "لا يُسجل صوت الميكروفون."
+
+#: services/capture/src/sound.rs
+msgid "macOS asks only once whether the app that started this one, such as Terminal, may use the microphone. You can change this in System Settings > Privacy & Security > Microphone."
+msgstr "يسأل macOS مرة واحدة فقط عما إذا كان بإمكان التطبيق الذي بدأ هذا التطبيق، مثل الطرفية، استخدام الميكروفون. يمكنك تغيير ذلك في إعدادات النظام > الخصوصية والأمن > الميكروفون."
+
+#: services/capture/src/sound.rs
+msgid "No microphone found. Connect one and try again."
+msgstr "لم يُعثر على ميكروفون. وصّل ميكروفونًا وأعد المحاولة."
+
+#: services/capture/src/sound.rs
+msgid "Computer audio"
+msgstr "صوت الكمبيوتر"
+
+#: services/capture/src/sound.rs
+msgid "The microphone"
+msgstr "الميكروفون"
+
+#: services/capture/src/sound.rs
+msgid "{what} is no longer available"
+msgstr "{what} لم يعد متوفرًا"
+
+#: services/capture/src/sound.rs
+msgid "{what} can’t be recorded. Sound may not be working on this computer."
+msgstr "{what}: لا يمكن التسجيل. قد لا يعمل الصوت على هذا الكمبيوتر."
+
+#: services/capture/src/sound.rs
+msgid "This input device is no longer available"
+msgstr "لم يعد جهاز الإدخال هذا متوفرًا"
+
+#: services/capture/src/sound.rs
+msgid "Recording computer audio requires PipeWire"
+msgstr "يتطلب تسجيل صوت الكمبيوتر PipeWire"
+
+#: services/capture/src/sound.rs
+msgid "This input device can’t be used: {error}"
+msgstr "لا يمكن استخدام جهاز الإدخال هذا: {error}"
+
+#: services/capture/src/sound.rs
+msgid "The audio format {format} isn’t supported"
+msgstr "تنسيق الصوت {format} غير مدعوم"
+
+#: services/capture/src/sound.rs
+msgid "The microphone isn’t responding"
+msgstr "الميكروفون لا يستجيب"
+
+#: services/capture/src/sound.rs
+msgid "Sound isn’t available because PipeWire isn’t running"
+msgstr "الصوت غير متوفر لأن PipeWire لا يعمل"
+
+#: services/capture/src/sound.rs
+msgid "PipeWire couldn’t start recording: {error}"
+msgstr "تعذر على PipeWire بدء التسجيل: {error}"
+
+#~ msgid "Timer"
+#~ msgstr "المؤقت"

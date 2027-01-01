@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Wiedergabe"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "Wiedergabe/Pause"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10 Sekunden vor"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10 Sekunden zurück"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "Schneller"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "Langsamer"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "Normale Geschwindigkeit"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "Wiederholen"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "Vollbild"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "Playlist"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "Öffne Videos oder Musik, um sie wiederzugeben"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "Audio"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "Untertitel"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "Lauter"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "Leiser"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "Player"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "Videos und Musik"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "Alle Dateien"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "Nächste Datei automatisch wiedergeben"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "Fenstergröße an das Video anpassen"

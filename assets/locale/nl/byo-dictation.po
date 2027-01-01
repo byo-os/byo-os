@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dictation/src/consent.rs
+msgid "Use a server on this computer?"
+msgstr "Een server op deze computer gebruiken?"
+
+#: services/dictation/src/consent.rs
+msgid "Send what you say to {name}?"
+msgstr "Wat je zegt naar {name} sturen?"
+
+#: services/dictation/src/consent.rs
+msgid "Use an online service for dictation?"
+msgstr "Een onlineservice voor dictee gebruiken?"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server that supports the OpenAI transcription API."
+msgstr "Voer het adres in van een server die de OpenAI-API voor transcriptie ondersteunt."
+
+#: services/dictation/src/consent.rs
+msgid "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+msgstr "Wat je zegt, wordt naar deze server gestuurd. Die is op deze computer actief, maar kan opnamen naar anderen doorsturen."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Terwijl je dicteert, worden opnamen van je stem via een versleutelde verbinding naar {name} gestuurd. De voorwaarden daarvan zijn van toepassing en er kunnen kosten in rekening worden gebracht. Er wordt niets verstuurd als je niet dicteert."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Terwijl je dicteert, worden opnamen van je stem zonder versleuteling naar {name} gestuurd, dus anderen in het netwerk kunnen meeluisteren. De voorwaarden daarvan zijn van toepassing en er kunnen kosten in rekening worden gebracht. Er wordt niets verstuurd als je niet dicteert."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server, such as api.openai.com."
+msgstr "Voer het adres van een server in, zoals api.openai.com."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the name of a model."
+msgstr "Voer de naam van een model in."
+
+#: services/dictation/src/consent.rs
+msgid "The key can only have letters, digits and symbols, without spaces."
+msgstr "De sleutel mag alleen letters, cijfers en symbolen bevatten, zonder spaties."
+
+#: services/dictation/src/consent.rs
+msgid "Online Dictation"
+msgstr "Onlinedictee"
+
+#: services/dictation/src/consent.rs
+msgid "Server"
+msgstr "Server"
+
+#: services/dictation/src/consent.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "Model"
+
+#. Something like a password for a server
+#: services/dictation/src/consent.rs
+msgid "Key"
+msgstr "Sleutel"
+
+#: services/dictation/src/consent.rs
+msgid "A key is stored. Leave the field empty to keep it."
+msgstr "Er is een sleutel bewaard. Laat het veld leeg om die te houden."
+
+#: services/dictation/src/consent.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "De sleutel wordt op deze computer bewaard in een bestand dat alleen jij kunt lezen."
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "Sta niet meer toe"
+
+#: services/dictation/src/draw.rs
+#: services/dictation/src/service.rs
+msgid "Dictation"
+msgstr "Dictee"
+
+#: services/dictation/src/draw.rs
+msgid "Sent to {who}"
+msgstr "Wordt naar {who} gestuurd"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "De spraakherkenning kan niet worden gestart."
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "De spraakherkenning is onverwacht gestopt."
+
+#: services/dictation/src/online.rs
+msgid "{name} isn’t responding."
+msgstr "{name} reageert niet."
+
+#: services/dictation/src/online.rs
+msgid "{name} didn’t accept the key. Check it in the Dictation settings."
+msgstr "{name} heeft de sleutel niet geaccepteerd. Controleer die in de instellingen van Dictee."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t have the model “{model}”."
+msgstr "{name} heeft het model ‘{model}’ niet."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t accept more requests from you at the moment."
+msgstr "{name} accepteert momenteel geen verzoeken meer van je."
+
+#: services/dictation/src/online.rs
+msgid "{name} says: {text}"
+msgstr "{name} meldt: {text}"
+
+#: services/dictation/src/online.rs
+msgid "{name} answered with status {status}."
+msgstr "{name} antwoordde met status {status}."
+
+#: services/dictation/src/online.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "Hiervoor is curl nodig, maar dat is niet geïnstalleerd."
+
+#: services/dictation/src/online.rs
+msgid "The answer of {name} isn’t the text of a recording."
+msgstr "Het antwoord van {name} is niet de tekst van een opname."
+
+#: services/dictation/src/service.rs
+msgid "What you say is turned into text on this computer. It isn’t recorded or sent anywhere."
+msgstr "Wat je zegt, wordt op deze computer omgezet in tekst. Het wordt niet opgenomen of ergens naartoe gestuurd."
+
+#: services/dictation/src/service.rs
+msgid "What you say is sent to {who}, which turns it into text."
+msgstr "Wat je zegt, wordt naar {who} gestuurd en daar omgezet in tekst."
+
+#: services/dictation/src/service.rs
+msgid "Allow Dictation to use the microphone?"
+msgstr "Dictee toestaan om de microfoon te gebruiken?"
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "De spraakherkenning kan niet worden gevonden."
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be stored: {error}"
+msgstr "De sleutel kan niet worden bewaard: {error}"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be removed: {error}"
+msgstr "De sleutel kan niet worden verwijderd: {error}"
+
+#: services/dictation/src/service.rs
+msgid "Dictation isn’t available"
+msgstr "Dictee is niet beschikbaar"
+
+#: services/dictation/src/service.rs
+msgid "The microphone is silent. Check that it’s connected and not muted."
+msgstr "Er komt geen geluid uit de microfoon. Controleer of die is aangesloten en het geluid ervan aan staat."
+
+#. What was said is being written as text
+#: services/dictation/src/service.rs
+msgid "Writing…"
+msgstr "Schrijven…"
+
+#: services/dictation/src/service.rs
+msgid "Select a text field"
+msgstr "Selecteer een tekstveld"
+
+#: services/dictation/src/service.rs
+msgid "Starting…"
+msgstr "Starten…"
+
+#. The computer hears what someone says, for dictation
+#: services/dictation/src/service.rs
+msgid "Listening"
+msgstr "Luisteren"
+
+#: services/dictation/src/sherpa.rs
+msgid "The speech model can’t be opened."
+msgstr "Het spraakmodel kan niet worden geopend."
+
+#~ msgid "Model"
+#~ msgstr "Model"

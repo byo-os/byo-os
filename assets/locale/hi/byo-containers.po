@@ -1,0 +1,965 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "“container” का जवाब नहीं पढ़ा जा सका।"
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS, हर कंटेनर के लिए एक वर्चुअल मशीन"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "यह कंटेनर अब मौजूद नहीं है।"
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "यह इंजन कंटेनर पॉज़ नहीं कर सकता।"
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "इस कंटेनर में कोई शेल नहीं है।"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "इंजन जवाब नहीं दे रहा है।"
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "इंजन से कनेक्शन टूट गया: {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "इंजन नहीं चल रहा है।"
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "आपको इंजन का उपयोग करने की अनुमति नहीं है।"
+
+#. The state of a container that isn’t running
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "रोका गया"
+
+#. Docker Compose, which isn’t translated
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "Compose प्रोजेक्ट का उपयोग करने के लिए पैकेज “docker-compose” इंस्टॉल करें।"
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "मेमोरी कम पड़ने से समाप्त हुआ"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "इंजन ने त्रुटि {status} दी।"
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "यह सॉकेट किसी कंटेनर इंजन का नहीं है।"
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "इंजन का जवाब नहीं पढ़ा जा सका।"
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "इमेज चलाएँ…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "इमेज पुल करें…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "Compose फ़ाइल खोलें…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "नया वॉल्यूम…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "नया नेटवर्क…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "साफ़ करें…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "नाम कॉपी करें"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "ID कॉपी करें"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "कंटेनर"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "शुरू करें"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "रीस्टार्ट करें"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "ज़बरदस्ती रोकें"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "लॉग दिखाएँ"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "टर्मिनल खोलें"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "ब्राउज़र में खोलें"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "कंटेनर"
+
+#: apps/containers/src/draw.rs
+msgctxt "container"
+msgid "Images"
+msgstr "इमेज"
+
+#. Storage of containers, not loudness
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "वॉल्यूम"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "नेटवर्क"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "इंजन ढूँढें"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "जानकारी"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "लॉग"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "टर्मिनल"
+
+#. The state of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "चल रहा है"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "नहीं चल रहा"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "उपलब्ध नहीं"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "सपोर्ट नहीं किया जाता"
+
+#. Programs that run containers, such as Docker
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "इंजन"
+
+#. A program that runs containers, such as Docker
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "इंजन"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "इमेज चलाएँ"
+
+#. A button that starts a container from an image
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "चलाएँ"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "इमेज पुल करें"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "नया वॉल्यूम"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "नया नेटवर्क"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "साफ़ करें"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "{name} शुरू हो रहा है…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "इसमें कुछ मिनट लग सकते हैं।"
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "{name} शुरू करें"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "कंटेनर इंजन ढूँढे जा रहे हैं…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "कोई कंटेनर इंजन नहीं चल रहा है"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "{name} से कनेक्ट हो रहा है…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} नहीं चल रहा है"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "आपको {name} का उपयोग करने की अनुमति नहीं है"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "इसका उपयोग सिर्फ़ ऐडमिनिस्ट्रेटर और समूह “docker” के सदस्य कर सकते हैं। इस समूह के सदस्यों को इस कंप्यूटर का पूरा ऐक्सेस होता है। आपके जोड़े जाने के बाद लॉग आउट करके फिर से लॉग इन करें।"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name} उपलब्ध नहीं है"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "बनाया गया"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "इनके उपयोग में"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "स्थिति"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "ड्राइवर"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "सबनेट"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgctxt "container"
+msgid "Image"
+msgstr "इमेज"
+
+#. Network ports
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "पोर्ट"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "कोई इमेज नहीं"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "इमेज डाउनलोड करने के लिए उसे पुल करें।"
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "कोई वॉल्यूम नहीं"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "वॉल्यूम कंटेनर का डेटा रखते हैं।"
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "कोई नेटवर्क नहीं"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "कोई कंटेनर नहीं"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "कंटेनर बनाने के लिए कोई इमेज चलाएँ।"
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” के लिए कोई नतीजा नहीं"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "बिना नाम ({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}, आंतरिक"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "{total} में से {running} चल रहे हैं"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "काम चल रहा है…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "CPU {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "मेमोरी {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "सभी कॉपी करें"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "नीचे तक स्क्रोल करें"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "कंटेनर नहीं चल रहा है।"
+
+#. When the container is started again: always, unless someone has stopped it
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "जब तक रोका न जाए"
+
+#. When a container starts again
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "विफल होने पर"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago}, कोड {code} के साथ"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "कमांड"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "वर्किंग फ़ोल्डर"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "यूज़र"
+
+#. A label for when the container was started
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "शुरू हुआ"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Ended"
+msgstr "समाप्त हुआ"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "रीस्टार्ट"
+
+#. A label for how often the container was restarted, such as “3 times”
+#: apps/containers/src/draw.rs
+msgctxt "count"
+msgid "Restarted"
+msgstr "रीस्टार्ट की संख्या"
+
+#. How often a container was restarted
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} बार"
+msgstr[1] "{count} बार"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "मेमोरी सीमा"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "CPU सीमा"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "{count} CPU"
+msgstr[1] "{count} CPU"
+
+#. A container that may do everything on this computer
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "विशेषाधिकार वाला"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "हाँ, कंटेनर को होस्ट का पूरा ऐक्सेस है"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "Compose प्रोजेक्ट"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "सिर्फ़ दूसरे कंटेनर के लिए"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "सिर्फ़ इस कंप्यूटर पर"
+
+#. Folders that a container can use. A noun
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "माउंट"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "बिना नाम का वॉल्यूम ({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "वॉल्यूम “{name}”"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "मेमोरी में"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}, सिर्फ़ पढ़ने के लिए"
+
+#: apps/containers/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "ख़ाली"
+
+#. The environment variables of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "एनवायरनमेंट"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "मान छिपाएँ"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "मान दिखाएँ"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "सिस्टम"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "CPU"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "कनेक्शन"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "डेटा"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "चलाएँ…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "इस कंप्यूटर का पता मान्य नहीं है।"
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "TLS वाले कनेक्शन सपोर्ट नहीं किए जाते। इसके बजाय ssh का उपयोग करें।"
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "इस प्रकार का कनेक्शन सपोर्ट नहीं किया जाता।"
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "शुरू करने के लिए कुछ नहीं"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "नाम में कम से कम 2 वर्ण होते हैं: अक्षर, अंक, “_”, “.” और “-”। वे अक्षर या अंक से शुरू होते हैं।"
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "इमेज का नाम डालें।"
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "“{image}” इमेज का मान्य नाम नहीं है।"
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "वेरिएबल {number} मान्य नहीं है। हर पंक्ति में एक डालें, जैसे NAME=value."
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "कमांड में कोई उद्धरण चिह्न बंद नहीं है।"
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "“{text}” मान्य पोर्ट नहीं है। पोर्ट ऐसे डालें: 8080:80."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "“{text}” मान्य वॉल्यूम नहीं है। वॉल्यूम ऐसे डालें: data:/data या ~/Sites:/srv."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "कनेक्शन के लिए फ़ोल्डर नहीं बनाया जा सका: {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "ssh शुरू नहीं किया जा सका: {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "कनेक्शन बंद हो गया।"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "“{host}” से कनेक्ट नहीं किया जा सका: {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "“{host}” जवाब नहीं दे रहा है।"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "“{name}” को शुरू नहीं किया जा सका: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "“{name}” को रोका नहीं जा सका: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "“{name}” को रीस्टार्ट नहीं किया जा सका: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "“{name}” को पॉज़ नहीं किया जा सका: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "“{name}” को फिर से शुरू नहीं किया जा सका: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "“{name}” को डिलीट नहीं किया जा सका: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "{name} को शुरू नहीं किया जा सका: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "“{name}” को पुल किया जा रहा है"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "“{name}” चल रहा है।"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "“{name}” को पुल किया गया।"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "“{name}” को पुल नहीं किया जा सका"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "कंटेनर शुरू हो रहा है…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "“{name}” शुरू हो रहा है"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "“{name}” को शुरू नहीं किया जा सका"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "“{name}” को बनाया नहीं जा सका: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "Compose फ़ाइल खोलें"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "Compose फ़ाइलें"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "“{project}” की Compose फ़ाइलें नहीं मिलीं।"
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "यह इंजन Compose फ़ाइलें नहीं खोल सकता।"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "ब्राउज़र नहीं खोला जा सका: {error}"
+
+#. The container says that it has a problem
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "ठीक नहीं"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "शुरू हो रहा है"
+
+#. The state of a container
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "रीस्टार्ट हो रहा है"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "बनाया गया"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "डिलीट हो रहा है…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "विफल"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "समाप्त हुआ ({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "बिना टैग ({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "बिल्ड कैश"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "लोड की जाने वाली पंक्तियाँ"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "समय दिखाएँ"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "फ़ॉन्ट आकार"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "रोके गए कंटेनर"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "अप्रयुक्त इमेज"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "अप्रयुक्त वॉल्यूम"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "अप्रयुक्त नेटवर्क"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "{count} कंटेनर"
+msgstr[1] "{count} कंटेनर"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "{count} इमेज"
+msgstr[1] "{count} इमेज"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "{count} वॉल्यूम"
+msgstr[1] "{count} वॉल्यूम"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "{count} नेटवर्क"
+msgstr[1] "{count} नेटवर्क"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "बिल्ड कैश"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "कुछ भी डिलीट नहीं किया गया।"
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "डिलीट किया गया: {items}।"
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "डिलीट किया गया: {items}, कुल {size}।"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "{count} आइटम डिलीट नहीं किया जा सका। {error}"
+msgstr[1] "{count} आइटम डिलीट नहीं किए जा सके। {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "यह इमेज का मान्य नाम नहीं है।"
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "इमेज पुल करें"
+
+#. The verb: downloads an image for containers
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "पुल करें"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "नया वॉल्यूम"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "नया नेटवर्क"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "कंटेनर चल रहा है और उसे रोक दिया जाएगा।"
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "कंटेनर के अंदर किए गए बदलाव खो जाएँगे।"
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "वॉल्यूम {names} को रखा जाएगा।"
+msgstr[1] "वॉल्यूम {names} को रखा जाएगा।"
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "इसका बिना नाम का वॉल्यूम और उसमें मौजूद डेटा भी डिलीट करें"
+msgstr[1] "इसके {count} बिना नाम के वॉल्यूम और उनमें मौजूद डेटा भी डिलीट करें"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "इमेज इन नामों से भी डिलीट हो जाएगी: {names}।"
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "वॉल्यूम का सारा डेटा डिलीट हो जाएगा।"
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” को डिलीट करें?"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "इससे ये कंटेनर रुक जाते हैं और डिलीट हो जाते हैं: {containers}।"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "इससे कंटेनर {containers} और नेटवर्क {networks} रुक जाते हैं और डिलीट हो जाते हैं।"
+msgstr[1] "इससे कंटेनर {containers} और नेटवर्क {networks} रुक जाते हैं और डिलीट हो जाते हैं।"
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "कंटेनर के अंदर किए गए बदलाव खो जाएँगे। वॉल्यूम रखे जाएँगे।"
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "“{project}” के कंटेनर डिलीट करें?"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose इन फ़ाइलों में मौजूद सब कुछ बनाता और शुरू करता है, जिससे कंटेनर को आपके कंप्यूटर का ऐक्सेस मिल सकता है:"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "“{name}” को शुरू करें?"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "इंजन चुनता है"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "इमेज वाला"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "दूसरे डिवाइस से कनेक्शन की अनुमति दें"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "हर पंक्ति में एक"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "अपने-आप रीस्टार्ट करें"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "अप्रयुक्त आइटम ढूँढे जा रहे हैं…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "कोई अप्रयुक्त आइटम नहीं है।"
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "और {count} अन्य"
+msgstr[1] "और {count} अन्य"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "लॉग में कुछ नहीं"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "सत्र समाप्त हो गया है।"
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "नया सत्र शुरू करने के लिए Enter दबाएँ।"
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "अज्ञात त्रुटि"
+
+#~ msgid "Ended"
+#~ msgstr "समाप्त"
+
+#~ msgid "Restarted"
+#~ msgstr "रीस्टार्ट हुआ"
+
+#~ msgid "Empty"
+#~ msgstr "ख़ाली"
+
+#~ msgid "Images"
+#~ msgstr "इमेज"
+
+#~ msgid "Image"
+#~ msgstr "इमेज"

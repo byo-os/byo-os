@@ -1,0 +1,265 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "فحص جديد"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "فحص مجلد…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "الفحص مرة أخرى"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "إيقاف الفحص"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "فحص المجلد المحدد مرة أخرى"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "نسخ المسار"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "القائمة والخريطة"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "الخريطة فقط"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "القائمة فقط"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "تحديد المجلد الحاوي"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "إظهار الشريط الجانبي أو إخفاؤه"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "النسبة"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "استخدام القرص"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "الأنواع"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "خريطة الملفات"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "العرض"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "وحدات التخزين"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "لم يُعثر على وحدات تخزين"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "المجلدات"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "المجلد الرئيسي"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "فحص"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "مجلد آخر"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free} متاحة من {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "جارٍ فحص \"{name}\""
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "تعذرت قراءة \"{name}\"."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "تعذرت قراءة بعض المجلدات، لذا فإن أحجامها غير مدرجة."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "أُوقف الفحص، لذا فإن الأحجام غير مكتملة."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "تتعذر قراءته"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "وحدة تخزين أخرى"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "محتسب في مكان آخر"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "في السحابة"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "لم يُفحص"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "رابط"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "الملفات الصغيرة في {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "تراجع عن النقل إلى سلة المهملات"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "إعادة النقل إلى سلة المهملات"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "تعذرت استعادة \"{name}\""
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "تعذر نقل \"{name}\" إلى سلة المهملات"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "الصوت"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "الصور"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "الأرشيفات وصور الأقراص"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "التطبيقات"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "الكود المصدري"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "بيانات"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "لا يمكن فتح \"{name}\""
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "يحتوي اسمه على حروف غير مدعومة."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "اختيار مجلد"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "نُقل \"{name}\" إلى سلة المهملات. أفرغ سلة المهملات لتحرير المساحة التي يشغلها."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "لا يوجد تطبيق لهذا النوع من الملفات."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "تعذر فتح العنصر"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "الأحجام"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "الحجم على القرص"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "حجم الملف"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "تضمين وحدات التخزين الأخرى"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "ينطبق على الفحص التالي"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "قرص محلي"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "لا توجد ملفات"
+msgstr[1] "ملف واحد"
+msgstr[2] "ملفان"
+msgstr[3] "{count} ملفات"
+msgstr[4] "{count} ملفًا"
+msgstr[5] "{count} ملف"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#~ msgid "View"
+#~ msgstr "العرض"
+
+#~ msgid "Link"
+#~ msgstr "الرابط"

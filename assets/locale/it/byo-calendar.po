@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "Inizio e fine devono essere entrambi date o entrambi orari."
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "La fine deve essere successiva all’inizio."
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "La scadenza non è valida."
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "La priorità deve essere alta, media, bassa o nessuna."
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day} alle {time}"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "Calendario"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "Promemoria"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "Il promemoria non esiste."
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "L’evento non esiste."
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "Evento"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "Posticipa di 5 minuti"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "Promemoria"
+
+#. The verb, on a button: mark a reminder as completed
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "Completa"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "Posticipa di 1 ora"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "L’evento non ha un’ora di inizio."
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "Nessun calendario modificabile."
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "Impossibile leggere il file."
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "Il calendario non esiste."
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "Il file non esiste."
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "I promemoria ripetuti richiedono una scadenza."
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "Un promemoria non può essere una sottoattività di sé stesso."
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "Questo elenco contiene anche eventi, quindi non può essere eliminato in Promemoria."

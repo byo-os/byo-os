@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "Xóa các mục chưa ghim"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "Xóa lịch sử…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "Sao chép dưới dạng văn bản thuần"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "Bảng nhớ tạm"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "Tất cả các mục"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "Lịch sử bảng nhớ tạm đã tắt. Bạn có thể bật trong Cài đặt."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "Đã tạm dừng. Các mục mới không được thêm vào."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "Lịch sử bảng nhớ tạm không khả dụng"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard không chạy."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "Chưa chọn mục nào"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "Các mục bạn sao chép xuất hiện tại đây. Nhấn {keys} trong bất kỳ ứng dụng nào để dán."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "Không có mục nào"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "Xóa lịch sử bảng nhớ tạm?"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "Tất cả các mục sẽ bị xóa, kể cả các mục đã ghim. Bạn không thể hoàn tác tác vụ này."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "Xóa lịch sử"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "Giữ lịch sử bảng nhớ tạm"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Khi tắt, lịch sử sẽ bị xóa, kể cả các mục đã ghim"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "Dán ngay mục đã chọn"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "Khi tắt, mục bạn chọn chỉ được sao chép"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "Phím tắt"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "Ví dụ: Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "Giới hạn"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "Số lượng tối đa"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "Các mục đã ghim không được tính"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "Giữ trong"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1 ngày"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7 ngày"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30 ngày"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1 năm"
+
+#. How long what was copied is kept
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "Mãi mãi"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "Tổng kích cỡ tối đa"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "Kích cỡ mục tối đa"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "Bao gồm hình ảnh"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "Lưu lịch sử vào đĩa"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "Các tệp không được mã hóa. Khi tắt, lịch sử bị xóa khi bạn đăng xuất."
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "Ứng dụng bị bỏ qua"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "ID ứng dụng, phân cách bằng dấu cách. Trình quản lý mật khẩu luôn bị bỏ qua."

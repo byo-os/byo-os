@@ -5,7 +5,8 @@ use std::path::{Path, PathBuf};
 use crate::export::{Options, Plan, is_hardware, plan};
 use crate::media::Library;
 use crate::project::Project;
-use crate::tools::{self, Abilities, Control, Failure, LESS};
+use crate::tools::{self, Abilities, Control, Failure};
+use byo_kit::tr;
 
 /// All that it takes, as it was when someone has asked for it
 pub struct Job {
@@ -28,15 +29,17 @@ impl Job {
         let paths = self.project.paths();
         if let Some(path) = paths.iter().find(|p| !p.is_file()) {
             let name = crate::media::name_of(path);
-            return Err(format!("“{name}” no longer exists."));
+            return Err(tr!("“{name}” no longer exists.", name));
         }
         if paths.iter().any(|p| is_same(p, &self.to)) {
-            return Err("This file is used in the project. Choose another name.".into());
+            return Err(tr!("This file is used in the project. Choose another name.").into());
         }
         if self.options.encoders(&self.abilities).is_empty() {
             let codec = self.options.codec.name();
             return Err(format!(
-                "This version of ffmpeg can’t encode {codec} video. {LESS}"
+                "{} {}",
+                tr!("This version of ffmpeg can’t encode {codec} video.", codec),
+                tools::less()
             ));
         }
         Ok(())
@@ -49,7 +52,7 @@ impl Job {
         let part = format!(".{name}.{}.part", std::process::id());
         let part = self.to.with_file_name(part);
         let mut result = Err(Failure::Error(
-            "No suitable encoder is available.".to_owned(),
+            tr!("No suitable encoder is available.").to_owned(),
         ));
         for encoder in self.options.encoders(&self.abilities) {
             let plan = plan(
@@ -76,8 +79,9 @@ impl Job {
             }
         }
         let result = result.and_then(|()| {
-            let failed =
-                |e: std::io::Error| Failure::Error(format!("The file can’t be written: {e}"));
+            let failed = |e: std::io::Error| {
+                Failure::Error(tr!("The file can’t be written: {error}", error = e))
+            };
             std::fs::rename(&part, &self.to).map_err(failed)
         });
         result.inspect_err(|_| {
@@ -88,7 +92,9 @@ impl Job {
 
 fn follow(plan: &Plan, control: &Control, tell: &mut dyn FnMut(f64)) -> Result<(), Failure> {
     for (path, content) in &plan.files {
-        let failed = |e: std::io::Error| Failure::Error(format!("The file can’t be written: {e}"));
+        let failed = |e: std::io::Error| {
+            Failure::Error(tr!("The file can’t be written: {error}", error = e))
+        };
         std::fs::write(path, content).map_err(failed)?;
     }
     let mut before = 0.0;

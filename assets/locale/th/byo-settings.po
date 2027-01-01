@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr "ไม่มีคีย์"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr "“{name}” ไม่ใช่ตาราง"
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr "มี “{new}” อยู่แล้ว"
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr "“{domain}” ไม่ใช่ชื่อโดเมนที่ถูกต้อง"
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr "ไม่มีโฟลเดอร์สำหรับการตั้งค่า"
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr "ไฟล์มีข้อผิดพลาด: {mistake}"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{name}” ไม่ใช่ชื่อคีย์ที่ถูกต้องใน “{domain}”"
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{key}” ไม่ใช่ชื่อคีย์ที่ถูกต้องใน “{domain}”"

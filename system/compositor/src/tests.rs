@@ -4517,6 +4517,23 @@ fn other_fonts_are_found_without_losing_ours() {
     assert!(cx.collection.family_id("BYO Symbols").is_some());
 }
 
+/// See `third_party/parley.patch`. The arrows are from another font.
+#[test]
+fn ligatures_after_another_font_are_measured() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+text t content=\"▸▸▸fixffi\" font-family=\"Source Serif 4\"",
+    );
+    wait_for_fonts(&mut app, "t");
+    let block = get::<bevy::text::ComputedTextBlock>(&app, "t");
+    let text = block.buffer();
+    let all = text.calculate_content_widths().max;
+    let line = text.lines().next().unwrap().metrics().advance;
+    assert!(all > 10.0);
+    assert!((all - line).abs() < 0.01, "{line} instead of {all}");
+}
+
 /// Put a finger on the screen, move it or lift it, as the window would report it.
 fn finger(app: &mut App, id: u64, phase: bevy::input::touch::TouchPhase, x: f32, y: f32) {
     let world = app.world_mut();
@@ -6048,4 +6065,118 @@ fn a_view_can_be_copied() {
     send(&mut app, "-screen-copy c:s");
     assert!(!has::<Mirrored>(&app, "w:a") && !has::<Group>(&app, "w:a"));
     assert!(output.take_now().contains("-screen-recording screen-copy"));
+}
+
+#[test]
+fn places_from_the_start() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view v width=100 height=50 class=\"dir-auto relative\" {
+            +view a width=10 height=10 start=20 class=absolute
+            +view b width=10 height=10 end=5 class=\"absolute start-0\"
+            +view c width=30 height=10 start=1 end=4 class=\"absolute dir-ltr\"
+            +view d width=10 height=10 translate-start=7
+        }",
+    );
+    let shift = |app: &App| get::<UiTransform>(app, "d").translation.x;
+    assert_eq!(shift(&app), Val::Px(7.0));
+    let sides = |app: &App, id: &str| {
+        let node = get::<Node>(app, id);
+        (node.left, node.right)
+    };
+    let px = Val::Px;
+    assert_eq!(sides(&app, "a"), (px(20.0), Val::Auto));
+    assert_eq!(sides(&app, "b"), (px(0.0), px(5.0)));
+    assert_eq!(sides(&app, "c"), (px(1.0), px(4.0)));
+    send(&mut app, "+appearance look direction=rtl");
+    assert_eq!(sides(&app, "a"), (Val::Auto, px(20.0)));
+    assert_eq!(sides(&app, "b"), (px(5.0), px(0.0)));
+    assert_eq!(sides(&app, "c"), (px(1.0), px(4.0)));
+    assert_eq!(shift(&app), Val::Px(-7.0));
+    // `left` is the left side for everyone.
+    send(&mut app, "@view a left=3 ~start");
+    assert_eq!(sides(&app, "a"), (px(3.0), Val::Auto));
+}
+
+/// Whoever computes something from where a pointer is, or an arrow on the keyboard, has to know where lines begin.
+#[test]
+fn events_say_if_lines_begin_at_the_right() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+seat compositor:seat +keyboard compositor:keyboard seat=seat
+         +view a:v width=200 height=100 class=dir-rtl events=\"pointermove, keydown\" {
+            +view a:w width=100 height=100 class=dir-ltr focusable events=\"pointermove, keydown\"
+        } .focus a:w",
+    );
+    output.take_now();
+    mouse(&mut app, 150.0, 50.0, None);
+    let sent = talk(&mut app, &output, |_| "handled=false");
+    let is_rtl = |sent: &str, start: &str| {
+        let found = sent.split('!').find(|e| e.starts_with(start));
+        let found = found.unwrap_or_else(|| panic!("{start}: {sent}"));
+        found.split_whitespace().any(|w| w == "rtl")
+    };
+    assert!(!is_rtl(&sent, "pointermove 0 a:w"), "{sent}");
+    assert!(is_rtl(&sent, "pointermove 1 a:v"), "{sent}");
+    send(
+        &mut app,
+        ".keydown compositor:keyboard key=ArrowLeft code=ArrowLeft",
+    );
+    let sent = talk(&mut app, &output, |_| "handled=false");
+    assert!(!is_rtl(&sent, "keydown 0 a:w"), "{sent}");
+    assert!(is_rtl(&sent, "keydown 1 a:v"), "{sent}");
+}
+
+#[test]
+fn arrows_follow_what_one_sees() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, CONTROLS);
+    send(&mut app, "@view a:root class=dir-rtl .focus a:b1");
+    deliver(&mut app, &output, unhandled);
+    let mut key = |key: &str| focus_after(&mut app, &output, key, "");
+    assert!(key("ArrowRight").is_empty());
+    assert_eq!(key("ArrowLeft"), ["a:b2"]);
+    assert_eq!(key("ArrowRight"), ["a:b1"]);
+}
+
+#[test]
+fn text_from_the_right_is_cut_off_at_the_left() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view v width=100 height=200 class=\"flex-col dir-rtl\" {
+            +text a class=truncate content=\"אחת שתיים שלוש ארבע חמש שש שבע\"
+            +text b class=truncate content=\"one two-three four five six seven\"
+            +text c class=whitespace-nowrap content=שלום
+        }",
+    );
+    for id in ["a", "b", "c"] {
+        wait_for_fonts(&mut app, id);
+    }
+    let places = |app: &App, id: &str| -> Vec<f32> {
+        let info = get::<bevy::text::TextLayoutInfo>(app, id);
+        info.glyphs.iter().map(|g| g.position.x).collect()
+    };
+    let least = |all: &[f32]| all.iter().copied().fold(f32::MAX, f32::min);
+    let most = |all: &[f32]| all.iter().copied().fold(0.0, f32::max);
+    for (id, is_rtl) in [("a", true), ("b", false)] {
+        let dots = &get::<text::Dots>(&app, id).0;
+        assert_eq!(dots.len(), 3, "{id}");
+        let (letters, width) = (places(&app, id), get::<ComputedNode>(&app, id).size.x);
+        let dots: Vec<f32> = dots.iter().map(|d| d.rect.center().x).collect();
+        assert!(least(&dots) >= 0.0 && most(&dots) <= width, "{dots:?}");
+        match is_rtl {
+            true => assert!(most(&dots) < least(&letters) && most(&letters) > width - 12.0),
+            false => assert!(least(&dots) > most(&letters) && least(&letters) < 12.0),
+        }
+    }
+    // It is as wide as all there is, and begins at the right.
+    assert!(most(&places(&app, "c")) > 85.0);
+    // Nothing moves further if it is only drawn in another color.
+    let before = places(&app, "a");
+    send(&mut app, "@text a class=\"truncate text-red-500\"");
+    app.update();
+    assert_eq!(places(&app, "a"), before);
 }

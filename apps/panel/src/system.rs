@@ -5,6 +5,7 @@ use std::fmt::Write;
 use byo::Prop;
 use byo_kit::live;
 use byo_kit::opening::asked_by;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::draw::quote;
 use crate::{Object, Panel, is, prop, text};
@@ -18,20 +19,21 @@ pub const MENU: &str = "system-items";
 
 /// An item: its name, what it says, and its keys. Without a name it is a line.
 const ITEMS: [(&str, &str, &str); 14] = [
-    ("about", "About This Computer", ""),
+    ("about", tr_later!("About This Computer"), ""),
     ("", "", ""),
     ("install", "", ""),
     ("", "", ""),
-    ("settings", "Settings…", ""),
+    ("settings", tr_later!("Settings…"), ""),
     ("", "", ""),
-    ("force", "Force Quit…", "Ctrl+Alt+Escape"),
+    ("force", tr_later!("Force Quit…"), "Ctrl+Alt+Escape"),
     ("", "", ""),
-    ("sleep", "Sleep", ""),
-    ("restart", "Restart…", ""),
-    ("off", "Shut Down…", ""),
+    // Translators: Puts the computer to sleep
+    ("sleep", tr_later!("Sleep"), ""),
+    ("restart", tr_later!("Restart…"), ""),
+    ("off", tr_later!("Shut Down…"), ""),
     ("", "", ""),
-    ("lock", "Lock Screen", ""),
-    ("logout", "Log Out…", ""),
+    ("lock", tr_later!("button", "Lock Screen"), ""),
+    ("logout", tr_later!("Log Out…"), ""),
 ];
 
 /// Whether something is there. If someone only tries the system, nobody has a password to come back with, and sleep could lose the
@@ -56,23 +58,23 @@ struct End(
 const ENDS: [End; 3] = [
     End(
         "restart",
-        "Restart the computer?",
-        "All apps will close. Unsaved changes will be lost.",
-        "Restart",
+        tr_later!("Restart the computer?"),
+        tr_later!("All apps will close. Unsaved changes will be lost."),
+        tr_later!("computer", "Restart"),
         "systemctl reboot",
     ),
     End(
         "off",
-        "Shut down the computer?",
-        "All apps will close. Unsaved changes will be lost.",
-        "Shut Down",
+        tr_later!("Shut down the computer?"),
+        tr_later!("All apps will close. Unsaved changes will be lost."),
+        tr_later!("Shut Down"),
         "systemctl poweroff",
     ),
     End(
         "logout",
-        "Log out?",
-        "All apps will close. Unsaved changes will be lost.",
-        "Log Out",
+        tr_later!("Log out?"),
+        tr_later!("All apps will close. Unsaved changes will be lost."),
+        tr_later!("Log Out"),
         "",
     ),
 ];
@@ -105,8 +107,8 @@ fn items() -> String {
     let mut out = String::new();
     for (i, (name, label, keys)) in shown(live::is_live()) {
         let label = match *name {
-            "install" => format!("Install {}…", live::system_name()),
-            _ => (*label).to_owned(),
+            "install" => tr!("Install {system}…", system = live::system_name()),
+            _ => tr_now!(label).to_owned(),
         };
         let _ = match *name {
             "" => writeln!(out, "+menu-item sys-line{i} type=separator"),
@@ -155,20 +157,20 @@ pub struct System {
 /// What is asked before something ends: the question, what else there is to say, and the button
 pub fn question(name: &str) -> Option<(&'static str, &'static str, &'static str)> {
     let end = ENDS.iter().find(|e| e.0 == name)?;
-    Some((end.1, text_of(end), end.3))
+    Some((tr_now!(end.1), text_of(end), tr_now!(end.3)))
 }
 
 /// What else there is to say
 fn text_of(end: &End) -> &'static str {
     match live::is_live() {
-        true => "All files and settings of this session will be lost.",
-        false => end.2,
+        true => tr!("All files and settings of this session will be lost."),
+        false => tr_now!(end.2),
     }
 }
 
 /// Escape goes back, Enter does it.
 const BODY: &str = "events=keydown focusable autofocus
-    class=\"w-full h-full flex flex-col p-5 gap-2 skin-window-content rounded-b-concentric\"";
+    class=\"w-full h-full flex flex-col p-5 gap-2 skin-window-content dir-auto rounded-b-concentric\"";
 
 impl<W: std::io::Write> Panel<W> {
     fn lock(&mut self) {
@@ -192,8 +194,7 @@ impl<W: std::io::Write> Panel<W> {
                 let Some(i) = ENDS.iter().position(|e| e.0 == name) else {
                     return;
                 };
-                let End(_, question, _, button, _) = &ENDS[i];
-                let more = text_of(&ENDS[i]);
+                let (question, more, button) = question(name).unwrap_or_default();
                 self.system.asked = Some(i);
                 let commands = format!(
                     "+app-window ask unlisted title={button} width=400 height=150 fixed {{
@@ -202,7 +203,7 @@ impl<W: std::io::Write> Panel<W> {
                                 +text ask-q content={} class=\"text-base font-semibold text-fg\"
                                 +text ask-m content={} class=\"text-sm text-fg-muted\"
                                 +view ask-space class=flex-1
-                                ::cancel {{ +button ask-no label=Cancel }}
+                                ::cancel {{ +button ask-no label={cancel} }}
                                 ::confirm {{ +button ask-yes label={button} variant=primary }}
                             }}
                         }}
@@ -210,7 +211,8 @@ impl<W: std::io::Write> Panel<W> {
                     quote(question),
                     quote(more),
                     button = quote(button),
-                    actions = quote(&format!("cancel=Cancel\nconfirm={button}")),
+                    cancel = quote(tr!("Cancel")),
+                    actions = quote(&format!("cancel={}\nconfirm={button}", tr!("Cancel"))),
                 );
                 self.show(&commands, "ask", seat);
             }
@@ -357,18 +359,22 @@ impl<W: std::io::Write> Panel<W> {
         self.system.programs = Some(Vec::new());
         self.system.chosen = None;
         let commands = format!(
-            "+app-window force unlisted title=\"Force Quit\" width=380 height=400 min-width=300 min-height=260 {{
+            "+app-window force unlisted title={title} width=380 height=400 min-width=300 min-height=260 {{
                 +view force-body {BODY} {{
                     +text force-m class=\"text-sm text-fg-muted\"
-                        content=\"If an app isn’t responding, select it and choose Force Quit.\"
+                        content={more}
                     +scroll-view force-scroll class=\"flex-1 min-h-0 rounded-xl border border-line bg-field inside-fg-on-field\" events=none {{
                         +view force-list class=\"w-full min-h-full self-start shrink-0 flex flex-col p-1\"
                     }}
                     +view force-row class=\"flex flex-row justify-end\" {{
-                        +button force-do label=\"Force Quit\" variant=primary disabled
+                        +button force-do label={title} variant=primary disabled
                     }}
                 }}
-            }}"
+            }}",
+            title = quote(tr!("Force Quit")),
+            more = quote(tr!(
+                "If an app isn’t responding, select it and choose Force Quit."
+            )),
         );
         self.show(&commands, "force", seat);
         self.draw_programs(true);
@@ -398,11 +404,17 @@ impl<W: std::io::Write> Panel<W> {
             } else {
                 ""
             };
-            let (note, color) = match program.is_hanging {
-                true => (" (not responding)", "text-danger"),
-                false => ("", byo_kit::lists::label(Some(i) == chosen)),
+            let (label, color) = match program.is_hanging {
+                true => (
+                    tr!("{app} (not responding)", app = program.name),
+                    "text-danger",
+                ),
+                false => (
+                    program.name.clone(),
+                    byo_kit::lists::label(Some(i) == chosen),
+                ),
             };
-            let label = quote(&format!("{}{note}", program.name));
+            let label = quote(&label);
             let icon = crate::draw::any_icon(&format!("app{i}-i"), &program.icon, 20, "shrink-0");
             let _ = writeln!(
                 out,

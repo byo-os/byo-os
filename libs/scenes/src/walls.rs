@@ -33,10 +33,11 @@ impl Group {
     pub fn label(self) -> &'static str {
         match self {
             Self::Logo => "BYO/OS",
-            Self::Abstract => "Abstract",
-            Self::Scene => "Scenes",
-            Self::Fun => "Playful",
-            Self::Pattern => "Patterns",
+            // Translators: An adjective: abstract wallpapers
+            Self::Abstract => tr_later!("Abstract"),
+            Self::Scene => tr_later!("Scenes"),
+            Self::Fun => tr_later!("Playful"),
+            Self::Pattern => tr_later!("Patterns"),
         }
     }
 }

@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "เสียงพูดของระบบ"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "ไม่ได้ติดตั้งเอนจินเสียงพูดแล้ว"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "เอนจินเสียงพูดไม่ได้ส่งเสียงกลับมา"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "เอนจินเสียงพูดหยุดทำงานกะทันหัน"
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "ไม่พบอุปกรณ์เอาต์พุตเสียง"
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "ไม่รองรับรูปแบบเสียง {other}"
+
+#. The name of the service that reads text aloud
+#: services/speech/src/service.rs
+msgctxt "reading aloud"
+msgid "Speech"
+msgstr "การอ่านออกเสียง"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "ไม่มีเสียงพูดสำหรับ{language}"
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "อ่านข้อความออกเสียงไม่ได้"
+
+#. The title of a small panel while text is read aloud
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "กำลังอ่านออกเสียง"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "ช้าลง"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "เร็วขึ้น"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "หยุดอ่านออกเสียง"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "ติดตั้งเสียงพูด…"
+
+#~ msgid "Speech"
+#~ msgstr "เสียงพูด"

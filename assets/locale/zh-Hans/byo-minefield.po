@@ -1,0 +1,129 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "初级"
+
+#. How difficult a game is, between Beginner and Expert
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "中级"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "高级"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "游戏"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "新游戏"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "问号标记"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "最佳时间…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "玩法"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "扫雷"
+
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Level"
+msgstr "难度"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "最佳时间"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "自定义雷区"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}：{count} 秒。输入你的名字。"
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "新的最佳时间"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "匿名"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "高度"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "宽度"
+
+#. How many mines there are in the game
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "地雷"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count} 秒"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "翻开所有没有地雷的方格。数字表示周围八个方格中有多少颗地雷。第一个方格始终安全。"
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "按下方格即可翻开。对于你认为有地雷的方格，可以右键点击插上旗帜，再次点击可依次切换为问号和无标记。在触控板上，请按住 Ctrl 或 ⌘ 并点击。"
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "如果数字周围的旗帜数与该数字相等，在数字上同时按下两个鼠标按钮、点击中键、按住 Shift 点击或双击，即可翻开周围所有其他方格。如果有旗帜插错，你就输了。"
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "在触控屏上，按下方格即可翻开；按下数字可翻开周围的方格；按住方格可插上旗帜。"
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "左侧计数器显示尚未标记的地雷数，右侧计数器显示经过的秒数。按下笑脸可开始新游戏。"
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "键盘：使用箭头键移动。按下空格键或 Enter 键可翻开方格或数字周围的所有方格，按下 F 键可插上旗帜，按下 F2 键可开始新游戏。"
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "问号标记"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "用于你不确定的方格"
+
+#~ msgid "Level"
+#~ msgstr "电量"

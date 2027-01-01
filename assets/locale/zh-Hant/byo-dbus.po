@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "安裝已取消。"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "未安裝套件，因為系統不信任其簽章。"
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "此套件需要你接受授權條款。請改在終端機中安裝。"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit 回報未知的錯誤。"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "未安裝套件，因為它會移除「{name}」。"
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "正在讀取套件來源"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "正在下載"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "正在安裝"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "正在解析相依套件"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "正在檢查簽章"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "正在等待另一個安裝完成"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "正在等待你的密碼"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} 個套件"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} 個套件，{size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit 沒有回應：{error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit 意外結束。"
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr "在系統的套件來源中找不到「{name}」。"
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "無法連接系統 D-Bus：{error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "某個 App"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "密碼"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "在系統的套件來源中找不到「{name}」。請重新整理來源，然後再試一次。"

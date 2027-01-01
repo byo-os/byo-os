@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dictation/src/consent.rs
+msgid "Use a server on this computer?"
+msgstr "このコンピューターのサーバーを使用しますか？"
+
+#: services/dictation/src/consent.rs
+msgid "Send what you say to {name}?"
+msgstr "話した内容を{name}に送信しますか？"
+
+#: services/dictation/src/consent.rs
+msgid "Use an online service for dictation?"
+msgstr "音声入力にオンラインサービスを使用しますか？"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server that supports the OpenAI transcription API."
+msgstr "OpenAIの文字起こしAPIに対応するサーバーのアドレスを入力してください。"
+
+#: services/dictation/src/consent.rs
+msgid "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+msgstr "話した内容はこのサーバーに送信されます。サーバーはこのコンピューターで動作しますが、録音をほかに送信する可能性があります。"
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "音声入力中、声の録音が暗号化された接続で{name}に送信されます。録音にはこのサービスの規約が適用され、料金がかかることがあります。音声入力中でないときは何も送信されません。"
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "音声入力中、声の録音が暗号化されずに{name}に送信されるため、ネットワーク内のほかの人に聞かれる可能性があります。録音にはこのサービスの規約が適用され、料金がかかることがあります。音声入力中でないときは何も送信されません。"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server, such as api.openai.com."
+msgstr "サーバーのアドレスを入力してください（例：api.openai.com）。"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the name of a model."
+msgstr "モデルの名前を入力してください。"
+
+#: services/dictation/src/consent.rs
+msgid "The key can only have letters, digits and symbols, without spaces."
+msgstr "キーに使えるのは文字、数字、記号だけです。スペースは使えません。"
+
+#: services/dictation/src/consent.rs
+msgid "Online Dictation"
+msgstr "オンラインの音声入力"
+
+#: services/dictation/src/consent.rs
+msgid "Server"
+msgstr "サーバー"
+
+#: services/dictation/src/consent.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "モデル"
+
+#. Something like a password for a server
+#: services/dictation/src/consent.rs
+msgid "Key"
+msgstr "キー"
+
+#: services/dictation/src/consent.rs
+msgid "A key is stored. Leave the field empty to keep it."
+msgstr "キーが保存されています。変更しない場合は空のままにしてください。"
+
+#: services/dictation/src/consent.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "キーは、このコンピューターの自分だけが読めるファイルに保存されます。"
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "許可を取り消す"
+
+#: services/dictation/src/draw.rs
+#: services/dictation/src/service.rs
+msgid "Dictation"
+msgstr "音声入力"
+
+#: services/dictation/src/draw.rs
+msgid "Sent to {who}"
+msgstr "{who}に送信されます"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "音声認識を開始できません。"
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "音声認識が予期せず終了しました。"
+
+#: services/dictation/src/online.rs
+msgid "{name} isn’t responding."
+msgstr "{name}が応答していません。"
+
+#: services/dictation/src/online.rs
+msgid "{name} didn’t accept the key. Check it in the Dictation settings."
+msgstr "{name}がキーを受け付けませんでした。音声入力の設定で確認してください。"
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t have the model “{model}”."
+msgstr "{name}にはモデル「{model}」がありません。"
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t accept more requests from you at the moment."
+msgstr "{name}は現在、これ以上のリクエストを受け付けていません。"
+
+#: services/dictation/src/online.rs
+msgid "{name} says: {text}"
+msgstr "{name}からのメッセージ：{text}"
+
+#: services/dictation/src/online.rs
+msgid "{name} answered with status {status}."
+msgstr "{name}の応答の状態：{status}。"
+
+#: services/dictation/src/online.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "curlが必要ですが、インストールされていません。"
+
+#: services/dictation/src/online.rs
+msgid "The answer of {name} isn’t the text of a recording."
+msgstr "{name}の応答は録音のテキストではありません。"
+
+#: services/dictation/src/service.rs
+msgid "What you say is turned into text on this computer. It isn’t recorded or sent anywhere."
+msgstr "話した内容は、このコンピューターでテキストに変換されます。録音されたり、どこかに送信されたりすることはありません。"
+
+#: services/dictation/src/service.rs
+msgid "What you say is sent to {who}, which turns it into text."
+msgstr "話した内容は{who}に送信され、そこでテキストに変換されます。"
+
+#: services/dictation/src/service.rs
+msgid "Allow Dictation to use the microphone?"
+msgstr "音声入力にマイクの使用を許可しますか？"
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "音声認識プログラムが見つかりません。"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be stored: {error}"
+msgstr "キーを保存できません：{error}"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be removed: {error}"
+msgstr "キーを取り除けません：{error}"
+
+#: services/dictation/src/service.rs
+msgid "Dictation isn’t available"
+msgstr "音声入力を利用できません"
+
+#: services/dictation/src/service.rs
+msgid "The microphone is silent. Check that it’s connected and not muted."
+msgstr "マイクの音声がありません。接続され、ミュートされていないことを確認してください。"
+
+#. What was said is being written as text
+#: services/dictation/src/service.rs
+msgid "Writing…"
+msgstr "書き込み中…"
+
+#: services/dictation/src/service.rs
+msgid "Select a text field"
+msgstr "テキスト入力欄を選択してください"
+
+#: services/dictation/src/service.rs
+msgid "Starting…"
+msgstr "起動中…"
+
+#. The computer hears what someone says, for dictation
+#: services/dictation/src/service.rs
+msgid "Listening"
+msgstr "聞き取り中"
+
+#: services/dictation/src/sherpa.rs
+msgid "The speech model can’t be opened."
+msgstr "音声認識モデルを開けません。"
+
+#~ msgid "Model"
+#~ msgstr "モデル"

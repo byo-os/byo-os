@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. The simple mode of the calculator, next to Scientific
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "Dasar"
+
+#. The calculator with functions such as sine and logarithm
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "Ilmiah"
+
+#. A mode of the calculator, with binary and hexadecimal numbers
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "Pemrogram"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "Ekspresi tidak valid"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "Tidak dapat dibagi dengan nol"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "Bukan bilangan real"
+
+#. The result of a calculation such as 0 ÷ 0
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "Tidak terdefinisi"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "Terlalu besar"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "Hanya bilangan bulat mulai dari 0"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "Sudut terlalu besar"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "Salin Perhitungan"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "Gunakan Hasil yang Dipilih"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "Salin Hasil yang Dipilih"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "Bersihkan Riwayat"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "Memori"
+
+#. Shows the number in the memory of the calculator
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "Panggil"
+
+#: apps/calculator/src/draw.rs
+msgctxt "math"
+msgid "Add"
+msgstr "Jumlahkan"
+
+#. Subtracts what is shown from the number in the memory
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "Kurangi"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "Riwayat"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "Angka"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "Derajat"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "Radian"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "Heksadesimal"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "Desimal"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "Oktal"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "Biner"
+
+#. Whole numbers that can be negative; nothing to do with signatures
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "Bertanda"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "Kalkulator"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "Mode"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "Tidak dapat menempelkan ini di sini"
+
+#. Puts the old result into the calculation
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "Gunakan"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Deg"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Rad"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Acak"

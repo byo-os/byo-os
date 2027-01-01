@@ -375,6 +375,11 @@ impl TransitionConfig {
 /// determines its own duration from the parameters, and
 /// `"property physics-spring(k,d)"` for velocity-based springs.
 pub fn parse_transition_prop(value: &str) -> Vec<TransitionRule> {
+    parse_rules(value, false)
+}
+
+/// If lines begin at the right, what is fast in their direction is so to the left.
+fn parse_rules(value: &str, is_rtl: bool) -> Vec<TransitionRule> {
     split_respecting_parens(value, ',')
         .iter()
         .filter_map(|part| {
@@ -407,6 +412,9 @@ pub fn parse_transition_prop(value: &str) -> Vec<TransitionRule> {
 
             // Physics spring: velocity-based ODE integration (no timed duration)
             if let Some((stiffness, damping)) = physics_spring {
+                if is_rtl && tokens[0] == "translate-start" {
+                    velocity = -velocity;
+                }
                 return Some(TransitionRule {
                     property,
                     transition_type: TransitionType::PhysicsSpring {
@@ -551,6 +559,8 @@ pub fn parse_property_name(s: &str) -> Option<TransitionProperty> {
             AnimatableProp::BorderRadiusBottomRight,
             AnimatableProp::BorderRadiusBottomLeft,
         ],
+        // Which of them it is depends on where lines begin.
+        "start" | "end" => vec![AnimatableProp::Left, AnimatableProp::Right],
         _ => Vec::new(),
     };
     if !sides.is_empty() {
@@ -587,7 +597,7 @@ pub fn parse_property_name(s: &str) -> Option<TransitionProperty> {
         "emerge" => AnimatableProp::Emerge,
         "background-color" => AnimatableProp::BackgroundColor,
         "border-color" => AnimatableProp::BorderColor,
-        "translate-x" => AnimatableProp::TranslateX,
+        "translate-x" | "translate-start" => AnimatableProp::TranslateX,
         "translate-y" => AnimatableProp::TranslateY,
         "translate-z" => AnimatableProp::TranslateZ,
         "rotate" => AnimatableProp::Rotate,
@@ -656,10 +666,11 @@ pub fn build_transition_config(
     tw_duration: Option<f32>,
     tw_easing: Option<EaseFn>,
     tw_delay: Option<f32>,
+    is_rtl: bool,
 ) -> TransitionConfig {
     // Wire prop takes priority
     if let Some(transition_str) = transition_prop {
-        let rules = parse_transition_prop(transition_str);
+        let rules = parse_rules(transition_str, is_rtl);
         if !rules.is_empty() {
             return TransitionConfig { rules };
         }
@@ -888,6 +899,7 @@ mod tests {
             Some(0.3),
             Some(EaseFn::SmoothStep),
             None,
+            false,
         );
         // Wire prop should win
         assert_eq!(config.rules.len(), 1);
@@ -903,6 +915,7 @@ mod tests {
             Some(0.3),
             Some(EaseFn::CubicOut),
             None,
+            false,
         );
         assert_eq!(config.rules.len(), 1);
         assert!(config.find_rule(AnimatableProp::BackgroundColor).is_some());
@@ -1089,6 +1102,13 @@ mod tests {
             speed("translate-x physics-spring(300,32) velocity(-1200.5)"),
             -1200.5
         );
+        let thrown = "translate-start physics-spring(300,32) velocity(9)";
+        for (is_rtl, wanted) in [(false, 9.0), (true, -9.0)] {
+            match parse_rules(thrown, is_rtl)[0].transition_type {
+                TransitionType::PhysicsSpring { velocity, .. } => assert_eq!(velocity, wanted),
+                _ => panic!("it is a spring"),
+            }
+        }
         assert_eq!(speed("translate-x physics-spring(300,32)"), 0.0);
         assert_eq!(speed("translate-x physics-spring(300,32) velocity(x)"), 0.0);
     }
@@ -1139,6 +1159,7 @@ mod tests {
                 damping: 12.0,
             }),
             None,
+            false,
         );
         assert_eq!(config.rules.len(), 1);
         assert!(matches!(

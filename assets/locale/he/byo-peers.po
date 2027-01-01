@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "המכשיר ״{device}״ לא מאפשר זאת."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "המכשיר האחר לא מאפשר זאת."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "המכשיר ״{device}״ לא אישר את המכשיר הזה. אשרו אותו בהגדרות ב-״{device}״ ונסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "המכשיר האחר לא אישר את המכשיר הזה. אשרו אותו בהגדרות במכשיר האחר ונסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "אף אחד לא ענה ב-״{device}״."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "אף אחד לא ענה במכשיר האחר."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "המכשיר ״{device}״ לא תומך בכך."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "המכשיר האחר לא תומך בכך."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "המכשיר ״{device}״ נעול."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "המכשיר האחר נעול."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "המכשיר ״{device}״ עסוק."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "המכשיר האחר עסוק."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "המכשיר ״{device}״ לא מקוון."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "המכשיר האחר לא מקוון."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "המכשיר ״{device}״ בשינה."
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "המכשיר האחר נמצא בשינה."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "החיבור אל ״{device}״ אבד."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "החיבור למכשיר האחר אבד."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "דווח שהמכשיר ״{device}״ אבד, ולכן לא נשלח אליו דבר."
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "דווח שהמכשיר האחר אבד, ולכן לא נשלח אליו דבר."
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "היישום הזה אינו מורשה להשתמש במכשירים אחרים."
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "מכשירים מחוברים לא הוגדרו במחשב הזה."
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "לא ניתן להתחבר אל ״{device}״: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "לא ניתן להתחבר למכשיר האחר: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "אף אחד לא ענה ב-״{device}״. נסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "אף אחד לא ענה במכשיר האחר. נסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "המכשיר ״{device}״ נעול. בטלו את הנעילה שלו ונסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "המכשיר האחר נעול. בטלו את הנעילה שלו ונסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "המכשיר ״{device}״ עסוק. נסו שוב בעוד רגע."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "המכשיר האחר עסוק. נסו שוב בעוד רגע."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "המכשיר ״{device}״ לא מקוון. ודאו שהוא דלוק ומחובר לרשת."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "המכשיר האחר לא מקוון. ודאו שהוא דלוק ומחובר לרשת."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "החיבור אל ״{device}״ אבד. נסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "החיבור למכשיר האחר אבד. נסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "השירות לכך אינו פועל."
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "המכשיר הזה עדיין לא מוכן לכך. נסו שוב בעוד רגע."
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "זה כבר לא זמין."
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "הכללים של המשפחה או הקבוצה שלכם לא מאפשרים זאת."
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "תוקף הקוד פג. צרו קוד חדש במכשיר האחר."
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "כבר השתמשו בקוד הזה. צרו קוד חדש במכשיר האחר."
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "הקוד הזה שגוי. בדקו אותו ונסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "הקוד הוזן באופן שגוי יותר מדי פעמים. צרו קוד חדש במכשיר האחר."
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "הקוד הזה מיועד לדבר אחר. הקודים למכשירים שלכם ולאנשים שונים זה מזה."
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "המספרים לא תאמו, ולכן לא נוצר חיבור. ייתכן שמישהו ברשת הזו מתערב."
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "הפעולה בוטלה במכשיר האחר."
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "אתם כבר מחוברים למכשיר הזה."
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "הקוד הזה נוצר במכשיר הזה. הזינו אותו במכשיר האחר."
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "שני המכשירים כבר הוגדרו. בחרו ״הסרת המכשיר הזה…״ באחד מהם ונסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "אף אחד מהמכשירים עדיין לא הוגדר. בחרו ״הגדרת המכשיר הזה…״ באחד מהם ונסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "קודים קצרים פועלים רק באותה רשת ללא שרת. השתמשו בקוד ה-QR או בטקסט שלו."
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "הפריט גדול מדי לשליחה."
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "אין עוד מקום בשרת לפריט הזה."
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "לא ניתן להשתמש בשם הזה. בחרו שם אחר."
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "השם הזה כבר תפוס. בחרו שם אחר."
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "השרת הזה דורש הזמנה. בקשו אותה ממי שמפעיל אותו."
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "הכתובת הזו אינה שייכת לאיש. בדקו אותה ונסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "הכתובת הזו מובילה לאדם אחר מבעבר. שאלו את האדם אם זה נכון."
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "האדם הזה לא בחר בכם כאדם מהימן."
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "בחרו קודם משפט סיסמה לגישה מרחוק."
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "האדם שם אינו מנהל מערכת של המכשיר ההוא."
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "המכשיר הזה לא מאפשר לכם לנהל אותו."
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "מבוגר צריך לאשר זאת קודם. נשלחה אליו בקשה."
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "קל מדי לנחש את הסיסמה הזו. בחרו סיסמה ארוכה יותר."
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "הכתובת או הסיסמה שגויות. בדקו את שתיהן ונסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "השרת הזה לא מאפשר להתחבר עם סיסמה."
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "אתם המארגן היחיד. הגדירו קודם מישהו אחר כמארגן."
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "אחד מהמכשירים שלכם דחה זאת."
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "אין יישום שיכול לפתוח זאת."
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "במכשיר האחר מותקנת גרסה אחרת של BYO/OS. עדכנו את שני המכשירים ונסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "משהו השתבש. נסו שוב."
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "המכשיר האחר לא מגיב."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "המכשיר ״{device}״ לא מגיב."

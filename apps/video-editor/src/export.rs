@@ -11,7 +11,8 @@ use crate::geometry::fit;
 use crate::media::{Library, Media, Video, name_of};
 use crate::project::{Clip, Project};
 use crate::time::{Rate, SECOND, Time};
-use crate::tools::{Abilities, FILES_ONLY, LESS};
+use crate::tools::{Abilities, FILES_ONLY, less};
+use byo_kit::{tr, tr_later, trn};
 
 /// Samples per second of all sound that is encoded
 const SAMPLES: i64 = 48_000;
@@ -34,12 +35,20 @@ pub enum Preset {
 
 /// Its name in settings, what it is called, and what it is for
 pub const PRESETS: [(Preset, &str, &str); 6] = [
-    (Preset::Good, "good", "High quality, almost no visible loss"),
-    (Preset::Web, "web", "Web, plays everywhere"),
-    (Preset::Small, "small", "Smallest file size"),
-    (Preset::Gif, "gif", "Animated GIF, without sound"),
-    (Preset::Sound, "sound", "Audio only"),
-    (Preset::Copy, "copy", "Without encoding, fast and lossless"),
+    (
+        Preset::Good,
+        "good",
+        tr_later!("High quality, almost no visible loss"),
+    ),
+    (Preset::Web, "web", tr_later!("Web, plays everywhere")),
+    (Preset::Small, "small", tr_later!("Smallest file size")),
+    (Preset::Gif, "gif", tr_later!("Animated GIF, without sound")),
+    (Preset::Sound, "sound", tr_later!("Audio only")),
+    (
+        Preset::Copy,
+        "copy",
+        tr_later!("Without encoding, fast and lossless"),
+    ),
 ];
 
 impl Preset {
@@ -63,9 +72,9 @@ pub enum Codec {
 }
 
 pub const CODECS: [(Codec, &str, &str); 4] = [
-    (Codec::H264, "h264", "H.264 (most compatible)"),
-    (Codec::Hevc, "hevc", "HEVC (about half the size)"),
-    (Codec::Av1, "av1", "AV1 (even smaller, but slow)"),
+    (Codec::H264, "h264", tr_later!("H.264 (most compatible)")),
+    (Codec::Hevc, "hevc", tr_later!("HEVC (about half the size)")),
+    (Codec::Av1, "av1", tr_later!("AV1 (even smaller, but slow)")),
     (Codec::Vp9, "vp9", "VP9"),
 ];
 
@@ -125,8 +134,8 @@ pub enum Container {
 
 pub const CONTAINERS: [(Container, &str, &str); 4] = [
     (Container::Mp4, "mp4", "MP4"),
-    (Container::Mov, "mov", "QuickTime (MOV)"),
-    (Container::Mkv, "mkv", "Matroska (MKV)"),
+    (Container::Mov, "mov", tr_later!("QuickTime (MOV)")),
+    (Container::Mkv, "mkv", tr_later!("Matroska (MKV)")),
     (Container::Webm, "webm", "WebM"),
 ];
 
@@ -204,7 +213,7 @@ pub const SOUNDS: [SoundFormat; 6] = [
     (
         SoundKind::Flac,
         "flac",
-        "FLAC (lossless)",
+        tr_later!("FLAC (lossless)"),
         "flac",
         "flac",
         "flac",
@@ -212,12 +221,19 @@ pub const SOUNDS: [SoundFormat; 6] = [
     (
         SoundKind::Wav,
         "wav",
-        "WAV (lossless)",
+        tr_later!("WAV (lossless)"),
         "wav",
         "wav",
         "pcm_s16le",
     ),
-    (SoundKind::Same, "same", "Same as original", "", "", "copy"),
+    (
+        SoundKind::Same,
+        "same",
+        tr_later!("Same as original"),
+        "",
+        "",
+        "copy",
+    ),
 ];
 
 impl SoundKind {
@@ -474,34 +490,40 @@ pub struct Copied {
 /// What a project becomes without encoding, or why that isn't possible
 pub fn copied(project: &Project, library: &Library) -> Result<Vec<Copied>, String> {
     let clips = project.joined();
-    let first = clips.first().ok_or("There’s nothing to export.")?;
+    let first = clips.first().ok_or(tr!("There’s nothing to export."))?;
     let media = library
         .get(&first.path)
         .ok_or_else(|| missing(&first.path))?;
     let no = |why: &str| Err(why.to_owned());
     if clips.iter().any(|c| c.path != first.path) {
-        return no("Combining clips from different files requires encoding.");
+        return no(tr!(
+            "Combining clips from different files requires encoding."
+        ));
     }
     if clips.iter().any(|c| c.track != first.track) {
-        return no("The clips use different audio tracks.");
+        return no(tr!("The clips use different audio tracks."));
     }
     if clips.iter().any(|c| !c.is_plain()) {
-        return no("Cropping, rotation, fades, and speed or volume changes require encoding.");
+        return no(tr!(
+            "Cropping, rotation, fades, and speed or volume changes require encoding."
+        ));
     }
     if project.sound.is_some() {
-        return no("Added audio requires encoding.");
+        return no(tr!("Added audio requires encoding."));
     }
     let Some(video) = &media.video else {
-        return no("This project has no picture. Choose “Audio only” instead.");
+        return no(tr!(
+            "This project has no picture. Choose “Audio only” instead."
+        ));
     };
     if Container::of(media).is_none() {
-        return no("This format can’t be cut precisely without encoding.");
+        return no(tr!("This format can’t be cut precisely without encoding."));
     }
     if clips.len() > 1 && video.is_turned {
-        return no("Combining clips of a rotated video requires encoding.");
+        return no(tr!("Combining clips of a rotated video requires encoding."));
     }
     if media.keys.is_empty() {
-        return no("Still checking where this video can be cut.");
+        return no(tr!("Still checking where this video can be cut."));
     }
     let copied = clips.into_iter().map(|clip| {
         let mut keys = media.keys.iter().rev();
@@ -519,51 +541,73 @@ pub fn note(copied: &[Copied]) -> String {
     let off = |c: &&Copied| (c.clip.from - c.from).0.abs() > SECOND / 20;
     let all: Vec<_> = copied.iter().filter(off).collect();
     let Some(one) = all.first() else {
-        return "All cuts are exact.".to_owned();
+        return tr!("All cuts are exact.").to_owned();
     };
     let more = (one.clip.from - one.from).seconds();
-    let what = match (all.len(), copied.len()) {
-        (1, 1) => "The video will start".to_owned(),
-        (1, _) => "One clip will start".to_owned(),
-        (count, _) => {
-            format!("{count} clips will start earlier than you cut them. The first one starts")
-        }
+    let way = if more > 0.0 { "earlier" } else { "later" };
+    let much = byo_kit::formats::number(more.abs(), 1);
+    let (there, wanted) = (one.from.show(), one.clip.from.show());
+    let text = match (all.len(), copied.len()) {
+        (1, 1) => tr!(
+            "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of \
+             {wanted}.",
+            much,
+            way,
+            there,
+            wanted
+        ),
+        (1, _) => tr!(
+            "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of \
+             {wanted}.",
+            much,
+            way,
+            there,
+            wanted
+        ),
+        (count, _) => trn!(
+            "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier \
+             {earlier} other {later}}, at {there} instead of {wanted}.",
+            "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier \
+             {earlier} other {later}}, at {there} instead of {wanted}.",
+            count,
+            much,
+            way,
+            there,
+            wanted
+        ),
     };
-    let how = if more > 0.0 { "earlier" } else { "later" };
-    format!(
-        "{what} {:.1} s {how}, at {} instead of {}. Exact cuts require encoding.",
-        more.abs(),
-        one.from.show(),
-        one.clip.from.show()
-    )
+    format!("{text} {}", tr!("Exact cuts require encoding."))
 }
 
 /// Why the sound can't be taken out as it is, if so
 pub fn same_sound(project: &Project, library: &Library) -> Result<(), String> {
     let clips = project.joined();
     let [clip] = &clips[..] else {
-        return Err("Combining several clips requires encoding.".to_owned());
+        return Err(tr!("Combining several clips requires encoding.").to_owned());
     };
     let has_fades = clip.fade_in > Time::ZERO || clip.fade_out > Time::ZERO;
     if clip.speed != 100 || clip.volume != 100 || has_fades {
-        return Err("Fades and speed or volume changes require encoding.".to_owned());
+        return Err(tr!("Fades and speed or volume changes require encoding.").to_owned());
     }
     if project.sound.is_some() || clip.is_mute || !project.has_own_sound {
-        return Err("The project’s audio differs from the file’s audio.".to_owned());
+        return Err(tr!("The project’s audio differs from the file’s audio.").to_owned());
     }
     let media = library.get(&clip.path).ok_or_else(|| missing(&clip.path))?;
     let audio = media
         .audios
         .get(clip.track)
-        .ok_or("This clip has no audio.")?;
+        .ok_or(tr!("This clip has no audio."))?;
     match file_of(&audio.codec) {
         Some(_) => Ok(()),
-        None => Err(format!("No audio format supports {}.", audio.codec)),
+        None => Err(tr!(
+            "No audio format supports {codec}.",
+            codec = audio.codec
+        )),
     }
 }
 
 fn missing(path: &Path) -> String {
-    format!("“{}” no longer exists.", name_of(path))
+    tr!("“{name}” no longer exists.", name = name_of(path))
 }
 
 // -- Arguments ------------------------------------------------------------------------------
@@ -613,15 +657,16 @@ pub fn plan(
     to: &Path,
 ) -> Result<Plan, String> {
     if project.clips.is_empty() {
-        return Err("There’s nothing to export.".to_owned());
+        return Err(tr!("There’s nothing to export.").to_owned());
     }
     if let Some(path) = project.paths().iter().find(|p| !library.contains_key(*p)) {
         return Err(missing(path));
     }
     if project.joined().len() > MOST_CLIPS && options.preset != Preset::Copy {
-        return Err(format!(
-            "You can export up to {MOST_CLIPS} clips at once. Export the project in parts, then \
-             combine them."
+        return Err(tr!(
+            "You can export up to {most} clips at once. Export the project in parts, then \
+             combine them.",
+            most = MOST_CLIPS
         ));
     }
     match (options.preset, options.sound) {
@@ -732,7 +777,7 @@ fn beside(to: &Path, what: &str) -> PathBuf {
 /// As a name of a file in a list for `ffmpeg`
 fn quoted(path: &Path) -> Result<String, String> {
     let text = path.to_str().filter(|t| !t.contains(['\n', '\r']));
-    let text = text.ok_or("This folder’s name contains unsupported characters.")?;
+    let text = text.ok_or(tr!("This folder’s name contains unsupported characters."))?;
     Ok(format!("'{}'", text.replace('\'', r"'\''")))
 }
 
@@ -740,7 +785,7 @@ fn copy_sound(project: &Project, library: &Library, to: &Path) -> Result<Plan, S
     same_sound(project, library)?;
     let clip = &project.joined()[0];
     let codec = &library[&clip.path].audios[clip.track].codec;
-    let (_, muxer) = file_of(codec).ok_or("No file format supports this audio.")?;
+    let (_, muxer) = file_of(codec).ok_or(tr!("No file format supports this audio."))?;
     let length = clip.to - clip.from;
     let mut args = Args::default();
     args.add(["-ss", &clip.from.decimal()]).file(&clip.path);
@@ -910,7 +955,7 @@ fn graph(
         (true, true) => "[vs][as]",
         (true, false) => "[vs]",
         (false, true) => "[as]",
-        (false, false) => return Err("This project has no audio.".to_owned()),
+        (false, false) => return Err(tr!("This project has no audio.").to_owned()),
     };
     graph.filters.push(format!(
         "{parts}concat=n={}:v={v}:a={a}{outputs}",
@@ -1071,7 +1116,12 @@ fn need(encoder: &str, abilities: &Abilities) -> Result<(), String> {
     match abilities.has(encoder) {
         true => Ok(()),
         false => Err(format!(
-            "This version of ffmpeg doesn’t include “{encoder}”. {LESS}"
+            "{} {}",
+            tr!(
+                "This version of ffmpeg doesn’t include “{encoder}”.",
+                encoder
+            ),
+            less()
         )),
     }
 }
@@ -1172,9 +1222,10 @@ fn bits_for(megabytes: i64, sound: i64, length: Time) -> Result<i64, String> {
     let all = megabytes as f64 * 8e6 * 0.98 / length.seconds().max(0.001);
     let bits = all - sound as f64 * 1000.0;
     match bits < 40_000.0 {
-        true => Err(format!(
-            "{megabytes} MB is too small for {} of video.",
-            length.show_short()
+        true => Err(tr!(
+            "{size} MB is too small for {length} of video.",
+            size = megabytes,
+            length = length.show_short()
         )),
         false => Ok(bits as i64),
     }

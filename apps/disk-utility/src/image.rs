@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use byo_kit::formats;
+use byo_kit::tr;
 
 use crate::model::Disk;
 use crate::work::{Outcome, Tell};
@@ -22,9 +23,9 @@ pub fn check_place(path: &Path, disk: &Disk) -> Result<(), String> {
     let folder = folder.canonicalize().unwrap_or_else(|_| folder.into());
     let mut mounts = disk.volumes.iter().flat_map(|v| &v.mounts);
     match mounts.any(|mount| mount != "/" && folder.starts_with(mount)) {
-        true => Err(format!(
-            "The disk image can’t be on “{}” itself. Choose a file on another disk.",
-            disk.title()
+        true => Err(tr!(
+            "The disk image can’t be on “{disk}” itself. Choose a file on another disk.",
+            disk = disk.title()
         )),
         false => Ok(()),
     }
@@ -53,29 +54,32 @@ const SPECIAL: [(&[u8], &str); 5] = [
 pub fn open(path: &Path) -> Result<(File, u64), String> {
     let name = path.file_name().unwrap_or_default().to_string_lossy();
     let cant = |e: std::io::Error| match e.kind() {
-        ErrorKind::NotFound => format!("“{name}” no longer exists."),
-        ErrorKind::PermissionDenied => format!("You don’t have permission to open “{name}”."),
-        _ => format!("“{name}” couldn’t be read: {e}"),
+        ErrorKind::NotFound => tr!("“{name}” no longer exists.", name),
+        ErrorKind::PermissionDenied => tr!("You don’t have permission to open “{name}”.", name),
+        _ => tr!("“{name}” couldn’t be read: {error}", name, error = e),
     };
     // Opening something else than a file could wait forever.
     if !path.metadata().map_err(cant)?.is_file() {
-        return Err(format!("“{name}” isn’t a file."));
+        return Err(tr!("“{name}” isn’t a file.", name));
     }
     let mut file = File::open(path).map_err(cant)?;
     let size = file.metadata().map_err(cant)?.len();
     if size == 0 {
-        return Err(format!("“{name}” is empty."));
+        return Err(tr!("“{name}” is empty.", name));
     }
     let mut start = Vec::new();
     (&mut file).take(8).read_to_end(&mut start).map_err(cant)?;
     if COMPRESSED.iter().any(|c| start.starts_with(c)) {
-        return Err(format!(
-            "“{name}” is compressed. Extract it first, then restore the image."
+        return Err(tr!(
+            "“{name}” is compressed. Extract it first, then restore the image.",
+            name
         ));
     }
     if let Some((_, whose)) = SPECIAL.iter().find(|(s, _)| start.starts_with(s)) {
-        return Err(format!(
-            "“{name}” is a virtual disk of {whose}. Only raw images can be restored, such as .iso and .img files."
+        return Err(tr!(
+            "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files.",
+            name,
+            program = whose
         ));
     }
     // Images of macOS say what they are at the end.
@@ -84,8 +88,9 @@ pub fn open(path: &Path) -> Result<(File, u64), String> {
         file.seek(SeekFrom::End(-512)).map_err(cant)?;
         file.read_exact(&mut end).map_err(cant)?;
         if &end == b"koly" {
-            return Err(format!(
-                "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+            return Err(tr!(
+                "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files.",
+                name
             ));
         }
     }
@@ -112,12 +117,16 @@ fn pump(
         let block = &mut block[..most];
         // Devices only take whole blocks, so none may be short.
         from.read_exact(block).map_err(|e| match e.kind() {
-            ErrorKind::UnexpectedEof => format!(
-                "Reading ended after {} of {}.",
-                formats::bytes(done),
-                formats::bytes(size)
+            ErrorKind::UnexpectedEof => tr!(
+                "Reading ended after {done} of {total}.",
+                done = formats::bytes(done),
+                total = formats::bytes(size)
             ),
-            _ => format!("Reading failed after {}: {e}", formats::bytes(done)),
+            _ => tr!(
+                "Reading failed after {done}: {error}",
+                done = formats::bytes(done),
+                error = e
+            ),
         })?;
         put(block)?;
         done += most as u64;
@@ -131,8 +140,10 @@ fn pump(
 
 fn write_error(e: &std::io::Error) -> String {
     match e.kind() {
-        ErrorKind::StorageFull => "There isn’t enough free space for the disk image.".to_owned(),
-        _ => format!("Writing failed: {e}"),
+        ErrorKind::StorageFull => {
+            tr!("There isn’t enough free space for the disk image.").to_owned()
+        }
+        _ => tr!("Writing failed: {error}", error = e),
     }
 }
 

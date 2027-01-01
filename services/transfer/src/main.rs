@@ -107,6 +107,7 @@ fn main() -> ExitCode {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = channel();
     let out = SharedOut::new(io::stdout());
+    byo_kit::formats::observe(&out);
     let asker = door::asker(out.clone());
     let state = folders::state().join("byo-os/transfer");
     for part in ["out", "in"] {

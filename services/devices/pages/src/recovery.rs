@@ -1,6 +1,7 @@
 //! Trusted people, and the page with the recovery kit.
 
 use super::*;
+use byo_kit::tr;
 
 impl Pages {
     /// The kit is there. It is only shown on the page itself.
@@ -8,8 +9,8 @@ impl Pages {
         self.end_paper();
         let words = get(props, "words").and_then(paper::read);
         let (Some(words), true) = (words, self.is_open) else {
-            let why = "The service gave an answer that this app doesn’t understand.";
-            return self.tell("Can’t make a recovery kit", why);
+            let why = tr!("The service gave an answer that this app doesn’t understand.");
+            return self.tell(tr!("Can’t make a recovery kit"), why);
         };
         let kit = paper::Kit {
             text: get(props, "text").unwrap_or_default().to_owned(),
@@ -28,7 +29,7 @@ impl Pages {
             });
             let props = [
                 val("mode", "save"),
-                val("title", "Save Recovery Kit"),
+                val("title", tr!("Save Recovery Kit")),
                 val("name", "Recovery Kit.pdf"),
                 parent,
             ];
@@ -42,10 +43,10 @@ impl Pages {
                     dialog: ["print-dialog", "dp-print"],
                     _kept: Some(kept),
                 });
-                let props = [val("path", path), val("title", "Recovery Kit"), parent];
+                let props = [val("path", path), val("title", tr!("Recovery Kit")), parent];
                 self.page(|page| page.put("print-dialog", "dp-print", &props));
             }
-            Err(e) => self.tell("Can’t print the recovery kit", &format!("{e}.")),
+            Err(e) => self.tell(tr!("Can’t print the recovery kit"), &format!("{e}.")),
         }
     }
 
@@ -67,8 +68,9 @@ impl Pages {
         }
         let words = Some(path).filter(|p| p.starts_with('/'));
         let Some((words, place)) = words.and_then(|p| paper::open(p.as_ref())) else {
-            *error = "This file isn’t a recovery kit, or was changed. Enter the words instead."
-                .to_owned();
+            *error =
+                tr!("This file isn’t a recovery kit, or was changed. Enter the words instead.")
+                    .to_owned();
             return self.draw();
         };
         *typed = words.join(" ");
@@ -76,9 +78,10 @@ impl Pages {
             *server = place;
         }
         if server.trim().is_empty() {
-            *error =
+            *error = tr!(
                 "This file doesn’t say where your account is. Enter the address of your server."
-                    .to_owned();
+            )
+            .to_owned();
             return self.draw();
         }
         *is_busy = true;
@@ -107,7 +110,7 @@ impl Pages {
         let Some(person) = person else {
             return false;
         };
-        let title = "Can’t choose this person";
+        let title = tr!("Can’t choose this person");
         self.ask(LINK, "trust", &[val("person", person)], Asked::Other(title));
         self.close_sheet();
         true
@@ -123,7 +126,7 @@ impl Pages {
 
     pub(crate) fn choose_wait(&mut self, days: u32) {
         let props = [val("days", days.to_string())];
-        let title = "Can’t change the waiting time";
+        let title = tr!("Can’t change the waiting time");
         self.ask(LINK, "recovery-wait", &props, Asked::Other(title));
     }
 
@@ -144,13 +147,13 @@ impl Pages {
         self.end_paper();
         if !path.starts_with('/') {
             return self.tell(
-                "Can’t save the recovery kit",
-                "Choose a folder on this device.",
+                tr!("Can’t save the recovery kit"),
+                tr!("Choose a folder on this device."),
             );
         }
         // Nobody else on this computer can read the file.
         if let Err(e) = byo_kit::files::store(path.as_ref(), paper::pdf(&kit)) {
-            self.tell("Can’t save the recovery kit", &format!("{e}."));
+            self.tell(tr!("Can’t save the recovery kit"), &format!("{e}."));
         }
     }
 
@@ -167,8 +170,8 @@ impl Pages {
         // Those from before don't say where the account is.
         *error = match is_kit && text.contains('/') {
             true => String::new(),
-            false if is_kit => "This code doesn’t say where your account is. Enter the words and the address of your server.".to_owned(),
-            false => "This code is for something else.".to_owned(),
+            false if is_kit => tr!("This code doesn’t say where your account is. Enter the words and the address of your server.").to_owned(),
+            false => tr!("This code is for something else.").to_owned(),
         };
         if error.is_empty() {
             *is_busy = true;

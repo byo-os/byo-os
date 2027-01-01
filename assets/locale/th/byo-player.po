@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "การเล่น"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "เล่นหรือพัก"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "ข้ามไปข้างหน้า 10 วินาที"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "ข้ามกลับ 10 วินาที"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "เร็วขึ้น"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "ช้าลง"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "ความเร็วปกติ"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "ทำซ้ำ"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "เพลย์ลิสต์"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "เปิดวิดีโอหรือเพลงเพื่อเล่น"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "เสียง"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "คำบรรยาย"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "เพิ่มระดับเสียง"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "ลดระดับเสียง"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "เครื่องเล่น"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "วิดีโอและเพลง"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "เล่นไฟล์ถัดไปโดยอัตโนมัติ"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "ปรับขนาดหน้าต่างให้พอดีกับวิดีโอ"

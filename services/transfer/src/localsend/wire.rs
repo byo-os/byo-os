@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 use crate::names::{is_possible, line};
 use crate::outside::LARGEST;
 use crate::send::{DEEPEST, LONGEST_TEXT};
+use byo_kit::tr;
 
 pub const PORT: u16 = 53317;
 /// The group that everyone listens to
@@ -63,7 +64,8 @@ impl About {
         let name = line(&self.alias, 60).trim().to_owned();
         Some(Self {
             alias: if name.is_empty() {
-                "Unknown".into()
+                // Translators: Stands in for the name of a device
+                tr!("Unknown").into()
             } else {
                 name
             },
@@ -132,7 +134,7 @@ impl Wish {
         let name = line(&wish.info.alias, 60).trim().to_owned();
         let info = About {
             alias: if name.is_empty() {
-                "Unknown".into()
+                tr!("Unknown").into()
             } else {
                 name
             },

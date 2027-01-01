@@ -1,0 +1,725 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "File"
+msgstr "پرونده"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Edit"
+msgstr "ویرایش"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "View"
+msgstr "نما"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Insert"
+msgstr "درج"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Format"
+msgstr "قالب"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Go"
+msgstr "برو"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Window"
+msgstr "پنجره"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Help"
+msgstr "راهنما"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Tools"
+msgstr "ابزارها"
+
+msgid "OK"
+msgstr "تأیید"
+
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Done"
+msgstr "تمام"
+
+msgid "Save"
+msgstr "ذخیره"
+
+msgid "Save As…"
+msgstr "ذخیره با نام…"
+
+msgid "Save…"
+msgstr "ذخیره…"
+
+msgid "Don’t Save"
+msgstr "ذخیره نکن"
+
+msgid "Don't Save"
+msgstr "ذخیره نکن"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete…"
+msgstr "حذف…"
+
+msgid "Remove"
+msgstr "برداشتن"
+
+msgid "Remove…"
+msgstr "برداشتن…"
+
+msgid "Add"
+msgstr "افزودن"
+
+msgid "Add…"
+msgstr "افزودن…"
+
+msgid "Create"
+msgstr "ایجاد"
+
+msgid "Continue"
+msgstr "ادامه"
+
+msgid "Skip"
+msgstr "رد کردن"
+
+msgid "Try Again"
+msgstr "تلاش دوباره"
+
+msgid "Allow"
+msgstr "اجازه دادن"
+
+msgid "Don’t Allow"
+msgstr "اجازه ندادن"
+
+msgid "Don't Allow"
+msgstr "اجازه ندادن"
+
+msgid "Allow Once"
+msgstr "یک بار اجازه دادن"
+
+msgid "More Info"
+msgstr "اطلاعات بیشتر"
+
+msgid "Restore Defaults"
+msgstr "بازگردانی پیش‌فرض‌ها"
+
+msgid "Settings"
+msgstr "تنظیمات"
+
+msgid "Settings…"
+msgstr "تنظیمات…"
+
+msgid "Search"
+msgstr "جستجو"
+
+msgid "Print"
+msgstr "چاپ"
+
+msgid "Print…"
+msgstr "چاپ…"
+
+msgid "Share"
+msgstr "هم‌رسانی"
+
+msgid "Share…"
+msgstr "هم‌رسانی…"
+
+msgid "Undo"
+msgstr "واگرد"
+
+msgid "Redo"
+msgstr "ازنو"
+
+msgid "Cut"
+msgstr "برش"
+
+msgid "Copy"
+msgstr "رونوشت"
+
+msgid "Paste"
+msgstr "چسباندن"
+
+msgid "Select All"
+msgstr "انتخاب همه"
+
+msgid "Quit"
+msgstr "خروج"
+
+msgid "Find"
+msgstr "یافتن"
+
+msgid "Find…"
+msgstr "یافتن…"
+
+msgid "Find Next"
+msgstr "یافتن بعدی"
+
+msgid "Find Previous"
+msgstr "یافتن قبلی"
+
+msgid "Replace"
+msgstr "جایگزینی"
+
+msgid "Replace…"
+msgstr "جایگزینی…"
+
+msgid "Replace All"
+msgstr "جایگزینی همه"
+
+#. The verb: a window or so
+msgid "Close"
+msgstr "بستن"
+
+msgid "Close Window"
+msgstr "بستن پنجره"
+
+#. The verb, such as on a button
+msgid "Open"
+msgstr "باز کردن"
+
+msgid "Open…"
+msgstr "باز کردن…"
+
+msgid "Open With"
+msgstr "باز کردن با"
+
+msgid "Open With…"
+msgstr "باز کردن با…"
+
+#. To the page before
+msgid "Back"
+msgstr "بازگشت"
+
+msgid "Forward"
+msgstr "جلو"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "Previous"
+msgstr "قبلی"
+
+#. The verb, not the menu
+msgid "Edit"
+msgstr "ویرایش"
+
+msgid "Edit…"
+msgstr "ویرایش…"
+
+msgid "Rename"
+msgstr "تغییر نام"
+
+msgid "Rename…"
+msgstr "تغییر نام…"
+
+msgid "Duplicate"
+msgstr "تکثیر"
+
+#. The verb: make a new one
+msgid "New"
+msgstr "جدید"
+
+msgid "New Window"
+msgstr "پنجرهٔ جدید"
+
+msgid "New Tab"
+msgstr "زبانهٔ جدید"
+
+msgid "New Folder"
+msgstr "پوشهٔ جدید"
+
+msgid "Close Tab"
+msgstr "بستن زبانه"
+
+msgid "Choose…"
+msgstr "انتخاب…"
+
+msgid "Change…"
+msgstr "تغییر…"
+
+msgid "Apply"
+msgstr "اعمال"
+
+msgid "Reset"
+msgstr "بازنشانی"
+
+#. The verb: what was entered or a list
+msgid "Clear"
+msgstr "پاک کردن"
+
+msgid "Refresh"
+msgstr "تازه‌سازی"
+
+msgid "Reload"
+msgstr "بارگذاری دوباره"
+
+msgid "Update"
+msgstr "به‌روزرسانی"
+
+msgid "Install"
+msgstr "نصب"
+
+msgid "Install…"
+msgstr "نصب…"
+
+msgid "Uninstall"
+msgstr "حذف نصب"
+
+msgid "Download"
+msgstr "بارگیری"
+
+msgid "Export…"
+msgstr "صدور…"
+
+msgid "Import…"
+msgstr "درون‌برد…"
+
+#. The verb
+msgid "Show"
+msgstr "نمایش"
+
+msgid "Hide"
+msgstr "پنهان کردن"
+
+msgid "Show in Files"
+msgstr "نمایش در پرونده‌ها"
+
+msgid "Show Info"
+msgstr "نمایش اطلاعات"
+
+msgid "Move to Trash"
+msgstr "انتقال به زباله‌دان"
+
+msgid "Zoom In"
+msgstr "بزرگ‌نمایی"
+
+msgid "Zoom Out"
+msgstr "کوچک‌نمایی"
+
+msgid "Actual Size"
+msgstr "اندازهٔ واقعی"
+
+msgid "Zoom to Fit"
+msgstr "هم‌اندازه با پنجره"
+
+msgid "Enter Full Screen"
+msgstr "ورود به حالت تمام‌صفحه"
+
+msgid "Exit Full Screen"
+msgstr "خروج از حالت تمام‌صفحه"
+
+msgid "Customize Toolbar…"
+msgstr "سفارشی کردن نوار ابزار…"
+
+msgid "Hide Sidebar"
+msgstr "پنهان کردن نوار کناری"
+
+msgid "Show Sidebar"
+msgstr "نمایش نوار کناری"
+
+msgid "Play"
+msgstr "پخش"
+
+msgid "Pause"
+msgstr "مکث"
+
+msgid "Resume"
+msgstr "از سرگیری"
+
+msgid "Stop"
+msgstr "توقف"
+
+msgid "Mute"
+msgstr "بی‌صدا"
+
+msgid "Connect"
+msgstr "اتصال"
+
+msgid "Connect…"
+msgstr "اتصال…"
+
+msgid "Disconnect"
+msgstr "قطع اتصال"
+
+msgid "Connecting…"
+msgstr "در حال اتصال…"
+
+msgid "Connected"
+msgstr "متصل"
+
+msgid "Not connected"
+msgstr "متصل نیست"
+
+msgid "Loading…"
+msgstr "در حال بارگیری…"
+
+msgid "Waiting…"
+msgstr "در حال انتظار…"
+
+msgid "Searching…"
+msgstr "در حال جستجو…"
+
+msgid "Paused"
+msgstr "مکث‌شده"
+
+msgid "No Results"
+msgstr "نتیجه‌ای نیست"
+
+msgid "No results"
+msgstr "نتیجه‌ای نیست"
+
+msgid "Untitled"
+msgstr "بدون عنوان"
+
+#. No item is chosen
+msgid "None"
+msgstr "هیچ‌کدام"
+
+#. Everything of a list
+msgid "All"
+msgstr "همه"
+
+#. The rest of a list of kinds
+msgid "Other"
+msgstr "دیگر"
+
+msgid "Unknown"
+msgstr "ناشناخته"
+
+msgid "Automatic"
+msgstr "خودکار"
+
+msgid "Default"
+msgstr "پیش‌فرض"
+
+#. Something that people have chosen themselves
+msgid "Custom"
+msgstr "سفارشی"
+
+msgid "Custom…"
+msgstr "سفارشی…"
+
+#. A state
+msgid "On"
+msgstr "روشن"
+
+#. A state
+msgid "Off"
+msgstr "خاموش"
+
+msgid "Yes"
+msgstr "بله"
+
+msgid "No"
+msgstr "خیر"
+
+msgid "Never"
+msgstr "هرگز"
+
+msgid "Always"
+msgstr "همیشه"
+
+msgid "Today"
+msgstr "امروز"
+
+msgid "Yesterday"
+msgstr "دیروز"
+
+msgid "Tomorrow"
+msgstr "فردا"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Title"
+msgstr "عنوان"
+
+msgid "Size"
+msgstr "اندازه"
+
+#. What kind of file something is
+msgid "Kind"
+msgstr "نوع"
+
+msgid "Type"
+msgstr "نوع"
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "Date"
+msgstr "تاریخ"
+
+msgid "Time"
+msgstr "زمان"
+
+msgid "Description"
+msgstr "توضیح"
+
+msgid "Details"
+msgstr "جزئیات"
+
+msgid "Version"
+msgstr "نسخه"
+
+msgid "Password"
+msgstr "گذرواژه"
+
+msgid "Username"
+msgstr "نام کاربری"
+
+msgid "Email"
+msgstr "ایمیل"
+
+#. Such as of a server or a person
+msgid "Address"
+msgstr "نشانی"
+
+msgid "Folder"
+msgstr "پوشه"
+
+#. A file, not the menu
+msgid "File"
+msgstr "پرونده"
+
+msgid "Files"
+msgstr "پرونده‌ها"
+
+msgid "Device"
+msgstr "دستگاه"
+
+msgid "Devices"
+msgstr "دستگاه‌ها"
+
+msgid "Computer"
+msgstr "رایانه"
+
+msgid "Phone"
+msgstr "تلفن"
+
+msgid "Color"
+msgstr "رنگ"
+
+msgid "Font"
+msgstr "قلم"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Region"
+msgstr "منطقه"
+
+msgid "General"
+msgstr "عمومی"
+
+msgid "Appearance"
+msgstr "ظاهر"
+
+msgid "Advanced"
+msgstr "پیشرفته"
+
+msgid "Privacy"
+msgstr "حریم خصوصی"
+
+msgid "Notifications"
+msgstr "اعلان‌ها"
+
+msgid "Keyboard"
+msgstr "صفحه‌کلید"
+
+#. The hardware
+msgid "Display"
+msgstr "نمایشگر"
+
+msgid "Sound"
+msgstr "صدا"
+
+msgid "Network"
+msgstr "شبکه"
+
+msgid "Battery"
+msgstr "باتری"
+
+msgid "Storage"
+msgstr "فضای ذخیره‌سازی"
+
+#. RAM
+msgid "Memory"
+msgstr "حافظه"
+
+msgid "Help"
+msgstr "راهنما"
+
+msgid "Learn More"
+msgstr "بیشتر بدانید"
+
+msgid "Get Started"
+msgstr "شروع"
+
+msgid "Sign In"
+msgstr "ورود"
+
+msgid "Sign In…"
+msgstr "ورود…"
+
+msgid "Sign Out"
+msgstr "خروج از حساب"
+
+msgid "Turn On"
+msgstr "روشن کردن"
+
+msgid "Turn Off"
+msgstr "خاموش کردن"
+
+#. The side
+msgid "Left"
+msgstr "چپ"
+
+#. The side
+msgid "Right"
+msgstr "راست"
+
+msgid "Center"
+msgstr "وسط"
+
+#. The edge
+msgid "Top"
+msgstr "بالا"
+
+msgid "Bottom"
+msgstr "پایین"
+
+msgid "Small"
+msgstr "کوچک"
+
+msgid "Medium"
+msgstr "متوسط"
+
+msgid "Large"
+msgstr "بزرگ"
+
+#. The appearance, as opposed to dark
+msgid "Light"
+msgstr "روشن"
+
+msgid "Dark"
+msgstr "تیره"
+
+msgid "Desktop"
+msgstr "میزکار"
+
+msgid "Downloads"
+msgstr "بارگیری‌ها"
+
+msgid "Documents"
+msgstr "سندها"
+
+msgid "Pictures"
+msgstr "تصویرها"
+
+msgid "Music"
+msgstr "موسیقی"
+
+msgid "Videos"
+msgstr "ویدیوها"
+
+#. The place
+msgid "Trash"
+msgstr "زباله‌دان"
+
+msgid "Quick Look"
+msgstr "نگاه سریع"
+
+#. The verb
+msgid "Send"
+msgstr "ارسال"
+
+msgid "Send…"
+msgstr "ارسال…"
+
+msgid "Receive"
+msgstr "دریافت"
+
+#. Such as files that were opened lately
+msgid "Recent"
+msgstr "اخیر"
+
+msgid "Favorites"
+msgstr "برگزیده‌ها"
+
+msgid "Sort By"
+msgstr "مرتب‌سازی بر اساس"
+
+msgid "View As"
+msgstr "نمایش به صورت"
+
+#. A way to show items
+msgid "List"
+msgstr "فهرست"
+
+msgid "Grid"
+msgstr "شبکه‌ای"
+
+msgid "Error"
+msgstr "خطا"
+
+msgid "Warning"
+msgstr "هشدار"
+
+#. Shown for a moment after copying something
+msgid "Copied"
+msgstr "رونوشت شد"
+
+msgid "Move Up"
+msgstr "انتقال به بالا"
+
+msgid "Move Down"
+msgstr "انتقال به پایین"
+
+msgid "Rotate Left"
+msgstr "چرخاندن به چپ"
+
+msgid "Rotate Right"
+msgstr "چرخاندن به راست"
+
+msgid "Previous Tab"
+msgstr "زبانهٔ قبلی"
+
+msgid "Next Tab"
+msgstr "زبانهٔ بعدی"
+
+#. The verb: keep at the top
+msgid "Pin"
+msgstr "سنجاق کردن"
+
+msgid "Unpin"
+msgstr "برداشتن سنجاق"
+
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+msgid "Options"
+msgstr "گزینه‌ها"
+
+msgid "Not Now"
+msgstr "اکنون نه"

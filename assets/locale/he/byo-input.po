@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "ארה״ב בינלאומית"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "היראגנה"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "קטקנה"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "קטקנה בחצי רוחב"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "לטינית ברוחב מלא"
+
+#. The mode of an input method that types Latin letters
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "לטינית"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "הנגול"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "סינית"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "אנגלית"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "הורדת מילונים"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "הורדת המילונים"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "הסתרת המקלדת"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "הצגת המקלדת"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "הורדת המילון עבור {name}: {percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "הורדת המילון עבור {name}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "לא ניתן להוריד את המילון עבור {name}: {trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "המילון עבור {name} אינו מותקן"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "יפנית"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr "קוריאנית (2 קבוצות)"
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr "קוריאנית (3 קבוצות)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "סינית מפושטת (פיניין)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "סינית מסורתית (פיניין)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "סינית מסורתית (ג׳ואין)"

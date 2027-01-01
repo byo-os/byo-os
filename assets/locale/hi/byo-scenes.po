@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Black"
+msgstr "काला"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Nothing at all. It uses the least energy."
+msgstr "कुछ भी नहीं। इसमें सबसे कम ऊर्जा लगती है।"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Clock"
+msgstr "घड़ी"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The time and the day, which wander around slowly."
+msgstr "समय और दिन, जो धीरे-धीरे टहलते रहते हैं।"
+
+#. The text that a screen saver shows. A noun
+#: libs/scenes/src/savers/basics.rs
+msgid "Message"
+msgstr "संदेश"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Your own words, as letters that wave."
+msgstr "आपके अपने शब्द, लहराते अक्षरों में।"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The pictures of a folder, or our wallpapers."
+msgstr "किसी फ़ोल्डर की तस्वीरें, या हमारे वॉलपेपर।"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Into the Corner"
+msgstr "सीधा कोने में"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Our logo goes from edge to edge. Will it hit the corner?"
+msgstr "हमारा लोगो एक किनारे से दूसरे किनारे तक जाता है। क्या वह कोने से टकराएगा?"
+
+#. The northern lights, a screen saver
+#: libs/scenes/src/savers/calm.rs
+msgid "Aurora"
+msgstr "ध्रुवीय ज्योति"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Northern lights above quiet mountains."
+msgstr "शांत पहाड़ों के ऊपर उत्तरी रोशनी।"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drift"
+msgstr "बहाव"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of soft strokes that turn with a wind nobody feels."
+msgstr "हज़ारों मुलायम रेखाएँ, जो ऐसी हवा के साथ मुड़ती हैं जिसे कोई महसूस नहीं करता।"
+
+#. The name of a screen saver that writes this word
+#: libs/scenes/src/savers/calm.rs
+msgid "Hello"
+msgstr "नमस्ते"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A friendly word in many languages, written by hand."
+msgstr "कई भाषाओं में एक प्यारा-सा शब्द, हाथ से लिखा हुआ।"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Aquarium"
+msgstr "मछलीघर"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Fish that never need to be fed."
+msgstr "मछलियाँ, जिन्हें कभी दाना नहीं डालना पड़ता।"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lava Lamp"
+msgstr "लावा लैंप"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Warm wax that goes up and comes down again."
+msgstr "गर्म मोम, जो ऊपर जाता है और फिर नीचे आता है।"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City Night"
+msgstr "शहर की रात"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights go on and off behind windows, and sometimes a star falls."
+msgstr "खिड़कियों के पीछे बत्तियाँ जलती-बुझती हैं, और कभी-कभी कोई तारा टूटता है।"
+
+#. Driving a car into the sunset
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/walls/fun.rs
+msgid "Sunset Drive"
+msgstr "सूर्यास्त की सैर"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A road that never ends, in a summer that never was."
+msgstr "एक सड़क जो कभी ख़त्म नहीं होती, उन गर्मियों में जो कभी थीं ही नहीं।"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Rainy Window"
+msgstr "बारिश वाली खिड़की"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drops run down in front of your wallpaper."
+msgstr "आपके वॉलपेपर के सामने बूँदें ढुलकती हैं।"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Slime Mold"
+msgstr "स्लाइम मोल्ड"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of tiny ones that look for each other, and build roads."
+msgstr "हज़ारों नन्हे जीव, जो एक-दूसरे को ढूँढते हैं और सड़कें बनाते हैं।"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Starfield"
+msgstr "तारों का मैदान"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Through space, with more and more speed."
+msgstr "अंतरिक्ष के पार, बढ़ती ही जाती रफ़्तार से।"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Tangled Lines"
+msgstr "उलझी रेखाएँ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes of a few lines that leave echoes behind."
+msgstr "कुछ रेखाओं की आकृतियाँ, जो पीछे अपनी गूँज छोड़ जाती हैं।"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Curves"
+msgstr "वक्र"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The same with bends instead of corners."
+msgstr "वही बात, बस कोनों की जगह मोड़।"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Flying Logos"
+msgstr "उड़ते लोगो"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Our letters come out of the dark and fly past."
+msgstr "हमारे अक्षर अँधेरे से निकलकर पास से उड़ जाते हैं।"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Soap Bubbles"
+msgstr "साबुन के बुलबुले"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bubbles float in front of your wallpaper."
+msgstr "आपके वॉलपेपर के सामने बुलबुले तैरते हैं।"
+
+#. The name of a screen saver
+#: libs/scenes/src/savers/classics.rs
+msgid "Flurry"
+msgstr "रोशनी का बवंडर"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams of light that turn around each other."
+msgstr "रोशनी की धाराएँ, जो एक-दूसरे के इर्द-गिर्द घूमती हैं।"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Glyph Rain"
+msgstr "अक्षरों की बारिश"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Green characters fall. You know the movie."
+msgstr "हरे अक्षर गिरते हैं। फ़िल्म तो आप जानते ही हैं।"
+
+#. The name of a screen saver: Conway’s Game of Life
+#: libs/scenes/src/savers/classics.rs
+msgid "Life"
+msgstr "जीवन"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Cells that are born and die, after three simple rules."
+msgstr "कोशिकाएँ, जो तीन आसान नियमों से जन्म लेती और मरती हैं।"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Strange Attractor"
+msgstr "अजीब आकर्षक"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Chaos with a shape, made of millions of points."
+msgstr "आकार वाली अराजकता, लाखों बिंदुओं से बनी।"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Fireworks"
+msgstr "आतिशबाज़ी"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Above a lake, without the noise."
+msgstr "झील के ऊपर, बिना शोर के।"
+
+#. A screen saver with jumping cards, as at the end of a card game
+#: libs/scenes/src/savers/classics.rs
+msgid "You Won"
+msgstr "आप जीत गए"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The best part of a card game, without having to play it."
+msgstr "ताश के खेल का सबसे अच्छा हिस्सा, बिना खेले ही।"
+
+#. The name of a screen saver with pipes
+#: libs/scenes/src/savers/depth.rs
+msgid "Plumbing"
+msgstr "नलसाज़ी"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Pipes that grow until there is no space left."
+msgstr "पाइप, जो तब तक बढ़ते हैं जब तक जगह बची रहे।"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick Maze"
+msgstr "ईंटों की भूलभुलैया"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Somebody looks for the way out. Don’t touch the gray stones."
+msgstr "कोई बाहर का रास्ता ढूँढ रहा है। स्लेटी पत्थरों को मत छूना।"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Flower Box"
+msgstr "फूलों का डिब्बा"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "A cube that would rather be a ball, or a flower."
+msgstr "एक घन, जो गेंद या फूल होना ज़्यादा पसंद करता।"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Solid Logo"
+msgstr "ठोस लोगो"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Our letters in shiny metal."
+msgstr "चमकदार धातु में हमारे अक्षर।"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Checkered Ball"
+msgstr "चौख़ानेदार गेंद"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "The ball that once showed what a home computer could do."
+msgstr "वह गेंद, जिसने कभी दिखाया था कि घर का कंप्यूटर क्या कर सकता है।"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons"
+msgstr "रिबन"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons of colored silk that fly through the dark."
+msgstr "रंगीन रेशम के रिबन, जो अँधेरे में उड़ते हैं।"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Painted Wings"
+msgstr "रंगे हुए पंख"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turning sheets of color, as on the workstations of the nineties."
+msgstr "रंगों की घूमती चादरें, जैसे नब्बे के दशक के वर्कस्टेशन पर।"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Winged Breakfast"
+msgstr "पंखों वाला नाश्ता"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "It is the most important meal of the day, and it is leaving."
+msgstr "यह दिन का सबसे ज़रूरी भोजन है, और यह जा रहा है।"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Counting Sheep"
+msgstr "भेड़ें गिनना"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your computer tries to fall asleep."
+msgstr "आपका कंप्यूटर सोने की कोशिश कर रहा है।"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Museum of Crashes"
+msgstr "क्रैश का संग्रहालय"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "How computers of all times said sorry. Nothing is broken, really."
+msgstr "हर ज़माने के कंप्यूटर ने माफ़ी कैसे माँगी। सच में, कुछ ख़राब नहीं हुआ है।"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand Clock"
+msgstr "रेत घड़ी"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand falls, and becomes the time."
+msgstr "रेत गिरती है, और समय बन जाती है।"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Black Hole"
+msgstr "ब्लैक होल"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Bends light, and eats an office chair from time to time."
+msgstr "रोशनी को मोड़ता है, और कभी-कभार दफ़्तर की एक कुर्सी निगल जाता है।"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Melting Screen"
+msgstr "पिघलती स्क्रीन"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your wallpaper gets too warm."
+msgstr "आपके वॉलपेपर को कुछ ज़्यादा ही गर्मी लग रही है।"
+
+#: libs/scenes/src/savers.rs
+msgctxt "screen savers"
+msgid "Basic"
+msgstr "साधारण"
+
+#. A group of screen savers as they were in the past
+#: libs/scenes/src/savers.rs
+msgid "Classics"
+msgstr "क्लासिक"
+
+#: libs/scenes/src/savers.rs
+msgctxt "mood"
+msgid "Calm"
+msgstr "शांत"
+
+#: libs/scenes/src/savers.rs
+#: libs/scenes/src/walls.rs
+msgid "Playful"
+msgstr "मज़ेदार"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Stacked Letters"
+msgstr "एक पर एक अक्षर"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Neon Sign"
+msgstr "नियॉन साइन"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Blueprint"
+msgstr "ब्लूप्रिंट"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Echo"
+msgstr "गूँज"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Glass Letters"
+msgstr "काँच के अक्षर"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Terminal Prompt"
+msgstr "टर्मिनल प्रॉम्प्ट"
+
+#. The name of an abstract wallpaper
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom"
+msgstr "खिलना"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom, Rose"
+msgstr "खिलना, गुलाबी"
+
+#. A wallpaper with long, smooth waves like those of the sea
+#: libs/scenes/src/walls/art.rs
+msgid "Swell"
+msgstr "लहर"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Swell, Sea"
+msgstr "लहर, समुद्री"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin"
+msgstr "साटन"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin, Graphite"
+msgstr "साटन, ग्रेफ़ाइट"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Soft Colors"
+msgstr "मुलायम रंग"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets"
+msgstr "पहलू"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets, Ice"
+msgstr "पहलू, बर्फ़ीला"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Contour Lines"
+msgstr "समोच्च रेखाएँ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Marbled Ink"
+msgstr "मार्बल्ड स्याही"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Halftone"
+msgstr "हाफ़टोन"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper"
+msgstr "कटा काग़ज़"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper, Sage"
+msgstr "कटा काग़ज़, सेज"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua"
+msgstr "ऐक्वा"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua, Graphite"
+msgstr "ऐक्वा, ग्रेफ़ाइट"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Afterglow"
+msgstr "साँझ की लाली"
+
+#. A wallpaper that looks like glazed ceramics
+#: libs/scenes/src/walls/art.rs
+msgid "Glazed"
+msgstr "चमकीली परत"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Orbits"
+msgstr "कक्षाएँ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Green Hill"
+msgstr "हरी पहाड़ी"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Clouds"
+msgstr "बादल"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Mirror Spheres"
+msgstr "शीशे के गोले"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Misty Ridges"
+msgstr "धुंध भरी पहाड़ियाँ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Dunes"
+msgstr "रेत के टीले"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Northern Lights"
+msgstr "उत्तरी रोशनी"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Ringed Planet"
+msgstr "छल्लों वाला ग्रह"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Good Grazing"
+msgstr "बढ़िया चरागाह"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sky Whale"
+msgstr "आसमानी व्हेल"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Night Shift"
+msgstr "रात की पाली"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Arcade Carpet"
+msgstr "आर्केड का क़ालीन"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Cup"
+msgstr "काग़ज़ का कप"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Saturday Morning"
+msgstr "छुट्टी की सुबह"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Bath Time"
+msgstr "नहाने का समय"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Cat Among the Stars"
+msgstr "तारों के बीच बिल्ली"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Somewhere Beyond Mars"
+msgstr "मंगल के पार कहीं"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Everything Is Fine"
+msgstr "सब कुछ ठीक है"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Planes"
+msgstr "काग़ज़ के हवाई जहाज़"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "No Connection"
+msgstr "कोई कनेक्शन नहीं"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Windows All the Way Down"
+msgstr "विंडो के अंदर विंडो के अंदर विंडो"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sleepy Moon"
+msgstr "उनींदा चाँद"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Desktop Gray"
+msgstr "डेस्कटॉप स्लेटी"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Fish Scales"
+msgstr "मछली के शल्क"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Small Bricks"
+msgstr "छोटी ईंटें"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Clover"
+msgstr "तिपतिया"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Happy Machines"
+msgstr "ख़ुश मशीनें"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Confetti"
+msgstr "कंफ़ेटी"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Poppies"
+msgstr "पोस्त के फूल"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Flannel"
+msgstr "फ़्लैनल"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tartan"
+msgstr "टार्टन"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Castle Wall"
+msgstr "क़िले की दीवार"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Zigzag"
+msgstr "ज़िगज़ैग"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Argyle"
+msgstr "आर्गाइल"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Thatch"
+msgstr "छप्पर"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Houndstooth"
+msgstr "हाउंडस्टूथ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Rivets"
+msgstr "नीले रिवेट"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tumbling Blocks"
+msgstr "लुढ़कते घन"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Pool Water"
+msgstr "पूल का पानी"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Carved Stone"
+msgstr "तराशा पत्थर"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lattice"
+msgstr "जाली"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Root Weave"
+msgstr "रूट बुनावट"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Corduroy"
+msgstr "कॉरडरॉय"
+
+#. A wallpaper that looks like wool
+#: libs/scenes/src/walls/tiles.rs
+msgid "Knitted"
+msgstr "बुना हुआ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Water Drops"
+msgstr "पानी की बूँदें"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Rice Paper"
+msgstr "राइस पेपर"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Granite"
+msgstr "ग्रेनाइट"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Brushed Slate"
+msgstr "ब्रश की हुई स्लेट"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Yellow Tabs"
+msgstr "पीले टैब"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Terrazzo"
+msgstr "टेराज़ो"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Waves"
+msgstr "नीली लहरें"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Ten Print"
+msgstr "दस PRINT"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Round Tracks"
+msgstr "गोल पटरियाँ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tiny Letters"
+msgstr "नन्हे अक्षर"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lost Pointers"
+msgstr "खोए हुए पॉइंटर"
+
+#. An adjective: abstract wallpapers
+#: libs/scenes/src/walls.rs
+msgid "Abstract"
+msgstr "ऐब्स्ट्रैक्ट"
+
+#: libs/scenes/src/walls.rs
+msgid "Scenes"
+msgstr "दृश्य"
+
+#: libs/scenes/src/walls.rs
+msgid "Patterns"
+msgstr "पैटर्न"
+
+#~ msgid "Basic"
+#~ msgstr "साधारण"
+
+#~ msgid "Calm"
+#~ msgstr "शांत"

@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr "Bộ sưu tập BYO/OS"
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr "Những nơi quen thuộc"
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr "California"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr "Hình mẫu"
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr "Sa mạc"
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr "Vũ trụ"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr "Bầu trời và thời tiết"
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr "Phong cảnh yên bình"
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr "Động vật có cá tính"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "Tác giả không xác định"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "Hình trong ngày"
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "Phong cảnh"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "Nước"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "Bầu trời và vũ trụ"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "Động vật có vú"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "Chim"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "Thành phố"
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr "Kiến trúc"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "Đêm"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "Không thể liên lạc với {who}"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} đang bận. Hãy thử lại sau."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} đã từ chối yêu cầu. Hãy thử lại vào ngày mai."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} đã gửi phản hồi không hợp lệ"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} không có hình ảnh nào khác vừa với màn hình này"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "Chưa chọn nguồn trực tuyến nào"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "Hình ảnh không còn là hình nền"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "Không thể lưu hình ảnh: {error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr "Không rõ nguồn"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr "Hình ảnh không còn ở đó nữa"
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr "Đã chọn hình ảnh khác"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "Hình"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title} của {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "Phạm vi công cộng"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "Nghệ sĩ không xác định"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "Hoa"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "Động vật"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "Trường phái ấn tượng"
+
+#~ msgid "Space"
+#~ msgstr "Vũ trụ"
+
+#~ msgid "Architecture"
+#~ msgstr "Kiến trúc"

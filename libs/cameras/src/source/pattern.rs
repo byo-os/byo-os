@@ -38,6 +38,7 @@ impl Backend for Pattern {
             device: String::new(),
         };
         Ok(vec![
+            // Not translated, as it is only for tests
             camera("front", "Front Camera", Facing::Front),
             camera("back", "Back Camera", Facing::Back),
         ])

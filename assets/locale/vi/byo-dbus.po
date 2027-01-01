@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "Quá trình cài đặt đã bị hủy."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "Gói không được cài đặt vì hệ thống của bạn không tin cậy chữ ký của gói."
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "Gói này yêu cầu bạn chấp nhận giấy phép. Hãy cài đặt gói trong terminal."
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit đã báo cáo một lỗi không xác định."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "Gói không được cài đặt vì việc đó sẽ gỡ bỏ “{name}”."
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "Đang đọc các nguồn gói"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "Đang tải về"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "Đang cài đặt"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "Đang xử lý các phụ thuộc"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "Đang kiểm tra chữ ký"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "Đang đợi một quá trình cài đặt khác hoàn tất"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "Đang đợi mật khẩu của bạn"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} gói"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} gói, {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit không phản hồi: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit đã thoát đột ngột."
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr "Không tìm thấy “{name}” trong các nguồn gói của hệ thống."
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "Không thể kết nối với D-Bus của hệ thống: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "Một ứng dụng"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "Mật khẩu"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "Không tìm thấy “{name}” trong các nguồn gói của hệ thống. Hãy làm mới các nguồn rồi thử lại."

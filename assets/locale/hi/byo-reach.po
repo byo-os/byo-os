@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/reach/src/service.rs
+msgid "Controlling “{name}”"
+msgstr "“{name}” को नियंत्रित किया जा रहा है"
+
+#. {keys} is a keyboard shortcut
+#: services/reach/src/service.rs
+msgid "{keys} to stop"
+msgstr "रोकने के लिए {keys}"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is controlling this device"
+msgstr "“{device}” इस डिवाइस को नियंत्रित कर रहा है"
+
+#: services/reach/src/service.rs
+msgid "Unknown Device"
+msgstr "अज्ञात डिवाइस"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is using the pointer and keyboard."
+msgstr "“{device}” पॉइंटर और कीबोर्ड का उपयोग कर रहा है।"
+
+#: services/reach/src/service.rs
+msgid "{person} is using the pointer and keyboard with “{device}”."
+msgstr "{person} “{device}” से पॉइंटर और कीबोर्ड का उपयोग कर रहे हैं।"
+
+#: services/reach/src/service.rs
+msgid "Trackpad"
+msgstr "ट्रैकपैड"
+
+#: services/reach/src/service.rs
+msgid "This device is being controlled"
+msgstr "इस डिवाइस को नियंत्रित किया जा रहा है"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is playing sound here"
+msgstr "“{device}” यहाँ ध्वनि चला रहा है"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is using the microphone"
+msgstr "“{device}” माइक्रोफ़ोन का उपयोग कर रहा है"
+
+#: services/reach/src/sound/mod.rs
+msgid "This device isn’t known."
+msgstr "यह डिवाइस अज्ञात है।"
+
+#: services/reach/src/sound/mod.rs
+msgid "Too many devices are connected for sound."
+msgstr "ध्वनि के लिए बहुत ज़्यादा डिवाइस कनेक्टेड हैं।"
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound may use a lot of data, and this network is metered."
+msgstr "ध्वनि में बहुत डेटा लग सकता है, और इस नेटवर्क पर डेटा सीमित है।"
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound isn’t playing on “{name}”"
+msgstr "“{name}” पर ध्वनि नहीं चल रही है"
+
+#: services/reach/src/sound/mod.rs
+msgid "The microphone of “{name}” isn’t available"
+msgstr "“{name}” का माइक्रोफ़ोन उपलब्ध नहीं है"
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire couldn’t be started."
+msgstr "PipeWire शुरू नहीं किया जा सका।"
+
+#: services/reach/src/sound/mod.rs
+msgid "It was stopped there."
+msgstr "इसे वहाँ रोका गया।"
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire can’t send sound to other devices, here or there."
+msgstr "यहाँ या वहाँ PipeWire दूसरे डिवाइस को ध्वनि नहीं भेज सकता।"
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire has ended."
+msgstr "PipeWire बंद हो गया है।"
+
+#: services/reach/src/sound/mod.rs
+msgid "The connection was lost."
+msgstr "कनेक्शन टूट गया।"
+
+#: services/reach/src/sound/mod.rs
+msgid "Allow “{name}” to use the microphone?"
+msgstr "“{name}” को माइक्रोफ़ोन का उपयोग करने की अनुमति दें?"
+
+#: services/reach/src/sound/mod.rs
+msgid "It hears everything around this device until you stop it in the menu bar."
+msgstr "यह इस डिवाइस के आस-पास सब कुछ सुनता है, जब तक आप इसे मेन्यू बार में न रोकें।"
+
+#: services/reach/src/sound/run.rs
+msgid "Sound can only be shared between computers with Linux."
+msgstr "ध्वनि सिर्फ़ Linux वाले कंप्यूटर के बीच शेयर की जा सकती है।"
+
+#: services/reach/src/sound/run.rs
+msgid "Sharing sound needs PipeWire, which isn’t installed."
+msgstr "ध्वनि शेयर करने के लिए PipeWire ज़रूरी है, जो इंस्टॉल नहीं है।"

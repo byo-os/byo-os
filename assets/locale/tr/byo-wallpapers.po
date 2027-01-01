@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr "BYO/OS Koleksiyonu"
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr "Tanıdık Yerler"
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr "Kaliforniya"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr "Örnek Resimler"
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr "Çöller"
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr "Uzay"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr "Gökyüzü ve Hava"
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr "Sakin Manzaralar"
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr "Karakterli Hayvanlar"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "Bilinmeyen yazar"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "Günün resmi"
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "Manzaralar"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "Su"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "Gökyüzü ve uzay"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "Memeliler"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "Kuşlar"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "Şehirler"
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr "Mimari"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "Gece"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "{who} kaynağına ulaşılamıyor"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} meşgul. Daha sonra yeniden deneyin."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} isteği reddetti. Yarın yeniden deneyin."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} geçersiz bir yanıt gönderdi"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} kaynağında bu ekrana uyan başka görüntü yok"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "Çevrimiçi kaynak seçilmedi"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "Görüntü artık duvar kâğıdı değil"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "Görüntü kaydedilemedi: {error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr "Kaynak bilinmiyor"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr "Görüntü artık orada değil"
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr "Başka bir görüntü seçildi"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "Resim"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title}, {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "Kamu malı"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "Bilinmeyen sanatçı"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "Çiçekler"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "Hayvanlar"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "İzlenimcilik"
+
+#~ msgid "Space"
+#~ msgstr "Uzay"
+
+#~ msgid "Architecture"
+#~ msgstr "Mimari"

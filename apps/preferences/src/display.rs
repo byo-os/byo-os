@@ -5,9 +5,11 @@
 //! kept is how much larger everything is than that, so it stays right if the display is another one.
 
 use byo::Prop;
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::tr;
+use byo_kit::tr_later;
 
 use crate::looks::percent;
 use crate::parts::{card, row, select, slider_with_mark, wide_row};
@@ -74,14 +76,21 @@ fn ends(real: Option<Real>) -> (f64, f64) {
 pub fn note(real: Option<Real>, scale: f64) -> String {
     let own = recommended(real);
     let shown = match (scale - own).abs() <= CLOSE {
-        true => format!("{} (Recommended)", percent(scale)),
-        false => format!("{} ({} recommended)", percent(scale), percent(own)),
+        true => tr!("{scale} (Recommended)", scale = percent(scale)),
+        false => tr!(
+            "{scale} ({own} recommended)",
+            scale = percent(scale),
+            own = percent(own)
+        ),
     };
     match real {
         Some((width, height, _)) => {
             let side = |pixels: f64| (pixels / scale).round();
             let (width, height) = (side(width), side(height));
-            format!("{shown}\nLooks like {width} × {height}")
+            format!(
+                "{shown}\n{}",
+                tr!("Looks like {width} × {height}", width, height)
+            )
         }
         None => shown,
     }
@@ -118,14 +127,14 @@ pub fn sizes(id: &str, stops: &Stops, page: &mut Page) {
     let class = "flex flex-row items-center gap-4";
     page.view(&format!("{start}-sizes"), class, |page| {
         let class = "text-xs text-fg-muted";
-        page.text(&format!("{start}-less"), "More space", class);
+        page.text(&format!("{start}-less"), tr!("More space"), class);
         let Stops {
             range,
             scale,
             recommended,
         } = *stops;
         slider_with_mark(id, range, scale, Some(recommended), page);
-        page.text(&format!("{start}-more"), "Larger", class);
+        page.text(&format!("{start}-more"), tr!("Larger"), class);
     });
 }
 
@@ -133,8 +142,8 @@ pub fn sizes(id: &str, stops: &Stops, page: &mut Page) {
 pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mut Page) {
     screens.draw(page);
     let title = match screens.has_several() {
-        true => "Scale",
-        false => "Display",
+        true => tr!("Scale"),
+        false => tr!("Display"),
     };
     card("display", title, page, |page| {
         if screens.has_several() {
@@ -143,7 +152,7 @@ pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mu
             let real = real(display);
             let stops = Stops::new(real, screens.only_size(settings));
             let about = note(real, stops.scale);
-            wide_row("display-scale-r", "Scale", &about, page, |page| {
+            wide_row("display-scale-r", tr!("Scale"), &about, page, |page| {
                 sizes("opt-display-scale", &stops, page);
             });
         }
@@ -154,19 +163,22 @@ pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mu
         let is_whole = number(display, "scale").is_some_and(|s| (s - s.round()).abs() <= 0.01);
         let about = match chosen {
             _ if has(display, "limited") => {
-                "Not available at this scale, as it requires too many pixels"
+                tr!("Not available at this scale, as it requires too many pixels")
             }
-            _ if is_whole => "Has no effect at this scale",
-            "composited" => "Everything is drawn larger and then scaled down, so lines are uniform",
-            _ => "Text and controls are sharp. Only what apps draw themselves is scaled down.",
+            _ if is_whole => tr!("Has no effect at this scale"),
+            "composited" => {
+                tr!("Everything is drawn larger and then scaled down, so lines are uniform")
+            }
+            _ => tr!("Text and controls are sharp. Only what apps draw themselves is scaled down."),
         };
         wide_row(
             "display-rendering-r",
-            "Fractional scaling",
+            tr!("Fractional scaling"),
             about,
             page,
             |page| {
-                let options = "mixed=Sharp\ncomposited=Uniform";
+                // Translators: How text is drawn at scales such as 125 %: as sharp as possible
+                let options = &options(&[("mixed", tr!("Sharp")), ("composited", tr!("Uniform"))]);
                 select("opt-display-rendering", options, chosen, page);
             },
         );
@@ -178,26 +190,28 @@ pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mu
 
 /// The names of what can draw, and of colors, as they are kept
 const RENDERERS: [(&str, &str); 5] = [
-    ("gpu", "Graphics Processor"),
-    ("software", "Software"),
-    ("plain", "Software, without Transparency"),
-    ("direct", "Software, without Compositing"),
-    ("simple", "Software, Simplified"),
+    ("gpu", tr_later!("Graphics Processor")),
+    ("software", tr_later!("Software")),
+    ("plain", tr_later!("Software, without Transparency")),
+    ("direct", tr_later!("Software, without Compositing")),
+    ("simple", tr_later!("Software, Simplified")),
 ];
 const COLORS: [(&str, &str); 9] = [
-    ("auto", "Automatic"),
-    ("all", "Millions"),
-    ("565", "Thousands"),
+    ("auto", tr_later!("Automatic")),
+    // Translators: How many colors there are
+    ("all", tr_later!("Millions")),
+    ("565", tr_later!("Thousands")),
     ("256", "256"),
     ("16", "16"),
     ("cga", "4"),
-    ("gray16", "16 Grays"),
-    ("gray4", "4 Grays"),
-    ("mono", "Black and White"),
+    ("gray16", tr_later!("16 Grays")),
+    ("gray4", tr_later!("4 Grays")),
+    ("mono", tr_later!("Black and White")),
 ];
 
 const SIZES_OF_PIXELS: [(&str, &str); 4] = [
-    ("1", "Normal"),
+    // Translators: The size of pixels
+    ("1", tr_later!("Normal")),
     ("2", "2 × 2"),
     ("3", "3 × 3"),
     ("4", "4 × 4"),
@@ -217,7 +231,7 @@ fn draw_renderer(screens: &Displays, settings: &Settings, page: &mut Page) {
             .collect();
         lines.join("\n")
     };
-    let mut all = vec![("auto", "Automatic")];
+    let mut all = vec![("auto", tr!("Automatic"))];
     let known = RENDERERS
         .iter()
         .filter(|(key, _)| possible.iter().any(|p| p == key));
@@ -228,24 +242,37 @@ fn draw_renderer(screens: &Displays, settings: &Settings, page: &mut Page) {
         known.unwrap_or(&all[0]).0.to_owned()
     };
     let now = chosen("display-renderer", &all);
-    row("display-renderer-r", "Rendering", "", page, |page| {
+    // Translators: What draws the screen: the graphics processor or software
+    row("display-renderer-r", tr!("Rendering"), "", page, |page| {
         select("opt-display-renderer", &list(&all), &now, page);
     });
     let now = chosen("display-colors", &COLORS);
-    let about = "Show everything with fewer colors";
-    row("display-colors-r", "Limit colors", about, page, |page| {
-        select("opt-display-colors", &list(&COLORS), &now, page);
-    });
+    let about = tr!("Show everything with fewer colors");
+    row(
+        "display-colors-r",
+        tr!("Limit colors"),
+        about,
+        page,
+        |page| {
+            select("opt-display-colors", &list(&COLORS), &now, page);
+        },
+    );
     let now = chosen("display-pixel-size", &SIZES_OF_PIXELS);
-    let about = "Draw fewer, larger pixels, as on old displays";
-    row("display-pixel-size-r", "Pixel size", about, page, |page| {
-        select(
-            "opt-display-pixel-size",
-            &list(&SIZES_OF_PIXELS),
-            &now,
-            page,
-        );
-    });
+    let about = tr!("Draw fewer, larger pixels, as on old displays");
+    row(
+        "display-pixel-size-r",
+        tr!("Pixel size"),
+        about,
+        page,
+        |page| {
+            select(
+                "opt-display-pixel-size",
+                &list(&SIZES_OF_PIXELS),
+                &now,
+                page,
+            );
+        },
+    );
 }
 
 /// While someone moves the slider. Everything changes with it, so that has to wait until it is let go.

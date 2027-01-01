@@ -147,7 +147,13 @@ mod tests {
 
     #[test]
     fn the_window_has_all() {
-        let all = byo_kit::settings::Settings::new(DOMAIN, "", "", &crate::settings::CARDS);
+        let all = byo_kit::settings::Settings::new(
+            byo_kit::here!(),
+            DOMAIN,
+            "",
+            "",
+            &crate::settings::CARDS,
+        );
         assert!(KEYS.iter().all(|(key, value)| all.get(key) == *value));
         let shown = crate::settings::CARDS.iter().map(|c| c.settings.len());
         assert_eq!(shown.sum::<usize>(), KEYS.len());

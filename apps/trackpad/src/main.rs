@@ -18,7 +18,8 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::scrolls::Scroll;
-use byo_kit::{device, menus};
+use byo_kit::tr;
+use byo_kit::{device, formats, menus};
 
 use keys::{Mods, Said};
 
@@ -144,28 +145,36 @@ impl App {
     /// Why there is no surface: a title, a sentence, and whether one can try again
     fn problem(&self) -> (String, &'static str, bool) {
         let Some(device) = self.device.as_ref().and_then(|d| self.devices.get(d)) else {
-            return ("Choose a Device".into(), "", false);
+            return (tr!("Choose a Device").into(), "", false);
         };
         let name = &device.name;
         match (&*self.state, &*self.why) {
-            ("asking", _) => (format!("Waiting for Permission from “{name}”"), "", false),
+            ("asking", _) => (
+                tr!("Waiting for Permission from “{device}”", device = name),
+                "",
+                false,
+            ),
             ("locked", _) => (
-                format!("“{name}” Is Locked"),
-                "Unlock it to continue.",
+                tr!("“{device}” Is Locked", device = name),
+                tr!("Unlock it to continue."),
                 false,
             ),
             ("failed", "denied") => (
-                format!("“{name}” Doesn’t Allow This"),
-                "Allow this device to control it in the settings there.",
+                tr!("“{device}” Doesn’t Allow This", device = name),
+                tr!("Allow this device to control it in the settings there."),
                 true,
             ),
-            ("ended", "stopped") => (format!("Stopped on “{name}”"), "", true),
-            ("ended", "busy" | "taken") => {
-                (format!("Another Device Is Controlling “{name}”"), "", true)
+            ("ended", "stopped") => (tr!("Stopped on “{device}”", device = name), "", true),
+            ("ended", "busy" | "taken") => (
+                tr!("Another Device Is Controlling “{device}”", device = name),
+                "",
+                true,
+            ),
+            _ if !device.is_online => (tr!("Waiting for “{device}”", device = name), "", false),
+            ("failed" | "ended", _) => {
+                (tr!("Can’t Connect to “{device}”", device = name), "", true)
             }
-            _ if !device.is_online => (format!("Waiting for “{name}”"), "", false),
-            ("failed" | "ended", _) => (format!("Can’t Connect to “{name}”"), "", true),
-            _ => (format!("Connecting to “{name}”…"), "", false),
+            _ => (tr!("Connecting to “{device}”…", device = name), "", false),
         }
     }
 
@@ -538,6 +547,9 @@ impl App {
     }
 
     fn commands(&mut self, commands: Vec<Command>, now: u64) -> bool {
+        if self.is_open && formats::is_new(&commands) {
+            self.page(|page| page.patch("app-window", "w", &[val("title", tr!("Trackpad"))]));
+        }
         self.tree.apply(&commands, str::to_owned, |_, _| ());
         let is_news = |c: &Command| {
             matches!(
@@ -590,6 +602,7 @@ fn main() {
     let start = Instant::now();
     let now = || start.elapsed().as_millis() as u64;
     let mut app = App::new(SharedOut::new(io::stdout()));
+    formats::observe(&app.out);
     app.open();
     std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
     loop {

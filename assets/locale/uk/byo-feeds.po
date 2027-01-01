@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "Сервер недосяжний."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "Сервер задовго не відповідав."
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "Стрічка завелика."
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "З’єднання не було б зашифрованим."
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "Скасовано."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "Не вдалося прочитати відповідь сервера."
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "Цієї стрічки більше не існує."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "Сервер зайнятий. Спробуйте ще раз пізніше."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "Сервер не надає до цього доступу."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "За цією адресою нічого немає."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "На сервері сталася помилка."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "За цією адресою немає стрічки."
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "Це не адреса вебсайту."

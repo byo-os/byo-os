@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr "không có khóa"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr "“{name}” không phải là bảng"
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr "đã có “{new}”"
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr "“{domain}” không phải là tên hợp lệ cho miền cài đặt"
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr "không có thư mục cho cài đặt"
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr "tệp có lỗi: {mistake}"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{name}” không phải là tên khóa hợp lệ trong “{domain}”"
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{key}” không phải là tên khóa hợp lệ trong “{domain}”"

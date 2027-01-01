@@ -10,6 +10,7 @@ use byo_kit::floating::{self, Floating};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::get;
+use byo_kit::{tr, trc};
 use byo_speech::detect;
 use byo_speech::language::{self, main_part};
 use byo_speech::setup::{self, Outcome, Setup};
@@ -212,6 +213,7 @@ impl Service {
     }
 
     pub fn start(&mut self) {
+        byo_kit::formats::observe(&self.out);
         self.out.batch(|em| {
             for (key, default) in SETTINGS {
                 let props = [
@@ -246,7 +248,12 @@ impl Service {
     pub fn looked(&mut self, voices: Vec<Voice>) {
         self.voices = Some(voices);
         self.tell();
-        let others = items::write("voice", "Speech", &self.work.others());
+        // Translators: The name of the service that reads text aloud
+        let others = items::write(
+            "voice",
+            trc!("reading aloud", "Speech"),
+            &self.work.others(),
+        );
         self.out.batch(|em| em.upsert(items::TYPE, ITEMS, &others));
         if self.setup.is_none()
             && let Some(wish) = self.waiting.take()
@@ -350,18 +357,29 @@ impl Service {
         };
         let needed = self.work.needed(language);
         let tell = self.work.tell();
-        self.setup = Setup::open("Speech", APP, needed, tell, &wish.seat, &self.out);
+        // Translators: The name of the service that reads text aloud
+        self.setup = Setup::open(
+            trc!("reading aloud", "Speech"),
+            APP,
+            needed,
+            tell,
+            &wish.seat,
+            &self.out,
+        );
         if self.setup.is_some() {
             self.waiting = Some(wish);
         } else {
-            let name = language::name(&main_part(language));
-            self.fail(&format!("There is no voice for {name}."), &wish.seat);
+            let language = language::shown(&main_part(language));
+            self.fail(
+                &tr!("There is no voice for {language}.", language),
+                &wish.seat,
+            );
         }
     }
 
     fn fail(&self, why: &str, seat: &str) {
         let mut page = Page::new(());
-        let mut alert = Alert::new("The text can’t be read aloud").text(why);
+        let mut alert = Alert::new(tr!("The text can’t be read aloud")).text(why);
         if !seat.is_empty() {
             alert = alert.with("seat", seat);
         }
@@ -626,6 +644,9 @@ impl Service {
     }
 
     pub fn update(&mut self, commands: Vec<Command>) {
+        if byo_kit::formats::is_new(&commands) && self.voices.is_some() {
+            self.tell();
+        }
         for command in commands {
             match command {
                 Command::Event {
@@ -681,7 +702,8 @@ impl Service {
                 if !std::mem::replace(&mut self.has_frame, true) {
                     // At the top, as what is dictated is at the bottom
                     let place = Floating {
-                        title: "Speaking",
+                        // Translators: The title of a small panel while text is read aloud
+                        title: tr!("Speaking"),
                         width: WIDTH,
                         place: "top",
                         ..Floating::default()
@@ -701,7 +723,7 @@ impl Service {
 }
 
 fn draw_bar(id: &str, reading: &Reading, page: &mut Page) {
-    let class = "w-full flex-row items-center gap-2 pl-3 pr-2 pt-1 pb-2";
+    let class = "w-full flex-row items-center gap-2 ps-3 pe-2 pt-1 pb-2";
     page.view(id, class, |page| {
         let (text, mark) = shown(&reading.pieces[reading.piece], reading.word);
         let mut props = vec![
@@ -716,16 +738,25 @@ fn draw_bar(id: &str, reading: &Reading, page: &mut Page) {
             props.push(val("marks", mark));
         }
         page.put("text", "speech-text", &props);
-        let class = "w-9 shrink-0 text-right text-xs text-fg-muted whitespace-nowrap";
-        page.text("speech-rate", &format!("{}×", reading.rate), class);
+        let class = "w-9 shrink-0 text-end text-xs text-fg-muted whitespace-nowrap";
+        page.text(
+            "speech-rate",
+            &format!("{}×", byo_kit::formats::number(reading.rate, 2)),
+            class,
+        );
         page.put_with(
             "button-group",
             "speech-rates",
             &[flag("separators")],
             |page| {
                 let buttons = [
-                    ("speech-slower", "sf:minus fd:list-remove", "Slower", false),
-                    ("speech-faster", "sf:plus fd:list-add", "Faster", true),
+                    (
+                        "speech-slower",
+                        "sf:minus fd:list-remove",
+                        tr!("Slower"),
+                        false,
+                    ),
+                    ("speech-faster", "sf:plus fd:list-add", tr!("Faster"), true),
                 ];
                 for (id, icon, label, is_faster) in buttons {
                     let mut props = vec![val("icon", icon), val("label", label)];
@@ -736,8 +767,8 @@ fn draw_bar(id: &str, reading: &Reading, page: &mut Page) {
             },
         );
         let (icon, label) = match reading.is_paused {
-            true => ("sf:play.fill fd:media-playback-start", "Resume"),
-            false => ("sf:pause.fill fd:media-playback-pause", "Pause"),
+            true => ("sf:play.fill fd:media-playback-start", tr!("Resume")),
+            false => ("sf:pause.fill fd:media-playback-pause", tr!("Pause")),
         };
         page.put_with(
             "button-group",
@@ -747,7 +778,7 @@ fn draw_bar(id: &str, reading: &Reading, page: &mut Page) {
                 let pause = [val("icon", icon), val("label", label)];
                 page.put("button", "speech-pause", &pause);
                 let stop = "sf:stop.fill fd:media-playback-stop";
-                let stop = [val("icon", stop), val("label", "Stop Speaking")];
+                let stop = [val("icon", stop), val("label", tr!("Stop Speaking"))];
                 page.put("button", "speech-stop", &stop);
             },
         );
@@ -756,17 +787,17 @@ fn draw_bar(id: &str, reading: &Reading, page: &mut Page) {
 
 /// What isn't read, and what can be done about it
 fn draw_missing(id: &str, missing: &Missing, page: &mut Page) {
-    let class = "w-full flex-row items-center gap-2 pl-3 pr-2 pt-1 pb-2";
+    let class = "w-full flex-row items-center gap-2 ps-3 pe-2 pt-1 pb-2";
     page.view(id, class, |page| {
-        let name = language::name(&main_part(&missing.language));
-        let text = format!("There is no voice for {name}.");
+        let language = language::shown(&main_part(&missing.language));
+        let text = tr!("There is no voice for {language}.", language);
         page.text(
             "speech-missing-text",
             &text,
             "flex-1 min-w-0 text-sm text-fg-muted",
         );
         if missing.can_get {
-            let props = [val("label", "Install Voice…"), val("size", "sm")];
+            let props = [val("label", tr!("Install Voice…")), val("size", "sm")];
             page.put("button", "speech-get", &props);
         }
     });

@@ -6,6 +6,7 @@ use std::time::Duration;
 
 use byo_kit::icons::{self, Picture};
 use byo_kit::programs;
+use byo_kit::tr;
 use image::ExtendedColorType::{Rgb8, Rgba8};
 use image::{ImageDecoder as _, ImageEncoder as _};
 
@@ -154,12 +155,13 @@ pub fn encode(
 
 /// A picture as it is in a file, at most `size` wide and high. Problems are said so that people understand them.
 pub fn read(path: &Path, size: u32) -> Result<Picture, String> {
-    let info = std::fs::metadata(path).map_err(|_| "The file doesn’t exist".to_owned())?;
+    let info = std::fs::metadata(path).map_err(|_| tr!("The file doesn’t exist").to_owned())?;
     // Reading from others, such as pipes, could take forever.
     if !info.is_file() || info.len() > MOST {
-        return Err("This file isn’t an image, or is too large".into());
+        return Err(tr!("This file isn’t an image, or is too large").into());
     }
-    let data = std::fs::read(path).map_err(|e| format!("The image can’t be opened: {e}"))?;
+    let data =
+        std::fs::read(path).map_err(|e| tr!("The image can’t be opened: {error}", error = e))?;
     let is_drawing = {
         let start = String::from_utf8_lossy(&data[..data.len().min(1024)]);
         start.contains("<svg") || data.starts_with(&[0x1f, 0x8b])
@@ -172,7 +174,7 @@ pub fn read(path: &Path, size: u32) -> Result<Picture, String> {
     }
     converted(path)
         .and_then(|data| icons::decode(&data, size))
-        .ok_or_else(|| "This image format isn’t supported".into())
+        .ok_or_else(|| tr!("This image format isn’t supported").into())
 }
 
 /// How long another program may take for a picture

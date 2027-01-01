@@ -1,0 +1,592 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "Yeni Oturum…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "Aynı Klasörde Yeni Oturum"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "Önceki Oturumları Göster"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "Dosya Ekle…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "Listeden Çıkar"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "Son Yanıtı Kopyala"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "Sohbeti Kopyala"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "Görüntü veya Dosya Yapıştır"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "Oturum Bul…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "Oturum"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "Bekleyen Oturuma Git"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "Sonraki Oturum"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "Önceki Oturum"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "Sona Kaydır"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "Aracı"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "Aracı Ekle…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "Kayıt Defterinden Ekle…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "Aracıları Yönet"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "Düşünceleri Göster"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "Aracılar"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "Yeni Oturum"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent} — {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "Önceki Oturumlar"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "Sizi bekliyor"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "Çalışıyor…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "Başlatılıyor…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "Giriş gerekiyor"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "Sona erdi"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Tamamlandı"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "Öncekileri Göster"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "Oturum Başlatın"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Claude Code ve Codex gibi aracılar bir klasördeki dosyalar üzerinde çalışır."
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "Aracı işini bitirince gönderilecek: {first}"
+msgstr[1] "Aracı işini bitirince {count} mesaj gönderilecek. Sıradaki: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "{name} için mesaj yazın. Dosya eklemek için @ yazın"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "Dosya Ekle"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used}/{total}"
+
+#. Sends the message as soon as the agent has finished what it is doing
+#: apps/agents/src/draw.rs
+msgctxt "button"
+msgid "Queue"
+msgstr "Sıraya Ekle"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "Aracı Ekle"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "Kayıt Defterinden Ekle"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "Bağlantıyı Aç"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} indirilecek."
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "veya {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} yüklü değil."
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "Aracı seçin"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "Aracı bu klasördeki dosyaları okuyup değiştirebilir ve program çalıştırabilir."
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "Daha Az Bilgi"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "Başlat"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "Aracı"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} bekliyor. Bir tarayıcı penceresi açıldıysa orada devam edin."
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} girişi kendisi yönetir ve gerekenleri saklar. Bu uygulama parolanızı veya anahtarınızı asla görmez."
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "Bu aracı nasıl giriş yapılacağını bildirmiyor. Giriş yapmak için bir terminalde bir kez çalıştırın."
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "bağımsız değişken yok"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "Terminalde: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "Terminalde: {command}, değişkenler: {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "Agent Client Protocol’ü stdin ve stdout üzerinden destekleyen herhangi bir programı ekleyin. Komut, programın web sitesinde bulunur."
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "Komut, örneğin my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "Ortam değişkenleri, örneğin NAME=value, her satıra bir tane"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "Kayıt Defterinden…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Agent Client Protocol kayıt defterindeki aracılar. Üçüncü taraflarca yapılmıştır ve BYO/OS’de kimse bunları incelememiştir. Başlattığınızda indirilirler."
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "Liste yükleniyor…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "Liste yüklenemiyor: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "Başlatılınca indirilir"
+
+#. The state of an agent, which is a program
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "Yüklü"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "Yüklü değil"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "Bu bağlantıyı aracı yazdı. Götürdüğü yer:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "Bu bağlantıyı aracı yazdı. Bir web sitesi olmadığı için yalnızca kopyalayabilirsiniz:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "Aracı servisi çalışmıyor"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "Klasör seçin"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "Böyle bir klasör yok"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "Bu yapılamadı"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "Aracı servisi yanıt vermedi."
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "Aracı için Klasör Seçin"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "Son kullanılan"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "Yeni oturumlar"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "Aracı"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "Aracının düşüncelerini göster"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "Aracı işini bitirdiğinde veya beklediğinde bildir"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "Yalnızca oturumu görünmüyorsa"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "{count} satır daha"
+msgstr[1] "{count} satır daha"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "Bu görüntü gösterilemiyor ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "Yeni, {count} satır"
+msgstr[1] "Yeni, {count} satır"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "Satır {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "{count} satır daha var, burada gösterilmiyor"
+msgstr[1] "{count} satır daha var, burada gösterilmiyor"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "Terminal çıktısı artık kullanılamıyor"
+
+#: apps/agents/src/stage.rs
+msgctxt "process"
+msgid "Finished"
+msgstr "Tamamlandı"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "{code} durumuyla çıkıldı"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "{signal} sinyaliyle sonlandırıldı"
+
+#. The state of a step that hasn’t begun yet
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "Bekliyor"
+
+#. The state of a command or tool of an agent
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "Çalışıyor"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "Başarısız"
+
+#. Someone has stopped this step
+#: apps/agents/src/stage.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "Durduruldu"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "Bir şey"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "Araç: {name}"
+
+#. What the agent has thought before it answered
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "Düşünceler"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} sn)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} dk)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "Bu oturum kapalı"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "Bu oturum henüz başlamadı"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "{name} başlatılıyor…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "Yüklü değilse önce indirilir, bu biraz zaman alabilir."
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "{name} durduruluyor…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} yanıtınızı bekliyor"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} çalışıyor…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "Devam etmek için {name} aracısına giriş yapın"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "Yeniden Başlat"
+
+#. The steps that an agent is going to take. A noun
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "Plan"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "Plan, {done}/{total} tamamlandı"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "{name} aracısının komut çalıştırmasına izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "{name} aracısının bir şey okumasına izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "{name} aracısının değişiklik yapmasına izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "{name} aracısının bir şey silmesine izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "{name} aracısının bir şey taşımasına izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "{name} aracısının arama yapmasına izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "{name} aracısının kod çalıştırmasına izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "{name} aracısının ağa erişmesine izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "{name} aracısının başka bir moda geçmesine izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "{name} aracısının araç kullanmasına izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "{name} aracısının kendi klasörü dışındaki bir dosyayı okumasına izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "{name} aracısının, programların neler yapabileceğini belirleyen bir dosyayı değiştirmesine izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "{name} aracısının kendi klasörü dışındaki bir dosyayı değiştirmesine izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} bir soru soruyor"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "{name} aracısının bir web sitesini açmasına izin verilsin mi?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "Komut"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "Aracının açıklaması"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "Bağlantı"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}, {line}. satırdan itibaren"
+
+#. Which lines of a file an agent wants to read
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "Satırlar"
+
+#. An environment variable of a program
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "Değişken"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (isteğe bağlı)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "Bu Oturumda “{folder}” İçinde İzin Ver"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "Bu Oturumda Dosyaya İzin Ver"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "Bu Oturumda Komuta İzin Ver"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "Reddet"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "Tarayıcıda Aç"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "Açma"
+
+#. Questions of the agent that come after this one
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} tane daha"
+msgstr[1] "{count} tane daha"
+
+#~ msgid "Queue"
+#~ msgstr "Sıra"
+
+#~ msgid "Finished"
+#~ msgstr "Tamamlandı"
+
+#~ msgid "Stopped"
+#~ msgstr "Durduruldu"

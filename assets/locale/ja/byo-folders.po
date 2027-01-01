@@ -1,0 +1,342 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "共有フォルダー"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "フォルダーのリストを保存できません：{error}。"
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "このフォルダーは「{folder}」と重なっています。"
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "別のサービスがすでにこのフォルダーを同期しています。"
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "この名前の知り合いはいません。"
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "これは別のデバイスのフォルダーのコピーです。元のフォルダーを共有してください。"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthingがインストールされていません。"
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "ほかの人とのフォルダーの共有にはSyncthing 2.2以降が必要です。"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Syncthingを起動できません。"
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "暗号化コピーのパスワードを読み込めません：{error}。"
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "相手が暗号化コピーを受け入れていません。"
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "保管先に暗号化コピー用の空き領域が足りません。"
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "保管先で暗号化コピーが許可されていません。"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthingが動作していません"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "フォルダーがありません。ディスクが接続されているか確認してください。"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "この暗号化コピー用の容量を使い切りました。"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "「{device}」を待っています"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "「{device}」はこのフォルダーを共有しなくなりました。ここにあるファイルは残ります。"
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "デバイスはこのフォルダーを共有しなくなりました。ここにあるファイルは残ります。"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "デバイスを待っています"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "オフラインの「{device}」を待っています"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "オフラインのデバイスを待っています"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "このフォルダーは存在しません。"
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "フォルダーではありません。"
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "ホームフォルダーにはアプリの非公開ファイルがあります。その中のフォルダーを選択してください。"
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "このフォルダーにはアプリの非公開ファイルがあります。"
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "このフォルダーはシステムのものです。"
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "このフォルダーのパスに、対応していない文字が含まれています。"
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "ファイルを復元しました"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count}個のファイルが「{folder}」に戻りました。"
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "ファイルを復元できませんでした"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "ファイルはまだ「{folder}」内のフォルダー「.stversions」にあります：{error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "このようなフォルダーはありません。"
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "{name}用の暗号化コピー"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "「{name}」をアップデート中"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "この操作は許可されていません。"
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "このフォルダーはこのコンピューターにありません。"
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "このフォルダーはもう共有されていません。"
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "このデバイスはもうリンクされていません。"
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "自分のデバイスにはフォルダー自体を保存できます。"
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "このデバイスにはまだ暗号化コピーがありません。"
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "このフォルダーでは行えません。"
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "このフォルダーはリモートでのみ開けます。"
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "このフォルダーはすでにこのデバイスにあります。"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "フォルダーを作成できません：{error}。"
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "このフォルダーにはすでに項目があります。空のフォルダーを選択してください。"
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name}が「{folder}」を共有しました"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "開いたり変更したりできます。"
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "開いたりファイルを追加したりできます。"
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "開くことができます。"
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "このデバイスに保存"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name}が{count}個のフォルダーを共有しました"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "{count}個のファイルが「{folder}」から削除されました"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "別のデバイスで誰かが削除しました。30日間は復元できます。"
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "復元"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "共有フォルダー"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "フォルダーを一時停止できませんでした"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "フォルダーをここに保存できません"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"「{folder}」の復旧シート\n"
+"\n"
+"このフォルダーの暗号化コピーが「{device}」にあります。すべてのデバイスを紛失した場合、このシートがなければコピーを読み取ることはできません。ほかの人に見つからない場所に、デバイスとは別に保管してください。\n"
+"\n"
+"フォルダーID：  {id}\n"
+"パスワード：   {password}\n"
+"\n"
+"ファイルを取り戻すには、暗号化されたフォルダーをSyncthingのあるコンピューターにコピーし、ターミナルで次のコマンドを実行してください。<new folder>は新しいフォルダーのパスに置き換えます。ほかに入力を求められることはありません。パスワードはスペースなしで入力してください：\n"
+"\n"
+"FOLDER_PASSWORD=<パスワード> syncthing decrypt --folder-id={id} --to=<new folder> <暗号化されたフォルダー>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "{name}の暗号化コピーを保管しますか？"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "現在{size}が必要で、最大{largest}まで使用します。中身を読むことはできず、{name}がこのデバイスのデータを見ることもできません。"
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "以前のフォルダーとは異なります。ディスクが接続されているか確認してください。"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "このディスクの空き領域が足りません。"
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "このフォルダーを変更する権限がありません。"
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthingを続行できません：{error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "モバイルデータ通信中のため一時停止中"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "起動中…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "変更を確認中"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "{count}項目を更新できませんでした"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "ほかのデバイスにはまだありません"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "「{name}」"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names}はオフラインです"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "最終更新：{time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "{count}項目をダウンロード中"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count}個のファイルに2つのバージョンがあります"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "最新の状態です"

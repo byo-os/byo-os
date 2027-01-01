@@ -1,0 +1,677 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "銘柄を追加"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "新規リスト…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "Alpha Vantageのキー…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "銘柄を取り除く"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "リスト"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "リストの名称変更…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "リストを削除"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "銘柄を上へ移動"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "銘柄を下へ移動"
+
+#. Shares of companies, not goods in a warehouse
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "株価"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "株価を表示するには、Alpha Vantageのキーを追加してください"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "キーを入力…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "価格なし"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "価格はオンラインサーバーから取得します。先に許可が必要です。"
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "価格を取得…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "キーを変更…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "価格の更新はオフになっています。"
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "許可…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "価格の更新にはAlpha Vantageのキーが必要です。"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change}、過去24時間"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change}、過去1週間"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change}、過去1か月"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change}、過去3か月"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change}、過去1年"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change}、過去5年"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change}、{start}以降"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "期間"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "チャートなし"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "このチャートは株式分割と配当を調整済みです。"
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "情報提供のみを目的としています。取引には使用しないでください。"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "価格を表示するには銘柄を追加してください"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "銘柄を追加"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "通貨、またはUSD/EURのような通貨の組み合わせを入力してください。"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "名前または銘柄コードを入力してください。Enterキーを押すまで何も送信されません。"
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "名前または銘柄コード"
+
+#: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "検索"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "検索結果"
+
+#. On a button, if the stock is in the list already
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "追加済み"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "株式とファンド"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "通貨"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "暗号資産"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "1日"
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "1週"
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "1か月"
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3か月"
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "1年"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5年"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "ウォッチリスト"
+
+#: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
+msgid "Allowed"
+msgstr "許可済み"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "操作を完了できませんでした"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "変更をディスクに保存できませんでした。"
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "次回は{time}に試します。"
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "価格は最新です。"
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "「{text}」の検索結果なし"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "受け取ったキーの文字と数字を入力してください。"
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "何も送信されませんでした。"
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "「{name}」を削除しますか？"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "このリストには{count}件の銘柄があります。"
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "新規リスト"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "リストの名称変更"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "米ドル"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "ユーロ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "英ポンド"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "日本円"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "スイスフラン"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "オーストラリアドル"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "ブラジルレアル"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "カナダドル"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "中国人民元"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "チェココルナ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "デンマーククローネ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "インドルピー"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "韓国ウォン"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "メキシコペソ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "ノルウェークローネ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "ポーランドズウォティ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "スウェーデンクローナ"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "グリーン"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "レッド"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "事前に確認"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "通貨"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "暗号資産と為替レート用"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "値上がりの色"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "株価をオンラインで取得"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "フォロー中の銘柄をAlpha Vantageに送信します"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "為替レートをオンラインで取得"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "フォロー中の通貨は送信しません"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "暗号資産の価格をオンラインで取得"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "フォロー中の暗号資産をCoinGeckoに送信します"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "Alpha Vantageのキーを入力"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "Alpha Vantageには、個人的で非商用の利用のための無料キーが必要です。1日に25件のリクエストが可能です。"
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "キーは、このコンピューターの自分だけが読めるファイルに保存されます。"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "株価をオンラインで取得しますか？"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "同意すると、「株価」が開いている間、銘柄ごとに1日1回まで、このサーバーに価格をリクエストします。リクエストにはこのアプリの名前が含まれます。保有株数を尋ねたり送信したりすることはありません。"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "価格を取得"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "為替レートをオンラインで取得しますか？"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "同意すると、「株価」が開いている間、通常1日1回、すべての通貨のレートのファイルをこのサーバーからダウンロードします。リクエストにはこのアプリの名前が含まれます。"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "レートを取得"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "暗号資産の価格をオンラインで取得しますか？"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "同意すると、「株価」を開いたときや使用中に、最短で数分ごとにこのサーバーに価格をリクエストします。リクエストにはこのアプリの名前と選択した通貨が含まれます。"
+
+#. Something like a password for a server
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "キー"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "Alpha Vantageのキー"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "キーを取り除く"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "無料キーを入手"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "フォロー中または検索した銘柄、キー、IPアドレスが、Alpha Vantageのサーバー{host}に送信されます。同意するまで何も送信されません。"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "データ提供：Alpha Vantage"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr "始値"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "高値"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Low"
+msgstr "安値"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "前日終値"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "shares"
+msgid "Volume"
+msgstr "出来高"
+
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "{day}以降"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "フォロー中または検索した暗号資産とIPアドレスが、CoinGeckoのサーバー{host}に送信されます。同意するまで何も送信されません。"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "データ提供：CoinGecko"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "24時間の高値"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "24時間の安値"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "24時間の出来高"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "時価総額"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "過去最高値"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "ユーロ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "香港ドル"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr "ハンガリーフォリント"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "インドネシアルピア"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "イスラエルシェケル"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "アイスランドクローナ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "マレーシアリンギット"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "ニュージーランドドル"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "フィリピンペソ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "ルーマニアレウ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "シンガポールドル"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "タイバーツ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "トルコリラ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "南アフリカランド"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from} → {to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "欧州中央銀行"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "IPアドレスが欧州中央銀行のサーバー{host}に送信されます。フォロー中の通貨は送信されません。同意するまで何も送信されません。"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "出典：欧州中央銀行"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "逆レート"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "90日間の高値"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "90日間の安値"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "前回のレート"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr "「株価」で銘柄を追加してください"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr "{number}T"
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr "{number}B"
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number}M"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "{time}時点"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "{day}の終値"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "{day}の参考レート"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "{label}に接続できません。"
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label}は現在リクエストを制限しています。"
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "{label}の今日のリクエスト上限に達しました。"
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label}がキーを受け付けませんでした。"
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label}がリクエストを拒否しました。"
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "{label}にこの銘柄の価格がありません。"
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "{label}の応答を読み取れません。"
+
+#~ msgid "Volume"
+#~ msgstr "出来高"
+
+#~ msgid "High"
+#~ msgstr "高"
+
+#~ msgid "Low"
+#~ msgstr "低"

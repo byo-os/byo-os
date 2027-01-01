@@ -10,6 +10,7 @@ use std::io;
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 use byo_kit::out::{flag, val};
+use byo_kit::tr;
 
 use crate::Daemon;
 use crate::window::{Mode, Point};
@@ -661,14 +662,14 @@ impl Daemon {
                 .unwrap_or_default();
         }
         if self.spaces.has_sets() && !self.spaces.is_apart(&space.screen) {
-            return format!("Desktop {}", self.spaces.set(space.id) + 1);
+            return tr!("Desktop {number}", number = self.spaces.set(space.id) + 1);
         }
         // One doesn't see any on a phone.
         let is_apart = |s: &&Space| self.has_desk() && self.spaces.is_apart(&s.screen);
         let desktops = self.spaces.list.iter().filter(|s| s.full.is_none());
         let desktops = desktops.filter(|s| !is_apart(s));
         let number = desktops.take_while(|s| s.id != space.id).count() + 1;
-        format!("Desktop {number}")
+        tr!("Desktop {number}", number)
     }
 
     /// Have an object for each space, and keep them for the next one of us.

@@ -541,7 +541,8 @@ async fn who(connection: &Connection, header: &Header<'_>) -> String {
         let name = std::fs::read_to_string(format!("/proc/{pid}/comm")).ok()?;
         Some(name.trim().to_owned())
     };
-    find.await.unwrap_or_else(|| "An app".to_owned())
+    find.await
+        .unwrap_or_else(|| byo_kit::tr!("An app").to_owned())
 }
 
 fn attributes_of(properties: &Options) -> Attributes {
@@ -710,7 +711,7 @@ impl Collection {
             fields += &format!("\n{KIND}={kind}");
         }
         let mut props = vec![
-            val("title", label.unwrap_or("Untitled")),
+            val("title", label.unwrap_or(byo_kit::tr!("Untitled"))),
             val("group", GROUP),
             val("fields", fields.trim_start()),
         ];
@@ -750,7 +751,7 @@ impl Collection {
 
     #[zbus(property)]
     fn label(&self) -> String {
-        "Passwords".to_owned()
+        byo_kit::tr!("Passwords").to_owned()
     }
 
     #[zbus(property)]

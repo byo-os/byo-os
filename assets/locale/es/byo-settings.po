@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr "no hay ninguna clave"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr "“{name}” no es una tabla"
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr "ya existe “{new}”"
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr "“{domain}” no es un nombre válido para un dominio"
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr "no hay ninguna carpeta para los ajustes"
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr "el archivo contiene un error: {mistake}"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{name}” no es un nombre válido para una clave de “{domain}”"
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{key}” no es un nombre válido para una clave de “{domain}”"

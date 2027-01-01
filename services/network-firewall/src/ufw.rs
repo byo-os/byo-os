@@ -8,6 +8,7 @@ use std::process::{Command, Stdio};
 use byo_network_firewall::{Incoming, Kind, Rule, Zone, is_port};
 
 use crate::incoming::{Change, system_program};
+use byo_kit::tr;
 
 const CONFIG: &str = "/etc/ufw/ufw.conf";
 const DEFAULTS: &str = "/etc/default/ufw";
@@ -109,7 +110,7 @@ fn rule(line: &str) -> Option<Rule> {
     };
     let mut label = rest.join(" ");
     if is_forwarded {
-        label.insert_str(0, "Forwarded: ");
+        label = tr!("Forwarded: {rule}", rule = label);
     }
     if !comment.is_empty() {
         label = format!("{label} ({comment})");
@@ -153,11 +154,11 @@ fn arguments(change: &Change) -> Option<Vec<String>> {
 /// What it has said, as something for people. It writes `ERROR: …`, and `pkexec` ends with 126 or 127 if it wasn't allowed.
 fn explain(code: Option<i32>, errors: &str) -> String {
     if matches!(code, Some(126 | 127)) {
-        return "An administrator password is required.".to_owned();
+        return tr!("An administrator password is required.").to_owned();
     }
     let mut lines = errors.lines().map(str::trim);
     let line = lines.rfind(|l| !l.is_empty());
-    let line = line.unwrap_or("Unknown error");
+    let line = line.unwrap_or(tr!("Unknown error"));
     line.strip_prefix("ERROR: ").unwrap_or(line).to_owned()
 }
 
@@ -190,8 +191,8 @@ impl Ufw {
     }
 
     pub fn change(&mut self, change: &Change) -> Result<(), String> {
-        let ufw = program().ok_or("ufw isn’t installed.")?;
-        let arguments = arguments(change).ok_or("ufw can’t do this.")?;
+        let ufw = program().ok_or(tr!("ufw isn’t installed."))?;
+        let arguments = arguments(change).ok_or(tr!("ufw can’t do this."))?;
         let text = run(&ufw, &arguments)?;
         self.learn(change, &text);
         Ok(())
@@ -226,7 +227,7 @@ impl Ufw {
 
 fn run(ufw: &Path, arguments: &[String]) -> Result<String, String> {
     let pkexec = system_program("pkexec");
-    let pkexec = pkexec.ok_or("Your system has no way to ask for a password here.")?;
+    let pkexec = pkexec.ok_or(tr!("Your system has no way to ask for a password here."))?;
     let mut command = Command::new(pkexec);
     command.arg("--disable-internal-agent").arg(ufw);
     let output = command

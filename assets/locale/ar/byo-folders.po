@@ -1,0 +1,377 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "المجلدات المشتركة"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "تعذر حفظ قائمة المجلدات: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "يتداخل هذا المجلد مع \"{folder}\"."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "تزامن خدمة أخرى هذا المجلد بالفعل."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "لا يوجد أحد بهذا الاسم."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "هذه نسخة من مجلد على جهاز آخر. شارك المجلد الأصلي."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing غير مثبت."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "تتطلب المجلدات المشتركة مع الآخرين الإصدار 2.2 من Syncthing أو إصدارًا أحدث."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "لا يمكن بدء Syncthing."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "تعذرت قراءة كلمة سر النسخة المشفرة: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "النسخة المشفرة غير مرغوب فيها هناك."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "لا توجد مساحة كافية للنسخة المشفرة هناك."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "النسخة المشفرة غير مسموح بها هناك."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing لا يعمل"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "المجلد غير موجود. هل قرصه متصل؟"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "نفدت المساحة المخصصة لهذه النسخة المشفرة."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "في انتظار \"{device}\""
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "لم يعد \"{device}\" يشارك هذا المجلد. تبقى الملفات هنا."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "لم يعد الجهاز يشارك هذا المجلد. تبقى الملفات هنا."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "في انتظار الجهاز"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "في انتظار \"{device}\"، وهو غير متصل"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "في انتظار الجهاز، وهو غير متصل"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "هذا المجلد غير موجود."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "هذا ليس مجلدًا."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "يحتوي مجلدك الرئيسي على ملفات خاصة بالتطبيقات. اختر مجلدًا داخله."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "يحتوي هذا المجلد على ملفات خاصة بالتطبيقات."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "هذا المجلد تابع للنظام."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "يحتوي مسار هذا المجلد على حروف غير مدعومة."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "استُعيدت الملفات"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "لم يُستعد أي ملف إلى \"{folder}\"."
+msgstr[1] "استُعيد ملف واحد إلى \"{folder}\"."
+msgstr[2] "استُعيد ملفان إلى \"{folder}\"."
+msgstr[3] "استُعيدت {count} ملفات إلى \"{folder}\"."
+msgstr[4] "استُعيد {count} ملفًا إلى \"{folder}\"."
+msgstr[5] "استُعيد {count} ملف إلى \"{folder}\"."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "تعذرت استعادة الملفات"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "لا تزال في المجلد \".stversions\" داخل \"{folder}\": {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "لا يوجد مجلد كهذا."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "نسخة مشفرة لـ {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "جارٍ تحديث \"{name}\""
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "لا يمكن للمستخدمين القيام بذلك."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "هذا المجلد ليس على هذا الكمبيوتر."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "لم يعد هذا المجلد مشتركًا."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "لم يعد هذا الجهاز مرتبطًا."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "يمكن لأجهزتك الاحتفاظ بالمجلد نفسه."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "لا توجد نسخة مشفرة على هذا الجهاز بعد."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "هذا غير ممكن مع هذا المجلد."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "لا يمكن فتح هذا المجلد إلا عن بُعد."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "هذا المجلد موجود على هذا الجهاز بالفعل."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "تعذر إنشاء المجلد: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "هذا المجلد ليس فارغًا. اختر مجلدًا فارغًا."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "شارك {name} المجلد \"{folder}\" معك"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "يمكنك فتحه وتغييره."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "يمكنك فتحه وإضافة ملفات إليه."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "يمكنك فتحه."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "الاحتفاظ به على هذا الجهاز"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "لم يشارك {name} أي مجلد معك"
+msgstr[1] "شارك {name} مجلدًا واحدًا معك"
+msgstr[2] "شارك {name} مجلدين معك"
+msgstr[3] "شارك {name} {count} مجلدات معك"
+msgstr[4] "شارك {name} {count} مجلدًا معك"
+msgstr[5] "شارك {name} {count} مجلد معك"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "لم يُحذف أي ملف من \"{folder}\""
+msgstr[1] "حُذف ملف واحد من \"{folder}\""
+msgstr[2] "حُذف ملفان من \"{folder}\""
+msgstr[3] "حُذفت {count} ملفات من \"{folder}\""
+msgstr[4] "حُذف {count} ملفًا من \"{folder}\""
+msgstr[5] "حُذف {count} ملف من \"{folder}\""
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "حذفها شخص ما على جهاز آخر. يمكن استعادتها خلال 30 يومًا."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "استعادة"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "المجلدات المشتركة"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "تعذر إيقاف المجلد مؤقتًا"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "لا يمكن الاحتفاظ بالمجلد هنا"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"ورقة الاسترداد لـ \"{folder}\"\n"
+"\n"
+"توجد نسخة مشفرة من هذا المجلد على \"{device}\". هذه الورقة هي الطريقة الوحيدة لقراءتها إذا فُقدت جميع أجهزتك. احفظها في مكان لا يعثر عليها فيه أحد غيرك، وليس على الجهاز نفسه.\n"
+"\n"
+"معرّف المجلد:  {id}\n"
+"كلمة السر:   {password}\n"
+"\n"
+"لاستعادة ملفاتك، انسخ المجلد المشفر إلى كمبيوتر مثبت عليه Syncthing، وشغّل هذا في طرفية. لا يطلب أي شيء آخر. اكتب كلمة السر بدون مسافات، واستبدل <new folder> بمسار المجلد الجديد و<encrypted folder> بمسار المجلد المشفر:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "هل تريد الاحتفاظ بنسخة مشفرة لـ {name}؟"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "تحتاج الآن إلى {size}، ولا تتجاوز {largest}. لا يمكنك قراءتها، ولا يمكن لـ {name} رؤية أي شيء يخصك."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "المجلد ليس المجلد الذي كان موجودًا هناك. هل قرصه متصل؟"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "لا توجد مساحة كافية على هذا القرص."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "ليس لديك إذن بتغيير هذا المجلد."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "لا يمكن لـ Syncthing المتابعة: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "متوقف مؤقتًا على بيانات الهاتف المحمول"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "جارٍ البدء…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "جارٍ البحث عن تغييرات"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "حُدّثت جميع العناصر"
+msgstr[1] "تعذر تحديث عنصر واحد"
+msgstr[2] "تعذر تحديث عنصرين"
+msgstr[3] "تعذر تحديث {count} عناصر"
+msgstr[4] "تعذر تحديث {count} عنصرًا"
+msgstr[5] "تعذر تحديث {count} عنصر"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "ليس على أجهزة أخرى بعد"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "\"{name}\""
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "لا أحد غير متصل: {names}"
+msgstr[1] "غير متصل: {names}"
+msgstr[2] "غير متصلين: {names}"
+msgstr[3] "غير متصلين: {names}"
+msgstr[4] "غير متصلين: {names}"
+msgstr[5] "غير متصلين: {names}"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "آخر تحديث {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "لا توجد عناصر لتنزيلها"
+msgstr[1] "جارٍ تنزيل عنصر واحد"
+msgstr[2] "جارٍ تنزيل عنصرين"
+msgstr[3] "جارٍ تنزيل {count} عناصر"
+msgstr[4] "جارٍ تنزيل {count} عنصرًا"
+msgstr[5] "جارٍ تنزيل {count} عنصر"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "لا توجد ملفات لها نسختان"
+msgstr[1] "ملف واحد له نسختان"
+msgstr[2] "ملفان لكل منهما نسختان"
+msgstr[3] "{count} ملفات لكل منها نسختان"
+msgstr[4] "{count} ملفًا لكل منها نسختان"
+msgstr[5] "{count} ملف لكل منها نسختان"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "محدّث"

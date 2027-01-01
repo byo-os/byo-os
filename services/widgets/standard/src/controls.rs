@@ -8,6 +8,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::plain;
 use byo_kit::props::get;
+use byo_kit::tr;
 use byo_kit::widgets::{Answers, Ask, Draw, Press, Provider, Size, Timeline};
 
 use crate::look;
@@ -73,7 +74,7 @@ impl Controls {
             all.push(Toggle {
                 action: "bluetooth",
                 icon: "sf:dot.radiowaves.left.and.right fd:bluetooth",
-                label: "Bluetooth".into(),
+                label: tr!("Bluetooth").into(),
                 is_on: is(radio, "on"),
                 color: "from-[#5aa8ff] to-[#1f6ff0]",
             });
@@ -81,14 +82,14 @@ impl Controls {
         all.push(Toggle {
             action: "quiet",
             icon: "sf:moon.fill fd:notifications-disabled",
-            label: "Do Not Disturb".into(),
+            label: tr!("Do Not Disturb").into(),
             is_on: self.is_quiet,
             color: "from-[#9a84ff] to-[#5b3fd9]",
         });
         all.push(Toggle {
             action: "dark",
             icon: "sf:circle.lefthalf.filled fd:weather-clear-night",
-            label: "Dark Mode".into(),
+            label: tr!("Dark Mode").into(),
             is_on: !self.is_light,
             color: "from-[#6a7390] to-[#2c3247]",
         });
@@ -96,7 +97,7 @@ impl Controls {
             all.push(Toggle {
                 action: "microphone",
                 icon: "sf:mic.fill fd:audio-input-microphone",
-                label: "Microphone".into(),
+                label: tr!("Microphone").into(),
                 is_on: !is(input, "muted"),
                 color: "from-[#ffb14a] to-[#f0761b]",
             });
@@ -105,7 +106,7 @@ impl Controls {
             all.push(Toggle {
                 action: "mute",
                 icon: "sf:speaker.slash.fill fd:audio-volume-muted",
-                label: "Mute".into(),
+                label: tr!("Mute").into(),
                 is_on: is(output, "muted"),
                 color: "from-[#ff7a72] to-[#dd3a35]",
             });
@@ -149,7 +150,7 @@ impl Controls {
     fn sound(ask: &Ask, tree: &ObjectTree) -> Timeline {
         let Some(output) = chosen(tree, "output") else {
             let icon = "sf:speaker.slash.fill fd:audio-volume-muted";
-            return look::nothing(ask.now, icon, "No sound output", "");
+            return look::nothing(ask.now, icon, tr!("No sound output"), "");
         };
         let volume = if is(output, "muted") {
             0.0
@@ -176,11 +177,11 @@ impl Controls {
                         &name,
                         "w-full truncate text-xs font-semibold text-fg",
                     );
-                    level(page, "volume", icon, volume, "Volume");
+                    level(page, "volume", icon, volume, tr!("Volume"));
                     if let Some(light) = light {
                         page.text(
                             "light-name",
-                            "Display",
+                            tr!("Display"),
                             "w-full mt-3 truncate text-xs font-semibold text-fg",
                         );
                         level(
@@ -188,7 +189,7 @@ impl Controls {
                             "light",
                             "sf:sun.max.fill fd:brightness-high",
                             light,
-                            "Brightness",
+                            tr!("Brightness"),
                         );
                     }
                 },
@@ -201,14 +202,14 @@ impl Controls {
         let (icon, name, more) = match now {
             None => (
                 "sf:wifi.slash fd:network-offline",
-                "Not Connected".to_owned(),
+                tr!("Not Connected").to_owned(),
                 String::new(),
             ),
             Some(n) => {
                 let (icon, kind) = match text(n, "kind") {
                     "wifi" => ("sf:wifi fd:network-wireless", "Wi-Fi"),
                     "vpn" => ("sf:lock.shield.fill fd:network-vpn", "VPN"),
-                    _ => ("sf:cable.connector fd:network-wired", "Ethernet"),
+                    _ => ("sf:cable.connector fd:network-wired", tr!("Ethernet")),
                 };
                 let more = match text(n, "strength") {
                     "" => kind.to_owned(),

@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr "入手可能"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "表示を減らす"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "すべてを表示"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "その他のダウンロード"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "コンポーネントを管理…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "その他の言語"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "辞書"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "辞書"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "戻る/進む"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "辞書サービスが動作していません"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "調べたい単語を入力してください"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "「{text}」の検索結果なし"
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr "インストール済み"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "「{name}」を取り除きますか？"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "ファイルは削除されます。"
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "「{name}」を取り除けませんでした：{error}"
+
+#~ msgid "Available"
+#~ msgstr "空き"
+
+#~ msgid "Installed"
+#~ msgstr "インストール済み"

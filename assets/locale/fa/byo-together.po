@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "پرونده‌های آن در دسترس نیستند."
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "نمی‌توان «{title}» را روی این دستگاه باز کرد."
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "نمی‌توان آن را روی این دستگاه باز کرد."
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "نمی‌توان از «{device}» ادامه داد"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "دستگاه پاسخ نداد، یا دیگر در آنجا باز نیست."
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "دستگاهی دیگر"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "سند"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "پیام جدید"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "اعلان جدید"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "سند برای فرستادن بیش از حد بزرگ است"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "سند PDF نیست"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "«{device}» دیگر این چاپگر را ندارد"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "«{device}» دیگر چاپگرهایش را هم‌رسانی نمی‌کند"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "«{device}» دوباره راه‌اندازی شد. شاید سند چاپ شده باشد"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "نمی‌توان سند را خواند"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "«{device}» نتوانست آن را چاپ کند"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "چاپگر دیگر آنجا نیست"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "نمی‌توان سند را این‌گونه چاپ کرد"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "سندهای بیش از حد زیادی در انتظار چاپ هستند"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "«{title}» چاپ نشد"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "شاید «{title}» چاپ نشود"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "در انتظار «{device}»"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "در حال چاپ روی «{device}»"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "در حال فرستادن به «{device}»"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "در حال چاپ «{title}»"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "«{key}» در «{name}» پیوسته به حالت قبل برمی‌گردد، بنابراین فعلاً روی همهٔ دستگاه‌ها یکسان نیست."
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "تنظیمی همگام نمی‌شود"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "از تنظیمات این رایانه پشتیبان گرفته نشد، بنابراین چیزی تغییر نکرد."
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "نمی‌توان از تنظیمات دستگاه دیگری استفاده کرد"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "ساعت این رایانه درست نیست"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "ساعت «{device}» از ساعت این رایانه جلوتر است"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "ساعت «{device}» از ساعت این رایانه عقب‌تر است"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "در حال دریافت تنظیمات «{from}»"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "در انتظار «{from}»"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "تصویرهای بزرگ در انتظار شبکه‌ای هستند که حجمی نباشد"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "در حال دریافت تصویرهای دستگاه‌های دیگر"

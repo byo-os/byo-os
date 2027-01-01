@@ -8,6 +8,7 @@ use std::fmt::Write;
 use crate::{
     Object, Panel, calendar, controls, is, live, menus, system, tasks, text, tray, weather,
 };
+use byo_kit::tr;
 
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
@@ -15,7 +16,7 @@ pub const HEIGHT: u32 = 32;
 /// The bar with its places. It is made again if it gets into the taskbar, or out of it.
 pub const BAR: &str = "
 +view bar order=550000 events=\"pointerdown, pointerenter, pointerleave, resize\"
-  class=\"absolute left-0 top-0 w-full h-[32px] flex flex-row items-center px-2\" {
+  class=\"absolute left-0 top-0 w-full h-[32px] dir-auto flex flex-row items-center px-2\" {
   +view back-place class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
   +view left class=\"flex flex-row items-center flex-1 basis-0 min-w-0 overflow-hidden\" {
     +view menus events=resize class=\"flex flex-row items-center flex-none\"
@@ -30,9 +31,9 @@ pub const BAR: &str = "
 pub const FRAME: &str = "
 +view under order=549000 class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 +view notes order=549500
-  class=\"absolute top-[40px] right-[8px] w-[360px] flex flex-col gap-2 pointer-events-none\"
+  class=\"absolute top-[40px] end-[8px] w-[360px] dir-auto flex flex-col gap-2 pointer-events-none\"
 +view rest order=549600 class=hidden
-+view hints order=560000 class=\"absolute left-0 bottom-[112px] w-full flex flex-row
++view hints order=560000 class=\"absolute left-0 bottom-[112px] w-full dir-auto flex flex-row
   justify-center pointer-events-none\"
 ";
 
@@ -139,8 +140,8 @@ fn filmed<W: std::io::Write>(panel: &Panel<W>) -> Option<Part> {
     let uses = panel.all("camera-use");
     let camera = text(uses.last()?, "camera");
     let title = match camera {
-        "" => "A camera is in use".to_owned(),
-        name => format!("“{name}” is in use"),
+        "" => tr!("A camera is in use").to_owned(),
+        name => tr!("“{name}” is in use", name),
     };
     Some(Part {
         keeps: false,
@@ -212,9 +213,9 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, entries: &[tray::Entry], look: &
         notification(o, number(o), &actions, look)
     });
     let is_empty = panel.is_list_open && notifications.is_empty();
-    let empty = is_empty.then(|| empty_card("notes-none", "No notifications", look));
+    let empty = is_empty.then(|| empty_card("notes-none", tr!("No notifications"), look));
     let is_silent = panel.tray.is_media_open;
-    let silence = is_silent.then(|| empty_card("media-none", "Not playing", look));
+    let silence = is_silent.then(|| empty_card("media-none", tr!("Not playing"), look));
 
     let is_open = panel.has_card();
     let behind = Part {

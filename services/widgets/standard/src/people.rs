@@ -7,6 +7,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::plain;
 use byo_kit::widgets::{Answers, Ask, Draw, Provider, Question, Size, Timeline};
+use byo_kit::{tr, trn};
 use jiff::civil::Date;
 
 use crate::look::{self, rows};
@@ -163,26 +164,25 @@ impl Provider for Mail {
         const ICON: &str = "sf:envelope.fill fd:mail-unread";
         const APP: &str = "app:byo-mailbox";
         if tree.objects_of_type("mail-account").is_empty() {
-            return look::nothing(ask.now, ICON, "Add an account in Mail", APP);
+            return look::nothing(ask.now, ICON, tr!("Add an account in Mail"), APP);
         }
         let count = unread(tree, "mail");
         if ask.is(Size::Small) {
             let class = "bg-linear-to-br from-[#49b2ff] to-[#1c62e8]";
-            let what = if count == 1 {
-                "Unread email"
-            } else {
-                "Unread emails"
-            };
-            return counter(ask, (ICON, class, APP), count, what);
+            let what = tr!(
+                "{count, plural, one {Unread email} other {Unread emails}}",
+                count
+            );
+            return counter(ask, (ICON, class, APP), count, &what);
         }
         let names = ["froms", "subjects", "snippets", "dates", "marks"];
         let all = rows(answers.first().map_or(&[], |a| a), names);
         Timeline::new().at(ask.now, "", |page| {
             page.link("all", APP, "w-full h-full flex-col", |page| {
                 let title = if count == 0 {
-                    "Inbox".to_owned()
+                    tr!("Inbox").to_owned()
                 } else {
-                    format!("Inbox · {count} unread")
+                    tr!("Inbox · {count, number} unread", count)
                 };
                 look::title(page, ICON, &title, "text-accent");
                 for (i, [from, subject, snippet, date, marks]) in all
@@ -203,7 +203,7 @@ impl Provider for Mail {
                     look::space(page, "gap");
                     page.text(
                         "nothing",
-                        "No Mail",
+                        tr!("No Mail"),
                         "w-full text-center text-sm text-fg-muted",
                     );
                     look::space(page, "gap2");
@@ -228,15 +228,14 @@ impl Provider for Messages {
         let count = unread(tree, "messages");
         if ask.is(Size::Small) {
             let class = "bg-linear-to-br from-[#63de7a] to-[#149a4f]";
-            let what = if count == 1 {
-                "Unread message"
-            } else {
-                "Unread messages"
-            };
-            return counter(ask, (ICON, class, APP), count, what);
+            let what = tr!(
+                "{count, plural, one {Unread message} other {Unread messages}}",
+                count
+            );
+            return counter(ask, (ICON, class, APP), count, &what);
         }
         if all.is_empty() {
-            return look::nothing(ask.now, ICON, "No Messages", APP);
+            return look::nothing(ask.now, ICON, tr!("No Messages"), APP);
         }
         Timeline::new().at(ask.now, "", |page| {
             page.link(
@@ -264,9 +263,9 @@ impl Provider for Messages {
 
 fn when(day: Date, today: Date) -> String {
     match dates::days_between(today, day) {
-        0 => "Today".into(),
-        1 => "Tomorrow".into(),
-        n if n < 7 => format!("In {n} days"),
+        0 => tr!("Today").into(),
+        1 => tr!("Tomorrow").into(),
+        n if n < 7 => trn!("In {count} day", "In {count} days", n),
         _ => {
             let day = day.to_zoned(jiff::tz::TimeZone::system());
             day.map(|d| look::format(&d, "%-d %B")).unwrap_or_default()
@@ -301,7 +300,7 @@ impl Provider for Birthdays {
             .collect();
         all.sort_by_key(|b| b.1);
         if all.is_empty() {
-            return look::nothing(ask.now, ICON, "No birthdays soon", APP);
+            return look::nothing(ask.now, ICON, tr!("No birthdays soon"), APP);
         }
         let today = ask.time().date();
         let mut timeline = Timeline::new();
@@ -326,16 +325,16 @@ impl Provider for Birthdays {
                         );
                         let mut more = when(first.1, day);
                         if !first.2.is_empty() {
-                            more = format!("{more} · turns {}", first.2);
+                            more = tr!("{day} · turns {age}", day = more, age = first.2);
                         }
                         return page.text("more", &more, "w-full truncate text-xs text-white/85");
                     }
-                    look::title(page, ICON, "Birthdays", "text-[#d83f9c]");
+                    look::title(page, ICON, tr!("Birthdays"), "text-[#d83f9c]");
                     for (i, (name, date, age)) in next.iter().take(2).enumerate() {
                         let more = if age.is_empty() {
                             String::new()
                         } else {
-                            format!("Turns {age}")
+                            tr!("Turns {age}", age)
                         };
                         row(
                             page,

@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Войти"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Разблокировать"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/setup.rs
+msgid "PIN"
+msgstr "PIN-код"
+
+#: services/lock/src/draw.rs
+msgid "Use PIN"
+msgstr "Ввести PIN-код"
+
+#: services/lock/src/draw.rs
+msgid "Use Pattern"
+msgstr "Графический ключ"
+
+#: services/lock/src/draw.rs
+msgid "Use Password"
+msgstr "Ввести пароль"
+
+#: services/lock/src/draw.rs
+msgid "Use Face"
+msgstr "Распознать лицо"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Имя пользователя"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Выберите пользователя"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Сменить пользователя"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Другой пользователь…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Скрыть клавиатуру"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Показать клавиатуру"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Режим сна"
+
+#: services/lock/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Перезагрузить"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Выключить"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "No camera was found."
+msgstr "Камера не найдена."
+
+#: services/lock/src/face.rs
+msgid "The face models aren’t installed."
+msgstr "Модели для распознавания лиц не установлены."
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "Look at the camera."
+msgstr "Посмотрите в камеру."
+
+#: services/lock/src/face.rs
+msgid "Only one person should be in front of the camera."
+msgstr "Перед камерой должен быть только один человек."
+
+#: services/lock/src/face.rs
+msgid "Move closer to the camera."
+msgstr "Придвиньтесь ближе к камере."
+
+#: services/lock/src/face.rs
+msgid "It’s hard to see you. Try more light in front of you, and less behind you."
+msgstr "Вас плохо видно. Добавьте света перед собой и уменьшите его позади."
+
+#: services/lock/src/face.rs
+msgid "Turn your head slowly."
+msgstr "Медленно поверните голову."
+
+#: services/lock/src/face.rs
+msgid "Your face couldn’t be recorded. Try again with more light."
+msgstr "Не удалось записать ваше лицо. Повторите попытку при более ярком свете."
+
+#: services/lock/src/fingers.rs
+msgid "Right Index Finger"
+msgstr "Правый указательный палец"
+
+#: services/lock/src/fingers.rs
+msgid "Right Thumb"
+msgstr "Правый большой палец"
+
+#: services/lock/src/fingers.rs
+msgid "Right Middle Finger"
+msgstr "Правый средний палец"
+
+#: services/lock/src/fingers.rs
+msgid "Right Ring Finger"
+msgstr "Правый безымянный палец"
+
+#: services/lock/src/fingers.rs
+msgid "Right Little Finger"
+msgstr "Правый мизинец"
+
+#: services/lock/src/fingers.rs
+msgid "Left Index Finger"
+msgstr "Левый указательный палец"
+
+#: services/lock/src/fingers.rs
+msgid "Left Thumb"
+msgstr "Левый большой палец"
+
+#: services/lock/src/fingers.rs
+msgid "Left Middle Finger"
+msgstr "Левый средний палец"
+
+#: services/lock/src/fingers.rs
+msgid "Left Ring Finger"
+msgstr "Левый безымянный палец"
+
+#: services/lock/src/fingers.rs
+msgid "Left Little Finger"
+msgstr "Левый мизинец"
+
+#: services/lock/src/fingers.rs
+#: services/lock/src/setup.rs
+msgid "No fingerprint reader was found."
+msgstr "Сканер отпечатков не найден."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t know any fingers."
+msgstr "В сканере отпечатков нет ни одного пальца."
+
+#: services/lock/src/fingers.rs
+msgid "You aren’t allowed to use the fingerprint reader."
+msgstr "У вас нет разрешения на использование сканера отпечатков."
+
+#: services/lock/src/fingers.rs
+msgid "Another program is using the fingerprint reader."
+msgstr "Сканер отпечатков использует другая программа."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t work."
+msgstr "Сканер отпечатков не работает."
+
+#: services/lock/src/fingers.rs
+msgid "Try again."
+msgstr "Повторите попытку."
+
+#: services/lock/src/fingers.rs
+msgid "Swipe your finger a bit longer."
+msgstr "Проведите пальцем чуть дольше."
+
+#: services/lock/src/fingers.rs
+msgid "Put your finger on the middle of the reader."
+msgstr "Приложите палец к середине сканера."
+
+#: services/lock/src/fingers.rs
+msgid "Lift your finger, then try again."
+msgstr "Поднимите палец и повторите попытку."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader knows this finger already."
+msgstr "Этот палец уже есть в сканере отпечатков."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader has no space for another finger."
+msgstr "В сканере отпечатков нет места для еще одного пальца."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader was disconnected."
+msgstr "Сканер отпечатков отключен."
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Не удалось войти"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Не удалось начать сеанс"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Не удалось заблокировать экран"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "На этом компьютере невозможно проверить пароли."
+
+#. The name of the program that locks the screen
+#: services/lock/src/main.rs
+msgctxt "noun"
+msgid "Lock"
+msgstr "Блокировка экрана"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect password"
+msgstr "Неверный пароль"
+
+#: services/lock/src/main.rs
+msgid "A PIN has only digits"
+msgstr "PIN-код состоит только из цифр"
+
+#: services/lock/src/main.rs
+msgid "Incorrect pattern"
+msgstr "Неверный графический ключ"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect PIN"
+msgstr "Неверный PIN-код"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your password."
+msgstr "Слишком много попыток. Введите пароль."
+
+#. What is shown while the screen is locked. A noun
+#: services/lock/src/main.rs
+msgid "Lock Screen"
+msgstr "Экран блокировки"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your PIN."
+msgstr "Слишком много попыток. Введите PIN-код."
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Draw your pattern."
+msgstr "Слишком много попыток. Нарисуйте графический ключ."
+
+#: services/lock/src/main.rs
+msgid "Face not recognized"
+msgstr "Лицо не распознано"
+
+#: services/lock/src/main.rs
+msgid "Fingerprint not recognized"
+msgstr "Отпечаток не распознан"
+
+#: services/lock/src/main.rs
+msgid "Looking for your face…"
+msgstr "Поиск лица…"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader or your security key"
+msgstr "Коснитесь сканера отпечатков или ключа безопасности"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader"
+msgstr "Коснитесь сканера отпечатков"
+
+#: services/lock/src/main.rs
+msgid "Touch your security key"
+msgstr "Коснитесь ключа безопасности"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "На этом компьютере невозможно проверить пароли"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "На этом компьютере невозможно проверить пароли ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Слишком много попыток. Повторите попытку позже."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Ошибка аутентификации ({result})"
+
+#. What someone draws with a finger to unlock the screen
+#: services/lock/src/pattern.rs
+msgid "Pattern"
+msgstr "Графический ключ"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Смахните вверх, чтобы разблокировать"
+
+#: services/lock/src/setup.rs
+msgid "Set PIN"
+msgstr "Задать PIN-код"
+
+#: services/lock/src/setup.rs
+msgid "Set Pattern"
+msgstr "Задать графический ключ"
+
+#: services/lock/src/setup.rs
+msgid "Add Fingerprint"
+msgstr "Добавить отпечаток"
+
+#: services/lock/src/setup.rs
+msgid "Add Security Key"
+msgstr "Добавить ключ безопасности"
+
+#: services/lock/src/setup.rs
+msgid "Set Up Face Recognition"
+msgstr "Настроить распознавание лица"
+
+#: services/lock/src/setup.rs
+msgid "It doesn’t work on this computer."
+msgstr "На этом компьютере это не работает."
+
+#: services/lock/src/setup.rs
+msgid "This couldn’t be saved ({reason})."
+msgstr "Не удалось сохранить ({reason})."
+
+#: services/lock/src/setup.rs
+msgid "Your account has no password. Set one first."
+msgstr "У вашей учетной записи нет пароля. Сначала задайте его."
+
+#: services/lock/src/setup.rs
+msgid "The PINs don’t match. Try again."
+msgstr "PIN-коды не совпадают. Повторите попытку."
+
+#: services/lock/src/setup.rs
+msgid "Connect at least 4 dots."
+msgstr "Соедините не менее 4 точек."
+
+#: services/lock/src/setup.rs
+msgid "The patterns don’t match. Try again."
+msgstr "Графические ключи не совпадают. Повторите попытку."
+
+#: services/lock/src/setup.rs
+msgid "Add Another Finger…"
+msgstr "Добавить еще один палец…"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Key…"
+msgstr "Добавить еще один ключ…"
+
+#: services/lock/src/setup.rs
+msgid "Add Finger"
+msgstr "Добавить палец"
+
+#: services/lock/src/setup.rs
+msgid "Use Known Fingers"
+msgstr "Использовать известные пальцы"
+
+#: services/lock/src/setup.rs
+msgid "Start"
+msgstr "Запустить"
+
+#: services/lock/src/setup.rs
+msgid "Enter your password to change how the screen is unlocked."
+msgstr "Чтобы изменить способ разблокировки экрана, введите пароль."
+
+#: services/lock/src/setup.rs
+msgid "Checking this computer…"
+msgstr "Проверка этого компьютера…"
+
+#: services/lock/src/setup.rs
+msgid "Choose a PIN of 4 to 16 digits."
+msgstr "Выберите PIN-код длиной от 4 до 16 цифр."
+
+#: services/lock/src/setup.rs
+msgid "New PIN"
+msgstr "Новый PIN-код"
+
+#: services/lock/src/setup.rs
+msgid "After 5 wrong attempts, only your password unlocks the screen."
+msgstr "После 5 неверных попыток экран разблокирует только пароль."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN again."
+msgstr "Введите PIN-код еще раз."
+
+#: services/lock/src/setup.rs
+msgid "Draw a pattern that connects at least 4 dots."
+msgstr "Нарисуйте графический ключ, соединяющий не менее 4 точек."
+
+#: services/lock/src/setup.rs
+msgid "Draw the pattern again."
+msgstr "Нарисуйте графический ключ еще раз."
+
+#: services/lock/src/setup.rs
+msgid "Others can easily see a pattern while you draw it. A PIN is safer."
+msgstr "Графический ключ легко подсмотреть, пока вы его рисуете. PIN-код безопаснее."
+
+#: services/lock/src/setup.rs
+msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
+msgstr "{finger}: касайтесь сканера отпечатков и снова поднимайте палец, пока добавление не завершится."
+
+#: services/lock/src/setup.rs
+msgid "The reader knows these already: {names}"
+msgstr "В сканере уже есть: {names}"
+
+#: services/lock/src/setup.rs
+msgid "Finger"
+msgstr "Палец"
+
+#: services/lock/src/setup.rs
+msgid "All fingers that the reader knows unlock the screen."
+msgstr "Экран разблокируют все пальцы, которые есть в сканере."
+
+#: services/lock/src/setup.rs
+msgid "Connect your security key, and touch it once it blinks."
+msgstr "Подключите ключ безопасности и коснитесь его, когда он начнет мигать."
+
+#: services/lock/src/setup.rs
+msgid "Whoever has this key can unlock the screen with it."
+msgstr "Разблокировать экран сможет любой, у кого есть этот ключ."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN of your security key."
+msgstr "Введите PIN-код ключа безопасности."
+
+#: services/lock/src/setup.rs
+msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+msgstr "Камера смотрит на ваше лицо и превращает его в числа, которые остаются на этом компьютере. Изображения не сохраняются."
+
+#: services/lock/src/setup.rs
+msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+msgstr "Это менее безопасно, чем PIN-код: экран может разблокировать похожий на вас человек или ваша хорошая фотография."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your fingerprint now."
+msgstr "Теперь экран можно разблокировать отпечатком пальца."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your security key now."
+msgstr "Теперь экран можно разблокировать ключом безопасности."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your face now."
+msgstr "Теперь экран можно разблокировать лицом."
+
+#. A small device to log in with, such as a YubiKey
+#: services/lock/src/tokens.rs
+msgid "Security key"
+msgstr "Ключ безопасности"
+
+#: services/lock/src/tokens.rs
+msgid "Connect only the security key that you want to add."
+msgstr "Подключите только тот ключ безопасности, который хотите добавить."
+
+#: services/lock/src/tokens.rs
+msgid "This security key was added already."
+msgstr "Этот ключ безопасности уже добавлен."
+
+#: services/lock/src/tokens.rs
+msgid "This security key is blocked, as its PIN was wrong too often."
+msgstr "Этот ключ безопасности заблокирован, так как его PIN-код слишком часто вводился неверно."
+
+#: services/lock/src/tokens.rs
+msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
+msgstr "PIN-код слишком часто вводился неверно. Отключите ключ безопасности и подключите его снова."
+
+#: services/lock/src/tokens.rs
+msgid "The security key doesn’t work."
+msgstr "Ключ безопасности не работает."
+
+#: services/lock/src/ways.rs
+msgid "Use only digits."
+msgstr "Используйте только цифры."
+
+#: services/lock/src/ways.rs
+msgid "Use at least 4 digits."
+msgstr "Используйте не менее 4 цифр."
+
+#: services/lock/src/ways.rs
+msgid "Use at most 16 digits."
+msgstr "Используйте не более 16 цифр."
+
+#: services/lock/src/ways.rs
+msgid "This PIN is too easy to guess."
+msgstr "Этот PIN-код слишком легко угадать."
+
+#~ msgid "Restart"
+#~ msgstr "Перезапустить"
+
+#~ msgid "Lock"
+#~ msgstr "Заблокировать"

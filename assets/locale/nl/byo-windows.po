@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "Minimaliseer"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "Maximaliseer"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "Schermvullende weergave"
+
+#. The state of a window, with a check mark
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "Gemaximaliseerd"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "Linkerhelft"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "Rechterhelft"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "Bovenste helft"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "Onderste helft"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "Verplaats naar vorige werkruimte"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "Verplaats naar volgende werkruimte"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "Verplaats naar nieuwe werkruimte"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "Toon alle vensters"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "Menubalk"
+
+#: services/windows/src/proxy.rs
+msgctxt "document"
+msgid "Edited"
+msgstr "Gewijzigd"
+
+#. Stands in for the name of another computer
+#: services/windows/src/remote.rs
+msgctxt "computer"
+msgid "Remote"
+msgstr "Externe computer"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "Opnieuw verbinden…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "De app is nog actief op die computer."
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "Verbind opnieuw"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "Verbinding met ‘{name}’ verbroken"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "Open opnieuw"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "De app is niet meer actief op ‘{name}’"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "Verplaats naar {screen}"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "Werkruimte {number}"
+
+#~ msgid "Edited"
+#~ msgstr "Gewijzigd"
+
+#~ msgid "Remote"
+#~ msgstr "Extern scherm"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"

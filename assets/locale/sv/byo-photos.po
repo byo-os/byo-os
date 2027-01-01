@@ -1,0 +1,623 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. A picture can be cut to any shape
+#: apps/photos/src/crop.rs
+msgid "Freeform"
+msgstr "Fritt format"
+
+#: apps/photos/src/crop.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Original"
+
+#: apps/photos/src/crop.rs
+msgid "Square"
+msgstr "Kvadrat"
+
+#: apps/photos/src/decode.rs
+msgid "The file no longer exists."
+msgstr "Filen finns inte längre."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be read: {error}"
+msgstr "Filen kan inte läsas: {error}"
+
+#: apps/photos/src/decode.rs
+msgid "The item isn’t a file."
+msgstr "Objektet är inte en fil."
+
+#: apps/photos/src/decode.rs
+msgid "The file is too large."
+msgstr "Filen är för stor."
+
+#: apps/photos/src/decode.rs
+msgid "You don’t have permission to open the file."
+msgstr "Du har inte behörighet att öppna filen."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be converted."
+msgstr "Filen kan inte konverteras."
+
+#: apps/photos/src/decode.rs
+msgid "This image format isn’t supported."
+msgstr "Bildformatet stöds inte."
+
+#: apps/photos/src/decode.rs
+msgid "Install FFmpeg to edit images of this format."
+msgstr "Installera FFmpeg för att redigera bilder i det här formatet."
+
+#: apps/photos/src/draw.rs
+msgid "Add to Album"
+msgstr "Lägg till i album"
+
+#: apps/photos/src/draw.rs
+msgid "New Album"
+msgstr "Nytt album"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Add Folder…"
+msgstr "Lägg till mapp …"
+
+#: apps/photos/src/draw.rs
+msgctxt "menu"
+msgid "Photo"
+msgstr "Foto"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/edit.rs
+msgid "Revert to Original"
+msgstr "Återgå till originalet"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Lägg till i favoriter"
+
+#: apps/photos/src/draw.rs
+msgid "Remove from Album"
+msgstr "Ta bort från album"
+
+#: apps/photos/src/draw.rs
+msgid "Show in Maps"
+msgstr "Visa i Kartor"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Years"
+msgstr "År"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Months"
+msgstr "Månader"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Days"
+msgstr "Dagar"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "All Photos"
+msgstr "Alla foton"
+
+#: apps/photos/src/draw.rs
+msgid "Play Slideshow"
+msgstr "Spela upp bildspel"
+
+#: apps/photos/src/draw.rs
+msgid "Delete Album"
+msgstr "Radera album"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Photos"
+msgstr "Foton"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Remove from Favorites"
+msgstr "Ta bort från favoriter"
+
+#: apps/photos/src/draw.rs
+msgid "Group By"
+msgstr "Gruppera efter"
+
+#: apps/photos/src/draw.rs
+msgid "Import Selected"
+msgstr "Importera markerade"
+
+#: apps/photos/src/draw.rs
+msgid "Import All New Items"
+msgstr "Importera alla nya objekt"
+
+#: apps/photos/src/draw.rs
+msgid "Import {count} New Item"
+msgid_plural "Import {count} New Items"
+msgstr[0] "Importera {count} nytt objekt"
+msgstr[1] "Importera {count} nya objekt"
+
+#: apps/photos/src/draw.rs
+msgid "Info"
+msgstr "Info"
+
+#: apps/photos/src/draw.rs
+msgid "Albums"
+msgstr "Album"
+
+#: apps/photos/src/draw.rs
+msgid "Video"
+msgstr "Video"
+
+#. On a photo of a memory card that is in the library already
+#: apps/photos/src/draw.rs
+msgid "Imported"
+msgstr "Importerat"
+
+#: apps/photos/src/draw.rs
+msgid "Dimensions"
+msgstr "Mått"
+
+#: apps/photos/src/draw.rs
+msgid "Duration"
+msgstr "Längd"
+
+#: apps/photos/src/draw.rs
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/photos/src/draw.rs
+msgid "Lens"
+msgstr "Objektiv"
+
+#: apps/photos/src/draw.rs
+msgctxt "time"
+msgid "Exposure"
+msgstr "Exponeringstid"
+
+#: apps/photos/src/draw.rs
+msgid "Aperture"
+msgstr "Bländare"
+
+#: apps/photos/src/draw.rs
+msgid "Focal length"
+msgstr "Brännvidd"
+
+#: apps/photos/src/draw.rs
+msgid "{length} mm"
+msgstr "{length} mm"
+
+#: apps/photos/src/draw.rs
+msgid "Location"
+msgstr "Plats"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/settings.rs
+msgid "Folders"
+msgstr "Mappar"
+
+#. A tab with sliders for the light and colors of a photo
+#: apps/photos/src/edit.rs
+msgid "Adjust"
+msgstr "Justera"
+
+#: apps/photos/src/edit.rs
+msgid "Filters"
+msgstr "Filter"
+
+#: apps/photos/src/edit.rs
+msgid "Crop"
+msgstr "Beskär"
+
+#: apps/photos/src/edit.rs
+msgid "Tools"
+msgstr "Verktyg"
+
+#. The verb, on a button: improves a photo automatically
+#: apps/photos/src/edit.rs
+msgid "Enhance"
+msgstr "Förbättra"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Adjustments"
+msgstr "Återställ justeringar"
+
+#: apps/photos/src/edit.rs
+msgid "Straighten"
+msgstr "Räta upp"
+
+#: apps/photos/src/edit.rs
+msgid "Aspect ratio"
+msgstr "Bildförhållande"
+
+#. The verb: mirror a photo
+#: apps/photos/src/edit.rs
+msgid "Flip"
+msgstr "Vänd"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Crop"
+msgstr "Återställ beskärning"
+
+#: apps/photos/src/import.rs
+msgid "There isn’t enough free space."
+msgstr "Det finns inte tillräckligt med ledigt utrymme."
+
+#: apps/photos/src/import.rs
+msgid "“{name}” can’t be copied. {why}"
+msgstr "”{name}” kan inte kopieras. {why}"
+
+#: apps/photos/src/library.rs
+msgid "Undo Favorite"
+msgstr "Ångra favorit"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album Change"
+msgstr "Ångra ändring av album"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album"
+msgstr "Ångra album"
+
+#: apps/photos/src/library.rs
+msgid "Undo Rename"
+msgstr "Ångra namnbyte"
+
+#: apps/photos/src/library.rs
+msgid "Undo Edit"
+msgstr "Ångra redigering"
+
+#: apps/photos/src/library.rs
+msgid "Undo Move to Trash"
+msgstr "Ångra flytt till papperskorgen"
+
+#: apps/photos/src/library.rs
+msgid "Redo Favorite"
+msgstr "Gör om favorit"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album Change"
+msgstr "Gör om ändring av album"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album"
+msgstr "Gör om album"
+
+#: apps/photos/src/library.rs
+msgid "Redo Rename"
+msgstr "Gör om namnbyte"
+
+#: apps/photos/src/library.rs
+msgid "Redo Edit"
+msgstr "Gör om redigering"
+
+#: apps/photos/src/library.rs
+msgid "Redo Move to Trash"
+msgstr "Gör om flytt till papperskorgen"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album"
+msgstr "Namnlöst album"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album {n}"
+msgstr "Namnlöst album {n}"
+
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "Exponering"
+
+#: apps/photos/src/look.rs
+msgid "Contrast"
+msgstr "Kontrast"
+
+#: apps/photos/src/look.rs
+msgid "Highlights"
+msgstr "Högdagrar"
+
+#. A slider that changes how light the dark parts of a photo are
+#: apps/photos/src/look.rs
+msgid "Shadows"
+msgstr "Skuggor"
+
+#: apps/photos/src/look.rs
+msgid "Saturation"
+msgstr "Mättnad"
+
+#: apps/photos/src/look.rs
+msgid "Warmth"
+msgstr "Värme"
+
+#. A slider that makes a photo more green or more purple
+#: apps/photos/src/look.rs
+msgid "Tint"
+msgstr "Färgton"
+
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "Original"
+
+#. A filter that makes the colors of photos stronger
+#: apps/photos/src/look.rs
+msgid "Vivid"
+msgstr "Livfull"
+
+#. A filter that makes photos more yellow
+#: apps/photos/src/look.rs
+msgid "Warm"
+msgstr "Varm"
+
+#. A filter that makes colors more blue, the opposite of Warm
+#: apps/photos/src/look.rs
+msgid "Cool"
+msgstr "Kall"
+
+#: apps/photos/src/look.rs
+msgctxt "photo"
+msgid "Fade"
+msgstr "Blekt"
+
+#. A filter for photos
+#: apps/photos/src/look.rs
+msgid "Dramatic"
+msgstr "Dramatisk"
+
+#: apps/photos/src/look.rs
+msgid "Mono"
+msgstr "Svartvit"
+
+#. A black and white look with much contrast, as in old films
+#: apps/photos/src/look.rs
+msgid "Noir"
+msgstr "Noir"
+
+#: apps/photos/src/look.rs
+msgid "Sepia"
+msgstr "Sepia"
+
+#. All photos and videos that there are
+#: apps/photos/src/main.rs
+msgid "Library"
+msgstr "Bibliotek"
+
+#: apps/photos/src/main.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "Redigerade"
+
+#: apps/photos/src/main.rs
+msgid "Places"
+msgstr "Platser"
+
+#: apps/photos/src/main.rs
+msgid "Hide Info"
+msgstr "Göm info"
+
+#: apps/photos/src/main.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "Exporterar {count} objekt …"
+msgstr[1] "Exporterar {count} objekt …"
+
+#: apps/photos/src/main.rs
+msgid "Importing…"
+msgstr "Importerar …"
+
+#: apps/photos/src/main.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "Läser in foton: {done, number} av {all, number}"
+
+#: apps/photos/src/main.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "Mappen ”{folder}” är inte tillgänglig."
+
+#: apps/photos/src/main.rs
+msgid "No Photos on This Device"
+msgstr "Inga foton på den här enheten"
+
+#: apps/photos/src/main.rs
+msgid "Loading Photos…"
+msgstr "Läser in foton …"
+
+#: apps/photos/src/main.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Lägg till en mapp som innehåller foton eller importera dem från en kamera."
+
+#: apps/photos/src/main.rs
+msgid "No Photos"
+msgstr "Inga foton"
+
+#: apps/photos/src/main.rs
+msgid "No Favorites"
+msgstr "Inga favoriter"
+
+#: apps/photos/src/main.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "Markera ett foto och tryck på hjärtat för att lägga till det här."
+
+#: apps/photos/src/main.rs
+msgid "No Videos"
+msgstr "Inga videor"
+
+#: apps/photos/src/main.rs
+msgid "No Edited Photos"
+msgstr "Inga redigerade foton"
+
+#: apps/photos/src/main.rs
+msgid "No Places"
+msgstr "Inga platser"
+
+#: apps/photos/src/main.rs
+msgid "Photos that contain a location appear here."
+msgstr "Foton som innehåller en plats visas här."
+
+#: apps/photos/src/main.rs
+msgid "Drag photos here to add them to this album."
+msgstr "Dra hit foton för att lägga till dem i albumet."
+
+#: apps/photos/src/main.rs
+msgid "The photos couldn’t be imported"
+msgstr "Det gick inte att importera fotona"
+
+#: apps/photos/src/main.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "Importerar {count} objekt"
+msgstr[1] "Importerar {count} objekt"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be imported"
+msgstr "Vissa objekt kunde inte importeras"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still there. {why}"
+msgstr "”{name}” är kvar. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "Vissa objekt kunde inte flyttas till papperskorgen"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "”{name}” är kvar i papperskorgen. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be put back"
+msgstr "Vissa objekt kunde inte läggas tillbaka"
+
+#: apps/photos/src/main.rs
+msgid "The photo couldn’t be edited"
+msgstr "Det gick inte att redigera fotot"
+
+#: apps/photos/src/main.rs
+msgid "Save your changes to this photo?"
+msgstr "Vill du spara ändringarna av fotot?"
+
+#: apps/photos/src/main.rs
+msgid "The original photo isn’t changed."
+msgstr "Originalfotot ändras inte."
+
+#: apps/photos/src/main.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "Försök igen om en stund. Om det inte hjälper återgår du till originalet för fotona som inte kunde redigeras."
+
+#: apps/photos/src/main.rs
+msgid "Some edits aren’t finished yet"
+msgstr "Vissa redigeringar är inte klara än"
+
+#: apps/photos/src/main.rs
+msgid "Add a Folder to Photos"
+msgstr "Lägg till en mapp i Foton"
+
+#: apps/photos/src/main.rs
+msgid "Choose Where to Import From"
+msgstr "Välj var du vill importera från"
+
+#: apps/photos/src/main.rs
+msgid "Choose"
+msgstr "Välj"
+
+#: apps/photos/src/main.rs
+msgid "Export To"
+msgstr "Exportera till"
+
+#: apps/photos/src/main.rs
+msgid "Export"
+msgstr "Exportera"
+
+#: apps/photos/src/main.rs
+msgid "Rename this place"
+msgstr "Byt namn på platsen"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be exported"
+msgstr "Vissa objekt kunde inte exporteras"
+
+#: apps/photos/src/painter.rs
+msgid "There isn’t enough memory to edit this photo."
+msgstr "Det finns inte tillräckligt med minne för att redigera fotot."
+
+#: apps/photos/src/render.rs
+msgid "The photo is too large."
+msgstr "Fotot är för stort."
+
+#: apps/photos/src/settings.rs
+msgid "Newest first"
+msgstr "Nyast först"
+
+#: apps/photos/src/settings.rs
+msgid "Oldest first"
+msgstr "Äldst först"
+
+#: apps/photos/src/settings.rs
+msgid "By day"
+msgstr "Efter dag"
+
+#: apps/photos/src/settings.rs
+msgid "By month"
+msgstr "Efter månad"
+
+#: apps/photos/src/settings.rs
+msgid "No subfolders"
+msgstr "Inga undermappar"
+
+#: apps/photos/src/settings.rs
+msgid "Sort photos"
+msgstr "Sortera foton"
+
+#: apps/photos/src/settings.rs
+msgid "Show each slide for"
+msgstr "Visa varje bild i"
+
+#: apps/photos/src/settings.rs
+msgid "Organize imported photos"
+msgstr "Ordna importerade foton"
+
+#: apps/photos/src/words.rs
+msgid "No items"
+msgstr "Inga objekt"
+
+#: apps/photos/src/words.rs
+msgid "{count} photo"
+msgid_plural "{count} photos"
+msgstr[0] "{count} foto"
+msgstr[1] "{count} foton"
+
+#: apps/photos/src/words.rs
+msgid "{count} video"
+msgid_plural "{count} videos"
+msgstr[0] "{count} video"
+msgstr[1] "{count} videor"
+
+#: apps/photos/src/words.rs
+msgid "{photos, plural, one {# photo} other {# photos}}, {videos, plural, one {# video} other {# videos}}"
+msgstr "{photos, plural, one {# foto} other {# foton}}, {videos, plural, one {# video} other {# videor}}"
+
+#: apps/photos/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} objekt"
+msgstr[1] "{count} objekt"
+
+#. How long the light came into a camera, in seconds: “1/250 s”
+#: apps/photos/src/words.rs
+msgid "1/{part} s"
+msgstr "1/{part} s"
+
+#: apps/photos/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} s"
+
+#~ msgid "Fade"
+#~ msgstr "Blekt"
+
+#~ msgid "Edited"
+#~ msgstr "Redigerat"

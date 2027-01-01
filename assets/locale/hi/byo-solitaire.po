@@ -1,0 +1,256 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "पीला"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "हल्का"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "मध्यम हल्का"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "मध्यम"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "मध्यम गहरा"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "गहरा"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "picture"
+msgid "Castle"
+msgstr "क़िला"
+
+#. A pattern on the back of playing cards, not the suit
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "हीरे"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "मछलियाँ"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "पत्तियाँ"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "रात"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "रोबोट"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "लहरें"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "गेम"
+
+#. The verb: deal the cards for a new game
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "पत्ते बाँटें"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "यही गेम फिर से शुरू करें"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "पत्तों का पिछला हिस्सा…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "गड्डी से पत्ता लें"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "सभी को फ़ाउंडेशन पर ले जाएँ"
+
+#. Shows a move that is possible in the game
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "संकेत"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "स्टेटस बार"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "आउटलाइन के साथ ड्रैग करना"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "कैसे खेलें"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "सॉलिटेयर"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "पूर्ववत और फिर से करें"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "फ़ाउंडेशन पर ले जाएँ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "पत्तों का पिछला हिस्सा"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "स्कोर: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "समय: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "पत्तों का पिछला हिस्सा"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "त्वचा का रंग"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "समय बोनस: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "समय: {count} सेकंड"
+msgstr[1] "समय: {count} सेकंड"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "आप जीत गए"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "फिर से पत्ते बाँटें"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "सभी पत्ते ऊपर दाईं ओर के चार फ़ाउंडेशन पर ले जाएँ, हर रंग को इक्के से बादशाह तक क्रम से।"
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "सात कॉलम में किसी पत्ते को ऐसे पत्ते पर रखें जो एक दर्जा बड़ा और उलटे रंग (लाल या काला) का हो। क्रम में होने पर आप कई पत्ते एक साथ ले जा सकते हैं। ख़ाली कॉलम में सिर्फ़ बादशाह जा सकता है।"
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "पत्ते लेने के लिए गड्डी दबाएँ। किसी पत्ते को उसके फ़ाउंडेशन पर ले जाने के लिए उस पर डबल-क्लिक करें, या जा सकने वाले सभी पत्ते ले जाने के लिए कहीं भी राइट-क्लिक करें।"
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "मानक स्कोरिंग: पत्ते को फ़ाउंडेशन पर ले जाने पर 10 अंक, और गड्डी से कॉलम में ले जाने या पत्ता पलटने पर 5 अंक। फ़ाउंडेशन से पत्ता वापस लेने पर 15 अंक कटते हैं, और हर 10 सेकंड में 2 अंक। एक-एक पत्ता लेने पर गड्डी के पहले दौर के बाद हर दौर में 100 अंक कटते हैं, और तीन-तीन लेने पर तीसरे दौर के बाद 20। जीतने पर समय बोनस मिलता है।"
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "Vegas स्कोरिंग: एक गेम की क़ीमत $52 है, और फ़ाउंडेशन पर हर पत्ते से $5 मिलते हैं। आप गड्डी से सिर्फ़ एक बार गुज़र सकते हैं, या तीन-तीन पत्ते लेने पर तीन बार।"
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "कीबोर्ड: पत्ते चुनने के लिए तीर कुंजियों का उपयोग करें, और कॉलम के ज़्यादा पत्ते चुनने के लिए ऊपर की कुंजी का। उठाने या रखने के लिए Space या Enter, पत्ता लेने के लिए D, पत्ते को उसके फ़ाउंडेशन पर ले जाने के लिए F, सभी को ले जाने के लिए A, और संकेत के लिए H दबाएँ।"
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "अब कोई चाल नहीं बची। फिर से पत्ते बाँटें, या कोई चाल पूर्ववत करें।"
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "ये पत्ते वहाँ नहीं जा सकते।"
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "अगले गेम से"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "गड्डी से लें"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "एक पत्ता"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "तीन पत्ते"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "स्कोरिंग"
+
+#. The ordinary way to count points, next to “Vegas”
+#: apps/solitaire/src/settings.rs
+msgctxt "scoring"
+msgid "Standard"
+msgstr "मानक"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "Vegas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "समय वाला गेम"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "कुल Vegas स्कोर"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "एक गेम से अगले में जुड़ता जाता है"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "पत्ते अपने-आप पलटें"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "जब उनके ऊपर कुछ न हो"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "स्टेटस बार दिखाएँ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "आउटलाइन के साथ ड्रैग करना"
+
+#~ msgid "Castle"
+#~ msgstr "क़िला"
+
+#~ msgid "Standard"
+#~ msgstr "मानक"

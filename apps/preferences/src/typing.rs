@@ -5,6 +5,7 @@ use byo_kit::form::{Moves, card_in_order, movable_row, remove, reordered};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::devices;
 use crate::parts::{card, row, select, switch};
@@ -16,43 +17,43 @@ const OPTIONS: [(&str, bool, &str, &str, &str); 6] = [
         "predictions",
         true,
         "japanese",
-        "Suggest words while typing",
-        "For Japanese",
+        tr_later!("Suggest words while typing"),
+        tr_later!("For Japanese"),
     ),
     (
         "wide-space",
         true,
         "japanese",
-        "Full-width spaces",
-        "For Japanese. Hold Shift to type a regular space.",
+        tr_later!("Full-width spaces"),
+        tr_later!("For Japanese. Hold Shift to type a regular space."),
     ),
     (
         "shift-switches",
         true,
         "chinese",
-        "Switch to English with Shift",
-        "Press Shift alone while typing Chinese",
+        tr_later!("Switch to English with Shift"),
+        tr_later!("Press Shift alone while typing Chinese"),
     ),
     (
         "wide-punctuation",
         true,
         "chinese",
-        "Chinese punctuation",
-        "，。？ instead of ,.?",
+        tr_later!("Chinese punctuation"),
+        tr_later!("，。？ instead of ,.?"),
     ),
     (
         "similar-sounds",
         false,
         "chinese",
-        "Fuzzy Pinyin",
-        "Treats similar sounds as the same, such as z and zh, or n and ng",
+        tr_later!("Fuzzy Pinyin"),
+        tr_later!("Treats similar sounds as the same, such as z and zh, or n and ng"),
     ),
     (
         "learn",
         true,
         "",
-        "Learn from your choices",
-        "Words that you chose before are suggested first",
+        tr_later!("Learn from your choices"),
+        tr_later!("Words that you chose before are suggested first"),
     ),
 ];
 
@@ -124,7 +125,7 @@ impl Typing {
         }
         let mut order: Vec<_> = self.sources.iter().map(|s| format!("source-{s}")).collect();
         order.extend(["source-add-r".to_owned(), "input-words".to_owned()]);
-        card_in_order("input", "Languages", &order, page, |page| {
+        card_in_order("input", tr!("Languages"), &order, page, |page| {
             for source in &self.sources {
                 let found = self.available().find(|(id, _)| id == source);
                 let name = found.map_or(source.as_str(), |(_, name)| name);
@@ -139,13 +140,14 @@ impl Typing {
                 .available()
                 .filter(|(id, _)| !self.sources.iter().any(|s| s == id));
             let others: Vec<_> = others.map(|(id, name)| format!("{id}={name}")).collect();
-            row("source-add-r", "Add language", "", page, |page| {
+            row("source-add-r", tr!("Add language"), "", page, |page| {
                 select("source-add", &others.join("\n"), "", page);
             });
             self.draw_missing("input-words", "input-fetch", page);
         });
         if self.sources.len() > 1 && devices::on_desktop() {
-            let footer = "⌃Space switches to the previous language, and ⌃⌥Space to the next one.";
+            let footer =
+                tr!("⌃Space switches to the previous language, and ⌃⌥Space to the next one.");
             page.patch("form-group", "input", &[val("footer", footer)]);
         }
         let options = OPTIONS
@@ -156,14 +158,20 @@ impl Typing {
         if options.peek().is_none() {
             return;
         }
-        card("input-options", "Japanese and Chinese", page, |page| {
+        card("input-options", tr!("Japanese and Chinese"), page, |page| {
             for ((key, _, _, label, note), is_on) in options {
-                row(&format!("typing-{key}-r"), label, note, page, |page| {
-                    switch(&format!("typing-{key}"), is_on, page);
-                });
+                row(
+                    &format!("typing-{key}-r"),
+                    tr_now!(label),
+                    tr_now!(note),
+                    page,
+                    |page| {
+                        switch(&format!("typing-{key}"), is_on, page);
+                    },
+                );
             }
-            row("typing-forget-r", "Learned words", "", page, |page| {
-                let props = [val("label", "Clear"), val("size", "sm")];
+            row("typing-forget-r", tr!("Learned words"), "", page, |page| {
+                let props = [val("label", tr!("Clear")), val("size", "sm")];
                 page.put("button", "input-forget", &props);
             });
         });
@@ -178,11 +186,11 @@ impl Typing {
         let methods = self.methods.as_ref();
         let is_busy = methods.is_some_and(|(_, m)| has(m, "fetching"));
         let note = match self.method("trouble") {
-            "" => format!("Required for typing {missing}"),
+            "" => tr!("Required for typing {languages}", languages = missing),
             trouble => trouble.to_owned(),
         };
-        row(id, "Dictionaries", &note, page, |page| {
-            let mut props = vec![val("label", "Download"), val("size", "sm")];
+        row(id, tr!("Dictionaries"), &note, page, |page| {
+            let mut props = vec![val("label", tr!("Download")), val("size", "sm")];
             flag_if(&mut props, "disabled", is_busy);
             page.put("button", button, &props);
         });

@@ -1,0 +1,474 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "درگاه باید عدد باشد."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "ایمیل"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "این حساب وجود ندارد."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "این نشانی ایمیل معتبر نیست."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "سروری برای این نشانی یافت نشد."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "این حساب قبلاً اضافه شده است."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "گذرواژه را وارد کنید."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "نوشتن روی دیسک ممکن نشد: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "بخشی از داده‌های حساب حذف نشد: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "پیام هدایت‌شده"
+
+#. Who sent an email, in front of the name
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "از"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "موضوع"
+
+#. The people who get an email
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "به"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "رونوشت"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} نوشت:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "در {date}، {who} نوشت:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "پیش از آنکه برنامه‌های دیگر بتوانند متصل شوند، باید IMAP را در تنظیمات وبگاه ارائه‌دهنده روشن کنید."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google به جای گذرواژهٔ معمول شما به گذرواژهٔ برنامه نیاز دارد. برای ایجاد آن، به تأیید دومرحله‌ای نیاز دارید."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple به جای گذرواژهٔ معمول شما به گذرواژهٔ ویژهٔ برنامه نیاز دارد."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft فقط برنامه‌هایی را می‌پذیرد که نزد آن ثبت شده باشند و از بقیه گذرواژه نمی‌پذیرد. برنامهٔ ایمیل ثبت نشده است."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo به جای گذرواژهٔ معمول شما به گذرواژهٔ برنامه نیاز دارد. آن را در تنظیمات حسابتان ایجاد کنید."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL به جای گذرواژهٔ معمول شما به گذرواژهٔ برنامه نیاز دارد. آن را در تنظیمات حسابتان ایجاد کنید."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail به جای گذرواژهٔ معمول شما به گذرواژهٔ برنامه نیاز دارد. آن را در تنظیمات آن ایجاد کنید."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online به گذرواژهٔ جداگانهٔ خود برای برنامه‌های ایمیل نیاز دارد که می‌توانید در مرکز مشتریان تنظیم کنید."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "برنامه‌های دیگر فقط از طریق Proton Mail Bridge می‌توانند متصل شوند. اگر روی این رایانه در حال اجراست، سرورها و گذرواژه‌ای را که نمایش می‌دهد وارد کنید."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "شاید این ارائه‌دهنده اجازهٔ ورود با گذرواژه ندهد."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "«{address}» نشانی ایمیل معتبری نیست."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "دست‌کم یک گیرنده وارد کنید."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "مجموع پیوست‌ها نمی‌تواند بیش از ۵۰ MB باشد."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "پیش‌نویس وجود ندارد."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "نمی‌توان «{file}» را خواند: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "اتصال پیش از آنکه سرور این پیام را تأیید کند قطع شد، بنابراین شاید ارسال شده باشد. پیش از ارسال دوباره، پوشهٔ «ارسال‌شده» را بررسی کنید یا از گیرنده بپرسید."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "فقط پرونده‌ها را می‌توان پیوست کرد."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} روی درگاه {port} رمزنگاری ارائه نمی‌کند."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "سرور اتصال را بست."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "اجازهٔ ورود با گذرواژه نمی‌دهد"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "این پوشه وجود ندارد."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "این پیام دیگر وجود ندارد."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "پرونده‌ای مشخص نشده است."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "این پرونده وجود ندارد."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "مسیر باید با «/» آغاز شود."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "این پرونده می‌تواند به صورت برنامه اجرا شود، بنابراین فقط می‌توان آن را ذخیره کرد، نه باز."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "پرونده ذخیره نشد: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "علامت‌گذاری به عنوان خوانده‌شده"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "علامت‌گذاری به عنوان خوانده‌نشده"
+
+#. The verb: mark a message with a flag
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "پرچم‌گذاری"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "برداشتن پرچم"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "پرچم باید «seen» یا «flagged» باشد."
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+msgid "Archive"
+msgstr "بایگانی"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "انتقال به هرزنامه"
+
+#. What was done to messages and can be undone
+#: services/mail/src/lists.rs
+msgctxt "message"
+msgid "Move"
+msgstr "انتقال"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "نمی‌توان پیام‌ها را بین حساب‌ها منتقل کرد."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "این پیام از قبل در زباله‌دان است."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "فقط زباله‌دان و هرزنامه را می‌توان خالی کرد."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "چیزی برای واگرد وجود ندارد."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "متنی برای جستجو مشخص نشده است."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "حسابی وجود ندارد."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "این پیام برای نمایش بیش از حد بزرگ است."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "اکنون سرور در دسترس نیست."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "نام کاربری یا گذرواژه نادرست است."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "گواهی سرور مورد اعتماد نیست."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "گذرواژه‌های شما قفل هستند."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "گذرواژه‌ای برای این حساب ذخیره نشده است."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "این پیام در حال انتقال است."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "این پیام دیگر روی سرور نیست."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "پوشهٔ «{name}» روی سرور ایجاد نشد: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(بدون موضوع)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "در حال بارگیری «{subject}»"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "یک تغییر روی سرور انجام نشد"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} پیام جدید"
+msgstr[1] "{count} پیام جدید"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "پاسخ"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "پیام بایگانی نشد"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "در حال ارسال «{subject}»"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "نام سرور معتبر نیست."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "درگاه معتبر نیست."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "بدون رمزنگاری، فقط از سرورهای روی این رایانه می‌توان استفاده کرد."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "سرور نام کاربری یا گذرواژه را نپذیرفت: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "گواهی {server} مورد اعتماد نیست: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "پاسخ سرور: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "سرور پاسخ نامنتظری فرستاد: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "سرور پاسخ نمی‌دهد."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "سرور اتصال را نپذیرفت."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "منقضی شده است، یا ساعت این رایانه نادرست است"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "هنوز معتبر نیست، یا ساعت این رایانه نادرست است"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "برای سرور دیگری است"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "باطل شده است"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "مرجعی که این رایانه به آن اعتماد دارد آن را امضا نکرده است. شاید شخصی در حال شنود اتصال باشد"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "معتبر نیست"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server} یافت نشد."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} روی درگاه {port} اتصال رمزنگاری‌شده ارائه نمی‌کند."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "این پیام بیش از حد بزرگ است. سرور پیام‌های تا {limit} MB را می‌پذیرد."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "سرور از نویسه‌های ویژه در نشانی‌ها پشتیبانی نمی‌کند."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "یکی از نشانی‌ها معتبر نیست."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "صندوق ورودی"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "پیش‌نویس‌ها"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Sent"
+msgstr "ارسال‌شده"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "بایگانی"
+
+#. The folder for unwanted messages
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "هرزنامه"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "همهٔ ایمیل‌ها"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "پوشه روی سرور تغییر کرده است."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "این پیش‌نویس دیگر وجود ندارد."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "حسابی برای ارسال وجود ندارد."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "این پیام از قبل در حال ارسال است."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "این پیام در حال ارسال است."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "«{name}» پیوست نشد: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "این پیام قبلاً ارسال شده است."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "«{subject}» ارسال نشد"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "حسابی که با آن نوشته شده بود دیگر وجود ندارد."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "پیام ارسال شد، اما به پوشهٔ «ارسال‌شده» اضافه نشد: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "انتقال"
+
+#~ msgid "Sent"
+#~ msgstr "ارسال شد"

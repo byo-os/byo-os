@@ -1,0 +1,374 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "Символи"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "Тема іконок"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "Типи файлів"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "Програми"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "Стрілки"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "Спілкування"
+
+#. A group of symbols, such as a pencil and scissors
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "Редагування"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "Файли та папки"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
+msgid "Health"
+msgstr "Здоров’я"
+
+#. A category of symbols: houses, furniture and so on
+#: apps/icon-browser/src/catalog.rs
+msgctxt "house"
+msgid "Home"
+msgstr "Дім"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "Медіа"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "Гроші та покупки"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "Природа"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
+msgid "People"
+msgstr "Люди"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "Текст"
+
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr "Час"
+
+#. A category of icons, such as cars and trains
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "Транспорт"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "Погода"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "Літери та числа"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "Фігури"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "Одноколірні"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "Елементи інтерфейсу"
+
+#. Icons of faces, such as smileys
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "Обличчя"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "Зображення"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "Шрифти"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "Тривимірні моделі"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "Документи програм"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "Папки та пристрої"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "Особливі папки"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "Диски та картки"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "Усі іконки"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "Немає в {theme}"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "Відкрити папку…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "Відкрити зображення…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "Зберегти зображення…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "Копіювати назву"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "Копіювати як команду"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Копіювати зображення"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "Більші іконки"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "Менші іконки"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "Іконки"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} іконка"
+msgstr[1] "{count} іконки"
+msgstr[2] "{count} іконок"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "Відкриття папки"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "Показати {count} іконку"
+msgstr[1] "Показати {count} іконки"
+msgstr[2] "Показати {count} іконок"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "Служба іконок (byo-icons) недоступна."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "Немає іконок"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "Іконки не вибрано"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "Поширені розміри"
+
+#. A heading above the names with which programs use this icon
+#: apps/icon-browser/src/draw.rs
+msgctxt "icon"
+msgid "Usage"
+msgstr "Використання"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "Джерело"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "Відповідні іконки"
+
+#: apps/icon-browser/src/draw.rs
+msgctxt "noun"
+msgid "Export"
+msgstr "Експорт"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "Файл зображення"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "Немає в «{theme}», показано з «{other}»"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "Немає в «{theme}», показано з іншої теми"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "Колір акценту на тлі кольору акценту"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "Колір акценту"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "Шлях"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "Команда"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "будь-який"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "Надано програмою"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "Немає в жодній темі, намальовано системою"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "Іконка"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "Розміри в пікселях"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "Є в темах"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "Немає в темах"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "Інші назви"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "Недоступно"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} пкс"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "Переглядач іконок"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "Збереження зображення"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "Відкриття зображення"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "Не вдалося відкрити папку"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "Зображень не знайдено"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "Ця папка дуже велика"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "Показано лише {count} зображення."
+msgstr[1] "Показано лише {count} зображення."
+msgstr[2] "Показано лише {count} зображень."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Не вдалося показати файл"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "Жодна програма не може відкривати папки."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "Не вдалося зберегти зображення"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "Не вдалося поширити зображення"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "Не вдалося створити зображення"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "Служба іконок не надала зображення."
+
+#~ msgid "People"
+#~ msgstr "Люди"
+
+#~ msgid "Usage"
+#~ msgstr "Використання"
+
+#~ msgid "Export"
+#~ msgstr "Експортувати"
+
+#~ msgid "Health"
+#~ msgstr "Стан здоров’я"
+
+#~ msgid "Home"
+#~ msgstr "Домашня папка"

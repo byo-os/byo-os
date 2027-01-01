@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#. An effect that makes the colors stronger
+#: libs/cameras/src/effects.rs
+msgid "Vivid"
+msgstr "עז"
+
+#. An effect that makes the picture more yellow
+#: libs/cameras/src/effects.rs
+msgid "Warm"
+msgstr "חם"
+
+#. A filter that makes colors more blue, the opposite of Warm
+#: libs/cameras/src/effects.rs
+msgid "Cool"
+msgstr "קר"
+
+#: libs/cameras/src/effects.rs
+msgid "Mono"
+msgstr "מונוכרום"
+
+#: libs/cameras/src/effects.rs
+msgid "Sepia"
+msgstr "ספיה"
+
+#: libs/cameras/src/source/avfoundation.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "לא ניתן היה להפעיל את ffmpeg: {error}"
+
+#: libs/cameras/src/source/mod.rs
+msgid "This camera is no longer available."
+msgstr "המצלמה הזו כבר לא זמינה."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera isn’t responding."
+msgstr "המצלמה לא מגיבה."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera is no longer available."
+msgstr "המצלמה כבר לא זמינה."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” requires GStreamer with its plug-in for PipeWire. Install both with your system’s package manager."
+msgstr "לשימוש ב-״{name}״ נדרש GStreamer עם התוסף שלו עבור PipeWire. התקינו את שניהם באמצעות מנהל החבילות של המערכת."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” couldn’t be turned on."
+msgstr "לא ניתן היה להפעיל את ״{name}״."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "Your account doesn’t have permission to use the camera. An administrator can add it to the group “video”."
+msgstr "לחשבון שלכם אין הרשאה להשתמש במצלמה. מנהל מערכת יכול להוסיף אותו לקבוצה ״video״."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” is being used by another app."
+msgstr "״{name}״ נמצאת בשימוש של יישום אחר."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” couldn’t be turned on: {error}"
+msgstr "לא ניתן היה להפעיל את ״{name}״: {error}"
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” doesn’t have a supported format."
+msgstr "ל-״{name}״ אין פורמט נתמך."

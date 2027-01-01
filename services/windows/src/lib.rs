@@ -55,6 +55,7 @@ use byo::pipes::Io;
 use byo::protocol::{Command, EventKind, Prop, RequestKind};
 use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
+use byo_kit::formats;
 use byo_kit::keys::KeyStyle;
 
 use byo::tree::{ObjectState, ObjectTree};
@@ -121,7 +122,7 @@ fn flag(props: &[Prop], name: &str) -> bool {
     props.iter().any(|p| match p {
         Prop::Boolean { key } => key == name,
         Prop::Value { key, value } => key == name && value != "false",
-        Prop::Remove { .. } => false,
+        Prop::Remove { .. } | Prop::Refer { .. } => false,
     })
 }
 
@@ -196,6 +197,8 @@ struct Daemon {
     saved: HashMap<String, Vec<Prop>>,
     /// All windows, those on top last.
     stack: Vec<String>,
+    /// The language that their buttons have names in
+    written: formats::Since,
     /// The size of the main screen, once it is known
     size: Size,
     /// What the compositor says about all of them
@@ -290,6 +293,7 @@ impl Handler for Daemon {
                     }
                     _ => None,
                 };
+                formats::hear(&commands);
                 let is_other = |c: &&Command| kind(c).is_some();
                 let others: Vec<_> = commands.iter().filter(is_other).cloned().collect();
                 self.others.apply(&others, str::to_owned, |_, _| ());
@@ -313,6 +317,11 @@ impl Handler for Daemon {
                 }
                 if (has("appearance") || has_widgets)
                     && let Err(e) = self.update_look()
+                {
+                    tracing::warn!("can't write: {e}");
+                }
+                if self.written.has_changed()
+                    && let Err(e) = self.translate()
                 {
                     tracing::warn!("can't write: {e}");
                 }
@@ -379,6 +388,7 @@ impl Daemon {
             prefixes: HashMap::new(),
             saved: HashMap::new(),
             stack: Vec::new(),
+            written: formats::Since::now(),
             size: Size::default(),
             known: Default::default(),
             displays: vec![screens::Display::default()],
@@ -1395,6 +1405,17 @@ impl Daemon {
         Ok(())
     }
 
+    /// Write the names of the buttons in all frames in another language. Menus and so on are made when someone opens them.
+    fn translate(&mut self) -> io::Result<()> {
+        for id in self.stack.clone() {
+            let window = &self.windows[&id];
+            if window.phone.is_none() {
+                self.build_again(&id, window.look)?;
+            }
+        }
+        Ok(())
+    }
+
     /// A theme wants another frame. The content of a window stays where it is, if there is still space
     /// for all of it.
     pub fn build_again(&mut self, id: &str, look: Look) -> io::Result<()> {
@@ -1927,6 +1948,7 @@ impl Daemon {
 
 /// `--alone` is for the session of a single app, see `alone.rs`.
 pub fn run(io: Io, args: Vec<String>) -> i32 {
+    formats::begin();
     let mut input = io.input;
     let mut daemon = Daemon::new(io.output);
     let is_alone = args.iter().any(|arg| arg == "--alone");
@@ -1936,6 +1958,7 @@ pub fn run(io: Io, args: Vec<String>) -> i32 {
             for name in MESSAGES {
                 em.handle(&format!("app-window?{name}"))?;
             }
+            em.observe(formats::OBSERVED)?;
             em.observe("key-bindings")?;
             em.observe("opener")?;
             em.observe("screen")?;
