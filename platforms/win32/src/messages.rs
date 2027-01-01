@@ -16,6 +16,7 @@ use windows::core::{Error, PCWSTR, Result, w};
 
 use crate::access;
 use crate::host::{Host, WAKE, host};
+use crate::menus;
 use crate::theme::wide;
 use crate::widgets::{Choice, Props};
 use crate::window::{self, CLASS, Frame, Shape};
@@ -75,6 +76,10 @@ unsafe extern "system" fn hub_message(hub: HWND, message: u32, w: WPARAM, l: LPA
         match message {
             WAKE => {
                 host.woken();
+                return LRESULT(0);
+            }
+            menus::OPEN => {
+                host.open_menu();
                 return LRESULT(0);
             }
             WM_TIMER => {
@@ -202,12 +207,29 @@ fn answer(
         WM_ENTERSIZEMOVE | WM_ENTERMENULOOP | WM_EXITSIZEMOVE | WM_EXITMENULOOP => {
             let is_modal = matches!(message, WM_ENTERSIZEMOVE | WM_ENTERMENULOOP);
             host.is_modal.set(is_modal);
-            if message == WM_EXITMENULOOP {
-                host.release_keys(id);
+            match message {
+                WM_ENTERMENULOOP => host.menu_loops(id, true),
+                WM_EXITMENULOOP => {
+                    host.release_keys(id);
+                    host.pointer_back(id, window);
+                    host.menu_loops(id, false);
+                }
+                _ => {}
             }
             host.soon();
             None
         }
+        WM_INITMENUPOPUP => {
+            host.menu_opens(HMENU(w.0 as _));
+            None
+        }
+        // Only menus have no window there.
+        WM_COMMAND if l.0 == 0 => {
+            let number = (w.0 & 0xffff) as u32;
+            host.menu_chosen(number).then_some(LRESULT(0))
+        }
+        menus::DRAW_BAR | menus::DRAW_BAR_ITEM => menus::draw_dark(host, window, message, l),
+        WM_NCPAINT | WM_NCACTIVATE => menus::draw_frame(host, id, window, message, w, l),
         WM_THEMECHANGED | WM_SETTINGCHANGE | WM_SYSCOLORCHANGE => {
             host.themed();
             None
@@ -332,6 +354,7 @@ pub fn menu(host: &Host, node: NodeId) {
     if let Some(id) = host.window_at(window) {
         host.release_keys(id);
     }
+    host.menus_ready();
     let index = usize::try_from(chosen).ok().and_then(|i| i.checked_sub(1));
     let Some(Choice::Option { value: new, .. }) = index.and_then(|i| options.get(i)) else {
         return;

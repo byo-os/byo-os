@@ -196,8 +196,7 @@ pub fn system(color: SYS_COLOR_INDEX) -> [u8; 3] {
     rgb(COLORREF(unsafe { GetSysColor(color) }))
 }
 
-/// The font of messages and controls
-fn message_font(dpi: u32) -> LOGFONTW {
+fn metrics(dpi: u32) -> NONCLIENTMETRICSW {
     let size = size_of::<NONCLIENTMETRICSW>() as u32;
     let mut all = NONCLIENTMETRICSW {
         cbSize: size,
@@ -207,9 +206,18 @@ fn message_font(dpi: u32) -> LOGFONTW {
     let action = SPI_GETNONCLIENTMETRICS.0;
     // SAFETY: the structure is as large as it says.
     if let Err(e) = unsafe { SystemParametersInfoForDpi(action, size, Some(to.cast()), 0, dpi) } {
-        eprintln!("Windows doesn’t say which font it has: {e}");
+        eprintln!("Windows doesn’t say which fonts it has: {e}");
     }
-    all.lfMessageFont
+    all
+}
+
+/// The font of messages and controls
+fn message_font(dpi: u32) -> LOGFONTW {
+    metrics(dpi).lfMessageFont
+}
+
+pub fn menu_font(dpi: u32) -> LOGFONTW {
+    metrics(dpi).lfMenuFont
 }
 
 /// The name of that font, usually `Segoe UI`

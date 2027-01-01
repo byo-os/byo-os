@@ -19,6 +19,7 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{BOOL, PCWSTR, Result, w};
 
 use crate::gpu::{Surface, is_wine};
+use crate::menus;
 use crate::theme::wide;
 
 pub const CLASS: PCWSTR = w!("byo-window");
@@ -35,10 +36,11 @@ pub enum Frame {
 }
 
 impl Frame {
-    pub fn of(state: &WindowState) -> Self {
+    /// Windows only has a place for a menu bar below a title bar of its own, so a window with one can't have the content there.
+    pub fn of(state: &WindowState, has_bar: bool) -> Self {
         match state.decorations.as_deref() {
             Some("none") => Self::None,
-            Some("overlay") if can_overlay() => Self::Overlay,
+            Some("overlay") if !has_bar && can_overlay() => Self::Overlay,
             _ => Self::System,
         }
     }
@@ -62,6 +64,8 @@ pub struct Window {
     pub handle: HWND,
     pub state: WindowState,
     pub frame: Frame,
+    /// The menu bar that it has now. In the full screen, and without a frame, there is none.
+    pub bar: Option<HMENU>,
     /// The size of the content, in pixels
     pub size: [u32; 2],
     pub scale: f32,
@@ -86,6 +90,7 @@ pub struct Shape {
     pub frame: Frame,
     pub is_resizable: bool,
     pub is_fullscreen: bool,
+    pub has_bar: bool,
 }
 
 impl Window {
@@ -95,6 +100,7 @@ impl Window {
             frame: self.frame,
             is_resizable: self.state.is_resizable,
             is_fullscreen: self.before.is_some(),
+            has_bar: self.bar.is_some(),
         }
     }
 }
@@ -115,9 +121,9 @@ fn style(state: &WindowState) -> WINDOW_STYLE {
     style
 }
 
-/// Dialogs have no icon in their title bar.
+/// Dialogs have no icon in their title bar, and no menu bar.
 fn more_style(state: &WindowState) -> WINDOW_EX_STYLE {
-    match state.parent.is_some() && Frame::of(state) == Frame::System {
+    match state.parent.is_some() && Frame::of(state, false) == Frame::System {
         true => WS_EX_DLGMODALFRAME,
         false => WINDOW_EX_STYLE(0),
     }
@@ -147,7 +153,11 @@ fn around(shape: Shape, dpi: u32) -> [i32; 4] {
     unsafe {
         let style = WINDOW_STYLE(GetWindowLongPtrW(shape.handle, GWL_STYLE) as u32);
         let more = WINDOW_EX_STYLE(GetWindowLongPtrW(shape.handle, GWL_EXSTYLE) as u32);
-        let _ = AdjustWindowRectExForDpi(&mut rect, style, false, more, dpi);
+        let _ = AdjustWindowRectExForDpi(&mut rect, style, shape.has_bar, more, dpi);
+        if shape.has_bar {
+            // That only counts one line.
+            rect.top -= menus::more_lines(shape.handle, GetSystemMetricsForDpi(SM_CYMENU, dpi));
+        }
     }
     let top = if shape.frame == Frame::Overlay {
         0
@@ -185,7 +195,8 @@ pub fn set_frame(shape: Shape) {
     unsafe {
         let dpi = GetDpiForWindow(shape.handle).max(96);
         let top = match shape.frame {
-            Frame::System => return,
+            // It may have been another one before.
+            Frame::System => 0,
             // One line is enough for the DWM to draw a shadow.
             Frame::None => 1,
             Frame::Overlay => edge(dpi) + GetSystemMetricsForDpi(SM_CYCAPTION, dpi),
@@ -195,6 +206,10 @@ pub fn set_frame(shape: Shape) {
             ..Default::default()
         };
         let _ = DwmExtendFrameIntoClientArea(shape.handle, &margins);
+        if shape.frame == Frame::System {
+            let from: *const u32 = &DWMWA_COLOR_DEFAULT;
+            let _ = DwmSetWindowAttribute(shape.handle, DWMWA_CAPTION_COLOR, from.cast(), 4);
+        }
         let flags = SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE;
         let _ = SetWindowPos(shape.handle, None, 0, 0, 0, 0, flags);
     }
@@ -240,6 +255,31 @@ pub fn set_size(shape: Shape, size: [f32; 2], center_on: Option<HWND>) {
             _ => flags |= SWP_NOMOVE,
         }
         let _ = SetWindowPos(shape.handle, None, at.x, at.y, width, height, flags);
+        let mut inner = RECT::default();
+        // How many lines a menu bar needs is only known now.
+        if shape.has_bar
+            && GetClientRect(shape.handle, &mut inner).is_ok()
+            && inner.right == px[0]
+            && inner.bottom != px[1]
+        {
+            let height = height + px[1] - inner.bottom;
+            let flags = flags | SWP_NOMOVE;
+            let _ = SetWindowPos(shape.handle, None, 0, 0, width, height, flags);
+        }
+    }
+}
+
+/// Whether it has a size of its own, and not that of the screen or none
+pub fn is_restored(window: HWND) -> bool {
+    // SAFETY: only calls
+    unsafe { !IsZoomed(window).as_bool() && !IsIconic(window).as_bool() }
+}
+
+/// The content gets smaller or larger by that.
+pub fn set_bar(window: HWND, bar: Option<HMENU>) {
+    // SAFETY: the menu is ours, and stays for as long as the window has it.
+    if let Err(e) = unsafe { SetMenu(window, bar) } {
+        eprintln!("Windows can’t give a window its menus: {e}");
     }
 }
 

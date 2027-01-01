@@ -69,7 +69,8 @@ pub fn draw(d: &mut Drawing) {
     let is_heading = d.props.has("heading");
     let can_close = can_close(d.props);
     let state = state(d);
-    if !is_heading || can_close {
+    // There is nothing behind the others, although some themes draw something then.
+    if state != NORMAL && (!is_heading || can_close) {
         d.part(Class::TreeView, (ROW, state), [0, 0, width, height]);
     }
     let [ink, faint, accent] = inks(d, state);

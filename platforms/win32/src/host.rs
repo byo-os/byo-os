@@ -26,12 +26,13 @@ use crate::draw::{Painter, WHITE};
 use crate::gpu::{Gpu, Shown};
 use crate::hint::Hint;
 use crate::input::Pointers;
+use crate::menus::Menus;
 use crate::scene::{Scene, is_dark};
 use crate::shot::Shot;
 use crate::text::Fonts;
 use crate::theme::{Theme, font_family, system, wide};
 use crate::widgets::{Around, Said, Sizes, Widgets};
-use crate::window::{self, Told, Window};
+use crate::window::{self, Shape, Told, Window};
 use crate::{access, ime, messages, surroundings, widgets};
 
 /// The engine has something to say.
@@ -58,19 +59,21 @@ pub struct Host {
     pub state: RefCell<State>,
     inputs: RefCell<Vec<Input>>,
     /// The window that only gets messages
-    hub: HWND,
+    pub hub: HWND,
     is_stepping: Cell<bool>,
     is_moving: Cell<bool>,
     /// Someone moves a window or has a menu open, so Windows has its own loop.
     pub is_modal: Cell<bool>,
     /// The `select` whose menu is open
     pub menu: Cell<Option<NodeId>>,
+    /// Those that the engine has, and the bars of windows
+    pub menus: Menus,
     /// An input method has unfinished text.
     pub is_composing: Cell<bool>,
     /// Keys that the engine had no use for
     keys: RefCell<Vec<KeyLeft>>,
     /// Each `select` that has to open. They wait until the engine is done, as an open menu keeps everything else waiting.
-    menus: RefCell<Vec<NodeId>>,
+    selects: RefCell<Vec<NodeId>>,
     /// A `WAKE` is on its way.
     is_woken: Arc<AtomicBool>,
 }
@@ -135,6 +138,7 @@ pub fn run() -> Result<()> {
     let theme = Rc::new(Theme::default());
     let mut types = vec!["window".to_owned()];
     types.extend(widgets::types(&theme));
+    types.extend(["menu", "menu-bar"].map(str::to_owned));
     let mut engine = Engine::new(Options {
         input: Box::new(std::io::stdin()),
         output: Box::new(std::io::stdout()),
@@ -175,7 +179,8 @@ pub fn run() -> Result<()> {
         menu: Cell::new(None),
         is_composing: Cell::new(false),
         keys: RefCell::default(),
-        menus: RefCell::default(),
+        menus: Menus::default(),
+        selects: RefCell::default(),
         is_woken,
     });
     HOST.with(|cell| {
@@ -262,10 +267,18 @@ impl Host {
             }
             self.is_moving.set(news.is_moving);
             self.keys.borrow_mut().append(&mut news.keys);
+            let is_dark = news.is_dark;
+            let (menus, gone) = (
+                std::mem::take(&mut news.menus),
+                std::mem::take(&mut news.menus_gone),
+            );
+            // Before the windows, as their frames depend on whether they have a menu bar.
+            let bars = self.take_menus(menus, gone);
             let deeds = self.state.borrow_mut().take(news);
             for deed in deeds {
                 self.perform(deed);
             }
+            self.show_menus(bars, is_dark);
             is_paced = self.paint(self.is_moving.get());
             self.finish();
             if self.inputs.borrow().is_empty() {
@@ -287,9 +300,9 @@ impl Host {
         for key in &keys {
             self.key_left(key);
         }
-        let menus = std::mem::take(&mut *self.menus.borrow_mut());
-        if self.menu.get().is_none()
-            && let Some(node) = menus.last()
+        let selects = std::mem::take(&mut *self.selects.borrow_mut());
+        if !self.has_open_menu()
+            && let Some(node) = selects.last()
         {
             messages::menu(self, *node);
         }
@@ -304,6 +317,9 @@ impl Host {
                 if let Some(window) = window {
                     // First, so that Windows goes back to the owner, not to another program.
                     self.enable();
+                    if self.menus.window_closes(id, window.bar) {
+                        self.is_modal.set(false);
+                    }
                     // SAFETY: only a call
                     let _ = unsafe { DestroyWindow(window.handle) };
                 }
@@ -351,11 +367,50 @@ impl Host {
             window.and_then(|w| std::mem::replace(&mut w.before, new))
         };
         match (is_on, new, before) {
-            (true, Some((_, style)), _) => window::cover_screen(handle, style),
-            (false, _, Some(before)) => window::leave_screen(handle, &before),
+            (true, Some((_, style)), _) => {
+                window::cover_screen(handle, style);
+                self.put_bar(id);
+            }
+            (false, _, Some(before)) => {
+                // First, so that there is space for it in the size that comes back.
+                self.put_bar(id);
+                window::leave_screen(handle, &before);
+            }
             _ => {}
         }
         self.sized(id);
+    }
+
+    /// Give a window its menu bar, or take it away. Says whether it has one now.
+    fn put_bar(&self, id: NodeId) -> bool {
+        let bar = self.menus.bar(id);
+        let (handle, bar, before) = {
+            let mut state = self.state.borrow_mut();
+            let Some(window) = state.windows.get_mut(&id) else {
+                return false;
+            };
+            let has_place = window.frame == window::Frame::System && window.before.is_none();
+            let bar = bar.filter(|_| has_place);
+            // It has to be known first, as Windows asks for the sizes at once.
+            (window.handle, bar, std::mem::replace(&mut window.bar, bar))
+        };
+        if bar != before {
+            window::set_bar(handle, bar);
+        }
+        bar.is_some()
+    }
+
+    /// A window has other menus now, and maybe none, or the first ones.
+    pub fn fit_bar(&self, id: NodeId) {
+        let known = {
+            let state = self.state.borrow();
+            state.windows.get(&id).map(|w| w.state.clone())
+        };
+        if let Some(mut state) = known {
+            // The size that the app wanted once doesn't count any more.
+            state.is_new_size = false;
+            self.change(&state, &state);
+        }
     }
 
     fn make(&self, said: WindowState) {
@@ -378,7 +433,8 @@ impl Host {
         let size = said.size;
         let new = Window {
             handle,
-            frame: window::Frame::of(&said),
+            frame: window::Frame::of(&said, self.menus.bar(id).is_some()),
+            bar: None,
             state: said,
             size: [0; 2],
             scale: window::scale_of(handle),
@@ -398,6 +454,10 @@ impl Host {
             ime::is_wanted(&state.typing)
         };
         ime::allow(handle, has_ime);
+        let shape = Shape {
+            has_bar: self.put_bar(id),
+            ..shape
+        };
         window::set_frame(shape);
         window::set_size(shape, size, owner);
         self.sized(id);
@@ -405,18 +465,21 @@ impl Host {
     }
 
     fn change(&self, before: &WindowState, now: &WindowState) {
-        let (shape, is_shown) = {
+        let has_bar = self.menus.bar(now.id).is_some();
+        let (old, shape, size, is_shown) = {
             let mut state = self.state.borrow_mut();
             let Some(window) = state.windows.get_mut(&now.id) else {
                 return;
             };
-            window.frame = window::Frame::of(now);
-            (window.shape(), window.is_shown)
+            let old = window.shape();
+            window.frame = window::Frame::of(now, has_bar);
+            let size = window.size.map(|v| v as f32 / window.scale);
+            (old, window.shape(), size, window.is_shown)
         };
         if before.title != now.title {
             window::set_title(shape.handle, &now.title);
         }
-        let has_other_frame = before.decorations != now.decorations;
+        let has_other_frame = before.decorations != now.decorations || old.frame != shape.frame;
         if before.is_resizable != now.is_resizable
             || before.can_minimize != now.can_minimize
             || before.parent != now.parent
@@ -435,11 +498,22 @@ impl Host {
             }
             window::set_frame(shape);
         }
+        let shape = Shape {
+            has_bar: self.put_bar(now.id),
+            ..shape
+        };
         if now.is_new_size && !shape.is_fullscreen {
             // Nobody has seen it yet, so it is still put in the middle.
             let owner = now.parent.filter(|_| !is_shown);
             let owner = owner.and_then(|id| self.handle(id));
             window::set_size(shape, now.size, owner);
+        } else if shape.has_bar != old.has_bar
+            && !shape.is_fullscreen
+            && size[0] > 0.0
+            && window::is_restored(shape.handle)
+        {
+            // The window makes space for the bar, not the content.
+            window::set_size(shape, size, None);
         }
         self.sized(now.id);
         self.enable();
@@ -703,7 +777,7 @@ impl Host {
                     event: event.to_owned(),
                     props,
                 }),
-                Said::Menu(node) => self.menus.borrow_mut().push(node),
+                Said::Menu(node) => self.selects.borrow_mut().push(node),
             }
         }
         self.soon();

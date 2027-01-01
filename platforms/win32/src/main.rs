@@ -29,6 +29,8 @@ mod ime;
 #[cfg(windows)]
 mod input;
 #[cfg(windows)]
+mod menus;
+#[cfg(windows)]
 mod messages;
 #[cfg(windows)]
 mod scene;

@@ -14,6 +14,7 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 
 use crate::host::Host;
 use crate::keys;
+use crate::menus;
 use crate::widgets::{Props, is_container};
 
 #[derive(Default)]
@@ -26,6 +27,16 @@ pub struct Pointers {
     half: Option<u16>,
     /// Windows says when the pointer leaves.
     is_followed: bool,
+    /// Alt, if it was pressed without anything else
+    alt: Option<Alt>,
+}
+
+/// It goes to the menu bar once both are so.
+#[derive(Default)]
+struct Alt {
+    /// The engine had no use for it.
+    is_left: bool,
+    is_released: bool,
 }
 
 /// One that the engine knows to be down
@@ -46,17 +57,17 @@ struct Finger {
 /// A finger that goes further than this scrolls, and presses nothing.
 const SLOP: f32 = 10.0;
 
-fn low(value: isize) -> i32 {
+pub fn low(value: isize) -> i32 {
     i32::from(value as i16)
 }
 
-fn high(value: isize) -> i32 {
+pub fn high(value: isize) -> i32 {
     i32::from((value >> 16) as i16)
 }
 
 impl Host {
     /// In logical pixels
-    fn logical(&self, window: NodeId, x: i32, y: i32) -> (f32, f32) {
+    pub fn logical(&self, window: NodeId, x: i32, y: i32) -> (f32, f32) {
         let state = self.state.borrow();
         let scale = state.windows.get(&window).map_or(1.0, |w| w.scale);
         (x as f32 / scale, y as f32 / scale)
@@ -176,7 +187,11 @@ impl Host {
         self.finish_composing(handle);
         // SAFETY: only a call
         unsafe { SetCapture(handle) };
-        self.state.borrow_mut().hint.over(None);
+        {
+            let mut state = self.state.borrow_mut();
+            state.hint.over(None);
+            state.pointers.alt = None;
+        }
         self.hint();
         if let Some(id) = self.widget_at(window, at) {
             if button == "left" {
@@ -241,6 +256,17 @@ impl Host {
         let before = down.len();
         down.retain(|known| *known != button);
         down.len() < before
+    }
+
+    /// A menu had the pointer, so Windows may not say any more when it leaves.
+    pub fn pointer_back(&self, window: NodeId, handle: HWND) {
+        self.state.borrow_mut().pointers.is_followed = false;
+        let mut at = POINT::default();
+        // SAFETY: the structure is ours.
+        let is_here = unsafe { GetCursorPos(&mut at).is_ok() && WindowFromPoint(at) == handle };
+        if !is_here {
+            self.left(window);
+        }
     }
 
     /// Something else has the pointer now, such as a menu, or the frame of the window.
@@ -428,6 +454,7 @@ impl Host {
         };
         // Enter and Tab are no text here.
         let text = text.filter(|_| keys::named(vk.0).is_none());
+        self.watch_alt(&key, down);
         if !self.hold(vk, &key, code, down) {
             return true;
         }
@@ -440,6 +467,36 @@ impl Host {
             repeat: down && l.0 & 1 << 30 != 0,
         });
         true
+    }
+
+    /// Look whether it is Alt without anything else.
+    fn watch_alt(&self, key: &str, down: bool) {
+        {
+            let pointers = &mut self.state.borrow_mut().pointers;
+            match (key == "Alt", down) {
+                (true, true) if pointers.keys.is_empty() => pointers.alt = Some(Alt::default()),
+                (true, false) => {
+                    if let Some(alt) = &mut pointers.alt {
+                        alt.is_released = true;
+                    }
+                }
+                (false, true) => pointers.alt = None,
+                _ => {}
+            }
+        }
+        self.use_alt();
+    }
+
+    /// The engine may say that it has no use for it before or after it is released.
+    fn use_alt(&self) {
+        let is_ready = {
+            let pointers = &mut self.state.borrow_mut().pointers;
+            let is_ready = |alt: &mut Alt| alt.is_left && alt.is_released;
+            pointers.alt.take_if(is_ready).is_some()
+        };
+        if is_ready && has_bar() {
+            command(SC_KEYMENU, 0);
+        }
     }
 
     /// Remember which keys are down. Says whether the engine has to hear about it.
@@ -471,7 +528,9 @@ impl Host {
 
     /// The window has lost the focus. The engine lets go of its keys by itself.
     pub fn forget_keys(&self) {
-        self.state.borrow_mut().pointers.keys.clear();
+        let pointers = &mut self.state.borrow_mut().pointers;
+        pointers.keys.clear();
+        pointers.alt = None;
     }
 
     /// A menu has kept the release of keys that have opened it.
@@ -503,22 +562,17 @@ impl Host {
         if key.repeat || key.ctrl || key.meta {
             return;
         }
-        let command = match key.key.as_str() {
-            "F4" if key.alt => Some((SC_CLOSE, 0)),
-            " " if key.alt => Some((SC_KEYMENU, b' ')),
-            _ => None,
-        };
-        if let Some((command, letter)) = command {
-            let (command, letter) = (WPARAM(command as usize), LPARAM(isize::from(letter)));
-            // `DefWindowProc` does the rest, as if it had got the key.
-            // SAFETY: only calls
-            unsafe {
-                let window = GetFocus();
-                if !window.is_invalid() {
-                    let _ = PostMessageW(Some(window), WM_SYSCOMMAND, command, letter);
+        match key.key.as_str() {
+            "F4" if key.alt => return command(SC_CLOSE, 0),
+            " " if key.alt => return command(SC_KEYMENU, b' '),
+            "F10" if !key.alt && !key.shift && has_bar() => return command(SC_KEYMENU, 0),
+            "Alt" => {
+                if let Some(alt) = &mut self.state.borrow_mut().pointers.alt {
+                    alt.is_left = true;
                 }
+                return self.use_alt();
             }
-            return;
+            _ => {}
         }
         let opens = match key.key.as_str() {
             "ArrowDown" | "ArrowUp" => true,
@@ -561,6 +615,24 @@ impl Host {
                 down,
                 repeat: false,
             });
+        }
+    }
+}
+
+/// Whether the window that someone uses has a menu bar
+fn has_bar() -> bool {
+    // SAFETY: only a call
+    menus::has_bar(unsafe { GetFocus() })
+}
+
+/// `DefWindowProc` does the rest, as if it had got the key.
+fn command(command: u32, letter: u8) {
+    let (command, letter) = (WPARAM(command as usize), LPARAM(isize::from(letter)));
+    // SAFETY: only calls
+    unsafe {
+        let window = GetFocus();
+        if !window.is_invalid() {
+            let _ = PostMessageW(Some(window), WM_SYSCOMMAND, command, letter);
         }
     }
 }
