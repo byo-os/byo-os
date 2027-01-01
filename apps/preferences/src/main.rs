@@ -689,7 +689,7 @@ impl App {
                     keys::draw(&self.keys.props, page);
                 }
             }
-            pages::SCREEN_KEYS => screen_keys::draw(&self.settings, page),
+            pages::SCREEN_KEYS => screen_keys::draw(&self.settings, &self.typing, page),
             pages::INPUT => {
                 self.typing.draw(page);
                 self.components.draw_used("Keyboard", page);

@@ -1,7 +1,7 @@
 //! Where the keys of a computer keyboard are, with the proportions of a Mac: rows are 14½ keys wide, all gaps are the same, and
 //! the arrows are at the end of the last row. Panels on a desktop and large touchscreens have them.
 
-use crate::board::Rect;
+use crate::board::{Arm, Rect};
 use crate::full::{CODES, Form, Full};
 use crate::mods::Mod;
 
@@ -48,6 +48,7 @@ pub struct Key {
     pub act: Act,
     pub label: &'static str,
     pub at: Rect,
+    pub arm: Option<Arm>,
 }
 
 #[derive(Clone, Copy)]
@@ -85,6 +86,7 @@ impl Rows {
             code,
             act,
             label,
+            arm: None,
             at: Rect {
                 x: self.x + gap,
                 y: self.y + gap,
@@ -102,6 +104,20 @@ impl Rows {
             key.at.y -= rows_up * high;
             key.at.h += (rows_up + rows_down) * high;
         }
+    }
+
+    /// The last one, which came from the row above, goes on there up to the key before it, so that it looks like an L.
+    fn reach(&mut self, before: &str) {
+        let gap = 2.0 * (self.unit * GAP).max(1.5);
+        let before = self.keys.iter().find(|k| k.code == before).map(|k| k.at);
+        let (Some(before), Some(key)) = (before, self.keys.last_mut()) else {
+            return;
+        };
+        let wide = key.at.x - gap - before.x - before.w;
+        key.arm = (wide > 2.0).then_some(Arm {
+            wide,
+            high: before.h,
+        });
     }
 
     fn named(&mut self, units: f64, code: &'static str, label: &'static str) {
@@ -291,6 +307,7 @@ impl Shape {
         rows.named(self.rest(rows), "Enter", "↩");
         if has_high_enter {
             rows.stretch(1.0, 0.0);
+            rows.reach("BracketRight");
         }
         let keys = [
             ("Numpad4", '4', "4"),
@@ -475,6 +492,8 @@ mod tests {
                     .filter(|k| k.at.x < end && k.at.x + k.at.w > end);
                 let rows = 5 + usize::from(is_mac);
                 let high = usize::from(shape.full.form.has_high_enter());
+                let enter = keys.iter().find(|k| k.code == "Enter").unwrap();
+                assert_eq!(enter.arm.is_some(), high == 1, "{name}");
                 assert_eq!(ends.count(), rows - high, "{name}");
             }
         }

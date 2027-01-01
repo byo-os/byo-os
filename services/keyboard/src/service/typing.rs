@@ -35,7 +35,13 @@ impl Service {
             props.push(val("code", &*sign.code));
         }
         let is_named = sign.text.is_empty() && !matches!(key, "Backspace" | "Delete");
-        let has_shift = sign.has_shift || (is_named || is_command) && self.holds_shift();
+        let moves = ["Arrow", "Page", "Home", "End"]
+            .iter()
+            .any(|k| key.starts_with(k));
+        // Small keyboards have no Caps Lock: pressed twice, Shift stays, and selects with arrows, too.
+        let stays = self.shift == Shift::Locked && !self.board.is_large;
+        let has_shift =
+            sign.has_shift || (is_named || is_command) && self.holds_shift() || moves && stays;
         flag_if(&mut props, "mod-shift", has_shift);
         self.mods.flags(&mut props);
         let mut down = props.clone();

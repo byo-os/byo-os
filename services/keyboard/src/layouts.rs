@@ -205,6 +205,51 @@ pub const ARRANGEMENTS: [(&str, &str, &[&str]); 7] = [
     ("bepo", "BÉPO", &["bépoèvdljzw", "auiectsrnm", "àyxkqghfç"]),
 ];
 
+/// What the usual places of the letters of a language are called, where they have a name
+#[allow(dead_code, reason = "only the settings show it")]
+pub fn usual_name(id: &str) -> Option<&'static str> {
+    let first = find(id)?.rows.first()?;
+    Some(match id {
+        "pt-br" => "ABNT2",
+        "tr" => "Turkish Q",
+        "bg" => "BDS",
+        "bg-phonetic" => "Phonetic",
+        "he" => "SI 1452",
+        _ if first.starts_with("qwerty") => "QWERTY",
+        _ if first.starts_with("qwertz") => "QWERTZ",
+        _ if first.starts_with("azerty") => "AZERTY",
+        _ if first.starts_with("йцукен") => "ЙЦУКЕН",
+        _ => return None,
+    })
+}
+
+/// The arrangements that differ from the usual one of a language, and what they are called next to that
+#[allow(dead_code, reason = "only the settings show it")]
+pub fn others(id: &str) -> Vec<(&'static str, String)> {
+    let Some(usual) = find(id).filter(|l| l.has_latin()) else {
+        return Vec::new();
+    };
+    let name_of = |(other, name, _): &(&'static str, &str, _)| {
+        let layout = find(&format!("{id}+{other}"))?;
+        if (layout.rows, layout.table) == (usual.rows, usual.table) {
+            return None;
+        }
+        let whose = match *other {
+            "qwerty" => "US",
+            "qwertz" => "German",
+            "azerty" => "French",
+            _ => "",
+        };
+        let is_same = usual_name(id) == Some(*name) && !whose.is_empty();
+        let name = match is_same {
+            true => format!("{name} ({whose})"),
+            false => (*name).to_owned(),
+        };
+        Some((*other, name))
+    };
+    ARRANGEMENTS.iter().filter_map(name_of).collect()
+}
+
 /// All of them, first those without another arrangement
 pub static LAYOUTS: LazyLock<Vec<Layout>> = LazyLock::new(|| {
     let own = |text: String| &*Box::leak(text.into_boxed_str());
@@ -690,6 +735,22 @@ mod tests {
                 let has = |c| dvorak.variants(c).contains(&letter);
                 assert!(('a'..='z').any(has), "{} {letter}", language.id);
             }
+        }
+    }
+
+    #[test]
+    fn arrangements_have_names_of_their_own() {
+        assert_eq!(usual_name("pt-br"), Some("ABNT2"));
+        assert_eq!((usual_name("de"), usual_name("th")), (Some("QWERTZ"), None));
+        assert!(!others("en").iter().any(|o| o.0 == "qwerty"));
+        assert!(others("da").contains(&("qwerty", "QWERTY (US)".to_owned())));
+        for language in languages().iter().filter(|l| l.has_latin()) {
+            let mut names: Vec<_> = others(language.id).into_iter().map(|o| o.1).collect();
+            names.push(usual_name(language.id).expect(language.id).to_owned());
+            let count = names.len();
+            names.sort();
+            names.dedup();
+            assert_eq!(names.len(), count, "{} {names:?}", language.id);
         }
     }
 

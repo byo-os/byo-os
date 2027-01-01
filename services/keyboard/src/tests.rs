@@ -659,6 +659,34 @@ impl<F: Fn() -> String> Test<F> {
 }
 
 #[test]
+fn shift_that_stays_selects_with_arrows() {
+    // On a phone, where nothing else is Shift, and on the large keys, where Caps Lock isn't
+    let mut t = start();
+    t.focus("");
+    t.set("arrows", "true");
+    t.tap("shift");
+    t.tap("shift");
+    for _ in 0..2 {
+        has(&t.tap("left"), "key=ArrowLeft code=ArrowLeft mod-shift");
+    }
+    t.tap("shift");
+    lacks(&t.tap("left"), "mod-shift");
+    let (mut t, _) = start_desk();
+    t.focus("");
+    t.hit("ShiftLeft");
+    t.hit("ShiftLeft");
+    for _ in 0..2 {
+        has(
+            &t.hit("ArrowLeft"),
+            "key=ArrowLeft code=ArrowLeft mod-shift",
+        );
+    }
+    t.hit("ShiftLeft");
+    t.hit("CapsLock");
+    lacks(&t.hit("ArrowLeft"), "mod-shift");
+}
+
+#[test]
 fn a_panel_with_all_keys() {
     let (mut t, out) = start_desk();
     has(&out, "+floating-panel keys-panel title=Keyboard width=660");

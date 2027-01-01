@@ -13,7 +13,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page as Out, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
 
-use crate::board::Rect;
+use crate::board::{Arm, Rect};
 use crate::full::{self, Level};
 use crate::large::{Act, Extra, Key, Shape};
 use crate::layouts::{self, Layout, Script};
@@ -447,7 +447,9 @@ impl Desk {
             (PAD, "pointerdown") => {
                 let (x, y) = (of("x"), of("y"));
                 let keys = self.keys(around);
-                let key = keys.iter().find(|k| k.at.distance(x, y) < 3.0);
+                let key = keys
+                    .iter()
+                    .find(|k| Arm::has(k.arm, k.at, x, y) || k.at.distance(x, y) < 3.0);
                 // Next to the keys, the panel can be moved.
                 let Some(key) = key.filter(|_| is_primary) else {
                     done.handled = !is_primary || self.spot != Spot::Floating;
@@ -567,11 +569,25 @@ impl Desk {
         };
         let Rect { x, y, w, h } = key.at;
         Part::new("view", format!("desk-key-{}", key.code), |id, page| {
+            if let Some(arm) = key.arm {
+                let skin = format!("skin-keyboard-key{look}");
+                return crate::draw::high_key(id, (key.at, arm), &skin, page, |page| {
+                    let class = format!("text-[{size:.0}px] {color} whitespace-nowrap select-none");
+                    page.text(&format!("{id}-text"), &label, &class);
+                });
+            }
             let class = format!(
                 "absolute left-[{x:.1}px] top-[{y:.1}px] w-[{w:.1}px] h-[{h:.1}px] flex-row items-center \
                  justify-center overflow-clip pointer-events-none skin-keyboard-key{look}"
             );
             page.view(id, &class, |page| {
+                if let Act::Mod(one) = key.act
+                    && self.is_mac
+                    && let Some(word) = crate::draw::word_of(one, key.at)
+                {
+                    let is_right = key.code.ends_with("Right");
+                    return crate::draw::sign_and_word(id, &label, word, is_right, color, page);
+                }
                 if !label.is_empty() {
                     let class = format!("text-[{size:.0}px] {color} whitespace-nowrap select-none");
                     page.text(&format!("{id}-text"), &label, &class);

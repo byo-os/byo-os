@@ -325,6 +325,31 @@ pub struct Key {
     pub other: String,
     /// The half for the other hand has it, but nobody sees it here.
     pub is_hidden: bool,
+    pub arm: Option<Arm>,
+}
+
+/// What a high Enter key has in the upper row besides the rest of it: how far that goes to the left, and how high it is
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Arm {
+    pub wide: f64,
+    pub high: f64,
+}
+
+impl Arm {
+    /// All that the key `at` has in the upper row
+    pub fn row(self, at: Rect) -> Rect {
+        Rect {
+            x: at.x - self.wide,
+            y: at.y,
+            w: at.w + self.wide,
+            h: self.high,
+        }
+    }
+
+    /// Whether a place is in it, or closer to it than to the next key
+    pub fn has(arm: Option<Self>, at: Rect, x: f64, y: f64) -> bool {
+        arm.is_some_and(|arm| arm.row(at).distance(x, y) < 2.0)
+    }
 }
 
 /// Where the keys are
@@ -512,6 +537,15 @@ impl Key {
             label: "",
             other: String::new(),
             is_hidden: false,
+            arm: None,
+        }
+    }
+
+    /// See [`Rect::beside`]
+    fn beside(&self, x: f64, y: f64) -> (f64, f64) {
+        match Arm::has(self.arm, self.at, x, y) {
+            true => (0.0, 0.0),
+            false => self.at.beside(x, y),
         }
     }
 }
@@ -823,7 +857,7 @@ impl Wants {
                 code => code,
             };
             let mut made = Key::new(id.to_owned(), act, at);
-            (made.label, made.other) = (key.label, other);
+            (made.label, made.other, made.arm) = (key.label, other, key.arm);
             rows.keys.push(made);
         }
         Made {
@@ -973,6 +1007,10 @@ impl Board {
     fn split(&mut self, wants: &Wants) {
         let (middle, apart) = (self.width / 2.0, wants.screen.0 - self.width);
         let unit = (self.width - 2.0 * SIDE) / 10.0;
+        // How wide a half is, with space for the letters of the other one
+        let wide = middle + 1.1 * unit;
+        let space = self.keys.iter().find(|k| matches!(k.act, Act::Space));
+        let bottom = space.map(|k| k.at.y);
         let mut all: Vec<Key> = Vec::new();
         for mut key in std::mem::take(&mut self.keys) {
             let (start, end) = (key.at.x, key.at.x + key.at.w);
@@ -983,15 +1021,20 @@ impl Board {
             if is_wide && matches!(key.act, Act::Space | Act::Word(_)) {
                 // Each thumb has one of its own.
                 let mut other = key.clone();
-                key.at.w = middle - start - GAP.0;
-                other.at.x = middle + GAP.0 + apart;
-                other.at.w = end - middle - GAP.0;
+                // The space bar goes up to the edge, as there is nothing else.
+                let inner = match key.act {
+                    Act::Space => wide - SIDE - GAP.0,
+                    _ => middle - GAP.0,
+                };
+                key.at.w = inner - start;
+                other.at.x = self.width - inner + apart;
+                other.at.w = end + apart - other.at.x;
                 other.id += "-2";
                 all.extend([key, other]);
                 continue;
             }
             let is_close = (center - middle).abs() < 1.3 * unit;
-            if is_letter && is_close {
+            if is_letter && is_close && Some(key.at.y) != bottom {
                 let mut other = key.clone();
                 other.at.x += if is_right { 0.0 } else { apart };
                 other.id += "-2";
@@ -1005,7 +1048,6 @@ impl Board {
         }
         self.keys = all;
         self.width = wants.screen.0;
-        let wide = middle + 1.1 * unit;
         let pane = |x| Pane {
             at: Rect {
                 x,
@@ -1149,7 +1191,7 @@ impl Board {
         let in_rows = |k: &&Key| k.at.y < self.rows_end && !is_move(k);
         let closest = |is_wanted: &dyn Fn(&&Key) -> bool| {
             let keys = self.keys.iter().filter(|k| is_wanted(k));
-            let keys = keys.map(|k| (k.at.beside(x, y), k));
+            let keys = keys.map(|k| (k.beside(x, y), k));
             let found = keys.min_by(|(a, _), (b, _)| a.0.total_cmp(&b.0).then(a.1.total_cmp(&b.1)));
             found.map(|(_, k)| (k.at.distance(x, y), k))
         };
@@ -1353,7 +1395,6 @@ fn add_bottom(wants: &Wants, other: Page, rows: &mut Rows) {
         _ if is_wide => vec![sign(1.0, ","), sign(1.0, ".")],
         _ => Vec::new(),
     };
-    end.push(Cell(if few { 1.7 } else { 2.2 }, "return", Act::Return));
     if few {
         for (id, name) in [
             ("left", "ArrowLeft"),
@@ -1363,6 +1404,8 @@ fn add_bottom(wants: &Wants, other: Page, rows: &mut Rows) {
             end.push(Cell(0.95, id, Act::Named(name)));
         }
     }
+    // In the corner, whatever else there is, as people press it without looking
+    end.push(Cell(if few { 1.9 } else { 2.2 }, "return", Act::Return));
     let taken: f64 = start.iter().chain(&end).map(|c| c.0).sum();
     start.push(Cell(10.0 - taken, "space", Act::Space));
     start.extend(end);
@@ -1453,6 +1496,27 @@ pub mod tests {
             has_stickers: false,
             is_mac: true,
             is_calculator: false,
+        }
+    }
+
+    #[test]
+    fn both_space_bars_go_up_to_the_edges_of_the_halves() {
+        let mut wants = wants(1180.0, "en");
+        for screen in [(1180.0, 820.0), (844.0, 390.0)] {
+            (wants.spot, wants.screen, wants.is_phone) = (Spot::Split, screen, screen.1 < 500.0);
+            let board = Board::new(&wants);
+            let [left, right] = &board.panes[..] else {
+                panic!("there are two halves");
+            };
+            let key = |id: &str| board.keys.iter().find(|k| k.id == id).unwrap();
+            let (one, other, first) = (key("space"), key("space-2"), key("other"));
+            let edge = first.at.x - left.at.x;
+            let gap = left.at.x + left.at.w - (one.at.x + one.at.w);
+            assert!((gap - edge).abs() < 0.1, "{gap} {edge}");
+            assert!((other.at.x - right.at.x - edge).abs() < 0.1);
+            // Nothing that one doesn't see is there, too.
+            let hidden = board.keys.iter().filter(|k| k.is_hidden);
+            assert!(hidden.clone().count() > 3 && hidden.clone().all(|k| k.at.y < one.at.y));
         }
     }
 

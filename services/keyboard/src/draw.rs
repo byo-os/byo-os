@@ -5,7 +5,7 @@ use byo_kit::motion::FIRM;
 use byo_kit::out::{clean, flag, val};
 use byo_kit::page::{Page as Out, Part};
 
-use crate::board::{Act, Board, Enter, Key, Page, Pane, Rect, SIDEWAYS, Spot};
+use crate::board::{Act, Arm, Board, Enter, Key, Page, Pane, Rect, SIDEWAYS, Spot};
 use crate::mods::{Held, Mod, Mods};
 use crate::track;
 
@@ -159,7 +159,10 @@ pub fn within(at: Rect) -> String {
 /// The name of an icon, and what is shown if the computer doesn't have it
 struct Symbol(&'static str, &'static str);
 
-/// Only what isn't about typing has an icon, as these can have any color.
+/// Symbols in the color of the text, as what is on the other keys, whatever people have chosen elsewhere
+const ONE_COLOR: &str = "NudgeMonochrome";
+
+/// Only what isn't about typing has an icon.
 fn symbol_of(act: &Act) -> Option<Symbol> {
     Some(match act {
         Act::Globe => Symbol("sf:globe", "🌐"),
@@ -204,6 +207,128 @@ fn name_of(act: &Act, is_mac: bool) -> &'static str {
         _ => ("", ""),
     };
     if is_mac { mac } else { pc }
+}
+
+/// Between the words on keys and the edge
+const WORD_EDGE: f64 = 6.0;
+
+/// The word below the symbol of a key, as on a Mac, and how large it can be. `None` if there isn't enough space for it.
+pub fn word_of(one: Mod, at: Rect) -> Option<(&'static str, f64)> {
+    const LARGEST: f64 = 11.0;
+    const SMALLEST: f64 = 8.0;
+    /// How wide a letter is, compared with the size of the font
+    const LETTER: f64 = 0.6;
+    let word = match one {
+        Mod::Ctrl => "control",
+        Mod::Alt | Mod::Third => "option",
+        Mod::Meta => "command",
+        Mod::Shift => return None,
+    };
+    let space = at.w - 2.0 * WORD_EDGE;
+    let size = (space / (word.len() as f64 * LETTER)).min(LARGEST).floor();
+    (size >= SMALLEST && at.h >= 38.0).then_some((word, size))
+}
+
+/// How large a word can be in a key that is so wide
+fn size_in(word: &str, width: f64) -> f64 {
+    const LETTER: f64 = 0.55;
+    const SIDES: f64 = 8.0;
+    let size = (width - SIDES) / (word.chars().count().max(1) as f64 * LETTER);
+    size.floor().clamp(9.0, 16.0)
+}
+
+/// A key that looks like an L upside down. The compositor only has rectangles, so there are four, which each show the edges
+/// that they have in common with the whole.
+pub fn high_key(
+    id: &str,
+    (at, arm): (Rect, Arm),
+    skin: &str,
+    page: &mut Out,
+    content: impl FnOnce(&mut Out),
+) {
+    /// The line around a key, which goes on around the inner corner
+    const LINE: f64 = 1.0;
+    /// The lower corner at the left has to fit in.
+    const EDGE_OF_ARM: f64 = 10.0;
+    /// For shadows
+    const AROUND: f64 = 2.0;
+    let row = arm.row(at);
+    // All are as seen from the upper left corner of the whole.
+    let (inner, wide, high) = (arm.wide + LINE, row.w, at.h);
+    let rect = |x, y, w, h| Rect { x, y, w, h };
+    let whole = rect(0.0, 0.0, wide, high);
+    let upper = rect(0.0, 0.0, wide, arm.high);
+    let lower = rect(arm.wide, 0.0, at.w, high);
+    // Its lower edge belongs to another one, so that colors that change from the top to the bottom look like those next to it.
+    let edge = arm.high - EDGE_OF_ARM;
+    let left = rect(-AROUND, -AROUND, inner + AROUND, edge + AROUND);
+    let under = rect(
+        -AROUND,
+        edge - LINE,
+        inner + AROUND,
+        EDGE_OF_ARM + LINE + AROUND,
+    );
+    let corner = rect(inner, -AROUND, at.w - LINE + AROUND, arm.high + AROUND);
+    let below = rect(
+        // It begins below the one above it, as `under` does, so that there is no line between them.
+        arm.wide - AROUND,
+        arm.high - LINE,
+        at.w + 2.0 * AROUND,
+        high - arm.high + LINE + AROUND,
+    );
+    let place = Rect {
+        w: wide,
+        h: high,
+        ..row
+    };
+    let class = format!("{} pointer-events-none", within(place));
+    page.view(id, &class, |page| {
+        let mut content = Some(content);
+        for (name, seen, shape) in [
+            ("under", under, upper),
+            ("left", left, whole),
+            ("below", below, lower),
+            ("corner", corner, whole),
+        ] {
+            let class = format!("{} overflow-clip", within(seen));
+            page.view(&format!("{id}-{name}"), &class, |page| {
+                let (x, y) = (shape.x - seen.x, shape.y - seen.y);
+                let class = format!("{} {skin}", within(Rect { x, y, ..shape }));
+                page.view(&format!("{id}-{name}-in"), &class, |page| {
+                    if name != "corner" {
+                        return;
+                    }
+                    // What is on it is in the upper row, as on a real one.
+                    let class = "absolute right-0 top-0 flex-row items-center justify-center";
+                    let class = format!("{class} w-[{:.1}px] h-[{:.1}px]", at.w, arm.high);
+                    page.view(&format!("{id}-on"), &class, |page| {
+                        content.take().into_iter().for_each(|content| content(page));
+                    });
+                });
+            });
+        }
+    });
+}
+
+/// A symbol in the upper corner of a key that is closer to the space bar, with its word below
+pub fn sign_and_word(
+    id: &str,
+    sign: &str,
+    (word, size): (&str, f64),
+    is_right: bool,
+    color: &str,
+    page: &mut Out,
+) {
+    let side = if is_right { "items-start" } else { "items-end" };
+    let class =
+        format!("w-full h-full flex-col justify-between {side} px-[{WORD_EDGE}px] py-[4px]");
+    page.view(&format!("{id}-both"), &class, |page| {
+        let class = format!("{color} whitespace-nowrap select-none");
+        let of_sign = format!("text-[15px] leading-[18px] {class}");
+        page.text(&format!("{id}-text"), sign, &of_sign);
+        let class = format!("text-[{size}px] leading-[14px] {class}");
+        page.text(&format!("{id}-word"), word, &class);
+    });
 }
 
 fn label_of(key: &Key, look: &Look) -> String {
@@ -282,7 +407,7 @@ fn key(key: &Key, look: &Look) -> Part {
         let class = format!(
             "{place} {way} items-center justify-center pointer-events-none {skin}{pressed}"
         );
-        page.view(id, &class, |page| {
+        let on_it = |page: &mut Out| {
             if look.is_moving {
                 return;
             }
@@ -295,6 +420,7 @@ fn key(key: &Key, look: &Look) -> Part {
                 let props = [
                     val("name", name),
                     val("size", if key.is_quiet { "19" } else { "20" }),
+                    val("symbol-theme", ONE_COLOR),
                     val("class", color),
                 ];
                 page.put_with("icon", &format!("{id}-icon"), &props, |page| {
@@ -303,6 +429,13 @@ fn key(key: &Key, look: &Look) -> Part {
                 return;
             }
             let label = label_of(key, look);
+            if let Act::Mod(one) = act
+                && look.is_mac
+                && let Some(word) = word_of(*one, key.at)
+            {
+                let is_right = key.id.ends_with("Right");
+                return sign_and_word(id, &label, word, is_right, "text-fg", page);
+            }
             let count = label.chars().count();
             let is_low = key.at.h < 34.0;
             // Signs of Chinese and Japanese are as wide as they are high.
@@ -324,7 +457,9 @@ fn key(key: &Key, look: &Look) -> Part {
                 Act::Type(_) => "text-[17px] text-fg",
                 Act::Category(_) => "text-[18px] text-fg",
                 Act::Space => "text-[14px] text-fg-muted",
-                Act::Return if look.enter != Enter::Return => "text-[16px] text-on-accent",
+                Act::Return if look.enter != Enter::Return => {
+                    &format!("text-[{}px] text-on-accent", size_in(&label, key.at.w))
+                }
                 Act::Shift | Act::Backspace | Act::Return => "text-[20px] text-fg",
                 Act::Hide => "text-[24px] text-fg-muted",
                 _ => "text-[15px] text-fg",
@@ -338,7 +473,11 @@ fn key(key: &Key, look: &Look) -> Part {
                 let class = format!("{size} whitespace-nowrap select-none");
                 page.text(&format!("{id}-text"), &label, &class);
             }
-        });
+        };
+        match key.arm {
+            Some(arm) => high_key(id, (key.at, arm), &format!("{skin}{pressed}"), page, on_it),
+            None => page.view(id, &class, on_it),
+        }
     })
 }
 
@@ -524,6 +663,12 @@ impl Popup {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn words_fit_in_narrow_keys() {
+        assert_eq!((size_in("Search", 80.0), size_in("Go", 40.0)), (16.0, 16.0));
+        assert_eq!(size_in("Search", 54.0), 13.0);
+    }
     use crate::board::tests::wants;
 
     const SCREEN: (f64, f64) = (390.0, 844.0);

@@ -41,8 +41,9 @@ It is as wide as the screen, but not wider than 760 pixels, in the middle, unles
 
 There is no type of device for tablets. From 700 to 600 pixels on, it has the keys of a computer keyboard: its proportions are those of a Mac
 (`large.rs`), with the same gaps everywhere, and with the rows, signs and dead keys of the chosen layout (`full.rs`, `tables.rs`). Those with one more
-key next to the left Shift, a high return key, or the keys of Japan and Brazil have them where they belong. ⌘, ⌥ and ⌃, or Ctrl, Alt and a
-window, are on the modifiers as `style` in [`key-bindings`](../settings/SETTINGS.md) says. `large-keys` adds `navigation` (arrows, Home and so on) or
+key next to the left Shift, a high return key (an L that `high_key` puts together from rectangles), or the keys of Japan and Brazil have them where they belong. ⌘, ⌥ and ⌃, or Ctrl, Alt and a
+window, are on the modifiers as `style` in [`key-bindings`](../settings/SETTINGS.md) says. Those of a Mac have their names below them if the keys are
+large enough, on the side where the space bar is. `large-keys` adds `navigation` (arrows, Home and so on) or
 `numbers` (these and a number pad), if they fit, and `function-keys` a row with F1 to F12.
 
 ## Where it is
@@ -53,7 +54,7 @@ window, are on the modifiers as `style` in [`key-bindings`](../settings/SETTINGS
 |---|---|
 | `full` | As wide as it gets |
 | `left`, `right` | For one hand: nearer to that side, or a column at that side of a phone on its side |
-| `split` | Two halves at the sides. Each has one more column of the other half, without anything on it, for thumbs that are used to that. From 600 pixels on, they float |
+| `split` | Two halves at the sides. Each has one more column of the other half, without anything on it, for thumbs that are used to that, and a space bar up to its edge. From 600 pixels on, they float |
 | `floating` | A small one, which can be moved at its handle. Where it is then is in `moved` |
 
 One that floats takes no space from windows, and what is between two halves can be touched.
@@ -104,7 +105,7 @@ focus. While a field for passwords has it, the keys here don't look pressed eith
 
 | | |
 |---|---|
-| Shift | Once for one letter, twice for all of them, or held by another finger. Sliding from it to a letter is a capital one |
+| Shift | Once for one letter, twice for all of them, or held by another finger. Twice also selects with arrows and the like. Sliding from it to a letter is a capital one |
 | 123 | Numbers and signs, and from there to symbols. Sliding from it to a sign types that, and comes back. A space or an apostrophe goes back to the letters |
 | Backspace | At once, and again after a moment, faster and faster. With Shift or ⌥, it deletes what is after the caret |
 | Space | Held, it moves the caret: 9 pixels are a character, and 22 a line. The keys have nothing on them then. A tap of a second finger selects the word there, two taps the line, three the paragraph and four everything, and while the second finger stays, moving extends what is selected. With `full-stops`, a second space right after a word makes it a full stop |
@@ -143,7 +144,7 @@ What the keys are depends on the `input-purpose` of the field, or `inputmode` of
 |---|---|
 | `number-row` | Digits above the letters |
 | `modifiers` | Ctrl, Alt and so on above the letters: `auto` (for `terminal` and `code`), `always` or `never`. They stay for the next key, which then does what it does with a real keyboard, as a shortcut, too |
-| `arrows` | Arrows at the bottom, with up and down sharing a key as on a Mac |
+| `arrows` | Arrows between the space bar and the return key, with up and down sharing a key as on a Mac |
 | `writing-tools` | A key for the [writing tools](../assistant/ASSISTANT.md#writing-tools), if a provider was chosen |
 | `trackpad` | A page that moves a pointer on this device. Two fingers scroll |
 | `stickers` | A page with the pictures in `~/.local/share/byo-os/stickers`. They are pasted, and say with `sticker` in the `clipboard` that they are some |
@@ -168,6 +169,9 @@ Korean, Japanese and Chinese come from [`byo-input`](../input/INPUT_METHODS.md),
 they send are the keys of an American keyboard, which its input methods expect. The globe goes through these as well, with `.use`, and follows if
 someone changes them elsewhere. Candidates are above the keys: `candidates=44` in the `reserve` says that there are so many pixels for them, and
 `byo-input` draws them there.
+
+Settings shows all of them as one list, also those that are there because of `auto`, which is what stays in the file while they are the same. The names of
+the usual arrangements, such as ABNT2, are in `usual_name`.
 
 `us-international` is only about real keyboards, and has the same letters here as `abc`: those with accents are there if one holds a key.
 

@@ -359,7 +359,7 @@ pub static SETTINGS: [Setting; 157] = [
     (SPELLING, "spell-add-r", "Spelling languages", "of the dictionary"),
     (SPELLING, "dictionaries-more-r", "Spelling dictionaries", "for the download install languages hunspell"),
     (SCREEN_KEYS, "screen-keys-show-r", "On-screen keyboard", "show touch virtual phone tablet"),
-    (SCREEN_KEYS, "screen-keys-layout-r", "On-screen keyboard layout", "language qwerty azerty qwertz add"),
+    (SCREEN_KEYS, "screen-keys-layout-r", "Add on-screen keyboard", "layout language qwerty azerty qwertz dvorak japanese chinese korean"),
     (SCREEN_KEYS, "screen-keys-size-r", "On-screen key size", "keyboard larger smaller"),
     (SCREEN_KEYS, "screen-capitals-r", "Auto-capitalization", "capital letters sentences on-screen keyboard shift"),
     (SCREEN_KEYS, "screen-full-stops-r", "Period shortcut", "full stop double tap space twice on-screen keyboard"),
