@@ -1,0 +1,5 @@
+# Medium is as regular in these sizes as in smaller ones, and the bold weights have thin flat strokes up to 15 pixels, so that letters stay open.
+
+IBMPlexMono  500      14-17  =1
+IBMPlexMono  600-900  14-15  =2/1
+IBMPlexMono  600      16-17  =2/1

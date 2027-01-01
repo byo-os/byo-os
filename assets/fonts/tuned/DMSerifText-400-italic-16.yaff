@@ -1,0 +1,182 @@
+# What isn't here is drawn by itself. See TUNED.md.
+pixel-size: 16
+weight: 400
+
+# ,
+u+002c:
+    .@@
+    .@@
+    ..@
+    @@.
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: -2
+
+# i
+u+0069:
+    ..@@
+    ..@@
+    ....
+    ..@.
+    @@@.
+    .@@.
+    .@@.
+    @@..
+    @@..
+    @@..
+    @@..
+    @@.@
+    @@@.
+
+    left-bearing: 1
+    right-bearing: -1
+
+# j
+u+006a:
+    ....@@
+    ....@@
+    ....@@
+    ......
+    ..@@@.
+    ...@@.
+    ...@@.
+    ...@@.
+    ...@@.
+    ..@@..
+    ..@@..
+    ..@@..
+    ..@@..
+    .@@...
+    @.....
+
+    left-bearing: -1
+    right-bearing: -1
+    shift-up: -4
+
+# k
+u+006b:
+    .@@@....
+    ..@@....
+    ..@@....
+    ..@@....
+    ..@@..@@
+    ..@@..@@
+    .@@..@@.
+    .@@.@...
+    .@@@@...
+    .@@.@@..
+    .@@.@@..
+    @@..@@@.
+
+    left-bearing: 0
+    right-bearing: 0
+
+# l
+u+006c:
+    .@@@
+    .@@.
+    .@@.
+    .@@.
+    .@@.
+    .@@.
+    @@..
+    @@..
+    @@..
+    @@..
+    @@.@
+    @@@.
+
+    left-bearing: 1
+    right-bearing: -1
+
+# s
+u+0073:
+    ...@@@
+    ..@@.@
+    ..@@..
+    ..@@@.
+    ...@@@
+    ....@@
+    @@..@@
+    .@@@@.
+
+    left-bearing: 0
+    right-bearing: 0
+
+# “
+u+201c:
+    .@..@
+    @..@.
+    @@.@@
+    @@.@@
+
+    left-bearing: 2
+    right-bearing: 0
+    shift-up: 7
+
+# ”
+u+201d:
+    @@.@@
+    @@.@@
+    .@..@
+    @..@.
+
+    left-bearing: 2
+    right-bearing: 0
+    shift-up: 7
+
+# „
+u+201e:
+    @@.@@
+    @@.@@
+    .@..@
+    @..@.
+
+    left-bearing: 0
+    right-bearing: 2
+    shift-up: -2
+
+# ‘
+u+2018:
+    .@
+    @.
+    @@
+    @@
+
+    left-bearing: 2
+    right-bearing: 0
+    shift-up: 7
+
+# ’
+u+2019:
+    @@
+    @@
+    .@
+    @.
+
+    left-bearing: 2
+    right-bearing: 0
+    shift-up: 7
+
+# ‚
+u+201a:
+    @@
+    @@
+    .@
+    @.
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: -2
+
+# ™
+u+2122:
+    @@@@@.@...@
+    ..@...@@.@@
+    ..@...@.@.@
+    ..@...@...@
+
+    left-bearing: 1
+    right-bearing: 0
+    shift-up: 7

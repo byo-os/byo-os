@@ -62,7 +62,7 @@ read a part of it:
   can also have only this, without a drawing.
 
 **Space between letters** is never less than a pixel, also at corners: letters that would touch the next one are moved apart by
-themselves, except in fonts where all are equally wide. Words have at least three pixels between them. Only what `right-kerning` says about two of them counts more than that.
+themselves, except in fonts where all are equally wide. Words have at least three pixels between them, and more in larger sizes. Only what `right-kerning` says about two of them counts more than that.
 
 **Accents** are drawn once, as `u+0301:` and so on, for all letters that have them, with `shift-up` for the free rows between both. They are in
 `marks-1.yaff` and `marks-2.yaff`, and a file for a font can have others. If a letter is changed, those with accents follow by themselves, also how wide
