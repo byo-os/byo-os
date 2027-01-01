@@ -65,7 +65,7 @@ impl Sign {
 }
 
 /// XAML wants blue first, and alpha multiplied in.
-fn source(picture: &Picture) -> Result<ImageSource> {
+pub fn source(picture: &Picture) -> Result<ImageSource> {
     let side = |v: u32| i32::try_from(v).map_err(|_| Error::empty());
     let (width, height) = (side(picture.width)?, side(picture.height)?);
     let bitmap = WriteableBitmap::CreateInstanceWithDimensions(width, height)?;

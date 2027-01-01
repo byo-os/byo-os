@@ -13,12 +13,13 @@ use crate::xaml::OrSay;
 /// The blue that Windows comes with
 const USUAL: [u8; 3] = [0x00, 0x5f, 0xb8];
 
-/// What the texts of controls are in. Windows 10 doesn't have the first one.
+/// What the texts of controls are in, for letters of their size. XAML knows it as “Segoe UI Variable”, but that isn't a name that others can
+/// find it by. Windows 10 doesn't have it.
 pub fn font() -> String {
     let windows = std::env::var_os("SystemRoot").unwrap_or_else(|| r"C:\Windows".into());
     let file = Path::new(&windows).join("Fonts").join("SegUIVar.ttf");
     match file.exists() {
-        true => "Segoe UI Variable".to_owned(),
+        true => "Segoe UI Variable Text".to_owned(),
         false => "Segoe UI".to_owned(),
     }
 }

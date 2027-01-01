@@ -250,6 +250,10 @@ jobs:
       run:
         shell: bash
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - run: cp .github/hands.ps1 .
       - uses: actions/download-artifact@v4
         with:
           name: winui-apps
@@ -264,6 +268,8 @@ jobs:
           screen() {
             powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$1.png')" || true
           }
+          # Use them, too. Nobody checks what comes out of that but those who look at the pictures.
+          hands() { powershell -ExecutionPolicy Bypass -File "$GITHUB_WORKSPACE\\hands.ps1" "$@" || true; }
           is_good=true
           for shown in $SHOWN; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
@@ -274,6 +280,13 @@ jobs:
             sleep 6
             screen $name
             grep -q "is shown" shots/$name.log || is_good=false
+            case $shown in
+              gallery) hands 'press 843 241' 'press 829 446' 'picture gallery-1' 'press 25 52' 'picture gallery-2' 'keys {ESC}' 'press 815 395' 'picture gallery-3' 'keys {DOWN}{ENTER}' 'picture gallery-4' ;;
+              gallery/fields) hands 'press 750 188' 'keys ^aHello, world{!}' 'press 750 290' 'keys secret{TAB}' 'picture fields-1' 'press 840 627' 'picture fields-2' ;;
+              gallery/dialogs) hands 'press 823 189' 'picture dialogs-1' 'keys {ESC}' 'wait 500' 'press 823 238' 'picture dialogs-2' 'keys {ESC}' 'wait 500' 'press 823 389' 'picture dialogs-3' 'keys {ESC}' 'wait 500' 'press 823 439' 'picture dialogs-4' ;;
+              notes) hands 'keys ^n' 'wait 800' 'keys Hello{ENTER}This is text.' 'picture notes-1' 'press 25 52' 'picture notes-2' ;;
+              calculator) hands 'keys 12{+}3' 'keys {ENTER}' 'picture calculator-1' ;;
+            esac
             taskkill //F //IM byo-orchestrator.exe || true
             sleep 1
             echo "== $name"; tail -n 40 shots/$name.log

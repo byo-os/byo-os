@@ -46,6 +46,8 @@ pub fn host() -> Option<&'static Host> {
 pub enum Happened {
     /// A window may have another size or state.
     Sized(NodeId),
+    /// A window has got the focus, or lost it.
+    Focused(NodeId, bool),
     /// Controls have their templates now, so they can be measured.
     CanMeasure,
     /// The colors of the system are others.
@@ -245,6 +247,7 @@ impl Host {
             self.active.set(None);
             self.typist.borrow_mut().forget();
         }
+        self.happened(Happened::Focused(window, is_focused));
         self.input(Input::Focus { window, is_focused });
     }
 
@@ -321,6 +324,11 @@ impl Host {
         for what in all {
             match what {
                 Happened::Sized(id) => self.sized(id),
+                Happened::Focused(id, is_focused) => {
+                    if let Some(window) = self.windows.borrow().get(&id) {
+                        window.holder.title.set_active(is_focused);
+                    }
+                }
                 Happened::CanMeasure => {
                     eprintln!("controls can be measured");
                     self.inputs.borrow_mut().push(Input::Restyle);

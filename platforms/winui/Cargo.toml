@@ -9,6 +9,7 @@ build = "../win32/build.rs"
 byo-host-win32 = { path = "../win32" }
 byo-compositor = { path = "../../system/compositor" }
 byo-winui-bindings = { path = "bindings" }
+image = { version = "0.25", default-features = false, features = ["png"] }
 windows-core = "0.101"
 windows-collections = "0.101"
 windows-numerics = "0.101"

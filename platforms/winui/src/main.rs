@@ -53,6 +53,8 @@ mod start;
 #[cfg(windows)]
 mod surroundings;
 #[cfg(windows)]
+mod title;
+#[cfg(windows)]
 mod view;
 #[cfg(windows)]
 mod waker;

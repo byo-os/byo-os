@@ -205,6 +205,10 @@ impl Content {
             is_tall,
         }
     }
+
+    fn is_only_icon(&self) -> bool {
+        self.label.is_empty() && !self.has_arrow
+    }
 }
 
 fn sign(props: Props, env: &Env) -> Option<char> {
@@ -226,8 +230,14 @@ impl Kind for Button {
         if is_tall {
             control.SetPadding(edges([7.0, 3.0, 7.0, 3.0]))?;
             control.SetVerticalContentAlignment(VerticalAlignment::Top)?;
-        } else if font < 14.0 {
-            control.SetPadding(edges([8.0, 2.0, 8.0, 3.0]))?;
+        } else {
+            // What is only measured was another one before.
+            control.SetPadding(match props {
+                // It is in the middle of a place that may be hardly larger.
+                _ if is_tool(props) && Content::of(props, env).is_only_icon() => edges([0.0; 4]),
+                _ if font < 14.0 => edges([8.0, 2.0, 8.0, 3.0]),
+                _ => edges([11.0, 5.0, 11.0, 6.0]),
+            })?;
         }
         let base = self.button.cast::<IButtonBase>()?;
         // A menu comes as soon as the pointer is down.
@@ -250,6 +260,12 @@ impl Kind for Button {
         };
         VisualStateManager::GoToState(&self.button.cast::<Control>()?, state, true)?;
         Ok(())
+    }
+
+    fn fitted(&self, props: Props, size: [f32; 2], usual: [f32; 2]) -> [f32; 2] {
+        // Those that are only an icon have no space around it themselves.
+        let is_bare = is_tool(props) && !props.has("caption") && size[0] < usual[0];
+        if is_bare { usual } else { size }
     }
 
     fn usual(&self, props: Props, env: &Env, words: Words) -> [f32; 2] {

@@ -2,6 +2,7 @@
 //!
 //! Nearly all calls here send messages to the window before they return. So nothing of the host may be borrowed then.
 
+use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 use std::time::Instant;
 
@@ -172,11 +173,15 @@ fn around(shape: Shape, dpi: u32) -> [i32; 4] {
     [-rect.left, top, rect.right, rect.bottom]
 }
 
-/// The icon of the app, in a size that the system says, from the file that `byo-native` puts next to the assets
-fn icon(width: SYSTEM_METRICS_INDEX, dpi: u32) -> Option<isize> {
+/// Where `byo-native` puts the icon of the app, next to the assets
+pub fn icon_file() -> Option<PathBuf> {
     let assets = std::env::var_os("BYO_ASSETS")?;
-    let file = std::path::Path::new(&assets).parent()?.join("app.ico");
-    let file = wide(file.to_str()?);
+    Some(Path::new(&assets).parent()?.join("app.ico"))
+}
+
+/// The icon of the app, in a size that the system says
+fn icon(width: SYSTEM_METRICS_INDEX, dpi: u32) -> Option<isize> {
+    let file = wide(icon_file()?.to_str()?);
     // SAFETY: the text lives as long as the call.
     let icon = unsafe {
         let side = GetSystemMetricsForDpi(width, dpi);
@@ -270,6 +275,18 @@ pub fn free_area(window: HWND) -> Option<RECT> {
     is_known.then_some(screen.rcWork)
 }
 
+/// Where a window with this size would be if it doesn't stick out of its screen
+pub fn moved_in(window: HWND, [width, height]: [i32; 2]) -> Option<POINT> {
+    let mut rect = RECT::default();
+    // SAFETY: the structure is ours.
+    unsafe { GetWindowRect(window, &mut rect) }.ok()?;
+    let free = free_area(window)?;
+    Some(POINT {
+        x: rect.left.min(free.right - width).max(free.left),
+        y: rect.top.min(free.bottom - height).max(free.top),
+    })
+}
+
 /// Give the content a size, in logical pixels, or as much of it as the screen has space for. New dialogs are in the middle
 /// of their owner.
 pub fn set_size(shape: Shape, size: [f32; 2], center_on: Option<HWND>) {
@@ -299,7 +316,11 @@ pub fn set_size(shape: Shape, size: [f32; 2], center_on: Option<HWND>) {
                     at.y = at.y.min(free.bottom - height).max(free.top);
                 }
             }
-            _ => flags |= SWP_NOMOVE,
+            _ => match moved_in(shape.handle, [width, height]) {
+                // Nobody has seen it yet.
+                Some(to) if !IsWindowVisible(shape.handle).as_bool() => at = to,
+                _ => flags |= SWP_NOMOVE,
+            },
         }
         let _ = SetWindowPos(shape.handle, None, at.x, at.y, width, height, flags);
         let mut inner = RECT::default();

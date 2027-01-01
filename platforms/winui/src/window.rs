@@ -18,6 +18,7 @@ use windows_core::{EventRevoker, IUnknown, Interface, Result, interface_decl};
 use crate::holder::{BAR, Holder};
 use crate::host::{Happened, host};
 use crate::plan::{self, Plan};
+use crate::title;
 use crate::view::View;
 use crate::xaml::{OrSay, Xaml};
 
@@ -54,7 +55,7 @@ pub struct Window {
     _events: Vec<EventRevoker>,
 }
 
-/// A menu bar is below a title bar of Windows, so a window with one doesn't have its content there.
+/// A menu bar is below the title bar, so a window with one doesn't have its content there.
 fn frame_of(state: &WindowState, has_bar: bool) -> Frame {
     match state.decorations.as_deref() {
         Some("none") => Frame::None,
@@ -173,8 +174,11 @@ impl Window {
         new.set_title();
         if new.state.parent.is_none() {
             win32::set_icon(handle);
+            let shown = new.holder.title.set_icon(new.scale);
+            shown.or_say("show the icon of the app");
         }
         new.set_frame();
+        new.show_above();
         new.set_owner(owner);
         new.set_size(owner);
         new.set_limits();
@@ -185,29 +189,33 @@ impl Window {
         self.window
             .SetTitle(&self.state.title)
             .or_say("give a window its title");
+        let shown = self.holder.title.set_text(&self.state.title);
+        shown.or_say("show the title of a window");
     }
 
     fn frame(&self) -> Frame {
         frame_of(&self.state, self.holder.has_bar())
     }
 
+    /// Whether there are a title and a menu bar above the content
+    fn has_above(&self) -> [bool; 2] {
+        let frame = self.frame();
+        [frame == Frame::System, self.holder.has_bar()]
+            .map(|has| has && frame != Frame::None && !self.told.is_fullscreen)
+    }
+
     /// The height of what is above the content, in pixels
     fn above(&self) -> i32 {
-        let is_there = self.holder.has_bar()
-            && self.state.decorations.as_deref() != Some("none")
-            && !self.told.is_fullscreen;
-        if is_there {
-            (BAR * win32::scale_of(self.handle)).round() as i32
-        } else {
-            0
-        }
+        let heights = self.has_above().into_iter().zip([title::HEIGHT, BAR]);
+        let height: f32 = heights.filter(|(has, _)| *has).map(|(_, h)| h).sum();
+        (height * win32::scale_of(self.handle)).round() as i32
     }
 
     /// Give it a menu bar, or take that away. The window makes space for it, not the content.
     pub fn set_bar(&mut self, bar: Option<&MenuBar>) {
         let before = (self.frame(), self.holder.has_bar());
         self.holder.set_bar(bar).or_say("give a window its menus");
-        self.show_bar();
+        self.show_above();
         if before == (self.frame(), self.holder.has_bar()) {
             return;
         }
@@ -223,9 +231,10 @@ impl Window {
         self.set_limits();
     }
 
-    fn show_bar(&self) {
-        let shown = self.holder.show_bar(self.above() > 0);
-        shown.or_say("show the menus of a window");
+    fn show_above(&self) {
+        let [has_title, has_bar] = self.has_above();
+        let shown = self.holder.show(has_title, has_bar);
+        shown.or_say("show the title and the menus of a window");
     }
 
     /// Where the pointer is in the content, also if that is outside
@@ -271,10 +280,14 @@ impl Window {
             let has_title = frame != Frame::None;
             self.presenter()?.SetBorderAndTitleBar(true, has_title)?;
             let bar = self.app_window.TitleBar()?.cast::<IAppWindowTitleBar>()?;
-            bar.SetExtendsContentIntoTitleBar(frame == Frame::Overlay)?;
-            if frame == Frame::Overlay {
+            bar.SetExtendsContentIntoTitleBar(has_title)?;
+            if has_title {
+                let height = match frame {
+                    Frame::Overlay => TitleBarHeightOption::Tall,
+                    _ => TitleBarHeightOption::Standard,
+                };
                 bar.cast::<IAppWindowTitleBar2>()?
-                    .SetPreferredHeightOption(TitleBarHeightOption::Tall)?;
+                    .SetPreferredHeightOption(height)?;
                 let none = Some(Color::default());
                 bar.SetButtonBackgroundColor(none)?;
                 bar.SetButtonInactiveBackgroundColor(none)?;
@@ -313,6 +326,8 @@ impl Window {
             }
             let size = [0, 1].map(|i| wanted[i] + around[i]);
             let at = center_on.and_then(|owner| middle(owner, size));
+            // Where Windows has put a new one depends on the size that it had then.
+            let at = at.or_else(|| win32::moved_in(self.handle, size).filter(|_| !self.is_shown));
             if inner == wanted && at.is_none() {
                 return;
             }
@@ -360,7 +375,7 @@ impl Window {
         let has_other_frame = before.decorations != now.decorations;
         if has_other_frame {
             self.set_frame();
-            self.show_bar();
+            self.show_above();
             self.look = None;
         } else if before.is_resizable != now.is_resizable
             || before.can_minimize != now.can_minimize
@@ -421,7 +436,7 @@ impl Window {
         let told = self.now();
         if told != self.told {
             self.told = told;
-            self.show_bar();
+            self.show_above();
             inputs.push(Input::State {
                 window: id,
                 fullscreen: told.is_fullscreen,

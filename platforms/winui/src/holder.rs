@@ -1,9 +1,10 @@
-//! What the content of a window is in: a menu bar can be above it, and menus open next to something in it.
+//! What the content of a window is in: a title and a menu bar can be above it, and menus open next to something in it.
 
 use byo_compositor::engine::NodeId;
 use byo_winui_bindings::*;
 use windows_core::{Interface, Result};
 
+use crate::title::Title;
 use crate::writer::Writer;
 use crate::xaml::{Xaml, edges};
 
@@ -12,6 +13,7 @@ pub const BAR: f32 = 40.0;
 
 pub struct Holder {
     pub grid: Grid,
+    pub title: Title,
     /// Menus open next to this. Nobody sees it.
     anchor: Border,
     /// What takes text from Windows
@@ -23,10 +25,10 @@ impl Holder {
     pub fn new(root: &Canvas, window: NodeId) -> Result<Self> {
         let grid = Grid::new()?;
         let rows = grid.RowDefinitions()?;
-        for (value, grid_unit_type) in [(1.0, GridUnitType::Auto), (1.0, GridUnitType::Star)] {
+        for grid_unit_type in [GridUnitType::Auto, GridUnitType::Auto, GridUnitType::Star] {
             let row = RowDefinition::new()?;
             row.SetHeight(GridLength {
-                value,
+                value: 1.0,
                 grid_unit_type,
             })?;
             rows.Append(&row)?;
@@ -39,11 +41,14 @@ impl Holder {
         let writer = Writer::new(window)?;
         let children = grid.children()?;
         for child in [anchor.element()?, writer.element()?, root.element()?] {
-            Grid::SetRow(&child.cast::<FrameworkElement>()?, 1)?;
+            Grid::SetRow(&child.cast::<FrameworkElement>()?, 2)?;
             children.Append(&child)?;
         }
+        let title = Title::new()?;
+        children.Append(&title.row.element()?)?;
         Ok(Self {
             grid,
+            title,
             anchor,
             writer,
             bar: None,
@@ -64,6 +69,7 @@ impl Holder {
         }
         if let Some(bar) = bar {
             bar.framework()?.SetHeight(f64::from(BAR))?;
+            Grid::SetRow(&bar.cast::<FrameworkElement>()?, 1)?;
             // It is the last one, so that nothing of the content is on top of it.
             children.Append(&bar.element()?)?;
             self.bar = Some(bar.clone());
@@ -71,15 +77,18 @@ impl Holder {
         Ok(())
     }
 
-    /// Windows that fill the screen show none.
-    pub fn show_bar(&self, is_shown: bool) -> Result<()> {
-        let Some(bar) = &self.bar else {
-            return Ok(());
-        };
-        bar.ui()?.SetVisibility(match is_shown {
+    /// Show what there is above the content. Windows that fill the screen have none of it.
+    pub fn show(&self, has_title: bool, has_bar: bool) -> Result<()> {
+        let visibility = |is_shown: bool| match is_shown {
             true => Visibility::Visible,
             false => Visibility::Collapsed,
-        })
+        };
+        let title = self.title.row.ui()?;
+        title.SetVisibility(visibility(has_title))?;
+        match &self.bar {
+            Some(bar) => bar.ui()?.SetVisibility(visibility(has_bar)),
+            None => Ok(()),
+        }
     }
 
     /// Whether a menu of the bar is open. XAML says so here before anybody hears of it.
