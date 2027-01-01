@@ -64,6 +64,8 @@ Photos in there have no children, no faces with masks, and nobody whom it could 
 
 `balloons/render.sh` fills letters made of cloth with air, lets them wrinkle, and renders each from 25 sides with Cycles. The page chooses the view that fits how a balloon swings. That takes about half an hour with four cores.
 
+`public/card.jpg` is what others show with a link to the site: `node scripts/card.mjs <address of a preview>` takes it again.
+
 ## For programs that read
 
 Each page of the manuals is also Markdown, at the same address with `.md` instead of the last slash (`src/pages/[...page].md.ts`). `/llms.txt` lists them, and `/docs/llms-full.txt` and `/developers/llms-full.txt` have a manual in one file. All of it comes from `src/lib/library.mjs`, so a new page is there by itself. `npm run check` looks at the links in them, too. These are only in English.

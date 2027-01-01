@@ -116,13 +116,15 @@ def themes(only=None):
 
 # What an app shows needs something first: text to type, or a size that suits it.
 SIZES = {"byo-calculator": None, "byo-solitaire": (900, 610), "byo-minefield": None, "byo-color-meter": None, "byo-screenshot": None, "byo-trackpad": None, "byo-about": None}
+# They only show something with accounts, devices, downloads, a camera and so on, which this desktop doesn't have.
+EMPTY = set("agents audio-recorder backup browser camera chat clipboard-history config-editor contacts containers devices keyring machines mail podcasts reader remote-apps remote-desktop stocks torrents trackpad translate forecast feedback".split())
 TYPED = {"byo-terminal": "ls -la Pictures | head -24\n", "byo-calculator": "0.1+0.2\n", "byo-lexicon": "balloon\n"}
 
 
 def apps(only=None):
     """A picture of each app in both looks, for its page in the manual: `take.py apps:notes,maps`"""
     import tomllib
-    found = {p.parent.name: tomllib.loads(p.read_text()) for p in sorted((ROOT / "apps").glob("*/app.toml")) if (p.parent / "HELP.md").exists()}
+    found = {p.parent.name: tomllib.loads(p.read_text()) for p in sorted((ROOT / "apps").glob("*/app.toml")) if (p.parent / "HELP.md").exists() and (only or p.parent.name not in EMPTY)}
     with Desk(size=(1080, 720), home=home(), settings=LIGHT) as d:
         for name in only or found:
             app = found[name]
@@ -134,7 +136,7 @@ def apps(only=None):
             size = SIZES.get(app["program"], (980, 610))
             _, _, wide, high = d.measure(window)
             wide, high = size or (wide, high)
-            d.place(app["id"], round((1080 - wide) / 2), max(40, round((690 - high) / 2)), *(size or ()))
+            d.place(app["id"], round((1080 - wide) / 2), max(40, round((690 - high) / 2)), *(size or ()), grip=None if size else 165)
             if app["program"] in TYPED:
                 d.type(TYPED[app["program"]])
                 time.sleep(1.5)
@@ -184,6 +186,31 @@ def icons(): one("icons", (1216, 760), DARK, without=("launcher", "panel", "desk
 def layers(): one("layers", (1216, 620), DARK, flags="--gpu", wait=9, without=("launcher", "panel", "desktop"))
 
 
+def x11():
+    """GIMP, an app for X11, next to one of ours"""
+    with Desk(size=(1216, 760), home=home(), settings=LIGHT, also=("wayland",), wait=9) as d:
+        photo = next((d.work / "home/ana/Pictures").rglob("Iguaçu.jpg"))
+        d.launch("gimp", 25, paths=str(photo))
+        for app in d.windows():
+            d.place(app, 128, 52, 960, 600)
+        time.sleep(1)
+        d.key("ctrl+shift+j", wait=2)  # Fit Image in Window
+        save(d, "x11", quality=90)
+
+
+def native():
+    """The Control Gallery with the controls of GTK, and with ours. Each has to be built first, which takes a while: `byo-native build gtk gallery --look <native|byo>`"""
+    for look, name in (("native", "gtk"), ("byo", "byo")):
+        subprocess.run([str(ROOT / "target/debug/byo-native"), "build", "gtk", "gallery", "--look", look], cwd=ROOT, check=True)
+        target = OUT / f"native/gallery-{name}.png"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory() as home:
+            env = {**os.environ, "HOME": home, "XDG_CONFIG_HOME": home, "XDG_RUNTIME_DIR": home, "GDK_SCALE": "2", "BYO_HOST_SHOT": str(target), "BYO_HOST_SHOT_EXIT": "1"}
+            subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 2400x1700x24", str(ROOT / "target/native/gtk/gallery/gallery")], env=env, timeout=60, stderr=subprocess.DEVNULL)
+        subprocess.run(["convert", str(target), "-quality", "90", str(target.with_suffix(".webp"))], check=True)
+        target.unlink()
+
+
 def phone():
     with Desk(size=(390, 844), scale=3, home=home(), settings=LIGHT) as d:
         save(d, "phone/home", quality=88)
@@ -197,6 +224,6 @@ def phone():
 
 if __name__ == "__main__":
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))  # so that the desktop is ended, too
-    for name in sys.argv[1:] or ["desktop", "modes", "themes", "apps", "counter", "card", "scripts", "icons", "layers", "phone"]:
+    for name in sys.argv[1:] or ["desktop", "modes", "themes", "apps", "counter", "card", "scripts", "icons", "layers", "phone", "x11", "native"]:
         name, _, only = name.replace("-", "_").partition(":") if ":" not in name else name.partition(":")
         globals()[name](*([only.split(",")] if only else []))
