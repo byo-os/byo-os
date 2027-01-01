@@ -94,6 +94,13 @@ fn far(from: Rect, to: Rect) -> Option<f32> {
     Some(along + aside * 3.0 + middle.min(start) * 0.2)
 }
 
+/// Whether it is rather above or below than at the side. In another window, such as the bar at the top, one wouldn't look for it there.
+fn is_off(way: Way, from: Rect, to: Rect) -> bool {
+    let along = (to.min.x - from.max.x).max(0.0);
+    let aside = (to.min.y - from.max.y).max(from.min.y - to.max.y);
+    matches!(way, Way::Left | Way::Right) && aside > along
+}
+
 /// Where to go from `from`, which is what has the focus.
 pub fn go<T: Clone>(
     way: Way,
@@ -118,6 +125,7 @@ pub fn go<T: Clone>(
         let best = all
             .iter()
             .filter(|c| c.outside == level)
+            .filter(|c| level <= around.len() || !is_off(way, start, way.turned(c.at)))
             .filter_map(|c| Some((far(start, way.turned(c.at))?, c)))
             .min_by(|a, b| a.0.total_cmp(&b.0));
         let Some(view) = view else {
@@ -211,6 +219,22 @@ mod tests {
         let places = [at(0.0, 0.0, 400.0, 50.0), at(380.0, 10.0, 40.0, 30.0)];
         assert_eq!(goes(Way::Right, 0, &places), Some(1));
         assert_eq!(goes(Way::Left, 1, &places), None);
+    }
+
+    #[test]
+    fn a_bar_in_another_window() {
+        // A row, the clock in the bar above it, and another window next to it
+        let mut places = all(&[
+            at(20.0, 100.0, 500.0, 50.0),
+            at(450.0, 0.0, 100.0, 30.0),
+            at(800.0, 100.0, 90.0, 30.0),
+        ]);
+        places[1].outside = 1;
+        places[2].outside = 1;
+        let next = |way, places: &[Candidate<usize>]| go(way, places[0].at, places, &[]);
+        assert_eq!(next(Way::Right, &places), Some(Step::Focus(2)));
+        assert_eq!(next(Way::Right, &places[..2]), None);
+        assert_eq!(next(Way::Up, &places), Some(Step::Focus(1)));
     }
 
     #[test]
