@@ -9,10 +9,11 @@ use byo_peers::Backoff;
 use crate::codes;
 use crate::messages::{About, Entry, Say, Why, encode};
 use crate::outside::With;
+use crate::pad::Holder;
 use crate::peers::{Error, Info, Link, Service};
 use crate::receiver::LONGEST_LONG;
 use crate::sender::Sender;
-use crate::wire::{Desk, LARGE, LONGEST_TEXT, mods};
+use crate::wire::{Desk, LARGE, LONGEST_TEXT, PadEcho, mods};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum State {
@@ -54,6 +55,8 @@ pub enum Heard {
     Back(f64),
     /// It is over there, or didn't begin.
     Ended(Why),
+    /// What the game there wants
+    Game(String),
 }
 
 #[derive(Debug)]
@@ -66,6 +69,8 @@ pub struct Arm {
     pub info: Info,
     /// While something here controls it
     sender: Option<Sender>,
+    /// If it is the controller of a game there instead
+    holder: Option<Holder>,
     /// What we have asked to begin
     wanted: Option<(u32, bool)>,
     session: u32,
@@ -88,6 +93,7 @@ impl Arm {
             about: None,
             info: Info::default(),
             sender: None,
+            holder: None,
             wanted: None,
             session: 0,
             long: 0,
@@ -155,6 +161,7 @@ impl Arm {
         self.link = None;
         self.about = None;
         self.sender = None;
+        self.holder = None;
         self.wanted = None;
         self.is_asking = false;
         self.info = Info::default();
@@ -208,7 +215,7 @@ impl Arm {
 
     /// Let go of everything there. The stream stays.
     pub fn leave(&mut self, now: u64) {
-        let is_on = self.sender.is_some() || self.wanted.is_some();
+        let is_on = self.sender.is_some() || self.wanted.is_some() || self.holder.is_some();
         if let Some(sender) = &mut self.sender {
             sender.release_all(now);
         }
@@ -219,6 +226,7 @@ impl Arm {
             });
         }
         self.sender = None;
+        self.holder = None;
         self.wanted = None;
     }
 
@@ -244,6 +252,7 @@ impl Arm {
                 self.wanted = None;
                 Heard::Ended(why)
             }
+            Some(Say::Game { wants }) => Heard::Game(wants),
             Some(Say::Back { session, along }) if session == ours => Heard::Back(along),
             Some(Say::Missed { session, count }) if session == ours => {
                 self.missed = self.missed.saturating_add(count);
@@ -257,6 +266,25 @@ impl Arm {
         if let Some(sender) = &mut self.sender {
             sender.hear(data, now);
         }
+        if let (Some(holder), Some(echo)) = (&mut self.holder, PadEcho::decode(data)) {
+            holder.hear(self.session, echo);
+        }
+    }
+
+    /// Be a controller there. That needs no permission of its own, and others can be one, too.
+    pub fn be_pad(&mut self) {
+        if self.holder.is_none() {
+            self.session = self.session.wrapping_add(1);
+            self.holder = Some(Holder::default());
+        }
+    }
+
+    pub fn is_pad(&self) -> bool {
+        self.holder.is_some()
+    }
+
+    pub fn is_pad_lost(&self, now: u64) -> bool {
+        self.holder.as_ref().is_some_and(|h| h.is_lost(now))
     }
 
     /// Send whatever it is time for.
@@ -267,11 +295,20 @@ impl Arm {
         {
             link.send_datagram(data);
         }
+        if let (Some(holder), Some(link)) = (&mut self.holder, &self.link)
+            && let Some(data) = holder.poll(self.session, now)
+        {
+            link.send_datagram(data);
+        }
     }
 
     pub fn next(&self) -> Option<u64> {
         let sender = self.sender.as_ref().and_then(Sender::next);
-        [sender, self.again].into_iter().flatten().min()
+        let holder = self.link.as_ref().and(self.holder.as_ref());
+        [sender, holder.map(Holder::next), self.again]
+            .into_iter()
+            .flatten()
+            .min()
     }
 
     pub fn tick(&mut self, with: &mut With) {
@@ -312,6 +349,12 @@ impl Arm {
     pub fn act(&mut self, kind: &str, props: &[Prop], now: u64) -> bool {
         if kind == "type" {
             return self.text(get(props, "text").unwrap_or_default(), now);
+        }
+        if kind == "hold" {
+            if let Some(holder) = &mut self.holder {
+                holder.hold(get(props, "state").unwrap_or_default(), now);
+            }
+            return self.holder.is_some();
         }
         let Some(sender) = &mut self.sender else {
             return false;

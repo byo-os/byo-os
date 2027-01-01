@@ -13,6 +13,7 @@ mod components;
 mod cursor;
 #[cfg(target_os = "macos")]
 mod cursor_mac;
+mod directed;
 pub mod engine;
 mod events;
 mod font;

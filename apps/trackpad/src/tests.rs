@@ -201,3 +201,29 @@ fn settings() {
     let commands = byo::parser::parse("!close 0 w").unwrap();
     assert!(!t.app.commands(commands, 9999));
 }
+
+#[test]
+fn a_controller_for_a_game() {
+    let mut test = Test::new();
+    test.send("+reach-device r:d name=Office device=d2 state=online control");
+    test.send("!change 0 set-device value=d2 !state 0 pad state=on");
+    let said = test.send("!press 0 do-controller");
+    assert!(
+        said.contains("+remote-control pad device=d2 kind=controller"),
+        "{said}"
+    );
+    test.send("!state 1 pad state=on");
+    test.send("!game 0 pad wants=\"custom\njump\ton=south\tkind=button\tlabel=Jump\"");
+    let said = test.send("!resize 0 controller width=400 height=600");
+    assert!(said.contains("Jump"), "{said}");
+    let at = test.app.pad.spot();
+    let at = format!("pointer-id=3 pointer-type=touch x={} y={}", at.0, at.1);
+    let said = test.send(&format!("!pointerdown 0 controller {at}"));
+    assert!(said.contains(".hold pad state=\"south=1"), "{said}");
+    let said = test.send(&format!("!pointerup 0 controller {at}"));
+    assert!(said.contains(".hold pad state="), "{said}");
+    // It is a trackpad again, and nothing is held.
+    let said = test.send("!press 1 do-trackpad");
+    assert!(said.contains("+remote-control pad device=d2"), "{said}");
+    assert!(!said.contains("kind=controller"), "{said}");
+}

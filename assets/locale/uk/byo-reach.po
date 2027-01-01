@@ -20,6 +20,10 @@ msgid "“{device}” is controlling this device"
 msgstr "«{device}» керує цим пристроєм"
 
 #: services/reach/src/service.rs
+msgid "“{device}” is a game controller"
+msgstr "Пристрій «{device}» — ігровий контролер"
+
+#: services/reach/src/service.rs
 msgid "Unknown Device"
 msgstr "Невідомий пристрій"
 

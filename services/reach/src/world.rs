@@ -10,7 +10,7 @@ use crate::messages::{About, VERSION};
 use crate::peers::device_of;
 use crate::side::reachable;
 
-pub const OBSERVED: [&str; 9] = [
+pub const OBSERVED: [&str; 10] = [
     "linked-device",
     "screen",
     "lock",
@@ -20,6 +20,7 @@ pub const OBSERVED: [&str; 9] = [
     "audio-device",
     "network",
     "remote-control",
+    "controller-system",
 ];
 
 pub struct World {
@@ -118,6 +119,19 @@ impl World {
 
     pub fn is_there(&self, id: &str) -> bool {
         self.tree.get(&id.to_owned()).is_some()
+    }
+
+    /// What the game wants that is played here, for devices that are controllers
+    pub fn game(&self) -> String {
+        let all = self.tree.objects_of_type("controller-system");
+        all.first()
+            .map_or_else(String::new, |c| text(c, "wants").to_owned())
+    }
+
+    /// Whether a `remote-control` is the controller of a game
+    pub fn is_pad(&self, control: &str) -> bool {
+        let found = self.tree.get(&control.to_owned());
+        found.is_some_and(|c| text(c, "kind") == "controller")
     }
 
     /// The `remote-control` objects, with the device that each is about

@@ -5,6 +5,7 @@ mod account;
 mod changes;
 mod colors;
 mod components;
+mod controllers;
 mod defaults;
 mod desktop;
 mod devices;
@@ -69,6 +70,7 @@ use byo_kit::tr;
 
 use account::Account;
 use components::Components;
+use controllers::Controllers;
 use defaults::Defaults;
 use devices::Devices;
 use dictionaries::Said;
@@ -148,6 +150,7 @@ struct App {
     display: Domain,
     screens: Displays,
     neighbors: Neighbors,
+    controllers: Controllers,
     devices: Devices,
     /// The pointer was pressed on something that is dragged.
     is_dragged: bool,
@@ -227,6 +230,7 @@ impl App {
             em.observe(byo_kit::formats::OBSERVED)?;
             em.observe(screens::OBSERVED)?;
             em.observe_many(&neighbors::OBSERVED)?;
+            em.observe_many(&controllers::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let account = Account::new(out.clone());
@@ -252,6 +256,7 @@ impl App {
             display: Domain::default(),
             screens: Displays::default(),
             neighbors: Neighbors::default(),
+            controllers: Controllers::default(),
             devices: Devices::default(),
             is_dragged: false,
             settings,
@@ -565,6 +570,7 @@ impl App {
         if let Some((field, seat)) = self.hardware.focus.take() {
             page.focus(&field, &seat);
         }
+        self.controllers.draw_sheet(&self.settings, &mut page);
         page.send(&self.out);
         if has_themes {
             self.themes.clean(&self.out);
@@ -745,6 +751,7 @@ impl App {
                     keys::draw(&self.keys.props, page);
                 }
             }
+            controllers::NAME => self.controllers.draw(&self.settings, page),
             pages::SCREEN_KEYS => screen_keys::draw(&self.settings, &self.typing, page),
             pages::INPUT => {
                 self.typing.draw(page);
@@ -1082,6 +1089,7 @@ impl App {
             || home::event(kind, id, props, &mut self.settings, out)
             || self.gallery.event(kind, id)
             || saver::event(kind, id, props, &mut self.settings, out)
+            || (self.controllers).event(kind, id, props, &mut self.settings, out)
             || screen_keys::event(kind, id, props, &mut self.settings, out)
             || desktop::event(kind, id, props, &self.files, &mut self.settings, out)
             || dock::event(kind, id, props, &mut self.settings, out)
@@ -1318,6 +1326,7 @@ impl App {
         self.account.leave();
         self.colors.forget();
         self.hardware.leave(&self.out);
+        self.controllers.close(&self.out);
         self.wallpapers.leave(&self.out);
         self.gallery.forget(&self.out);
         self.out.batch(|em| {
@@ -1353,6 +1362,7 @@ impl App {
             has_changed = true;
         }
         has_changed |= self.neighbors.update(&commands);
+        has_changed |= self.controllers.update(&commands);
         let had_account = self.account.is_ready();
         self.account.set_time();
         for command in commands {

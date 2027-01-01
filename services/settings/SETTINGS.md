@@ -290,3 +290,9 @@ fields, lists and so on. Without it, that depends on the style: it is off with `
 always says how it is, so it has the flag, or it is off. ⌃F7 switches it. What controls do with keys is in
 [`CONTROLS.md`](../controls/CONTROLS.md#keys), and how Tab finds them in
 [`INPUT.md`](../../system/compositor/INPUT.md#controls).
+
+## Open
+
+- The styles of keyboard shortcuts are still `mac` and `pc`, in the setting `keys/style`, in `style` of `key-bindings` and in `keys` of `app.toml`. They should be named after
+  towns as well, `cupertino` and `redmond`, like the themes, the `lettering` of controllers and what Settings already shows. This waits until other large changes are on main, as it
+  touches many files. Settings that people have saved with the old words have to go on working.

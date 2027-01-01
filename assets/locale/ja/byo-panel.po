@@ -76,6 +76,10 @@ msgid "Always Show Keyboard"
 msgstr "キーボードを常に表示"
 
 #: apps/panel/src/controls.rs
+msgid "On-Screen Controller"
+msgstr "画面コントローラー"
+
+#: apps/panel/src/controls.rs
 msgid "Low Power"
 msgstr "低電力"
 
@@ -127,6 +131,11 @@ msgstr "ダークモード"
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "おやすみモード"
+
+#. A switch: a game controller is on the screen while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Controller"
+msgstr "コントローラー"
 
 #. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs

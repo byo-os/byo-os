@@ -301,6 +301,45 @@ fn a_trackpad() {
 }
 
 #[test]
+fn a_controller_of_a_game() {
+    let mut test = Test::new();
+    test.send("+remote-control t:pad device=d2 kind=controller");
+    test.connect();
+    has(&test.said(0), "!state 1 t:pad state=on");
+    test.send_there("+controller-system controllers:all wants=\"gamepad jump\"");
+    test.send(".hold t:pad state=\"south=1 left-stick=0,1\"");
+    test.run(50);
+    let said = test.said(1);
+    has(&said, ".hold controllers:all from=device-");
+    has(&said, "name=Laptop state=\"south=1 left-stick=0,1\"");
+    has(&said, "“Laptop” is a game controller");
+    has(&test.said(0), "!game 3 t:pad wants=\"gamepad jump\"");
+    // It doesn't take the pointer from anyone, and goes on for as long as it is held.
+    has_not(&said, "+keyboard keys");
+    test.run(3000);
+    let said = test.said(1);
+    has(&said, "state=\"south=1 left-stick=0,1\"");
+    has_not(&said, ".leave");
+    test.cut(true);
+    test.run(2000);
+    has(&test.said(0), "t:pad state=lost");
+    has(&test.said(1), ".leave controllers:all");
+    test.cut(false);
+    test.run(300);
+    has(&test.said(0), "t:pad state=on");
+    has(&test.said(1), ".hold controllers:all");
+    test.send_there("!activate 9 stop");
+    test.run(300);
+    has(&test.said(1), ".leave controllers:all");
+    has(&test.said(0), "t:pad state=ended why=stopped");
+    test.run(300);
+    has_not(&test.said(1), ".hold");
+    test.send(".retry t:pad");
+    test.run(300);
+    has(&test.said(1), ".hold controllers:all");
+}
+
+#[test]
 fn an_app_that_ends() {
     let mut t = Test::pad();
     t.send(".down pad:rc key=Shift code=ShiftLeft");

@@ -41,7 +41,7 @@ const fn domain(
 
 /// Everything that `apps/config-editor/src/known.rs` has. A key that isn't here is only for the device.
 #[rustfmt::skip]
-static DOMAINS: [Domain; 66] = [
+static DOMAINS: [Domain; 67] = [
     domain("agents", "thoughts notify", "", "agent folder"),
     domain("appearance",
         "color-scheme accent app-accents icon-colors contrast reduced-motion icon-theme app-icon-shape app-icon-background \
@@ -73,6 +73,7 @@ static DOMAINS: [Domain; 66] = [
     domain("dictionary", "", "", "order off"),
     domain("disk-usage", "size other-volumes view", "", ""),
     domain("display", "", "", "scale rendering renderer colors pixel-size hdr screens"),
+    domain("controllers", "labels swap-confirm speed changes", "", "show place size opacity rest navigate rumble others"),
     domain("dock", "",
         "style position autohide minimize-into-app background previews taskbar-pinned taskbar-group apps", ""),
     domain("editor", "wrap font-family open-in-tabs", "font-size", "recent"),
@@ -120,7 +121,7 @@ static DOMAINS: [Domain; 66] = [
         "folder down up ratio downloads seeds open-port find-others only-encrypted"),
     domain("video-editor", "preset details", "", "hardware"),
     domain("viewer", "zoom pages checks", "", ""),
-    domain("trackpad", "", "pace keys", "device"),
+    domain("trackpad", "", "pace keys", "device mode"),
     domain("wallpapers", "topic change dark per-screen", "", "source"),
     domain("weather", "temperature wind", "", "provider search forecast-allowed search-allowed"),
     domain("windows", "",

@@ -125,6 +125,23 @@ A seat's next key waits until that is done. So what is typed after Tab, or after
 in an app that then moves the focus, goes to the right object. For that, send the
 `.focus` before the `!ack`, in an escape sequence of its own. Other seats don't wait.
 
+## Without a pointer
+
+The arrows of a `keyboard` with the flag `directional` go to what is next in that direction, if the app doesn't handle them: to controls, and to all else that
+can be clicked, also if Tab doesn't stop there, unless it is `focusable=never`, such as the label of a switch. That is for controllers of games and remote controls, see [`byo-controllers`](../../services/controllers/CONTROLLERS.md).
+
+- What has the focus scrolls into view. If nothing is next there, but there is more to scroll to, that is scrolled by a part of what one sees, so that long texts can be read.
+- It stays in the active window, a menu or a sheet, and gets to panels, the dock and the home screen if there is no window.
+- Enter clicks what has the focus, whatever that is.
+- If an app has the focus as a whole, to hear of all keys, they go to what is in it. Once something in it has the focus, the app doesn't hear of the arrows any more.
+- In a text field, left and right move the caret, and leave the field at either end.
+- Escape goes back if nobody handles it, as the button at the side of a mouse does.
+- Whatever doesn't show by itself that it has the focus gets a bubble around it, for as long as such a keyboard is used, which glides from one thing to the next (`src/directed.rs`).
+  Themes have their own look for it, the skin `controller-focus`. What has the flag `focus-mark` in the object with the focus, such as the current row of a sidebar, gets it instead of all of that.
+  `!focus` has the flag `directional` then, so that controls don't show their own ring as well.
+
+Events of its keys have the flag `directional`, too. `.scroll-by <keyboard> dx=0 dy=40` scrolls what is around the focus, or the largest thing that scrolls in the active window.
+
 ## Scrolling
 
 Views with `overflow-y-scroll` or `overflow-x-scroll` scroll by themselves. `events=scroll` is only for

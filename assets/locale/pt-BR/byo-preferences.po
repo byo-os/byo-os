@@ -175,6 +175,7 @@ msgid "Color scheme"
 msgstr "Esquema de cores"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "Personalizar…"
@@ -309,6 +310,244 @@ msgid "{count} available"
 msgid_plural "{count} available"
 msgstr[0] "{count} disponível"
 msgstr[1] "{count} disponíveis"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "Analógico esquerdo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "Analógico direito"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "Direcional"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "Inverter analógico esquerdo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "Inverter analógico direito"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "Controle"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "Botão de baixo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "Botão da direita"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "Botão da esquerda"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "Botão de cima"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "Bumper esquerdo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "Bumper direito"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "Gatilho esquerdo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "Gatilho direito"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "Botão do analógico esquerdo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "Botão do analógico direito"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "Direcional para cima"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "Direcional para baixo"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "Direcional para a esquerda"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "Direcional para a direita"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "Conecte um com um cabo ou nos ajustes de Bluetooth"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "Nenhum controle"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "Jogador {player} · {charge}, carregando"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "Jogador {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "Jogador {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "Uso"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "Mova-se entre os elementos com o direcional ou o analógico esquerdo e role com o analógico direito"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "Navegar com controles de jogo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "Confirmar com o botão que normalmente volta"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "Trocar confirmar e voltar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "Velocidade da rolagem"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Vibração"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "Quanto é preciso mover um analógico para que ele responda"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "Zona morta dos analógicos"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "Igual ao Controle"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "Genérico"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "Rótulos dos botões"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "Para celulares e telas sensíveis ao toque"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "Controle na Tela"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "Em jogos compatíveis com controles, se nenhum estiver conectado"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "Também fora dos jogos"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "Escolhida pelos Jogos"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Encaixado"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Dividido"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "Sobre o Jogo"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Posição"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "Opacidade"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "Outros Apps"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "Para jogos de Linux e Windows que não conhecem o controle na tela"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "Teclado e Mouse"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "Nada"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "Funcionar como"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "Analógicos"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "Botões"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "Pressione um botão para ver qual é e escolha o que ele faz. Mantenha Start pressionado quando terminar."
 
 #: apps/preferences/src/defaults.rs
 msgid "Web browser"
@@ -738,12 +977,6 @@ msgstr "Barra de tarefas"
 #: apps/preferences/src/matching.rs
 msgid "Icons on desktop"
 msgstr "Ícones na área de trabalho"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/windows.rs
-msgid "Position"
-msgstr "Posição"
 
 #: apps/preferences/src/dock.rs
 msgid "Automatically hide the taskbar"
@@ -2272,6 +2505,15 @@ msgid "cursor cursors"
 msgstr "cursor cursores seta"
 
 #: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "Controles de Jogo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "controle controles gamepad joystick game pad manete xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "print printing queue jobs scanner"
 msgstr "impressora impressão imprimir fila trabalhos scanner"
@@ -3062,6 +3304,66 @@ msgstr "Teclas de função"
 msgctxt "search"
 msgid "f1 f12 escape on-screen keyboard panel"
 msgstr "f1 f12 escape painel de teclado na tela"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "controle gamepad direcional d-pad analógico stick console videogame"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "controle botões a b x xis cruz círculo bola"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "Vibração do controle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "vibração vibrar tremer háptico rumble"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "drift controle analógico mexendo sozinho"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "Rótulos dos botões do controle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "Controle na tela"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "controle virtual gamepad joystick toque jogos"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "Posição do controle na tela"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "encaixado dividido sobreposto"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "Controles de jogo em outros apps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine teclado mouse"
 
 #: apps/preferences/src/pages.rs
 msgid "Input languages"
@@ -4115,11 +4417,6 @@ msgid "Dictation key"
 msgstr "Tecla de ditado"
 
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/undo.rs
-msgid "Vibration"
-msgstr "Vibração"
-
-#: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
 msgstr "Em dispositivos que podem vibrar"
 
@@ -4134,11 +4431,6 @@ msgstr "Mão Esquerda"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "Mão Direita"
-
-#. The on-screen keyboard in two halves, one for each hand
-#: apps/preferences/src/screen_keys.rs
-msgid "Split"
-msgstr "Dividido"
 
 #. The on-screen keyboard floats above everything else
 #: apps/preferences/src/screen_keys.rs
@@ -4221,10 +4513,6 @@ msgstr "Digitação com 9 teclas"
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
 msgstr "Para alternar entre teclados, pressione a tecla do globo."
-
-#: apps/preferences/src/screen_keys.rs
-msgid "For phones and touchscreens"
-msgstr "Para celulares e telas sensíveis ao toque"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4359,10 +4647,6 @@ msgstr "Um teclado de computador para o mouse ou uma tela sensível ao toque"
 msgctxt "computer"
 msgid "Desktop"
 msgstr "Computador de mesa"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "Docked"
-msgstr "Encaixado"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -5555,6 +5839,50 @@ msgstr "Primeiro Dia da Semana"
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "Abas"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "Posição do Controle"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "Tamanho do Controle"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "Opacidade do Controle"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "Rótulos dos Botões"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "Zona Morta dos Analógicos"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "Botão de Confirmar"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "Navegação com Controles de Jogo"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "Vibração do Controle"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "Velocidade da Rolagem"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "Controles de Jogo em Outros Apps"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "Botões do Controle"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Layouts"

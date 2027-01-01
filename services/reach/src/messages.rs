@@ -9,6 +9,7 @@ use crate::side::Side;
 pub const VERSION: u32 = 1;
 const LONGEST: usize = 64 * 1024;
 const MOST_SCREENS: usize = 16;
+const LONGEST_WANTS: usize = 16 * 1024;
 
 /// A screen, in logical pixels, on the plane that has all of them
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -130,6 +131,10 @@ pub enum Say {
         session: u32,
         count: u32,
     },
+    /// What the game wants that is played there, as `Wants::text` of `byo-pads` says it. Only for devices that are controllers.
+    Game {
+        wants: String,
+    },
     /// What newer versions may have
     #[serde(other)]
     Unknown,
@@ -182,6 +187,7 @@ impl Say {
             Self::Start { entry, .. } => entry.is_none_or(|e| e.along.abs() <= 1e6),
             Self::Back { along, .. } => along.abs() <= 1e6,
             Self::Long { text, .. } => text.len() <= LONGEST_LONG,
+            Self::Game { wants } => wants.len() <= LONGEST_WANTS,
             _ => true,
         };
         is_sane.then_some(said)

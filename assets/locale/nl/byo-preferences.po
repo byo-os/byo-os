@@ -175,6 +175,7 @@ msgid "Color scheme"
 msgstr "Kleurenschema"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "Pas aan…"
@@ -309,6 +310,244 @@ msgid "{count} available"
 msgid_plural "{count} available"
 msgstr[0] "{count} beschikbaar"
 msgstr[1] "{count} beschikbaar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "Linkerstick"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "Rechterstick"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "D-pad"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "Keer linkerstick om"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "Keer rechterstick om"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "Controller"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "Onderste knop"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "Rechterknop"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "Linkerknop"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "Bovenste knop"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "Linkerbumper"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "Rechterbumper"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "Linkertrigger"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "Rechtertrigger"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "Knop van linkerstick"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "Knop van rechterstick"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "D-pad omhoog"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "D-pad omlaag"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "D-pad links"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "D-pad rechts"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "Verbind er een met een kabel of via de Bluetooth-instellingen"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "Geen controllers"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "Speler {player} · {charge}, laadt op"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "Speler {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "Speler {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "Gebruik"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "Ga met het D-pad of de linkerstick van het ene naar het andere bedieningselement en scrol met de rechterstick"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "Navigeer met controllers"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "Bevestig met de knop waarmee je normaal teruggaat"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "Wissel bevestigen en terug om"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "Scrolsnelheid"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Trilling"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "Hoe ver je een stick moet bewegen voordat die reageert"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "Dode zone van sticks"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "Zoals op controller"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "Algemeen"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "Knoplabels"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "Voor telefoons en touchscreens"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "Schermcontroller"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "In games die controllers ondersteunen, als er geen is verbonden"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "Ook buiten games"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "Gekozen door games"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Aan de schermrand"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Gesplitst"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "Over de game"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Positie"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "Dekking"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "Andere apps"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "Voor Linux- en Windows-games die de schermcontroller niet kennen"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "Toetsenbord en muis"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "Niets"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "Gebruik als"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "Sticks"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "Knoppen"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "Druk op een knop om te zien welke het is en kies wat die doet. Houd Start ingedrukt als je klaar bent."
 
 #: apps/preferences/src/defaults.rs
 msgid "Web browser"
@@ -738,12 +977,6 @@ msgstr "Taakbalk"
 #: apps/preferences/src/matching.rs
 msgid "Icons on desktop"
 msgstr "Pictogrammen op bureaublad"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/windows.rs
-msgid "Position"
-msgstr "Positie"
 
 #: apps/preferences/src/dock.rs
 msgid "Automatically hide the taskbar"
@@ -2272,6 +2505,15 @@ msgid "cursor cursors"
 msgstr "cursor cursors muis"
 
 #: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "Controllers"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "gamepad joystick joypad game pad gamecontroller spelbesturing xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "print printing queue jobs scanner"
 msgstr "afdrukken printen wachtrij taken scanner"
@@ -3062,6 +3304,66 @@ msgstr "Functietoetsen"
 msgctxt "search"
 msgid "f1 f12 escape on-screen keyboard panel"
 msgstr "f1 f12 escape schermtoetsenbord paneel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "gamepad d-pad stick console spelcomputer"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "controller knoppen toewijzen a b kruisje rondje"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "Trilling van controllers"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "rumble trillen haptisch haptische feedback"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "controller drift stickdrift dode zone deadzone"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "Knoplabels van controllers"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "Schermcontroller"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "virtueel gamepad joystick touch aanraakscherm spellen games"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "Positie van schermcontroller"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "schermrand vastgezet gesplitst overlay"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "Controllers in andere apps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine toetsenbord muis"
 
 #: apps/preferences/src/pages.rs
 msgid "Input languages"
@@ -4115,11 +4417,6 @@ msgid "Dictation key"
 msgstr "Dicteertoets"
 
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/undo.rs
-msgid "Vibration"
-msgstr "Trilling"
-
-#: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
 msgstr "Op apparaten die kunnen trillen"
 
@@ -4134,11 +4431,6 @@ msgstr "Linkerhand"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "Rechterhand"
-
-#. The on-screen keyboard in two halves, one for each hand
-#: apps/preferences/src/screen_keys.rs
-msgid "Split"
-msgstr "Gesplitst"
 
 #. The on-screen keyboard floats above everything else
 #: apps/preferences/src/screen_keys.rs
@@ -4221,10 +4513,6 @@ msgstr "Typen met 9 toetsen"
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
 msgstr "Druk op de wereldboltoets om tussen toetsenborden te wisselen."
-
-#: apps/preferences/src/screen_keys.rs
-msgid "For phones and touchscreens"
-msgstr "Voor telefoons en touchscreens"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4359,10 +4647,6 @@ msgstr "Een computertoetsenbord voor de muis of een aanraakscherm"
 msgctxt "computer"
 msgid "Desktop"
 msgstr "Desktopcomputer"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "Docked"
-msgstr "Aan de schermrand"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -5555,6 +5839,50 @@ msgstr "Eerste dag van de week"
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "Tabbladen"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "Positie van controller"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "Grootte van controller"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "Dekking van controller"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "Knoplabels"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "Dode zone van sticks"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "Bevestigingsknop"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "Navigatie met controllers"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "Trilling van controllers"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "Scrolsnelheid"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "Controllers in andere apps"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "Controllerknoppen"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Layouts"

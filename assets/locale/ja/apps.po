@@ -1227,8 +1227,8 @@ msgstr "ほかのデバイスのポインタとキーボードを操作"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "タッチパッド;マウス;ポインタ;キーボード;リモコン;操作;プレゼンテーション;音量"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "タッチパッド;マウス;ポインタ;キーボード;リモコン;操作;プレゼンテーション;音量;ゲームコントローラー;ゲームパッド;コントローラー;gamepad"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "ウェブアプリ"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "アプリとしてインストールされたウェブサイトを実行"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "タッチパッド;マウス;ポインタ;キーボード;リモコン;操作;プレゼンテーション;音量"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "環境設定;アカウント;家族;人;グループ;同期;テーマ;ダーク;ライト;アクセントカラー;コントラスト;動き;キーボード;ショートカット;壁紙;dock;ポインタ;ネットワーク;bluetooth;サウンド;バッテリー;スクリーンショット"
