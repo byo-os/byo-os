@@ -87,6 +87,7 @@ impl Panel {
             val("bar-height", format!("{BAR}")),
             val("buttons", "close"),
             flag("fixed"),
+            flag("fit-height"),
             flag("unlisted"),
         ];
         props.extend(owner.window.as_deref().map(|w| val("parent", w)));
@@ -101,8 +102,13 @@ impl Panel {
                 flag("focusable"),
             ];
             page.put_with("view", id, &props, |page| {
+                // Without tabs, it is only there for the buttons of the window, if those are on top of it.
+                let height = match tabs {
+                    Some(_) => format!("h-[{BAR}px]"),
+                    None => "h-safe-top".to_owned(),
+                };
                 let class = format!(
-                    "w-full h-[{BAR}px] shrink-0 flex-row items-center justify-end px-safe-top-or-2"
+                    "w-full {height} shrink-0 flex-row items-center justify-end px-safe-top-or-2"
                 );
                 page.view(&format!("{id}-bar"), &class, |page| {
                     tabs.into_iter().for_each(|tabs| tabs.draw(page));
