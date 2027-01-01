@@ -8,8 +8,25 @@ use crate::transition::config::{EaseFn, TransitionProperty};
 
 /// Persistent component storing all BYO props for a `view` entity.
 /// Reconciliation systems watch `Changed<ViewProps>` to update Bevy UI.
-#[derive(Component, Debug, Default, Clone, FromProps, ToProps)]
-pub struct ViewProps {
+///
+/// They are in memory of their own. The ECS has a table for each set of components, with room for many entities, and none
+/// of these gets smaller again. So each byte of a component is there several times, and there are about 1600 of these.
+#[derive(Component, Debug, Default, Clone, Deref, DerefMut)]
+pub struct ViewProps(Box<ViewFields>);
+
+impl FromProps for ViewProps {
+    fn from_props(props: &[byo::Prop]) -> Self {
+        Self(Box::new(ViewFields::from_props(props)))
+    }
+
+    fn apply_props(&mut self, props: &[byo::Prop]) {
+        self.0.apply_props(props);
+    }
+}
+
+/// What is in [`ViewProps`], and what these are once all classes are looked up
+#[derive(Debug, Default, Clone, FromProps, ToProps)]
+pub struct ViewFields {
     pub class: Option<String>,
     pub width: Option<ByoVal>,
     pub height: Option<ByoVal>,

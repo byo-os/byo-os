@@ -37,7 +37,7 @@ use crate::props::layer::LayerProps;
 use crate::props::text::{Shade, TextProps};
 use crate::props::tty::TtyProps;
 use crate::props::types::*;
-use crate::props::view::ViewProps;
+use crate::props::view::{ViewFields, ViewProps};
 use crate::props::window::WindowProps;
 use crate::render::group::{Effects, Pane};
 use crate::render::layer::{LayerRender, layer_material, layer_size, resize_layer_render};
@@ -56,12 +56,12 @@ use tailwind::TransformStyle;
 const DEFAULT_ORDER_SCALE: f32 = 0.001;
 
 /// Resolve class + individual props. Individual props always override class-derived values.
-pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
-    let mut r = ViewProps {
+pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
+    let mut r = ViewFields {
         safe: props.safe,
         ink: props.ink,
         around: props.around,
-        ..ViewProps::default()
+        ..ViewFields::default()
     };
     if let Some(ref class) = props.class {
         tailwind::apply_classes(&mut r, class);
@@ -170,7 +170,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
 
 /// Have the background begin below what covers the view at its top, such as the part of a window with its buttons.
 /// One sees what is behind the view there.
-fn begin_below_bar(r: &mut ViewProps) {
+fn begin_below_bar(r: &mut ViewFields) {
     let top = r.safe.top();
     if top <= 0.0 {
         return;
@@ -188,7 +188,7 @@ fn begin_below_bar(r: &mut ViewProps) {
 ///
 /// Priority: wire `box-shadow` prop > TW preset. Shadow color override is applied
 /// to TW-derived shadows only.
-pub(crate) fn resolve_box_shadow(resolved: &ViewProps) -> Vec<ByoShadow> {
+pub(crate) fn resolve_box_shadow(resolved: &ViewFields) -> Vec<ByoShadow> {
     let mut shadows = resolve_shadow_alone(resolved);
     // The first one is on top in CSS, but the last one in Bevy.
     shadows.reverse();
@@ -208,7 +208,7 @@ pub(crate) fn resolve_box_shadow(resolved: &ViewProps) -> Vec<ByoShadow> {
     shadows
 }
 
-fn resolve_shadow_alone(resolved: &ViewProps) -> Vec<ByoShadow> {
+fn resolve_shadow_alone(resolved: &ViewFields) -> Vec<ByoShadow> {
     // Wire prop takes priority
     if let Some(ref wire) = resolved.box_shadow {
         return shadow::parse_box_shadow(wire);
@@ -360,7 +360,7 @@ fn is_same(a: Val, b: Val) -> bool {
 }
 
 /// The values of all animatable properties of a view or tty.
-fn node_values(r: &ViewProps) -> Values {
+fn node_values(r: &ViewFields) -> Values {
     use AnimatableProp as P;
     let d = Node::default();
     let val = |v: &Option<ByoVal>, default: Val| v.as_ref().map_or(default, |v| v.0);
@@ -514,12 +514,12 @@ fn clamp_val(val: Val, min: Val, max: Val) -> Val {
 
 /// The same, but as some classes say, whatever the props are. Only what is good for something to
 /// come from or go to counts.
-fn with_classes(resolved: &ViewProps, classes: &str) -> ViewProps {
-    let mut other = ViewProps {
+fn with_classes(resolved: &ViewFields, classes: &str) -> ViewFields {
+    let mut other = ViewFields {
         safe: resolved.safe,
         ink: resolved.ink,
         around: resolved.around,
-        ..ViewProps::default()
+        ..ViewFields::default()
     };
     tailwind::apply_classes(&mut other, classes);
     let mut r = resolved.clone();
@@ -547,9 +547,9 @@ fn with_classes(resolved: &ViewProps, classes: &str) -> ViewProps {
 }
 
 /// Without what a flat theme doesn't have. Shadows with sharp edges stay.
-fn flattened(r: &ViewProps) -> ViewProps {
+fn flattened(r: &ViewFields) -> ViewFields {
     let is_sharp = |shadow: &ByoShadow| matches!(shadow.blur_radius, Val::Px(b) if b <= 0.0);
-    let mut flat = ViewProps {
+    let mut flat = ViewFields {
         backdrop_blur: None,
         backdrop_saturate: None,
         refraction: None,
@@ -578,7 +578,7 @@ fn flattened(r: &ViewProps) -> ViewProps {
 }
 
 /// The pane of glass that a view is, if it is one
-fn pane(r: &ViewProps) -> Option<Pane> {
+fn pane(r: &ViewFields) -> Option<Pane> {
     let finite = |value: Option<f32>, usual: f32| value.filter(|v| v.is_finite()).unwrap_or(usual);
     let strength = finite(r.glass, 0.0).clamp(0.0, 2.0);
     (strength > 0.0).then(|| Pane {
@@ -591,7 +591,7 @@ fn pane(r: &ViewProps) -> Option<Pane> {
 
 /// Style a view or tty by its resolved props, and start transitions.
 fn style_node(
-    r: &ViewProps,
+    r: &ViewFields,
     computed: &ComputedNode,
     active: &mut ActiveTransitions,
     style: &mut NodeStyleItem,
@@ -660,7 +660,7 @@ fn style_node(
     style.node.set_if_neq(node);
 }
 
-/// Reconcile `ViewProps` changes onto Bevy `Node` + `BackgroundColor` etc., and
+/// Reconcile `ViewFields` changes onto Bevy `Node` + `BackgroundColor` etc., and
 /// start transitions.
 #[allow(clippy::type_complexity)]
 pub fn reconcile_views(
@@ -798,7 +798,7 @@ fn build_slicer(border: [f32; 4], image_scale: f32, repeat_mode: &str) -> Textur
 
 /// The buffer that a view shows, and which part of it.
 fn background_buffer(
-    props: &ViewProps,
+    props: &ViewFields,
     ids: &IdMap,
     buffers: &Query<&Picture>,
 ) -> Option<(Handle<Image>, Option<Rect>)> {
@@ -828,7 +828,7 @@ fn density(computed: &ComputedNode) -> f32 {
 
 /// The image that a view shows, and how.
 fn background_image(
-    props: &ViewProps,
+    props: &ViewFields,
     computed: &ComputedNode,
     store: &KittyGfxImageStore,
 ) -> Option<(Handle<Image>, NodeImageMode)> {
@@ -861,7 +861,7 @@ fn background_image(
 }
 
 /// What an image is multiplied with. One that is white gets that color. `fg` is that of the text around it.
-fn image_color(props: &ViewProps) -> Color {
+fn image_color(props: &ViewFields) -> Color {
     let Some(name) = props.background_image_color.as_deref() else {
         return Color::WHITE;
     };
@@ -1091,7 +1091,7 @@ fn place_text(
     node: &mut Mut<Node>,
     transform: &mut Mut<UiTransform>,
 ) {
-    let mut r = ViewProps {
+    let mut r = ViewFields {
         around: props.around,
         ..default()
     };
@@ -1338,7 +1338,7 @@ pub fn reconcile_tty_style(
 ) {
     for (entity, props, cell, computed, mut active, mut style, old_edges) in &mut query {
         let _within = theme::within(props.around);
-        let mut r = ViewProps {
+        let mut r = ViewFields {
             around: props.around,
             ..default()
         };

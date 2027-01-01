@@ -23,7 +23,7 @@ use crate::id_map::IdMap;
 use crate::io::StdoutEmitter;
 use crate::props::text::TextProps;
 use crate::props::types::{ByoColor, ByoRect};
-use crate::props::view::ViewProps;
+use crate::props::view::ViewFields;
 use crate::style::tailwind;
 use crate::tree::ByoNode;
 
@@ -291,7 +291,7 @@ fn pixels(val: Option<Val>) -> Option<f32> {
 
 impl Mark {
     fn new(range: Range<usize>, classes: &str, text: &TextProps) -> Self {
-        let mut props = ViewProps {
+        let mut props = ViewFields {
             around: text.around,
             ink: text.ink,
             ..default()
