@@ -33,7 +33,7 @@ case $(fs FSTYPE)$own in
     exit 1
     ;;
 esac
-top=/run/byo-os/disk
+top=/run/byo-os-snapshots/disk
 all=$top/@snapshots
 mkdir -p "$top"
 mount -t btrfs -o subvolid=5,noatime "$(findmnt --noheadings --nofsroot --output SOURCE --target / | tail -1)" "$top"
@@ -185,7 +185,7 @@ restore() {
         rm -f "$kernel" "/boot/initrd.img-$version" "/boot/initramfs-$version.img"
       fi
     done
-    here=/run/byo-os/restored
+    here=/run/byo-os-snapshots/restored
     mkdir -p "$here"
     mount -t btrfs -o subvol=@ "$(findmnt --noheadings --nofsroot --output SOURCE --target "$top")" "$here"
     for folder in dev proc sys boot run; do mount --rbind "/$folder" "$here/$folder"; done
