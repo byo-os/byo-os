@@ -122,6 +122,8 @@ struct StepperWidget: View {
         label: { Text(verbatim: widget.spoken) }, onIncrement: change(1), onDecrement: change(-1)
       )
       .labelsHidden()
+      // Otherwise, it isn't in the middle of the row on iOS.
+      .fixedSize()
       .accessibilityLabel(Text(verbatim: widget.spoken))
       .accessibilityValue(Text(verbatim: text.isEmpty ? String(value) : text))
     }
