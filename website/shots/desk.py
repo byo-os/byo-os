@@ -162,6 +162,7 @@ class Desk:
         for one in self.hear(0.5):
             for props in re.findall(r"\+window-info (.*?)(?=\n\s*[-+@}]|$)", one, re.S):
                 app, view, window = (re.search(rf'(?<![\w-]){name}="?([^"\s]+)', props) for name in ("app-id", "view", "window"))
+                app = app or window
                 if app and view:
                     self.ids[app[1]] = window and window[1]
                     found[app[1]] = view[1] if ":" in view[1] else f"windows:{view[1]}"
@@ -198,6 +199,12 @@ class Desk:
         for _ in range(6):
             # The size first, as its corner could be outside of the screen otherwise
             left, top, wide, high = self.measure(view)
+            out = left + wide - self.size[0] + 12
+            if width and not self.mirrored and out > 0:
+                # Its corner is outside, where nobody can hold it
+                hold = left + (grip or wide * 0.42), top + 6
+                self.drag(*hold, hold[0] - out, hold[1] + 10)
+                left, top, wide, high = self.measure(view)
             if self.mirrored:
                 x = self.size[0] - given - (width or wide)
             if width and (abs(wide - width) > 7 or abs(high - height) > 7):

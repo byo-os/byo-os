@@ -5,8 +5,8 @@ import { execSync } from "node:child_process";
 import Logo from "../components/Logo.astro";
 import { menu, repo, to } from "../lib/site";
 
-interface Props { title?: string; description: string; image?: string; source?: string; plain?: boolean }
-const { title, description, image = "/card.jpg", source, plain } = Astro.props;
+interface Props { title?: string; description: string; image?: string; source?: string; markdown?: string; plain?: boolean }
+const { title, description, image = "/card.jpg", source, markdown, plain } = Astro.props;
 const whole = title ? `${title} · BYO/OS` : "BYO/OS: Build Your Own";
 const here = Astro.url.pathname;
 const page = new URL(here, Astro.site);
@@ -29,6 +29,7 @@ const is = (path: string) => path === "/" ? here === to("/") : here.startsWith(t
     <meta property="og:image" content={new URL(to(image), Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={to("/icon.svg")} />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <link rel="alternate" type="application/rss+xml" title="BYO/OS releases" href={to("/releases/feed.xml")} />
     <script is:inline>
       (() => {

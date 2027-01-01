@@ -30,6 +30,10 @@ Then choose what you need: [Rust](/developers/rust/), [your own controls](/devel
 
 Most reference pages are the documents that lie next to the code. They describe the version that they were built from, and each has a link to its source.
 
+## For coding agents
+
+Each page of both manuals is there as Markdown, too: put `.md` at the end of its address instead of the slash, such as [`/developers/events.md`](/developers/events.md). [`/llms.txt`](/llms.txt) lists all of them, and [`/developers/llms-full.txt`](/developers/llms-full.txt) is this manual in one file. To give a page to an agent yourself, choose *Copy Page* at the top of it.
+
 ## Before 1.0
 
 The protocol still changes. Nothing is removed without a reason, but there is no promise yet that an app for 0.1 works in 0.2 without changes.

@@ -221,6 +221,205 @@ msgid "Layout and style"
 msgstr ""
 
 #: index
+msgid "Look like any year you want"
+msgstr ""
+
+#: index
+msgid "A theme can change all of it: frames, menus, scroll bars, where OK is, and how windows open. These are the same apps with the same windows, and nothing was started again."
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme BYO/OS"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Redmond Vintage"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Redmond Classic"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Redmond Blue"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Redmond Glass"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Cupertino Vintage"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Cupertino Classic"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Cupertino Pinstripe"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Mountain View Classic"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Mountain View Studio"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Workstation Classic"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Redwood Classic"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Menlo Classic"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Ceramic"
+msgstr ""
+
+#: index
+msgid "The same desktop in the theme Paper"
+msgstr ""
+
+#: index
+#: docs/themes-and-icons
+msgid "Theme"
+msgstr ""
+
+#: index
+#: download
+#: native
+msgid "BYO/OS"
+msgstr ""
+
+#: index
+msgid "Redmond Vintage"
+msgstr ""
+
+#: index
+msgid "Redmond Classic"
+msgstr ""
+
+#: index
+msgid "Redmond Blue"
+msgstr ""
+
+#: index
+msgid "Redmond Glass"
+msgstr ""
+
+#: index
+msgid "Cupertino Vintage"
+msgstr ""
+
+#: index
+msgid "Cupertino Classic"
+msgstr ""
+
+#: index
+msgid "Cupertino Pinstripe"
+msgstr ""
+
+#: index
+msgid "Mountain View Classic"
+msgstr ""
+
+#: index
+msgid "Mountain View Studio"
+msgstr ""
+
+#: index
+msgid "Workstation Classic"
+msgstr ""
+
+#: index
+msgid "Redwood Classic"
+msgstr ""
+
+#: index
+msgid "Menlo Classic"
+msgstr ""
+
+#: index
+msgid "Ceramic"
+msgstr ""
+
+#: index
+msgid "Paper"
+msgstr ""
+
+#: index
+msgid "Ours: flat, light, and a bit of glass."
+msgstr ""
+
+#: index
+msgid "The early nineties: thick frames, and icons of minimized windows on the desktop."
+msgstr ""
+
+#: index
+msgid "Gray, beveled, and with a button at the bottom left that says where to begin."
+msgstr ""
+
+#: index
+msgid "Blue title bars, a green button, and a hill if you want one."
+msgstr ""
+
+#: index
+msgid "Frames that one sees through, and live previews above the taskbar."
+msgstr ""
+
+#: index
+msgid "One bit, one menu bar, and stripes in the title."
+msgstr ""
+
+#: index
+msgid "Platinum gray, with boxes that fold windows up."
+msgstr ""
+
+#: index
+msgid "Gel buttons on fine stripes."
+msgstr ""
+
+#: index
+msgid "A workstation with menus that can be pinned."
+msgstr ""
+
+#: index
+msgid "Motif-like edges for serious work."
+msgstr ""
+
+#: index
+msgid "The common desktop of the big Unix makers."
+msgstr ""
+
+#: index
+msgid "Black and gray, menus at the left, and tiles at the edge."
+msgstr ""
+
+#: index
+msgid "Yellow tabs instead of title bars."
+msgstr ""
+
+#: index
+msgid "Glossy, colorful Linux desktops of the early 2000s."
+msgstr ""
+
+#: index
+msgid "Large corners and flat colors, as on phones of today."
+msgstr ""
+
+#: index
+msgid "Our own drawings in the manner of systems that we grew up with. They aren’t made or endorsed by those who made these."
+msgstr ""
+
+#: index
 msgid "Every icon, and every emoji"
 msgstr ""
 
@@ -368,7 +567,7 @@ msgid "The Home Screen of a phone with apps"
 msgstr ""
 
 #: index
-msgid "Notes on a phone"
+msgid "Photos on a phone, in a grid by month"
 msgstr ""
 
 #: index
@@ -554,12 +753,6 @@ msgstr ""
 #: index
 #: specs
 msgid "Tech specs"
-msgstr ""
-
-#: index
-#: download
-#: native
-msgid "BYO/OS"
 msgstr ""
 
 #: index
@@ -1340,6 +1533,7 @@ msgid "Interface"
 msgstr ""
 
 #: specs
+#: try
 msgid "Layout"
 msgstr ""
 
@@ -1646,7 +1840,77 @@ msgid "The same programs as on the desktop, compiled for the browser: the orches
 msgstr ""
 
 #: try
-msgid "They weren’t built into this copy of the website. <1>BYO Native</1> says how to run an app in a browser."
+msgid "What to run"
+msgstr ""
+
+#: try
+msgid "Playground"
+msgstr ""
+
+#: try
+#: docs
+#: docs/add-to-your-system
+msgid "Calculator"
+msgstr ""
+
+#: try
+#: docs
+#: docs/add-to-your-system
+msgid "Notes"
+msgstr ""
+
+#: try
+#: docs
+#: docs/add-to-your-system
+msgid "Solitaire"
+msgstr ""
+
+#: try
+#: docs
+#: docs/add-to-your-system
+msgid "Minefield"
+msgstr ""
+
+#: try
+msgid "Control Gallery"
+msgstr ""
+
+#: try
+msgid "Write a few lines, and see what they become."
+msgstr ""
+
+#: try
+msgid "Examples"
+msgstr ""
+
+#: try
+msgid "Counter"
+msgstr ""
+
+#: try
+msgid "Controls"
+msgstr ""
+
+#: try
+msgid "Motion"
+msgstr ""
+
+#: try
+msgid "Last event"
+msgstr ""
+
+#: try
+#: docs
+#: docs/add-to-your-system
+msgid "Start"
+msgstr ""
+
+#: try
+msgid "Downloads <1>14 MB</1>"
+msgstr ""
+
+#: try
+msgid "Starting…"
 msgstr ""
 
 #: try
@@ -1703,6 +1967,10 @@ msgstr ""
 
 #: releases/0.1
 msgid "Themes change frames, menus, scroll bars, and even where OK is. Yours is one file, and is on the screen as soon as you save it. <1>Write one</1>"
+msgstr ""
+
+#: releases/0.1
+msgid "The desktop in the theme Redmond Classic"
 msgstr ""
 
 #: releases/0.1
@@ -1792,7 +2060,19 @@ msgstr ""
 #: docs
 #: docs/add-to-your-system
 #: docs/apps
-msgid "Start"
+msgid "Search"
+msgstr ""
+
+#: docs
+#: docs/add-to-your-system
+#: docs/apps
+msgid "Search the documentation"
+msgstr ""
+
+#: docs
+#: docs/add-to-your-system
+#: docs/apps
+msgid "No results"
 msgstr ""
 
 #: docs
@@ -2062,12 +2342,6 @@ msgstr ""
 #: docs
 #: docs/add-to-your-system
 #: docs/apps
-msgid "Notes"
-msgstr ""
-
-#: docs
-#: docs/add-to-your-system
-#: docs/apps
 msgid "Text Editor"
 msgstr ""
 
@@ -2105,12 +2379,6 @@ msgstr ""
 #: docs/add-to-your-system
 #: docs/apps
 msgid "Character Map"
-msgstr ""
-
-#: docs
-#: docs/add-to-your-system
-#: docs/apps
-msgid "Calculator"
 msgstr ""
 
 #: docs
@@ -2242,13 +2510,25 @@ msgstr ""
 #: docs
 #: docs/add-to-your-system
 #: docs/apps
-msgid "Solitaire"
+msgid "Copy this page as Markdown, such as for a coding agent"
 msgstr ""
 
 #: docs
 #: docs/add-to-your-system
 #: docs/apps
-msgid "Minefield"
+msgid "Copied"
+msgstr ""
+
+#: docs
+#: docs/add-to-your-system
+#: docs/apps
+msgid "Copy Page"
+msgstr ""
+
+#: docs
+#: docs/add-to-your-system
+#: docs/apps
+msgid "View as Markdown"
 msgstr ""
 
 #: docs
@@ -3082,11 +3362,6 @@ msgstr ""
 
 #: docs/keyboard
 msgid "⌘Space"
-msgstr ""
-
-#: docs/keyboard
-#: docs/apps/translations
-msgid "Search"
 msgstr ""
 
 #: docs/keyboard
@@ -4137,10 +4412,6 @@ msgstr ""
 
 #: docs/themes-and-icons
 msgid "What is open changes at once. No app has to be started again."
-msgstr ""
-
-#: docs/themes-and-icons
-msgid "Theme"
 msgstr ""
 
 #: docs/themes-and-icons
@@ -6454,7 +6725,7 @@ msgid "Find an icon"
 msgstr ""
 
 #: docs/apps/icon-browser
-msgid "Press ⌘F, and type what the icon shows, such as “folder”. Or select a category in the sidebar: symbols, the icons of your theme, file types or apps."
+msgid "Press ⌘F, and type what the icon shows, such as “folder”. Or select a category in the sidebar: symbols, the icons of your theme, file types or apps. You can also browse symbols by their names in Material Symbols (Android) and Fluent Icons (Windows). These work in apps, too, and look like the symbols of your theme."
 msgstr ""
 
 #: docs/apps/icon-browser

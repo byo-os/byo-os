@@ -21,7 +21,7 @@ const isLeftOut = (path) => /^(developers|live)\//.test(path) || path === "404.h
 const inline = new Set("a abbr b bdi br cite code em i img kbd mark q s small span strong sub sup svg time u var wbr".split(" "));
 const opaque = new Set(["svg", "code", "kbd", "img", "br", "wbr"]);
 const skipped = new Set(["code", "kbd", "script", "style", "pre", "svg", "template", "noscript", "textarea"]);
-const attributes = ["alt", "aria-label", "title", "placeholder", "data-languages", "data-placeholder", "data-label", "data-none"];
+const attributes = ["alt", "aria-label", "title", "placeholder", "data-languages", "data-placeholder", "data-label", "data-none", "data-done"];
 
 const attr = (node, name) => node.attrs?.find((a) => a.name === name);
 const isText = (node) => node.nodeName === "#text";

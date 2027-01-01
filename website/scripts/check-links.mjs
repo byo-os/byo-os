@@ -37,6 +37,16 @@ for (const file of files) {
     if (why) bad.set(`${link}  (${why})`, [...(bad.get(`${link}  (${why})`) ?? []), here]);
   }
 }
+// The same pages as Markdown, whose links are whole addresses
+const site = (process.env.SITE_URL || "https://byo-os.org").replace(/\/$/, "") + base;
+for (const file of readdirSync(dist, { recursive: true }).filter((f) => /\.md$|(^|\/)llms.*\.txt$/.test(f))) {
+  for (const [, link] of readFileSync(join(dist, file), "utf8").matchAll(/\]\((https?:[^()\s]+)\)/g)) {
+    if (!link.startsWith(site + "/")) continue;
+    count++;
+    const target = join(dist, decodeURIComponent(new URL(link).pathname.slice(base.length)));
+    if (!existsSync(target) || (statSync(target).isDirectory() && !existsSync(join(target, "index.html")))) bad.set(`${link}  (no such page)`, [...(bad.get(`${link}  (no such page)`) ?? []), file]);
+  }
+}
 for (const [link, from] of bad) console.log(`${link}\n    in ${from.slice(0, 3).join(", ")}${from.length > 3 ? ` and ${from.length - 3} more` : ""}`);
 console.log(`${files.length} pages, ${count} links, ${bad.size} go nowhere`);
 process.exit(bad.size ? 1 : 0);

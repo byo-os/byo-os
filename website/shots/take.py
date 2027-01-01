@@ -169,7 +169,11 @@ def one(name, size, settings, flags="--software", box=None, wait=3.5, **more):
     with Desk(size=size, settings=settings, flags=flags, without=more.pop("without", ("launcher", "panel")), **more) as d:
         app = d.run("byo-attach", "python3", DEMOS, name)
         time.sleep(wait)
-        save(d, name, box=box, quality=90)
+        for window in d.windows():
+            _, _, wide, high = d.measure(d.windows()[window])
+            if wide < size[0]:
+                d.place(window, round((size[0] - wide) / 2), round((size[1] - high) / 2))
+        save(d, name, box=box, quality=90, wait=1)
         app.terminate()
 
 
