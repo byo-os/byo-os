@@ -126,7 +126,8 @@ bool hasSameParts(const Dialog &a, const Dialog &b)
             && is(x.props, "default") == is(y.props, "default");
     };
     const auto check = [](const Dialog &d) { return d.props.value(QStringLiteral("check")).isEmpty(); };
-    return a.kind == b.kind && check(a) == check(b)
+    const auto hasSame = [&](const char *flag) { return is(a.props, flag) == is(b.props, flag); };
+    return a.kind == b.kind && check(a) == check(b) && hasSame("modeless") && hasSame("alpha") && hasSame("only-monospaced")
         && a.props.contains(QStringLiteral("field")) == b.props.contains(QStringLiteral("field"))
         && std::equal(a.items.begin(), a.items.end(), b.items.begin(), b.items.end(), isSame);
 }
@@ -222,7 +223,10 @@ void Dialogs::set(const Dialog &says)
         const bool isSamePlace = !window || window->id() == shown.window;
         if (shown.dialog && isSamePlace && says.kind != QLatin1String("files") && hasSameParts(shown.says, says)) {
             const Props before = std::exchange(shown.says, says).props;
-            fill(shown, before);
+            if (isPicker(says))
+                fillPicker(shown, before);
+            else
+                fill(shown, before);
             return;
         }
         remove(says.id);
@@ -239,6 +243,8 @@ void Dialogs::show(Shown &shown)
     const bool isFiles = shown.says.kind == QLatin1String("files");
     if (isFiles)
         makeFiles(shown, window);
+    else if (isPicker(shown.says))
+        makePicker(shown, window);
     else
         makeAlert(shown, window);
     QDialog *dialog = shown.dialog;
@@ -385,6 +391,11 @@ void Dialogs::leave(NodeId id)
 
 bool Dialogs::eventFilter(QObject *object, QEvent *event)
 {
+    if (m_picking) {
+        if (event->type() == QEvent::MouseButtonRelease)
+            pointerIsUp();
+        return QObject::eventFilter(object, event);
+    }
     const bool isEscape = event->type() == QEvent::KeyPress && static_cast<QKeyEvent *>(event)->matches(QKeySequence::Cancel);
     if (!isEscape && event->type() != QEvent::Close)
         return QObject::eventFilter(object, event);

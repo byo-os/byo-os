@@ -23,6 +23,7 @@ add_executable(byo-qt
     src/appearance.cpp
     src/cursor.cpp
     src/dialogs.cpp
+    src/pickers.cpp
     src/drawing.cpp
     src/engine.cpp
     src/glyphs.cpp

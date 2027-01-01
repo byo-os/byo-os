@@ -12,7 +12,8 @@
 #include <cmath>
 
 const char *const Widget::TYPES = "window button checkbox radio-group segmented tabs select slider stepper progress-bar scroll-bar "
-                                  "toolbar button-group source-item list-item text-frame menu menu-bar alert file-dialog";
+                                  "toolbar button-group source-item list-item text-frame menu menu-bar alert file-dialog "
+                                  "color-dialog font-dialog";
 
 namespace {
 
