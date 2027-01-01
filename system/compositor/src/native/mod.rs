@@ -3,7 +3,7 @@
 //! Daemons only make these if there is a `native-widgets` object, which says which there are.
 
 mod widgets;
-mod windows;
+pub(crate) mod windows;
 
 use std::collections::BTreeMap;
 

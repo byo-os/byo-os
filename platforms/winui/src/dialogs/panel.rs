@@ -1,5 +1,6 @@
 //! What all `ContentDialog`s of ours have
 
+use std::cell::RefCell;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicI32, Ordering};
 
@@ -7,6 +8,7 @@ use byo_winui_bindings::*;
 use windows_core::{EventRevoker, IInspectable, Interface, Result};
 
 use crate::host::{Happened, host};
+use crate::widgets::colors::{Colors, recolor};
 use crate::widgets::resource;
 use crate::window::Window;
 use crate::xaml::{OrSay, Xaml, text};
@@ -30,6 +32,7 @@ pub struct Panel {
     /// How it was closed: one of ours has a positive number.
     how: Arc<AtomicI32>,
     _closed: EventRevoker,
+    colored: RefCell<Option<EventRevoker>>,
 }
 
 impl Panel {
@@ -69,6 +72,7 @@ impl Panel {
             dialog,
             how,
             _closed: closed,
+            colored: RefCell::new(None),
         })
     }
 
@@ -79,12 +83,24 @@ impl Panel {
         }
     }
 
-    /// One of its buttons, such as `PrimaryButton`. Colors only count for it before it is shown.
-    pub fn button(&self, name: &str) -> Result<UIElement> {
-        let control = self.dialog.control()?;
-        control.ApplyTemplate()?;
-        let part = control.cast::<IControlProtected>()?;
-        part.GetTemplateChild(name)?.cast()
+    /// Give its buttons, such as `PrimaryButton`, other colors. They only count before one sees them, but the buttons are only made once the
+    /// dialog is in its window: otherwise, what is behind it would get white instead of dark.
+    pub fn color(&self, buttons: Vec<(&'static str, Colors)>) -> Result<()> {
+        let loading = self.dialog.framework()?.Loading(move |dialog, _| {
+            let Some(control) = dialog.as_ref().and_then(|d| d.control().ok()) else {
+                return;
+            };
+            for (name, colors) in &buttons {
+                let color = || {
+                    control.ApplyTemplate()?;
+                    let parts = control.cast::<IControlProtected>()?;
+                    recolor(&parts.GetTemplateChild(*name)?.cast()?, colors)
+                };
+                color().or_say("color a button of a dialog");
+            }
+        })?;
+        self.colored.replace(Some(loading));
+        Ok(())
     }
 
     pub fn show(&self) -> Result<()> {

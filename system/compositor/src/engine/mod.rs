@@ -170,7 +170,8 @@ impl Engine {
         app.insert_resource(font::system_fonts())
             .insert_resource(Waker::new(options.wake))
             .insert_resource(StdoutEmitter::with(options.output))
-            .insert_resource(Source::new(options.input));
+            .insert_resource(Source::new(options.input))
+            .insert_resource(crate::native::windows::IsTold);
         parts(
             &mut app,
             options.assets.unwrap_or_else(font::assets_dir),

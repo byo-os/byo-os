@@ -385,6 +385,17 @@ fn windows_change() {
     assert!(host.windows[0].is_new_size);
 }
 
+/// Such as on a small screen
+#[test]
+fn windows_are_as_large_as_the_platform_says() {
+    let mut host = Host::new();
+    host.window("+view a:all class=\"w-full h-full\"");
+    let [_, _, width, height] = host.find("a:all").rect;
+    host.send("@native-window w:a width=5000 height=4000");
+    assert_eq!(host.windows[0].size, [5000.0, 4000.0]);
+    assert_eq!(host.find("a:all").rect, [0.0, 0.0, width, height]);
+}
+
 /// Such as a picture that the platform doesn't have
 #[test]
 fn something_in_a_widget_makes_it_no_smaller() {

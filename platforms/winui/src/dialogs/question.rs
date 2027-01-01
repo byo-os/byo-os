@@ -288,17 +288,16 @@ impl Question {
             ContentDialogButton::None
         })?;
         if old.is_none() {
-            for (at, name) in [
+            let all = [
                 (places.primary, "PrimaryButton"),
                 (places.secondary, "SecondaryButton"),
                 (places.close, "CloseButton"),
-            ] {
-                if button(at).is_some_and(|button| self.dangers.contains(&button.item)) {
-                    let red = self.red(is_default(at));
-                    let colored = self.panel.button(name).and_then(|b| recolor(&b, &red));
-                    colored.or_say("make a button red");
-                }
-            }
+            ];
+            let is_danger = |at| button(at).is_some_and(|b| self.dangers.contains(&b.item));
+            let red = all.into_iter().filter(|(at, _)| is_danger(*at));
+            let red = red.map(|(at, name)| (name, self.red(is_default(at))));
+            let colored = self.panel.color(red.collect());
+            colored.or_say("make a button red");
         }
         let needs = |at| button(at).is_some_and(|button| alert.needs_text(button));
         let now = [needs(places.primary), needs(places.secondary)];
