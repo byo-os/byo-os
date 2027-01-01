@@ -9,717 +9,717 @@ msgstr ""
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "File"
-msgstr ""
+msgstr "Файл"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Edit"
-msgstr ""
+msgstr "Редагувати"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "View"
-msgstr ""
+msgstr "Перегляд"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Insert"
-msgstr ""
+msgstr "Вставка"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Format"
-msgstr ""
+msgstr "Формат"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Go"
-msgstr ""
+msgstr "Перехід"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Window"
-msgstr ""
+msgstr "Вікно"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Help"
-msgstr ""
+msgstr "Довідка"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Tools"
-msgstr ""
+msgstr "Інструменти"
 
 msgid "OK"
-msgstr ""
+msgstr "Гаразд"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Скасувати"
 
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 msgid "Save"
-msgstr ""
+msgstr "Зберегти"
 
 msgid "Save As…"
-msgstr ""
+msgstr "Зберегти як…"
 
 msgid "Save…"
-msgstr ""
+msgstr "Зберегти…"
 
 msgid "Don’t Save"
-msgstr ""
+msgstr "Не зберігати"
 
 msgid "Don't Save"
-msgstr ""
+msgstr "Не зберігати"
 
 msgid "Delete"
-msgstr ""
+msgstr "Видалити"
 
 msgid "Delete…"
-msgstr ""
+msgstr "Видалити…"
 
 msgid "Remove"
-msgstr ""
+msgstr "Прибрати"
 
 msgid "Remove…"
-msgstr ""
+msgstr "Прибрати…"
 
 msgid "Add"
-msgstr ""
+msgstr "Додати"
 
 msgid "Add…"
-msgstr ""
+msgstr "Додати…"
 
 msgid "Create"
-msgstr ""
+msgstr "Створити"
 
 msgid "Continue"
-msgstr ""
+msgstr "Продовжити"
 
 msgid "Skip"
-msgstr ""
+msgstr "Пропустити"
 
 msgid "Try Again"
-msgstr ""
+msgstr "Спробувати ще раз"
 
 msgid "Allow"
-msgstr ""
+msgstr "Дозволити"
 
 msgid "Don’t Allow"
-msgstr ""
+msgstr "Не дозволяти"
 
 msgid "Don't Allow"
-msgstr ""
+msgstr "Не дозволяти"
 
 msgid "Allow Once"
-msgstr ""
+msgstr "Дозволити один раз"
 
 msgid "More Info"
-msgstr ""
+msgstr "Детальніше"
 
 msgid "Restore Defaults"
-msgstr ""
+msgstr "Відновити типові"
 
 msgid "Settings"
-msgstr ""
+msgstr "Параметри"
 
 msgid "Settings…"
-msgstr ""
+msgstr "Параметри…"
 
 msgid "Search"
-msgstr ""
+msgstr "Пошук"
 
 msgid "Print"
-msgstr ""
+msgstr "Друкувати"
 
 msgid "Print…"
-msgstr ""
+msgstr "Друкувати…"
 
 msgid "Share"
-msgstr ""
+msgstr "Поширити"
 
 msgid "Share…"
-msgstr ""
+msgstr "Поширити…"
 
 msgid "Undo"
-msgstr ""
+msgstr "Відмінити"
 
 msgid "Redo"
-msgstr ""
+msgstr "Повторити"
 
 msgid "Cut"
-msgstr ""
+msgstr "Вирізати"
 
 msgid "Copy"
-msgstr ""
+msgstr "Копіювати"
 
 msgid "Paste"
-msgstr ""
+msgstr "Вставити"
 
 msgid "Select All"
-msgstr ""
+msgstr "Вибрати все"
 
 msgid "Quit"
-msgstr ""
+msgstr "Вийти"
 
 msgid "Find"
-msgstr ""
+msgstr "Знайти"
 
 msgid "Find…"
-msgstr ""
+msgstr "Знайти…"
 
 msgid "Find Next"
-msgstr ""
+msgstr "Знайти далі"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Знайти попереднє"
 
 msgid "Replace"
-msgstr ""
+msgstr "Замінити"
 
 msgid "Replace…"
-msgstr ""
+msgstr "Замінити…"
 
 msgid "Replace All"
-msgstr ""
+msgstr "Замінити все"
 
 #. The verb: a window or so
 msgid "Close"
-msgstr ""
+msgstr "Закрити"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Закрити вікно"
 
 #. The verb, such as on a button
 msgid "Open"
-msgstr ""
+msgstr "Відкрити"
 
 msgid "Open…"
-msgstr ""
+msgstr "Відкрити…"
 
 msgid "Open With"
-msgstr ""
+msgstr "Відкрити за допомогою"
 
 msgid "Open With…"
-msgstr ""
+msgstr "Відкрити за допомогою…"
 
 #. To the page before
 msgid "Back"
-msgstr ""
+msgstr "Назад"
 
 msgid "Forward"
-msgstr ""
+msgstr "Вперед"
 
 msgid "Next"
-msgstr ""
+msgstr "Далі"
 
 msgid "Previous"
-msgstr ""
+msgstr "Попередній"
 
 #. The verb, not the menu
 msgid "Edit"
-msgstr ""
+msgstr "Редагувати"
 
 msgid "Edit…"
-msgstr ""
+msgstr "Редагувати…"
 
 msgid "Rename"
-msgstr ""
+msgstr "Перейменувати"
 
 msgid "Rename…"
-msgstr ""
+msgstr "Перейменувати…"
 
 msgid "Duplicate"
-msgstr ""
+msgstr "Дублювати"
 
 #. The verb: make a new one
 msgid "New"
-msgstr ""
+msgstr "Створити"
 
 msgid "New Window"
-msgstr ""
+msgstr "Нове вікно"
 
 msgid "New Tab"
-msgstr ""
+msgstr "Нова вкладка"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Нова папка"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Закрити вкладку"
 
 msgid "Choose…"
-msgstr ""
+msgstr "Вибрати…"
 
 msgid "Change…"
-msgstr ""
+msgstr "Змінити…"
 
 msgid "Apply"
-msgstr ""
+msgstr "Застосувати"
 
 msgid "Reset"
-msgstr ""
+msgstr "Скинути"
 
 #. The verb: what was entered or a list
 msgid "Clear"
-msgstr ""
+msgstr "Очистити"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Оновити"
 
 msgid "Reload"
-msgstr ""
+msgstr "Перезавантажити"
 
 msgid "Update"
-msgstr ""
+msgstr "Оновити"
 
 msgid "Install"
-msgstr ""
+msgstr "Установити"
 
 msgid "Install…"
-msgstr ""
+msgstr "Установити…"
 
 msgid "Uninstall"
-msgstr ""
+msgstr "Деінсталювати"
 
 msgid "Download"
-msgstr ""
+msgstr "Завантажити"
 
 msgid "Export…"
-msgstr ""
+msgstr "Експортувати…"
 
 msgid "Import…"
-msgstr ""
+msgstr "Імпортувати…"
 
 #. The verb
 msgid "Show"
-msgstr ""
+msgstr "Показати"
 
 msgid "Hide"
-msgstr ""
+msgstr "Сховати"
 
 msgid "Show in Files"
-msgstr ""
+msgstr "Показати у Файлах"
 
 msgid "Show Info"
-msgstr ""
+msgstr "Показати інформацію"
 
 msgid "Move to Trash"
-msgstr ""
+msgstr "Перемістити у Смітник"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Збільшити"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Зменшити"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "Фактичний розмір"
 
 msgid "Zoom to Fit"
-msgstr ""
+msgstr "Умістити у вікно"
 
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "Увійти в повноекранний режим"
 
 msgid "Exit Full Screen"
-msgstr ""
+msgstr "Вийти з повноекранного режиму"
 
 msgid "Customize Toolbar…"
-msgstr ""
+msgstr "Налаштувати панель інструментів…"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "Сховати бічну панель"
 
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Показати бічну панель"
 
 msgid "Play"
-msgstr ""
+msgstr "Відтворити"
 
 msgid "Pause"
-msgstr ""
+msgstr "Призупинити"
 
 msgid "Resume"
-msgstr ""
+msgstr "Продовжити"
 
 msgid "Stop"
-msgstr ""
+msgstr "Зупинити"
 
 msgid "Mute"
-msgstr ""
+msgstr "Вимкнути звук"
 
 msgid "Connect"
-msgstr ""
+msgstr "Під’єднати"
 
 msgid "Connect…"
-msgstr ""
+msgstr "Під’єднати…"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Від’єднати"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "З’єднання…"
 
 msgid "Connected"
-msgstr ""
+msgstr "Під’єднано"
 
 msgid "Not connected"
-msgstr ""
+msgstr "Не під’єднано"
 
 msgid "Loading…"
-msgstr ""
+msgstr "Завантаження…"
 
 msgid "Waiting…"
-msgstr ""
+msgstr "Очікування…"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Пошук…"
 
 msgid "Paused"
-msgstr ""
+msgstr "Призупинено"
 
 msgid "No Results"
-msgstr ""
+msgstr "Немає результатів"
 
 msgid "No results"
-msgstr ""
+msgstr "Немає результатів"
 
 msgid "Untitled"
-msgstr ""
+msgstr "Без назви"
 
 #. No item is chosen
 msgid "None"
-msgstr ""
+msgstr "Немає"
 
 #. Everything of a list
 msgid "All"
-msgstr ""
+msgstr "Усі"
 
 #. The rest of a list of kinds
 msgid "Other"
-msgstr ""
+msgstr "Інше"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Невідомо"
 
 msgid "Automatic"
-msgstr ""
+msgstr "Автоматично"
 
 msgid "Default"
-msgstr ""
+msgstr "Типово"
 
 #. Something that people have chosen themselves
 msgid "Custom"
-msgstr ""
+msgstr "Власне"
 
 msgid "Custom…"
-msgstr ""
+msgstr "Власне…"
 
 #. A state
 msgid "On"
-msgstr ""
+msgstr "Увімкнено"
 
 #. A state
 msgid "Off"
-msgstr ""
+msgstr "Вимкнено"
 
 msgid "Yes"
-msgstr ""
+msgstr "Так"
 
 msgid "No"
-msgstr ""
+msgstr "Ні"
 
 msgid "Never"
-msgstr ""
+msgstr "Ніколи"
 
 msgid "Always"
-msgstr ""
+msgstr "Завжди"
 
 msgid "Today"
-msgstr ""
+msgstr "Сьогодні"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "Учора"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "Завтра"
 
 msgid "Name"
-msgstr ""
+msgstr "Назва"
 
 msgid "Title"
-msgstr ""
+msgstr "Назва"
 
 msgid "Size"
-msgstr ""
+msgstr "Розмір"
 
 #. What kind of file something is
 msgid "Kind"
-msgstr ""
+msgstr "Тип"
 
 msgid "Type"
-msgstr ""
+msgstr "Тип"
 
 msgid "Status"
-msgstr ""
+msgstr "Стан"
 
 msgid "Date"
-msgstr ""
+msgstr "Дата"
 
 msgid "Time"
-msgstr ""
+msgstr "Час"
 
 msgid "Description"
-msgstr ""
+msgstr "Опис"
 
 msgid "Details"
-msgstr ""
+msgstr "Подробиці"
 
 msgid "Version"
-msgstr ""
+msgstr "Версія"
 
 msgid "Password"
-msgstr ""
+msgstr "Пароль"
 
 msgid "Username"
-msgstr ""
+msgstr "Ім’я користувача"
 
 msgid "Email"
-msgstr ""
+msgstr "Ел. пошта"
 
 #. Such as of a server or a person
 msgid "Address"
-msgstr ""
+msgstr "Адреса"
 
 msgid "Folder"
-msgstr ""
+msgstr "Папка"
 
 #. A file, not the menu
 msgid "File"
-msgstr ""
+msgstr "Файл"
 
 msgid "Files"
-msgstr ""
+msgstr "Файли"
 
 msgid "Device"
-msgstr ""
+msgstr "Пристрій"
 
 msgid "Devices"
-msgstr ""
+msgstr "Пристрої"
 
 msgid "Computer"
-msgstr ""
+msgstr "Комп’ютер"
 
 msgid "Phone"
-msgstr ""
+msgstr "Телефон"
 
 msgid "Color"
-msgstr ""
+msgstr "Колір"
 
 msgid "Font"
-msgstr ""
+msgstr "Шрифт"
 
 msgid "Language"
-msgstr ""
+msgstr "Мова"
 
 msgid "Region"
-msgstr ""
+msgstr "Регіон"
 
 msgid "General"
-msgstr ""
+msgstr "Загальні"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Вигляд"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Додатково"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Приватність"
 
 msgid "Notifications"
-msgstr ""
+msgstr "Сповіщення"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Клавіатура"
 
 #. The hardware
 msgid "Display"
-msgstr ""
+msgstr "Дисплей"
 
 msgid "Sound"
-msgstr ""
+msgstr "Звук"
 
 msgid "Network"
-msgstr ""
+msgstr "Мережа"
 
 msgid "Battery"
-msgstr ""
+msgstr "Акумулятор"
 
 msgid "Storage"
-msgstr ""
+msgstr "Сховище"
 
 #. RAM
 msgid "Memory"
-msgstr ""
+msgstr "Пам’ять"
 
 msgid "Help"
-msgstr ""
+msgstr "Довідка"
 
 msgid "Learn More"
-msgstr ""
+msgstr "Докладніше"
 
 msgid "Get Started"
-msgstr ""
+msgstr "Почати"
 
 msgid "Sign In"
-msgstr ""
+msgstr "Увійти"
 
 msgid "Sign In…"
-msgstr ""
+msgstr "Увійти…"
 
 msgid "Sign Out"
-msgstr ""
+msgstr "Вийти"
 
 msgid "Turn On"
-msgstr ""
+msgstr "Увімкнути"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "Вимкнути"
 
 #. The side
 msgid "Left"
-msgstr ""
+msgstr "Ліворуч"
 
 #. The side
 msgid "Right"
-msgstr ""
+msgstr "Праворуч"
 
 msgid "Center"
-msgstr ""
+msgstr "По центру"
 
 #. The edge
 msgid "Top"
-msgstr ""
+msgstr "Угорі"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Унизу"
 
 msgid "Small"
-msgstr ""
+msgstr "Малий"
 
 msgid "Medium"
-msgstr ""
+msgstr "Середній"
 
 msgid "Large"
-msgstr ""
+msgstr "Великий"
 
 #. The appearance, as opposed to dark
 msgid "Light"
-msgstr ""
+msgstr "Світлий"
 
 msgid "Dark"
-msgstr ""
+msgstr "Темний"
 
 msgid "Desktop"
-msgstr ""
+msgstr "Робочий стіл"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Завантаження"
 
 msgid "Documents"
-msgstr ""
+msgstr "Документи"
 
 msgid "Pictures"
-msgstr ""
+msgstr "Зображення"
 
 msgid "Music"
-msgstr ""
+msgstr "Музика"
 
 msgid "Videos"
-msgstr ""
+msgstr "Відео"
 
 #. The place
 msgid "Trash"
-msgstr ""
+msgstr "Смітник"
 
 msgid "Quick Look"
-msgstr ""
+msgstr "Швидкий перегляд"
 
 #. The verb
 msgid "Send"
-msgstr ""
+msgstr "Надіслати"
 
 msgid "Send…"
-msgstr ""
+msgstr "Надіслати…"
 
 msgid "Receive"
-msgstr ""
+msgstr "Отримати"
 
 #. Such as files that were opened lately
 msgid "Recent"
-msgstr ""
+msgstr "Недавні"
 
 msgid "Favorites"
-msgstr ""
+msgstr "Обране"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Сортувати за"
 
 msgid "View As"
-msgstr ""
+msgstr "Показувати як"
 
 #. A way to show items
 msgid "List"
-msgstr ""
+msgstr "Список"
 
 msgid "Grid"
-msgstr ""
+msgstr "Сітка"
 
 msgid "Error"
-msgstr ""
+msgstr "Помилка"
 
 msgid "Warning"
-msgstr ""
+msgstr "Попередження"
 
 #. Shown for a moment after copying something
 msgid "Copied"
-msgstr ""
+msgstr "Скопійовано"
 
 msgid "Move Up"
-msgstr ""
+msgstr "Перемістити вгору"
 
 msgid "Move Down"
-msgstr ""
+msgstr "Перемістити вниз"
 
 msgid "Rotate Left"
-msgstr ""
+msgstr "Обернути ліворуч"
 
 msgid "Rotate Right"
-msgstr ""
+msgstr "Обернути праворуч"
 
 msgid "Previous Tab"
-msgstr ""
+msgstr "Попередня вкладка"
 
 msgid "Next Tab"
-msgstr ""
+msgstr "Наступна вкладка"
 
 #. The verb: keep at the top
 msgid "Pin"
-msgstr ""
+msgstr "Пришпилити"
 
 msgid "Unpin"
-msgstr ""
+msgstr "Відшпилити"
 
 msgid "Preview"
-msgstr ""
+msgstr "Попередній перегляд"
 
 msgid "Options"
-msgstr ""
+msgstr "Опції"
 
 msgid "Not Now"
-msgstr ""
+msgstr "Не зараз"

@@ -6,120 +6,550 @@ msgstr ""
 "Language: uk\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "Програми"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "Словники"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "Голоси"
+
+#: libs/kit/src/component/list.rs
+msgid "Speech Models"
+msgstr "Моделі мовлення"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "Шрифти"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "Для «{name}» потрібні URL-адреса https, SHA-256 і назва"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "Установіть {name}, щоб {to}, виконавши {command} у терміналі."
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "Установіть {name}, щоб {to}. Доступно на {website}."
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "Для цієї команди потрібен Homebrew, який не встановлено. Його можна завантажити з brew.sh."
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "Зміну не було авторизовано."
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "Ваша система не може запитати тут пароль."
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "Невідома помилка"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "Спершу система може запитати пароль."
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "Зупинення…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "Установлення вже не можна зупинити."
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew виконує цю команду:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "Установлює пакет «{name}» із Nixpkgs лише для вашого облікового запису. Ви також можете виконати цю команду в терміналі, а потім спробувати ще раз:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "Установлює пакет «{name}» і його залежності з джерел пакетів вашої системи."
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "Ви також можете виконати цю команду в терміналі, а потім спробувати ще раз:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "Виконайте цю команду в терміналі, а потім спробуйте ще раз."
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} не пропонує {name} для цього комп’ютера."
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "Установіть {name} за допомогою менеджера пакетів вашої системи, а потім спробуйте ще раз."
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "Завантаження {name}…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "Установлення {name}…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "Установіть {name}, щоб {to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "Менше інформації"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "Сховати інструкції"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "Показати інструкції"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "Керувати компонентами…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "Завантаження…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "Установлення…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "Не вдалося завантажити {name}: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "Не вдалося встановити {name}: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "Запит з’являється лише один раз. Змінити вибір можна в Параметрах."
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "Сховати подробиці"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "Показати подробиці"
+
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} раз"
+msgstr[1] "{count} рази"
+msgstr[2] "{count} разів"
+
 #: libs/kit/src/dates.rs
 msgid "yesterday at {clock}"
-msgstr ""
+msgstr "учора, {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "today at {clock}"
-msgstr ""
+msgstr "сьогодні, {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "tomorrow at {clock}"
-msgstr ""
+msgstr "завтра, {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "Синоніми"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "Антоніми"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "Подібні"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "Загальніші"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "Конкретніші"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "Пов’язані"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "Див. також"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "Можливо, ви мали на увазі"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "це не файл"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "Назви не можуть містити < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "Назви не можуть закінчуватися крапкою чи пробілом"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "Ця назва зарезервована Windows"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "Назви не можуть містити «/»"
+
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "Спільна"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "Прибрати «{what}»"
 
 #: libs/kit/src/formats.rs
 msgid "just now"
-msgstr ""
+msgstr "щойно"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute ago"
 msgid_plural "{count} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} хвилину тому"
+msgstr[1] "{count} хвилини тому"
+msgstr[2] "{count} хвилин тому"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} годину тому"
+msgstr[1] "{count} години тому"
+msgstr[2] "{count} годин тому"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} день тому"
+msgstr[1] "{count} дні тому"
+msgstr[2] "{count} днів тому"
 
 #: libs/kit/src/formats.rs
 msgid "{count} month ago"
 msgid_plural "{count} months ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} місяць тому"
+msgstr[1] "{count} місяці тому"
+msgstr[2] "{count} місяців тому"
 
 #: libs/kit/src/formats.rs
 msgid "{count} year ago"
 msgid_plural "{count} years ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} рік тому"
+msgstr[1] "{count} роки тому"
+msgstr[2] "{count} років тому"
 
 #. After the names of people or things: “Ana, Ben and 3 more”
 #: libs/kit/src/formats.rs
 msgid "{count} more"
 msgid_plural "{count} more"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Ще {count}"
+msgstr[1] "Ще {count}"
+msgstr[2] "Ще {count}"
 
 #. Two of a list with more than two things
 #: libs/kit/src/formats.rs
 msgid "{start}, {next}"
-msgstr ""
+msgstr "{start}, {next}"
 
 #. The end of a list of things
 #: libs/kit/src/formats.rs
 msgid "{start} and {last}"
-msgstr ""
+msgstr "{start} і {last}"
 
 #: libs/kit/src/formats.rs
 msgid "{count} byte"
 msgid_plural "{count} bytes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} байт"
+msgstr[1] "{count} байти"
+msgstr[2] "{count} байтів"
 
 #. How much is done or used: “3.1 of 16.0 GB”
 #: libs/kit/src/formats.rs
 msgid "{done} of {total}"
-msgstr ""
+msgstr "{done} із {total}"
 
 #: libs/kit/src/formats.rs
 msgid "a few seconds remaining"
-msgstr ""
+msgstr "залишилося кілька секунд"
 
 #: libs/kit/src/formats.rs
 msgid "{count} second remaining"
 msgid_plural "{count} seconds remaining"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "залишилася {count} секунда"
+msgstr[1] "залишилося {count} секунди"
+msgstr[2] "залишилося {count} секунд"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute remaining"
 msgid_plural "{count} minutes remaining"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "залишилася {count} хвилина"
+msgstr[1] "залишилося {count} хвилини"
+msgstr[2] "залишилося {count} хвилин"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour remaining"
 msgid_plural "{count} hours remaining"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "залишилася {count} година"
+msgstr[1] "залишилося {count} години"
+msgstr[2] "залишилося {count} годин"
 
 #. Both are short, as in “2 h 15 min”.
 #: libs/kit/src/formats.rs
 msgid "{hours} h {minutes} min remaining"
-msgstr ""
+msgstr "залишилося {hours} год {minutes} хв"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day remaining"
 msgid_plural "{count} days remaining"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "залишився {count} день"
+msgstr[1] "залишилося {count} дні"
+msgstr[2] "залишилося {count} днів"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "Контакти"
+
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "Події"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "Нагадування"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "Пошта"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "Повідомлення"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "Закладки"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "Історія"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "Інші пристрої"
+
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "Спить"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "Офлайн"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "Ноутбук"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "Настільний комп’ютер"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "Планшет"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "Сервер"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "Пристрій без назви"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "Служба віддалених з’єднань не працює."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "Пристрій «{name}» більше не зв’язано з цим."
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Не вдалося з’єднатися з «{name}»."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "Пристрій «{name}» не дозволяє віддалений доступ."
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "Параметри «{app}»"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "Виберіть папку"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "Бічна панель"
+
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "Вичитати"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "Переписати"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "Зробити стислішим"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "Зробити дружнішим"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "Зробити професійнішим"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "Текст змінився"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "Початковий текст відтоді змінився, тому його не замінено."
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "Текст задовгий"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "Виберіть коротший фрагмент."
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "Засоби для письма недоступні"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "Перевірте параметри засобів для письма."
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "Шукати значення «{text}»"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "Опишіть потрібну зміну…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "Стисло переказати"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "Відкрити в Перекладачі"
+
+#: libs/kit/src/text_tools.rs
+msgid "Translate"
+msgstr "Перекладач"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "Засоби для письма"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "Зупинити читання вголос"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "Прочитати вибране вголос"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "Прочитати текст уголос"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "Почати диктування"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "цей том не можна перемістити у Смітник"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "на цьому томі немає Смітника"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "у вас немає дозволу користуватися Смітником цього тому"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "У вас немає дозволу."
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "Елемента більше не існує."
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "Том доступний лише для читання."
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "Елемент із такою назвою вже існує."
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "Елемент використовується."
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "Смітник розташований на іншому томі."
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "Немає чого відміняти."
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "Відтоді інша програма це змінила, тому дію не можна відмінити."
