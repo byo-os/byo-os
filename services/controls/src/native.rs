@@ -12,7 +12,7 @@ use byo_kit::props::get;
 use crate::expand::{format_value, sign_of, slider_ticks, spoken};
 use crate::signs::Sign;
 use crate::state::{ControlKind, ControlState, KindState, number};
-use crate::{StdinHandler, ack_only, draw_control, keys, toolbar};
+use crate::{StdinHandler, ack_only, draw_control, keys, native_bars, toolbar};
 
 /// Classes that say where something is and how large, and nothing about what it looks like
 const LAYOUT: &[&str] = &[
@@ -68,6 +68,34 @@ const LAYOUT_STARTS: &[&str] = &[
 ];
 /// These only matter in something like `hidden md:flex`, where they say that it is there again.
 const SHOWN: [&str; 3] = ["flex", "inline-flex", "block"];
+
+/// Widgets with something in them that others have made
+const CONTAINERS: [&str; 8] = [
+    "toolbar",
+    "toolbar-title",
+    "button-group",
+    "bubble",
+    "source-list",
+    "source-item",
+    "navigation-view",
+    "tab-bar",
+];
+
+/// The types that these are made for
+const TYPES: [&str; 9] = [
+    "toolbar",
+    "toolbar-item",
+    "toolbar-space",
+    "toolbar-separator",
+    "button",
+    "button-group",
+    "source-list",
+    "source-item",
+    "navigation-view",
+];
+
+/// Our picture is in the widget already, so it only has to leave space for one.
+pub const DRAWN: &str = "drawn-icon";
 
 /// A class of an alert, whose buttons have a ring although the keys go to its body
 const RING: &str = "skin-button-focus";
@@ -150,17 +178,20 @@ pub fn options<'a>(options: impl Iterator<Item = &'a str>, separator: Option<&st
 pub fn is_widget(native: &Native, state: &ControlState) -> bool {
     let is_row = state.props.get("variant").is_some_and(|v| v == "row");
     match state.kind() {
-        ControlKind::Button if is_row || toolbar::is_ours(state) => false,
+        ControlKind::Button if is_row => false,
+        ControlKind::ButtonGroup => native_bars::is_widget(native, state),
+        ControlKind::Button if toolbar::is_ours(state) => native_bars::is_widget(native, state),
         ControlKind::Button => native.has("button"),
         ControlKind::Checkbox => native.has("checkbox"),
         ControlKind::Slider => native.has("slider"),
-        ControlKind::ButtonGroup | ControlKind::Scrollbar | ControlKind::ScrollView => false,
+        ControlKind::Scrollbar | ControlKind::ScrollView => false,
     }
 }
 
 /// Make or change the object of a control that is a widget.
 pub fn draw<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
     let mut props = match state.kind() {
+        ControlKind::ButtonGroup => return native_bars::patch_group(em, state),
         ControlKind::Checkbox => checkbox(state),
         ControlKind::Slider => slider(state),
         _ => button(state),
@@ -172,21 +203,78 @@ pub fn draw<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Resu
     let wanted = hovers
         .iter()
         .filter(|(kind, _)| state.app_wants_event(kind));
-    let more: String = wanted.map(|(_, name)| *name).collect();
+    let mut more: String = wanted.map(|(_, name)| *name).collect();
+    // Toolbars have to know whether there is space for it.
+    let is_in_bar = state.kind() == ControlKind::Button && toolbar::spot(state).is_in_bar;
+    more += if is_in_bar { ",resize" } else { "" };
     let own_arrows = state.kind() == ControlKind::Slider;
     props.extend(input(state.disabled, state.has_focus, own_arrows, &more));
-    em.upsert("native", &format!("{}-root", state.id_prefix), &props)
+    if state.disabled && is_in_bar {
+        let blur = if state.has_focus { "focus,blur," } else { "" };
+        props.retain(|p| p.key() != "events");
+        props.push(Prop::val("events", format!("{blur}resize")));
+    }
+    let size = state
+        .drawn_icon
+        .filter(|_| state.kind() == ControlKind::Button);
+    let size = size.filter(|_| props.iter().any(|p| p.key() == "icon"));
+    let id = format!("{}-root", state.id_prefix);
+    let Some(size) = size else {
+        return em.upsert("native", &id, &props);
+    };
+    props.push(Prop::flag(DRAWN));
+    em.upsert_with("native", &id, &props, |em| draw_picture(em, state, size))
+}
+
+/// Our own picture in a button, where that of the platform would be
+fn draw_picture<W: io::Write>(
+    em: &mut Emitter<W>,
+    state: &ControlState,
+    size: f64,
+) -> io::Result<()> {
+    let icon = match sign_of(state) {
+        Some(sign) => icon_of(sign).to_owned(),
+        None => text(&state.props, "icon").unwrap_or_default(),
+    };
+    let is_toned = |name: &str| state.props.get(name).is_some_and(|v| v == "danger");
+    let color = match state.props.get("variant").map(String::as_str) {
+        Some("primary" | "danger") => "text-on-accent",
+        _ if is_toned("tone") => "text-on-accent",
+        _ if state.props.get("tone").is_some_and(|t| t == "accent") => "text-on-accent",
+        _ => "text-fg",
+    };
+    let place = match toolbar::spot(state).has_caption {
+        true => "items-start pt-1",
+        false => "items-center",
+    };
+    let faint = if state.disabled { "opacity-50" } else { "" };
+    let look =
+        format!("absolute inset-0 flex {place} justify-center pointer-events-none {color} {faint}");
+    let part = |name: &str| format!("{}-{name}", state.id_prefix);
+    em.upsert_with("view", &part("pic"), &[Prop::val("class", look)], |em| {
+        let props = [Prop::val("name", icon), Prop::val("size", size.to_string())];
+        em.upsert("icon", &part("pic-icon"), &props)
+    })
+}
+
+/// What a widget of the platform can say about an icon that it has no picture for, with the `size` that it would have
+pub fn size_of_missing(props: &[Prop]) -> f64 {
+    let size = get(props, "size").and_then(number).unwrap_or(16.0);
+    size.clamp(8.0, 64.0)
+}
+
+fn icon_of(sign: Sign) -> &'static str {
+    match sign {
+        Sign::Plus => "sf:plus fd:list-add",
+        _ => "sf:xmark fd:window-close",
+    }
 }
 
 fn button(state: &ControlState) -> Vec<Prop> {
     let mut all = common("button", &state.props);
     if let Some(sign) = sign_of(state) {
         all.retain(|p| !matches!(p.key(), "label" | "aria-label"));
-        let icon = match sign {
-            Sign::Plus => "sf:plus fd:list-add",
-            _ => "sf:xmark fd:window-close",
-        };
-        all.push(Prop::val("icon", icon));
+        all.push(Prop::val("icon", icon_of(sign)));
         let name = spoken(state);
         all.extend((!name.is_empty()).then(|| Prop::val("aria-label", name.to_owned())));
     } else {
@@ -200,6 +288,15 @@ fn button(state: &ControlState) -> Vec<Prop> {
     };
     all.extend(variant.map(|variant| Prop::val("variant", variant)));
     let classes = state.props.get("class").map_or("", String::as_str);
+    if toolbar::is_ours(state) || toolbar::spot(state).is_in_bar {
+        let spot = toolbar::spot(state);
+        all.extend(native_bars::button(state));
+        // Toolbars decide about sizes themselves.
+        if spot.is_in_bar || spot.is_in_group {
+            all.retain(|p| !matches!(p.key(), "class" | "size"));
+            all.push(Prop::val("class", format!("shrink-0 {}", spot.hidden)));
+        }
+    }
     for (name, is_so) in [
         ("default", is_set(&state.props, "default")),
         (
@@ -259,6 +356,7 @@ impl StdinHandler {
         self.forms.set_native(&mut self.stdout, &self.native)?;
         self.selects.set_native(&mut self.stdout, &self.native)?;
         self.alerts.set_native(&self.native);
+        let are_asked = self.redraw_containers()?;
         let mut changed = Vec::new();
         for state in self.daemon.controls.values_mut() {
             let is_native = is_widget(&self.native, state);
@@ -266,7 +364,9 @@ impl StdinHandler {
                 state.is_native = is_native;
                 // Nobody says when the pointer leaves what isn't there any more.
                 state.release();
-                changed.push(&*state);
+                let is_asked = are_asked
+                    && matches!(state.kind(), ControlKind::Button | ControlKind::ButtonGroup);
+                changed.extend((!is_asked).then_some(&*state));
             }
         }
         if changed.is_empty() {
@@ -274,6 +374,30 @@ impl StdinHandler {
         }
         Emitter::new(&mut self.stdout)
             .frame(|em| changed.iter().try_for_each(|state| draw_control(em, state)))
+    }
+
+    /// What others have put into something would be gone with it, so it isn't enough to draw these again. We are asked for
+    /// them once more, as if we had just started. Returns whether we are.
+    fn redraw_containers(&mut self) -> io::Result<bool> {
+        let now: Vec<&str> = CONTAINERS
+            .into_iter()
+            .filter(|name| self.native.has(name))
+            .collect();
+        if now == self.containers {
+            return Ok(false);
+        }
+        self.containers = now;
+        self.bars.set_native(&self.native);
+        self.sources.set_native(&self.native);
+        self.sidebars.set_native(&self.native);
+        if self.bars.is_empty() && self.sources.is_empty() && self.sidebars.is_empty() {
+            return Ok(false);
+        }
+        Emitter::new(&mut self.stdout).frame(|em| {
+            em.unclaim_many(&TYPES)?;
+            em.claim_many(&TYPES)
+        })?;
+        Ok(true)
     }
 
     /// Someone has done something with the widget of a button, checkbox or slider.

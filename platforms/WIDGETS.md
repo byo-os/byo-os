@@ -11,7 +11,8 @@ What daemons and backends say to each other about `native` objects. [`PLATFORMS.
 `types` are names from the tables below, with spaces between them. Only the compositor may make this object. It can change it with `@`, or take it away with `-`: everything is drawn again then.
 With several of these objects, only what all of them have counts. `look=byo` in `appearance` is as if there was none.
 
-The object also says what people have chosen in the system around the app, if the backend knows it: `color-scheme` is `dark` or `light`, and `accent` a color such as `#3584e4`. `byo-settings` puts both into
+The object also says what people have chosen in the system around the app, if the backend knows it: `color-scheme` is `dark` or `light`, and `accent` a color such as `#3584e4`. With GTK and Qt,
+`icon-theme` is the name of the system's theme, for both [icons and symbols](../services/icons/ICONS.md#themes). `byo-settings` puts these into
 `appearance`, unless someone has chosen something else for our apps, and daemons only look there. With our look, a backend leaves the accent color out. A backend must not say what it has made of `appearance` itself.
 
 ## For all of them
@@ -30,7 +31,8 @@ The object also says what people have chosen in the system around the app, if th
 - **Flags** are there without a value, or not there. Numbers are plain, such as `0.5`. A prop that isn't there has the meaning that the table says, or none. Ignore props that you don't know.
 - **`options`** has a line for each: `value=label`. Only the first `=` counts, and every line has one. In a `select`, a line that is only `-` is a separator.
 - **Icons** are names for an [`icon`](../services/icons/ICONS.md), with spaces between them, such as `sf:xmark fd:window-close`. Take the first that the platform has (`sf:` on Apple's, `fd:` with GTK and Qt), or
-  let the engine draw an `icon` with these names.
+  say that there is none: with `Input::Widget`, `event: "no-icon"`, and as props the `icon` and the `size` that one would have. Only do that if one misses it, as there are no words, or others next to it have one.
+  The daemon then puts one of ours into the widget, and the widget gets the flag `drawn-icon`: leave space for an icon in the same place, but draw neither that nor words instead.
 - **Size**: without a size in `class`, the widget is as large as it wants to be. Tell the engine again if that changes, such as with another `label`.
 
 ### Events
@@ -76,15 +78,100 @@ A `segmented` with too many options for a phone comes as `widget=select` if that
 
 These are always views, also if `button` is in `types`:
 
-- buttons with `variant=bubble` or `row`, those in a `button-group`, and those in a `toolbar`, whose looks depend on what is next to them, and a `select` with `variant=bubble`
-- `button-group`, `toolbar`, `share-bar`, `tabs`, `tab-view`, `navigation-view`, `list-view`, `grid-view`, `source-list`, `scroll-view`, `form-group` and `form-row`
+- buttons with `variant=row`, and those with `variant=bubble` unless `bubble` is in `types`, as well as a `select` with `variant=bubble`
+- `share-bar`, `tabs`, `tab-view`, `list-view`, `grid-view`, `scroll-view`, `form-group` and `form-row`
 
 Ordinary controls *in* these, such as a `switch` in a `form-row` or a `button` in an item of a list, are widgets. So a backend has to scroll, cut off and hide them with what they are in.
 
+## Widgets with something in them
+
+Other objects can be inside a `native`. They are laid out by us as in a view, from its `class`, unless the backend puts them somewhere else: with `Input::Place`, it says where an element is in its
+parent, and how large, or that this is up to the element. It does so if the platform decides about it, such as what is in a toolbar or split view of its own. Everything else then follows by itself: pointers, menus
+that open next to something, and what someone drags. It still has to draw all that is in it, and to pass on pointers from wherever that is now, with their place in the window.
+
+What a backend can't do in some place, such as a toolbar of the system that is in the middle of a page, it leaves where our layout has it, and draws it with the style that is closest. Nobody is told.
+
+### Toolbars
+
+If `toolbar` is in `types`:
+
+```
++native w_bar-root widget=toolbar title=Inbox back class="w-full h-safe-top-or-toolbar px-safe-top-or-toolbar flex-row …" {
+  +view w_bar-row class="flex-row flex-1 …" {
+    +native w_new-root widget=button toolbar icon="sf:plus fd:list-add" label="New Event" order=2
+    +native w_steps-root widget=button-group toolbar label=Go separators {
+      +native w_back-root widget=button toolbar spot=first navigation icon="sf:chevron.left fd:go-previous" label=Previous
+      +native w_next-root widget=button toolbar spot=last navigation …
+    }
+    +view w_title-root class="flex-1 …" { … }
+  }
+}
+```
+
+| `widget` | Props | Events |
+|---|---|---|
+| `toolbar` | `title` and `back`: what is at the start while a `navigation-view` has only space for one page, and that one can go back. Only if `toolbar-title` is in `types`, as they are in the row otherwise. `solid`: it is on top of a picture | `!back` |
+| `button-group` | `toolbar`, `label`, `separators`, `disabled`, `solid`, and `caption` if its `label` is to be seen below it. Most platforms draw nothing for it | |
+| `button` with the flag `toolbar` | `icon`, `label`: with both, one only sees the icon, and the label is for screen readers and the `tooltip`. `caption`: the label is below it. `selected`: it stays down, as what it is about is there. `spot` in a group: `first`, `middle`, `last` or `only`, and `navigation` if all in there go back or forward. `overflow`: it shows what there was no space for. `tone`: `accent`, `danger` or `quiet`. `solid`. `opens-menu` | `!press` |
+
+Everything in the row that is none of these is a view with what the app has there, such as a title or a field to search in. Things have an `order`, and are `hidden` if there isn't enough space for them, for which the daemon
+goes by the width of the row. So a backend that puts them into a toolbar of its own also has to place the row.
+
+The toolbar at the top of a window with `decorations=overlay` is the one of the window. On macOS, that is an `NSToolbar`, and on iOS a `UINavigationBar`. In GNOME and Windows, it is already in the title bar, as the
+buttons of the window are next to it. All others are only a background, if the platform has one, with buttons in the style of toolbars.
+
+### Bubbles
+
+With `bubble` in `types`, `button` can have `variant=bubble`, outside of toolbars: it is above what is behind it, such as a map. `tone`, `solid` and `selected` are as above. Apple’s are of glass.
+
+### Sidebars
+
+With `navigation-view` in `types`:
+
+```
++native w_split-root widget=navigation-view shows=both sidebar-width=240 min-sidebar-width=168 max-sidebar-width=432 resizable collapsible events=resize {
+  +view w_split-side slot=sidebar class="…" { … }
+  +view w_split-content slot=content class="…" { … }
+}
+```
+
+| Prop | |
+|---|---|
+| `shows` | `both` next to each other, or only `sidebar` or `content`, as there is no space for more. Pages slide then |
+| `first` | `content` if that is the page that the other one is above. It is the sidebar otherwise |
+| `can-go-back` | There is a page before this one, so swiping leads to it |
+| `collapsed`, `collapsible` | The sidebar is closed, and people may close it at its edge |
+| `sidebar-width`, `min-sidebar-width`, `max-sidebar-width`, `resizable` | as in [`CONTROLS.md`](../services/controls/CONTROLS.md#sizes) |
+| `side=right` | It is at the other side |
+| `title`, `sidebar-title` | What the pages are called |
+
+`!back` says that someone has gone back. The page is told with the next `shows`, or stays. `!change` has `collapsed=`, or `sidebar-width=` once someone has let go of the edge. Without `navigation-view`, all of that is ours.
+
+With `tab-bar` in `types`, the tabs at the bottom of a phone are a `native widget=tab-bar` with `options`, `icons` and `badges` (a line for each), and `value`. `!change value=` says which one someone has chosen.
+
+### Lists in sidebars
+
+- With `source-item` in `types`, each row of a `source-list` is a widget in our own list. It has the `class` for its height, and gets pointers as if we had drawn it, so a backend only draws it.
+- With `source-list` as well, the list is one, too, with the rows directly in it. The platform scrolls them, and places each. When `selected` changes, it scrolls there. It may send `!select index=` to the list, instead of passing pointers on to
+  the rows.
+
+| `widget` | Props |
+|---|---|
+| `source-list` | `selected` (ranges such as `0-2 5`), `alone`: it is a page of its own, so nothing looks selected |
+| `source-item` | `index`, `label`, `detail` (a second line), `icon`, `count` (faint, at the end), `badge` (stands out, at the end), `level` (how far in, from 0), `selected`, `highlighted` (something is dragged over it), `disabled`, `heading`, `collapsible` and `collapsed` for headings. A `heading` without a `label` is only some space. `editing`: it doesn't look selected |
+
+Our layout has boxes for what the widget draws, which are direct children of it, with a `slot`. The space for `level` and what the app has in the row, such as a button at the end, are next to them.
+
+| `slot` | |
+|---|---|
+| `start` | The icon goes here, unless something is in it already |
+| `label` | All the space that is left: `label` and `detail` at the start, `badge` and `count` at the end. Draw none of them if something is in it already, such as a field for the name with `editing` |
+
+If texts in selected rows have another color, the look of the platform says that for what apps have in them, with the skin `side-item-selected-inside`.
+
 ## Containers
 
-Each direct child of a `native` with a container for a `widget` is an *island*, with `slot=<name>` that says where it belongs. The backend decides where that is and how large, and tells the engine, which lays out what is in it as at the top level
-of a window. If the platform wants to know how large an island would like to be, the engine says so. Several with the same `slot` are next to each other, in their order. An island with a `slot` that isn't known is left out, and logged.
+Each direct child of one of the following is an *island*, with `slot=<name>` that says where it belongs, and is placed by the backend. Several with the same `slot` are next to each other, in their order. An island with a `slot` that isn't known is left out, and logged.
 
 ```
 +native app_-new-root widget=dialog title="New Folder" parent=windows:w {
@@ -101,9 +188,7 @@ of a window. If the platform wants to know how large an island would like to be,
 | `dialog` | `title`, `parent` (the window that it is about), `modal` | `content`, and `confirm`, `cancel`, `danger`, `extra` with only buttons in them. The backend can place these islands, or make buttons of its own from each `native` with `widget=button` in them, and send `!press` for that object | `!cancel`: Escape, or closed in another way. It stays until the object is gone |
 | `alert` | those of an [`alert`](../services/controls/ALERTS.md), with `default` and `cancel` always there | `content`, only if the app has put something into it | `!press button=<name>`, with `text` and `checked` as there |
 | `menu` | those of a [`popup`](../services/popups/POPUPS.md) | none: its children are `menu-item` objects as there, which are only data | `!activate` and `!open-menu` for an item, `!close reason=` for the menu |
-| `toolbar` | `title` | `start`, `middle`, `end`: one for each thing in it | `!customize`: someone wants to change what is in it |
 | `tabs` | `options`, `value` | one for each option, with its value as `slot`. All exist, one is shown | `!change value=` |
-| `navigation-view` | `showing`: `sidebar` or `content`, `collapsed`, `sidebar-title`, `title`, `sidebar-width` | `sidebar`, `content` | `!back`, `!change collapsed=` |
 | `list-view` | `count`, `selected` (ranges such as `0-2 5`), `multiple`, `item-size` | the items that there are, with their number as `slot` | `!range from= to=`: which ones are needed. `!select selected=`, `!open item=` |
 | `scroll-view` | `direction`, `scroll-x`, `scroll-y`, `refreshing` | `content` | `!scroll scroll-x= scroll-y=`, `!refresh` |
 

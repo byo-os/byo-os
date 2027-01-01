@@ -11,11 +11,14 @@ use crate::aria;
 use crate::bars::Place;
 use crate::expand::sign_of;
 use crate::keys;
+use crate::native;
 use crate::signs::Sign;
 use crate::state::{ControlKind, ControlState};
 
 /// What a button in a group knows about that. An app can't use names like these.
 const GROUP_SIZE: &str = "group:size";
+/// The group is in a toolbar.
+const GROUP_IN_BAR: &str = "group:in-bar";
 const GROUP_LINES: &str = "group:separators";
 /// `first`, `middle`, `last` or `only`
 const GROUP_AT: &str = "group:at";
@@ -38,6 +41,9 @@ pub const SOLID: &str = "solid";
 /// It goes back to the page before, in a toolbar, but isn't one of the things in it.
 pub const GOES_BACK: &str = "goes-back";
 
+/// It is at one end of a toolbar, and isn't one of the things in it either.
+pub const AT_END: &str = "at-end";
+
 /// A menu opens next to it, so it does what it does as soon as it is pressed. One can go on to an item then
 /// without lifting the finger.
 pub const OPENS_MENU: &str = "opens-menu";
@@ -45,7 +51,7 @@ pub const OPENS_MENU: &str = "opens-menu";
 /// It is only to look at.
 const SAMPLE: &str = "bar:sample";
 
-fn is_set(props: &HashMap<String, String>, name: &str) -> bool {
+pub fn is_set(props: &HashMap<String, String>, name: &str) -> bool {
     props.get(name).is_some_and(|v| v != "false")
 }
 
@@ -67,6 +73,9 @@ pub fn bubble_skins(name: &str, is_disabled: bool, is_solid: bool) -> String {
 
 /// Tell a button about the group that it is in.
 pub fn put_into(props: &mut HashMap<String, String>, group: &ControlState) {
+    if group.props.contains_key(IN_BAR) {
+        props.insert(GROUP_IN_BAR.to_owned(), String::new());
+    }
     let size = group.props.get("size").cloned().unwrap_or_default();
     props.insert(GROUP_SIZE.to_owned(), size);
     if is_set(&group.props, "separators") {
@@ -76,18 +85,18 @@ pub fn put_into(props: &mut HashMap<String, String>, group: &ControlState) {
 
 /// Where a button is in its group
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Spot {
+pub struct GroupSpot {
     at: &'static str,
     pub is_navigation: bool,
     pub is_idle: bool,
 }
 
 /// The spots of the buttons of a group, whose props these are
-pub fn spots(buttons: &[&HashMap<String, String>]) -> Vec<Spot> {
+pub fn spots(buttons: &[&HashMap<String, String>]) -> Vec<GroupSpot> {
     let is_navigation = !buttons.is_empty() && buttons.iter().all(|b| way(b).is_some());
     let is_idle = !buttons.is_empty() && buttons.iter().all(|b| is_set(b, "disabled"));
     let last = buttons.len().saturating_sub(1);
-    let spot = |i: usize| Spot {
+    let spot = |i: usize| GroupSpot {
         at: match i {
             0 if last == 0 => "only",
             0 => "first",
@@ -101,7 +110,7 @@ pub fn spots(buttons: &[&HashMap<String, String>]) -> Vec<Spot> {
 }
 
 /// Tell a button about its spot. Returns whether that is new, and whether it has to be drawn in another way.
-pub fn put_spot(props: &mut HashMap<String, String>, spot: Spot) -> (bool, bool) {
+pub fn put_spot(props: &mut HashMap<String, String>, spot: GroupSpot) -> (bool, bool) {
     let old = props.insert(GROUP_AT.to_owned(), spot.at.to_owned());
     let is_new = old.is_none_or(|old| old != spot.at);
     (is_new, put_navigation(props, spot.is_navigation))
@@ -204,6 +213,9 @@ pub fn patch_place<W: Write>(
     place: Place,
     is_about_caption: bool,
 ) -> io::Result<()> {
+    if state.is_native {
+        return native::draw(em, state);
+    }
     let mut props = place.props();
     props.push(Prop::val("class", place_class(hidden(state))));
     em.patch("view", &part(state, "root"), &props)?;
@@ -358,6 +370,9 @@ pub fn expand_group<W: Write>(em: &mut Emitter<W>, group: &ControlState) -> io::
 }
 
 pub fn patch_group<W: Write>(em: &mut Emitter<W>, group: &ControlState) -> io::Result<()> {
+    if group.is_native {
+        return native::draw(em, group);
+    }
     let class = [Prop::val("class", group_class(group))];
     em.patch("view", &look_part(group), &class)?;
     match is_labeled(group) {
@@ -483,6 +498,47 @@ fn icon_size(button: &ControlState) -> u32 {
     let is_small = button.props.get(GROUP_SIZE).is_some_and(|s| s == "sm");
     let usual = if is_small { 20 } else { 24 };
     usual.min(HEIGHT.get() - 4)
+}
+
+/// What a platform that draws a button or group has to know about its place
+pub struct Spot<'a> {
+    pub is_in_bar: bool,
+    pub is_in_group: bool,
+    /// `first`, `middle`, `last` or `only` in the group
+    pub at: Option<&'static str>,
+    pub is_navigation: bool,
+    /// It shows what there was no space for
+    pub is_overflow: bool,
+    pub is_solid: bool,
+    pub has_caption: bool,
+    pub order: Option<&'a str>,
+    /// The class for something that isn't to be seen now
+    pub hidden: &'static str,
+}
+
+pub fn spot(state: &ControlState) -> Spot<'_> {
+    let props = &state.props;
+    let has = |name: &str| props.contains_key(name);
+    let at = props.get(GROUP_AT).map(String::as_str);
+    let at = at.and_then(|at| {
+        let all = ["first", "middle", "last", "only"];
+        all.into_iter().find(|a| *a == at)
+    });
+    Spot {
+        is_in_bar: has(IN_BAR) || has(GROUP_IN_BAR) || has(GOES_BACK) || has(AT_END),
+        is_in_group: has(GROUP_SIZE),
+        at: at.filter(|_| has(GROUP_SIZE)),
+        is_navigation: has(IS_NAVIGATION) || has(GOES_BACK),
+        is_overflow: has(AT_END),
+        is_solid: is_set(props, SOLID),
+        has_caption: is_labeled(state),
+        order: props.get(ORDER).map(String::as_str),
+        hidden: hidden(state),
+    }
+}
+
+pub fn root(state: &ControlState) -> String {
+    part(state, "root")
 }
 
 fn part(state: &ControlState, name: &str) -> String {
@@ -715,6 +771,9 @@ fn draw_inside<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Resu
 /// It is round now, or not any more. What was in it before is drawn in another way. This is only for those with an icon
 /// that says where they go.
 pub fn redraw_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
+    if button.is_native {
+        return native::draw(em, button);
+    }
     match arrow(button) {
         Some(_) => {
             em.destroy("icon", &part(button, "icon"))?;
@@ -732,6 +791,9 @@ pub fn redraw_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
 
 /// Its icon has another size now.
 pub fn patch_icon<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
+    if button.is_native {
+        return native::draw(em, button);
+    }
     let class = Prop::val("class", root_class(button));
     em.patch("view", &look_part(button), &[class])?;
     if arrow(button).is_some() || !button.props.contains_key("icon") || sign_of(button).is_some() {
@@ -742,6 +804,9 @@ pub fn patch_icon<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::R
 }
 
 pub fn patch_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
+    if button.is_native {
+        return native::draw(em, button);
+    }
     let class = Prop::val("class", back_class(button));
     em.patch("view", &part(button, "back"), &[class])
 }

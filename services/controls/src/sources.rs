@@ -8,11 +8,13 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io;
 
 use byo::protocol::Prop;
+use byo_kit::native::Native;
 
 use crate::bars::{Answer, Em, Out};
 use crate::bottom::{Entries, Entry};
 use crate::forms::{class, frame, text};
 use crate::list::Ranges;
+use crate::native;
 use crate::phone;
 use crate::state::{Daemon, expansion_prefix, number};
 
@@ -28,6 +30,8 @@ struct List {
     selected: Ranges,
     /// Whether it is a page of its own, so that nothing looks selected
     is_alone: bool,
+    /// The platform draws and scrolls it.
+    is_native: bool,
     /// Where keys go on from
     current: Option<usize>,
     /// How many the app was last asked for
@@ -48,7 +52,11 @@ struct Item {
     /// Its heading is closed.
     is_hidden: bool,
     /// What it looks like now
-    shown: Option<Prop>,
+    shown: Vec<Prop>,
+    /// The platform draws it, except for what the app has in it.
+    is_native: bool,
+    /// The platform has no picture for its icon, so ours is there, this large.
+    drawn_icon: Option<f64>,
 }
 
 #[derive(Default)]
@@ -59,6 +67,7 @@ pub struct Sources {
     prefixes: HashMap<String, String>,
     /// The list in which someone has just chosen something, for a `navigation-view` around it
     chosen: Option<String>,
+    native: Native,
 }
 
 fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -97,12 +106,32 @@ impl List {
         count.unwrap_or(0)
     }
 
+    fn root(&self) -> String {
+        format!("{}-root", self.prefix)
+    }
+
+    /// What a platform has to know that draws it
+    fn native_state(&self) -> [Prop; 2] {
+        [
+            match self.is_alone {
+                true => Prop::flag("alone"),
+                false => Prop::remove("alone"),
+            },
+            Prop::val("selected", self.selected.to_string()),
+        ]
+    }
+
     fn draw(&self, em: &mut Em) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let look = self.props.get("class").map_or("", String::as_str);
+        let skin = if self.is_native {
+            ""
+        } else {
+            "skin-source-list"
+        };
         let mut root = vec![
             class(format!(
-                "relative flex flex-col overflow-clip skin-source-list {look}"
+                "relative flex flex-col overflow-clip {skin} {look}"
             )),
             Prop::val("events", "keydown"),
         ];
@@ -116,7 +145,16 @@ impl List {
                 false => Prop::val(name, value.clone()),
             }));
         }
-        em.upsert_with("view", &part("root"), &root, |em| {
+        if self.is_native {
+            root.push(Prop::val("widget", LIST));
+            let state = self.native_state().into_iter();
+            root.extend(state.filter(|p| !matches!(p, Prop::Remove { .. })));
+            return em.upsert_with("native", &self.root(), &root, |em| {
+                em.slot_push("_")?;
+                em.pop()
+            });
+        }
+        em.upsert_with("view", &self.root(), &root, |em| {
             let look = [class("w-full flex-1 min-h-0"), Prop::val("events", "none")];
             em.upsert_with("scroll-view", &part("scroll"), &look, |em| {
                 // The space around them scrolls with them, so that what is selected isn't cut off.
@@ -150,14 +188,76 @@ impl Item {
     /// Draw what it looks like if that is different now.
     fn show(&mut self, list: Option<&List>, em: &mut Em) -> io::Result<()> {
         let look = self.look(list);
-        if self.shown.as_ref() == Some(&look) {
+        if self.shown == look {
             return Ok(());
         }
-        self.shown = Some(look.clone());
-        em.patch("view", &self.part("root"), &[look])
+        // What isn't there any more, such as `selected`, has to go.
+        let is_gone = |old: &&Prop| !look.iter().any(|new| new.key() == old.key());
+        let gone = self.shown.iter().filter(is_gone);
+        let gone = gone.map(|old| Prop::remove(old.key().to_owned()));
+        let new: Vec<Prop> = look.iter().cloned().chain(gone).collect();
+        em.patch(self.kind(), &self.part("root"), &new)?;
+        self.shown = look;
+        Ok(())
     }
 
-    fn look(&self, list: Option<&List>) -> Prop {
+    fn kind(&self) -> &'static str {
+        if self.is_native { "native" } else { "view" }
+    }
+
+    /// What is different if it is selected, closed and so on
+    fn look(&self, list: Option<&List>) -> Vec<Prop> {
+        if !self.is_native {
+            return vec![self.own_look(list)];
+        }
+        let is_selected = list.is_some_and(|l| !l.is_alone && l.selected.contains(self.index));
+        let height = match (self.is("heading"), self.get("label"), self.get("detail")) {
+            (true, "", _) if !self.can_close() => "h-3",
+            (_, _, "") => "h-item",
+            // Nothing in there is as high as its two lines.
+            _ => "h-11",
+        };
+        let shown = if self.is_hidden { "hidden" } else { "flex" };
+        // The colors of what the app has in it
+        let inside = match is_selected && !self.is("editing") {
+            true => "skin-side-item-selected-inside",
+            false => "",
+        };
+        let look = format!(
+            "{shown} relative w-full shrink-0 flex-row items-center px-side-item gap-group {height} {inside}"
+        );
+        let mut all = vec![class(look)];
+        let is_closed = self.is_closed && self.can_close();
+        for (name, is_so) in [("selected", is_selected), ("collapsed", is_closed)] {
+            all.extend(is_so.then(|| Prop::flag(name)));
+        }
+        all
+    }
+
+    /// What the platform draws, which only the app changes
+    fn native_props(&self) -> Vec<Prop> {
+        let mut all = vec![
+            Prop::val("widget", ITEM),
+            Prop::val("index", self.index.to_string()),
+        ];
+        for name in ["label", "detail", "icon", "count", "badge", "level"] {
+            let value = self.get(name);
+            all.extend((!value.is_empty()).then(|| Prop::val(name, value.to_owned())));
+        }
+        for name in [
+            "heading",
+            "collapsible",
+            "disabled",
+            "highlighted",
+            "editing",
+        ] {
+            all.extend(self.is(name).then(|| Prop::flag(name)));
+        }
+        all.extend(self.drawn_icon.map(|_| Prop::flag(native::DRAWN)));
+        all
+    }
+
+    fn own_look(&self, list: Option<&List>) -> Prop {
         let row = "relative w-full shrink-0 flex-row items-center px-side-item";
         let shown = if self.is_hidden { "hidden" } else { "flex" };
         if self.is("heading") && self.get("label").is_empty() && !self.can_close() {
@@ -218,13 +318,22 @@ impl Item {
 
     fn draw(&self, em: &mut Em, list: Option<&List>) -> io::Result<()> {
         let is_draggable = list.is_some_and(|l| is_set(&l.props, "draggable"));
-        let mut root = vec![self.look(list), self.events(is_draggable)];
+        let mut root = self.look(list);
+        root.push(self.events(is_draggable));
+        if self.is_native {
+            root.extend(self.native_props());
+        }
         root.extend((is_draggable && !self.is("heading")).then(|| Prop::flag("draggable")));
         let label = self.get("label");
         if !label.is_empty() {
             root.push(Prop::val("aria-label", label.to_owned()));
         }
-        em.upsert_with("view", &self.part("root"), &root, |em| {
+        em.upsert_with(self.kind(), &self.part("root"), &root, |em| {
+            if self.is("heading") && self.is_native {
+                self.draw_box(em, "label", "flex-1 min-w-0 h-full", |_| Ok(()))?;
+                em.slot_push("end")?;
+                return em.pop();
+            }
             if self.is("heading") {
                 let look = "text-xs font-semibold text-fg-muted truncate pointer-events-none";
                 text(em, &self.part("label"), label, look)?;
@@ -236,6 +345,19 @@ impl Item {
             }
             self.draw_row(em, label)
         })
+    }
+
+    /// Where the platform draws something itself, unless the app has put something there
+    fn draw_box(
+        &self,
+        em: &mut Em,
+        name: &'static str,
+        look: &str,
+        inside: impl FnOnce(&mut Em) -> io::Result<()>,
+    ) -> io::Result<()> {
+        let look = format!("flex flex-row items-center pointer-events-none {look}");
+        let props = [class(look), Prop::val("slot", name)];
+        em.upsert_with("view", &self.part(&format!("box-{name}")), &props, inside)
     }
 
     fn draw_row(&self, em: &mut Em, label: &str) -> io::Result<()> {
@@ -251,6 +373,30 @@ impl Item {
                 ),
             ];
             em.upsert("view", &self.part("level"), &props)?;
+        }
+        if self.is_native {
+            let has_icon = !self.get("icon").is_empty();
+            let icon = if has_icon {
+                "min-w-[18px] h-[18px]"
+            } else {
+                ""
+            };
+            self.draw_box(
+                em,
+                "start",
+                &format!("shrink-0 justify-center {icon}"),
+                |em| {
+                    // What the app has there counts more.
+                    em.slot_push("start")?;
+                    self.draw_icon(em)?;
+                    em.pop()
+                },
+            )?;
+            self.draw_box(em, "label", "flex-1 min-w-0 self-stretch", |em| {
+                em.slot_push("label")?;
+                em.pop()
+            })?;
+            return self.draw_end(em);
         }
         em.slot_push("start")?;
         if !self.get("icon").is_empty() {
@@ -287,6 +433,23 @@ impl Item {
                 text(em, &self.part("badge-text"), self.get("badge"), look)
             })?;
         }
+        self.draw_end(em)
+    }
+
+    /// Ours, if the platform has none
+    fn draw_icon(&self, em: &mut Em) -> io::Result<()> {
+        let Some(size) = self.drawn_icon.filter(|_| !self.get("icon").is_empty()) else {
+            return Ok(());
+        };
+        let props = [
+            Prop::val("name", self.get("icon").to_owned()),
+            Prop::val("size", size.to_string()),
+        ];
+        em.upsert("icon", &self.part("icon"), &props)
+    }
+
+    /// What the app has at the end of a row, and the button for its `action`
+    fn draw_end(&self, em: &mut Em) -> io::Result<()> {
         em.slot_push("end")?;
         em.pop()?;
         if self.get("action").is_empty() {
@@ -326,6 +489,7 @@ impl Sources {
             props: HashMap::new(),
             selected: Ranges::default(),
             is_alone: false,
+            is_native: false,
             current: None,
             asked: 0,
             pressed: None,
@@ -334,6 +498,7 @@ impl Sources {
         // The app only decides about it when it says something new.
         let is_new = list.props.get("selected") != props.get("selected");
         list.props = props;
+        list.is_native = self.native.has(LIST) && self.native.has(ITEM);
         if is_new {
             let selected = list.props.get("selected").cloned().unwrap_or_default();
             list.select(&selected);
@@ -377,10 +542,12 @@ impl Sources {
                 _ => is_told,
             },
             is_hidden: old.is_some_and(|i| i.is_hidden),
-            shown: None,
+            shown: Vec::new(),
+            is_native: self.native.has(ITEM),
+            drawn_icon: None,
         };
         let list = self.lists.get(&item.list);
-        item.shown = Some(item.look(list));
+        item.shown = item.look(list);
         frame(&mut *out, |em| {
             let mut inside = Em::new(Vec::new());
             item.draw(&mut inside, list)?;
@@ -436,7 +603,21 @@ impl Sources {
     fn refresh(&mut self, out: Out, id: &str) -> io::Result<()> {
         let list = self.lists.get(id);
         let mut items = self.items.values_mut().filter(|i| i.list == id);
-        frame(out, |em| items.try_for_each(|item| item.show(list, em)))
+        frame(out, |em| {
+            if let Some(list) = list.filter(|l| l.is_native) {
+                em.patch("native", &list.root(), &list.native_state())?;
+            }
+            items.try_for_each(|item| item.show(list, em))
+        })
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.lists.is_empty() && self.items.is_empty()
+    }
+
+    /// Others may draw them from now on.
+    pub fn set_native(&mut self, native: &Native) {
+        self.native = native.clone();
     }
 
     /// The list or item that an object of an expansion belongs to, and which part of it that is
@@ -563,6 +744,15 @@ impl Sources {
         let seat = get(props, "seat").map(|s| Prop::val("seat", s.to_owned()));
         let is_primary = get(props, "button").unwrap_or("0") == "0";
         if self.lists.contains_key(owner) {
+            // A list of the platform can also say by itself what someone has chosen.
+            let index = get(props, "index").and_then(|i| i.parse().ok());
+            if let (Some(index), "select" | "open") = (index, kind) {
+                match kind {
+                    "select" => self.choose(out, daemon, owner, index, seat)?,
+                    _ => open(out, daemon, owner, index, seat)?,
+                }
+                return Ok(true.into());
+            }
             return self.on_key(out, daemon, kind, owner, props, seat);
         }
         let Some(item) = self.items.get_mut(owner) else {
@@ -574,6 +764,23 @@ impl Sources {
             let seq = daemon.next_seq("press");
             let asked = byo_kit::opening::asked_by(props);
             frame(out, |em| em.event("press", seq, owner, &asked))?;
+            return Ok(true.into());
+        }
+        if kind == "no-icon" {
+            let size = native::size_of_missing(props);
+            if item.drawn_icon != Some(size) {
+                item.drawn_icon = Some(size);
+                let root = item.part("root");
+                frame(out, |em| {
+                    em.patch(item.kind(), &root, &[Prop::flag(native::DRAWN)])?;
+                    let start = item.part("box-start");
+                    em.patch_with("view", &start, &[], |em| {
+                        em.slot_push("start")?;
+                        item.draw_icon(em)?;
+                        em.pop()
+                    })
+                })?;
+            }
             return Ok(true.into());
         }
         if item.is("disabled") {
@@ -588,7 +795,10 @@ impl Sources {
             change.extend(seat);
             let seq = daemon.next_seq("change");
             frame(&mut *out, |em| {
-                em.patch("view", &item.part("arrow"), &[item.arrow()])?;
+                match item.is_native {
+                    true => item.show(None, em)?,
+                    false => em.patch("view", &item.part("arrow"), &[item.arrow()])?,
+                }
                 em.event("change", seq, owner, &change)
             })?;
             self.hide(out, &id)?;

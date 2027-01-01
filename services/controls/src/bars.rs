@@ -9,11 +9,13 @@ use std::io::{self, Write};
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::native::Native;
 
 use crate::customize::Dialog;
+use crate::native_bars;
 use crate::phone;
 use crate::state::{Daemon, expansion_prefix, number};
-use crate::toolbar::{self, OPENS_MENU, SOLID, Spot};
+use crate::toolbar::{self, AT_END, GroupSpot, OPENS_MENU, SOLID};
 
 pub type Out<'a> = &'a mut dyn Write;
 pub type Em = Emitter<Vec<u8>>;
@@ -245,6 +247,27 @@ pub struct Bar {
     head: Head,
     /// Something else in it takes the space that is left, so the title doesn't.
     has_flexible: bool,
+    drawn_by: DrawnBy,
+}
+
+/// Who draws what is behind the things in a toolbar
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub enum DrawnBy {
+    #[default]
+    Us,
+    Platform,
+    /// The title and the button to go back are also its own.
+    PlatformWithTitle,
+}
+
+impl DrawnBy {
+    fn new(native: &Native) -> Self {
+        match (native.has("toolbar"), native.has("toolbar-title")) {
+            (false, _) => Self::Us,
+            (true, false) => Self::Platform,
+            (true, true) => Self::PlatformWithTitle,
+        }
+    }
 }
 
 /// The setting for the look of all toolbars
@@ -262,6 +285,24 @@ impl Bar {
 
     fn is_on_phone(&self) -> bool {
         phone::is_on(&self.props)
+    }
+
+    /// What kind of object all of it is in
+    fn root_kind(&self) -> &'static str {
+        match self.drawn_by {
+            DrawnBy::Us => "view",
+            _ => "native",
+        }
+    }
+
+    /// Change the view around it, and put something into that.
+    fn patch_root(
+        &self,
+        em: &mut Em,
+        props: &[Prop],
+        put: impl FnOnce(&mut Em) -> io::Result<()>,
+    ) -> io::Result<()> {
+        em.patch_with(self.root_kind(), &self.part("root"), props, put)
     }
 
     fn is_solid(&self) -> bool {
@@ -315,7 +356,9 @@ impl Bar {
             None if name == "space" => 16.0,
             None => 1.0,
         };
-        let title = Some(self.head.needs(is_phone)).filter(|t| *t > 0.0);
+        // Without that of a platform, which isn't in the row.
+        let has_title = self.drawn_by != DrawnBy::PlatformWithTitle;
+        let title = Some(self.head.needs(is_phone)).filter(|t| has_title && *t > 0.0);
         let sum = |over: &HashSet<String>| {
             let left = shown.iter().filter(|n| !over.contains(*n));
             let left: Vec<f64> = title.into_iter().chain(left.map(needs)).collect();
@@ -417,10 +460,11 @@ impl Bar {
     }
 
     fn root_props(&self) -> Vec<Prop> {
-        let class = format!(
-            "min-h-tool shrink-0 flex-row items-center gap-tool skin-toolbar {}",
-            self.own_class()
-        );
+        let class = "min-h-tool shrink-0 flex-row items-center gap-tool";
+        let class = match self.drawn_by {
+            DrawnBy::Us => format!("{class} skin-toolbar {}", self.own_class()),
+            _ => format!("{class} {}", native_bars::frame(&self.own_class())),
+        };
         let mut props = vec![
             Prop::val("class", class),
             Prop::val(
@@ -436,7 +480,24 @@ impl Bar {
         // It is the last one of a column then.
         let order = self.is_at_bottom().then(|| Prop::val("order", "1000000"));
         props.extend(order);
+        if self.drawn_by != DrawnBy::Us {
+            props.push(Prop::val("widget", "toolbar"));
+            props.extend(self.is_solid().then(|| Prop::flag(SOLID)));
+        }
         props
+    }
+
+    /// The title and the button to go back, for a platform that has places of its own for them
+    fn platform_head(&self) -> [Prop; 2] {
+        // While things are moved, only they are there.
+        let title = Some(&self.head.title).filter(|t| !t.is_empty() && !self.is_open);
+        [
+            title.map_or(Prop::remove("title"), |t| Prop::val("title", t.clone())),
+            match self.head.back {
+                Some(_) => Prop::flag("back"),
+                None => Prop::remove("back"),
+            },
+        ]
     }
 
     /// `held` is the order of the one that is dragged.
@@ -465,10 +526,13 @@ impl Bar {
 
     /// Have the button to go back and the title at the start, or don't. `old` is what there was.
     fn draw_head(&self, em: &mut Em, old: &Head) -> io::Result<()> {
+        if self.drawn_by == DrawnBy::PlatformWithTitle {
+            return self.patch_root(em, &self.platform_head(), |_| Ok(()));
+        }
         // It is before everything else, whatever order that has.
         let first = || Prop::val("order", "-1");
         match (&self.head.back, &old.back) {
-            (Some(_), None) => em.patch_with("view", &self.part("root"), &[], |em| {
+            (Some(_), None) => self.patch_root(em, &[], |em| {
                 let place = [Prop::val("class", "shrink-0"), first()];
                 em.upsert_with("view", &self.part("start"), &place, |em| {
                     let props = [
@@ -508,10 +572,11 @@ impl Bar {
     }
 
     fn draw_more(&self, em: &mut Em) -> io::Result<()> {
+        let is_native = self.drawn_by != DrawnBy::Us;
         let props = [
             Prop::val(
                 "icon",
-                match self.is_on_phone() {
+                match self.is_on_phone() || is_native {
                     true => "sf:ellipsis fd:view-more-symbolic fd:open-menu",
                     false => "sf:chevron.right.2 fd:pan-end sf:ellipsis",
                 },
@@ -520,6 +585,7 @@ impl Bar {
             Prop::val("variant", "bubble"),
             Prop::val(SOLID, self.is_solid().to_string()),
             Prop::flag(OPENS_MENU),
+            Prop::flag(AT_END),
         ];
         // Menus open next to views.
         let place = [
@@ -595,6 +661,7 @@ pub struct Bars {
     groups: HashMap<String, Vec<String>>,
     saved: HashMap<String, Saved>,
     pub dialog: Option<Dialog>,
+    drawn_by: DrawnBy,
 }
 
 pub fn frame(out: Out, write: impl FnOnce(&mut Em) -> io::Result<()>) -> io::Result<()> {
@@ -689,8 +756,10 @@ impl Bars {
             menu: None,
             head: Head::default(),
             has_flexible: false,
+            drawn_by: DrawnBy::Us,
         });
         bar.props = props;
+        bar.drawn_by = self.drawn_by;
         // What isn't part of the expansion is gone.
         (bar.has_more, bar.extras) = (false, Vec::new());
         bar.head = Head::default();
@@ -713,12 +782,17 @@ impl Bars {
         let bar = &self.bars[id];
         frame(out, |em| {
             em.expanded_with(seq, |em| {
-                em.upsert_with("view", &bar.part("root"), &bar.root_props(), |em| {
-                    em.upsert_with("view", &bar.part("row"), &bar.row_props(), |em| {
-                        em.slot_push("_")?;
-                        em.pop()
-                    })
-                })
+                em.upsert_with(
+                    bar.root_kind(),
+                    &bar.part("root"),
+                    &bar.root_props(),
+                    |em| {
+                        em.upsert_with("view", &bar.part("row"), &bar.row_props(), |em| {
+                            em.slot_push("_")?;
+                            em.pop()
+                        })
+                    },
+                )
             })
         })?;
         self.arrange(out, daemon, id)
@@ -766,6 +840,15 @@ impl Bars {
         Some(item.place)
     }
 
+    pub fn is_empty(&self) -> bool {
+        self.bars.is_empty() && self.groups.is_empty()
+    }
+
+    /// Others may draw toolbars from now on.
+    pub fn set_native(&mut self, native: &Native) {
+        self.drawn_by = DrawnBy::new(native);
+    }
+
     /// Everything in toolbars looks different now.
     pub fn restyle(&mut self, out: Out, daemon: &mut Daemon) -> io::Result<()> {
         let mut items = self.bars.values_mut().flat_map(|b| &mut b.items);
@@ -792,7 +875,7 @@ impl Bars {
         daemon: &Daemon,
         group: &str,
         new: Option<(&str, &HashMap<String, String>)>,
-    ) -> Vec<(String, Spot)> {
+    ) -> Vec<(String, GroupSpot)> {
         let ids = self.groups.get(group).into_iter().flatten();
         let props = |id: &String| match new {
             Some((new, props)) if new == id => Some(props.clone()),
@@ -910,7 +993,7 @@ impl Bars {
                 bar.has_flexible = has_flexible;
                 bar.is_open = is_open;
                 bar.draw_head(em, &bar.head)?;
-                em.patch("view", &bar.part("root"), &bar.root_props())?;
+                bar.patch_root(em, &bar.root_props(), |_| Ok(()))?;
                 em.patch("view", &bar.part("row"), &bar.row_props())?;
             }
             for item in &mut bar.items {
@@ -971,9 +1054,7 @@ impl Bars {
             if has_more != bar.has_more {
                 bar.has_more = has_more;
                 match has_more {
-                    true => {
-                        em.patch_with("view", &bar.part("root"), &[], |em| bar.draw_more(em))?
-                    }
+                    true => bar.patch_root(em, &[], |em| bar.draw_more(em))?,
                     false => em.destroy("view", &bar.part("end"))?,
                 }
             }
@@ -1012,6 +1093,11 @@ impl Bars {
         let (id, part) = self.owner_of(button)?;
         let bar = self.bars.get(&id).filter(|_| part == "goback")?;
         bar.head.back.clone()
+    }
+
+    /// The same for a toolbar whose button is one of the platform
+    pub fn page_behind_bar(&self, bar: &str) -> Option<String> {
+        self.bars.get(bar)?.head.back.clone()
     }
 
     fn arrange_all(&mut self, out: Out, daemon: &mut Daemon, name: &str) -> io::Result<()> {

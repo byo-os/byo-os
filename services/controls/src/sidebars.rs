@@ -2,6 +2,8 @@
 //! the sidebar is, and close it. If there is only space for one, it slides over the other, and can be swiped
 //! away again (`slide.rs`). See “Navigation” in `CONTROLS.md`.
 
+mod native;
+
 use std::collections::{HashMap, HashSet};
 use std::io;
 use std::time::Instant;
@@ -9,6 +11,7 @@ use std::time::Instant;
 use byo::protocol::Prop;
 use byo_kit::device;
 use byo_kit::motion::Point;
+use byo_kit::native::Native;
 
 use crate::bars::{Answer, Em, Head, Out};
 use crate::bottom::{Compact, Tabs, Target};
@@ -18,6 +21,8 @@ use crate::phone;
 use crate::slide::{self, EDGE, Gestures, Look, Page, Slide, Way};
 use crate::sources::Sources;
 use crate::state::{Daemon, expansion_prefix, number};
+
+use native::Parts;
 
 /// How wide it is if nobody says it
 const USUAL: f64 = 240.0;
@@ -89,6 +94,8 @@ struct Side {
     tabs: Option<Tabs>,
     /// There have been tabs before.
     had_tabs: bool,
+    /// What of it the platform draws
+    native: Parts,
     /// Which one it was that came, as those around others come first
     number: usize,
 }
@@ -109,6 +116,7 @@ struct Saved {
 #[derive(Default)]
 pub struct Sidebars {
     sides: HashMap<String, Side>,
+    native: Parts,
     /// By the start of the IDs of their parts
     prefixes: HashMap<String, String>,
     saved: HashMap<String, Saved>,
@@ -255,6 +263,10 @@ impl Side {
             self.slide = None;
             return false;
         }
+        // The platform moves its own.
+        if self.native.all {
+            return false;
+        }
         self.go(before, page, 0.0);
         true
     }
@@ -308,9 +320,11 @@ impl Side {
 
     fn draw_tabs(&self, em: &mut Em) -> io::Result<()> {
         match &self.tabs {
-            Some(tabs) => em.patch_with("view", &self.part("root"), &[] as &[Prop], |em| {
-                tabs.draw(em, &self.prefix)
-            }),
+            Some(tabs) => {
+                em.patch_with(self.root_kind(), &self.part("root"), &[] as &[Prop], |em| {
+                    tabs.draw(em, &self.prefix, self.native.tabs)
+                })
+            }
             None => Ok(()),
         }
     }
@@ -509,8 +523,14 @@ impl Side {
     }
 
     fn patch(&self, em: &mut Em) -> io::Result<()> {
-        let mut looks = self.looks().into_iter();
-        looks.try_for_each(|(part, props)| em.patch("view", &self.part(part), &props))?;
+        let (looks, root) = match self.native.all {
+            true => (self.native_looks(), "native"),
+            false => (self.looks(), "view"),
+        };
+        looks.into_iter().try_for_each(|(part, props)| {
+            let kind = if part == "root" { root } else { "view" };
+            em.patch(kind, &self.part(part), &props)
+        })?;
         match self.tabs {
             Some(_) => self.patch_bar(em),
             None => Ok(()),
@@ -518,7 +538,7 @@ impl Side {
     }
 
     fn has_bar(&self) -> bool {
-        self.panes() == Panes::Auto && self.toolbar().is_none()
+        self.panes() == Panes::Auto && self.toolbar().is_none() && !self.native.all
     }
 
     fn patch_bar(&self, em: &mut Em) -> io::Result<()> {
@@ -550,7 +570,10 @@ impl Side {
     }
 
     fn draw(&self, em: &mut Em, id: &str) -> io::Result<()> {
-        let looks: HashMap<_, _> = self.looks().into_iter().collect();
+        let looks: HashMap<_, _> = match self.native.all {
+            true => self.native_looks().into_iter().collect(),
+            false => self.looks().into_iter().collect(),
+        };
         let look = |name: &str| {
             let mut props = looks.get(name).cloned().unwrap_or_default();
             props.retain(|p| !matches!(p, Prop::Remove { .. }));
@@ -558,7 +581,10 @@ impl Side {
         };
         let mut root = look("root");
         root.extend(self.route(id));
-        em.upsert_with("view", &self.part("root"), &root, |em| {
+        em.upsert_with(self.root_kind(), &self.part("root"), &root, |em| {
+            if self.native.all {
+                return self.draw_native(em, look);
+            }
             let is_first = self.first() == Page::Content;
             if is_first {
                 self.draw_content(em, &look("content"))?;
@@ -584,7 +610,7 @@ impl Side {
             shield.push(Prop::val("events", "scroll"));
             em.upsert("view", &self.part("shield"), &shield)?;
             match &self.tabs {
-                Some(tabs) => tabs.draw(em, &self.prefix),
+                Some(tabs) => tabs.draw(em, &self.prefix, false),
                 None => Ok(()),
             }
         })
@@ -692,6 +718,7 @@ impl Sidebars {
             is_still: self.is_still,
             tabs: None,
             had_tabs: false,
+            native: self.native,
             number: self.count,
         });
         // The app only decides about it when it says something new.
@@ -703,6 +730,7 @@ impl Sidebars {
         let is_moved = side.is_on_phone() != phone::is_on(&props);
         let before = side.page().filter(|_| !is_new && !is_moved);
         side.props = props;
+        side.native = self.native;
         // How wide it was on the monitor says nothing here, and it is narrow on any phone.
         if is_moved && side.is_on_phone() {
             side.total = 0.0;
@@ -783,8 +811,10 @@ impl Sidebars {
     pub fn owner_of(&self, part: &str) -> Option<(String, String)> {
         let (prefix, part) = local(part).rsplit_once('-')?;
         let owner = self.prefixes.get(prefix)?;
-        let is_ours = matches!(part, "root" | "grip" | "back" | "gone" | "slid" | "shield")
-            || Tabs::target(part).is_some();
+        let is_ours = matches!(
+            part,
+            "root" | "grip" | "back" | "gone" | "slid" | "shield" | "tabs"
+        ) || Tabs::target(part).is_some();
         is_ours.then(|| (owner.clone(), part.to_owned()))
     }
 
@@ -1027,7 +1057,9 @@ impl Sidebars {
         };
         side.is_followed = is_followed;
         let events = [Prop::val("events", side.events())];
-        frame(out, |em| em.patch("view", &side.part("root"), &events))
+        frame(out, |em| {
+            em.patch(side.root_kind(), &side.part("root"), &events)
+        })
     }
 
     fn forget_finger(&mut self, out: Out) -> io::Result<()> {
@@ -1092,6 +1124,10 @@ impl Sidebars {
         (id, part): &(String, String),
         props: &[Prop],
     ) -> io::Result<Answer> {
+        let owner = (id.clone(), part.clone());
+        if let Some(answer) = self.on_native(&mut *out, daemon, kind, &owner, props)? {
+            return Ok(answer);
+        }
         match (kind, part.as_str()) {
             ("scroll", "root") => return self.on_scroll(out, daemon, id, props).map(Into::into),
             ("scroll", "shield") => {
@@ -1257,9 +1293,19 @@ impl Sidebars {
     }
 
     /// The tab that a part is, if it is one: the view, its list, and the entry
-    pub fn tab_of(&self, (id, part): &(String, String)) -> Option<(&str, Target)> {
+    pub fn tab_of(
+        &self,
+        kind: &str,
+        (id, part): &(String, String),
+        props: &[Prop],
+    ) -> Option<(&str, Target)> {
         let tabs = self.sides.get(id)?.tabs.as_ref()?;
-        Some((&tabs.entries.list, Tabs::target(part)?))
+        let target = match (kind, part.as_str()) {
+            ("click", part) => Tabs::target(part),
+            ("change", "tabs") => get(props, "value").and_then(Tabs::chosen_in),
+            _ => None,
+        };
+        Some((&tabs.entries.list, target?))
     }
 
     /// The tab More was pressed, which shows the sidebar as a page.
@@ -1427,7 +1473,7 @@ impl Sidebars {
             if side.tabs.is_none() {
                 side.slide = None;
                 frame(&mut *out, |em| {
-                    em.destroy("view", &side.part("tabs"))?;
+                    em.destroy(Tabs::kind(side.native.tabs), &side.part("tabs"))?;
                     side.patch_bar(em)
                 })?;
             }

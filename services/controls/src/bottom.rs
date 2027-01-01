@@ -139,7 +139,60 @@ impl Tabs {
         format!("absolute left-0 top-0 w-full bottom-safe-offset-[{HEIGHT}]")
     }
 
-    pub fn draw(&self, em: &mut Em, prefix: &str) -> io::Result<()> {
+    /// What kind of object the bar is
+    pub fn kind(is_native: bool) -> &'static str {
+        if is_native { "native" } else { "view" }
+    }
+
+    /// That of the platform, which says what was chosen with its `!change`
+    fn draw_native(&self, em: &mut Em, prefix: &str) -> io::Result<()> {
+        let more = self.has_more().then(more_entry);
+        let all: Vec<(String, &Entry)> = self
+            .shown()
+            .iter()
+            .map(|entry| (entry.index.to_string(), entry))
+            .chain(more.iter().map(|entry| (MORE.to_owned(), entry)))
+            .collect();
+        let lines = |line: &dyn Fn(&(String, &Entry)) -> String| {
+            all.iter().map(line).collect::<Vec<_>>().join("\n")
+        };
+        let badge = |entry: &Entry| match (&*entry.badge, &*entry.count) {
+            ("", "0") => String::new(),
+            ("", count) => count.to_owned(),
+            (badge, _) => badge.to_owned(),
+        };
+        let selected = self.entries.selected.filter(|_| !self.shows_side());
+        let value = match selected.filter(|_| self.has_selected()) {
+            Some(index) => index.to_string(),
+            None if self.has_more() => MORE.to_owned(),
+            None => String::new(),
+        };
+        let props = [
+            class("absolute left-0 bottom-0 w-full"),
+            Prop::val("widget", "tab-bar"),
+            Prop::val(
+                "options",
+                lines(&|(name, entry)| format!("{name}={}", entry.label)),
+            ),
+            Prop::val("icons", lines(&|(_, entry)| entry.icon.clone())),
+            Prop::val("badges", lines(&|(_, entry)| badge(entry))),
+            Prop::val("value", value),
+        ];
+        em.upsert("native", &format!("{prefix}-tabs"), &props)
+    }
+
+    /// Which one someone has chosen in that of the platform
+    pub fn chosen_in(value: &str) -> Option<Target> {
+        match value {
+            MORE => Some(Target::More),
+            index => index.parse().ok().map(Target::Entry),
+        }
+    }
+
+    pub fn draw(&self, em: &mut Em, prefix: &str, is_native: bool) -> io::Result<()> {
+        if is_native {
+            return self.draw_native(em, prefix);
+        }
         let part = |name: &str| format!("{prefix}-{name}");
         let look = format!(
             "absolute left-0 bottom-0 w-full h-safe-bottom-offset-[{HEIGHT}] pb-safe px-safe \
@@ -152,18 +205,23 @@ impl Tabs {
                 draw_tab(em, prefix, &entry.index.to_string(), entry, is_selected)?;
             }
             if self.has_more() {
-                let more = Entry {
-                    index: 0,
-                    label: "More".to_owned(),
-                    icon: "sf:ellipsis.circle fd:view-more-symbolic fd:view-more".to_owned(),
-                    badge: String::new(),
-                    count: String::new(),
-                };
+                let more = more_entry();
                 let is_selected = shows_side || !self.has_selected();
                 draw_tab(em, prefix, MORE, &more, is_selected)?;
             }
             Ok(())
         })
+    }
+}
+
+/// The last tab, for all that there is no space for
+fn more_entry() -> Entry {
+    Entry {
+        index: 0,
+        label: "More".to_owned(),
+        icon: "sf:ellipsis.circle fd:view-more-symbolic fd:view-more".to_owned(),
+        badge: String::new(),
+        count: String::new(),
     }
 }
 

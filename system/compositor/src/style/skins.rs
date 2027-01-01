@@ -700,6 +700,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ("sidebar", ""),
     ("side-item", "rounded-lg"),
     ("side-item-selected", "bg-control"),
+    // The same if the platform draws the row itself: only what colors the things in it have
+    ("side-item-selected-inside", ""),
     ("tab-page", ""),
     ("status-bar", "border-t border-line-faint"),
     ("status-field", ""),

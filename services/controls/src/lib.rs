@@ -18,6 +18,7 @@ mod keys;
 mod list;
 mod menus;
 mod native;
+mod native_bars;
 mod phone;
 mod pointer;
 mod refresh;
@@ -107,6 +108,8 @@ struct StdinHandler {
     menus: Menus,
     /// Which controls are widgets of the platform
     native: Native,
+    /// Which of those with something in them the platform has
+    containers: Vec<&'static str>,
     /// A toolbar was drawn since we have last looked whether it needs a button for them.
     /// Whether scroll bars are always there, next to what they scroll
     has_fixed_bars: bool,
@@ -173,6 +176,7 @@ impl StdinHandler {
             pulls: Pulls::default(),
             menus: Menus::default(),
             native: Native::default(),
+            containers: Vec::new(),
             has_fixed_bars: false,
             arrows: None,
             has_left_bars: false,
@@ -623,6 +627,15 @@ impl StdinHandler {
 
         if let Some(owner) = self.bars.owner_of(id).filter(|_| !is_control) {
             let name = kind.as_str();
+            let view = self.bars.page_behind_bar(&owner.0);
+            if let Some(view) = view.filter(|_| name == "back" && owner.1 == "root") {
+                let owner = (view, "back".to_owned());
+                let (out, daemon) = (&mut self.stdout, &mut self.daemon);
+                let answer = self
+                    .sidebars
+                    .on_event(out, daemon, "press", &owner, props)?;
+                return self.answer(name, seq, answer);
+            }
             let answer =
                 self.bars
                     .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
@@ -705,6 +718,21 @@ impl StdinHandler {
 
         let is_native = self.daemon.get(&source_qid).is_some_and(|s| s.is_native);
         match kind {
+            _ if is_native && ack_kind == "no-icon" => {
+                let size = Some(native::size_of_missing(props));
+                let state = self.daemon.get_mut(&source_qid).expect("it is there");
+                let is_new = state.drawn_icon != size;
+                state.drawn_icon = size;
+                let state = &*state;
+                Emitter::new(&mut self.stdout).frame(|em| {
+                    byo_write!(em, !ack {ack_kind} {seq} handled=true)?;
+                    if is_new {
+                        native::draw(em, state)
+                    } else {
+                        Ok(())
+                    }
+                })?;
+            }
             EventKind::Press | EventKind::Change | EventKind::Input if is_native => {
                 self.on_widget(kind, seq, &source_qid, props)?;
             }
@@ -757,7 +785,7 @@ impl StdinHandler {
 
     /// A tab at the bottom of a phone was pressed. That is the same as choosing its entry in the sidebar.
     fn on_tab(&mut self, name: &str, owner: &(String, String), props: &[Prop]) -> io::Result<bool> {
-        let Some((list, target)) = self.sidebars.tab_of(owner).filter(|_| name == "click") else {
+        let Some((list, target)) = self.sidebars.tab_of(name, owner, props) else {
             return Ok(false);
         };
         match target {
@@ -1063,6 +1091,7 @@ impl StdinHandler {
 /// Draw all of a control: for its expansion, or if it is made in another way now.
 fn draw_control<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
     match state.kind() {
+        ControlKind::ButtonGroup if state.is_native => native_bars::expand_group(em, state),
         _ if state.is_native => native::draw(em, state),
         ControlKind::Button if toolbar::is_ours(state) => toolbar::expand_button(em, state),
         ControlKind::Button => expand_button(em, state),

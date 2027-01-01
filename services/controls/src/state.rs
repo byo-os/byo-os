@@ -146,6 +146,8 @@ pub struct ControlState {
     is_held: bool,
     /// It is a widget of the platform instead of a drawing of ours, see `native.rs`.
     pub is_native: bool,
+    /// The platform has no picture for its icon, so ours is in the widget, this large.
+    pub drawn_icon: Option<f64>,
     /// Kind-specific interaction and layout state.
     pub kind_state: KindState,
 }
@@ -248,6 +250,7 @@ impl ControlState {
             has_focus: false,
             is_held: false,
             is_native: false,
+            drawn_icon: None,
             kind_state,
         }
     }
