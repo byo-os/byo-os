@@ -902,7 +902,7 @@ edit. A `setting` object is told about one with `!change`, and `.set` changes it
 `key-bindings` (whether ⌘ is used as on a Mac) are made from them. `byo-config-editor` shows and changes all of them, with
 `?read` and `?edit`. See
 [`services/settings/SETTINGS.md`](services/settings/SETTINGS.md). Times, dates, temperatures and distances for people follow the `region` object: in
-Rust, write them with `byo_kit::formats`, such as `strftime(&formats::shown("%-d %B %Y at %H:%M"))`.
+Rust, write them with `byo_kit::formats`, such as `formats::time(&time, "%-d %B %Y at %H:%M")`. What `strftime` writes by itself is in English.
 
 ### Sound, networks and power
 

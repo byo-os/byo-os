@@ -1,7 +1,7 @@
 //! “Date and Time”, “Language and Region”, “Printers”, “Users”, “Storage” and “Accessibility”
 
 use byo::Prop;
-use byo_kit::formats::{self, Units, country_of, shown};
+use byo_kit::formats::{self, Units, country_of};
 use byo_kit::language;
 use byo_kit::localized::numbers::Digits;
 use byo_kit::objects::{Object, is, text};
@@ -31,7 +31,7 @@ fn setting(id: &str, label: &str, name: &str, options: &str, settings: &Settings
 /// How everything looks with what is chosen
 fn example(now: &jiff::Zoned) -> String {
     let formats = formats::now();
-    let time = now.strftime(&shown("%A, %-d %B %Y at %H:%M")).to_string();
+    let time = formats::time(now, "%A, %-d %B %Y at %H:%M");
     let temperature = if formats.is_fahrenheit {
         "68 °F"
     } else {
