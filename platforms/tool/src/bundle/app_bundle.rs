@@ -35,6 +35,7 @@ pub fn place(folder: &Path, app: &App, has_many: bool) -> Place {
         config: inner,
         programs,
         bundle,
+        source: None,
     }
 }
 

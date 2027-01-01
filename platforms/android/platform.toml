@@ -1,0 +1,113 @@
+title = "Android"
+builds-on = ["linux", "macos"]
+# Not as a program of a computer
+runs-on = []
+# If there are several devices, ANDROID_SERIAL says which one. The last line shows what the app logs, until it ends.
+start = [
+    ["{sdk}/platform-tools/adb", "install", "-r", "{bundle}"],
+    ["{sdk}/platform-tools/adb", "shell", "am", "start", "-W", "-n", "{id}/org.byo.host.MainActivity", ["--esa", "args", "{args-list}"]],
+    ["{sdk}/platform-tools/adb", "shell", "app=$(pidof -s {id}); logcat --pid=$app & while [ -d /proc/$app ]; do sleep 1; done; kill $!"],
+]
+# Phones. `run` takes that of the device, and the emulator on most computers is `--target x86_64-linux-android`.
+target = "aarch64-linux-android"
+bundle = "apk"
+programs = "threads"
+looks = ["native", "byo"]
+provides = ["own-files", "network"]
+
+[lacks]
+web = "Websites are asked with the program curl, which Android doesn’t have."
+other-programs = "Android doesn’t let apps see or end others."
+system-files = "Android only shows an app its own files, and those that someone chooses."
+camera = "Nothing passes on pictures from the cameras of Android yet."
+microphone = "Nothing passes on sound from the microphone of Android yet."
+screen = "Nothing asks Android for what is on the screen yet."
+clipboard = "Android only tells an app what was copied while someone uses it."
+hardware = "Android doesn’t let apps change these settings."
+disks = "Android doesn’t let apps change disks."
+other-devices = "Connections between devices need programs of their own, which Android doesn’t start."
+
+[host]
+package = "byo-host-android"
+
+[permissions]
+network = ["android.permission.INTERNET"]
+web = ["android.permission.INTERNET"]
+camera = ["android.permission.CAMERA"]
+microphone = ["android.permission.RECORD_AUDIO"]
+
+[device]
+ask = ["{sdk}/platform-tools/adb", "shell", "getprop", "ro.product.cpu.abi"]
+targets = { arm64-v8a = "aarch64-linux-android", x86_64 = "x86_64-linux-android" }
+
+# The versions here are those of libs.versions.toml, and the number after “android” in [env] is its min-sdk. A test checks that.
+[gradle]
+version = "9.9.4"
+sum = "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
+wrapper = "https://raw.githubusercontent.com/gradle/gradle/v9.9.4/gradle/wrapper/gradle-wrapper.jar"
+wrapper-sum = "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8"
+versions = "platforms/android/gradle/libs.versions.toml"
+host = "platforms/android/host"
+activity = "org.byo.host.MainActivity"
+
+[[folder]]
+name = "sdk"
+variables = ["ANDROID_HOME", "ANDROID_SDK_ROOT"]
+usual = ["~/Android/Sdk", "~/Library/Android/sdk", "/usr/lib/android-sdk", "/opt/android-sdk"]
+
+# With a folder for the system of the computer in it
+[[folder]]
+name = "llvm"
+usual = ["{sdk}/ndk/30.0.16248370/toolchains/llvm/prebuilt/*/bin"]
+
+[env]
+ANDROID_HOME = "{sdk}"
+CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER = "{llvm}/aarch64-linux-android31-clang"
+CC_aarch64_linux_android = "{llvm}/aarch64-linux-android31-clang"
+CXX_aarch64_linux_android = "{llvm}/aarch64-linux-android31-clang++"
+AR_aarch64_linux_android = "{llvm}/llvm-ar"
+CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER = "{llvm}/x86_64-linux-android31-clang"
+CC_x86_64_linux_android = "{llvm}/x86_64-linux-android31-clang"
+CXX_x86_64_linux_android = "{llvm}/x86_64-linux-android31-clang++"
+AR_x86_64_linux_android = "{llvm}/llvm-ar"
+
+[[requires]]
+name = "Rust for Android"
+target = "{target}"
+get = { any = "rustup target add {target}" }
+
+[[requires]]
+name = "Java 17 or later"
+program = "java"
+get = { apt = "openjdk-21-jdk-headless", dnf = "java-21-openjdk-devel", pacman = "jdk21-openjdk", brew = "openjdk@21" }
+
+[[requires]]
+name = "curl"
+program = "curl"
+get = { apt = "curl", dnf = "curl", pacman = "curl", brew = "curl" }
+
+# sdkmanager shows licenses, which whoever installs these has to agree to. We never do that for anyone.
+[[requires]]
+name = "Android SDK"
+folder = "{sdk}"
+get = { any = "get Android Studio or its command line tools from https://developer.android.com/studio, and set ANDROID_HOME to the folder of the SDK" }
+
+[[requires]]
+name = "Android SDK Platform"
+folder = "{sdk}/platforms/android-37.1"
+get = { any = "\"{sdk}/cmdline-tools/latest/bin/sdkmanager\" \"platforms;android-37.1\"" }
+
+[[requires]]
+name = "Android SDK Build-Tools"
+folder = "{sdk}/build-tools/36.0.0"
+get = { any = "\"{sdk}/cmdline-tools/latest/bin/sdkmanager\" \"build-tools;36.0.0\"" }
+
+[[requires]]
+name = "Android SDK Platform-Tools"
+folder = "{sdk}/platform-tools"
+get = { any = "\"{sdk}/cmdline-tools/latest/bin/sdkmanager\" \"platform-tools\"" }
+
+[[requires]]
+name = "Android NDK"
+folder = "{sdk}/ndk/30.0.16248370"
+get = { any = "\"{sdk}/cmdline-tools/latest/bin/sdkmanager\" \"ndk;30.0.16248370\"" }

@@ -1,9 +1,10 @@
 //! `byo-native doctor`: what is missing on this computer to build for a platform, and how to get it.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 use crate::platforms::{Platform, Requirement};
+use crate::words::Words;
 
 /// Programs that install others, by their names in `get`, with how to ask them
 const MANAGERS: [(&str, &str, &str); 6] = [
@@ -34,9 +35,9 @@ fn works(command: &mut Command) -> bool {
         .is_ok_and(|s| s.success())
 }
 
-fn has_target(platform: &Platform, target: &str) -> bool {
+fn has_target(platform: &Platform, target: &str, words: &Words) -> bool {
     let mut command = Command::new("rustc");
-    platform.prepare(&mut command);
+    platform.prepare(&mut command, words);
     let output = command.args(["--print", "sysroot"]).output();
     let Ok(output) = output else {
         return false;
@@ -46,9 +47,12 @@ fn has_target(platform: &Platform, target: &str) -> bool {
     libraries.join("lib").is_dir()
 }
 
-fn is_there(platform: &Platform, one: &Requirement) -> bool {
+fn is_there(platform: &Platform, one: &Requirement, words: &Words) -> bool {
     let has_program = one.program.as_ref().is_none_or(|p| find(p).is_some());
-    let has_target = one.target.as_ref().is_none_or(|t| has_target(platform, t));
+    let has_target = |t: &String| has_target(platform, &words.fill(t), words);
+    let has_target = one.target.as_ref().is_none_or(has_target);
+    let has_folder = |f: &String| Path::new(&words.fill(f)).is_dir();
+    let has_folder = one.folder.as_ref().is_none_or(has_folder);
     let has_library = one.library.as_ref().is_none_or(|library| {
         let mut command = Command::new("pkg-config");
         match &one.version {
@@ -57,7 +61,7 @@ fn is_there(platform: &Platform, one: &Requirement) -> bool {
         };
         works(command.arg(library))
     });
-    has_program && has_target && has_library
+    has_program && has_target && has_folder && has_library
 }
 
 fn how_to_get(one: &Requirement) -> Option<String> {
@@ -69,17 +73,18 @@ fn how_to_get(one: &Requirement) -> Option<String> {
     package.or_else(|| one.get.get(ANY).cloned())
 }
 
-/// A line for each thing, with how to get it
-pub fn missing(platform: &Platform) -> Vec<String> {
+/// A line for each thing, with how to get it. Without a `target`, it is about the usual one.
+pub fn missing(platform: &Platform, target: Option<&str>) -> Vec<String> {
     if !platform.builds_here() {
         let systems = platform.builds_on.join(" or ");
         return vec![format!("A computer with {systems}")];
     }
     let is_for_us = |r: &&Requirement| r.on.as_ref().is_none_or(|on| on == std::env::consts::OS);
     let all = platform.requires.iter().filter(is_for_us);
-    let missing = all.filter(|one| !is_there(platform, one));
+    let words = Words::of(platform, target);
+    let missing = all.filter(|one| !is_there(platform, one, &words));
     let lines = missing.map(|one| match how_to_get(one) {
-        Some(how) => format!("{}: {how}", one.name),
+        Some(how) => format!("{}: {}", one.name, words.fill(&how)),
         None => one.name.clone(),
     });
     lines.collect()
@@ -87,7 +92,7 @@ pub fn missing(platform: &Platform) -> Vec<String> {
 
 /// Returns whether everything is there.
 pub fn show(platform: &Platform) -> bool {
-    let missing = missing(platform);
+    let missing = missing(platform, None);
     if missing.is_empty() {
         println!("{}: all is there.", platform.title);
         return true;

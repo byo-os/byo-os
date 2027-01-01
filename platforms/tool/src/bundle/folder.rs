@@ -12,6 +12,7 @@ pub fn place(folder: &Path) -> Place {
         programs: folder.join("bin"),
         share: folder.join("share"),
         config: folder.to_owned(),
+        source: None,
     }
 }
 

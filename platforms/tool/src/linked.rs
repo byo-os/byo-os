@@ -15,6 +15,9 @@ use crate::session::Daemon;
 /// What the crate is called, and so what cargo makes
 pub const NAME: &str = "byo-app";
 
+/// What cargo makes if something of the system loads it
+pub const LIBRARY: &str = "libbyo_app.so";
+
 /// What of our `Cargo.toml` it has as well, as it isn't one of our workspace
 const SHARED: [&str; 2] = ["profile", "patch"];
 
@@ -33,6 +36,26 @@ fn main() {
     std::process::exit(code)
 }
 ";
+
+/// How it begins. `host` is the library of the host.
+fn start(host: Option<&str>, look: &str, is_library: bool) -> String {
+    let Some(host) = host else {
+        return NO_HOST.to_owned();
+    };
+    if is_library {
+        // Java calls it when it loads the library. `loaded` knows what the pointer is.
+        return format!(
+            "#[unsafe(no_mangle)]\n\
+             pub extern \"system\" fn JNI_OnLoad(\n    \
+                 vm: *mut std::ffi::c_void,\n    \
+                 _: *mut std::ffi::c_void,\n\
+             ) -> i32 {{\n    \
+                 {host}::loaded(vm.cast(), SESSION, PROGRAMS, {look:?})\n\
+             }}\n"
+        );
+    }
+    format!("fn main() {{\n    std::process::exit({host}::run(SESSION, PROGRAMS, {look:?}))\n}}\n")
+}
 
 pub struct Parts<'a> {
     pub root: &'a Path,
@@ -108,8 +131,15 @@ pub fn write(parts: &Parts, folder: &Path) -> Result<()> {
     package.insert("name".into(), NAME.into());
     package.insert("version".into(), "0.0.0".into());
     package.insert("edition".into(), "2024".into());
+    let is_library = parts.platform.bundle.is_library();
     let mut manifest = Table::new();
     manifest.insert("package".into(), package.into());
+    if is_library {
+        let mut library = Table::new();
+        library.insert("name".into(), NAME.replace('-', "_").into());
+        library.insert("crate-type".into(), vec!["cdylib"].into());
+        manifest.insert("lib".into(), library.into());
+    }
     manifest.insert("dependencies".into(), dependencies.into());
     manifest.insert("workspace".into(), Table::new().into());
     for key in SHARED {
@@ -125,16 +155,8 @@ pub fn write(parts: &Parts, folder: &Path) -> Result<()> {
         format!("    ({program:?}, {library}::run),\n")
     });
     let list: String = list.collect();
-    let main = match &host.package {
-        Some(name) => {
-            let library = name.replace('-', "_");
-            let look = parts.look.name();
-            format!(
-                "fn main() {{\n    std::process::exit({library}::run(SESSION, PROGRAMS, {look:?}))\n}}\n"
-            )
-        }
-        None => NO_HOST.to_owned(),
-    };
+    let library = host.package.as_ref().map(|name| name.replace('-', "_"));
+    let main = start(library.as_deref(), parts.look.name(), is_library);
     let session = parts.session;
     let code = format!(
         "//! Made by byo-native.\n\n\
@@ -147,5 +169,6 @@ pub fn write(parts: &Parts, folder: &Path) -> Result<()> {
     // The same versions as in our programs
     let lock = crate::read(&parts.root.join("Cargo.lock"))?;
     crate::write(&folder.join("Cargo.lock"), lock)?;
-    crate::write(&folder.join("src/main.rs"), code)
+    let file = if is_library { "lib.rs" } else { "main.rs" };
+    crate::write(&folder.join("src").join(file), code)
 }
